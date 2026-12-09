@@ -3,7 +3,7 @@
 61 audit bundles over **53 codebases**: a machine-readable inventory of every cryptographic
 primitive the scanner found, what it is used for, and what a quantum computer does to it. Across those codebases
 **4,045 inventory rows**, of which **1,991 fall to Shor's algorithm**, **28 are post-quantum** and
-**13 are hybrid** (post-quantum combined with classical), from **30,744 parsed files**. Those last two
+**13 are hybrid** (post-quantum combined with classical), from **30,745 parsed files**. Those last two
 are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum" that was
 28+13-style addition of the two, which is why one number appeared in two different places.
 
@@ -544,6 +544,31 @@ findings of their own code are unchanged, and no bundle here is at level 4 now.
 | `audits/scroll` | 4 | **3** | 271 | **271** | 31 | **31** |
 | `studies/institutional/hyperledger-fabric` | 4 | **3** | 30 | **30** | 0 | **0** |
 
+## Re-issue, 2026-12-09: which chains already accept post-quantum account signatures
+
+The wallet code of 5 codebases here signs transactions for named chains, and their bundles carry the finding
+`CHAINMAP-QV`: `agave`, `bitbox02-firmware`, `monero`, `trezor-firmware` and `trustwallet-wallet-core`. It said that a wallet cannot move a chain to post-quantum signatures on its own.
+Engine 1.38.0 adds what each chain has done about post-quantum account signatures, as QSI read the chains' releases
+and published plans on 9 December 2026, each source among the finding's references. Of the chains these wallets sign for, Algorand and NEAR accept them on mainnet; Cosmos SDK chains have them in their software, for each chain to switch on; Tron has them on a test network only; Aptos, Bitcoin, Ethereum and EVM chains, Solana, Stellar, Sui, and XRP Ledger have plans or drafts. `trustwallet-wallet-core` signs for Algorand and NEAR, so its recommendation now adds: offer such accounts to its users, as each chain allows. The review covers none of the chains of `monero`, so that finding reads as before.
+
+The 8 bundles (5 codebases and 3 English twins) were re-audited on 9 December at their recorded
+commit, tree, language, risk profile and analyst decisions; every other bundle is the one published on 24 November.
+Each, before and after, is in [reports/REISSUE-2026-12-09.md](reports/REISSUE-2026-12-09.md). Their inventories are unchanged, row for row, although `bitbox02-firmware`, read as a sample under the input-size limit, now samples 2,646 files instead of 2,645. Their findings move from 269 to **279**, the critical and high ones from 13 to **13** (0 to **0** in the code itself). New since 24 November are advisories that OSV.dev published between 29 November and 6 December: RUSTSEC-2026-0620 (curve25519-dalek: `agave`, `bitbox02-firmware`, `monero` and `trustwallet-wallet-core`); RUSTSEC-2026-0649 (serde_json: `trustwallet-wallet-core`); RUSTSEC-2026-0650 and RUSTSEC-2026-0659 (serde_json: `agave` and `trustwallet-wallet-core`); how far each could be traced to the code is in its finding. `DEP-ADVISORY-DEV` rolls up, as one informational finding per ecosystem, the advisories of packages that only development or build tooling pulls in; it is new in `bitbox02-firmware`, where serde_json (RUSTSEC-2026-0650 and RUSTSEC-2026-0659) is needed only to build it; in `agave` it lists 5 more, for cross-spawn, glob, http-proxy-middleware, and node-forge.
+
+| codebase | engine before | findings before | after | critical + high before | after | chains on mainnet | in the chain software | test network only | planned |
+|---|---|---:|---:|---:|---:|---|---|---|---|
+| `agave` | 1.20.0 | 113 | **116** | 4 | **4** | — | — | — | Solana |
+| `bitbox02-firmware` | 1.20.0 | 78 | **80** | 9 | **9** | — | — | — | Bitcoin; Ethereum and EVM chains |
+| `monero` | 1.20.0 | 42 | **43** | 0 | **0** | — | — | — | — |
+| `trezor-firmware` | 1.20.1 | 11 | **11** | 0 | **0** | — | — | Tron | Bitcoin; Ethereum and EVM chains; Solana; Stellar; XRP Ledger |
+| `trustwallet-wallet-core` | 1.20.1 | 25 | **29** | 0 | **0** | Algorand; NEAR | Cosmos SDK chains | Tron | Aptos; Bitcoin; Ethereum and EVM chains; Solana; Stellar; Sui; XRP Ledger |
+
+Their reports also carry what later engines add to every report and the other bundles here, made by earlier engines, lack: a CNSA 2.0 section (the suite NSA requires for national security systems) that counts the inventory rows of the kinds NSA's advisory of 2 December 2026 asks to record, 438 in these 5 codebases; the Canadian Cyber Centre's grades of TLS, SSH and IPsec settings under ITSP.40.062 (the code read sets none); and, in the CBOM, each component's CNSA 2.0 and ITSP.40.111 status.
+
+Engine 1.38.0 signs a bundle three times: with Ed25519 and ML-DSA-65, the keys above, and with SLH-DSA-SHA2-256s, a
+hash-based signature that rests on neither a lattice nor a curve. `verify.py` checks the first two in these bundles as in
+every other; the third key is `public_key_slhdsa.pem` in each of the 8.
+
 ## Institutional ledgers and bank-facing platforms
 
 A separate study, kept out of the totals above: Canton, Arc, Hyperledger Fabric and Besu, Corda and the Open Bank
@@ -700,7 +725,7 @@ applications, so it is here in full.
 
 | codebase | upstream | commit | files | inventory rows | Shor-breakable | post-quantum |
 |---|---|---|---:|---:|---:|---:|
-| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 2645 | 206 | 117 | 0 |
+| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 2646 | 206 | 117 | 0 |
 | `jade` | Blockstream (Jade) | `a59d14c2b397` | 733 | 149 | 112 | 0 |
 | `libwally-core` | Blockstream (libwally) | `374df231d054` | 245 | 108 | 86 | 0 |
 | `trezor-firmware` | SatoshiLabs (Trezor) | `72489948b3c4` | 411 | 113 | 74 | 7 |
@@ -724,7 +749,7 @@ none.
 |---|---|---|---:|---:|---:|---:|
 | `trustwallet-wallet-core` | Trust Wallet | `adf80f8bac98` | 1695 | 398 | 293 | 0 |
 | `agave` | Anza (Solana) | `7700cb3128c1` | 1287 | 212 | 115 | 0 |
-| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 2645 | 206 | 117 | 0 |
+| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 2646 | 206 | 117 | 0 |
 | `jade` | Blockstream (Jade) | `a59d14c2b397` | 733 | 149 | 112 | 0 |
 | `zebra` | Zcash Foundation | `147a6a8bf7d3` | 437 | 146 | 68 | 0 |
 | `librustzcash` | Electric Coin Company (Zcash) | `8672a4b2d60f` | 333 | 144 | 23 | 0 |
@@ -834,7 +859,7 @@ that is the most useful message I can get — the two corrections above both beg
 Подписанные комплекты аудита (61) по **53 кодовым базам**: машиночитаемая инвентаризация
 криптографических примитивов — какой алгоритм, где, для чего, и что с ним делает квантовый компьютер. Всего
 **4 045 строк инвентаризации**, из них **1 991 ломает алгоритм Шора**, и **28 уже
-постквантовых**; разобрано **30 744 файлов**.
+постквантовых**; разобрано **30 745 файлов**.
 
 Каждый комплект привязан к коммиту апстрима, несёт подпись Ed25519 и CBOM в формате CycloneDX и сделан до того,
 как кто-либо за это заплатил. Смысл публикации в том, что ни одной цифре выше верить не нужно.
@@ -854,6 +879,14 @@ NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в �
 по бюллетеням в этих комплектах стало 1 454 вместо 433; инвентаризация не изменилась, кроме одной
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору
 1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). На прежнем пределе остаётся: `audits/nitro`.
+
+**Перевыпуск 9 декабря.** Код кошельков 5 кодовых баз (`agave`, `bitbox02-firmware`, `monero`, `trezor-firmware` и `trustwallet-wallet-core`) подписывает транзакции
+для названных сетей, и в их комплектах есть находка `CHAINMAP-QV`. Движок 1.38.0 добавляет к ней, что каждая сеть
+сделала для постквантовых подписей аккаунтов (по выпускам и опубликованным планам сетей, которые QSI прочитал 09.12.2026; источники — в ссылках находки).
+Из сетей этих кошельков Algorand и NEAR принимают их в основной сети; в ПО сетей на Cosmos SDK они уже есть, включает каждая сеть сама; Tron — только в тестовой сети; у Aptos, Bitcoin, Ethereum и сетей EVM, Solana, Stellar, Sui и XRP Ledger есть планы или черновики. `trustwallet-wallet-core` подписывает для Algorand и NEAR, поэтому в рекомендации теперь сказано: предложить такие аккаунты пользователям уже сейчас, как позволяет каждая сеть. Сетей `monero` проверка не касается, там текст прежний. Комплекты (8 вместе с английскими) переаудированы 9 декабря на тех же коммитах, деревьях, языках,
+профилях риска и решениях аналитика; остальные — опубликованные 24 ноября. Инвентаризация прежняя, строка в строку, хотя в выборке `bitbox02-firmware` (она читается с ограничением на объём входа) теперь 2 646 файлов вместо 2 645; находок 269 → 279, критических и высоких 13 → 13 (в собственном коде 0 → 0). Новое с 24 ноября — бюллетени, опубликованные OSV.dev с 29 ноября по 6 декабря: RUSTSEC-2026-0620 (curve25519-dalek: `agave`, `bitbox02-firmware`, `monero` и `trustwallet-wallet-core`); RUSTSEC-2026-0649 (serde_json: `trustwallet-wallet-core`); RUSTSEC-2026-0650 и RUSTSEC-2026-0659 (serde_json: `agave` и `trustwallet-wallet-core`); насколько каждый удалось проследить до кода, сказано в его находке. `DEP-ADVISORY-DEV` — одна информационная находка на экосистему для бюллетеней пакетов, которые нужны только для разработки или сборки; она появилась в `bitbox02-firmware`, где serde_json (RUSTSEC-2026-0650 и RUSTSEC-2026-0659) нужен только для сборки; в `agave` в ней ещё 5 бюллетеней — для cross-spawn, glob, http-proxy-middleware и node-forge. В отчётах есть и то, что более поздние движки добавляют в каждый отчёт, а в остальных комплектах, сделанных раньше, этого нет: раздел CNSA 2.0 (набора, который АНБ требует для систем национальной безопасности) со строками инвентаризации тех видов, которые просит отметить рекомендация АНБ от 2 декабря 2026 г. (в этих 5 кодовых базах — 438); оценки настроек TLS, SSH и IPsec по ITSP.40.062 канадского Cyber Centre (в прочитанном коде таких настроек нет); в CBOM — статус каждого компонента по CNSA 2.0 и ITSP.40.111.
+До и после — в [reports/REISSUE-2026-12-09.md](reports/REISSUE-2026-12-09.md). Эти комплекты подписаны трижды: Ed25519, ML-DSA-65 и
+SLH-DSA-SHA2-256s (ключ — `public_key_slhdsa.pem` в каждом); `verify.py` проверяет первые две.
 
 **Поправка 24 ноября (вечер).** Уровень зрелости 4 («постквантовое по умолчанию в критичных путях») стоял у
 4 комплектов (`foundry`, `lightwalletd`, `scroll` и `hyperledger-fabric`), где единственной защитой критичного пути был гибридный обмен ключами TLS,
