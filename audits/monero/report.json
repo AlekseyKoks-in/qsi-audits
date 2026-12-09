@@ -1,8 +1,8 @@
 {
-  "content_sha256": "798fa68d6af5b3c35b3668502acd2f01c90dde1a336a3fb524d83aa69b666335",
+  "content_sha256": "4b3642148af6516eb6888d6b54f9194642a99e9e406272b44fac09ac45f1d4bf",
   "schema": "qsi.report/1",
   "language": "ru",
-  "generated_at": "2026-12-09T11:37:19.877086+00:00",
+  "generated_at": "2026-12-09T21:26:08.071473+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -15,13 +15,13 @@
     "is_demo": false
   },
   "audit": {
-    "id": "b5eb90e2-5161-4565-9ded-89c2ec105833",
+    "id": "cd37e644-5d9a-43e5-a4ae-606cb67d2732",
     "mode": "document",
     "title": "Document audit: monero",
     "status": "completed",
-    "engine_version": "1.38.0",
-    "started_at": "2026-12-09T11:36:01.373248+00:00",
-    "finished_at": "2026-12-09T11:37:19.681605+00:00",
+    "engine_version": "1.39.0",
+    "started_at": "2026-12-09T21:24:48.230896+00:00",
+    "finished_at": "2026-12-09T21:26:07.884726+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Криптобиржа, кастодиан или кошелёк",
     "parameters": {
@@ -9298,11 +9298,6 @@
       "status": "checked"
     },
     {
-      "area": "chain_map",
-      "detail": "src/device_trezor/trezor/protob/messages-monero.proto: Monero",
-      "status": "checked"
-    },
-    {
       "area": "source_code",
       "detail": "src/device_trezor/trezor/protocol.cpp: 1091 lines scanned with 23 rule patterns and 360 registry patterns",
       "status": "checked"
@@ -12353,6 +12348,11 @@
       "status": "checked"
     },
     {
+      "area": "chain_map",
+      "detail": "src/device_trezor/trezor/protob/messages-monero.proto: Monero",
+      "status": "checked"
+    },
+    {
       "area": "entropy",
       "detail": "random-number generation: 1075 code files read with 1516 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
       "status": "checked"
@@ -12406,15 +12406,6 @@
       ]
     },
     {
-      "area": "chain_map",
-      "status": "checked",
-      "count": 1,
-      "rows": 1,
-      "examples": [
-        "src/device_trezor/trezor/protob/messages-monero.proto: Monero"
-      ]
-    },
-    {
       "area": "dependencies",
       "status": "checked",
       "count": 3,
@@ -12443,6 +12434,15 @@
       "rows": 1,
       "examples": [
         "utils/python-rpc/framework/wallet.py: 2 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name)"
+      ]
+    },
+    {
+      "area": "chain_map",
+      "status": "checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "src/device_trezor/trezor/protob/messages-monero.proto: Monero"
       ]
     },
     {
@@ -13718,17 +13718,17 @@
   },
   "findings": [
     {
-      "id": "598ee770-39d3-48a9-963a-4bf7a35f9396",
-      "public_id": "QSI-2026-56798",
+      "id": "c39b4bf0-a4c6-4046-9ef3-10e9436c48dd",
+      "public_id": "QSI-2026-58658",
       "rule_id": "CHAINMAP-QV",
       "title": "Подпись транзакций для сетей (1) основана на подписях на эллиптических кривых",
       "description": "Определения сообщений кошелька охватывают сети: Monero. Эти сети авторизуют транзакции подписями Ed25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть.",
       "impact": "Когда появится CRQC, атакующий, увидевший открытый ключ аккаунта, сможет вычислить закрытый ключ и вывести средства; когда ключи раскрываются, зависит от сети (повторное использование адресов, модель аккаунтов).",
       "recommendation": "Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Сохраняйте криптогибкость слоя подписи по каждой сети (идентификаторы алгоритмов в сообщениях и хранилище, место под более длинные ключи и подписи) и отслеживайте постквантовые предложения сетей, чтобы добавить новую схему, когда сеть её активирует.",
       "retest": "Повторить, когда сеть активирует постквантовую схему подписи или кошелёк добавит её поддержку.",
-      "limitations": "Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты); схемы — документированные подписи аккаунтов сетей, а не анализ кода подписи кошелька. Постквантовое состояние каждой сети — прочтение QSI её выпусков и опубликованных планов на дату проверки; планы и сроки меняются.",
-      "method": "Определения сообщений (.proto) сопоставлены с таблицей схем подписи сетей QSI и с её проверкой постквантовых подписей аккаунтов в этих сетях.",
-      "repro": "Откройте файлы .proto, указанные в доказательствах.",
+      "limitations": "Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты) и каталогов кода по сетям (модуль на каждую сеть, например packages/coin-bitcoin или rust/apps/ethereum). Не учитываются копии стороннего кода в дереве, пакеты собственного узла сети или протокола и сети скопированного протокола аппаратного кошелька, которые собственный код кошелька не использует. Схемы — документированные подписи аккаунтов сетей, а не анализ кода подписи кошелька. Постквантовое состояние каждой сети — прочтение QSI её выпусков и опубликованных планов на дату проверки; планы и сроки меняются.",
+      "method": "Определения сообщений (.proto) и каталоги кода по сетям сопоставлены с таблицей схем подписи сетей QSI и с её проверкой постквантовых подписей аккаунтов в этих сетях.",
+      "repro": "Откройте файлы .proto и каталоги сетей, указанные в доказательствах.",
       "category": "blockchain",
       "classification": "pq_long_term_risk",
       "severity": "medium",
@@ -13738,8 +13738,8 @@
       "triage": null,
       "affected_asset": "chain-map",
       "data_source": "src/device_trezor/trezor/protob/messages-monero.proto",
-      "analyzer": "chain_map 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.649500+00:00",
+      "analyzer": "chain_map 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.852740+00:00",
       "risk_score": 56.8,
       "risk_breakdown": {
         "mosca": {
@@ -13828,8 +13828,8 @@
           "content": "package hw.trezor.messages.monero;",
           "content_sha256": "2a60fdbae9c4da472daabb0e85b95bb7592b561df57b5344c02f5d168a37c8d9",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.658814+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.861327+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/device_trezor/trezor/protob/messages-monero.proto#L2"
         }
       ],
@@ -13867,8 +13867,8 @@
       ]
     },
     {
-      "id": "2c4f94ad-938a-4aed-baac-6a997cdd9d16",
-      "public_id": "QSI-2026-56763",
+      "id": "4d911d15-0cae-4728-a0bb-ca36b3692b0b",
+      "public_id": "QSI-2026-58623",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/0xfffc0000.asc",
       "description": "Найден открытый ключ Ed25519 Ed25519 (строка 1).",
@@ -13887,8 +13887,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/0xfffc0000.asc#line 1",
       "data_source": "utils/gpg_keys/0xfffc0000.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.406905+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.638365+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -13977,8 +13977,8 @@
           "content": "OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519",
           "content_sha256": "6dbf836a10cb57142effcc3f89dd5e74340870bac059dd57e9f528bf344e8db8",
           "source_sha256": "cf0f659615191282004df56a94297b9a254df81c27011b57075d0f3fa74511f8",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.417041+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.648257+00:00",
           "url": null
         }
       ],
@@ -14016,8 +14016,8 @@
       ]
     },
     {
-      "id": "7ebc198b-e6fe-4d15-ba82-c493516e6953",
-      "public_id": "QSI-2026-56764",
+      "id": "30485833-1656-4e09-af5f-a04a45468461",
+      "public_id": "QSI-2026-58624",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/SNeedlewoods.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -14036,8 +14036,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/SNeedlewoods.asc#line 1",
       "data_source": "utils/gpg_keys/SNeedlewoods.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.414572+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.645781+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -14126,8 +14126,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "f64a657294239ee52bc570808d47bc43151111dc57375cca5fa9fe6166c4693a",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.423438+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.654633+00:00",
           "url": null
         },
         {
@@ -14137,8 +14137,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "f64a657294239ee52bc570808d47bc43151111dc57375cca5fa9fe6166c4693a",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.423446+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.654641+00:00",
           "url": null
         }
       ],
@@ -14176,8 +14176,8 @@
       ]
     },
     {
-      "id": "1dd0238d-b6a0-4ded-b70e-fe18e3304a8b",
-      "public_id": "QSI-2026-56765",
+      "id": "f89635a4-a7be-4230-b79f-5b65c7b57812",
+      "public_id": "QSI-2026-58625",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/anon.asc",
       "description": "Найден открытый ключ Ed25519 Ed25519 (строка 1).",
@@ -14196,8 +14196,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/anon.asc#line 1",
       "data_source": "utils/gpg_keys/anon.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.421820+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.653059+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -14286,8 +14286,8 @@
           "content": "OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519",
           "content_sha256": "6dbf836a10cb57142effcc3f89dd5e74340870bac059dd57e9f528bf344e8db8",
           "source_sha256": "1748c167e8a1d2e3fa986a75f7d3a9d946cdce0dc7203cd0652933820b99d094",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.430081+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.661130+00:00",
           "url": null
         }
       ],
@@ -14325,8 +14325,8 @@
       ]
     },
     {
-      "id": "8425ec18-959d-4754-9959-4e865ffe0d1d",
-      "public_id": "QSI-2026-56766",
+      "id": "34c3a129-3d51-448d-b4d9-b99592b94332",
+      "public_id": "QSI-2026-58626",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/anonimal.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -14345,8 +14345,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/anonimal.asc#line 1",
       "data_source": "utils/gpg_keys/anonimal.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.428489+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.659501+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -14435,8 +14435,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "1d4083c25bcabed6b48b0e438104804befbf5388e5abcc881caa06c3b60c395b",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.435781+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.667136+00:00",
           "url": null
         },
         {
@@ -14446,8 +14446,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "1d4083c25bcabed6b48b0e438104804befbf5388e5abcc881caa06c3b60c395b",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.435789+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.667144+00:00",
           "url": null
         }
       ],
@@ -14485,8 +14485,8 @@
       ]
     },
     {
-      "id": "3dad1304-e837-41bf-a4ad-ce418fa3ed4e",
-      "public_id": "QSI-2026-56767",
+      "id": "f540309a-9a7b-4394-8ca8-591f763edbe7",
+      "public_id": "QSI-2026-58627",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/binaryfate.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -14505,8 +14505,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/binaryfate.asc#line 1",
       "data_source": "utils/gpg_keys/binaryfate.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.434099+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.665448+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -14595,8 +14595,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "7dcb19c87d41a4399b4877054111f7dbfd30531545678bc2be218bd56903904c",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.442157+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.673264+00:00",
           "url": null
         },
         {
@@ -14606,8 +14606,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "7dcb19c87d41a4399b4877054111f7dbfd30531545678bc2be218bd56903904c",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.442165+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.673274+00:00",
           "url": null
         }
       ],
@@ -14645,8 +14645,8 @@
       ]
     },
     {
-      "id": "31f22193-1ff4-4d0c-b337-9687e2d7fbe1",
-      "public_id": "QSI-2026-56768",
+      "id": "10b86df0-1d8a-4b90-bdeb-7b91e30e5abe",
+      "public_id": "QSI-2026-58628",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/erciccione.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -14665,8 +14665,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/erciccione.asc#line 1",
       "data_source": "utils/gpg_keys/erciccione.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.440525+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.671566+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -14755,8 +14755,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "63340a7d5a92d9242e174309775bbcd50150303af1b7e8033741fe9fd14620bc",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.448029+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.679704+00:00",
           "url": null
         },
         {
@@ -14766,8 +14766,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "63340a7d5a92d9242e174309775bbcd50150303af1b7e8033741fe9fd14620bc",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.448037+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.679712+00:00",
           "url": null
         }
       ],
@@ -14805,8 +14805,8 @@
       ]
     },
     {
-      "id": "56e7c01f-2f6f-4e3a-ad4a-e4beb9a17dc3",
-      "public_id": "QSI-2026-56769",
+      "id": "28461ffb-702f-4d14-9716-be478f8a42fd",
+      "public_id": "QSI-2026-58629",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/fluffypony.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -14825,8 +14825,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/fluffypony.asc#line 1",
       "data_source": "utils/gpg_keys/fluffypony.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.446495+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.678140+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -14915,8 +14915,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "ff561ba4b4cea730645e1717836bba1445c1e022cb2dba9f3932e44554bf16a1",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.453989+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.685824+00:00",
           "url": null
         },
         {
@@ -14926,8 +14926,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "ff561ba4b4cea730645e1717836bba1445c1e022cb2dba9f3932e44554bf16a1",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.453998+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.685833+00:00",
           "url": null
         }
       ],
@@ -14965,8 +14965,8 @@
       ]
     },
     {
-      "id": "85a3a7c1-ba71-4c67-a58a-9c21c3dda31c",
-      "public_id": "QSI-2026-56770",
+      "id": "736f810d-26ef-40f0-a5e3-ca17820a2433",
+      "public_id": "QSI-2026-58630",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/guzzi.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -14985,8 +14985,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/guzzi.asc#line 1",
       "data_source": "utils/gpg_keys/guzzi.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.452463+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.684233+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -15075,8 +15075,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "5e7185b1fede4edc96922d807c640e905169f3bf2e4d251033faa9bf641c5e15",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.460214+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.692515+00:00",
           "url": null
         },
         {
@@ -15086,8 +15086,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "5e7185b1fede4edc96922d807c640e905169f3bf2e4d251033faa9bf641c5e15",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.460222+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.692524+00:00",
           "url": null
         }
       ],
@@ -15125,8 +15125,8 @@
       ]
     },
     {
-      "id": "16177be9-48dc-4344-b1c1-6a167fadc695",
-      "public_id": "QSI-2026-56771",
+      "id": "8de9ef7b-12e7-4b64-9f00-9ade5e465de4",
+      "public_id": "QSI-2026-58631",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ DSA (DSA) в utils/gpg_keys/hyc.asc",
       "description": "Найден открытый ключ DSA DSA (строка 1).",
@@ -15145,8 +15145,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/hyc.asc#line 1",
       "data_source": "utils/gpg_keys/hyc.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.458743+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.690860+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -15235,8 +15235,8 @@
           "content": "OpenPGP primary key: algorithm ID 17 (DSA) DSA",
           "content_sha256": "bd67fbaa9c5614b7ea4a953e4684b6fbf2eb0fb2f91da8ce058871948c9eaa65",
           "source_sha256": "d1151bc1339aeb0f6394a4b19006002d53f77b28e2458955a0bb7e1e9ae9259a",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.465863+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.698227+00:00",
           "url": null
         }
       ],
@@ -15274,8 +15274,8 @@
       ]
     },
     {
-      "id": "5adb117e-2377-429f-a86a-21123030e14b",
-      "public_id": "QSI-2026-56772",
+      "id": "cd62ac1b-1623-4f54-ba71-8a16d42e2a16",
+      "public_id": "QSI-2026-58632",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ ElGamal (ElGamal) в utils/gpg_keys/hyc.asc",
       "description": "Найден открытый ключ ElGamal ElGamal (строка 1).",
@@ -15294,8 +15294,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/hyc.asc#line 1",
       "data_source": "utils/gpg_keys/hyc.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.464484+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.696778+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -15384,8 +15384,8 @@
           "content": "OpenPGP subkey: algorithm ID 16 (ElGamal) ElGamal",
           "content_sha256": "657c53dc46662a421c9c6854bba4bdc6e4b6c3a3b3c47a63a1f23f751fbb45d8",
           "source_sha256": "d1151bc1339aeb0f6394a4b19006002d53f77b28e2458955a0bb7e1e9ae9259a",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.472763+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.703891+00:00",
           "url": null
         },
         {
@@ -15395,8 +15395,8 @@
           "content": "OpenPGP subkey: algorithm ID 16 (ElGamal) ElGamal",
           "content_sha256": "657c53dc46662a421c9c6854bba4bdc6e4b6c3a3b3c47a63a1f23f751fbb45d8",
           "source_sha256": "d1151bc1339aeb0f6394a4b19006002d53f77b28e2458955a0bb7e1e9ae9259a",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.472772+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.703899+00:00",
           "url": null
         }
       ],
@@ -15434,8 +15434,8 @@
       ]
     },
     {
-      "id": "15611f4a-8371-4c4a-895e-493cb0ecbada",
-      "public_id": "QSI-2026-56773",
+      "id": "c8c008b2-e43e-48e1-81a5-c0a124cd616c",
+      "public_id": "QSI-2026-58633",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/iDunk.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -15454,8 +15454,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/iDunk.asc#line 1",
       "data_source": "utils/gpg_keys/iDunk.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.470723+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.702250+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -15544,8 +15544,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "0c7e4136dc46b8e90d72619eb27fd8912985d9392f37bc8a21525b589be81389",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.479016+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.711119+00:00",
           "url": null
         },
         {
@@ -15555,8 +15555,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "0c7e4136dc46b8e90d72619eb27fd8912985d9392f37bc8a21525b589be81389",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.479024+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.711128+00:00",
           "url": null
         }
       ],
@@ -15594,8 +15594,8 @@
       ]
     },
     {
-      "id": "c1b62555-5107-47eb-9c43-90d08d32740e",
-      "public_id": "QSI-2026-56774",
+      "id": "7b88fb7d-89bd-487d-9cfd-dbf911550db7",
+      "public_id": "QSI-2026-58634",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/jaquee.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -15614,8 +15614,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/jaquee.asc#line 1",
       "data_source": "utils/gpg_keys/jaquee.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.477079+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.709139+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -15704,8 +15704,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "7f96c9508d8683f76d584e635701ea4d2189eadcb6858229c3ac7eb5422c9708",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.485742+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.718194+00:00",
           "url": null
         },
         {
@@ -15715,8 +15715,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "7f96c9508d8683f76d584e635701ea4d2189eadcb6858229c3ac7eb5422c9708",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.485750+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.718202+00:00",
           "url": null
         }
       ],
@@ -15754,8 +15754,8 @@
       ]
     },
     {
-      "id": "37c6504d-a11d-4bd6-8b5d-e3e83c5d9174",
-      "public_id": "QSI-2026-56775",
+      "id": "b0863eaf-8c6f-4632-a514-714bf377ca3e",
+      "public_id": "QSI-2026-58635",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (3072-bit) в utils/gpg_keys/jeffro256.asc",
       "description": "Найден открытый ключ RSA 3072-bit (строка 1).",
@@ -15774,8 +15774,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/jeffro256.asc#line 1",
       "data_source": "utils/gpg_keys/jeffro256.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.483856+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.716576+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -15864,8 +15864,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 3072-bit",
           "content_sha256": "315636b2f7e00661811d8d8feee53223db00c9277ae1194dcaf9d4fb25bf6194",
           "source_sha256": "9c612a7fc887d2c126414da34b0db7d4f7432a0c9b1daf8fa6fb0840bfb02e90",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.491984+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.723868+00:00",
           "url": null
         },
         {
@@ -15875,8 +15875,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 3072-bit",
           "content_sha256": "6ccbdce52e43463e8b282489a66bb4553923cec099cc342f213f584e97c81df4",
           "source_sha256": "9c612a7fc887d2c126414da34b0db7d4f7432a0c9b1daf8fa6fb0840bfb02e90",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.491992+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.723876+00:00",
           "url": null
         }
       ],
@@ -15914,8 +15914,8 @@
       ]
     },
     {
-      "id": "b5546768-1fbf-4a35-8f07-03b34aef4918",
-      "public_id": "QSI-2026-56776",
+      "id": "15532888-2bf4-498e-9179-6ab09f602917",
+      "public_id": "QSI-2026-58636",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/jpk68.asc",
       "description": "Найден открытый ключ Ed25519 Ed25519 (строка 1).",
@@ -15934,8 +15934,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/jpk68.asc#line 1",
       "data_source": "utils/gpg_keys/jpk68.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.490422+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.722419+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -16024,8 +16024,8 @@
           "content": "OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519",
           "content_sha256": "6dbf836a10cb57142effcc3f89dd5e74340870bac059dd57e9f528bf344e8db8",
           "source_sha256": "2effc04e539496fe74678e7b99079bd586c68a3e0d96556318cbe1fe80008e23",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.497820+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.729252+00:00",
           "url": null
         }
       ],
@@ -16063,8 +16063,8 @@
       ]
     },
     {
-      "id": "f1cb98d4-5e0a-4653-b182-8cbf820bd346",
-      "public_id": "QSI-2026-56777",
+      "id": "e6412e76-6e0c-4499-ab9a-cd18dabe471b",
+      "public_id": "QSI-2026-58637",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/kenshi84.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -16083,8 +16083,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/kenshi84.asc#line 1",
       "data_source": "utils/gpg_keys/kenshi84.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.496290+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.727820+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -16173,8 +16173,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "a4f5dc1e36048090e411bd89f381de7673955a26230cb5459e4ae2b93b97aee5",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.503616+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.734485+00:00",
           "url": null
         },
         {
@@ -16184,8 +16184,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "a4f5dc1e36048090e411bd89f381de7673955a26230cb5459e4ae2b93b97aee5",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.503625+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.734493+00:00",
           "url": null
         }
       ],
@@ -16223,8 +16223,8 @@
       ]
     },
     {
-      "id": "7f4e5ac8-ed9c-46dc-ad3c-01552a8b842f",
-      "public_id": "QSI-2026-56778",
+      "id": "140a3e9b-ec6c-4859-a1cd-172a5939453c",
+      "public_id": "QSI-2026-58638",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/luigi1111.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -16243,8 +16243,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/luigi1111.asc#line 1",
       "data_source": "utils/gpg_keys/luigi1111.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.501987+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.733015+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -16333,8 +16333,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "a46965379e6edd1ecf4f2b804e3a96e9824512b5ca8e9351ee4a1d640d02ab51",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.509957+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.740751+00:00",
           "url": null
         },
         {
@@ -16344,8 +16344,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "a46965379e6edd1ecf4f2b804e3a96e9824512b5ca8e9351ee4a1d640d02ab51",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.509965+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.740759+00:00",
           "url": null
         }
       ],
@@ -16383,8 +16383,8 @@
       ]
     },
     {
-      "id": "7b3bbc66-b25c-4385-a3b7-6579873fa622",
-      "public_id": "QSI-2026-56779",
+      "id": "f988c630-cb6a-46a3-9d72-d5eb1034a45b",
+      "public_id": "QSI-2026-58639",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/mikezackles.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -16403,8 +16403,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/mikezackles.asc#line 1",
       "data_source": "utils/gpg_keys/mikezackles.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.508257+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.739126+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -16493,8 +16493,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "f2cc7b7ca83853d7eeea718dac378da11f4dd6476e33da51c3d0975e790463ae",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.516309+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.746384+00:00",
           "url": null
         },
         {
@@ -16504,8 +16504,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "f2cc7b7ca83853d7eeea718dac378da11f4dd6476e33da51c3d0975e790463ae",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.516317+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.746392+00:00",
           "url": null
         }
       ],
@@ -16543,8 +16543,8 @@
       ]
     },
     {
-      "id": "afc4cf85-6938-401e-8458-b1a13d4512b5",
-      "public_id": "QSI-2026-56780",
+      "id": "50018b20-671f-4873-970d-fa1bcb6f659c",
+      "public_id": "QSI-2026-58640",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/mishi_choudhary.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -16563,8 +16563,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/mishi_choudhary.asc#line 1",
       "data_source": "utils/gpg_keys/mishi_choudhary.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.514554+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.744833+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -16653,8 +16653,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "de80449d2ab16e76960a5f290745bba85d05f068f3878cb69c8578f5e7602fae",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.522114+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.752196+00:00",
           "url": null
         },
         {
@@ -16664,8 +16664,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "de80449d2ab16e76960a5f290745bba85d05f068f3878cb69c8578f5e7602fae",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.522122+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.752205+00:00",
           "url": null
         }
       ],
@@ -16703,8 +16703,8 @@
       ]
     },
     {
-      "id": "07ee3a64-14bd-4830-ad40-51281e6c45b0",
-      "public_id": "QSI-2026-56781",
+      "id": "f9e6ff81-b428-48dc-8764-793f4bd3c005",
+      "public_id": "QSI-2026-58641",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/mishi_choudhary.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -16723,8 +16723,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/mishi_choudhary.asc#line 1",
       "data_source": "utils/gpg_keys/mishi_choudhary.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.520503+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.750367+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -16813,8 +16813,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "de80449d2ab16e76960a5f290745bba85d05f068f3878cb69c8578f5e7602fae",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.528119+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.757980+00:00",
           "url": null
         }
       ],
@@ -16852,8 +16852,8 @@
       ]
     },
     {
-      "id": "610790b2-dc25-4096-9443-d41ca1491288",
-      "public_id": "QSI-2026-56782",
+      "id": "b1c18e85-ea53-446b-a792-0d12f6f984de",
+      "public_id": "QSI-2026-58642",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/mj-xmr.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -16872,8 +16872,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/mj-xmr.asc#line 1",
       "data_source": "utils/gpg_keys/mj-xmr.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.526801+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.756617+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -16962,8 +16962,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "ba9b8b9caada3d98be552dda5486ee11c515a3bb9d46252f660172908e167304",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.533548+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.763444+00:00",
           "url": null
         },
         {
@@ -16973,8 +16973,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "ba9b8b9caada3d98be552dda5486ee11c515a3bb9d46252f660172908e167304",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.533557+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.763452+00:00",
           "url": null
         }
       ],
@@ -17012,8 +17012,8 @@
       ]
     },
     {
-      "id": "cfa1f73a-42de-46ae-9d4d-aa29b976e2aa",
-      "public_id": "QSI-2026-56783",
+      "id": "8279fc1c-195a-46f1-83a9-ad5c0b0e4537",
+      "public_id": "QSI-2026-58643",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/moneromooo.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -17032,8 +17032,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/moneromooo.asc#line 1",
       "data_source": "utils/gpg_keys/moneromooo.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.532145+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.761849+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -17122,8 +17122,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "5d5b400087cd41084ab415a498e8d8282796469a0cf5144774b7aaacd1e498f8",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.539286+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.769000+00:00",
           "url": null
         },
         {
@@ -17133,8 +17133,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "5d5b400087cd41084ab415a498e8d8282796469a0cf5144774b7aaacd1e498f8",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.539294+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.769009+00:00",
           "url": null
         }
       ],
@@ -17172,8 +17172,8 @@
       ]
     },
     {
-      "id": "5cf43c3b-e627-4db2-b135-3075a5b850e4",
-      "public_id": "QSI-2026-56784",
+      "id": "c4d09127-2b60-4dfc-adfb-9c2a91ad9da0",
+      "public_id": "QSI-2026-58644",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/nanoakron.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -17192,8 +17192,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/nanoakron.asc#line 1",
       "data_source": "utils/gpg_keys/nanoakron.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.537672+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.767449+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -17282,8 +17282,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "000a70d4a80164bc2ed8fd041b10ccbbfb65e3d46835ab24539b9b4c9a0b3d5a",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.545331+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.774997+00:00",
           "url": null
         },
         {
@@ -17293,8 +17293,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "000a70d4a80164bc2ed8fd041b10ccbbfb65e3d46835ab24539b9b4c9a0b3d5a",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.545340+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.775006+00:00",
           "url": null
         }
       ],
@@ -17332,8 +17332,8 @@
       ]
     },
     {
-      "id": "8eb4b23c-048f-409b-a2d5-5670b38c1e70",
-      "public_id": "QSI-2026-56785",
+      "id": "62d02228-40a0-4dd4-ae22-05b0d333a5c5",
+      "public_id": "QSI-2026-58645",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/oranjuice.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -17352,8 +17352,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/oranjuice.asc#line 1",
       "data_source": "utils/gpg_keys/oranjuice.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.543846+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.773325+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -17442,8 +17442,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "4dda309f25e7ebe0662545b48b45dc0697625f39dcc37fc18d18b94084ffbb90",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.573210+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.780644+00:00",
           "url": null
         },
         {
@@ -17453,8 +17453,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "4dda309f25e7ebe0662545b48b45dc0697625f39dcc37fc18d18b94084ffbb90",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.573219+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.780652+00:00",
           "url": null
         }
       ],
@@ -17492,8 +17492,8 @@
       ]
     },
     {
-      "id": "a8492e3e-412d-4066-8438-af61f48b989c",
-      "public_id": "QSI-2026-56786",
+      "id": "0f46a720-9a19-4b06-9f6a-98797c0e3158",
+      "public_id": "QSI-2026-58646",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/rbrunner7.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -17512,8 +17512,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/rbrunner7.asc#line 1",
       "data_source": "utils/gpg_keys/rbrunner7.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.570408+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.779053+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -17602,8 +17602,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "ad8af90e8787eae9da7479005d1faf509af206c4c91fb33f14d5ba90404ee035",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.581650+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.786731+00:00",
           "url": null
         },
         {
@@ -17613,8 +17613,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "ad8af90e8787eae9da7479005d1faf509af206c4c91fb33f14d5ba90404ee035",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.581658+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.786739+00:00",
           "url": null
         }
       ],
@@ -17652,8 +17652,8 @@
       ]
     },
     {
-      "id": "376169ba-a57d-4b78-b8f7-98c90745b811",
-      "public_id": "QSI-2026-56787",
+      "id": "9738d686-c44a-4afb-9cc1-6a62e6320e1e",
+      "public_id": "QSI-2026-58647",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/sarang.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -17672,8 +17672,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/sarang.asc#line 1",
       "data_source": "utils/gpg_keys/sarang.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.579668+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.785097+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -17762,8 +17762,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "90c167b43bee53547544875213278763ac8f5863d33bdbdc17794157ea574966",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.587636+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.792403+00:00",
           "url": null
         },
         {
@@ -17773,8 +17773,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "90c167b43bee53547544875213278763ac8f5863d33bdbdc17794157ea574966",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.587645+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.792411+00:00",
           "url": null
         }
       ],
@@ -17812,8 +17812,8 @@
       ]
     },
     {
-      "id": "fcb175d7-16fc-467e-85f9-2f1b74959ec1",
-      "public_id": "QSI-2026-56788",
+      "id": "f98d1d14-3270-48bf-a76f-9c234834f66a",
+      "public_id": "QSI-2026-58648",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/selsta.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -17832,8 +17832,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/selsta.asc#line 1",
       "data_source": "utils/gpg_keys/selsta.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.585792+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.790887+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -17922,8 +17922,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "21ec5b18eeb3e647f92338231bfb2cb9f5f9202f30226189541993078c721d80",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.593531+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.798002+00:00",
           "url": null
         },
         {
@@ -17933,8 +17933,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "21ec5b18eeb3e647f92338231bfb2cb9f5f9202f30226189541993078c721d80",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.593540+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.798010+00:00",
           "url": null
         }
       ],
@@ -17972,8 +17972,8 @@
       ]
     },
     {
-      "id": "dc1b0c15-87c8-4047-969c-928bf402c1fb",
-      "public_id": "QSI-2026-56789",
+      "id": "6de74d3b-a8e7-42af-a42e-38afc77dd646",
+      "public_id": "QSI-2026-58649",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/snipa.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -17992,8 +17992,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/snipa.asc#line 1",
       "data_source": "utils/gpg_keys/snipa.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.591785+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.796387+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -18082,8 +18082,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "15e9bbc7d0ed6160dd0725048397cc69b4c1d2c53f453f551393806447032937",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.599803+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.803915+00:00",
           "url": null
         },
         {
@@ -18093,8 +18093,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "15e9bbc7d0ed6160dd0725048397cc69b4c1d2c53f453f551393806447032937",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.599811+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.803924+00:00",
           "url": null
         }
       ],
@@ -18132,8 +18132,8 @@
       ]
     },
     {
-      "id": "d02772fa-0719-4962-9533-301956986517",
-      "public_id": "QSI-2026-56790",
+      "id": "534f89b4-8062-4baa-ad11-de91e12a31b3",
+      "public_id": "QSI-2026-58650",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/stoffu.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -18152,8 +18152,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/stoffu.asc#line 1",
       "data_source": "utils/gpg_keys/stoffu.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.597921+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.802440+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -18242,8 +18242,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "d4e8f3714c1f86a24cb5427690e73fddb18b911b838bc4bded3b3ebdd0aae849",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.605990+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.809956+00:00",
           "url": null
         },
         {
@@ -18253,8 +18253,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "d4e8f3714c1f86a24cb5427690e73fddb18b911b838bc4bded3b3ebdd0aae849",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.605999+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.809965+00:00",
           "url": null
         }
       ],
@@ -18292,8 +18292,8 @@
       ]
     },
     {
-      "id": "bf9db40f-129c-4022-8e0a-df854df43b0c",
-      "public_id": "QSI-2026-56791",
+      "id": "43014462-92f1-4cd0-a3cc-a276a40b0dbf",
+      "public_id": "QSI-2026-58651",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/tewinget.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -18312,8 +18312,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/tewinget.asc#line 1",
       "data_source": "utils/gpg_keys/tewinget.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.604247+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.808210+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -18402,8 +18402,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "a009d80195976ef3618e83e6a18c8d4a5c1e013c3a4445855e8564e29b106b6d",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.611808+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.815676+00:00",
           "url": null
         }
       ],
@@ -18441,8 +18441,8 @@
       ]
     },
     {
-      "id": "76e9efa4-ca43-4c03-973e-f2bf36da3565",
-      "public_id": "QSI-2026-56792",
+      "id": "f0d538a3-0e32-4ebc-bc60-231a26105992",
+      "public_id": "QSI-2026-58652",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/thecharlatan.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -18461,8 +18461,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/thecharlatan.asc#line 1",
       "data_source": "utils/gpg_keys/thecharlatan.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.610313+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.814276+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -18551,8 +18551,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "c229c79d3677332d6eb406d406e2c7daef67fcad6439bb8224c4e3b3ccfef1e0",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.619472+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.821417+00:00",
           "url": null
         },
         {
@@ -18562,8 +18562,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "c229c79d3677332d6eb406d406e2c7daef67fcad6439bb8224c4e3b3ccfef1e0",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.619480+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.821426+00:00",
           "url": null
         },
         {
@@ -18573,8 +18573,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "c229c79d3677332d6eb406d406e2c7daef67fcad6439bb8224c4e3b3ccfef1e0",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.619485+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.821431+00:00",
           "url": null
         },
         {
@@ -18584,8 +18584,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "c229c79d3677332d6eb406d406e2c7daef67fcad6439bb8224c4e3b3ccfef1e0",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.619490+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.821436+00:00",
           "url": null
         }
       ],
@@ -18623,8 +18623,8 @@
       ]
     },
     {
-      "id": "06056278-3845-456d-97d7-22b9d505c45c",
-      "public_id": "QSI-2026-56793",
+      "id": "49d83703-a561-48a5-b3c1-abca6be83ec7",
+      "public_id": "QSI-2026-58653",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/tobtoht.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -18643,8 +18643,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/tobtoht.asc#line 1",
       "data_source": "utils/gpg_keys/tobtoht.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.617571+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.819857+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -18733,8 +18733,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "724810ee65b892a4706d51c3f279d2f67727256f18150c0456590171caedd189",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.626282+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.828596+00:00",
           "url": null
         },
         {
@@ -18744,8 +18744,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "724810ee65b892a4706d51c3f279d2f67727256f18150c0456590171caedd189",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.626290+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.828604+00:00",
           "url": null
         }
       ],
@@ -18783,8 +18783,8 @@
       ]
     },
     {
-      "id": "cb4d9573-006f-42f3-bf5a-e8872de1f2a4",
-      "public_id": "QSI-2026-56794",
+      "id": "f5ef7c69-a104-4e73-bf1e-57a75c112f51",
+      "public_id": "QSI-2026-58654",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/tomerkon.asc",
       "description": "Найден открытый ключ RSA 2048-bit (строка 1).",
@@ -18803,8 +18803,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/tomerkon.asc#line 1",
       "data_source": "utils/gpg_keys/tomerkon.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.624629+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.826950+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -18893,8 +18893,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "99f8a76d7955bc1cad612c6fe14ee442ba2c3ba5655096eda02d83c54d97d810",
           "source_sha256": "bc889610f94fd022dfae94feed3df356f4b3c24952f95fe335e10ab254b8b60c",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.632491+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.834862+00:00",
           "url": null
         },
         {
@@ -18904,8 +18904,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit",
           "content_sha256": "a744425426415d58dbeef862a6f1d8bcf6b00820639c8784270363d0b6330969",
           "source_sha256": "bc889610f94fd022dfae94feed3df356f4b3c24952f95fe335e10ab254b8b60c",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.632500+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.834870+00:00",
           "url": null
         }
       ],
@@ -18943,8 +18943,8 @@
       ]
     },
     {
-      "id": "55537fee-7222-4915-8d8a-e67f56bbb28d",
-      "public_id": "QSI-2026-56795",
+      "id": "457284b5-6f99-495f-9954-776b9362d6b9",
+      "public_id": "QSI-2026-58655",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/warptangent.asc",
       "description": "Найден открытый ключ RSA 4096-bit (строка 1).",
@@ -18963,8 +18963,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/warptangent.asc#line 1",
       "data_source": "utils/gpg_keys/warptangent.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.630757+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.833161+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -19053,8 +19053,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "18fb5f0b9bd19412cb5c0404d29bd26dc62ba6e0ff99543463ebc0757b50ef09",
           "source_sha256": "c24c127a643a6c13bb331d5b22f786ffc662c61aacdf877aa9c2e526071c7880",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.638262+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.842248+00:00",
           "url": null
         },
         {
@@ -19064,8 +19064,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit",
           "content_sha256": "484f2172c4dd53b29fd23e321304b308266950550fb37c83431470e8045649f0",
           "source_sha256": "c24c127a643a6c13bb331d5b22f786ffc662c61aacdf877aa9c2e526071c7880",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.638271+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.842256+00:00",
           "url": null
         }
       ],
@@ -19103,8 +19103,8 @@
       ]
     },
     {
-      "id": "f66264bb-6bef-46e2-b2d2-861efbdf8811",
-      "public_id": "QSI-2026-56796",
+      "id": "5339ae75-fc66-4066-b499-b867818d804f",
+      "public_id": "QSI-2026-58656",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Квантово-уязвимый ключ RSA (3072-bit) в utils/gpg_keys/xiphon.asc",
       "description": "Найден открытый ключ RSA 3072-bit (строка 1).",
@@ -19123,8 +19123,8 @@
       "triage": null,
       "affected_asset": "file:utils/gpg_keys/xiphon.asc#line 1",
       "data_source": "utils/gpg_keys/xiphon.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.636709+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.840385+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -19213,8 +19213,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 3072-bit",
           "content_sha256": "315636b2f7e00661811d8d8feee53223db00c9277ae1194dcaf9d4fb25bf6194",
           "source_sha256": "a6fa139506005fee0b470e8077abf26b284f7aba309af004f25213a4e2b7a874",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.644916+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.848327+00:00",
           "url": null
         },
         {
@@ -19224,8 +19224,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 3072-bit",
           "content_sha256": "6ccbdce52e43463e8b282489a66bb4553923cec099cc342f213f584e97c81df4",
           "source_sha256": "a6fa139506005fee0b470e8077abf26b284f7aba309af004f25213a4e2b7a874",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.644924+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.848336+00:00",
           "url": null
         }
       ],
@@ -19263,8 +19263,8 @@
       ]
     },
     {
-      "id": "f47b0172-1e22-4e9d-b794-1bbc7b06243b",
-      "public_id": "QSI-2026-56759",
+      "id": "9a37f628-c284-43c7-82f7-6cb034615f1d",
+      "public_id": "QSI-2026-58619",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый RSA: обмен ключами в канале (TLS, Noise, рукопожатия) (1 файл(ов))",
       "description": "2 упоминаний RSA в 1 файл(ах), например contrib/epee/src/net_ssl.cpp:101. Роль по путям, именам функций и соседнему коду: обмен ключами в канале (TLS, Noise, рукопожатия). Трафик под этим обменом ключами можно записать сейчас и расшифровать позже; гибридный обмен сохраняет классические гарантии и добавляет постквантовые.",
@@ -19283,8 +19283,8 @@
       "triage": null,
       "affected_asset": "source-code:RSA:channel",
       "data_source": "contrib/epee/src/net_ssl.cpp",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.365514+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.597122+00:00",
       "risk_score": 35.6,
       "risk_breakdown": {
         "mosca": {
@@ -19380,8 +19380,8 @@
           "content": "  100 | #if OPENSSL_VERSION_NUMBER >= 0x30000000L\n  101 |     return openssl_pkey{EVP_RSA_gen(rsa_bits)};\n  102 | #else",
           "content_sha256": "4d50f6f14bec76d20f7716ad36b7f871e90002972fe847d7dc6d3ffc1bf8cd4e",
           "source_sha256": "1aa680f5e00a9f7882217858dd4028c53bf5aa23ff9099a89a9b771f8997c884",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.377269+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.609793+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/contrib/epee/src/net_ssl.cpp#L101"
         },
         {
@@ -19391,8 +19391,8 @@
           "content": "  124 | \n  125 |     if (RSA_generate_key_ex(rsa.get(), rsa_bits, exponent.get(), nullptr) != 1)\n  126 |     {",
           "content_sha256": "d08840d9938697f2919cf1a59a44c2f16d1d4224019364b4de8bc3521b725285",
           "source_sha256": "1aa680f5e00a9f7882217858dd4028c53bf5aa23ff9099a89a9b771f8997c884",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.377278+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.609803+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/contrib/epee/src/net_ssl.cpp#L125"
         }
       ],
@@ -19430,8 +19430,8 @@
       ]
     },
     {
-      "id": "f6e12eeb-8c36-448a-b78f-5f59061ee419",
-      "public_id": "QSI-2026-56760",
+      "id": "f221f619-4bad-4832-8297-5e29d2885b3a",
+      "public_id": "QSI-2026-58620",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый Ed25519: роль не определена (26 файл(ов))",
       "description": "216 упоминаний Ed25519 в 26 файл(ах), например src/crypto/crypto_ops_builder/crypto_sign.h:10. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
@@ -19450,8 +19450,8 @@
       "triage": null,
       "affected_asset": "source-code:Ed25519:general",
       "data_source": "src/crypto/crypto_ops_builder/crypto_sign.h",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.373859+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.604964+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -19547,8 +19547,8 @@
           "content": "    9 | extern int crypto_sign_open(unsigned char *,unsigned long long *,const unsigned char *,unsigned long long,const unsigned char *);\n   10 | extern int crypto_sign_keypair(unsigned char *,unsigned char *);\n   11 | extern int crypto_sign_publickey(unsigned char *pk, unsigned char *sk, unsigned char *seed);",
           "content_sha256": "1633a67376543975d71960dfc141c8df6517fb680e0f0bafa39f3e8693ce6069",
           "source_sha256": "37bae804bf4516a7150f53b9ce93cc8afeea6ea0f7844e8cf1a8afe9bfcdd928",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.390567+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.622676+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/crypto_sign.h#L10"
         },
         {
@@ -19558,8 +19558,8 @@
           "content": "   31 | #include \"sodium/crypto_sign.h\"\n   32 | #include \"sodium/crypto_sign_ed25519.h\"\n   33 | #include \"sodium/crypto_stream.h\"",
           "content_sha256": "e44ffcfd2c36c50a32623005fa4fc3a6955d56c815105774ac58780b1b801d0f",
           "source_sha256": "010e58c066e38efea63848b024903cfdc5f659a8495bdc7f1c3f4a45f366dcb9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.390576+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.622686+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/include/sodium.h#L32"
         },
         {
@@ -19569,8 +19569,8 @@
           "content": "   15 | \n   16 | #define fe_frombytes crypto_sign_ed25519_ref10_fe_frombytes\n   17 | #define fe_tobytes crypto_sign_ed25519_ref10_fe_tobytes",
           "content_sha256": "26e7de53d9330d8b3068a57428b7da468d90ac67b75998f60c1d25d69e5154da",
           "source_sha256": "37c8cf172c190b37134e6c9f9bf61f12c790126ecedc2abd6ecddffa71a4fd92",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.390581+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.622691+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/ref10/fe.h#L16"
         },
         {
@@ -19580,8 +19580,8 @@
           "content": "   16 | #define fe_frombytes crypto_sign_ed25519_ref10_fe_frombytes\n   17 | #define fe_tobytes crypto_sign_ed25519_ref10_fe_tobytes\n   18 | #define fe_copy crypto_sign_ed25519_ref10_fe_copy",
           "content_sha256": "e2521389a4c14017b8d251557d9c4325fd1f59abbad5eee70a7a76b12561c72e",
           "source_sha256": "37c8cf172c190b37134e6c9f9bf61f12c790126ecedc2abd6ecddffa71a4fd92",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.390587+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.622695+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/ref10/fe.h#L17"
         },
         {
@@ -19591,8 +19591,8 @@
           "content": "   17 | #define fe_tobytes crypto_sign_ed25519_ref10_fe_tobytes\n   18 | #define fe_copy crypto_sign_ed25519_ref10_fe_copy\n   19 | #define fe_isnonzero crypto_sign_ed25519_ref10_fe_isnonzero",
           "content_sha256": "733e3482bd5a00a26b31eb182a2ca7e88b08401bd9904efd6b47f8e78667eec1",
           "source_sha256": "37c8cf172c190b37134e6c9f9bf61f12c790126ecedc2abd6ecddffa71a4fd92",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.390592+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.622700+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/ref10/fe.h#L18"
         },
         {
@@ -19602,8 +19602,8 @@
           "content": "   52 | \n   53 | #define ge_frombytes_negate_vartime crypto_sign_ed25519_ref10_ge_frombytes_negate_vartime\n   54 | #define ge_tobytes crypto_sign_ed25519_ref10_ge_tobytes",
           "content_sha256": "5001b81c74571e1c2143968e03d70d03dcf7f8ba4aa35f6453e472df3f3b8f2b",
           "source_sha256": "827267cd894408c3e10443a51c257ce5dfc93ad032eff178a101d12cc9d1ace7",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.390597+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.622705+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/ref10/ge.h#L53"
         },
         {
@@ -19613,8 +19613,8 @@
           "content": "   53 | #define ge_frombytes_negate_vartime crypto_sign_ed25519_ref10_ge_frombytes_negate_vartime\n   54 | #define ge_tobytes crypto_sign_ed25519_ref10_ge_tobytes\n   55 | #define ge_p3_tobytes crypto_sign_ed25519_ref10_ge_p3_tobytes",
           "content_sha256": "188164fafff5c4f7e64ba66cd53d4e6a53dde94c6c6e6dcf04d6de0101751d9b",
           "source_sha256": "827267cd894408c3e10443a51c257ce5dfc93ad032eff178a101d12cc9d1ace7",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.390602+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.622709+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/ref10/ge.h#L54"
         },
         {
@@ -19624,8 +19624,8 @@
           "content": "   54 | #define ge_tobytes crypto_sign_ed25519_ref10_ge_tobytes\n   55 | #define ge_p3_tobytes crypto_sign_ed25519_ref10_ge_p3_tobytes\n   56 | ",
           "content_sha256": "26704210ca2625df2efe6f7b4ab9fce20c3d458197e8caf7d534251b5a158605",
           "source_sha256": "827267cd894408c3e10443a51c257ce5dfc93ad032eff178a101d12cc9d1ace7",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.390607+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.622714+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/ref10/ge.h#L55"
         },
         {
@@ -19635,8 +19635,8 @@
           "content": "    6 | \n    7 | int crypto_sign_keypair(unsigned char *pk,unsigned char *sk)\n    8 | {",
           "content_sha256": "7463cfd8d788a4394462333e573eb707e802d719f8151ef9326694b265e43610",
           "source_sha256": "a2fdd7099b1a4aaa2deee29991b032b1d5dc9744dc87152b1a76d3783b5e602d",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.390612+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.622719+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/ref10/keypair.c#L7"
         },
         {
@@ -19646,8 +19646,8 @@
           "content": "    8 | \n    9 | #define sc_reduce crypto_sign_ed25519_ref10_sc_reduce\n   10 | #define sc_muladd crypto_sign_ed25519_ref10_sc_muladd",
           "content_sha256": "665a37c7fc295c104e36f946601f5ebf7f1e0cd013404f2d84301d12ed52f43b",
           "source_sha256": "8ca4cb1ddc03571b62d668853f652b6116a8a93c439e32a529924bc0acc16c9d",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.390617+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.622723+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/ref10/sc.h#L9"
         }
       ],
@@ -19685,8 +19685,8 @@
       ]
     },
     {
-      "id": "eed0934a-ecb3-4802-b964-6c179a5f5ff2",
-      "public_id": "QSI-2026-56761",
+      "id": "d5d504ea-9706-4b95-a866-db6ad0775fde",
+      "public_id": "QSI-2026-58621",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый X25519: роль не определена (2 файл(ов))",
       "description": "2 упоминаний X25519 в 2 файл(ах), например src/crypto/crypto_ops_builder/include/sodium.h:25. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
@@ -19705,8 +19705,8 @@
       "triage": null,
       "affected_asset": "source-code:X25519:general",
       "data_source": "src/crypto/crypto_ops_builder/include/sodium.h",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.388064+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.620151+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -19802,8 +19802,8 @@
           "content": "   24 | #include \"sodium/crypto_pwhash_scryptsalsa208sha256.h\"\n   25 | #include \"sodium/crypto_scalarmult.h\"\n   26 | #include \"sodium/crypto_scalarmult_curve25519.h\"",
           "content_sha256": "e2d333bff28206bff3400c47b5c6881b1ec65e0ebd19b05659e42ceb45f51547",
           "source_sha256": "010e58c066e38efea63848b024903cfdc5f659a8495bdc7f1c3f4a45f366dcb9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.402047+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.632836+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/include/sodium.h#L25"
         },
         {
@@ -19813,8 +19813,8 @@
           "content": "   29 | //paired header\n   30 | #include \"x25519.h\"\n   31 | ",
           "content_sha256": "bce348264cf8220651dfc34ba2a085d131c4931555ecc9701059e13aff64c093",
           "source_sha256": "aa9696357248dfaa733e4a512a1c6b4eff6c6e9cd4787ec7914f13cd7d3a78f9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.402056+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.632844+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/x25519.cpp#L30"
         }
       ],
@@ -19852,8 +19852,8 @@
       ]
     },
     {
-      "id": "60ff049c-b9d9-40b1-bce2-810e43fb0b50",
-      "public_id": "QSI-2026-56762",
+      "id": "4e5581b6-eac6-40e9-8a87-d6116bd9f763",
+      "public_id": "QSI-2026-58622",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый ECDH: роль не определена (2 файл(ов))",
       "description": "3 упоминаний ECDH в 2 файл(ах), например src/device_trezor/trezor/protocol.cpp:699. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
@@ -19872,8 +19872,8 @@
       "triage": null,
       "affected_asset": "source-code:ECDH:general",
       "data_source": "src/device_trezor/trezor/protocol.cpp",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.399294+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.630298+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -19969,8 +19969,8 @@
           "content": "  698 |     } else {\n  699 |       CHECK_AND_ASSERT_THROW_MES(8 == ack->ecdh_info().size(), \"Invalid ECDH.amount size\");\n  700 |       memcpy(ecdh.amount.bytes, ack->ecdh_info().data(), 8);",
           "content_sha256": "7160937a79a3a95f9c7a63fe81b770c6ed8c34318e8970a8856144860de7c98b",
           "source_sha256": "208d62420b9807b1f6031655fc422468a2c306e1523276a27ee7c216ad559b19",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.408789+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.640415+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/device_trezor/trezor/protocol.cpp#L699"
         },
         {
@@ -19980,8 +19980,8 @@
           "content": " 1572 |         key Ctmp;\n 1573 |         CHECK_AND_ASSERT_THROW_MES(sc_check(mask.bytes) == 0, \"warning, bad ECDH mask\");\n 1574 |         CHECK_AND_ASSERT_THROW_MES(sc_check(amount.bytes) == 0, \"warning, bad ECDH amount\");",
           "content_sha256": "457fe6b06c26b300f98003a4b0493c6e84abdfae48a650dac0be78ba805af4c5",
           "source_sha256": "2d45e11f8f8aecb5bcec1570b8fbbf26e6e4133b1652f02cec1826deb0b83436",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.408799+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.640423+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/ringct/rctSigs.cpp#L1573"
         },
         {
@@ -19991,8 +19991,8 @@
           "content": " 1573 |         CHECK_AND_ASSERT_THROW_MES(sc_check(mask.bytes) == 0, \"warning, bad ECDH mask\");\n 1574 |         CHECK_AND_ASSERT_THROW_MES(sc_check(amount.bytes) == 0, \"warning, bad ECDH amount\");\n 1575 |         addKeys2(Ctmp, mask, amount, H);",
           "content_sha256": "85f3eb7fcdfb06e0bff054a2e92336f11459a212c26b5ea7770cc9bcd8a4ee1d",
           "source_sha256": "2d45e11f8f8aecb5bcec1570b8fbbf26e6e4133b1652f02cec1826deb0b83436",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.408804+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.640428+00:00",
           "url": "https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/ringct/rctSigs.cpp#L1574"
         }
       ],
@@ -20030,8 +20030,8 @@
       ]
     },
     {
-      "id": "b1764410-1dda-449e-b604-b367cbcb3852",
-      "public_id": "QSI-2026-56801",
+      "id": "41141745-560f-44d2-a5a4-5689944bb053",
+      "public_id": "QSI-2026-58661",
       "rule_id": "DEP-KNOWN-ADVISORY",
       "title": "keccak 0.1.5 затронут GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)",
       "description": "OSV.dev сообщает GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012) для пакета crates.io keccak версии 0.1.5: Unsoundness in opt-in ARMv8 assembly backend for `keccak`. Затронутый код находится за флагом Cargo `asm`, выключенным по умолчанию; ни один проверенный манифест его не включает — бюллетень не применим, если флаг не включает другая зависимость.",
@@ -20051,8 +20051,8 @@
       "reachability": "feature_not_enabled",
       "affected_asset": "dependency:crates.io/keccak@0.1.5",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.666941+00:00",
+      "analyzer": "dependencies 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.869841+00:00",
       "risk_score": 25.0,
       "risk_breakdown": {
         "score": 25.0,
@@ -20107,8 +20107,8 @@
           "content": "{\"id\": \"GHSA-3288-p39f-rqpv\", \"aliases\": [\"RUSTSEC-2026-0012\"], \"modified\": \"2026-09-10T03:50:59.332505686Z\", \"summary\": \"Unsoundness in opt-in ARMv8 assembly backend for `keccak`\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:U\"}], \"declared_in_manifest\": false}",
           "content_sha256": "d5a8f5565101ab9d60521142f31c54583db5b87e9a59fc99e1fa93d6c2e5f782",
           "source_sha256": null,
-          "collector": "dependencies 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.756132+00:00",
+          "collector": "dependencies 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.955677+00:00",
           "url": "https://osv.dev/vulnerability/GHSA-3288-p39f-rqpv"
         }
       ],
@@ -20131,8 +20131,8 @@
       ]
     },
     {
-      "id": "61bfbd38-01ee-42ea-8e0c-4028602a572c",
-      "public_id": "QSI-2026-56800",
+      "id": "41afff07-c7f0-41bf-a8ad-6b5cbb243acb",
+      "public_id": "QSI-2026-58660",
       "rule_id": "DEP-ADVISORY-UNRATED",
       "title": "curve25519-dalek 4.1.3 затронут RUSTSEC-2026-0620 (без оценки серьёзности)",
       "description": "OSV.dev сообщает RUSTSEC-2026-0620 для пакета crates.io curve25519-dalek версии 4.1.3: Scalar Multiplication Arithmetic Bug in AVX-512 Backend. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Ни один исходный файл продукта не импортирует curve25519-dalek: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Касается только целевых платформ x86_64.",
@@ -20152,8 +20152,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/curve25519-dalek@4.1.3",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.662539+00:00",
+      "analyzer": "dependencies 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.865189+00:00",
       "risk_score": 20.3,
       "risk_breakdown": {
         "score": 20.3,
@@ -20208,8 +20208,8 @@
           "content": "{\"id\": \"RUSTSEC-2026-0620\", \"aliases\": [], \"modified\": \"2026-11-29T16:45:02.223195995Z\", \"summary\": \"Scalar Multiplication Arithmetic Bug in AVX-512 Backend\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "d4390160a46e6f8ce3bbb66f573d9453a21621e54587305f3218f15616d0a7cb",
           "source_sha256": null,
-          "collector": "dependencies 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.668441+00:00",
+          "collector": "dependencies 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.871372+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0620"
         }
       ],
@@ -20232,8 +20232,8 @@
       ]
     },
     {
-      "id": "783f0fc6-d8ba-4594-824e-905bde1b322e",
-      "public_id": "QSI-2026-56797",
+      "id": "f36fc533-f0c9-4f11-9f29-f33fa997e6e6",
+      "public_id": "QSI-2026-58657",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "В стороннем коде в дереве: Квантово-уязвимый ключ Ed25519 (Ed25519) в external/randomx/doc/tevador.asc",
       "description": "Найден открытый ключ Ed25519 Ed25519 (строка 1).",
@@ -20252,8 +20252,8 @@
       "triage": null,
       "affected_asset": "file:external/randomx/doc/tevador.asc#line 1",
       "data_source": "external/randomx/doc/tevador.asc",
-      "analyzer": "certificates 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.643331+00:00",
+      "analyzer": "certificates 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.846730+00:00",
       "risk_score": 39.0,
       "risk_breakdown": {
         "mosca": {
@@ -20342,8 +20342,8 @@
           "content": "OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519",
           "content_sha256": "6dbf836a10cb57142effcc3f89dd5e74340870bac059dd57e9f528bf344e8db8",
           "source_sha256": "4ac6623e81115d14dc67670c5a9bcd036979163aea95485a6c05931653e175f6",
-          "collector": "certificates 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.652321+00:00",
+          "collector": "certificates 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.855666+00:00",
           "url": null
         }
       ],
@@ -20381,8 +20381,8 @@
       ]
     },
     {
-      "id": "bce8ade3-2ece-4334-88f0-4979d397b7c7",
-      "public_id": "QSI-2026-56799",
+      "id": "10edea51-4adf-44cc-877a-3f30486f4b11",
+      "public_id": "QSI-2026-58659",
       "rule_id": "DEP-NO-PQC-LIBRARY",
       "title": "Не обнаружено криптобиблиотек с поддержкой PQC",
       "description": "В 3 манифестах зависимостей QSI нашёл криптобиблиотеки (curve25519-dalek, ecdsa, k256, p256), но ни одной из списка поддерживающих PQC.",
@@ -20401,8 +20401,8 @@
       "triage": null,
       "affected_asset": "dependencies",
       "data_source": "dependency manifests",
-      "analyzer": "dependencies 1.38.0",
-      "detected_at": "2026-12-09T11:37:19.656921+00:00",
+      "analyzer": "dependencies 1.39.0",
+      "detected_at": "2026-12-09T21:26:07.860042+00:00",
       "risk_score": 13.3,
       "risk_breakdown": {
         "score": 13.3,
@@ -20464,8 +20464,8 @@
           "content": "Crypto libraries: curve25519-dalek, ecdsa, k256, p256",
           "content_sha256": "db5d4da5ee6bd5304400a63ce961218e4d81bf3dc595a99c76e75ace171c646c",
           "source_sha256": null,
-          "collector": "dependencies 1.38.0",
-          "collected_at": "2026-12-09T11:37:19.664167+00:00",
+          "collector": "dependencies 1.39.0",
+          "collected_at": "2026-12-09T21:26:07.866999+00:00",
           "url": null
         }
       ],
@@ -20493,46 +20493,46 @@
     },
     "assumptions": "Допущения планирования: x для обмена ключами, x для подписей, y — значения по умолчанию профиля риска «Криптобиржа, кастодиан или кошелёк», а не данные клиента; с фактическими сроками клиента вывод может измениться.",
     "pq_findings": [
-      "QSI-2026-56798",
-      "QSI-2026-56763",
-      "QSI-2026-56764",
-      "QSI-2026-56765",
-      "QSI-2026-56766",
-      "QSI-2026-56767",
-      "QSI-2026-56768",
-      "QSI-2026-56769",
-      "QSI-2026-56770",
-      "QSI-2026-56771",
-      "QSI-2026-56772",
-      "QSI-2026-56773",
-      "QSI-2026-56774",
-      "QSI-2026-56775",
-      "QSI-2026-56776",
-      "QSI-2026-56777",
-      "QSI-2026-56778",
-      "QSI-2026-56779",
-      "QSI-2026-56780",
-      "QSI-2026-56781",
-      "QSI-2026-56782",
-      "QSI-2026-56783",
-      "QSI-2026-56784",
-      "QSI-2026-56785",
-      "QSI-2026-56786",
-      "QSI-2026-56787",
-      "QSI-2026-56788",
-      "QSI-2026-56789",
-      "QSI-2026-56790",
-      "QSI-2026-56791",
-      "QSI-2026-56792",
-      "QSI-2026-56793",
-      "QSI-2026-56794",
-      "QSI-2026-56795",
-      "QSI-2026-56796",
-      "QSI-2026-56759",
-      "QSI-2026-56760",
-      "QSI-2026-56761",
-      "QSI-2026-56762",
-      "QSI-2026-56797"
+      "QSI-2026-58658",
+      "QSI-2026-58623",
+      "QSI-2026-58624",
+      "QSI-2026-58625",
+      "QSI-2026-58626",
+      "QSI-2026-58627",
+      "QSI-2026-58628",
+      "QSI-2026-58629",
+      "QSI-2026-58630",
+      "QSI-2026-58631",
+      "QSI-2026-58632",
+      "QSI-2026-58633",
+      "QSI-2026-58634",
+      "QSI-2026-58635",
+      "QSI-2026-58636",
+      "QSI-2026-58637",
+      "QSI-2026-58638",
+      "QSI-2026-58639",
+      "QSI-2026-58640",
+      "QSI-2026-58641",
+      "QSI-2026-58642",
+      "QSI-2026-58643",
+      "QSI-2026-58644",
+      "QSI-2026-58645",
+      "QSI-2026-58646",
+      "QSI-2026-58647",
+      "QSI-2026-58648",
+      "QSI-2026-58649",
+      "QSI-2026-58650",
+      "QSI-2026-58651",
+      "QSI-2026-58652",
+      "QSI-2026-58653",
+      "QSI-2026-58654",
+      "QSI-2026-58655",
+      "QSI-2026-58656",
+      "QSI-2026-58619",
+      "QSI-2026-58620",
+      "QSI-2026-58621",
+      "QSI-2026-58622",
+      "QSI-2026-58657"
     ],
     "roles": [
       {
@@ -20548,7 +20548,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-56759"
+          "QSI-2026-58619"
         ],
         "files": 1
       },
@@ -20565,7 +20565,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-56798"
+          "QSI-2026-58658"
         ],
         "files": 1
       },
@@ -20590,9 +20590,9 @@
           }
         ],
         "findings": [
-          "QSI-2026-56760",
-          "QSI-2026-56761",
-          "QSI-2026-56762"
+          "QSI-2026-58620",
+          "QSI-2026-58621",
+          "QSI-2026-58622"
         ],
         "files": 30
       }
@@ -21192,7 +21192,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012).",
         "status": "todo",
-        "finding": "QSI-2026-56801",
+        "finding": "QSI-2026-58661",
         "finding_title": "keccak 0.1.5 затронут GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)",
         "severity": "low"
       }
@@ -21212,7 +21212,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование больше не сообщает RUSTSEC-2026-0620 или результат разбора записан.",
         "status": "todo",
-        "finding": "QSI-2026-56800",
+        "finding": "QSI-2026-58660",
         "finding_title": "curve25519-dalek 4.1.3 затронут RUSTSEC-2026-0620 (без оценки серьёзности)",
         "severity": "low"
       }
@@ -21232,7 +21232,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56798",
+        "finding": "QSI-2026-58658",
         "finding_title": "Подпись транзакций для сетей (1) основана на подписях на эллиптических кривых",
         "severity": "medium"
       },
@@ -21250,7 +21250,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56763",
+        "finding": "QSI-2026-58623",
         "finding_title": "Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/0xfffc0000.asc",
         "severity": "medium"
       },
@@ -21268,7 +21268,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56764",
+        "finding": "QSI-2026-58624",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/SNeedlewoods.asc",
         "severity": "medium"
       },
@@ -21286,7 +21286,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56765",
+        "finding": "QSI-2026-58625",
         "finding_title": "Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/anon.asc",
         "severity": "medium"
       },
@@ -21304,7 +21304,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56766",
+        "finding": "QSI-2026-58626",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/anonimal.asc",
         "severity": "medium"
       },
@@ -21322,7 +21322,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56767",
+        "finding": "QSI-2026-58627",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/binaryfate.asc",
         "severity": "medium"
       },
@@ -21340,7 +21340,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56768",
+        "finding": "QSI-2026-58628",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/erciccione.asc",
         "severity": "medium"
       },
@@ -21358,7 +21358,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56769",
+        "finding": "QSI-2026-58629",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/fluffypony.asc",
         "severity": "medium"
       },
@@ -21376,7 +21376,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56770",
+        "finding": "QSI-2026-58630",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/guzzi.asc",
         "severity": "medium"
       },
@@ -21394,7 +21394,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56771",
+        "finding": "QSI-2026-58631",
         "finding_title": "Квантово-уязвимый ключ DSA (DSA) в utils/gpg_keys/hyc.asc",
         "severity": "medium"
       },
@@ -21412,7 +21412,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56772",
+        "finding": "QSI-2026-58632",
         "finding_title": "Квантово-уязвимый ключ ElGamal (ElGamal) в utils/gpg_keys/hyc.asc",
         "severity": "medium"
       },
@@ -21430,7 +21430,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56773",
+        "finding": "QSI-2026-58633",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/iDunk.asc",
         "severity": "medium"
       },
@@ -21448,7 +21448,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56774",
+        "finding": "QSI-2026-58634",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/jaquee.asc",
         "severity": "medium"
       },
@@ -21466,7 +21466,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56775",
+        "finding": "QSI-2026-58635",
         "finding_title": "Квантово-уязвимый ключ RSA (3072-bit) в utils/gpg_keys/jeffro256.asc",
         "severity": "medium"
       },
@@ -21484,7 +21484,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56776",
+        "finding": "QSI-2026-58636",
         "finding_title": "Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/jpk68.asc",
         "severity": "medium"
       },
@@ -21502,7 +21502,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56777",
+        "finding": "QSI-2026-58637",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/kenshi84.asc",
         "severity": "medium"
       },
@@ -21520,7 +21520,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56778",
+        "finding": "QSI-2026-58638",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/luigi1111.asc",
         "severity": "medium"
       },
@@ -21538,7 +21538,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56779",
+        "finding": "QSI-2026-58639",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/mikezackles.asc",
         "severity": "medium"
       },
@@ -21556,7 +21556,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56780",
+        "finding": "QSI-2026-58640",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/mishi_choudhary.asc",
         "severity": "medium"
       },
@@ -21574,7 +21574,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56781",
+        "finding": "QSI-2026-58641",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/mishi_choudhary.asc",
         "severity": "medium"
       },
@@ -21592,7 +21592,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56782",
+        "finding": "QSI-2026-58642",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/mj-xmr.asc",
         "severity": "medium"
       },
@@ -21610,7 +21610,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56783",
+        "finding": "QSI-2026-58643",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/moneromooo.asc",
         "severity": "medium"
       },
@@ -21628,7 +21628,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56784",
+        "finding": "QSI-2026-58644",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/nanoakron.asc",
         "severity": "medium"
       },
@@ -21646,7 +21646,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56785",
+        "finding": "QSI-2026-58645",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/oranjuice.asc",
         "severity": "medium"
       },
@@ -21664,7 +21664,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56786",
+        "finding": "QSI-2026-58646",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/rbrunner7.asc",
         "severity": "medium"
       },
@@ -21682,7 +21682,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56787",
+        "finding": "QSI-2026-58647",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/sarang.asc",
         "severity": "medium"
       },
@@ -21700,7 +21700,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56788",
+        "finding": "QSI-2026-58648",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/selsta.asc",
         "severity": "medium"
       },
@@ -21718,7 +21718,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56789",
+        "finding": "QSI-2026-58649",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/snipa.asc",
         "severity": "medium"
       },
@@ -21736,7 +21736,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56790",
+        "finding": "QSI-2026-58650",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/stoffu.asc",
         "severity": "medium"
       },
@@ -21754,7 +21754,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56791",
+        "finding": "QSI-2026-58651",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/tewinget.asc",
         "severity": "medium"
       },
@@ -21772,7 +21772,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56792",
+        "finding": "QSI-2026-58652",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/thecharlatan.asc",
         "severity": "medium"
       },
@@ -21790,7 +21790,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56793",
+        "finding": "QSI-2026-58653",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/tobtoht.asc",
         "severity": "medium"
       },
@@ -21808,7 +21808,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56794",
+        "finding": "QSI-2026-58654",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/tomerkon.asc",
         "severity": "medium"
       },
@@ -21826,7 +21826,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56795",
+        "finding": "QSI-2026-58655",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/warptangent.asc",
         "severity": "medium"
       },
@@ -21844,7 +21844,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56796",
+        "finding": "QSI-2026-58656",
         "finding_title": "Квантово-уязвимый ключ RSA (3072-bit) в utils/gpg_keys/xiphon.asc",
         "severity": "medium"
       },
@@ -21862,7 +21862,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56759",
+        "finding": "QSI-2026-58619",
         "finding_title": "Квантово-уязвимый RSA: обмен ключами в канале (TLS, Noise, рукопожатия) (1 файл(ов))",
         "severity": "medium"
       },
@@ -21880,7 +21880,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56760",
+        "finding": "QSI-2026-58620",
         "finding_title": "Квантово-уязвимый Ed25519: роль не определена (26 файл(ов))",
         "severity": "medium"
       },
@@ -21898,7 +21898,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56761",
+        "finding": "QSI-2026-58621",
         "finding_title": "Квантово-уязвимый X25519: роль не определена (2 файл(ов))",
         "severity": "medium"
       },
@@ -21916,7 +21916,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56762",
+        "finding": "QSI-2026-58622",
         "finding_title": "Квантово-уязвимый ECDH: роль не определена (2 файл(ов))",
         "severity": "medium"
       },
@@ -21934,7 +21934,7 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-56797",
+        "finding": "QSI-2026-58657",
         "finding_title": "В стороннем коде в дереве: Квантово-уязвимый ключ Ed25519 (Ed25519) в external/randomx/doc/tevador.asc",
         "severity": "info"
       },
@@ -21952,7 +21952,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ? или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56798",
+        "finding": "QSI-2026-58658",
         "finding_title": "Подпись транзакций для сетей (1) основана на подписях на эллиптических кривых",
         "severity": "medium"
       },
@@ -21970,7 +21970,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56763",
+        "finding": "QSI-2026-58623",
         "finding_title": "Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/0xfffc0000.asc",
         "severity": "medium"
       },
@@ -21988,7 +21988,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56764",
+        "finding": "QSI-2026-58624",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/SNeedlewoods.asc",
         "severity": "medium"
       },
@@ -22006,7 +22006,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56765",
+        "finding": "QSI-2026-58625",
         "finding_title": "Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/anon.asc",
         "severity": "medium"
       },
@@ -22024,7 +22024,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56766",
+        "finding": "QSI-2026-58626",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/anonimal.asc",
         "severity": "medium"
       },
@@ -22042,7 +22042,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56767",
+        "finding": "QSI-2026-58627",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/binaryfate.asc",
         "severity": "medium"
       },
@@ -22060,7 +22060,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56768",
+        "finding": "QSI-2026-58628",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/erciccione.asc",
         "severity": "medium"
       },
@@ -22078,7 +22078,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56769",
+        "finding": "QSI-2026-58629",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/fluffypony.asc",
         "severity": "medium"
       },
@@ -22096,7 +22096,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56770",
+        "finding": "QSI-2026-58630",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/guzzi.asc",
         "severity": "medium"
       },
@@ -22114,7 +22114,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56771",
+        "finding": "QSI-2026-58631",
         "finding_title": "Квантово-уязвимый ключ DSA (DSA) в utils/gpg_keys/hyc.asc",
         "severity": "medium"
       },
@@ -22132,7 +22132,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56772",
+        "finding": "QSI-2026-58632",
         "finding_title": "Квантово-уязвимый ключ ElGamal (ElGamal) в utils/gpg_keys/hyc.asc",
         "severity": "medium"
       },
@@ -22150,7 +22150,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56773",
+        "finding": "QSI-2026-58633",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/iDunk.asc",
         "severity": "medium"
       },
@@ -22168,7 +22168,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56774",
+        "finding": "QSI-2026-58634",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/jaquee.asc",
         "severity": "medium"
       },
@@ -22186,7 +22186,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56775",
+        "finding": "QSI-2026-58635",
         "finding_title": "Квантово-уязвимый ключ RSA (3072-bit) в utils/gpg_keys/jeffro256.asc",
         "severity": "medium"
       },
@@ -22204,7 +22204,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56776",
+        "finding": "QSI-2026-58636",
         "finding_title": "Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/jpk68.asc",
         "severity": "medium"
       },
@@ -22222,7 +22222,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56777",
+        "finding": "QSI-2026-58637",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/kenshi84.asc",
         "severity": "medium"
       },
@@ -22240,7 +22240,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56778",
+        "finding": "QSI-2026-58638",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/luigi1111.asc",
         "severity": "medium"
       },
@@ -22258,7 +22258,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56779",
+        "finding": "QSI-2026-58639",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/mikezackles.asc",
         "severity": "medium"
       },
@@ -22276,7 +22276,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56780",
+        "finding": "QSI-2026-58640",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/mishi_choudhary.asc",
         "severity": "medium"
       },
@@ -22294,7 +22294,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56781",
+        "finding": "QSI-2026-58641",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/mishi_choudhary.asc",
         "severity": "medium"
       },
@@ -22312,7 +22312,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56782",
+        "finding": "QSI-2026-58642",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/mj-xmr.asc",
         "severity": "medium"
       },
@@ -22330,7 +22330,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56783",
+        "finding": "QSI-2026-58643",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/moneromooo.asc",
         "severity": "medium"
       },
@@ -22348,7 +22348,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56784",
+        "finding": "QSI-2026-58644",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/nanoakron.asc",
         "severity": "medium"
       },
@@ -22366,7 +22366,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56785",
+        "finding": "QSI-2026-58645",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/oranjuice.asc",
         "severity": "medium"
       },
@@ -22384,7 +22384,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56786",
+        "finding": "QSI-2026-58646",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/rbrunner7.asc",
         "severity": "medium"
       },
@@ -22402,7 +22402,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56787",
+        "finding": "QSI-2026-58647",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/sarang.asc",
         "severity": "medium"
       },
@@ -22420,7 +22420,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56788",
+        "finding": "QSI-2026-58648",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/selsta.asc",
         "severity": "medium"
       },
@@ -22438,7 +22438,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56789",
+        "finding": "QSI-2026-58649",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/snipa.asc",
         "severity": "medium"
       },
@@ -22456,7 +22456,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56790",
+        "finding": "QSI-2026-58650",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/stoffu.asc",
         "severity": "medium"
       },
@@ -22474,7 +22474,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56791",
+        "finding": "QSI-2026-58651",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/tewinget.asc",
         "severity": "medium"
       },
@@ -22492,7 +22492,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56792",
+        "finding": "QSI-2026-58652",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/thecharlatan.asc",
         "severity": "medium"
       },
@@ -22510,7 +22510,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56793",
+        "finding": "QSI-2026-58653",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/tobtoht.asc",
         "severity": "medium"
       },
@@ -22528,7 +22528,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56794",
+        "finding": "QSI-2026-58654",
         "finding_title": "Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/tomerkon.asc",
         "severity": "medium"
       },
@@ -22546,7 +22546,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56795",
+        "finding": "QSI-2026-58655",
         "finding_title": "Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/warptangent.asc",
         "severity": "medium"
       },
@@ -22564,7 +22564,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56796",
+        "finding": "QSI-2026-58656",
         "finding_title": "Квантово-уязвимый ключ RSA (3072-bit) в utils/gpg_keys/xiphon.asc",
         "severity": "medium"
       },
@@ -22582,7 +22582,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56759",
+        "finding": "QSI-2026-58619",
         "finding_title": "Квантово-уязвимый RSA: обмен ключами в канале (TLS, Noise, рукопожатия) (1 файл(ов))",
         "severity": "medium"
       },
@@ -22600,7 +22600,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56760",
+        "finding": "QSI-2026-58620",
         "finding_title": "Квантово-уязвимый Ed25519: роль не определена (26 файл(ов))",
         "severity": "medium"
       },
@@ -22618,7 +22618,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56761",
+        "finding": "QSI-2026-58621",
         "finding_title": "Квантово-уязвимый X25519: роль не определена (2 файл(ов))",
         "severity": "medium"
       },
@@ -22636,7 +22636,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56762",
+        "finding": "QSI-2026-58622",
         "finding_title": "Квантово-уязвимый ECDH: роль не определена (2 файл(ов))",
         "severity": "medium"
       },
@@ -22654,7 +22654,7 @@
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
         "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы.",
         "status": "todo",
-        "finding": "QSI-2026-56797",
+        "finding": "QSI-2026-58657",
         "finding_title": "В стороннем коде в дереве: Квантово-уязвимый ключ Ed25519 (Ed25519) в external/randomx/doc/tevador.asc",
         "severity": "info"
       }
@@ -22667,11 +22667,11 @@
     },
     {
       "name": "certificates",
-      "version": "1.3.0"
+      "version": "1.3.1"
     },
     {
       "name": "chain_map",
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     {
       "name": "configs",
@@ -22683,7 +22683,7 @@
     },
     {
       "name": "dependencies",
-      "version": "1.6.2"
+      "version": "1.6.3"
     },
     {
       "name": "hndl",
@@ -22739,7 +22739,7 @@
     },
     {
       "name": "qsi-engine",
-      "version": "1.38.0"
+      "version": "1.39.0"
     },
     {
       "name": "OSV.dev API",
@@ -24046,7 +24046,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/anonimal.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24059,7 +24059,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/anonimal.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24124,7 +24124,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "2048-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/fluffypony.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24137,7 +24137,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "2048-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/fluffypony.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24176,7 +24176,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/iDunk.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24189,7 +24189,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/iDunk.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24228,7 +24228,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "3072-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/jeffro256.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24241,7 +24241,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "3072-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/jeffro256.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24254,7 +24254,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/kenshi84.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24267,22 +24267,9 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/kenshi84.asc (line 1)",
-      "quantum_status": "vulnerable_shor",
-      "classical_status": "ok",
-      "confidence": "high",
-      "occurrences": 1,
-      "origin": "key_material"
-    },
-    {
-      "algorithm": "RSA",
-      "family": "signature",
-      "parameter": "2048-bit",
-      "usage": "OpenPGP subkey",
-      "library": "",
-      "location": "utils/gpg_keys/luigi1111.asc (line 1)",
       "quantum_status": "vulnerable_shor",
       "classical_status": "ok",
       "confidence": "high",
@@ -24308,7 +24295,7 @@
       "parameter": "2048-bit",
       "usage": "OpenPGP subkey",
       "library": "",
-      "location": "utils/gpg_keys/mikezackles.asc (line 1)",
+      "location": "utils/gpg_keys/luigi1111.asc (line 1)",
       "quantum_status": "vulnerable_shor",
       "classical_status": "ok",
       "confidence": "high",
@@ -24334,6 +24321,19 @@
       "parameter": "2048-bit",
       "usage": "OpenPGP subkey",
       "library": "",
+      "location": "utils/gpg_keys/mikezackles.asc (line 1)",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "confidence": "high",
+      "occurrences": 1,
+      "origin": "key_material"
+    },
+    {
+      "algorithm": "RSA",
+      "family": "signature",
+      "parameter": "2048-bit",
+      "usage": "OpenPGP subkey",
+      "library": "",
       "location": "utils/gpg_keys/mishi_choudhary.asc (line 1)",
       "quantum_status": "vulnerable_shor",
       "classical_status": "ok",
@@ -24371,6 +24371,19 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
+      "usage": "OpenPGP primary key",
+      "library": "",
+      "location": "utils/gpg_keys/mj-xmr.asc (line 1)",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "confidence": "high",
+      "occurrences": 1,
+      "origin": "key_material"
+    },
+    {
+      "algorithm": "RSA",
+      "family": "signature",
+      "parameter": "4096-bit",
       "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/mj-xmr.asc (line 1)",
@@ -24384,20 +24397,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
-      "usage": "OpenPGP primary key",
-      "library": "",
-      "location": "utils/gpg_keys/mj-xmr.asc (line 1)",
-      "quantum_status": "vulnerable_shor",
-      "classical_status": "ok",
-      "confidence": "high",
-      "occurrences": 1,
-      "origin": "key_material"
-    },
-    {
-      "algorithm": "RSA",
-      "family": "signature",
-      "parameter": "4096-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/moneromooo.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24410,7 +24410,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/moneromooo.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24423,7 +24423,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "2048-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/nanoakron.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24436,7 +24436,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "2048-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/nanoakron.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24475,7 +24475,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "2048-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/rbrunner7.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24488,7 +24488,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "2048-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/rbrunner7.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24527,7 +24527,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "2048-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/selsta.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24540,7 +24540,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "2048-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/selsta.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24553,7 +24553,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/snipa.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24566,7 +24566,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "4096-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/snipa.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24670,7 +24670,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "2048-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/tomerkon.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24683,7 +24683,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "2048-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/tomerkon.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24722,7 +24722,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "3072-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "utils/gpg_keys/xiphon.asc (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -24735,7 +24735,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "3072-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "utils/gpg_keys/xiphon.asc (line 1)",
       "quantum_status": "vulnerable_shor",

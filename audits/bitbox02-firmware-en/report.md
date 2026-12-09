@@ -4,12 +4,12 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-12-09 11:33 UTC |
+| Report date | 2026-12-09 21:22 UTC |
 | Report version | 1 |
-| Audit run | 69d27238-499e-4343-855a-45f6b94b913e (Document audit) |
-| Analyzer engine | qsi-engine 1.38.0 |
+| Audit run | 16c2d5b1-b9c5-4a5e-9306-a1954665f5c2 (Document audit) |
+| Analyzer engine | qsi-engine 1.39.0 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `aea03d571b022b227f8f0963ca0f28859ea8d732807af3e8c3b7f6ac32dba743` |
+| Content SHA-256 | `b543d57ff959f37dc236b565ca4745ae19df85cae6aade75d77cbace24a4b9eb` |
 | Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
@@ -48,13 +48,13 @@ Repository: <https://github.com/BitBoxSwiss/bitbox02-firmware> @ `ae548ef4e40f54
 | Area | Status | Count | Examples |
 |---|---|---|---|
 | source_code | checked | 2558 | external/CMSIS/Include/cmsis_armclang.h: 707 lines scanned with 23 rule patterns and 360 registry patterns; external/CMSIS/Include/cmsis_clang.h: 708 lines scanned with 23 rule patterns and 360 registry patterns; external/CMSIS/Include/cmsis_compiler.h: 292 lines scanned with 23 rule patterns and 360 registry patterns |
-| chain_map | checked | 3 | messages/btc.proto: Bitcoin; messages/cardano.proto: Cardano; messages/eth.proto: Ethereum and EVM chains |
 | dependencies | checked | 48 | py/pyproject.toml: 0 dependencies parsed (0 pinned); py/requirements.txt: 8 dependencies parsed (0 pinned); src/rust/Cargo.lock: 135 dependencies parsed (135 pinned) |
 | certificates_and_keys | checked | 23 | releases/pubkeys/JuliusWiedemann.asc: certificates/keys parsed; releases/pubkeys/JunghoonLee.asc: certificates/keys parsed; releases/pubkeys/My1.asc: certificates/keys parsed |
 | keys | Insufficient data | 1 | releases/pubkeys/psteiger.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry |
 | secrets | checked | 9 | src/rust/bitbox-secp256k1/src/lib.rs: value(s) at line(s) 375 (test_dleq), 407 (test_secp256k1_sign), 441 (test_secp256k1_sign_zero_host_nonce_differs_from_no_host_nonce_sign), 456 (test_secp256k1_sign_no_host_nonce_deterministic), 491 (test_secp256k1_nonce_commit) are declared inside a fixture and treated as test data, although the file itself is not test code; src/rust/bitbox-secp256k1/src/lib.rs: 5 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name); src/rust/bitbox02-rust/src/hww/api/change_password.rs: value(s) at line(s) 196 (test_process_confirm_password_mismatch) are declared inside a fixture and treated as test data, although the file itself is not test code |
 | tls_code | Insufficient data | 1 | tools/atecc608/go.mod: go 1.19 — before Go 1.24 crypto/tls offers no X25519MLKEM768 by default; relevant if the module uses TLS |
-| certificates | error (not checked) | 1 | external/cryptoauthlib/lib/atcacert/atcacert_pem.h line 37: certificate could not be parsed (ValueError) |
+| certificates | checked | 1 | external/cryptoauthlib/lib/atcacert/atcacert_pem.h line 37: BEGIN and END CERTIFICATE markers with no certificate data between them (code that reads or writes PEM) |
+| chain_map | checked | 4 | messages/btc.proto: Bitcoin; messages/cardano.proto: Cardano; messages/eth.proto: Ethereum and EVM chains |
 | entropy | checked | 1 | random-number generation: 2558 code files read with 39727 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | crediting | checked | 1 | payment crediting: 2 file(s) read incoming transfers on TON, the XRP Ledger (Xaman sign requests included), Tron or an EVM chain, 0 credit from a Tron or EVM node, 0 from fetched Solana transactions; 0 lead(s). A wait for confirmations or finality is recognised by its words, not traced; reorganisations and duplicate crediting are not checked |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (a KMS, HSM or vault service is used); author warnings: 0 |
@@ -68,27 +68,26 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 
 - keys — Insufficient data: releases/pubkeys/psteiger.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry
 - tls_code — Insufficient data: tools/atecc608/go.mod: go 1.19 — before Go 1.24 crypto/tls offers no X25519MLKEM768 by default; relevant if the module uses TLS
-- certificates — error (not checked): external/cryptoauthlib/lib/atcacert/atcacert_pem.h line 37: certificate could not be parsed (ValueError)
 - osv_advisories — not checked: 3 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: bip32-ed25519, bip39, rtt-target
 
 ## 5. Architecture overview
 
-Static review of the source tree bitbox02-firmware-en at ae548ef4e40f548a17542ba457f138db4fa0069d. 2646 files analysed; of 8952 files, 4274 are test, fuzzing, benchmark or example code and were left out, 1519 are not read by any analyzer, 1 exceed the per-file limit and 512 did not fit the total limit. Files no analyzer reads include: .ci/README.md, .ci/check-container-sources-modified, .ci/check-container-version-published, .ci/check-hashes, .ci/check-pep8. Because the total limit bound, this inventory covers 2646 of 8952 candidate files (29%) and is a sample of the tree rather than a reading of it; a different limit gives a different figure. Files it could not fit include: external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/config.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/debug.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/des.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/dhm.h. 15717 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. 1544 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: external/lvgl (1222), external/cryptoauthlib (240), external/optiga-trust-m/external/mbedtls (69), external/embedded-swd (12). No requests were sent to the owner's systems.
+Static review of the source tree bitbox02-firmware-en at ae548ef4e40f548a17542ba457f138db4fa0069d. 2646 files analysed; of 8952 files, 4274 are test, fuzzing, benchmark or example code and were left out, 1519 are not read by any analyzer, 1 exceed the per-file limit and 512 did not fit the total limit. Files no analyzer reads include: .ci/README.md, .ci/check-container-sources-modified, .ci/check-container-version-published, .ci/check-hashes, .ci/check-pep8. Because the total limit bound, this inventory covers 2646 of 8952 candidate files (29%) and is a sample of the tree rather than a reading of it; a different limit gives a different figure. Files it could not fit include: external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/config.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/debug.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/des.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/dhm.h. 15718 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. 1544 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: external/lvgl (1222), external/cryptoauthlib (240), external/optiga-trust-m/external/mbedtls (69), external/embedded-swd (12). No requests were sent to the owner's systems.
 
 ## 6. Overall security posture
 
 - Indicative posture index: **0** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
-- Quantum-vulnerable share of inventory: 56.8%
+- Quantum-vulnerable share of inventory: 57.6%
 
 ## 7. Detailed findings
 
-### QSI-2026-56732 — certifi 2022.12.7 is affected by GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320)
+### QSI-2026-58592 — certifi 2022.12.7 is affected by GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320)
 
 - Severity: **Critical** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/certifi@2022.12.7`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 54.2 / 100
 - CVSS v3.1: not applicable
 
@@ -116,13 +115,13 @@ _tool_output · [OSV.dev GHSA-6q48-6c7w-9gw2](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56733 — certifi 2022.12.7 is affected by GHSA-xqr8-7jwr-rhp7 (CVE-2023-37920, PYSEC-2023-135)
+### QSI-2026-58593 — certifi 2022.12.7 is affected by GHSA-xqr8-7jwr-rhp7 (CVE-2023-37920, PYSEC-2023-135)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/certifi@2022.12.7`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N`)
 
@@ -150,13 +149,13 @@ _tool_output · [OSV.dev GHSA-xqr8-7jwr-rhp7](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56737 — jinja2 3.1.2 is affected by GHSA-gmj6-6f8f-6699 (CVE-2024-56201, PYSEC-2026-1472)
+### QSI-2026-58597 — jinja2 3.1.2 is affected by GHSA-gmj6-6f8f-6699 (CVE-2024-56201, PYSEC-2026-1472)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/jinja2@3.1.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: 8.8 (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`)
 
@@ -184,13 +183,13 @@ _tool_output · [OSV.dev GHSA-gmj6-6f8f-6699](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56740 — jinja2 3.1.2 is affected by GHSA-q2x7-8rv6-6q7h (CVE-2024-56326, PYSEC-2026-1475)
+### QSI-2026-58600 — jinja2 3.1.2 is affected by GHSA-q2x7-8rv6-6q7h (CVE-2024-56326, PYSEC-2026-1475)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/jinja2@3.1.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: 7.8 (`CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`)
 
@@ -218,13 +217,13 @@ _tool_output · [OSV.dev GHSA-q2x7-8rv6-6q7h](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56747 — urllib3 1.26.15 is affected by GHSA-2xpw-w6gg-jr37 (CVE-2025-66471, PYSEC-2026-1994)
+### QSI-2026-58607 — urllib3 1.26.15 is affected by GHSA-2xpw-w6gg-jr37 (CVE-2025-66471, PYSEC-2026-1994)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/urllib3@1.26.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: not applicable
 
@@ -252,13 +251,13 @@ _tool_output · [OSV.dev GHSA-2xpw-w6gg-jr37](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56749 — urllib3 1.26.15 is affected by GHSA-38jv-5279-wg99 (CVE-2026-21441, PYSEC-2026-1996)
+### QSI-2026-58609 — urllib3 1.26.15 is affected by GHSA-38jv-5279-wg99 (CVE-2026-21441, PYSEC-2026-1996)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/urllib3@1.26.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -286,13 +285,13 @@ _tool_output · [OSV.dev GHSA-38jv-5279-wg99](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56750 — urllib3 1.26.15 is affected by GHSA-8988-9cw3-xx77 (CVE-2026-97687, PYSEC-2026-4175)
+### QSI-2026-58610 — urllib3 1.26.15 is affected by GHSA-8988-9cw3-xx77 (CVE-2026-97687, PYSEC-2026-4175)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/urllib3@1.26.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: not applicable
 
@@ -320,13 +319,13 @@ _tool_output · [OSV.dev GHSA-8988-9cw3-xx77](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56752 — urllib3 1.26.15 is affected by GHSA-gm62-xv2j-4w53 (CVE-2025-66418, PYSEC-2026-1998)
+### QSI-2026-58612 — urllib3 1.26.15 is affected by GHSA-gm62-xv2j-4w53 (CVE-2025-66418, PYSEC-2026-1998)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/urllib3@1.26.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: not applicable
 
@@ -354,13 +353,13 @@ _tool_output · [OSV.dev GHSA-gm62-xv2j-4w53](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56756 — urllib3 1.26.15 is affected by GHSA-vxq7-64xx-v4gw (CVE-2026-97689, PYSEC-2026-4177)
+### QSI-2026-58616 — urllib3 1.26.15 is affected by GHSA-vxq7-64xx-v4gw (CVE-2026-97689, PYSEC-2026-4177)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/urllib3@1.26.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: not applicable
 
@@ -388,25 +387,25 @@ _tool_output · [OSV.dev GHSA-vxq7-64xx-v4gw](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56721 — Transaction signing for 3 chain(s) relies on elliptic-curve signatures
+### QSI-2026-58581 — Transaction signing for 3 chain(s) relies on elliptic-curve signatures
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** True by construction. messages/btc.proto, cardano.proto and eth.proto define the supported chains, whose signature schemes are set by consensus rather than by the wallet. The wallet cannot migrate them unilaterally, so this is a readiness map rather than a defect.
 - Affected asset: `chain-map`
 - Data source: messages/btc.proto
-- Detection method: Message definitions (.proto) matched to QSI's table of chain signature schemes and to its review of the chains' post-quantum account signatures.
-- Analyzer: chain_map 1.38.0 · 2026-12-09 11:33 UTC
+- Detection method: Message definitions (.proto) and per-chain code directories matched to QSI's table of chain signature schemes and to its review of the chains' post-quantum account signatures.
+- Analyzer: chain_map 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 56.8 / 100
 - CVSS v3.1: not applicable
 
-The wallet's message definitions cover Bitcoin, Cardano, Ethereum and EVM chains. These chains authorize transactions with ECDSA, Ed25519, Schnorr (BIP-340), which Shor's algorithm breaks on a cryptographically relevant quantum computer. A wallet cannot move a chain to post-quantum signatures on its own: the chain has to adopt a scheme first. Post-quantum account signatures of these chains (QSI review of 2026-12-09): Bitcoin — planned: BIP-360 (Pay-to-Merkle-Root) is a draft with no activation plan; Ethereum and EVM chains — planned: on Ethereum, verification precompiles for ML-DSA (EIP-8051, EIP-8355) and Falcon (EIP-8052) are drafts not scheduled for any upgrade; other EVM chains decide on their own.
+The wallet's message definitions and per-chain modules cover Bitcoin, Cardano, Ethereum and EVM chains. These chains authorize transactions with ECDSA, Ed25519, Schnorr (BIP-340), which Shor's algorithm breaks on a cryptographically relevant quantum computer. A wallet cannot move a chain to post-quantum signatures on its own: the chain has to adopt a scheme first. Post-quantum account signatures of these chains (QSI review of 2026-12-09): Bitcoin — planned: BIP-360 (Pay-to-Merkle-Root) is a draft with no activation plan; Ethereum and EVM chains — planned: on Ethereum, verification precompiles for ML-DSA (EIP-8051, EIP-8355) and Falcon (EIP-8052) are drafts not scheduled for any upgrade; other EVM chains decide on their own.
 
 **Potential impact.** Once a CRQC exists, an attacker who sees an account's public key could derive the private key and move funds; how soon keys are exposed depends on each chain (address reuse, account model).
 
 **Reproduction steps.**
 
 ```
-Open the .proto files named in the evidence.
+Open the .proto files and the per-chain directories named in the evidence.
 ```
 
 **Evidence.**
@@ -429,19 +428,37 @@ _file_excerpt · [messages/eth.proto](https://github.com/BitBoxSwiss/bitbox02-fi
 package shiftcrypto.bitbox02;
 ```
 
-**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Chains are recognized from the names of the message definitions (.proto files and packages); the schemes are the chains' documented account signatures, not an analysis of the wallet's signing code. The post-quantum status of each chain is QSI's reading of the chain's releases and published plans on the review date; plans and dates change.
+_file_excerpt · [src/rust/bitbox02-rust/src/hww/api/bitcoin/bip143.rs](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox02-rust/src/hww/api/bitcoin/bip143.rs#L1) · line 1 · SHA-256 2f40c0741aa4549eabe0be5af1eb26fad53aa47010d90f49397b5cec719f8317_
+
+```
+src/rust/bitbox02-rust/src/hww/api/bitcoin/ (12 files)
+```
+
+_file_excerpt · [src/rust/bitbox02-rust/src/hww/api/cardano/address.rs](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox02-rust/src/hww/api/cardano/address.rs#L1) · line 1 · SHA-256 ab2a8fd6af04327d23907cb2798f523ef40b8aafe5cedd2bb5fbf061686f0698_
+
+```
+src/rust/bitbox02-rust/src/hww/api/cardano/ (7 files)
+```
+
+_file_excerpt · [src/rust/bitbox02-rust/src/hww/api/ethereum/address.rs](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox02-rust/src/hww/api/ethereum/address.rs#L1) · line 1 · SHA-256 0358bd54a7e79a5f20594da3088abfc36fc926e10ba16e98a853608862c59460_
+
+```
+src/rust/bitbox02-rust/src/hww/api/ethereum/ (9 files)
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Chains are recognized from the names of the message definitions (.proto files and packages) and of per-chain code directories (one module per chain, such as packages/coin-bitcoin or rust/apps/ethereum). Not counted: copies of third-party code bundled in the tree, packages of a chain's own node or of a protocol, and the chains of a copied hardware-wallet protocol that the wallet's own code does not use. The schemes are the chains' documented account signatures, not an analysis of the wallet's signing code. The post-quantum status of each chain is QSI's reading of the chain's releases and published plans on the review date; plans and dates change.
 
 **Recommendation.** Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. Keep the signing layer crypto-agile per chain (algorithm identifiers in messages and storage, room for larger keys and signatures) and track each chain's post-quantum proposals, so that a new scheme can be added when a chain activates it.
 
 **Retest procedure.** Re-run when a chain activates a post-quantum signature scheme or the wallet adds one.
 
-### QSI-2026-56680 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/JuliusWiedemann.asc
+### QSI-2026-58540 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/JuliusWiedemann.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/JuliusWiedemann.asc#line 1`
 - Data source: releases/pubkeys/JuliusWiedemann.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -475,13 +492,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56681 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/JunghoonLee.asc
+### QSI-2026-58541 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/JunghoonLee.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/JunghoonLee.asc#line 1`
 - Data source: releases/pubkeys/JunghoonLee.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -515,13 +532,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56682 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/My1.asc
+### QSI-2026-58542 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/My1.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/My1.asc#line 1`
 - Data source: releases/pubkeys/My1.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -549,13 +566,13 @@ OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56683 — Quantum-vulnerable RSA key (2048-bit) in releases/pubkeys/My1.asc
+### QSI-2026-58543 — Quantum-vulnerable RSA key (2048-bit) in releases/pubkeys/My1.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/My1.asc#line 1`
 - Data source: releases/pubkeys/My1.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -589,13 +606,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56684 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/TheCharlatan.asc
+### QSI-2026-58544 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/TheCharlatan.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/TheCharlatan.asc#line 1`
 - Data source: releases/pubkeys/TheCharlatan.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -641,13 +658,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56685 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/beerosagos.asc
+### QSI-2026-58545 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/beerosagos.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/beerosagos.asc#line 1`
 - Data source: releases/pubkeys/beerosagos.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -681,13 +698,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56686 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/benma.asc
+### QSI-2026-58546 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/benma.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/benma.asc#line 1`
 - Data source: releases/pubkeys/benma.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -727,13 +744,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56687 — Quantum-vulnerable RSA key (2048-bit) in releases/pubkeys/brianddk.asc
+### QSI-2026-58547 — Quantum-vulnerable RSA key (2048-bit) in releases/pubkeys/brianddk.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/brianddk.asc#line 1`
 - Data source: releases/pubkeys/brianddk.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -773,13 +790,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56688 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/cstenglein.asc
+### QSI-2026-58548 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/cstenglein.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/cstenglein.asc#line 1`
 - Data source: releases/pubkeys/cstenglein.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -813,13 +830,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56689 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/frknakk.asc
+### QSI-2026-58549 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/frknakk.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/frknakk.asc#line 1`
 - Data source: releases/pubkeys/frknakk.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -853,13 +870,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56690 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/guggerf.asc
+### QSI-2026-58550 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/guggerf.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/guggerf.asc#line 1`
 - Data source: releases/pubkeys/guggerf.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -893,13 +910,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56691 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/jonathancross.asc
+### QSI-2026-58551 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/jonathancross.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/jonathancross.asc#line 1`
 - Data source: releases/pubkeys/jonathancross.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -927,13 +944,13 @@ OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56692 — Quantum-vulnerable RSA key (2048-bit) in releases/pubkeys/jonathancross.asc
+### QSI-2026-58552 — Quantum-vulnerable RSA key (2048-bit) in releases/pubkeys/jonathancross.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/jonathancross.asc#line 1`
 - Data source: releases/pubkeys/jonathancross.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -973,13 +990,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56693 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/nickez.asc
+### QSI-2026-58553 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/nickez.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/nickez.asc#line 1`
 - Data source: releases/pubkeys/nickez.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1043,13 +1060,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56694 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/offbyn.asc
+### QSI-2026-58554 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/offbyn.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/offbyn.asc#line 1`
 - Data source: releases/pubkeys/offbyn.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1095,13 +1112,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56695 — Quantum-vulnerable Ed25519 key (Ed25519) in releases/pubkeys/psteiger.asc
+### QSI-2026-58555 — Quantum-vulnerable Ed25519 key (Ed25519) in releases/pubkeys/psteiger.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/psteiger.asc#line 1`
 - Data source: releases/pubkeys/psteiger.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1129,13 +1146,13 @@ OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56696 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/stadicus.asc
+### QSI-2026-58556 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/stadicus.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/stadicus.asc#line 1`
 - Data source: releases/pubkeys/stadicus.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1181,13 +1198,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56697 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/strnbrg.asc
+### QSI-2026-58557 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/strnbrg.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/strnbrg.asc#line 1`
 - Data source: releases/pubkeys/strnbrg.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1221,13 +1238,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56698 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/sutterseba.asc
+### QSI-2026-58558 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/sutterseba.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/sutterseba.asc#line 1`
 - Data source: releases/pubkeys/sutterseba.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1261,13 +1278,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56699 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/tomasvrba.asc
+### QSI-2026-58559 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/tomasvrba.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/tomasvrba.asc#line 1`
 - Data source: releases/pubkeys/tomasvrba.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1331,13 +1348,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56700 — Quantum-vulnerable RSA key (3072-bit) in releases/pubkeys/userofreddit44.asc
+### QSI-2026-58560 — Quantum-vulnerable RSA key (3072-bit) in releases/pubkeys/userofreddit44.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/userofreddit44.asc#line 1`
 - Data source: releases/pubkeys/userofreddit44.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1371,13 +1388,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 3072-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56701 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/x1ddos.asc
+### QSI-2026-58561 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/x1ddos.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/x1ddos.asc#line 1`
 - Data source: releases/pubkeys/x1ddos.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1411,13 +1428,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56702 — Quantum-vulnerable RSA key (2048-bit) in releases/pubkeys/x1ddos.asc
+### QSI-2026-58562 — Quantum-vulnerable RSA key (2048-bit) in releases/pubkeys/x1ddos.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/x1ddos.asc#line 1`
 - Data source: releases/pubkeys/x1ddos.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1451,13 +1468,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56703 — Quantum-vulnerable RSA key (3072-bit) in releases/pubkeys/x1ddos.asc
+### QSI-2026-58563 — Quantum-vulnerable RSA key (3072-bit) in releases/pubkeys/x1ddos.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/x1ddos.asc#line 1`
 - Data source: releases/pubkeys/x1ddos.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1485,13 +1502,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 3072-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56704 — Quantum-vulnerable Ed25519 key (Ed25519) in releases/pubkeys/yaziza.asc
+### QSI-2026-58564 — Quantum-vulnerable Ed25519 key (Ed25519) in releases/pubkeys/yaziza.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/yaziza.asc#line 1`
 - Data source: releases/pubkeys/yaziza.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1525,13 +1542,13 @@ OpenPGP subkey: algorithm ID 22 (Ed25519) Ed25519
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56705 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/yaziza.asc
+### QSI-2026-58565 — Quantum-vulnerable RSA key (4096-bit) in releases/pubkeys/yaziza.asc
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:releases/pubkeys/yaziza.asc#line 1`
 - Data source: releases/pubkeys/yaziza.asc
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 50.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1559,13 +1576,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56734 — idna 3.4 is affected by GHSA-65pc-fj4g-8rjx (CVE-2026-45409, PYSEC-2026-215)
+### QSI-2026-58594 — idna 3.4 is affected by GHSA-65pc-fj4g-8rjx (CVE-2026-45409, PYSEC-2026-215)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/idna@3.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L`)
 
@@ -1593,13 +1610,13 @@ _tool_output · [OSV.dev GHSA-65pc-fj4g-8rjx](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56735 — idna 3.4 is affected by GHSA-jjg7-2v4v-x38h (CVE-2024-3651, PYSEC-2024-60)
+### QSI-2026-58595 — idna 3.4 is affected by GHSA-jjg7-2v4v-x38h (CVE-2024-3651, PYSEC-2024-60)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/idna@3.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 6.2 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -1627,13 +1644,13 @@ _tool_output · [OSV.dev GHSA-jjg7-2v4v-x38h](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56736 — jinja2 3.1.2 is affected by GHSA-cpwx-vrp4-4pq7 (CVE-2025-27516, PYSEC-2026-1471)
+### QSI-2026-58596 — jinja2 3.1.2 is affected by GHSA-cpwx-vrp4-4pq7 (CVE-2025-27516, PYSEC-2026-1471)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/jinja2@3.1.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1661,13 +1678,13 @@ _tool_output · [OSV.dev GHSA-cpwx-vrp4-4pq7](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56738 — jinja2 3.1.2 is affected by GHSA-h5c8-rqwp-cp95 (CVE-2024-22195, PYSEC-2026-1473)
+### QSI-2026-58598 — jinja2 3.1.2 is affected by GHSA-h5c8-rqwp-cp95 (CVE-2024-22195, PYSEC-2026-1473)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/jinja2@3.1.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.4 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N`)
 
@@ -1695,13 +1712,13 @@ _tool_output · [OSV.dev GHSA-h5c8-rqwp-cp95](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56739 — jinja2 3.1.2 is affected by GHSA-h75v-3vvj-5mfj (CVE-2024-34064, PYSEC-2026-1474)
+### QSI-2026-58599 — jinja2 3.1.2 is affected by GHSA-h75v-3vvj-5mfj (CVE-2024-34064, PYSEC-2026-1474)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/jinja2@3.1.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.4 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N`)
 
@@ -1729,13 +1746,13 @@ _tool_output · [OSV.dev GHSA-h75v-3vvj-5mfj](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56742 — pygments 2.14.0 is affected by GHSA-mrwq-x4v8-fh7p (CVE-2022-40896, PYSEC-2023-117)
+### QSI-2026-58602 — pygments 2.14.0 is affected by GHSA-mrwq-x4v8-fh7p (CVE-2022-40896, PYSEC-2023-117)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/pygments@2.14.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.5 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
 
@@ -1763,13 +1780,13 @@ _tool_output · [OSV.dev GHSA-mrwq-x4v8-fh7p](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56743 — requests 2.28.2 is affected by GHSA-9hjg-9r4m-mvj7 (CVE-2024-47081, PYSEC-2026-1872)
+### QSI-2026-58603 — requests 2.28.2 is affected by GHSA-9hjg-9r4m-mvj7 (CVE-2024-47081, PYSEC-2026-1872)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/requests@2.28.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N`)
 
@@ -1797,13 +1814,13 @@ _tool_output · [OSV.dev GHSA-9hjg-9r4m-mvj7](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56744 — requests 2.28.2 is affected by GHSA-9wx4-h78v-vm56 (CVE-2024-35195, PYSEC-2026-1873)
+### QSI-2026-58604 — requests 2.28.2 is affected by GHSA-9wx4-h78v-vm56 (CVE-2024-35195, PYSEC-2026-1873)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/requests@2.28.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.6 (`CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N`)
 
@@ -1831,13 +1848,13 @@ _tool_output · [OSV.dev GHSA-9wx4-h78v-vm56](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56745 — requests 2.28.2 is affected by GHSA-gc5v-m9x4-r6x2 (CVE-2026-25645, PYSEC-2026-2275)
+### QSI-2026-58605 — requests 2.28.2 is affected by GHSA-gc5v-m9x4-r6x2 (CVE-2026-25645, PYSEC-2026-2275)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/requests@2.28.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 4.4 (`CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N`)
 
@@ -1865,13 +1882,13 @@ _tool_output · [OSV.dev GHSA-gc5v-m9x4-r6x2](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56746 — requests 2.28.2 is affected by GHSA-j8r2-6x86-q33q (CVE-2023-32681, PYSEC-2023-74)
+### QSI-2026-58606 — requests 2.28.2 is affected by GHSA-j8r2-6x86-q33q (CVE-2023-32681, PYSEC-2023-74)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/requests@2.28.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 6.1 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N`)
 
@@ -1899,13 +1916,13 @@ _tool_output · [OSV.dev GHSA-j8r2-6x86-q33q](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56748 — urllib3 1.26.15 is affected by GHSA-34jh-p97f-mpxf (CVE-2024-37891, PYSEC-2026-1995)
+### QSI-2026-58608 — urllib3 1.26.15 is affected by GHSA-34jh-p97f-mpxf (CVE-2024-37891, PYSEC-2026-1995)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/urllib3@1.26.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 4.4 (`CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N`)
 
@@ -1933,13 +1950,13 @@ _tool_output · [OSV.dev GHSA-34jh-p97f-mpxf](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56751 — urllib3 1.26.15 is affected by GHSA-g4mx-q9vg-27p4 (CVE-2023-45803, PYSEC-2023-212)
+### QSI-2026-58611 — urllib3 1.26.15 is affected by GHSA-g4mx-q9vg-27p4 (CVE-2023-45803, PYSEC-2023-212)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/urllib3@1.26.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 4.2 (`CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N`)
 
@@ -1967,13 +1984,13 @@ _tool_output · [OSV.dev GHSA-g4mx-q9vg-27p4](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56753 — urllib3 1.26.15 is affected by GHSA-pq67-6m6q-mj2v (CVE-2025-50181, PYSEC-2026-1999)
+### QSI-2026-58613 — urllib3 1.26.15 is affected by GHSA-pq67-6m6q-mj2v (CVE-2025-50181, PYSEC-2026-1999)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/urllib3@1.26.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N`)
 
@@ -2001,13 +2018,13 @@ _tool_output · [OSV.dev GHSA-pq67-6m6q-mj2v](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56754 — urllib3 1.26.15 is affected by GHSA-qccp-gfcp-xxvc (CVE-2026-44431, PYSEC-2026-141)
+### QSI-2026-58614 — urllib3 1.26.15 is affected by GHSA-qccp-gfcp-xxvc (CVE-2026-44431, PYSEC-2026-141)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/urllib3@1.26.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N`)
 
@@ -2035,13 +2052,13 @@ _tool_output · [OSV.dev GHSA-qccp-gfcp-xxvc](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56755 — urllib3 1.26.15 is affected by GHSA-v845-jxx5-vc9f (CVE-2023-43804, PYSEC-2023-192)
+### QSI-2026-58615 — urllib3 1.26.15 is affected by GHSA-v845-jxx5-vc9f (CVE-2023-43804, PYSEC-2023-192)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/urllib3@1.26.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N`)
 
@@ -2069,13 +2086,13 @@ _tool_output · [OSV.dev GHSA-v845-jxx5-vc9f](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56757 — zipp 3.15.0 is affected by GHSA-jfmj-5v4g-7637 (CVE-2024-5569, PYSEC-2026-2074)
+### QSI-2026-58617 — zipp 3.15.0 is affected by GHSA-jfmj-5v4g-7637 (CVE-2024-5569, PYSEC-2026-2074)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/zipp@3.15.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 6.2 (`CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -2103,14 +2120,14 @@ _tool_output · [OSV.dev GHSA-jfmj-5v4g-7637](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56706 — Quantum-vulnerable ECDSA: firmware and boot verification (root of trust) (3 file(s))
+### QSI-2026-58566 — Quantum-vulnerable ECDSA: firmware and boot verification (root of trust) (3 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:ECDSA:root_of_trust`
 - Data source: src/bootloader/bootloader.c
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 43.4 / 100
 - CVSS v3.1: not applicable
 
@@ -2180,14 +2197,14 @@ _file_excerpt · [src/rust/bitbox02-rust-c/src/firmware_c_api.rs](https://github
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56709 — Quantum-vulnerable X25519: key wrapping and data encryption at rest (1 file(s))
+### QSI-2026-58569 — Quantum-vulnerable X25519: key wrapping and data encryption at rest (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:X25519:key_wrapping`
 - Data source: src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 43.4 / 100
 - CVSS v3.1: not applicable
 
@@ -2233,14 +2250,14 @@ _file_excerpt · [src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs](https://gith
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56679 — Quantum-vulnerable ECDSA: transaction and message signing (16 file(s))
+### QSI-2026-58539 — Quantum-vulnerable ECDSA: transaction and message signing (16 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:ECDSA:transaction_signing`
 - Data source: py/bitbox02/bitbox02/bitbox02/bitbox02.py
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 41.8 / 100
 - CVSS v3.1: not applicable
 
@@ -2342,14 +2359,14 @@ _file_excerpt · [src/rust/bitbox02-rust-c/src/secp256k1.rs](https://github.com/
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56708 — Quantum-vulnerable X25519: channel key exchange (TLS, Noise, handshakes) (5 file(s))
+### QSI-2026-58568 — Quantum-vulnerable X25519: channel key exchange (TLS, Noise, handshakes) (5 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:X25519:channel`
 - Data source: src/rust/bitbox-noise/src/lib.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 41.8 / 100
 - CVSS v3.1: not applicable
 
@@ -2451,14 +2468,14 @@ _file_excerpt · [external/optiga-trust-m/external/mbedtls/3rdparty/everest/libr
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56711 — Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (3 file(s))
+### QSI-2026-58571 — Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (3 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:Schnorr (BIP-340):transaction_signing`
 - Data source: src/rust/bitbox02-rust/src/hww/api/bitcoin/common.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 41.8 / 100
 - CVSS v3.1: not applicable
 
@@ -2512,14 +2529,14 @@ _file_excerpt · [src/rust/streaming-silent-payments/src/lib.rs](https://github.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56712 — Quantum-vulnerable Ed25519: transaction and message signing (4 file(s))
+### QSI-2026-58572 — Quantum-vulnerable Ed25519: transaction and message signing (4 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:Ed25519:transaction_signing`
 - Data source: src/rust/bitbox02-rust/src/hww/api/cardano/address.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 41.8 / 100
 - CVSS v3.1: not applicable
 
@@ -2589,14 +2606,14 @@ _file_excerpt · [src/rust/bitbox02-rust/src/keystore/ed25519.rs](https://github
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56707 — Quantum-vulnerable ECDSA: role not determined (11 file(s))
+### QSI-2026-58567 — Quantum-vulnerable ECDSA: role not determined (11 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** Role resolved for all six files, and they are three different roles rather than one. src/pukcc/pukcc.c:181 is pukcc_ecdsa_verify, the ATSAM PUKCC hardware public-key controller performing ECDSA *verification* — the bootloader's signature check, so a root-of-trust item, and verification uses public keys only, which puts it outside any timing concern. src/rust/streaming-silent-payments/{lib,hash}.rs is BIP-352 silent payments, i.e. address derivation on secp256k1. src/rust/util/src/p256.rs is the U2F/FIDO P-256 signing described in the crypto-bigint decision above. Each has a different migration deadline, which is why leaving them merged as "role not determined" would be the wrong input to a plan.
 - Affected asset: `source-code:ECDSA:general`
 - Data source: src/pukcc/pukcc.c
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 40.2 / 100
 - CVSS v3.1: not applicable
 
@@ -2698,14 +2715,14 @@ _file_excerpt · [external/cryptoauthlib/lib/openssl/atca_openssl_interface.c](h
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56710 — Quantum-vulnerable Ed25519: authentication and identity (certificates, tokens, device attestation) (1 file(s))
+### QSI-2026-58570 — Quantum-vulnerable Ed25519: authentication and identity (certificates, tokens, device attestation) (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:Ed25519:authentication`
 - Data source: src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 40.2 / 100
 - CVSS v3.1: not applicable
 
@@ -2751,13 +2768,13 @@ _file_excerpt · [src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs](https://gith
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56730 — bytes 1.5.0 is affected by GHSA-434x-w66g-qw3r (CVE-2026-25541, RUSTSEC-2026-0007)
+### QSI-2026-58590 — bytes 1.5.0 is affected by GHSA-434x-w66g-qw3r (CVE-2026-25541, RUSTSEC-2026-0007)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/bytes@1.5.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: not applicable
 
@@ -2785,14 +2802,14 @@ _tool_output · [OSV.dev GHSA-434x-w66g-qw3r](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56725 — crypto-bigint 0.5.5 is affected by RUSTSEC-2026-0387 (no severity rating)
+### QSI-2026-58585 — crypto-bigint 0.5.5 is affected by RUSTSEC-2026-0387 (no severity rating)
 
 - Severity: **Medium** · Classification: Confirmed technical vulnerability · Confidence: Low
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** crypto-bigint 0.5.5 (multiple timing variability issues in operations intended to be constant-time) is reachable in shipped firmware, and the path is worth stating exactly because it is narrower than it looks. src/rust/util/Cargo.toml:17 takes p256 as an *optional* dependency with features ["arithmetic", "ecdsa"], and lib.rs guards it with #[cfg(feature = "p256")]. That feature is switched on in exactly one place: src/rust/bitbox02-rust-c/Cargo.toml, inside the app-u2f feature block ("util/p256"). So p256 -> elliptic-curve -> crypto-bigint is compiled in whenever the U2F/FIDO app is built — the Multi edition — and is absent from a Bitcoin-only build. What it does there is secret-dependent: util/src/p256.rs exports rust_p256_sign, which calls SigningKey::sign_prehash with a private key over the C FFI, i.e. U2F authentication signatures on NIST P-256. The keys at stake are therefore FIDO credentials, NOT bitcoin spending keys: those go through bitbox-secp256k1 (libsecp256k1 in C), which this advisory does not touch. Stated precisely: no exploit is demonstrated, and the attacker model is physical possession plus timing measurement, which is the threat a hardware wallet exists to resist — hence medium rather than low. Fix available in crypto-bigint 0.7.6; maintainers should match the advisory's named operations against p256's scalar arithmetic. _automated severity: Low._
 - Affected asset: `dependency:crates.io/crypto-bigint@0.5.5`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 27.7 / 100
 - CVSS v3.1: not applicable
 
@@ -2820,13 +2837,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56718 — Non-cryptographic RNG near security-sensitive identifiers in external/lvgl/docs/src/_static/jquery.js
+### QSI-2026-58578 — Non-cryptographic RNG near security-sensitive identifiers in external/lvgl/docs/src/_static/jquery.js
 
 - Severity: **Medium** · Classification: Potential cryptographic risk · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `file:external/lvgl/docs/src/_static/jquery.js`
 - Data source: external/lvgl/docs/src/_static/jquery.js
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 25.2 / 100
 - CVSS v3.1: not applicable
 
@@ -2855,13 +2872,13 @@ _file_excerpt · [external/lvgl/docs/src/_static/jquery.js](https://github.com/B
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-56731 — certifi 2022.12.7 is affected by GHSA-248v-346w-9cwc (CVE-2024-39689, PYSEC-2024-230)
+### QSI-2026-58591 — certifi 2022.12.7 is affected by GHSA-248v-346w-9cwc (CVE-2024-39689, PYSEC-2024-230)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/certifi@2022.12.7`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: not applicable
 
@@ -2889,13 +2906,13 @@ _tool_output · [OSV.dev GHSA-248v-346w-9cwc](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56741 — pygments 2.14.0 is affected by GHSA-5239-wwwm-4pmq (CVE-2026-4539, PYSEC-2026-2987)
+### QSI-2026-58601 — pygments 2.14.0 is affected by GHSA-5239-wwwm-4pmq (CVE-2026-4539, PYSEC-2026-2987)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:PyPI/pygments@2.14.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: 3.3 (`CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L`)
 
@@ -2923,13 +2940,13 @@ _tool_output · [OSV.dev GHSA-5239-wwwm-4pmq](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56713 — In bundled third-party code: Quantum-vulnerable ECDSA key (secp256r1) in external/cryptoauthlib/app/pkcs11/README.md
+### QSI-2026-58573 — In bundled third-party code: Quantum-vulnerable ECDSA key (secp256r1) in external/cryptoauthlib/app/pkcs11/README.md
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `file:external/cryptoauthlib/app/pkcs11/README.md#line 280`
 - Data source: external/cryptoauthlib/app/pkcs11/README.md
 - Detection method: Public key parsing.
-- Analyzer: certificates 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: certificates 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 39.0 / 100
 - CVSS v3.1: not applicable
 
@@ -2957,14 +2974,14 @@ ECDSA public key, secp256r1
 
 **Retest procedure.** Re-audit after migration.
 
-### QSI-2026-56727 — keccak 0.1.4 is affected by GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
+### QSI-2026-58587 — keccak 0.1.4 is affected by GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): not applicable to this code.** keccak 0.1.4's unsoundness is in the opt-in ARMv8 assembly backend behind the asm Cargo feature, which is off by default and which no manifest in src/rust enables. Its consumers are bitbox02-rust and sha3, both using the portable implementation. Upgrading to 0.1.6 is still the cheap move during routine maintenance.
 - Affected asset: `dependency:crates.io/keccak@0.1.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 35.2 / 100
 - CVSS v3.1: not applicable
 
@@ -2992,14 +3009,14 @@ _tool_output · [OSV.dev GHSA-3288-p39f-rqpv](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56728 — time 0.3.44 is affected by GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009)
+### QSI-2026-58588 — time 0.3.44 is affected by GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): not applicable to this code.** time 0.3.44's stack-exhaustion issue is in the RFC 2822 and RFC 3339 parsing entry points (time::Date::parse, time::OffsetDateTime::parse and friends). time is pulled in by the workspace's own util crate, which uses it for datetime formatting in util/src/datetime.rs, not for parsing attacker-supplied strings, and no audited file names the affected functions. _automated severity: Medium._
 - Affected asset: `dependency:crates.io/time@0.3.44`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 35.2 / 100
 - CVSS v3.1: not applicable
 
@@ -3027,14 +3044,14 @@ _tool_output · [OSV.dev GHSA-r6v5-fh4h-64xc](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56716 — In bundled third-party code: Quantum-vulnerable MQV: key wrapping and data encryption at rest (1 file(s))
+### QSI-2026-58576 — In bundled third-party code: Quantum-vulnerable MQV: key wrapping and data encryption at rest (1 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:MQV:key_wrapping`
 - Data source: external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 34.4 / 100
 - CVSS v3.1: not applicable
 
@@ -3064,14 +3081,14 @@ _file_excerpt · [external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c](https://githu
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56717 — In bundled third-party code: Quantum-vulnerable ECDH: key wrapping and data encryption at rest (2 file(s))
+### QSI-2026-58577 — In bundled third-party code: Quantum-vulnerable ECDH: key wrapping and data encryption at rest (2 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:ECDH:key_wrapping`
 - Data source: external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 34.4 / 100
 - CVSS v3.1: not applicable
 
@@ -3141,14 +3158,14 @@ _file_excerpt · [external/cryptoauthlib/python/cryptoauthlib/atcab.py](https://
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56714 — In bundled third-party code: Quantum-vulnerable ECDH: role not determined (4 file(s))
+### QSI-2026-58574 — In bundled third-party code: Quantum-vulnerable ECDH: role not determined (4 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:ECDH:general`
 - Data source: external/cryptoauthlib/lib/calib/calib_command.h
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 31.2 / 100
 - CVSS v3.1: not applicable
 
@@ -3226,14 +3243,14 @@ _file_excerpt · [external/cryptoauthlib/python/setup.py](https://github.com/Bit
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56715 — In bundled third-party code: Quantum-vulnerable Finite-field Diffie-Hellman: role not determined (1 file(s))
+### QSI-2026-58575 — In bundled third-party code: Quantum-vulnerable Finite-field Diffie-Hellman: role not determined (1 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:Finite-field Diffie-Hellman:general`
 - Data source: external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 31.2 / 100
 - CVSS v3.1: not applicable
 
@@ -3263,14 +3280,14 @@ _file_excerpt · [external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c](https://githu
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56719 — In bundled third-party code: Quantum-vulnerable X25519: role not determined (6 file(s))
+### QSI-2026-58579 — In bundled third-party code: Quantum-vulnerable X25519: role not determined (6 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Affected asset: `source-code:X25519:general`
 - Data source: external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/Hacl_Curve25519.h
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 31.2 / 100
 - CVSS v3.1: not applicable
 
@@ -3339,13 +3356,13 @@ _file_excerpt · [external/optiga-trust-m/external/mbedtls/3rdparty/everest/libr
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-56720 — In bundled third-party code: ECB block-cipher mode used in external/optiga-trust-m/external/mbedtls/include/mbedtls/cipher.h
+### QSI-2026-58580 — In bundled third-party code: ECB block-cipher mode used in external/optiga-trust-m/external/mbedtls/include/mbedtls/cipher.h
 
 - Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `file:external/optiga-trust-m/external/mbedtls/include/mbedtls/cipher.h`
 - Data source: external/optiga-trust-m/external/mbedtls/include/mbedtls/cipher.h
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: source_code 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 26.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3377,14 +3394,14 @@ _file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/ciphe
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-56723 — anyhow 1.0.31 is affected by RUSTSEC-2026-0190 (no severity rating)
+### QSI-2026-58583 — anyhow 1.0.31 is affected by RUSTSEC-2026-0190 (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
 > **Analyst review (QSI review, 2026-10-28): not applicable to this code.** anyhow 1.0.31 (unsoundness in Error::downcast_mut) enters only through prost-derive, which is a proc-macro crate, so it runs in the code generator at build time and is never linked into the firmware image. Traced in src/rust/Cargo.lock: anyhow <- prost-derive <- prost <- bitbox-proto <- bitbox02-rust <- bitbox02-rust-c. Error::downcast_mut is not called anywhere in the audited tree. _automated severity: Low._
 - Affected asset: `dependency:crates.io/anyhow@1.0.31`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 20.9 / 100
 - CVSS v3.1: not applicable
 
@@ -3412,14 +3429,14 @@ _tool_output · [OSV.dev RUSTSEC-2026-0190](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56729 — anyhow 1.0.75 is affected by RUSTSEC-2026-0190 (no severity rating)
+### QSI-2026-58589 — anyhow 1.0.75 is affected by RUSTSEC-2026-0190 (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
 > **Analyst review (QSI review, 2026-10-28): not applicable to this code.** anyhow 1.0.31 (unsoundness in Error::downcast_mut) enters only through prost-derive, which is a proc-macro crate, so it runs in the code generator at build time and is never linked into the firmware image. Traced in src/rust/Cargo.lock: anyhow <- prost-derive <- prost <- bitbox-proto <- bitbox02-rust <- bitbox02-rust-c. Error::downcast_mut is not called anywhere in the audited tree. _automated severity: Low._
 - Affected asset: `dependency:crates.io/anyhow@1.0.75`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 20.9 / 100
 - CVSS v3.1: not applicable
 
@@ -3447,13 +3464,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0190](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56726 — curve25519-dalek 4.1.3 is affected by RUSTSEC-2026-0620 (no severity rating)
+### QSI-2026-58586 — curve25519-dalek 4.1.3 is affected by RUSTSEC-2026-0620 (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/curve25519-dalek@4.1.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -3481,13 +3498,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0620](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-56758 — 2 advisories in 1 development or build-only crates.io package(s)
+### QSI-2026-58618 — 2 advisories in 1 development or build-only crates.io package(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `dependencies:crates.io:non-runtime`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch lookup of exact versions; scope from devDependencies, package-lock.json dev flags, pnpm importers sections, the Cargo.lock graph rooted at the Cargo.toml tables, and — for yarn.lock, which records no scope — the lock graph walked from package.json. Where a runtime requirement cannot be resolved in a lock, that lock is left unclassified rather than risking a package being set aside wrongly.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 15.5 / 100
 - CVSS v3.1: not applicable
 
@@ -3515,14 +3532,14 @@ serde_json@1.0.120 [build]: RUSTSEC-2026-0650, RUSTSEC-2026-0659
 
 **Retest procedure.** Re-run the dependency scan after updating.
 
-### QSI-2026-56722 — No post-quantum capable cryptographic library detected
+### QSI-2026-58582 — No post-quantum capable cryptographic library detected
 
 - Severity: **Info** · Classification: Insufficient data · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-28): confirmed by the analyst.** Accurate and the single most quotable row for a migration budget: across 40 dependency manifests the tree declares curve25519-dalek, ecdsa, ed25519-dalek, p256, secp256k1 and x25519-dalek, and nothing PQC-capable. On a Cortex-M target that is not an oversight — ML-DSA and SLH-DSA signature and key sizes are the constraint, and a no_std PQ implementation that fits the flash and RAM budget is itself the engineering problem. Worth stating as a finding precisely because the fix is not "add a crate".
 - Affected asset: `dependencies`
 - Data source: dependency manifests
 - Detection method: Dependency name matching.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 15.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3550,14 +3567,14 @@ Crypto libraries: curve25519-dalek, ecdsa, ed25519-dalek, p256, secp256k1, x2551
 
 **Retest procedure.** Re-scan after upgrades.
 
-### QSI-2026-56724 — bare-metal 0.2.5: informational advisory RUSTSEC-2026-0110 (unmaintained)
+### QSI-2026-58584 — bare-metal 0.2.5: informational advisory RUSTSEC-2026-0110 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 > **Analyst review (QSI review, 2026-10-28): not applicable to this code.** bare-metal 0.2.5 is flagged as deprecated, not vulnerable; the advisory reports no defect. Recording the decision to keep it, which is what an informational advisory asks for. It is relevant to post-quantum readiness only in the weak sense that an unmaintained crate will not gain PQ support, and this one carries no cryptography at all.
 - Affected asset: `dependency:crates.io/bare-metal@0.2.5`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.38.0 · 2026-12-09 11:33 UTC
+- Analyzer: dependencies 1.39.0 · 2026-12-09 21:22 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -3621,12 +3638,12 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **firmware and boot verification (root of trust)** | ECDSA (3) | QSI-2026-56706 | Plan a hybrid firmware signature (the classical one plus ML-DSA or SLH-DSA, both required) and the path to ship the new keys in a bootloader update |
-| **key wrapping and data encryption at rest** | X25519 (1) | QSI-2026-56709 | Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment |
-| **channel key exchange (TLS, Noise, handshakes)** | X25519 (5) | QSI-2026-56708 | Move the handshake to a hybrid key exchange (X25519MLKEM768 in TLS 1.3; a hybrid KEM in Noise-based protocols) |
-| **transaction and message signing** | ECDSA (19), Ed25519 (7), Schnorr (BIP-340) (6) | QSI-2026-56679, QSI-2026-56711, QSI-2026-56712, QSI-2026-56721 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
-| **authentication and identity (certificates, tokens, device attestation)** | Ed25519 (1) | QSI-2026-56710 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
-| **role not determined** | ECDSA (11) | QSI-2026-56707 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
+| **firmware and boot verification (root of trust)** | ECDSA (3) | QSI-2026-58566 | Plan a hybrid firmware signature (the classical one plus ML-DSA or SLH-DSA, both required) and the path to ship the new keys in a bootloader update |
+| **key wrapping and data encryption at rest** | X25519 (1) | QSI-2026-58569 | Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment |
+| **channel key exchange (TLS, Noise, handshakes)** | X25519 (5) | QSI-2026-58568 | Move the handshake to a hybrid key exchange (X25519MLKEM768 in TLS 1.3; a hybrid KEM in Noise-based protocols) |
+| **transaction and message signing** | ECDSA (22), Ed25519 (10), Schnorr (BIP-340) (9) | QSI-2026-58539, QSI-2026-58571, QSI-2026-58572, QSI-2026-58581 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **authentication and identity (certificates, tokens, device attestation)** | Ed25519 (1) | QSI-2026-58570 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
+| **role not determined** | ECDSA (11) | QSI-2026-58567 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -3637,7 +3654,7 @@ No readiness questionnaire was completed for this project.
 |---|---|---|---|---|
 | Shor's algorithm — factoring | breaks | Q1 | RSA (41) | Breaks RSA at every key length: a longer modulus only raises the cost polynomially. Plan migration to ML-KEM (or a hybrid) for key establishment and ML-DSA / SLH-DSA for signatures; start with keys protecting data that must stay confidential for years (harvest now, decrypt later) and with long-lived signatures. |
 | Shor's algorithm — discrete logarithms in finite fields | breaks | Q1 | Finite-field Diffie-Hellman (1) | Breaks finite-field Diffie–Hellman and DSA at every size. Move key establishment to ML-KEM (hybrid with X25519 or ECDH during the transition) and signatures to ML-DSA or SLH-DSA. |
-| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | ECDH (7), ECDSA (37), Ed25519 (11), MQV (1), Schnorr (BIP-340) (4), X25519 (15) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
+| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | ECDH (7), ECDSA (39), Ed25519 (12), MQV (1), Schnorr (BIP-340) (5), X25519 (15) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
 | Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | AES-128 (4), Blowfish (1), CMAC (3), Camellia (1), ChaCha20-Poly1305 (4), HKDF (1), HMAC (12), Keccak-256 (4), RC4 (1), RIPEMD-160 (1), SHA-1 (5), SHA-2 (31) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
 | Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | Keccak-256 (4), RIPEMD-160 (1), SHA-1 (5), SHA-2 (31) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
 | Simon's algorithm — superposition attacks on symmetric constructions | only with superposition queries | Q2 | GCM mode (2) | No action for ordinary deployments of AES-GCM or CBC-MAC — the attack model does not apply. Record it as a model assumption; see the offline variant for Even–Mansour-type designs. |
@@ -3647,7 +3664,7 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 ### NSA's CNSA 2.0 and this inventory
 
-**Not CNSA 2.0 yet. Inventory rows: outside the suite — 110; CNSA 1.0, due for replacement — 36; parameter set to check — 37.**
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 114; CNSA 1.0, due for replacement — 36; parameter set to check — 37.**
 
 | Algorithm (parameter set) | Rows | CNSA 2.0 expects |
 |---|---|---|
@@ -3660,15 +3677,15 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 | RSA (RSA-3072) | 3 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
 | **Not in CNSA 2.0** | | |
 | SHA-2 (SHA-256) | 26 | SHA-384 or SHA-512 |
-| ECDSA (secp256k1) | 21 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ECDSA (secp256k1) | 23 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
 | X25519 | 15 | ML-KEM-1024 |
-| Ed25519 | 11 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| Ed25519 | 12 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
 | RSA (RSA-2048) | 5 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
 | SHA-1 | 5 | SHA-384 or SHA-512 |
+| Schnorr (BIP-340) | 5 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
 | AES-128 | 4 | AES-256 |
 | ChaCha20-Poly1305 | 4 | AES-256 |
 | Keccak-256 | 4 | SHA-384 or SHA-512 |
-| Schnorr (BIP-340) | 4 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
 | CMAC | 3 | HMAC over SHA-384 or SHA-512 |
 | ECDSA (P-256) | 2 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
 | Blowfish | 1 | AES-256 |
@@ -3686,14 +3703,14 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 _Not judged: 11 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 10 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry._
 
-**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 49.
+**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 52.
 
 | Algorithm (parameter set) | Rows |
 |---|---|
-| ECDSA (secp256k1) — ECDH or ECDSA on a curve other than P-384 or P-521 | 21 |
+| ECDSA (secp256k1) — ECDH or ECDSA on a curve other than P-384 or P-521 | 23 |
 | X25519 — ECDH or ECDSA on a curve other than P-384 or P-521 | 15 |
 | ECDSA (P-256) — ECDH or ECDSA on a curve other than P-384 or P-521 | 2 |
-| Ed25519 — EdDSA | 11 |
+| Ed25519 — EdDSA | 12 |
 
 _NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm._
 
@@ -3724,7 +3741,6 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
 - keys: releases/pubkeys/psteiger.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry
 - tls_code: tools/atecc608/go.mod: go 1.19 — before Go 1.24 crypto/tls offers no X25519MLKEM768 by default; relevant if the module uses TLS
-- certificates: external/cryptoauthlib/lib/atcacert/atcacert_pem.h line 37: certificate could not be parsed (ValueError)
 - osv_advisories: 3 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: bip32-ed25519, bip39, rtt-target
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
@@ -3733,143 +3749,143 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P2 | QSI-2026-56732 | Upgrade certifi to a fixed version (2026.10.18). | root-cause fix | Dependency scan no longer reports GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320). |
-| P2 | QSI-2026-56733 | Upgrade certifi to a fixed version (2023.7.22). | root-cause fix | Dependency scan no longer reports GHSA-xqr8-7jwr-rhp7 (CVE-2023-37920, PYSEC-2023-135). |
-| P2 | QSI-2026-56737 | Upgrade jinja2 to a fixed version (3.1.5). | root-cause fix | Dependency scan no longer reports GHSA-gmj6-6f8f-6699 (CVE-2024-56201, PYSEC-2026-1472). |
-| P2 | QSI-2026-56740 | Upgrade jinja2 to a fixed version (3.1.5). | root-cause fix | Dependency scan no longer reports GHSA-q2x7-8rv6-6q7h (CVE-2024-56326, PYSEC-2026-1475). |
-| P2 | QSI-2026-56747 | Upgrade urllib3 to a fixed version (2.6.0). | root-cause fix | Dependency scan no longer reports GHSA-2xpw-w6gg-jr37 (CVE-2025-66471, PYSEC-2026-1994). |
-| P2 | QSI-2026-56749 | Upgrade urllib3 to a fixed version (2.6.3). | root-cause fix | Dependency scan no longer reports GHSA-38jv-5279-wg99 (CVE-2026-21441, PYSEC-2026-1996). |
-| P2 | QSI-2026-56750 | Upgrade urllib3 to a fixed version (2.8.0). | root-cause fix | Dependency scan no longer reports GHSA-8988-9cw3-xx77 (CVE-2026-97687, PYSEC-2026-4175). |
-| P2 | QSI-2026-56752 | Upgrade urllib3 to a fixed version (2.6.0). | root-cause fix | Dependency scan no longer reports GHSA-gm62-xv2j-4w53 (CVE-2025-66418, PYSEC-2026-1998). |
-| P2 | QSI-2026-56756 | Upgrade urllib3 to a fixed version (2.8.0). | root-cause fix | Dependency scan no longer reports GHSA-vxq7-64xx-v4gw (CVE-2026-97689, PYSEC-2026-4177). |
-| P2 | QSI-2026-56734 | Upgrade idna to a fixed version (3.15). | root-cause fix | Dependency scan no longer reports GHSA-65pc-fj4g-8rjx (CVE-2026-45409, PYSEC-2026-215). |
-| P2 | QSI-2026-56735 | Upgrade idna to a fixed version (3.7). | root-cause fix | Dependency scan no longer reports GHSA-jjg7-2v4v-x38h (CVE-2024-3651, PYSEC-2024-60). |
-| P2 | QSI-2026-56736 | Upgrade jinja2 to a fixed version (3.1.6). | root-cause fix | Dependency scan no longer reports GHSA-cpwx-vrp4-4pq7 (CVE-2025-27516, PYSEC-2026-1471). |
-| P2 | QSI-2026-56738 | Upgrade jinja2 to a fixed version (3.1.3). | root-cause fix | Dependency scan no longer reports GHSA-h5c8-rqwp-cp95 (CVE-2024-22195, PYSEC-2026-1473). |
-| P2 | QSI-2026-56739 | Upgrade jinja2 to a fixed version (3.1.4). | root-cause fix | Dependency scan no longer reports GHSA-h75v-3vvj-5mfj (CVE-2024-34064, PYSEC-2026-1474). |
-| P2 | QSI-2026-56742 | Upgrade pygments to a fixed version (2.15.0). | root-cause fix | Dependency scan no longer reports GHSA-mrwq-x4v8-fh7p (CVE-2022-40896, PYSEC-2023-117). |
-| P2 | QSI-2026-56743 | Upgrade requests to a fixed version (2.32.4). | root-cause fix | Dependency scan no longer reports GHSA-9hjg-9r4m-mvj7 (CVE-2024-47081, PYSEC-2026-1872). |
-| P2 | QSI-2026-56744 | Upgrade requests to a fixed version (2.32.0). | root-cause fix | Dependency scan no longer reports GHSA-9wx4-h78v-vm56 (CVE-2024-35195, PYSEC-2026-1873). |
-| P2 | QSI-2026-56745 | Upgrade requests to a fixed version (2.33.0). | root-cause fix | Dependency scan no longer reports GHSA-gc5v-m9x4-r6x2 (CVE-2026-25645, PYSEC-2026-2275). |
-| P2 | QSI-2026-56746 | Upgrade requests to a fixed version (2.31.0). | root-cause fix | Dependency scan no longer reports GHSA-j8r2-6x86-q33q (CVE-2023-32681, PYSEC-2023-74). |
-| P2 | QSI-2026-56748 | Upgrade urllib3 to a fixed version (1.26.19, 2.2.2). | root-cause fix | Dependency scan no longer reports GHSA-34jh-p97f-mpxf (CVE-2024-37891, PYSEC-2026-1995). |
-| P2 | QSI-2026-56751 | Upgrade urllib3 to a fixed version (1.26.18, 2.0.7). | root-cause fix | Dependency scan no longer reports GHSA-g4mx-q9vg-27p4 (CVE-2023-45803, PYSEC-2023-212). |
-| P2 | QSI-2026-56753 | Upgrade urllib3 to a fixed version (2.5.0). | root-cause fix | Dependency scan no longer reports GHSA-pq67-6m6q-mj2v (CVE-2025-50181, PYSEC-2026-1999). |
-| P2 | QSI-2026-56754 | Upgrade urllib3 to a fixed version (2.7.0). | root-cause fix | Dependency scan no longer reports GHSA-qccp-gfcp-xxvc (CVE-2026-44431, PYSEC-2026-141). |
-| P2 | QSI-2026-56755 | Upgrade urllib3 to a fixed version (1.26.17, 2.0.6). | root-cause fix | Dependency scan no longer reports GHSA-v845-jxx5-vc9f (CVE-2023-43804, PYSEC-2023-192). |
-| P2 | QSI-2026-56757 | Upgrade zipp to a fixed version (3.19.1). | root-cause fix | Dependency scan no longer reports GHSA-jfmj-5v4g-7637 (CVE-2024-5569, PYSEC-2026-2074). |
-| P2 | QSI-2026-56730 | Upgrade bytes to a fixed version (1.11.1). | root-cause fix | Dependency scan no longer reports GHSA-434x-w66g-qw3r (CVE-2026-25541, RUSTSEC-2026-0007). |
-| P2 | QSI-2026-56731 | Upgrade certifi to a fixed version (2024.7.4). | root-cause fix | Dependency scan no longer reports GHSA-248v-346w-9cwc (CVE-2024-39689, PYSEC-2024-230). |
-| P2 | QSI-2026-56741 | Upgrade pygments to a fixed version (2.20.0). | root-cause fix | Dependency scan no longer reports GHSA-5239-wwwm-4pmq (CVE-2026-4539, PYSEC-2026-2987). |
-| P2 | QSI-2026-56727 | Upgrade keccak to a fixed version (0.1.6). | root-cause fix | Dependency scan no longer reports GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
-| P2 | QSI-2026-56728 | Upgrade time to a fixed version (0.3.47). | root-cause fix | Dependency scan no longer reports GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009). |
+| P2 | QSI-2026-58592 | Upgrade certifi to a fixed version (2026.10.18). | root-cause fix | Dependency scan no longer reports GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320). |
+| P2 | QSI-2026-58593 | Upgrade certifi to a fixed version (2023.7.22). | root-cause fix | Dependency scan no longer reports GHSA-xqr8-7jwr-rhp7 (CVE-2023-37920, PYSEC-2023-135). |
+| P2 | QSI-2026-58597 | Upgrade jinja2 to a fixed version (3.1.5). | root-cause fix | Dependency scan no longer reports GHSA-gmj6-6f8f-6699 (CVE-2024-56201, PYSEC-2026-1472). |
+| P2 | QSI-2026-58600 | Upgrade jinja2 to a fixed version (3.1.5). | root-cause fix | Dependency scan no longer reports GHSA-q2x7-8rv6-6q7h (CVE-2024-56326, PYSEC-2026-1475). |
+| P2 | QSI-2026-58607 | Upgrade urllib3 to a fixed version (2.6.0). | root-cause fix | Dependency scan no longer reports GHSA-2xpw-w6gg-jr37 (CVE-2025-66471, PYSEC-2026-1994). |
+| P2 | QSI-2026-58609 | Upgrade urllib3 to a fixed version (2.6.3). | root-cause fix | Dependency scan no longer reports GHSA-38jv-5279-wg99 (CVE-2026-21441, PYSEC-2026-1996). |
+| P2 | QSI-2026-58610 | Upgrade urllib3 to a fixed version (2.8.0). | root-cause fix | Dependency scan no longer reports GHSA-8988-9cw3-xx77 (CVE-2026-97687, PYSEC-2026-4175). |
+| P2 | QSI-2026-58612 | Upgrade urllib3 to a fixed version (2.6.0). | root-cause fix | Dependency scan no longer reports GHSA-gm62-xv2j-4w53 (CVE-2025-66418, PYSEC-2026-1998). |
+| P2 | QSI-2026-58616 | Upgrade urllib3 to a fixed version (2.8.0). | root-cause fix | Dependency scan no longer reports GHSA-vxq7-64xx-v4gw (CVE-2026-97689, PYSEC-2026-4177). |
+| P2 | QSI-2026-58594 | Upgrade idna to a fixed version (3.15). | root-cause fix | Dependency scan no longer reports GHSA-65pc-fj4g-8rjx (CVE-2026-45409, PYSEC-2026-215). |
+| P2 | QSI-2026-58595 | Upgrade idna to a fixed version (3.7). | root-cause fix | Dependency scan no longer reports GHSA-jjg7-2v4v-x38h (CVE-2024-3651, PYSEC-2024-60). |
+| P2 | QSI-2026-58596 | Upgrade jinja2 to a fixed version (3.1.6). | root-cause fix | Dependency scan no longer reports GHSA-cpwx-vrp4-4pq7 (CVE-2025-27516, PYSEC-2026-1471). |
+| P2 | QSI-2026-58598 | Upgrade jinja2 to a fixed version (3.1.3). | root-cause fix | Dependency scan no longer reports GHSA-h5c8-rqwp-cp95 (CVE-2024-22195, PYSEC-2026-1473). |
+| P2 | QSI-2026-58599 | Upgrade jinja2 to a fixed version (3.1.4). | root-cause fix | Dependency scan no longer reports GHSA-h75v-3vvj-5mfj (CVE-2024-34064, PYSEC-2026-1474). |
+| P2 | QSI-2026-58602 | Upgrade pygments to a fixed version (2.15.0). | root-cause fix | Dependency scan no longer reports GHSA-mrwq-x4v8-fh7p (CVE-2022-40896, PYSEC-2023-117). |
+| P2 | QSI-2026-58603 | Upgrade requests to a fixed version (2.32.4). | root-cause fix | Dependency scan no longer reports GHSA-9hjg-9r4m-mvj7 (CVE-2024-47081, PYSEC-2026-1872). |
+| P2 | QSI-2026-58604 | Upgrade requests to a fixed version (2.32.0). | root-cause fix | Dependency scan no longer reports GHSA-9wx4-h78v-vm56 (CVE-2024-35195, PYSEC-2026-1873). |
+| P2 | QSI-2026-58605 | Upgrade requests to a fixed version (2.33.0). | root-cause fix | Dependency scan no longer reports GHSA-gc5v-m9x4-r6x2 (CVE-2026-25645, PYSEC-2026-2275). |
+| P2 | QSI-2026-58606 | Upgrade requests to a fixed version (2.31.0). | root-cause fix | Dependency scan no longer reports GHSA-j8r2-6x86-q33q (CVE-2023-32681, PYSEC-2023-74). |
+| P2 | QSI-2026-58608 | Upgrade urllib3 to a fixed version (1.26.19, 2.2.2). | root-cause fix | Dependency scan no longer reports GHSA-34jh-p97f-mpxf (CVE-2024-37891, PYSEC-2026-1995). |
+| P2 | QSI-2026-58611 | Upgrade urllib3 to a fixed version (1.26.18, 2.0.7). | root-cause fix | Dependency scan no longer reports GHSA-g4mx-q9vg-27p4 (CVE-2023-45803, PYSEC-2023-212). |
+| P2 | QSI-2026-58613 | Upgrade urllib3 to a fixed version (2.5.0). | root-cause fix | Dependency scan no longer reports GHSA-pq67-6m6q-mj2v (CVE-2025-50181, PYSEC-2026-1999). |
+| P2 | QSI-2026-58614 | Upgrade urllib3 to a fixed version (2.7.0). | root-cause fix | Dependency scan no longer reports GHSA-qccp-gfcp-xxvc (CVE-2026-44431, PYSEC-2026-141). |
+| P2 | QSI-2026-58615 | Upgrade urllib3 to a fixed version (1.26.17, 2.0.6). | root-cause fix | Dependency scan no longer reports GHSA-v845-jxx5-vc9f (CVE-2023-43804, PYSEC-2023-192). |
+| P2 | QSI-2026-58617 | Upgrade zipp to a fixed version (3.19.1). | root-cause fix | Dependency scan no longer reports GHSA-jfmj-5v4g-7637 (CVE-2024-5569, PYSEC-2026-2074). |
+| P2 | QSI-2026-58590 | Upgrade bytes to a fixed version (1.11.1). | root-cause fix | Dependency scan no longer reports GHSA-434x-w66g-qw3r (CVE-2026-25541, RUSTSEC-2026-0007). |
+| P2 | QSI-2026-58591 | Upgrade certifi to a fixed version (2024.7.4). | root-cause fix | Dependency scan no longer reports GHSA-248v-346w-9cwc (CVE-2024-39689, PYSEC-2024-230). |
+| P2 | QSI-2026-58601 | Upgrade pygments to a fixed version (2.20.0). | root-cause fix | Dependency scan no longer reports GHSA-5239-wwwm-4pmq (CVE-2026-4539, PYSEC-2026-2987). |
+| P2 | QSI-2026-58587 | Upgrade keccak to a fixed version (0.1.6). | root-cause fix | Dependency scan no longer reports GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
+| P2 | QSI-2026-58588 | Upgrade time to a fixed version (0.3.47). | root-cause fix | Dependency scan no longer reports GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009). |
 ### 60 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P2 | QSI-2026-56718 | Use a CSPRNG (secrets, crypto.getRandomValues, crypto/rand). | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
-| P3 | QSI-2026-56725 | Triage RUSTSEC-2026-0387; upgrade crypto-bigint to a fixed version (0.7.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0387, or the triage is recorded. |
-| P3 | QSI-2026-56723 | Triage RUSTSEC-2026-0190; upgrade anyhow to a fixed version (1.0.103) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0190, or the triage is recorded. |
-| P3 | QSI-2026-56729 | Triage RUSTSEC-2026-0190; upgrade anyhow to a fixed version (1.0.103) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0190, or the triage is recorded. |
-| P3 | QSI-2026-56726 | Triage RUSTSEC-2026-0620; upgrade curve25519-dalek to a fixed version (5.1.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0620, or the triage is recorded. |
+| P2 | QSI-2026-58578 | Use a CSPRNG (secrets, crypto.getRandomValues, crypto/rand). | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P3 | QSI-2026-58585 | Triage RUSTSEC-2026-0387; upgrade crypto-bigint to a fixed version (0.7.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0387, or the triage is recorded. |
+| P3 | QSI-2026-58583 | Triage RUSTSEC-2026-0190; upgrade anyhow to a fixed version (1.0.103) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0190, or the triage is recorded. |
+| P3 | QSI-2026-58589 | Triage RUSTSEC-2026-0190; upgrade anyhow to a fixed version (1.0.103) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0190, or the triage is recorded. |
+| P3 | QSI-2026-58586 | Triage RUSTSEC-2026-0620; upgrade curve25519-dalek to a fixed version (5.1.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0620, or the triage is recorded. |
 ### 90 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-56721 | Add ECDSA, Ed25519, Schnorr (BIP-340) usages at the wallet's transaction signing to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56680 | Add RSA usages at file:releases/pubkeys/JuliusWiedemann.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56681 | Add RSA usages at file:releases/pubkeys/JunghoonLee.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56682 | Add RSA usages at file:releases/pubkeys/My1.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56683 | Add RSA usages at file:releases/pubkeys/My1.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56684 | Add RSA usages at file:releases/pubkeys/TheCharlatan.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56685 | Add RSA usages at file:releases/pubkeys/beerosagos.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56686 | Add RSA usages at file:releases/pubkeys/benma.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56687 | Add RSA usages at file:releases/pubkeys/brianddk.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56688 | Add RSA usages at file:releases/pubkeys/cstenglein.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56689 | Add RSA usages at file:releases/pubkeys/frknakk.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56690 | Add RSA usages at file:releases/pubkeys/guggerf.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56691 | Add RSA usages at file:releases/pubkeys/jonathancross.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56692 | Add RSA usages at file:releases/pubkeys/jonathancross.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56693 | Add RSA usages at file:releases/pubkeys/nickez.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56694 | Add RSA usages at file:releases/pubkeys/offbyn.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56695 | Add Ed25519 usages at file:releases/pubkeys/psteiger.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56696 | Add RSA usages at file:releases/pubkeys/stadicus.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56697 | Add RSA usages at file:releases/pubkeys/strnbrg.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56698 | Add RSA usages at file:releases/pubkeys/sutterseba.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56699 | Add RSA usages at file:releases/pubkeys/tomasvrba.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56700 | Add RSA usages at file:releases/pubkeys/userofreddit44.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56701 | Add RSA usages at file:releases/pubkeys/x1ddos.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56702 | Add RSA usages at file:releases/pubkeys/x1ddos.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56703 | Add RSA usages at file:releases/pubkeys/x1ddos.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56704 | Add Ed25519 usages at file:releases/pubkeys/yaziza.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56705 | Add RSA usages at file:releases/pubkeys/yaziza.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56706 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56709 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56679 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56708 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56711 | Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56712 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56707 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56710 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56713 | Add ECDSA usages at file:external/cryptoauthlib/app/pkcs11/README.md to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56716 | Add MQV usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56717 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56714 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56715 | Add Finite-field Diffie-Hellman usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-56719 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P4 | QSI-2026-56721 | Plan migration of ECDSA, Ed25519, Schnorr (BIP-340) to ? (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ? or a hybrid scheme in use. |
-| P4 | QSI-2026-56680 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56681 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56682 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56683 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56684 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56685 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56686 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56687 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56688 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56689 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56690 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56691 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56692 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56693 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56694 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56695 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56696 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56697 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56698 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56699 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56700 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56701 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56702 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56703 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56704 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56705 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56706 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-56709 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-56679 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-56708 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-56711 | Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-56712 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-56707 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-56710 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-56713 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-56716 | Plan migration of MQV to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-56717 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-56714 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-56715 | Plan migration of Finite-field Diffie-Hellman to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-56719 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-56720 | Use an AEAD mode (GCM) with unique nonces. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
-| P4 | QSI-2026-56758 | Update the development and build dependencies listed in the evidence. | root-cause fix | The dependency scan reports no advisories for tooling packages, or the remaining ones are recorded. |
-| P4 | QSI-2026-56724 | Replace bare-metal with a maintained alternative or record why it stays. | root-cause fix | bare-metal replaced, or the decision recorded. |
+| P3 | QSI-2026-58581 | Add ECDSA, Ed25519, Schnorr (BIP-340) usages at the wallet's transaction signing to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58540 | Add RSA usages at file:releases/pubkeys/JuliusWiedemann.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58541 | Add RSA usages at file:releases/pubkeys/JunghoonLee.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58542 | Add RSA usages at file:releases/pubkeys/My1.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58543 | Add RSA usages at file:releases/pubkeys/My1.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58544 | Add RSA usages at file:releases/pubkeys/TheCharlatan.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58545 | Add RSA usages at file:releases/pubkeys/beerosagos.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58546 | Add RSA usages at file:releases/pubkeys/benma.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58547 | Add RSA usages at file:releases/pubkeys/brianddk.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58548 | Add RSA usages at file:releases/pubkeys/cstenglein.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58549 | Add RSA usages at file:releases/pubkeys/frknakk.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58550 | Add RSA usages at file:releases/pubkeys/guggerf.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58551 | Add RSA usages at file:releases/pubkeys/jonathancross.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58552 | Add RSA usages at file:releases/pubkeys/jonathancross.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58553 | Add RSA usages at file:releases/pubkeys/nickez.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58554 | Add RSA usages at file:releases/pubkeys/offbyn.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58555 | Add Ed25519 usages at file:releases/pubkeys/psteiger.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58556 | Add RSA usages at file:releases/pubkeys/stadicus.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58557 | Add RSA usages at file:releases/pubkeys/strnbrg.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58558 | Add RSA usages at file:releases/pubkeys/sutterseba.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58559 | Add RSA usages at file:releases/pubkeys/tomasvrba.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58560 | Add RSA usages at file:releases/pubkeys/userofreddit44.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58561 | Add RSA usages at file:releases/pubkeys/x1ddos.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58562 | Add RSA usages at file:releases/pubkeys/x1ddos.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58563 | Add RSA usages at file:releases/pubkeys/x1ddos.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58564 | Add Ed25519 usages at file:releases/pubkeys/yaziza.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58565 | Add RSA usages at file:releases/pubkeys/yaziza.asc to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58566 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58569 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58539 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58568 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58571 | Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58572 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58567 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58570 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58573 | Add ECDSA usages at file:external/cryptoauthlib/app/pkcs11/README.md to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58576 | Add MQV usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58577 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58574 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58575 | Add Finite-field Diffie-Hellman usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-58579 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P4 | QSI-2026-58581 | Plan migration of ECDSA, Ed25519, Schnorr (BIP-340) to ? (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ? or a hybrid scheme in use. |
+| P4 | QSI-2026-58540 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58541 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58542 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58543 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58544 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58545 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58546 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58547 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58548 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58549 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58550 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58551 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58552 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58553 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58554 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58555 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58556 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58557 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58558 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58559 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58560 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58561 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58562 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58563 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58564 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58565 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58566 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
+| P4 | QSI-2026-58569 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
+| P4 | QSI-2026-58539 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
+| P4 | QSI-2026-58568 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
+| P4 | QSI-2026-58571 | Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
+| P4 | QSI-2026-58572 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
+| P4 | QSI-2026-58567 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
+| P4 | QSI-2026-58570 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
+| P4 | QSI-2026-58573 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P4 | QSI-2026-58576 | Plan migration of MQV to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
+| P4 | QSI-2026-58577 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
+| P4 | QSI-2026-58574 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
+| P4 | QSI-2026-58575 | Plan migration of Finite-field Diffie-Hellman to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
+| P4 | QSI-2026-58579 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
+| P4 | QSI-2026-58580 | Use an AEAD mode (GCM) with unique nonces. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P4 | QSI-2026-58618 | Update the development and build dependencies listed in the evidence. | root-cause fix | The dependency scan reports no advisories for tooling packages, or the remaining ones are recorded. |
+| P4 | QSI-2026-58584 | Replace bare-metal with a maintained alternative or record why it stays. | root-cause fix | bare-metal replaced, or the decision recorded. |
 
 ## 11. Tools used
 
 - blockchain 1.0.0
-- certificates 1.3.0
-- chain_map 1.1.0
+- certificates 1.3.1
+- chain_map 1.2.0
 - configs 1.3.0
 - crediting 1.5.2
-- dependencies 1.6.2
+- dependencies 1.6.3
 - hndl 1.0.0
 - inventory_document 1.1.0
 - jvm_crypto 1.0.0
@@ -3883,7 +3899,7 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 - ton_contracts 1.0.0
 - validator_keys 1.2.0
 - wallet_login 1.0.0
-- qsi-engine 1.38.0
+- qsi-engine 1.39.0
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
@@ -3970,7 +3986,7 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 
 ## Appendices: Cryptographic inventory
 
-By origin: dependency manifests 10 (0 Shor-breakable) · keys and certificates 44 (44 Shor-breakable) · own code 89 (45 Shor-breakable) · third-party code in the tree 63 (28 Shor-breakable).
+By origin: dependency manifests 10 (0 Shor-breakable) · keys and certificates 44 (44 Shor-breakable) · own code 93 (49 Shor-breakable) · third-party code in the tree 63 (28 Shor-breakable).
 
 | Algorithm | Parameter | Library | Quantum status | Classical status | Count | Locations | Examples |
 |---|---|---|---|---|---|---|---|
@@ -4005,16 +4021,16 @@ By origin: dependency manifests 10 (0 Shor-breakable) · keys and certificates 4
 | ECDH |  |  | vulnerable (Shor) | acceptable | 7 | 7 | external/cryptoauthlib/lib/calib/calib_command.h:181; external/cryptoauthlib/lib/calib/calib_ecdh.c:159; external/cryptoauthlib/lib/mbedtls/atca_mbedtls_ecdh.c |
 | ECDSA | secp256r1 |  | vulnerable (Shor) | acceptable | 1 | 1 | external/cryptoauthlib/app/pkcs11/README.md (line 280) |
 | ECDSA |  |  | vulnerable (Shor) | acceptable | 14 | 14 | external/cryptoauthlib/lib/crypto/atca_crypto_sw_ecdsa.c; external/cryptoauthlib/lib/crypto/atca_crypto_sw_ecdsa.h; external/cryptoauthlib/lib/mbedtls/atca_mbedtls_ecdsa.c:51 |
-| ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 21 | 21 | messages/btc.proto:4; messages/eth.proto:4; py/bitbox02/bitbox02/bitbox02/bitbox02.py:21 |
+| ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 23 | 23 | messages/btc.proto:4; messages/eth.proto:4; py/bitbox02/bitbox02/bitbox02/bitbox02.py:21 |
 | ECDSA | P-256 |  | vulnerable (Shor) | acceptable | 1 | 1 | src/rust/util/src/p256.rs:28 |
-| Ed25519 | BIP32-Ed25519 |  | vulnerable (Shor) | acceptable | 1 | 1 | messages/cardano.proto:4 |
+| Ed25519 | BIP32-Ed25519 |  | vulnerable (Shor) | acceptable | 2 | 2 | messages/cardano.proto:4; src/rust/bitbox02-rust/src/hww/api/cardano/address.rs:1 |
 | Ed25519 | Ed25519 |  | vulnerable (Shor) | acceptable | 10 | 10 | releases/pubkeys/psteiger.asc (line 1); releases/pubkeys/yaziza.asc (line 1); src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs:11 |
 | Finite-field Diffie-Hellman |  |  | vulnerable (Shor) | acceptable | 1 | 1 | external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c:125 |
 | MQV |  |  | vulnerable (Shor) | acceptable | 1 | 1 | external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c:105 |
 | RSA | 4096-bit |  | vulnerable (Shor) | acceptable | 33 | 33 | releases/pubkeys/JuliusWiedemann.asc (line 1); releases/pubkeys/JunghoonLee.asc (line 1); releases/pubkeys/My1.asc (line 1) |
 | RSA | 2048-bit |  | vulnerable (Shor) | acceptable | 5 | 5 | releases/pubkeys/My1.asc (line 1); releases/pubkeys/brianddk.asc (line 1); releases/pubkeys/jonathancross.asc (line 1) |
 | RSA | 3072-bit |  | vulnerable (Shor) | acceptable | 3 | 3 | releases/pubkeys/userofreddit44.asc (line 1); releases/pubkeys/x1ddos.asc (line 1) |
-| Schnorr (BIP-340) | secp256k1, Taproot |  | vulnerable (Shor) | acceptable | 1 | 1 | messages/btc.proto:4 |
+| Schnorr (BIP-340) | secp256k1, Taproot |  | vulnerable (Shor) | acceptable | 2 | 2 | messages/btc.proto:4; src/rust/bitbox02-rust/src/hww/api/bitcoin/bip143.rs:1 |
 | Schnorr (BIP-340) |  |  | vulnerable (Shor) | acceptable | 3 | 3 | src/rust/bitbox02-rust/src/hww/api/bitcoin/common.rs:289; src/rust/bitbox02-rust/src/keystore.rs:897; src/rust/streaming-silent-payments/src/lib.rs:12 |
 | X25519 | X25519 |  | vulnerable (Shor) | acceptable | 14 | 14 | external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/Hacl_Curve25519.h:18; external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/everest.h:25; external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/vs2010/Hacl_Curve25519.h:18 |
 | X25519 |  |  | vulnerable (Shor) | acceptable | 1 | 1 | external/optiga-trust-m/external/mbedtls/3rdparty/everest/library/Hacl_Curve25519_joined.c |

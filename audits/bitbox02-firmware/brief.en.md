@@ -1,6 +1,6 @@
 # Post-quantum cryptography review: bitbox02-firmware @ ae548ef4e40f
 
-*One-page brief* · Reviewed: 2026-12-09 11:26 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: BitBox (Shift Crypto) — public repository (passive review)
+*One-page brief* · Reviewed: 2026-12-09 21:14 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: BitBox (Shift Crypto) — public repository (passive review)
 
 Source: https://github.com/BitBoxSwiss/bitbox02-firmware/tree/ae548ef4e40f548a17542ba457f138db4fa0069d
 
@@ -12,13 +12,13 @@ Source: https://github.com/BitBoxSwiss/bitbox02-firmware/tree/ae548ef4e40f548a17
 
 ## What matters most
 
-1. **Critical** · certifi 2022.12.7 is affected by GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320) (QSI-2026-56652)\
+1. **Critical** · certifi 2022.12.7 is affected by GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320) (QSI-2026-58512)\
    What to do: Upgrade to a fixed version (2026.10.18).
-2. **High** · jinja2 3.1.2 is affected by GHSA-gmj6-6f8f-6699 (CVE-2024-56201, PYSEC-2026-1472) (QSI-2026-56657)\
+2. **High** · jinja2 3.1.2 is affected by GHSA-gmj6-6f8f-6699 (CVE-2024-56201, PYSEC-2026-1472) (QSI-2026-58517)\
    What to do: Upgrade to a fixed version (3.1.5).
-3. **High** · urllib3 1.26.15 is affected by GHSA-2xpw-w6gg-jr37 (CVE-2025-66471, PYSEC-2026-1994) (QSI-2026-56667)\
+3. **High** · urllib3 1.26.15 is affected by GHSA-2xpw-w6gg-jr37 (CVE-2025-66471, PYSEC-2026-1994) (QSI-2026-58527)\
    What to do: Upgrade to a fixed version (2.6.0).
-4. **Medium** · Transaction signing for 3 chain(s) relies on elliptic-curve signatures (QSI-2026-56641) · *confirmed by the analyst*\
+4. **Medium** · Transaction signing for 3 chain(s) relies on elliptic-curve signatures (QSI-2026-58501) · *confirmed by the analyst*\
    What to do: Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains…
 
 61 more in the full report.
@@ -42,7 +42,7 @@ Analyst review: 16 confirmed, 5 not applicable, 0 dismissed as false positives. 
 
 Static review of source code and manifests; files analysed: 2646. No requests were sent to the owner's systems.
 
-Full report, content SHA-256: `d958101a8ba81ccf7edf37a77d56958b9eb8923f691cce9632fd160702601d25`
+Full report, content SHA-256: `f141fdee9de5e492fdb5cd463858fbf50811690ed0ebf1ae7736eebaa668a279`
 
 Full report signature (report.sig.json): Ed25519 key, then the ML-DSA-65 one where it co-signs, SHA-256 fingerprints `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5`. bundle.sig.json lists the SHA-256 of every file in this bundle and is signed too; verify-bundle checks it offline.
 

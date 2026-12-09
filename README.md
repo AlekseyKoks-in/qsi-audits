@@ -2,7 +2,7 @@
 
 61 audit bundles over **53 codebases**: a machine-readable inventory of every cryptographic
 primitive the scanner found, what it is used for, and what a quantum computer does to it. Across those codebases
-**4,045 inventory rows**, of which **1,991 fall to Shor's algorithm**, **28 are post-quantum** and
+**4,120 inventory rows**, of which **2,066 fall to Shor's algorithm**, **28 are post-quantum** and
 **13 are hybrid** (post-quantum combined with classical), from **30,745 parsed files**. Those last two
 are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum" that was
 28+13-style addition of the two, which is why one number appeared in two different places.
@@ -17,15 +17,15 @@ table to read before quoting any other number in this repository.
 | a line of source code | 2,286 | 1,494 |
 | name of a dependency in a manifest | 869 | 0 |
 | name of a source file (low confidence) | 348 | 155 |
+| the chain a wallet supports | 189 | 189 |
 | a deployed smart contract | 121 | 3 |
 | OpenPGP key committed to the repository | 119 | 119 |
-| the chain a wallet supports | 114 | 114 |
 | a certificate or key file | 101 | 53 |
 | other | 87 | 53 |
 
 Two things in that table are worth saying out loud rather than leaving for a careful reader to notice.
 
-**155 of the 1,991 Shor-breakable rows rest on the name of a source file**, not on a line of
+**155 of the 2,066 Shor-breakable rows rest on the name of a source file**, not on a line of
 code. That signal exists because `trezor-firmware/crypto/pbkdf2.c` *defines* PBKDF2 instead of calling it, so no
 call-site pattern reaches it and the inventory missed it entirely — a file named after an algorithm is the project
 telling you what is in it. It is still weaker evidence than a call, the reports mark it `confidence: low`, and a
@@ -569,6 +569,30 @@ Engine 1.38.0 signs a bundle three times: with Ed25519 and ML-DSA-65, the keys a
 hash-based signature that rests on neither a lattice nor a curve. `verify.py` checks the first two in these bundles as in
 every other; the third key is `public_key_slhdsa.pem` in each of the 8.
 
+## Correction, 2026-12-09: the chains a wallet signs for, read from its code as well
+
+`CHAINMAP-QV` names the chains whose transactions a wallet's code signs, and the inventory holds a row for each chain,
+scheme and place in the code that shows it. Engine 1.38.0 read them from message definitions alone (`.proto` files
+and their packages), so it missed chains a wallet implements in code of its own and counted packages that are not a
+wallet's. Engine 1.39.0 also reads per-chain code directories (one module per chain, such as `packages/coin-bitcoin`
+or `rust/apps/ethereum`), and no longer counts the packages of a chain's own node or of a protocol, copies of
+third-party code bundled in the tree, or the chains of a copied hardware-wallet protocol that the wallet's own code does
+not use. Rows read from a per-chain module carry `confidence: medium`, rows read from a message file `high`.
+`agave` is Solana's validator: its 4 rows came from the node's own message files (`solana.storage.ConfirmedBlock`, `solana.storage.Entries`, `solana.storage.TransactionByAddr` and `solana.wen_restart_proto`: ledger storage and the restart protocol), not from transactions a wallet signs, so it has neither those rows nor `CHAINMAP-QV` now. `bitbox02-firmware` names the same 3 chains, and its per-chain modules in `src/rust/bitbox02-rust/src/hww/api/` add 4 rows. `trustwallet-wallet-core` implements its chains in per-chain modules in `rust/chains/`, `rust/wallet_core_rs/src/ffi/` and `src/`, which give 84 rows; among them is Bitcoin Cash, which has no message file of its own, so it now names 44 chains instead of 43. Of the Cosmos SDK's message files only those of transactions and keys count now (`cosmos.tx`, `cosmos.crypto`), so the 8 rows read from the messages of its modules (authz, bank, base, distribution, gov, multisig, signing, and staking) go, as does the row of Greenfield's bridge messages (`greenfield.bridge`); both chains are still named. The engine matches 28 directories there to no chain in QSI's table, `Groestlcoin`, `THORChain`, `Waves` and `Zilliqa` among them; the report's coverage lists them, and they are not counted. `monero` and `trezor-firmware` read the same chains from the same rows as before.
+
+The 8 bundles of the re-issue above (5 codebases and 3 English twins) were re-audited with it
+later the same day, at their recorded commit, tree, language, risk profile and analyst decisions; every other bundle is
+the one published on 24 November. Every inventory row that is not a chain's is as it was, and so is every finding of the
+code itself but `CHAINMAP-QV`. The portfolio's figures move from 4,045 rows and 1,991 Shor-breakable to **4,120** and **2,066**, and those of the Bitcoin self-custody slice from 823 and 570 to **827** and **574**. Their advisory findings are as they were.
+
+| codebase | chains before | after | inventory rows before | after | Shor-breakable before | after | findings before | after |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `agave` | 1 | **0** | 212 | **208** | 115 | **111** | 116 | **115** |
+| `bitbox02-firmware` | 3 | **3** | 206 | **210** | 117 | **121** | 80 | **80** |
+| `monero` | 1 | **1** | 137 | **137** | 99 | **99** | 43 | **43** |
+| `trezor-firmware` | 11 | **11** | 113 | **113** | 74 | **74** | 11 | **11** |
+| `trustwallet-wallet-core` | 43 | **44** | 398 | **473** | 293 | **368** | 29 | **29** |
+
 ## Institutional ledgers and bank-facing platforms
 
 A separate study, kept out of the totals above: Canton, Arc, Hyperledger Fabric and Besu, Corda and the Open Bank
@@ -600,7 +624,7 @@ These bundles use two of those three methods and **declare the third**: live net
 19 March 2027, so nobody can claim conformance to them yet.
 
 The memorandum's algorithm table names seven quantum-vulnerable algorithms and then adds "Other non-PQC
-Asymmetric Algorithms". Measured here, **40% of the 1,991 Shor-breakable rows fall only under
+Asymmetric Algorithms". Measured here, **40% of the 2,066 Shor-breakable rows fall only under
 that catch-all**, across 18 distinct algorithms, the largest being Ed25519 — which the memorandum never
 names. A tool built from the seven named algorithms finds RSA and ECDSA and misses the cryptography modern
 systems are actually built from. The full mapping, and the one gap this exercise found in my own registry (MQV,
@@ -610,9 +634,9 @@ the seventh named algorithm, which had no entry), are in
 
 On 27 October 2026 NIST published **IR 8547 in final form**, stricter than its 2024 draft: ECDSA, EdDSA, RSA and
 Diffie-Hellman are now deprecated after 2030 at every key size, not only at 112 bits. Measured here, that puts a
-2030 milestone on **342 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
-and up — and says nothing at all about the 473 secp256k1 rows, a curve NIST never approved; with the
-535 rows in families no NIST standard covers, about half of the exposure here (1,008 of 1,991 rows) sits outside NIST's dates.
+2030 milestone on **344 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
+and up — and says nothing at all about the 504 secp256k1 rows, a curve NIST never approved; with the
+545 rows in families no NIST standard covers, about half of the exposure here (1,049 of 2,066 rows) sits outside NIST's dates.
 The split is section 3 of the same report.
 
 ## A check any project can run: does your scanner have a word for this cryptography?
@@ -720,12 +744,12 @@ exclude all 8 so nothing is counted twice.
 
 ## The Bitcoin self-custody slice
 
-Ten codebases, **823 inventory rows, 570 Shor-breakable**. This is the slice cited in grant
+Ten codebases, **827 inventory rows, 574 Shor-breakable**. This is the slice cited in grant
 applications, so it is here in full.
 
 | codebase | upstream | commit | files | inventory rows | Shor-breakable | post-quantum |
 |---|---|---|---:|---:|---:|---:|
-| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 2646 | 206 | 117 | 0 |
+| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 2646 | 210 | 121 | 0 |
 | `jade` | Blockstream (Jade) | `a59d14c2b397` | 733 | 149 | 112 | 0 |
 | `libwally-core` | Blockstream (libwally) | `374df231d054` | 245 | 108 | 86 | 0 |
 | `trezor-firmware` | SatoshiLabs (Trezor) | `72489948b3c4` | 411 | 113 | 74 | 7 |
@@ -747,9 +771,9 @@ none.
 
 | codebase | upstream | commit | files | inventory rows | Shor-breakable | post-quantum |
 |---|---|---|---:|---:|---:|---:|
-| `trustwallet-wallet-core` | Trust Wallet | `adf80f8bac98` | 1695 | 398 | 293 | 0 |
-| `agave` | Anza (Solana) | `7700cb3128c1` | 1287 | 212 | 115 | 0 |
-| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 2646 | 206 | 117 | 0 |
+| `trustwallet-wallet-core` | Trust Wallet | `adf80f8bac98` | 1695 | 473 | 368 | 0 |
+| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 2646 | 210 | 121 | 0 |
+| `agave` | Anza (Solana) | `7700cb3128c1` | 1287 | 208 | 111 | 0 |
 | `jade` | Blockstream (Jade) | `a59d14c2b397` | 733 | 149 | 112 | 0 |
 | `zebra` | Zcash Foundation | `147a6a8bf7d3` | 437 | 146 | 68 | 0 |
 | `librustzcash` | Electric Coin Company (Zcash) | `8672a4b2d60f` | 333 | 144 | 23 | 0 |
@@ -858,7 +882,7 @@ that is the most useful message I can get — the two corrections above both beg
 
 Подписанные комплекты аудита (61) по **53 кодовым базам**: машиночитаемая инвентаризация
 криптографических примитивов — какой алгоритм, где, для чего, и что с ним делает квантовый компьютер. Всего
-**4 045 строк инвентаризации**, из них **1 991 ломает алгоритм Шора**, и **28 уже
+**4 120 строк инвентаризации**, из них **2 066 ломает алгоритм Шора**, и **28 уже
 постквантовых**; разобрано **30 745 файлов**.
 
 Каждый комплект привязан к коммиту апстрима, несёт подпись Ed25519 и CBOM в формате CycloneDX и сделан до того,
@@ -879,6 +903,16 @@ NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в �
 по бюллетеням в этих комплектах стало 1 454 вместо 433; инвентаризация не изменилась, кроме одной
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору
 1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). На прежнем пределе остаётся: `audits/nitro`.
+
+**Поправка 9 декабря.** `CHAINMAP-QV` называет сети, транзакции которых подписывает код кошелька, а в
+инвентаризации на каждую сеть, схему и место в коде, где это видно, есть строка. Движок 1.38.0 брал сети только из
+определений сообщений (`.proto`), поэтому пропускал сети, которые кошелёк реализует своим кодом, и считал пакеты, не
+принадлежащие кошельку. Движок 1.39.0 читает и каталоги кода по сетям (модуль на сеть) и не считает пакеты узла
+самой сети или протокола, сторонний код в дереве и сети скопированного протокола аппаратного кошелька, если код самого
+кошелька этим протоколом не пользуется. Строки из модулей идут с `confidence: medium`, из файлов сообщений — с `high`.
+`agave` — валидатор Solana: его 4 строки взяты из файлов сообщений самого узла (`solana.storage.ConfirmedBlock`, `solana.storage.Entries`, `solana.storage.TransactionByAddr` и `solana.wen_restart_proto`: хранение леджера и протокол перезапуска), а не из транзакций, которые подписывает кошелёк, поэтому ни этих строк, ни `CHAINMAP-QV` у него теперь нет. У `bitbox02-firmware` те же 3 сети, а модули по сетям в `src/rust/bitbox02-rust/src/hww/api/` дают ещё 4 строки. `trustwallet-wallet-core` реализует сети в модулях по сетям (`rust/chains/`, `rust/wallet_core_rs/src/ffi/` и `src/`), они дают 84 строки; среди них Bitcoin Cash, для которой отдельного файла сообщений нет, поэтому сетей теперь 44 вместо 43. Из файлов сообщений Cosmos SDK теперь считаются только файлы транзакций и ключей (`cosmos.tx`, `cosmos.crypto`), поэтому ушли 8 строк из сообщений его модулей (authz, bank, base, distribution, gov, multisig, signing и staking) и строка сообщений моста Greenfield (`greenfield.bridge`); обе сети по-прежнему названы. Ещё 28 каталогов там движок не сопоставил ни с одной сетью таблицы QSI (среди них `Groestlcoin`, `THORChain`, `Waves` и `Zilliqa`); они перечислены в покрытии отчёта и не считаются. У `monero` и `trezor-firmware` сети и строки прежние. Комплекты (8 вместе с английскими) переаудированы в тот же день на тех же
+коммитах: строки инвентаризации, кроме строк сетей, и находки собственного кода, кроме `CHAINMAP-QV`, прежние.
+Итог портфеля: строк 4 045 → **4 120**, по Шору 1 991 → **2 066**; в биткоин-срезе 823 → 827 и 570 → 574. Находки по бюллетеням прежние. Таблица — в английском разделе.
 
 **Перевыпуск 9 декабря.** Код кошельков 5 кодовых баз (`agave`, `bitbox02-firmware`, `monero`, `trezor-firmware` и `trustwallet-wallet-core`) подписывает транзакции
 для названных сетей, и в их комплектах есть находка `CHAINMAP-QV`. Движок 1.38.0 добавляет к ней, что каждая сеть
@@ -944,7 +978,7 @@ SPHINCS+ и ML-DSA сканер читал как Ed25519: в `trezor-vendored-c
 версии тех же аудитов, а `trezor-vendored-crypto` — подаудит вложенного каталога внутри `trezor-firmware`. В
 итогах они исключены, иначе портфель считал бы себя дважды.
 
-**Срез самостоятельного хранения биткоина:** десять кодовых баз, **823 строки, 570 ломает Шор**. Та же
+**Срез самостоятельного хранения биткоина:** десять кодовых баз, **827 строк, 574 ломает Шор**. Та же
 криптография лежит в трёх разных местах — Jade вносит исходники libwally в своё дерево, Krux подключает `embit`
 как git-подмодуль, SeedSigner — тот же `embit` как релиз с PyPI с замком по хешу, — поэтому аудит, не прошедший
 по закреплению, объявляет биткоин-подписанта чистым. И три самых рекомендуемых аппаратных кошелька разошлись: у

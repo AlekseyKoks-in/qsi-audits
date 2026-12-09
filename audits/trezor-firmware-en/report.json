@@ -1,8 +1,8 @@
 {
-  "content_sha256": "db6cc04f364dadb71bb29373297e0417a69a18ae72260ef0c700122ce6e69793",
+  "content_sha256": "cb86e9fb3afbaf475d100904018e453a2668b35cead62012b46dc1a655ee0a52",
   "schema": "qsi.report/1",
   "language": "en",
-  "generated_at": "2026-12-09T11:40:20.211566+00:00",
+  "generated_at": "2026-12-09T21:29:05.669220+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -15,13 +15,13 @@
     "is_demo": false
   },
   "audit": {
-    "id": "a6495fee-61ee-4340-813e-dc1ed97140c5",
+    "id": "42e1f014-3062-4c9e-aad2-42a3bd429e60",
     "mode": "document",
     "title": "Document audit: trezor-firmware-en",
     "status": "completed",
-    "engine_version": "1.38.0",
-    "started_at": "2026-12-09T11:40:05.761695+00:00",
-    "finished_at": "2026-12-09T11:40:20.060524+00:00",
+    "engine_version": "1.39.0",
+    "started_at": "2026-12-09T21:28:51.548152+00:00",
+    "finished_at": "2026-12-09T21:29:05.526165+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Crypto exchange, custodian or wallet",
     "parameters": {
@@ -2609,71 +2609,6 @@
       "status": "checked"
     },
     {
-      "area": "chain_map",
-      "detail": "common/protob/messages-benchmark.proto: Bitcoin",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-bitcoin.proto: Bitcoin",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-cardano.proto: Cardano",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-eos.proto: EOS",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-ethereum-eip712.proto: Ethereum and EVM chains",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-ethereum.proto: Ethereum and EVM chains",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-monero.proto: Monero",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-nem.proto: NEM",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-ripple.proto: XRP Ledger",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-solana.proto: Solana",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-stellar.proto: Stellar",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-tezos.proto: Tezos",
-      "status": "checked"
-    },
-    {
-      "area": "chain_map",
-      "detail": "common/protob/messages-tron.proto: Tron",
-      "status": "checked"
-    },
-    {
       "area": "dependencies",
       "detail": "core/embed/projects/bootloader/Cargo.toml: 9 dependencies parsed (0 pinned)",
       "status": "checked"
@@ -4589,6 +4524,71 @@
       "status": "checked"
     },
     {
+      "area": "chain_map",
+      "detail": "common/protob/messages-benchmark.proto: Bitcoin",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-bitcoin.proto: Bitcoin",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-cardano.proto: Cardano",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-eos.proto: EOS",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-ethereum-eip712.proto: Ethereum and EVM chains",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-ethereum.proto: Ethereum and EVM chains",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-monero.proto: Monero",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-nem.proto: NEM",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-ripple.proto: XRP Ledger",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-solana.proto: Solana",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-stellar.proto: Stellar",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-tezos.proto: Tezos",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "common/protob/messages-tron.proto: Tron",
+      "status": "checked"
+    },
+    {
       "area": "entropy",
       "detail": "random-number generation: 373 code files read with 722 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
       "status": "checked"
@@ -4622,17 +4622,6 @@
       ]
     },
     {
-      "area": "chain_map",
-      "status": "checked",
-      "count": 13,
-      "rows": 13,
-      "examples": [
-        "common/protob/messages-benchmark.proto: Bitcoin",
-        "common/protob/messages-bitcoin.proto: Bitcoin",
-        "common/protob/messages-cardano.proto: Cardano"
-      ]
-    },
-    {
       "area": "dependencies",
       "status": "checked",
       "count": 2,
@@ -4662,6 +4651,17 @@
         "core/embed/sec/optiga/unix/certs/T2B1.der: certificates/keys parsed",
         "core/embed/sec/optiga/unix/certs/T3B1.der: certificates/keys parsed",
         "core/embed/sec/optiga/unix/certs/T3T1.der: certificates/keys parsed"
+      ]
+    },
+    {
+      "area": "chain_map",
+      "status": "checked",
+      "count": 13,
+      "rows": 13,
+      "examples": [
+        "common/protob/messages-benchmark.proto: Bitcoin",
+        "common/protob/messages-bitcoin.proto: Bitcoin",
+        "common/protob/messages-cardano.proto: Cardano"
       ]
     },
     {
@@ -5209,17 +5209,17 @@
   },
   "findings": [
     {
-      "id": "5ab709fd-2bc2-42c9-9584-c1a3097ccae4",
-      "public_id": "QSI-2026-56823",
+      "id": "3b3a26c1-ed51-46a3-bf82-89d85a5bd756",
+      "public_id": "QSI-2026-58683",
       "rule_id": "CHAINMAP-QV",
       "title": "Transaction signing for 11 chain(s) relies on elliptic-curve signatures",
       "description": "The wallet's message definitions cover Bitcoin, Cardano, EOS, Ethereum and EVM chains, Monero, NEM, Solana, Stellar, Tezos, Tron, XRP Ledger. These chains authorize transactions with ECDSA, Ed25519, Schnorr (BIP-340), which Shor's algorithm breaks on a cryptographically relevant quantum computer. A wallet cannot move a chain to post-quantum signatures on its own: the chain has to adopt a scheme first. Post-quantum account signatures of these chains (QSI review of 2026-12-09): Tron — test network only: FN-DSA-512 and ML-DSA-44 accounts on the Nile test network since June 2026; the main network (java-tron 4.8.2.4) has no post-quantum signatures and no announced date; Bitcoin — planned: BIP-360 (Pay-to-Merkle-Root) is a draft with no activation plan; Ethereum and EVM chains — planned: on Ethereum, verification precompiles for ML-DSA (EIP-8051, EIP-8355) and Falcon (EIP-8052) are drafts not scheduled for any upgrade; other EVM chains decide on their own; Solana — planned: a native program for pre-registered post-quantum recovery keys (Falcon-512, ML-DSA-44, SLH-DSA-128s) is planned for Q1 2027, with 31 March 2027 as the target; wallets are asked to support backup-key registration and Ed25519-PoKoS proofs; Stellar — planned: under the SDF Quantum Preparedness Plan, ML-DSA verification comes to Soroban for contract accounts in 2026 and quantum-safe signers to classic accounts through a Core Advancement Proposal in 2027, keeping addresses; XRP Ledger — planned: Ripple's roadmap (April 2026) targets a full transition to post-quantum signatures through a new amendment no later than 2028.",
       "impact": "Once a CRQC exists, an attacker who sees an account's public key could derive the private key and move funds; how soon keys are exposed depends on each chain (address reuse, account model).",
       "recommendation": "Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. Keep the signing layer crypto-agile per chain (algorithm identifiers in messages and storage, room for larger keys and signatures) and track each chain's post-quantum proposals, so that a new scheme can be added when a chain activates it.",
       "retest": "Re-run when a chain activates a post-quantum signature scheme or the wallet adds one.",
-      "limitations": "This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Chains are recognized from the names of the message definitions (.proto files and packages); the schemes are the chains' documented account signatures, not an analysis of the wallet's signing code. The post-quantum status of each chain is QSI's reading of the chain's releases and published plans on the review date; plans and dates change.",
-      "method": "Message definitions (.proto) matched to QSI's table of chain signature schemes and to its review of the chains' post-quantum account signatures.",
-      "repro": "Open the .proto files named in the evidence.",
+      "limitations": "This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Chains are recognized from the names of the message definitions (.proto files and packages) and of per-chain code directories (one module per chain, such as packages/coin-bitcoin or rust/apps/ethereum). Not counted: copies of third-party code bundled in the tree, packages of a chain's own node or of a protocol, and the chains of a copied hardware-wallet protocol that the wallet's own code does not use. The schemes are the chains' documented account signatures, not an analysis of the wallet's signing code. The post-quantum status of each chain is QSI's reading of the chain's releases and published plans on the review date; plans and dates change.",
+      "method": "Message definitions (.proto) and per-chain code directories matched to QSI's table of chain signature schemes and to its review of the chains' post-quantum account signatures.",
+      "repro": "Open the .proto files and the per-chain directories named in the evidence.",
       "category": "blockchain",
       "classification": "pq_long_term_risk",
       "severity": "medium",
@@ -5234,8 +5234,8 @@
       },
       "affected_asset": "chain-map",
       "data_source": "common/protob/messages-benchmark.proto",
-      "analyzer": "chain_map 1.38.0",
-      "detected_at": "2026-12-09T11:40:20.046296+00:00",
+      "analyzer": "chain_map 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.509051+00:00",
       "risk_score": 56.8,
       "risk_breakdown": {
         "mosca": {
@@ -5380,8 +5380,8 @@
           "content": "package hw.trezor.messages.bitcoin;",
           "content_sha256": "d58a0f922546e5589a782c4c431b203a948e0ba3367b16acc48b083757337b57",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120832+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580457+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-benchmark.proto#L2"
         },
         {
@@ -5391,8 +5391,8 @@
           "content": "package hw.trezor.messages.bitcoin;",
           "content_sha256": "d58a0f922546e5589a782c4c431b203a948e0ba3367b16acc48b083757337b57",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120843+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580524+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-bitcoin.proto#L2"
         },
         {
@@ -5402,8 +5402,8 @@
           "content": "package hw.trezor.messages.cardano;",
           "content_sha256": "790478e3c9df02a9cc167174f39aa681bc17bc797f083b31cf5bc62de73da6d2",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120848+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580530+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-cardano.proto#L2"
         },
         {
@@ -5413,8 +5413,8 @@
           "content": "package hw.trezor.messages.eos;",
           "content_sha256": "1bc71146f1570006a9a973ea956409f0e3a01cb63fa24947ee54d8bf842a73c5",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120853+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580535+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-eos.proto#L2"
         },
         {
@@ -5424,8 +5424,8 @@
           "content": "package hw.trezor.messages.ethereum_eip712;",
           "content_sha256": "1e20c49087fd2d8274025478654c869acc2208573fb52d553fd9ae6ad5b2e57b",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120858+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580539+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-ethereum-eip712.proto#L2"
         },
         {
@@ -5435,8 +5435,8 @@
           "content": "package hw.trezor.messages.ethereum;",
           "content_sha256": "2c715738dc6f29a41f531184d048ec35830475da4152cdbdc22a4ee88cc1327c",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120862+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580544+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-ethereum.proto#L2"
         },
         {
@@ -5446,8 +5446,8 @@
           "content": "package hw.trezor.messages.monero;",
           "content_sha256": "2a60fdbae9c4da472daabb0e85b95bb7592b561df57b5344c02f5d168a37c8d9",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120867+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580549+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-monero.proto#L2"
         },
         {
@@ -5457,8 +5457,8 @@
           "content": "package hw.trezor.messages.nem;",
           "content_sha256": "ae6d3c9d0ee3ae3e09e2007756938e4722cde7d467e71445ec9bdaa4af8d8e8a",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120872+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580554+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-nem.proto#L2"
         },
         {
@@ -5468,8 +5468,8 @@
           "content": "package hw.trezor.messages.ripple;",
           "content_sha256": "fc5096c71f30511dd5c0ea991b9a539f8aa06b6516b8317d4f738e6f164d30bb",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120876+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580559+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-ripple.proto#L2"
         },
         {
@@ -5479,8 +5479,8 @@
           "content": "package hw.trezor.messages.solana;",
           "content_sha256": "bfc45618be53d3facd05de533c2d5bb4a77983730fe6ec3542fb7c63e67a6d17",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120881+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580563+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-solana.proto#L2"
         },
         {
@@ -5490,8 +5490,8 @@
           "content": "package hw.trezor.messages.stellar;",
           "content_sha256": "fad5a4b7a72a767742eb23629aef3942a53935e1c62cde7787ccad8cedb0e31a",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120886+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580568+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-stellar.proto#L2"
         },
         {
@@ -5501,8 +5501,8 @@
           "content": "package hw.trezor.messages.tezos;",
           "content_sha256": "967d28a5f166e7d47d445277efcfecf0dc0f0596300340afd84afa0277ee829b",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120890+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580573+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-tezos.proto#L2"
         },
         {
@@ -5512,8 +5512,8 @@
           "content": "package hw.trezor.messages.tron;",
           "content_sha256": "19b3678a04d39ff5ab88fc9368ffcc08a139179c086ed362f6b6a4b2391b46ea",
           "source_sha256": null,
-          "collector": "chain_map 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.120895+00:00",
+          "collector": "chain_map 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.580578+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-tron.proto#L2"
         }
       ],
@@ -5551,8 +5551,8 @@
       ]
     },
     {
-      "id": "67eac0e6-306e-43e0-877a-8e13aa71f9f8",
-      "public_id": "QSI-2026-56813",
+      "id": "d5c9569c-bed6-4d55-b951-a5e09b0d82f6",
+      "public_id": "QSI-2026-58673",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Ed25519: firmware and boot verification (root of trust) (2 file(s))",
       "description": "4 reference(s) to Ed25519 across 2 file(s), e.g. core/embed/sec/image/boot_header.c:81. Role, judged from paths, function names and nearby code: firmware and boot verification (root of trust). These public keys are fixed in the bootloader or the device: with a cryptographically relevant quantum computer (CRQC) an attacker forges a firmware signature, and replacing the keys needs a bootloader update in the field.",
@@ -5576,8 +5576,8 @@
       },
       "affected_asset": "source-code:Ed25519:root_of_trust",
       "data_source": "core/embed/sec/image/boot_header.c",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:40:19.938695+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.407149+00:00",
       "risk_score": 43.4,
       "risk_breakdown": {
         "mosca": {
@@ -5673,8 +5673,8 @@
           "content": "   80 |     int ec_result =\n   81 |         ed25519_sign_open(hash, sizeof(hash), BOARDLOADER_EC_KEYS[key_idx],\n   82 |                           sig->ec_signature[sig_idx]);",
           "content_sha256": "b2af0c1adee8c4fb6c493c712f1d917bb01ae6443327255e3d28e94b27eb762e",
           "source_sha256": "4506855d1b81cc19bb839d161266bed6404090dc9628c47de448fd17206b1df4",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.950790+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.420025+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/core/embed/sec/image/boot_header.c#L81"
         },
         {
@@ -5684,8 +5684,8 @@
           "content": "  189 |   return sectrue *\n  190 |          (0 == ed25519_sign_open(fingerprint, IMAGE_HASH_DIGEST_LENGTH, pub,\n  191 |                                  *(const ed25519_signature *)hdr->sig));",
           "content_sha256": "dfcc4a69e889974486837aa4be50157bff4a2e73e324925df33bc30df7fc03b3",
           "source_sha256": "3977fe12259f229c80c911094ff36164c6def2f15b20c36c6597edfac3997fef",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.950800+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.420034+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/core/embed/sec/image/image.c#L190"
         },
         {
@@ -5695,8 +5695,8 @@
           "content": "  248 |   return sectrue *\n  249 |          (0 == ed25519_sign_open(fingerprint, IMAGE_HASH_DIGEST_LENGTH, pub,\n  250 |                                  *(const ed25519_signature *)hdr->sig));",
           "content_sha256": "708bc289abcbd866d09ef041c2d9869e54b53f060c69c50d2f9fd26d00edadd2",
           "source_sha256": "3977fe12259f229c80c911094ff36164c6def2f15b20c36c6597edfac3997fef",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.950805+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.420039+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/core/embed/sec/image/image.c#L249"
         },
         {
@@ -5706,8 +5706,8 @@
           "content": "  410 |   return sectrue *\n  411 |          (0 == ed25519_sign_open(hash, IMAGE_HASH_DIGEST_LENGTH, pub,\n  412 |                                  *(const ed25519_signature *)vhdr->sig));",
           "content_sha256": "69cfc8f4b867ff5bea83d7fbadbbfe788411ba06e037fc81aa3ceca6b842628b",
           "source_sha256": "3977fe12259f229c80c911094ff36164c6def2f15b20c36c6597edfac3997fef",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.950810+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.420043+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/core/embed/sec/image/image.c#L411"
         }
       ],
@@ -5745,8 +5745,8 @@
       ]
     },
     {
-      "id": "aef6f651-0206-445f-b504-711faa50d2b9",
-      "public_id": "QSI-2026-56815",
+      "id": "d451fe03-14c2-46e9-b892-5b445977dc79",
+      "public_id": "QSI-2026-58675",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable X25519: channel key exchange (TLS, Noise, handshakes) (3 file(s))",
       "description": "14 reference(s) to X25519 across 3 file(s), e.g. core/embed/sec/tropic/tropic.c:383. Role, judged from paths, function names and nearby code: channel key exchange (TLS, Noise, handshakes). Traffic protected by this key exchange can be recorded now and decrypted later; a hybrid exchange keeps the classical guarantees and adds post-quantum ones.",
@@ -5770,8 +5770,8 @@
       },
       "affected_asset": "source-code:X25519:channel",
       "data_source": "core/embed/sec/tropic/tropic.c",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:40:19.962702+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.431839+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -5867,8 +5867,8 @@
           "content": "  382 |   curve25519_key trezor_public = {0};\n  383 |   curve25519_scalarmult_basepoint(trezor_public, trezor_private);\n  384 | ",
           "content_sha256": "6a8b8eac9f12e02ddff658df23166595bf7d7db27950826444f652d9b3d16687",
           "source_sha256": "06c12cd103221953f5062cac17dcdac5ce30c90faf1c5765074b0059bff4acb2",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.978966+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.443752+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/core/embed/sec/tropic/tropic.c#L383"
         },
         {
@@ -5878,8 +5878,8 @@
           "content": "  186 |                 sizeof(ctx->initiator_ephemeral_private_key));\n  187 |   curve25519_scalarmult_basepoint(request->initiator_ephemeral_public_key,\n  188 |                                   ctx->initiator_ephemeral_private_key);",
           "content_sha256": "92dfee834b4c368531df7ad9283f7d6639899197e7d98ba295c0e2ca0305c92f",
           "source_sha256": "2ddf35ff89fa3390d2c2bc86dd137a4426ed6cf889a88c104ed8a779c1120b9f",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.978974+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.443761+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/noise_kk1.c#L187"
         },
         {
@@ -5889,8 +5889,8 @@
           "content": "  198 |   curve25519_key responder_public_key = {0};\n  199 |   curve25519_scalarmult_basepoint(responder_public_key, responder_private_key);\n  200 | ",
           "content_sha256": "561606d6dbe7a1230e6670690b51b03eeb28f323fcc81250a5a75dd012373b11",
           "source_sha256": "2ddf35ff89fa3390d2c2bc86dd137a4426ed6cf889a88c104ed8a779c1120b9f",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.978979+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.443766+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/noise_kk1.c#L199"
         },
         {
@@ -5900,8 +5900,8 @@
           "content": "  204 |   curve25519_key responder_ephemeral_public_key = {0};\n  205 |   curve25519_scalarmult_basepoint(responder_ephemeral_public_key,\n  206 |                                   responder_ephemeral_private_key);",
           "content_sha256": "e17fd3f06c5cea712465187e110e0ea951f81d40d8ce732a92df067866302bc6",
           "source_sha256": "2ddf35ff89fa3390d2c2bc86dd137a4426ed6cf889a88c104ed8a779c1120b9f",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.978985+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.443771+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/noise_kk1.c#L205"
         },
         {
@@ -5911,8 +5911,8 @@
           "content": "  137 |                uint8_t (*output)[NOISE_XXPSK3_DHLEN]) {\n  138 |   curve25519_scalarmult(*output, *private_key, *public_key);\n  139 | }",
           "content_sha256": "9648d44dace3fff12b561c2e3e511312ec7def54cb7275384d84c2778cdbb3df",
           "source_sha256": "5550a2dcad0d68deb78bc1266fe4aaa6a4fe25e9c267593fa8840d5ece19c6ee",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.978991+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.443777+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/noise_xxpsk3.c#L138"
         },
         {
@@ -5922,8 +5922,8 @@
           "content": "  196 |   (*private_key)[31] |= 64;\n  197 |   curve25519_scalarmult_basepoint(*public_key, *private_key);\n  198 | }",
           "content_sha256": "4e128b42ab2d3d6fed69a9574f691e939ebc76321a124491053274cc9b5770eb",
           "source_sha256": "5550a2dcad0d68deb78bc1266fe4aaa6a4fe25e9c267593fa8840d5ece19c6ee",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.978996+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.443781+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/noise_xxpsk3.c#L197"
         }
       ],
@@ -5961,8 +5961,8 @@
       ]
     },
     {
-      "id": "7c30b170-f3fd-4b44-a127-6faf6a7a586e",
-      "public_id": "QSI-2026-56816",
+      "id": "fe0ea849-38f9-4617-8096-90d3aaed9e64",
+      "public_id": "QSI-2026-58676",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable ECDSA: transaction and message signing (4 file(s))",
       "description": "13 reference(s) to ECDSA across 4 file(s), e.g. crypto/bip32.c:40. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.",
@@ -5986,8 +5986,8 @@
       },
       "affected_asset": "source-code:ECDSA:transaction_signing",
       "data_source": "crypto/bip32.c",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:40:19.976036+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.441052+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -6083,8 +6083,8 @@
           "content": "   39 | #include \"nist256p1.h\"\n   40 | #include \"secp256k1.h\"\n   41 | #include \"sha2.h\"",
           "content_sha256": "a9165bffdef5ae27e2ba39ddb3d8ba0c10eb9341570969040cd15e1128810354",
           "source_sha256": "2429e49ef1cc89c504ae0815c890c5bac059606b775811c38e8bc1369be903f9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.989493+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.453925+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/bip32.c#L40"
         },
         {
@@ -6094,8 +6094,8 @@
           "content": "  669 |   if (node->curve->params) {\n  670 |     return ecdsa_sign_digest(node->curve->params, node->private_key, digest,\n  671 |                              sig, pby, is_canonical);",
           "content_sha256": "81ebab5faffac9ea0878d776655e59b42e6187f392af97d4484cd8633ebb2b8b",
           "source_sha256": "2429e49ef1cc89c504ae0815c890c5bac059606b775811c38e8bc1369be903f9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.989504+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.453934+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/bip32.c#L670"
         },
         {
@@ -6105,8 +6105,8 @@
           "content": "   23 | \n   24 | #include \"secp256k1.h\"\n   25 | ",
           "content_sha256": "aaefce0c635dd2025b251d5f2b3a6d7e5d4f3329ad49681589c1452ed3fcf659",
           "source_sha256": "0a3762230f652a872f84a42b790b7c774be8a1a48564965d752f111ae5d1ce69",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.989510+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.453940+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/secp256k1.c#L24"
         },
         {
@@ -6116,8 +6116,8 @@
           "content": "   25 | \n   26 | const ecdsa_curve secp256k1 = {\n   27 |     /* .prime */ {/*.val =*/{0x1ffffc2f, 0x1ffffff7, 0x1fffffff, 0x1fffffff,",
           "content_sha256": "3fcb800f4c815d9d84ae60c3e4f2b8a6a4de071b52686015e530cfcd254dcd05",
           "source_sha256": "0a3762230f652a872f84a42b790b7c774be8a1a48564965d752f111ae5d1ce69",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.989515+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.453945+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/secp256k1.c#L26"
         },
         {
@@ -6127,8 +6127,8 @@
           "content": "   54 |     {\n   55 | #include \"secp256k1.table\"\n   56 |     }",
           "content_sha256": "7e89b542010777ba928e99a932d1a071fb882a321b72f98f8f748d3584428fe4",
           "source_sha256": "0a3762230f652a872f84a42b790b7c774be8a1a48564965d752f111ae5d1ce69",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.989520+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.453950+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/secp256k1.c#L55"
         },
         {
@@ -6138,8 +6138,8 @@
           "content": "   31 | \n   32 | extern const ecdsa_curve secp256k1;\n   33 | extern const curve_info secp256k1_info;",
           "content_sha256": "5257b883e95e417a1661c06e7caa265fe8170e9ff108435e83c354ca6b840dad",
           "source_sha256": "ea553cc2e389005fd1b3041d3efbc169e57a03e1150f462f3f36e1858e612612",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.989525+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.453955+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/secp256k1.h#L32"
         },
         {
@@ -6149,8 +6149,8 @@
           "content": "   29 | \n   30 | #include \"vendor/secp256k1-zkp/include/secp256k1.h\"\n   31 | #include \"vendor/secp256k1-zkp/include/secp256k1_extrakeys.h\"",
           "content_sha256": "ef19a8a2b914c5235289dd3b646042c2401b62b2b6e4014c65666ba7ec2c07b6",
           "source_sha256": "05e714da983b70ec8a124dbc24e25d3481b34d08c59a75e50ce3b07679056977",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.989530+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.453959+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/zkp_bip340.c#L30"
         },
         {
@@ -6160,8 +6160,8 @@
           "content": "   30 | #include \"vendor/secp256k1-zkp/include/secp256k1.h\"\n   31 | #include \"vendor/secp256k1-zkp/include/secp256k1_extrakeys.h\"\n   32 | #include \"vendor/secp256k1-zkp/include/secp256k1_schnorrsig.h\"",
           "content_sha256": "860dd605d6fca510e08f9c516a9e05341047eef9ba000f45bcfc306db7ea4787",
           "source_sha256": "05e714da983b70ec8a124dbc24e25d3481b34d08c59a75e50ce3b07679056977",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.989535+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.453965+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/zkp_bip340.c#L31"
         },
         {
@@ -6171,8 +6171,8 @@
           "content": "   31 | #include \"vendor/secp256k1-zkp/include/secp256k1_extrakeys.h\"\n   32 | #include \"vendor/secp256k1-zkp/include/secp256k1_schnorrsig.h\"\n   33 | ",
           "content_sha256": "f0d785deb2e91ec837b7e79180e1ee76920a0e886315f256da82f00db6ae5a5f",
           "source_sha256": "05e714da983b70ec8a124dbc24e25d3481b34d08c59a75e50ce3b07679056977",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.989540+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.453969+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/zkp_bip340.c#L32"
         }
       ],
@@ -6210,8 +6210,8 @@
       ]
     },
     {
-      "id": "ce0aa721-ae01-4119-80e5-a8b76ad73c53",
-      "public_id": "QSI-2026-56819",
+      "id": "2b7362db-17fa-4975-b0ca-33261b6fae78",
+      "public_id": "QSI-2026-58679",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Ed25519: transaction and message signing (3 file(s))",
       "description": "10 reference(s) to Ed25519 across 3 file(s), e.g. crypto/bip32.c:477. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.",
@@ -6235,8 +6235,8 @@
       },
       "affected_asset": "source-code:Ed25519:transaction_signing",
       "data_source": "crypto/bip32.c",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:40:20.007223+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.469768+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -6332,8 +6332,8 @@
           "content": "  476 |     if (node->curve == &ed25519_info) {\n  477 |       ed25519_publickey(node->private_key, node->public_key + 1);\n  478 |     } else if (node->curve == &ed25519_sha3_info) {",
           "content_sha256": "c93b42f00e9370066521cf79c2798fde91c9b2822853563ab3afceb469dabc28",
           "source_sha256": "2429e49ef1cc89c504ae0815c890c5bac059606b775811c38e8bc1369be903f9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.018931+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.481254+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/bip32.c#L477"
         },
         {
@@ -6343,8 +6343,8 @@
           "content": "  478 |     } else if (node->curve == &ed25519_sha3_info) {\n  479 |       ed25519_publickey_sha3(node->private_key, node->public_key + 1);\n  480 | #if USE_KECCAK",
           "content_sha256": "8ed678007d138957d9e205451ce947cd59213b5bbbb84462156ddd6ed04a303c",
           "source_sha256": "2429e49ef1cc89c504ae0815c890c5bac059606b775811c38e8bc1369be903f9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.018941+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.481262+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/bip32.c#L479"
         },
         {
@@ -6354,8 +6354,8 @@
           "content": "  481 |     } else if (node->curve == &ed25519_keccak_info) {\n  482 |       ed25519_publickey_keccak(node->private_key, node->public_key + 1);\n  483 | #endif",
           "content_sha256": "183902ffc93a30934c7802c54d27eec2bd33efac586d1eead5fbcac4656e92f8",
           "source_sha256": "2429e49ef1cc89c504ae0815c890c5bac059606b775811c38e8bc1369be903f9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.018948+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.481268+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/bip32.c#L482"
         },
         {
@@ -6365,8 +6365,8 @@
           "content": "  206 |                            const ed25519_secret_key private_key,\n  207 |                            ed25519_signature signature) {\n  208 |   if (private_key != NULL && signature != NULL) {",
           "content_sha256": "ffe72c257d7484e9296d04484e172589e186505be9b773b097a0e5e0aa0f47f2",
           "source_sha256": "c8858bed9e52cdac8606b46455d3af935a248941877b0360dc725e2044f74cc4",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.018954+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.481273+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/nem.c#L207"
         },
         {
@@ -6376,8 +6376,8 @@
           "content": "  208 |   if (private_key != NULL && signature != NULL) {\n  209 |     ed25519_sign_keccak(ctx->buffer, ctx->offset, private_key, signature);\n  210 |   }",
           "content_sha256": "19f8b44e8439c39d9fd1783e94997f6dabee1f50815d190afaab2ec10e81c58e",
           "source_sha256": "c8858bed9e52cdac8606b46455d3af935a248941877b0360dc725e2044f74cc4",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.018959+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.481277+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/nem.c#L209"
         },
         {
@@ -6387,8 +6387,8 @@
           "content": "   89 |                            const ed25519_secret_key private_key,\n   90 |                            ed25519_signature signature);\n   91 | ",
           "content_sha256": "89c1645bf199ca12171f92e84bfa0d38b9fd2b1d2d4638a2e9aa3431e9ffdf38",
           "source_sha256": "cdb89fd8d040261a129f20221e3c79814619857cf307266cbd6ed16d99e08bae",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.018964+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.481282+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/nem.h#L90"
         }
       ],
@@ -6426,8 +6426,8 @@
       ]
     },
     {
-      "id": "08e15d2f-945f-422e-9038-105b245f62a5",
-      "public_id": "QSI-2026-56822",
+      "id": "aa094191-e354-42fe-b447-180e92df3717",
+      "public_id": "QSI-2026-58682",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (1 file(s))",
       "description": "2 reference(s) to Schnorr (BIP-340) across 1 file(s), e.g. crypto/zkp_bip340.c:139. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.",
@@ -6451,8 +6451,8 @@
       },
       "affected_asset": "source-code:Schnorr (BIP-340):transaction_signing",
       "data_source": "crypto/zkp_bip340.c",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:40:20.036572+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.499140+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -6548,8 +6548,8 @@
           "content": "  138 |   if (result == 0) {\n  139 |     if (secp256k1_schnorrsig_sign32(context_writable, signature_bytes, digest,\n  140 |                                     &keypair, auxiliary_data) != 1) {",
           "content_sha256": "0cf0a8147e0f6339f73b0bb98dcde6414ca590a73ef0343d41e17dcc39812427",
           "source_sha256": "05e714da983b70ec8a124dbc24e25d3481b34d08c59a75e50ce3b07679056977",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.049053+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.513558+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/zkp_bip340.c#L139"
         },
         {
@@ -6559,8 +6559,8 @@
           "content": "  175 |   if (result == 0) {\n  176 |     if (secp256k1_schnorrsig_verify(context_read_only, signature_bytes, digest,\n  177 |                                     32, &xonly_pubkey) != 1) {",
           "content_sha256": "713fd6fd7674234717caf272b5694b243a75dca531942f64b80fb738a30cdcb5",
           "source_sha256": "05e714da983b70ec8a124dbc24e25d3481b34d08c59a75e50ce3b07679056977",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.049062+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.513568+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/zkp_bip340.c#L176"
         }
       ],
@@ -6598,8 +6598,8 @@
       ]
     },
     {
-      "id": "f73a6546-8c71-4e89-ab0f-fbdf55c2a84a",
-      "public_id": "QSI-2026-56814",
+      "id": "9d55f8e5-24b2-4a75-bc4a-5a3b39a1f030",
+      "public_id": "QSI-2026-58674",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (2 file(s))",
       "description": "2 reference(s) to ECDSA across 2 file(s), e.g. core/embed/sec/optiga/optiga_commands.c:1055. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier.",
@@ -6623,8 +6623,8 @@
       },
       "affected_asset": "source-code:ECDSA:authentication",
       "data_source": "core/embed/sec/optiga/optiga_commands.c",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:40:19.946841+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.416166+00:00",
       "risk_score": 40.2,
       "risk_breakdown": {
         "mosca": {
@@ -6720,8 +6720,8 @@
           "content": " 1054 | \n 1055 |   if (0 != ecdsa_sign_digest(&nist256p1, TA_PRIV_KEY, digest, &sop_cmd1[81],\n 1056 |                              NULL, NULL)) {",
           "content_sha256": "c6bd24690265c1b07db19daf28e91399ac13d6eb0cbc38c1205a7879e8cc5525",
           "source_sha256": "9cfb47224dfdc5400ffccd64e0bdafc94598d870e43a06664163f15879e767d3",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.966187+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.434498+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/core/embed/sec/optiga/optiga_commands.c#L1055"
         },
         {
@@ -6731,8 +6731,8 @@
           "content": "   57 |   uint8_t raw_signature[ECDSA_RAW_SIGNATURE_SIZE] = {0};\n   58 |   int ret = ecdsa_sign_digest(&nist256p1, DEVICE_PRIV_KEY, digest,\n   59 |                               raw_signature, NULL, NULL);",
           "content_sha256": "fa6d6a3639322b2dfe9b568a69249366c4ac66f519d039a02e601df7e31f0449",
           "source_sha256": "8098dc92e54f18853be020b5ce9fca365ca33eafa694784bd8783b998ab768c8",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:19.966200+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.434507+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/core/embed/sec/optiga/unix/optiga.c#L58"
         }
       ],
@@ -6770,8 +6770,8 @@
       ]
     },
     {
-      "id": "b49048ea-d99e-4dd8-8440-3d109da615e4",
-      "public_id": "QSI-2026-56817",
+      "id": "5d6fb8ac-9c42-449c-a50b-78638ffc612a",
+      "public_id": "QSI-2026-58677",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable ECDH: role not determined (2 file(s))",
       "description": "3 reference(s) to ECDH across 2 file(s), e.g. crypto/bip32.c:702. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.",
@@ -6795,8 +6795,8 @@
       },
       "affected_asset": "source-code:ECDH:general",
       "data_source": "crypto/bip32.c",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:40:19.986812+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.451286+00:00",
       "risk_score": 40.2,
       "risk_breakdown": {
         "mosca": {
@@ -6892,8 +6892,8 @@
           "content": "  701 |     *result_size = 0;\n  702 |     return 1;  // ECDH is not supported\n  703 |   }",
           "content_sha256": "389be3881695685895f920c4ceb0ad2dce6816c07e0808be71ddd0d9276f3d93",
           "source_sha256": "2429e49ef1cc89c504ae0815c890c5bac059606b775811c38e8bc1369be903f9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.000596+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.463783+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/bip32.c#L702"
         },
         {
@@ -6903,8 +6903,8 @@
           "content": "   32 | #include \"vendor/secp256k1-zkp/include/secp256k1.h\"\n   33 | #include \"vendor/secp256k1-zkp/include/secp256k1_ecdh.h\"\n   34 | #include \"vendor/secp256k1-zkp/include/secp256k1_extrakeys.h\"",
           "content_sha256": "25cb88a1c594a8f8715ce5616f68f879732113346875c72386eae3a59ad78acb",
           "source_sha256": "bf9f86cfb6cd8826db58eec012d766f88515633d7a382ce401291ab172970418",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.000606+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.463792+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/zkp_ecdsa.c#L33"
         },
         {
@@ -6914,8 +6914,8 @@
           "content": "  461 | \n  462 |   if (secp256k1_ecdh(context_writable, session_key, &public_key,\n  463 |                      private_key_bytes, plain_hash_function, NULL) != 1) {",
           "content_sha256": "3d362852669116be4ced1989d89e39cba9a5759a60bfd485b3a3957a9fe202b4",
           "source_sha256": "bf9f86cfb6cd8826db58eec012d766f88515633d7a382ce401291ab172970418",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.000612+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.463798+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/zkp_ecdsa.c#L462"
         }
       ],
@@ -6953,8 +6953,8 @@
       ]
     },
     {
-      "id": "56ad4f99-20a9-4e94-ad57-0dd2695a3d64",
-      "public_id": "QSI-2026-56818",
+      "id": "4a5d7e65-b640-4135-a181-ab3cf5067792",
+      "public_id": "QSI-2026-58678",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable X25519: role not determined (3 file(s))",
       "description": "6 reference(s) to X25519 across 3 file(s), e.g. crypto/bip32.c:485. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.",
@@ -6978,8 +6978,8 @@
       },
       "affected_asset": "source-code:X25519:general",
       "data_source": "crypto/bip32.c",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:40:19.997944+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.461278+00:00",
       "risk_score": 40.2,
       "risk_breakdown": {
         "mosca": {
@@ -7075,8 +7075,8 @@
           "content": "  484 |     } else if (node->curve == &curve25519_info) {\n  485 |       curve25519_scalarmult_basepoint(node->public_key + 1, node->private_key);\n  486 | #if USE_CARDANO",
           "content_sha256": "20d65e62022d83190469af099e68f304e380abf8949209c7259d85048d87b803",
           "source_sha256": "2429e49ef1cc89c504ae0815c890c5bac059606b775811c38e8bc1369be903f9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.009501+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.472125+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/bip32.c#L485"
         },
         {
@@ -7086,8 +7086,8 @@
           "content": "  695 |     }\n  696 |     curve25519_scalarmult(session_key + 1, node->private_key,\n  697 |                           peer_public_key + 1);",
           "content_sha256": "812181201a85f579d5d09a17ff9a49f0fa03fb8fcd9619daad1e577da9b7e1fe",
           "source_sha256": "2429e49ef1cc89c504ae0815c890c5bac059606b775811c38e8bc1369be903f9",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.009510+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.472135+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/bip32.c#L696"
         },
         {
@@ -7097,8 +7097,8 @@
           "content": "  273 | void\n  274 | curve25519_scalarmult_basepoint(curve25519_key pk, const curve25519_key e) {\n  275 | \tcurve25519_key ec = {0};",
           "content_sha256": "822b93d7b53ae8cde5036e6fca18fcafece86f3fbc88b6bc5cc54d1cb5797cf5",
           "source_sha256": "ef450fd2ea3296b3d9848e2b4a27d91807011103c95dca493339d6fc0319c55e",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.009515+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.472140+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519.c#L274"
         },
         {
@@ -7108,8 +7108,8 @@
           "content": "  302 | void\n  303 | curve25519_scalarmult(curve25519_key mypublic, const curve25519_key secret, const curve25519_key basepoint) {\n  304 | \tcurve25519_key e = {0};",
           "content_sha256": "37ac0de6a16b455ba9987423827a952280ef698f728ebf87d1abffd5eb988187",
           "source_sha256": "ef450fd2ea3296b3d9848e2b4a27d91807011103c95dca493339d6fc0319c55e",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.009520+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.472145+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519.c#L303"
         },
         {
@@ -7119,8 +7119,8 @@
           "content": "   28 | \n   29 | void curve25519_scalarmult(curve25519_key mypublic, const curve25519_key secret, const curve25519_key basepoint);\n   30 | void curve25519_scalarmult_basepoint(curve25519_key mypublic, const curve25519_key secret);",
           "content_sha256": "7441e37eaff8b03f481182a533b231b8fa511fdd3274ae0e4e3e11d30856b7f4",
           "source_sha256": "9d9ceea846c11ecd32ca4bc6e19b5169d7ecbc7b4dbabf62b335228df66b721f",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.009526+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.472150+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519.h#L29"
         },
         {
@@ -7130,8 +7130,8 @@
           "content": "   29 | void curve25519_scalarmult(curve25519_key mypublic, const curve25519_key secret, const curve25519_key basepoint);\n   30 | void curve25519_scalarmult_basepoint(curve25519_key mypublic, const curve25519_key secret);\n   31 | ",
           "content_sha256": "64e240fedc50cea38d023195f79cd62e4ad04135aa27e585b1d044f65f9eb20b",
           "source_sha256": "9d9ceea846c11ecd32ca4bc6e19b5169d7ecbc7b4dbabf62b335228df66b721f",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.009531+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.472154+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519.h#L30"
         }
       ],
@@ -7169,8 +7169,8 @@
       ]
     },
     {
-      "id": "b43d0aca-cee2-45be-9735-f44546a9218e",
-      "public_id": "QSI-2026-56820",
+      "id": "1e9ee647-183b-496e-9bbe-b4ba3f81d1e0",
+      "public_id": "QSI-2026-58680",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable ECDSA: role not determined (8 file(s))",
       "description": "50 reference(s) to ECDSA across 8 file(s), e.g. crypto/curves.c:25. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.",
@@ -7194,8 +7194,8 @@
       },
       "affected_asset": "source-code:ECDSA:general",
       "data_source": "crypto/curves.c",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:40:20.016737+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.479124+00:00",
       "risk_score": 40.2,
       "risk_breakdown": {
         "mosca": {
@@ -7291,8 +7291,8 @@
           "content": "   24 | \n   25 | const char SECP256K1_NAME[] = \"secp256k1\";\n   26 | const char SECP256K1_DECRED_NAME[] = \"secp256k1-decred\";",
           "content_sha256": "af1973cfc17dac6a1989d2dd3431fe53093e5f4ec5cdcd8f9bcc9eca21824254",
           "source_sha256": "6117082c17ca7f8e0fee9b39218d4911bc111dcc0e0aa6c733c9c3c8b882e146",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.027826+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.490572+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/curves.c#L25"
         },
         {
@@ -7302,8 +7302,8 @@
           "content": "   25 | const char SECP256K1_NAME[] = \"secp256k1\";\n   26 | const char SECP256K1_DECRED_NAME[] = \"secp256k1-decred\";\n   27 | const char SECP256K1_GROESTL_NAME[] = \"secp256k1-groestl\";",
           "content_sha256": "df8e4e49ae68afc481ddc06f8dce5afbfe7451fba7984f22c7d5d57602f2471f",
           "source_sha256": "6117082c17ca7f8e0fee9b39218d4911bc111dcc0e0aa6c733c9c3c8b882e146",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.027835+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.490581+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/curves.c#L26"
         },
         {
@@ -7313,8 +7313,8 @@
           "content": "   26 | const char SECP256K1_DECRED_NAME[] = \"secp256k1-decred\";\n   27 | const char SECP256K1_GROESTL_NAME[] = \"secp256k1-groestl\";\n   28 | const char SECP256K1_SMART_NAME[] = \"secp256k1-smart\";",
           "content_sha256": "ed9fb77eedfc925096d5cd8386f66c89e44624dc25a9b75b49b3c11861e85b25",
           "source_sha256": "6117082c17ca7f8e0fee9b39218d4911bc111dcc0e0aa6c733c9c3c8b882e146",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.027841+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.490586+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/curves.c#L27"
         },
         {
@@ -7324,8 +7324,8 @@
           "content": "   37 | #include \"rfc6979.h\"\n   38 | #include \"secp256k1.h\"\n   39 | #ifdef USE_SECP256K1_ZKP_ECDSA",
           "content_sha256": "44a615006e3d1200cc0d551f228b76e71bc6480255ec5e98e0c98d49cfb275fb",
           "source_sha256": "76140e6cea8e4b04b5e388f295bbd71f43471e8fdec252bb014a4ab9ee067478",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.027846+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.490591+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ecdsa.c#L38"
         },
         {
@@ -7335,8 +7335,8 @@
           "content": "  671 |   hasher_Raw(hasher_sign, msg, msg_len, hash);\n  672 |   int res = ecdsa_sign_digest(curve, priv_key, hash, sig, pby, is_canonical);\n  673 |   memzero(hash, sizeof(hash));",
           "content_sha256": "e6ea0e71dbb0e64b63b0e5cb5ceef206cf4767db7abb4f45a5b76f4a23a218dc",
           "source_sha256": "76140e6cea8e4b04b5e388f295bbd71f43471e8fdec252bb014a4ab9ee067478",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.027850+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.490595+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ecdsa.c#L672"
         },
         {
@@ -7346,8 +7346,8 @@
           "content": "  982 |   if (!curve) {\n  983 |     curve = &secp256k1;\n  984 |   }",
           "content_sha256": "0809fafc1eba50e65dafc9e1fbeb55b5344f95d8c0a7474d1054332494da2a9c",
           "source_sha256": "76140e6cea8e4b04b5e388f295bbd71f43471e8fdec252bb014a4ab9ee067478",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.027855+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.490600+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ecdsa.c#L983"
         },
         {
@@ -7357,8 +7357,8 @@
           "content": "   97 |                int (*is_canonical)(uint8_t by, uint8_t sig[64]));\n   98 | int ecdsa_sign_digest(const ecdsa_curve *curve, const uint8_t *priv_key,\n   99 |                       const uint8_t *digest, uint8_t *sig, uint8_t *pby,",
           "content_sha256": "9286f08eb43642fb5f95454a9d75f988673971caeab2b04687a958b20033c8e6",
           "source_sha256": "206848978bfff6c343e44eee2ce3b8ecda31a920b9f5618ef3eaaeb0d77175a5",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.027860+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.490604+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ecdsa.h#L98"
         },
         {
@@ -7368,8 +7368,8 @@
           "content": "  129 |                  uint32_t msg_len);\n  130 | int ecdsa_verify_digest(const ecdsa_curve *curve, const uint8_t *pub_key,\n  131 |                         const uint8_t *sig, const uint8_t *digest);",
           "content_sha256": "5ad92182d47e7850613b3230f1ccd1d44384b955791f31f7345f17c971ca1dc7",
           "source_sha256": "206848978bfff6c343e44eee2ce3b8ecda31a920b9f5618ef3eaaeb0d77175a5",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.027865+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.490610+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ecdsa.h#L130"
         },
         {
@@ -7379,8 +7379,8 @@
           "content": "   17 |     \"ripemd160\",\n   18 |     \"secp256k1\",\n   19 |     \"sha2\",",
           "content_sha256": "35d07f36d6767d0d01fc07a769cd4a7df500e6c1d293d069fe8ef2f79547c1e6",
           "source_sha256": "7d35389b6dd2553ff3f32e2c567d4c79fb86f59d058377a96a8854a054c91d59",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.027869+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.490614+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/setup.py#L18"
         },
         {
@@ -7390,8 +7390,8 @@
           "content": "    7 | #include \"ecdsa.h\"\n    8 | #include \"secp256k1.h\"\n    9 | ",
           "content_sha256": "de5f2fc1cd87824b1ddf275bb2273a6b7a26fe992025d825d1bbcb429b21a86c",
           "source_sha256": "c9cda21c0539505e8d7503178bc33a1a3fbb0c610ec9b1660a21566bf9a0d7bf",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.027874+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.490619+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/tools/bip39bruteforce.c#L8"
         }
       ],
@@ -7429,8 +7429,8 @@
       ]
     },
     {
-      "id": "5776984b-6c0b-4571-8418-eb027198611f",
-      "public_id": "QSI-2026-56821",
+      "id": "4674aa21-d09f-48f6-a42e-6121b98c7a39",
+      "public_id": "QSI-2026-58681",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Ed25519: role not determined (4 file(s))",
       "description": "21 reference(s) to Ed25519 across 4 file(s), e.g. crypto/ed25519-donna/ed25519-keccak.h:10. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.",
@@ -7454,8 +7454,8 @@
       },
       "affected_asset": "source-code:Ed25519:general",
       "data_source": "crypto/ed25519-donna/ed25519-keccak.h",
-      "analyzer": "source_code 1.38.0",
-      "detected_at": "2026-12-09T11:40:20.025581+00:00",
+      "analyzer": "source_code 1.39.0",
+      "detected_at": "2026-12-09T21:29:05.488387+00:00",
       "risk_score": 40.2,
       "risk_breakdown": {
         "mosca": {
@@ -7551,8 +7551,8 @@
           "content": "    9 | \n   10 | void ed25519_publickey_keccak(const ed25519_secret_key sk, ed25519_public_key pk);\n   11 | ",
           "content_sha256": "9374afb8171aa7b315e6f8553b4065cfc7badf444f7da8747c0ebb0952478ab0",
           "source_sha256": "b75b56fd205bb694cb18c32e1054f68160a35f73a03fb9fc53db82b237713ad1",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.038852+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.501513+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519-keccak.h#L10"
         },
         {
@@ -7562,8 +7562,8 @@
           "content": "   11 | \n   12 | int ed25519_sign_open_keccak(const unsigned char *m, size_t mlen, const ed25519_public_key pk, const ed25519_signature RS);\n   13 | void ed25519_sign_keccak(const unsigned char *m, size_t mlen, const ed25519_secret_key sk, ed25519_signature RS);",
           "content_sha256": "f1505aedb366f82a780a48e9d03c23168a3f8db8d473041211d4b29183f97ae4",
           "source_sha256": "b75b56fd205bb694cb18c32e1054f68160a35f73a03fb9fc53db82b237713ad1",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.038861+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.501522+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519-keccak.h#L12"
         },
         {
@@ -7573,8 +7573,8 @@
           "content": "   12 | int ed25519_sign_open_keccak(const unsigned char *m, size_t mlen, const ed25519_public_key pk, const ed25519_signature RS);\n   13 | void ed25519_sign_keccak(const unsigned char *m, size_t mlen, const ed25519_secret_key sk, ed25519_signature RS);\n   14 | ",
           "content_sha256": "62dd018334b7d3d19aade9cd71b6ec2e3489d20546ada5a4526524c1a452298b",
           "source_sha256": "b75b56fd205bb694cb18c32e1054f68160a35f73a03fb9fc53db82b237713ad1",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.038867+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.501527+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519-keccak.h#L13"
         },
         {
@@ -7584,8 +7584,8 @@
           "content": "    9 | \n   10 | void ed25519_publickey_sha3(const ed25519_secret_key sk, ed25519_public_key pk);\n   11 | ",
           "content_sha256": "d6e35a345375ce78aa3b055f726efa89bca19e06ebee6812d0860f85cb2beb00",
           "source_sha256": "6e163e5a187b69d2a53b12a5a22ec3502fcdb868c9d6d46f40f08f348dbf81ae",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.038872+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.501531+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519-sha3.h#L10"
         },
         {
@@ -7595,8 +7595,8 @@
           "content": "   11 | \n   12 | int ed25519_sign_open_sha3(const unsigned char *m, size_t mlen, const ed25519_public_key pk, const ed25519_signature RS);\n   13 | void ed25519_sign_sha3(const unsigned char *m, size_t mlen, const ed25519_secret_key sk, ed25519_signature RS);",
           "content_sha256": "c2198e821aab4c59e07fcd1c2d91cc86f51e671156c91f0507e10651d2905566",
           "source_sha256": "6e163e5a187b69d2a53b12a5a22ec3502fcdb868c9d6d46f40f08f348dbf81ae",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.038877+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.501536+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519-sha3.h#L12"
         },
         {
@@ -7606,8 +7606,8 @@
           "content": "   12 | int ed25519_sign_open_sha3(const unsigned char *m, size_t mlen, const ed25519_public_key pk, const ed25519_signature RS);\n   13 | void ed25519_sign_sha3(const unsigned char *m, size_t mlen, const ed25519_secret_key sk, ed25519_signature RS);\n   14 | ",
           "content_sha256": "5acc5cdff3b6d75ed5c1bef9fafbf2bd5939f58ea63f04710fd8141fd0cb9bc7",
           "source_sha256": "6e163e5a187b69d2a53b12a5a22ec3502fcdb868c9d6d46f40f08f348dbf81ae",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.038881+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.501540+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519-sha3.h#L13"
         },
         {
@@ -7617,8 +7617,8 @@
           "content": "   46 | void\n   47 | ED25519_FN(ed25519_publickey) (const ed25519_secret_key sk, ed25519_public_key pk) {\n   48 | \thash_512bits extsk = {0};",
           "content_sha256": "2375eee09341b31cd7358c1363832b24e0732231c1b4f60360bd51325ac231d2",
           "source_sha256": "ef450fd2ea3296b3d9848e2b4a27d91807011103c95dca493339d6fc0319c55e",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.038886+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.501545+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519.c#L47"
         },
         {
@@ -7628,8 +7628,8 @@
           "content": "   49 | \ted25519_extsk(extsk, sk);\n   50 | \ted25519_publickey_ext(extsk, pk);\n   51 | \tmemzero(&extsk, sizeof(extsk));",
           "content_sha256": "e40eeeebef9f32d11972a9b630385dd03bbfd34fd827f55fa6e274bd440316f3",
           "source_sha256": "ef450fd2ea3296b3d9848e2b4a27d91807011103c95dca493339d6fc0319c55e",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.038891+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.501549+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519.c#L50"
         },
         {
@@ -7639,8 +7639,8 @@
           "content": "  107 | void\n  108 | ED25519_FN(ed25519_sign_ext) (const unsigned char *m, size_t mlen, const ed25519_secret_key secret_scalar, const ed25519_secret_key skext, ed25519_signature RS) {\n  109 | \ted25519_hash_context ctx;",
           "content_sha256": "5cf2afb8cd79ce2bc6441aa80d3579ee0b34b2b90585209ca6135a4cdbee681c",
           "source_sha256": "ef450fd2ea3296b3d9848e2b4a27d91807011103c95dca493339d6fc0319c55e",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.038896+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.501554+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519.c#L108"
         },
         {
@@ -7650,8 +7650,8 @@
           "content": "   11 | \n   12 | typedef unsigned char ed25519_signature[64];\n   13 | typedef unsigned char ed25519_public_key[32];",
           "content_sha256": "ab884f62531724e35b3e585259b46eeddf4ec6fb71606706c23b5537f02e91b2",
           "source_sha256": "9d9ceea846c11ecd32ca4bc6e19b5169d7ecbc7b4dbabf62b335228df66b721f",
-          "collector": "source_code 1.38.0",
-          "collected_at": "2026-12-09T11:40:20.038901+00:00",
+          "collector": "source_code 1.39.0",
+          "collected_at": "2026-12-09T21:29:05.501559+00:00",
           "url": "https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/ed25519-donna/ed25519.h#L12"
         }
       ],
@@ -7710,17 +7710,17 @@
     },
     "assumptions": "Planning assumptions: x for key establishment, x for signatures, y are the defaults of the risk profile “Crypto exchange, custodian or wallet”, not the client's figures; with the client's actual lifetimes the verdict can change.",
     "pq_findings": [
-      "QSI-2026-56823",
-      "QSI-2026-56813",
-      "QSI-2026-56815",
-      "QSI-2026-56816",
-      "QSI-2026-56819",
-      "QSI-2026-56822",
-      "QSI-2026-56814",
-      "QSI-2026-56817",
-      "QSI-2026-56818",
-      "QSI-2026-56820",
-      "QSI-2026-56821"
+      "QSI-2026-58683",
+      "QSI-2026-58673",
+      "QSI-2026-58675",
+      "QSI-2026-58676",
+      "QSI-2026-58679",
+      "QSI-2026-58682",
+      "QSI-2026-58674",
+      "QSI-2026-58677",
+      "QSI-2026-58678",
+      "QSI-2026-58680",
+      "QSI-2026-58681"
     ],
     "roles": [
       {
@@ -7736,7 +7736,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-56813"
+          "QSI-2026-58673"
         ],
         "files": 2
       },
@@ -7753,7 +7753,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-56815"
+          "QSI-2026-58675"
         ],
         "files": 3
       },
@@ -7778,10 +7778,10 @@
           }
         ],
         "findings": [
-          "QSI-2026-56816",
-          "QSI-2026-56819",
-          "QSI-2026-56822",
-          "QSI-2026-56823"
+          "QSI-2026-58676",
+          "QSI-2026-58679",
+          "QSI-2026-58682",
+          "QSI-2026-58683"
         ],
         "files": 21
       },
@@ -7798,7 +7798,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-56814"
+          "QSI-2026-58674"
         ],
         "files": 2
       },
@@ -7827,10 +7827,10 @@
           }
         ],
         "findings": [
-          "QSI-2026-56817",
-          "QSI-2026-56818",
-          "QSI-2026-56820",
-          "QSI-2026-56821"
+          "QSI-2026-58677",
+          "QSI-2026-58678",
+          "QSI-2026-58680",
+          "QSI-2026-58681"
         ],
         "files": 17
       }
@@ -8426,7 +8426,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56823",
+        "finding": "QSI-2026-58683",
         "finding_title": "Transaction signing for 11 chain(s) relies on elliptic-curve signatures",
         "severity": "medium"
       },
@@ -8444,7 +8444,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56813",
+        "finding": "QSI-2026-58673",
         "finding_title": "Quantum-vulnerable Ed25519: firmware and boot verification (root of trust) (2 file(s))",
         "severity": "medium"
       },
@@ -8462,7 +8462,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56815",
+        "finding": "QSI-2026-58675",
         "finding_title": "Quantum-vulnerable X25519: channel key exchange (TLS, Noise, handshakes) (3 file(s))",
         "severity": "medium"
       },
@@ -8480,7 +8480,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56816",
+        "finding": "QSI-2026-58676",
         "finding_title": "Quantum-vulnerable ECDSA: transaction and message signing (4 file(s))",
         "severity": "medium"
       },
@@ -8498,7 +8498,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56819",
+        "finding": "QSI-2026-58679",
         "finding_title": "Quantum-vulnerable Ed25519: transaction and message signing (3 file(s))",
         "severity": "medium"
       },
@@ -8516,7 +8516,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56822",
+        "finding": "QSI-2026-58682",
         "finding_title": "Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (1 file(s))",
         "severity": "medium"
       },
@@ -8534,7 +8534,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56814",
+        "finding": "QSI-2026-58674",
         "finding_title": "Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (2 file(s))",
         "severity": "medium"
       },
@@ -8552,7 +8552,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56817",
+        "finding": "QSI-2026-58677",
         "finding_title": "Quantum-vulnerable ECDH: role not determined (2 file(s))",
         "severity": "medium"
       },
@@ -8570,7 +8570,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56818",
+        "finding": "QSI-2026-58678",
         "finding_title": "Quantum-vulnerable X25519: role not determined (3 file(s))",
         "severity": "medium"
       },
@@ -8588,7 +8588,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56820",
+        "finding": "QSI-2026-58680",
         "finding_title": "Quantum-vulnerable ECDSA: role not determined (8 file(s))",
         "severity": "medium"
       },
@@ -8606,7 +8606,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-56821",
+        "finding": "QSI-2026-58681",
         "finding_title": "Quantum-vulnerable Ed25519: role not determined (4 file(s))",
         "severity": "medium"
       },
@@ -8624,7 +8624,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows ? or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56823",
+        "finding": "QSI-2026-58683",
         "finding_title": "Transaction signing for 11 chain(s) relies on elliptic-curve signatures",
         "severity": "medium"
       },
@@ -8642,7 +8642,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56813",
+        "finding": "QSI-2026-58673",
         "finding_title": "Quantum-vulnerable Ed25519: firmware and boot verification (root of trust) (2 file(s))",
         "severity": "medium"
       },
@@ -8660,7 +8660,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56815",
+        "finding": "QSI-2026-58675",
         "finding_title": "Quantum-vulnerable X25519: channel key exchange (TLS, Noise, handshakes) (3 file(s))",
         "severity": "medium"
       },
@@ -8678,7 +8678,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56816",
+        "finding": "QSI-2026-58676",
         "finding_title": "Quantum-vulnerable ECDSA: transaction and message signing (4 file(s))",
         "severity": "medium"
       },
@@ -8696,7 +8696,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56819",
+        "finding": "QSI-2026-58679",
         "finding_title": "Quantum-vulnerable Ed25519: transaction and message signing (3 file(s))",
         "severity": "medium"
       },
@@ -8714,7 +8714,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows  or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56822",
+        "finding": "QSI-2026-58682",
         "finding_title": "Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (1 file(s))",
         "severity": "medium"
       },
@@ -8732,7 +8732,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56814",
+        "finding": "QSI-2026-58674",
         "finding_title": "Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (2 file(s))",
         "severity": "medium"
       },
@@ -8750,7 +8750,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56817",
+        "finding": "QSI-2026-58677",
         "finding_title": "Quantum-vulnerable ECDH: role not determined (2 file(s))",
         "severity": "medium"
       },
@@ -8768,7 +8768,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56818",
+        "finding": "QSI-2026-58678",
         "finding_title": "Quantum-vulnerable X25519: role not determined (3 file(s))",
         "severity": "medium"
       },
@@ -8786,7 +8786,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56820",
+        "finding": "QSI-2026-58680",
         "finding_title": "Quantum-vulnerable ECDSA: role not determined (8 file(s))",
         "severity": "medium"
       },
@@ -8804,7 +8804,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
         "status": "todo",
-        "finding": "QSI-2026-56821",
+        "finding": "QSI-2026-58681",
         "finding_title": "Quantum-vulnerable Ed25519: role not determined (4 file(s))",
         "severity": "medium"
       }
@@ -8817,11 +8817,11 @@
     },
     {
       "name": "certificates",
-      "version": "1.3.0"
+      "version": "1.3.1"
     },
     {
       "name": "chain_map",
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     {
       "name": "configs",
@@ -8833,7 +8833,7 @@
     },
     {
       "name": "dependencies",
-      "version": "1.6.2"
+      "version": "1.6.3"
     },
     {
       "name": "hndl",
@@ -8889,7 +8889,7 @@
     },
     {
       "name": "qsi-engine",
-      "version": "1.38.0"
+      "version": "1.39.0"
     },
     {
       "name": "OSV.dev API",

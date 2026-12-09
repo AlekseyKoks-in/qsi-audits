@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.38.0",
+          "version": "1.39.0",
           "rules": [
             {
               "id": "CHAINMAP-QV",
@@ -28,10 +28,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "Определения сообщений кошелька охватывают сети: Monero. Эти сети авторизуют транзакции подписями Ed25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Сохраняйте криптогибкость слоя подписи по каждой сети (идентификаторы алгоритмов в сообщениях и хранилище, место под более длинные ключи и подписи) и отслеживайте постквантовые предложения сетей, чтобы добавить новую схему, когда сеть её активирует. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты); схемы — документир…"
+                "text": "Определения сообщений кошелька охватывают сети: Monero. Эти сети авторизуют транзакции подписями Ed25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Сохраняйте криптогибкость слоя подписи по каждой сети (идентификаторы алгоритмов в сообщениях и хранилище, место под более длинные ключи и подписи) и отслеживайте постквантовые предложения сетей, чтобы добавить новую схему, когда сеть её активирует. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты) и каталогов кода по…"
               },
               "help": {
-                "text": "Определения сообщений кошелька охватывают сети: Monero. Эти сети авторизуют транзакции подписями Ed25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Сохраняйте криптогибкость слоя подписи по каждой сети (идентификаторы алгоритмов в сообщениях и хранилище, место под более длинные ключи и подписи) и отслеживайте постквантовые предложения сетей, чтобы добавить новую схему, когда сеть её активирует. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты); схемы — документированные подписи аккаунтов сетей, а не анализ кода подписи кошелька. Постквантовое состояние каждой сети — прочтение QSI её выпусков и опубликованных планов на дату проверки; планы и сроки меняются."
+                "text": "Определения сообщений кошелька охватывают сети: Monero. Эти сети авторизуют транзакции подписями Ed25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Сохраняйте криптогибкость слоя подписи по каждой сети (идентификаторы алгоритмов в сообщениях и хранилище, место под более длинные ключи и подписи) и отслеживайте постквантовые предложения сетей, чтобы добавить новую схему, когда сеть её активирует. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты) и каталогов кода по сетям (модуль на каждую сеть, например packages/coin-bitcoin или rust/apps/ethereum). Не учитываются копии стороннего кода в дереве, пакеты собственного узла сети или протокола и сети скопированного протокола аппаратного кошелька, которые собственный код кошелька не использует. Схемы — документированные подписи аккаунтов сетей, а не анализ кода подписи кошелька. Постквантовое состояние каждой сети — прочтение QSI её выпусков и опубликованных планов на дату проверки; планы и сроки меняются."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -175,7 +175,7 @@
             "qsiFindingKey/v1": "0f1866f57949bcc0f570965f128a101d"
           },
           "properties": {
-            "qsiId": "QSI-2026-56798",
+            "qsiId": "QSI-2026-58658",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -193,7 +193,7 @@
             "qsiFindingKey/v1": "015c728a7b05fe74261e6f59612b1eb6"
           },
           "properties": {
-            "qsiId": "QSI-2026-56763",
+            "qsiId": "QSI-2026-58623",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -211,7 +211,7 @@
             "qsiFindingKey/v1": "b12bab5b4fcec97809f148c2ccd35365"
           },
           "properties": {
-            "qsiId": "QSI-2026-56764",
+            "qsiId": "QSI-2026-58624",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -229,7 +229,7 @@
             "qsiFindingKey/v1": "75393f3cdc1eab22ef35b9abf88f1e67"
           },
           "properties": {
-            "qsiId": "QSI-2026-56765",
+            "qsiId": "QSI-2026-58625",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -247,7 +247,7 @@
             "qsiFindingKey/v1": "e2560b07f3b7dddd247ddcd1bff81018"
           },
           "properties": {
-            "qsiId": "QSI-2026-56766",
+            "qsiId": "QSI-2026-58626",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -265,7 +265,7 @@
             "qsiFindingKey/v1": "693c8a4581240af84c97fe48a8a045a2"
           },
           "properties": {
-            "qsiId": "QSI-2026-56767",
+            "qsiId": "QSI-2026-58627",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -283,7 +283,7 @@
             "qsiFindingKey/v1": "39876601a46f9efd20118a2ff5315e4d"
           },
           "properties": {
-            "qsiId": "QSI-2026-56768",
+            "qsiId": "QSI-2026-58628",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -301,7 +301,7 @@
             "qsiFindingKey/v1": "a7abc8f810ff44aa937409257b0a2f5b"
           },
           "properties": {
-            "qsiId": "QSI-2026-56769",
+            "qsiId": "QSI-2026-58629",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -319,7 +319,7 @@
             "qsiFindingKey/v1": "d6e0a2c05f1f2c1826a4504ca7debf66"
           },
           "properties": {
-            "qsiId": "QSI-2026-56770",
+            "qsiId": "QSI-2026-58630",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -337,7 +337,7 @@
             "qsiFindingKey/v1": "34cdca4f058e479c0480c8f535d19dee"
           },
           "properties": {
-            "qsiId": "QSI-2026-56771",
+            "qsiId": "QSI-2026-58631",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -355,7 +355,7 @@
             "qsiFindingKey/v1": "34cdca4f058e479c0480c8f535d19dee"
           },
           "properties": {
-            "qsiId": "QSI-2026-56772",
+            "qsiId": "QSI-2026-58632",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -373,7 +373,7 @@
             "qsiFindingKey/v1": "8254787fcd78054683581a27383b2404"
           },
           "properties": {
-            "qsiId": "QSI-2026-56773",
+            "qsiId": "QSI-2026-58633",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -391,7 +391,7 @@
             "qsiFindingKey/v1": "153cf810fe559c2813a270d0628dc15a"
           },
           "properties": {
-            "qsiId": "QSI-2026-56774",
+            "qsiId": "QSI-2026-58634",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -409,7 +409,7 @@
             "qsiFindingKey/v1": "8940dac20b1d1647dd751d55a8f107e3"
           },
           "properties": {
-            "qsiId": "QSI-2026-56775",
+            "qsiId": "QSI-2026-58635",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -427,7 +427,7 @@
             "qsiFindingKey/v1": "f86943d0da1b3519143a73c5e14d36b6"
           },
           "properties": {
-            "qsiId": "QSI-2026-56776",
+            "qsiId": "QSI-2026-58636",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -445,7 +445,7 @@
             "qsiFindingKey/v1": "3f0fd07b430ad99892a1ae0a00ad399a"
           },
           "properties": {
-            "qsiId": "QSI-2026-56777",
+            "qsiId": "QSI-2026-58637",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -463,7 +463,7 @@
             "qsiFindingKey/v1": "79a3456aed575de3453fe0e231cd46e3"
           },
           "properties": {
-            "qsiId": "QSI-2026-56778",
+            "qsiId": "QSI-2026-58638",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -481,7 +481,7 @@
             "qsiFindingKey/v1": "342127b97fa2b33249e0bcae0f3cafe2"
           },
           "properties": {
-            "qsiId": "QSI-2026-56779",
+            "qsiId": "QSI-2026-58639",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -499,7 +499,7 @@
             "qsiFindingKey/v1": "a94624cf79d17c205e4b0653aae7e20c"
           },
           "properties": {
-            "qsiId": "QSI-2026-56780",
+            "qsiId": "QSI-2026-58640",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -517,7 +517,7 @@
             "qsiFindingKey/v1": "a94624cf79d17c205e4b0653aae7e20c"
           },
           "properties": {
-            "qsiId": "QSI-2026-56781",
+            "qsiId": "QSI-2026-58641",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -535,7 +535,7 @@
             "qsiFindingKey/v1": "a0e870bfa631df925420ca02d5dc581e"
           },
           "properties": {
-            "qsiId": "QSI-2026-56782",
+            "qsiId": "QSI-2026-58642",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -553,7 +553,7 @@
             "qsiFindingKey/v1": "9caeea58dd44e018e453af082fa31d26"
           },
           "properties": {
-            "qsiId": "QSI-2026-56783",
+            "qsiId": "QSI-2026-58643",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -571,7 +571,7 @@
             "qsiFindingKey/v1": "2a952e368effdb02e4e83e7d8a19d423"
           },
           "properties": {
-            "qsiId": "QSI-2026-56784",
+            "qsiId": "QSI-2026-58644",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -589,7 +589,7 @@
             "qsiFindingKey/v1": "39e0f4431cf5269386c4d653512c48f3"
           },
           "properties": {
-            "qsiId": "QSI-2026-56785",
+            "qsiId": "QSI-2026-58645",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -607,7 +607,7 @@
             "qsiFindingKey/v1": "7c64da19d4accbb07dc5ca0984c90706"
           },
           "properties": {
-            "qsiId": "QSI-2026-56786",
+            "qsiId": "QSI-2026-58646",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -625,7 +625,7 @@
             "qsiFindingKey/v1": "298f07c620330c4e37d8b5627e041344"
           },
           "properties": {
-            "qsiId": "QSI-2026-56787",
+            "qsiId": "QSI-2026-58647",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -643,7 +643,7 @@
             "qsiFindingKey/v1": "da541a0f2e63b7c61292bc154a322a11"
           },
           "properties": {
-            "qsiId": "QSI-2026-56788",
+            "qsiId": "QSI-2026-58648",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -661,7 +661,7 @@
             "qsiFindingKey/v1": "91c4b0470647d500c27b92c8ad350507"
           },
           "properties": {
-            "qsiId": "QSI-2026-56789",
+            "qsiId": "QSI-2026-58649",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -679,7 +679,7 @@
             "qsiFindingKey/v1": "c3a1ac8083cf84a063219e219d14fd32"
           },
           "properties": {
-            "qsiId": "QSI-2026-56790",
+            "qsiId": "QSI-2026-58650",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -697,7 +697,7 @@
             "qsiFindingKey/v1": "34c2c5407c2ad05433faadc865488adc"
           },
           "properties": {
-            "qsiId": "QSI-2026-56791",
+            "qsiId": "QSI-2026-58651",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -715,7 +715,7 @@
             "qsiFindingKey/v1": "4539c8f6ef7878635258c2b4a500d81a"
           },
           "properties": {
-            "qsiId": "QSI-2026-56792",
+            "qsiId": "QSI-2026-58652",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -733,7 +733,7 @@
             "qsiFindingKey/v1": "29b13d204922281d1fee4cc1a295be0c"
           },
           "properties": {
-            "qsiId": "QSI-2026-56793",
+            "qsiId": "QSI-2026-58653",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -751,7 +751,7 @@
             "qsiFindingKey/v1": "34024143d99d59ef31fe4745adb36be3"
           },
           "properties": {
-            "qsiId": "QSI-2026-56794",
+            "qsiId": "QSI-2026-58654",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -769,7 +769,7 @@
             "qsiFindingKey/v1": "ff1d82467acd02c0802273971bb0a79b"
           },
           "properties": {
-            "qsiId": "QSI-2026-56795",
+            "qsiId": "QSI-2026-58655",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -787,7 +787,7 @@
             "qsiFindingKey/v1": "df76359cc24e86d59756379cbe462e45"
           },
           "properties": {
-            "qsiId": "QSI-2026-56796",
+            "qsiId": "QSI-2026-58656",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -805,7 +805,7 @@
             "qsiFindingKey/v1": "cb7dd5d879e7ccc6fbf842f8dd2da6e8"
           },
           "properties": {
-            "qsiId": "QSI-2026-56759",
+            "qsiId": "QSI-2026-58619",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -823,7 +823,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-56760",
+            "qsiId": "QSI-2026-58620",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -841,7 +841,7 @@
             "qsiFindingKey/v1": "7d2be8335c70b9674380348f82c9f4c0"
           },
           "properties": {
-            "qsiId": "QSI-2026-56761",
+            "qsiId": "QSI-2026-58621",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -859,7 +859,7 @@
             "qsiFindingKey/v1": "22e492588f5031e09c2045ab9138ee42"
           },
           "properties": {
-            "qsiId": "QSI-2026-56762",
+            "qsiId": "QSI-2026-58622",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -877,7 +877,7 @@
             "qsiFindingKey/v1": "c65e4355883a374b6cbcb4e457f78ffa"
           },
           "properties": {
-            "qsiId": "QSI-2026-56801",
+            "qsiId": "QSI-2026-58661",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -904,7 +904,7 @@
             "qsiFindingKey/v1": "f282490ece94d59a79ff5c3c532eea4f"
           },
           "properties": {
-            "qsiId": "QSI-2026-56800",
+            "qsiId": "QSI-2026-58660",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -931,7 +931,7 @@
             "qsiFindingKey/v1": "1e18a834cbd109930f2377214cde3a59"
           },
           "properties": {
-            "qsiId": "QSI-2026-56797",
+            "qsiId": "QSI-2026-58657",
             "severity": "info",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -949,7 +949,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-56799",
+            "qsiId": "QSI-2026-58659",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -958,13 +958,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/monero @ 3fd0f88c20f5/b5eb90e2-5161-4565-9ded-89c2ec105833"
+        "id": "qsi/monero @ 3fd0f88c20f5/cd37e644-5d9a-43e5-a4ae-606cb67d2732"
       },
       "properties": {
-        "qsiContentSha256": "798fa68d6af5b3c35b3668502acd2f01c90dde1a336a3fb524d83aa69b666335",
+        "qsiContentSha256": "4b3642148af6516eb6888d6b54f9194642a99e9e406272b44fac09ac45f1d4bf",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-12-09T11:37:19.877086+00:00",
+        "qsiGeneratedAt": "2026-12-09T21:26:08.071473+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

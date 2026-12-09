@@ -8,13 +8,13 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.38.0",
+          "version": "1.39.0",
           "rules": [
             {
               "id": "CHAINMAP-QV",
               "name": "ChainmapQv",
               "shortDescription": {
-                "text": "Подпись транзакций для сетей (43) основана на подписях на эллиптических кривых"
+                "text": "Подпись транзакций для сетей (44) основана на подписях на эллиптических кривых"
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -28,10 +28,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "Определения сообщений кошелька охватывают сети: Aion, Algorand, Aptos, BNB Beacon Chain, BNB Greenfield, Bitcoin, Cardano, Cosmos SDK chains, Decred, EOS, Ethereum and EVM chains, Everscale, FIO, Filecoin, Harmony, Hedera, ICON, IOST, Internet Computer, IoTeX, MultiversX, NEAR, NULS, Nano, Nebulas, Neo, Nervos CKB, Nimiq, Oasis, Ontology, Polkadot and Substrate chains, Polymesh, Solana, Stellar, Sui, TON, Tezos, Theta, Tron, VeChain, XRP Ledger, Zcash (transparent), æternity. Эти сети авторизуют транзакции подписями BLS12-381, ECDSA, Ed25519, Schnorr (BIP-340), sr25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Постквантовые подписи аккаунтов в этих сетях (проверка QSI от 09.12.2026): Algorand — доступно в основной сети: аккаунты Falcon-1024 с go-algorand v5.0.0 (август 2026 г.); существующий аккаунт может передать право подписи ключу Falcon через…"
+                "text": "Определения сообщений и модули кошелька (по одному на сеть) охватывают сети: Aion, Algorand, Aptos, BNB Beacon Chain, BNB Greenfield, Bitcoin, Bitcoin Cash, Cardano, Cosmos SDK chains, Decred, EOS, Ethereum and EVM chains, Everscale, FIO, Filecoin, Harmony, Hedera, ICON, IOST, Internet Computer, IoTeX, MultiversX, NEAR, NULS, Nano, Nebulas, Neo, Nervos CKB, Nimiq, Oasis, Ontology, Polkadot and Substrate chains, Polymesh, Solana, Stellar, Sui, TON, Tezos, Theta, Tron, VeChain, XRP Ledger, Zcash (transparent), æternity. Эти сети авторизуют транзакции подписями BLS12-381, ECDSA, Ed25519, Schnorr (BIP-340), sr25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Постквантовые подписи аккаунтов в этих сетях (проверка QSI от 09.12.2026): Algorand — доступно в основной сети: аккаунты Falcon-1024 с go-algorand v5.0.0 (август 2026 г.); существующий аккаунт может…"
               },
               "help": {
-                "text": "Определения сообщений кошелька охватывают сети: Aion, Algorand, Aptos, BNB Beacon Chain, BNB Greenfield, Bitcoin, Cardano, Cosmos SDK chains, Decred, EOS, Ethereum and EVM chains, Everscale, FIO, Filecoin, Harmony, Hedera, ICON, IOST, Internet Computer, IoTeX, MultiversX, NEAR, NULS, Nano, Nebulas, Neo, Nervos CKB, Nimiq, Oasis, Ontology, Polkadot and Substrate chains, Polymesh, Solana, Stellar, Sui, TON, Tezos, Theta, Tron, VeChain, XRP Ledger, Zcash (transparent), æternity. Эти сети авторизуют транзакции подписями BLS12-381, ECDSA, Ed25519, Schnorr (BIP-340), sr25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Постквантовые подписи аккаунтов в этих сетях (проверка QSI от 09.12.2026): Algorand — доступно в основной сети: аккаунты Falcon-1024 с go-algorand v5.0.0 (август 2026 г.); существующий аккаунт может передать право подписи ключу Falcon через rekeying и сохранить адрес; NEAR — доступно в основной сети: ключи доступа ML-DSA-65 с nearcore 2.13 (обновление протокола в июле 2026 г.); существующий аккаунт добавляет ключ ML-DSA-65 и сохраняет свой идентификатор; Cosmos SDK chains — доступно в ПО сети: аккаунты ML-DSA-65 (ml_dsa_65) в Cosmos SDK v0.55 (июль 2026 г.) — в сетях, которые на него перешли; переноса на месте нет: средства переводят на новый аккаунт ML-DSA, а аккаунты EVM остаются на eth_secp256k1; Tron — только тестовая сеть: аккаунты FN-DSA-512 и ML-DSA-44 в тестовой сети Nile с июня 2026 г.; в основной сети (java-tron 4.8.2.4) постквантовых подписей нет, срок не объявлен; Aptos — в планах: AIP-137 (принят) вводит аккаунты SLH-DSA-SHA2-128s: существующий аккаунт переходит на них сменой ключа аутентификации и сохраняет адрес; в основной сети не включено; Bitcoin — в планах: BIP-360 (Pay-to-Merkle-Root) — черновик, плана активации нет; Ethereum and EVM chains — в планах: в Ethereum прекомпиляции для проверки подписей ML-DSA (EIP-8051, EIP-8355) и Falcon (EIP-8052) — черновики, ни в одно обновление не включены; другие сети EVM решают сами; Solana — в планах: нативная программа для заранее зарегистрированных постквантовых ключей восстановления (Falcon-512, ML-DSA-44, SLH-DSA-128s) запланирована на I квартал 2027 г., цель — 31 марта 2027 г.; кошелькам предлагают поддержать регистрацию резервных ключей и доказательства Ed25519-PoKoS; Stellar — в планах: по плану квантовой готовности SDF проверка подписей ML-DSA появится в Soroban для контрактных аккаунтов в 2026 г., а постквантовые подписанты обычных аккаунтов — через Core Advancement Proposal в 2027 г.; адреса сохраняются; Sui — в планах: собственные аккаунты ML-DSA-65 запланированы в тестовой сети к концу 2026 г., в основной — на I квартал 2027 г. (по оценке Mysten Labs, в худшем случае), адреса сохраняются; XRP Ledger — в планах: дорожная карта Ripple (апрель 2026 г.) — полный переход на постквантовые подписи через новую поправку (amendment) не позднее 2028 г. Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Algorand и NEAR уже принимают постквантовые подписи аккаунтов: предложите их пользователям сейчас, как позволяет каждая сеть. Сохраняйте криптогибкость слоя подписи по каждой сети (идентификаторы алгоритмов в сообщениях и хранилище, место под более длинные ключи и подписи) и отслеживайте постквантовые предложения сетей, чтобы добавить новую схему, когда сеть её активирует. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты); схемы — документированные подписи аккаунтов сетей, а не анализ кода подписи кошелька. Постквантовое состояние каждой сети — прочтение QSI её выпусков и опубликованных план…"
+                "text": "Определения сообщений и модули кошелька (по одному на сеть) охватывают сети: Aion, Algorand, Aptos, BNB Beacon Chain, BNB Greenfield, Bitcoin, Bitcoin Cash, Cardano, Cosmos SDK chains, Decred, EOS, Ethereum and EVM chains, Everscale, FIO, Filecoin, Harmony, Hedera, ICON, IOST, Internet Computer, IoTeX, MultiversX, NEAR, NULS, Nano, Nebulas, Neo, Nervos CKB, Nimiq, Oasis, Ontology, Polkadot and Substrate chains, Polymesh, Solana, Stellar, Sui, TON, Tezos, Theta, Tron, VeChain, XRP Ledger, Zcash (transparent), æternity. Эти сети авторизуют транзакции подписями BLS12-381, ECDSA, Ed25519, Schnorr (BIP-340), sr25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Постквантовые подписи аккаунтов в этих сетях (проверка QSI от 09.12.2026): Algorand — доступно в основной сети: аккаунты Falcon-1024 с go-algorand v5.0.0 (август 2026 г.); существующий аккаунт может передать право подписи ключу Falcon через rekeying и сохранить адрес; NEAR — доступно в основной сети: ключи доступа ML-DSA-65 с nearcore 2.13 (обновление протокола в июле 2026 г.); существующий аккаунт добавляет ключ ML-DSA-65 и сохраняет свой идентификатор; Cosmos SDK chains — доступно в ПО сети: аккаунты ML-DSA-65 (ml_dsa_65) в Cosmos SDK v0.55 (июль 2026 г.) — в сетях, которые на него перешли; переноса на месте нет: средства переводят на новый аккаунт ML-DSA, а аккаунты EVM остаются на eth_secp256k1; Tron — только тестовая сеть: аккаунты FN-DSA-512 и ML-DSA-44 в тестовой сети Nile с июня 2026 г.; в основной сети (java-tron 4.8.2.4) постквантовых подписей нет, срок не объявлен; Aptos — в планах: AIP-137 (принят) вводит аккаунты SLH-DSA-SHA2-128s: существующий аккаунт переходит на них сменой ключа аутентификации и сохраняет адрес; в основной сети не включено; Bitcoin — в планах: BIP-360 (Pay-to-Merkle-Root) — черновик, плана активации нет; Ethereum and EVM chains — в планах: в Ethereum прекомпиляции для проверки подписей ML-DSA (EIP-8051, EIP-8355) и Falcon (EIP-8052) — черновики, ни в одно обновление не включены; другие сети EVM решают сами; Solana — в планах: нативная программа для заранее зарегистрированных постквантовых ключей восстановления (Falcon-512, ML-DSA-44, SLH-DSA-128s) запланирована на I квартал 2027 г., цель — 31 марта 2027 г.; кошелькам предлагают поддержать регистрацию резервных ключей и доказательства Ed25519-PoKoS; Stellar — в планах: по плану квантовой готовности SDF проверка подписей ML-DSA появится в Soroban для контрактных аккаунтов в 2026 г., а постквантовые подписанты обычных аккаунтов — через Core Advancement Proposal в 2027 г.; адреса сохраняются; Sui — в планах: собственные аккаунты ML-DSA-65 запланированы в тестовой сети к концу 2026 г., в основной — на I квартал 2027 г. (по оценке Mysten Labs, в худшем случае), адреса сохраняются; XRP Ledger — в планах: дорожная карта Ripple (апрель 2026 г.) — полный переход на постквантовые подписи через новую поправку (amendment) не позднее 2028 г. Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Algorand и NEAR уже принимают постквантовые подписи аккаунтов: предложите их пользователям сейчас, как позволяет каждая сеть. Сохраняйте криптогибкость слоя подписи по каждой сети (идентификаторы алгоритмов в сообщениях и хранилище, место под более длинные ключи и подписи) и отслеживайте постквантовые предложения сетей, чтобы добавить новую схему, когда сеть её активирует. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты) и каталогов кода по сетям (модуль на каждую сеть, например packages/coin-bitcoin или rust/apps/ethereum). Не учитываются копии ст…"
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -219,13 +219,13 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "Подпись транзакций для сетей (43) основана на подписях на эллиптических кривых"
+            "text": "Подпись транзакций для сетей (44) основана на подписях на эллиптических кривых"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "0f1866f57949bcc0f570965f128a101d"
           },
           "properties": {
-            "qsiId": "QSI-2026-56834",
+            "qsiId": "QSI-2026-58694",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -243,7 +243,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-56824",
+            "qsiId": "QSI-2026-58684",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -261,7 +261,7 @@
             "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
           },
           "properties": {
-            "qsiId": "QSI-2026-56825",
+            "qsiId": "QSI-2026-58685",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -279,7 +279,7 @@
             "qsiFindingKey/v1": "e4a7477d9ffc12eb0bd0186a2fe1f3a0"
           },
           "properties": {
-            "qsiId": "QSI-2026-56827",
+            "qsiId": "QSI-2026-58687",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -297,7 +297,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-56826",
+            "qsiId": "QSI-2026-58686",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -315,7 +315,7 @@
             "qsiFindingKey/v1": "a0ab6acfa522e5871a59de356f7555aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-56828",
+            "qsiId": "QSI-2026-58688",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -333,7 +333,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-56829",
+            "qsiId": "QSI-2026-58689",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -351,7 +351,7 @@
             "qsiFindingKey/v1": "606525f239b63ec48e5f0094cfd33a41"
           },
           "properties": {
-            "qsiId": "QSI-2026-56831",
+            "qsiId": "QSI-2026-58691",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -369,7 +369,7 @@
             "qsiFindingKey/v1": "22e492588f5031e09c2045ab9138ee42"
           },
           "properties": {
-            "qsiId": "QSI-2026-56832",
+            "qsiId": "QSI-2026-58692",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -387,7 +387,7 @@
             "qsiFindingKey/v1": "7d2be8335c70b9674380348f82c9f4c0"
           },
           "properties": {
-            "qsiId": "QSI-2026-56833",
+            "qsiId": "QSI-2026-58693",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -405,7 +405,7 @@
             "qsiFindingKey/v1": "5d5896bc38551d03bd526f5dd1436d20"
           },
           "properties": {
-            "qsiId": "QSI-2026-56839",
+            "qsiId": "QSI-2026-58699",
             "severity": "medium",
             "confidence": "low",
             "classification": "confirmed_vulnerability",
@@ -432,7 +432,7 @@
             "qsiFindingKey/v1": "f282490ece94d59a79ff5c3c532eea4f"
           },
           "properties": {
-            "qsiId": "QSI-2026-56840",
+            "qsiId": "QSI-2026-58700",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -459,7 +459,7 @@
             "qsiFindingKey/v1": "aaf75cff9937337f2f2b1ec64c3478ec"
           },
           "properties": {
-            "qsiId": "QSI-2026-56846",
+            "qsiId": "QSI-2026-58706",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -486,7 +486,7 @@
             "qsiFindingKey/v1": "aa64e16edf3b1c649ccc5b08023b50ff"
           },
           "properties": {
-            "qsiId": "QSI-2026-56847",
+            "qsiId": "QSI-2026-58707",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -513,7 +513,7 @@
             "qsiFindingKey/v1": "da97bed576c06da3f947952354765883"
           },
           "properties": {
-            "qsiId": "QSI-2026-56848",
+            "qsiId": "QSI-2026-58708",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -540,7 +540,7 @@
             "qsiFindingKey/v1": "e1f38e8ffdcdb1df8ded424fe0032ad2"
           },
           "properties": {
-            "qsiId": "QSI-2026-56849",
+            "qsiId": "QSI-2026-58709",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -567,7 +567,7 @@
             "qsiFindingKey/v1": "c65e4355883a374b6cbcb4e457f78ffa"
           },
           "properties": {
-            "qsiId": "QSI-2026-56842",
+            "qsiId": "QSI-2026-58702",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -594,7 +594,7 @@
             "qsiFindingKey/v1": "de9d6880ad9a2af6ca3b69562ca270b4"
           },
           "properties": {
-            "qsiId": "QSI-2026-56845",
+            "qsiId": "QSI-2026-58705",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -621,7 +621,7 @@
             "qsiFindingKey/v1": "2ac8c159371cd6957a4d2f0c1eb519e1"
           },
           "properties": {
-            "qsiId": "QSI-2026-56850",
+            "qsiId": "QSI-2026-58710",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -648,7 +648,7 @@
             "qsiFindingKey/v1": "1f27145871005f6327f1f0fb577d459e"
           },
           "properties": {
-            "qsiId": "QSI-2026-56836",
+            "qsiId": "QSI-2026-58696",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -675,7 +675,7 @@
             "qsiFindingKey/v1": "505630866b8a7ee1ff7ea2c4485a05b3"
           },
           "properties": {
-            "qsiId": "QSI-2026-56837",
+            "qsiId": "QSI-2026-58697",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -702,7 +702,7 @@
             "qsiFindingKey/v1": "443a93f5a20512baf1e11567f110ca12"
           },
           "properties": {
-            "qsiId": "QSI-2026-56852",
+            "qsiId": "QSI-2026-58712",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -729,7 +729,7 @@
             "qsiFindingKey/v1": "8a3c37d485fca34e4a6435a7e905d9f1"
           },
           "properties": {
-            "qsiId": "QSI-2026-56830",
+            "qsiId": "QSI-2026-58690",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -747,7 +747,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-56835",
+            "qsiId": "QSI-2026-58695",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -765,7 +765,7 @@
             "qsiFindingKey/v1": "7439bae337a673be840331b9becf8856"
           },
           "properties": {
-            "qsiId": "QSI-2026-56838",
+            "qsiId": "QSI-2026-58698",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -792,7 +792,7 @@
             "qsiFindingKey/v1": "cf55849eb6570f0ec212f967e6196feb"
           },
           "properties": {
-            "qsiId": "QSI-2026-56841",
+            "qsiId": "QSI-2026-58701",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -819,7 +819,7 @@
             "qsiFindingKey/v1": "ef7e5c6ed55e34efc3667ce97b8a1309"
           },
           "properties": {
-            "qsiId": "QSI-2026-56843",
+            "qsiId": "QSI-2026-58703",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -846,7 +846,7 @@
             "qsiFindingKey/v1": "2b6fa4b2f9c2e028a075e66fb8c40d56"
           },
           "properties": {
-            "qsiId": "QSI-2026-56844",
+            "qsiId": "QSI-2026-58704",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -873,7 +873,7 @@
             "qsiFindingKey/v1": "af089dcbba7dfa68eca6e4460004633a"
           },
           "properties": {
-            "qsiId": "QSI-2026-56851",
+            "qsiId": "QSI-2026-58711",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -891,13 +891,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/trustwallet-wallet-core @ adf80f8bac98/2f84567d-ea7f-443b-abd4-46211cf959d6"
+        "id": "qsi/trustwallet-wallet-core @ adf80f8bac98/2e1f5074-11b0-40d2-bee2-35f7d8ac7917"
       },
       "properties": {
-        "qsiContentSha256": "963e2429c517ddd92d226b0f100b518b1f97ed0e552124a7e1083957e5bce251",
+        "qsiContentSha256": "7c41238bea25a601009574816bcbd44bce95ebd786658980f9e086149b956627",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-12-09T11:42:16.471798+00:00",
+        "qsiGeneratedAt": "2026-12-09T21:31:24.228446+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

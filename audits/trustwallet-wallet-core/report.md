@@ -4,12 +4,12 @@
 | | |
 |---|---|
 | Организация | QSI |
-| Дата отчёта | 2026-12-09 11:42 UTC |
+| Дата отчёта | 2026-12-09 21:31 UTC |
 | Версия отчёта | 1 |
-| Запуск аудита | 2f84567d-ea7f-443b-abd4-46211cf959d6 (Документальный аудит) |
-| Версия анализатора | qsi-engine 1.38.0 |
+| Запуск аудита | 2e1f5074-11b0-40d2-bee2-35f7d8ac7917 (Документальный аудит) |
+| Версия анализатора | qsi-engine 1.39.0 |
 | Профиль риска | Криптобиржа, кастодиан или кошелёк |
-| SHA-256 содержимого | `963e2429c517ddd92d226b0f100b518b1f97ed0e552124a7e1083957e5bce251` |
+| SHA-256 содержимого | `7c41238bea25a601009574816bcbd44bce95ebd786658980f9e086149b956627` |
 | Ключ подписи (отпечаток SHA-256 ключа Ed25519, затем ML-DSA-65, если он подписывает вместе с ним; подпись — отдельный файл report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > Отчёт содержит результаты автоматизированного и документального анализа в указанных границах. Он не является юридическим заключением, сертификацией или подтверждением соответствия какому-либо стандарту.
 
@@ -50,7 +50,7 @@
 | source_code | проверено | 1556 | include/TrustWalletCore/TWAES.h: 57 lines scanned with 23 rule patterns and 360 registry patterns; include/TrustWalletCore/TWAESPaddingMode.h: 18 lines scanned with 23 rule patterns and 360 registry patterns; include/TrustWalletCore/TWAccount.h: 77 lines scanned with 23 rule patterns and 360 registry patterns |
 | dependencies | проверено | 47 | rust/Cargo.lock: 246 dependencies parsed (246 pinned); rust/Cargo.toml: 0 dependencies parsed (0 pinned); rust/chains/tw_aptos/Cargo.toml: 4 dependencies parsed (0 pinned) |
 | secrets | проверено | 19 | rust/chains/tw_pactus/src/transaction/mod.rs: 2 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name); rust/chains/tw_pactus/src/types/address.rs: value(s) at line(s) 334 (test_address_from_private_key) are declared inside a fixture and treated as test data, although the file itself is not test code; rust/chains/tw_pactus/src/types/address.rs: 1 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name) |
-| chain_map | проверено | 59 | rust/tw_cosmos_sdk/Protobuf/authz_tx.proto: Cosmos SDK chains; rust/tw_cosmos_sdk/Protobuf/bank_tx.proto: Cosmos SDK chains; rust/tw_cosmos_sdk/Protobuf/coin.proto: Cosmos SDK chains |
+| chain_map | проверено | 55 | rust/tw_cosmos_sdk/Protobuf/crypto_secp256k1_keys.proto: Cosmos SDK chains; rust/tw_cosmos_sdk/Protobuf/greenfield_ethsecp256k1.proto: Cosmos SDK chains; rust/tw_cosmos_sdk/Protobuf/tx.proto: Cosmos SDK chains |
 | entropy | проверено | 1 | random-number generation: 1555 code files read with 342 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | crediting | проверено | 1 | payment crediting: 8 file(s) read incoming transfers on TON, the XRP Ledger (Xaman sign requests included), Tron or an EVM chain, 0 credit from a Tron or EVM node, 0 from fetched Solana transactions; 0 lead(s). A wait for confirmations or finality is recognised by its words, not traced; reorganisations and duplicate crediting are not checked |
 | key_storage | проверено | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
@@ -71,55 +71,127 @@ Static review of the source tree trustwallet-wallet-core at adf80f8bac989e18a4ef
 ## 6. Общая оценка состояния безопасности
 
 - Ориентировочный индекс состояния: **91** / 100 — _Рассчитан по находкам в области проверки (подтверждённые и потенциальные проблемы, взвешенные по серьёзности). Ориентировочный; не сравним между аудитами с разной областью._
-- Доля квантово-уязвимых элементов инвентаризации: 73.6%
+- Доля квантово-уязвимых элементов инвентаризации: 77.8%
 
 ## 7. Подробное описание находок
 
-### QSI-2026-56834 — Подпись транзакций для сетей (43) основана на подписях на эллиптических кривых
+### QSI-2026-58694 — Подпись транзакций для сетей (44) основана на подписях на эллиптических кривых
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** True by construction and the headline row for this repository: the protobuf definitions cover 43 chains, every one of which authorizes transactions with ECDSA, Ed25519 or Schnorr. A wallet library cannot migrate any of them unilaterally — consensus decides — so the deliverable is a per-chain readiness map, and its ordering is the actual product. Nothing here is a defect in wallet-core.
 - Затронутый актив: `chain-map`
-- Источник данных: rust/tw_cosmos_sdk/Protobuf/authz_tx.proto
-- Метод обнаружения: Определения сообщений (.proto) сопоставлены с таблицей схем подписи сетей QSI и с её проверкой постквантовых подписей аккаунтов в этих сетях.
-- Анализатор: chain_map 1.38.0 · 2026-12-09 11:42 UTC
+- Источник данных: rust/chains/tw_aptos/Cargo.toml
+- Метод обнаружения: Определения сообщений (.proto) и каталоги кода по сетям сопоставлены с таблицей схем подписи сетей QSI и с её проверкой постквантовых подписей аккаунтов в этих сетях.
+- Анализатор: chain_map 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 56.8 / 100
 - CVSS v3.1: неприменимо
 
-Определения сообщений кошелька охватывают сети: Aion, Algorand, Aptos, BNB Beacon Chain, BNB Greenfield, Bitcoin, Cardano, Cosmos SDK chains, Decred, EOS, Ethereum and EVM chains, Everscale, FIO, Filecoin, Harmony, Hedera, ICON, IOST, Internet Computer, IoTeX, MultiversX, NEAR, NULS, Nano, Nebulas, Neo, Nervos CKB, Nimiq, Oasis, Ontology, Polkadot and Substrate chains, Polymesh, Solana, Stellar, Sui, TON, Tezos, Theta, Tron, VeChain, XRP Ledger, Zcash (transparent), æternity. Эти сети авторизуют транзакции подписями BLS12-381, ECDSA, Ed25519, Schnorr (BIP-340), sr25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Постквантовые подписи аккаунтов в этих сетях (проверка QSI от 09.12.2026): Algorand — доступно в основной сети: аккаунты Falcon-1024 с go-algorand v5.0.0 (август 2026 г.); существующий аккаунт может передать право подписи ключу Falcon через rekeying и сохранить адрес; NEAR — доступно в основной сети: ключи доступа ML-DSA-65 с nearcore 2.13 (обновление протокола в июле 2026 г.); существующий аккаунт добавляет ключ ML-DSA-65 и сохраняет свой идентификатор; Cosmos SDK chains — доступно в ПО сети: аккаунты ML-DSA-65 (ml_dsa_65) в Cosmos SDK v0.55 (июль 2026 г.) — в сетях, которые на него перешли; переноса на месте нет: средства переводят на новый аккаунт ML-DSA, а аккаунты EVM остаются на eth_secp256k1; Tron — только тестовая сеть: аккаунты FN-DSA-512 и ML-DSA-44 в тестовой сети Nile с июня 2026 г.; в основной сети (java-tron 4.8.2.4) постквантовых подписей нет, срок не объявлен; Aptos — в планах: AIP-137 (принят) вводит аккаунты SLH-DSA-SHA2-128s: существующий аккаунт переходит на них сменой ключа аутентификации и сохраняет адрес; в основной сети не включено; Bitcoin — в планах: BIP-360 (Pay-to-Merkle-Root) — черновик, плана активации нет; Ethereum and EVM chains — в планах: в Ethereum прекомпиляции для проверки подписей ML-DSA (EIP-8051, EIP-8355) и Falcon (EIP-8052) — черновики, ни в одно обновление не включены; другие сети EVM решают сами; Solana — в планах: нативная программа для заранее зарегистрированных постквантовых ключей восстановления (Falcon-512, ML-DSA-44, SLH-DSA-128s) запланирована на I квартал 2027 г., цель — 31 марта 2027 г.; кошелькам предлагают поддержать регистрацию резервных ключей и доказательства Ed25519-PoKoS; Stellar — в планах: по плану квантовой готовности SDF проверка подписей ML-DSA появится в Soroban для контрактных аккаунтов в 2026 г., а постквантовые подписанты обычных аккаунтов — через Core Advancement Proposal в 2027 г.; адреса сохраняются; Sui — в планах: собственные аккаунты ML-DSA-65 запланированы в тестовой сети к концу 2026 г., в основной — на I квартал 2027 г. (по оценке Mysten Labs, в худшем случае), адреса сохраняются; XRP Ledger — в планах: дорожная карта Ripple (апрель 2026 г.) — полный переход на постквантовые подписи через новую поправку (amendment) не позднее 2028 г.
+Определения сообщений и модули кошелька (по одному на сеть) охватывают сети: Aion, Algorand, Aptos, BNB Beacon Chain, BNB Greenfield, Bitcoin, Bitcoin Cash, Cardano, Cosmos SDK chains, Decred, EOS, Ethereum and EVM chains, Everscale, FIO, Filecoin, Harmony, Hedera, ICON, IOST, Internet Computer, IoTeX, MultiversX, NEAR, NULS, Nano, Nebulas, Neo, Nervos CKB, Nimiq, Oasis, Ontology, Polkadot and Substrate chains, Polymesh, Solana, Stellar, Sui, TON, Tezos, Theta, Tron, VeChain, XRP Ledger, Zcash (transparent), æternity. Эти сети авторизуют транзакции подписями BLS12-381, ECDSA, Ed25519, Schnorr (BIP-340), sr25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Постквантовые подписи аккаунтов в этих сетях (проверка QSI от 09.12.2026): Algorand — доступно в основной сети: аккаунты Falcon-1024 с go-algorand v5.0.0 (август 2026 г.); существующий аккаунт может передать право подписи ключу Falcon через rekeying и сохранить адрес; NEAR — доступно в основной сети: ключи доступа ML-DSA-65 с nearcore 2.13 (обновление протокола в июле 2026 г.); существующий аккаунт добавляет ключ ML-DSA-65 и сохраняет свой идентификатор; Cosmos SDK chains — доступно в ПО сети: аккаунты ML-DSA-65 (ml_dsa_65) в Cosmos SDK v0.55 (июль 2026 г.) — в сетях, которые на него перешли; переноса на месте нет: средства переводят на новый аккаунт ML-DSA, а аккаунты EVM остаются на eth_secp256k1; Tron — только тестовая сеть: аккаунты FN-DSA-512 и ML-DSA-44 в тестовой сети Nile с июня 2026 г.; в основной сети (java-tron 4.8.2.4) постквантовых подписей нет, срок не объявлен; Aptos — в планах: AIP-137 (принят) вводит аккаунты SLH-DSA-SHA2-128s: существующий аккаунт переходит на них сменой ключа аутентификации и сохраняет адрес; в основной сети не включено; Bitcoin — в планах: BIP-360 (Pay-to-Merkle-Root) — черновик, плана активации нет; Ethereum and EVM chains — в планах: в Ethereum прекомпиляции для проверки подписей ML-DSA (EIP-8051, EIP-8355) и Falcon (EIP-8052) — черновики, ни в одно обновление не включены; другие сети EVM решают сами; Solana — в планах: нативная программа для заранее зарегистрированных постквантовых ключей восстановления (Falcon-512, ML-DSA-44, SLH-DSA-128s) запланирована на I квартал 2027 г., цель — 31 марта 2027 г.; кошелькам предлагают поддержать регистрацию резервных ключей и доказательства Ed25519-PoKoS; Stellar — в планах: по плану квантовой готовности SDF проверка подписей ML-DSA появится в Soroban для контрактных аккаунтов в 2026 г., а постквантовые подписанты обычных аккаунтов — через Core Advancement Proposal в 2027 г.; адреса сохраняются; Sui — в планах: собственные аккаунты ML-DSA-65 запланированы в тестовой сети к концу 2026 г., в основной — на I квартал 2027 г. (по оценке Mysten Labs, в худшем случае), адреса сохраняются; XRP Ledger — в планах: дорожная карта Ripple (апрель 2026 г.) — полный переход на постквантовые подписи через новую поправку (amendment) не позднее 2028 г.
 
 **Возможные последствия.** Когда появится CRQC, атакующий, увидевший открытый ключ аккаунта, сможет вычислить закрытый ключ и вывести средства; когда ключи раскрываются, зависит от сети (повторное использование адресов, модель аккаунтов).
 
 **Шаги воспроизведения.**
 
 ```
-Откройте файлы .proto, указанные в доказательствах.
+Откройте файлы .proto и каталоги сетей, указанные в доказательствах.
 ```
 
 **Подтверждающие доказательства.**
 
-_file_excerpt · [rust/tw_cosmos_sdk/Protobuf/authz_tx.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/authz_tx.proto#L3) · line 3 · SHA-256 7ee1228daba53fb5617b888cc0403d0a751138449db3950c5a74f5f884574d5d_
+_file_excerpt · [rust/chains/tw_aptos/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_aptos/Cargo.toml#L2) · line 2 · SHA-256 fd4c2d0f332f30014f51a231406d16c15cd9d681926613fa13337866adaf7dd2_
 
 ```
-package cosmos.authz.v1beta1;
+rust/chains/tw_aptos/ (18 files); Cargo.toml: name = "tw_aptos"
 ```
 
-_file_excerpt · [rust/tw_cosmos_sdk/Protobuf/bank_tx.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/bank_tx.proto#L2) · line 2 · SHA-256 f6546a890c481e81c5b75d98264b93a6fcb85e9445c54ba5806db9937b6be5ac_
+_file_excerpt · [rust/chains/tw_binance/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_binance/Cargo.toml#L2) · line 2 · SHA-256 c45794d6d64553e2e05446a1127c3f348a10ec0c63e590b63aa0327c31dda623_
 
 ```
-package cosmos.bank.v1beta1;
+rust/chains/tw_binance/ (24 files); Cargo.toml: name = "tw_binance"
 ```
 
-_file_excerpt · [rust/tw_cosmos_sdk/Protobuf/coin.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/coin.proto#L2) · line 2 · SHA-256 db8c63b0b95be7e7aa4044ee20c0a182bfe2106eb5b9915c533b89ff4f87d847_
+_file_excerpt · [rust/chains/tw_bitcoin/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_bitcoin/Cargo.toml#L2) · line 2 · SHA-256 4cfe831cfa3277f3fbadb72ffb27cd15c1f77317501948192a9ab4dcc49d0ae9_
 
 ```
-package cosmos.base.v1beta1;
+rust/chains/tw_bitcoin/ (34 files); Cargo.toml: name = "tw_bitcoin"
 ```
 
-_file_excerpt · [rust/tw_cosmos_sdk/Protobuf/crypto_multisig.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/crypto_multisig.proto#L2) · line 2 · SHA-256 f101bd4459a23618679f8acbfacb2423d1562f82bcfa5881be9feefc5e3f04f2_
+_file_excerpt · [rust/chains/tw_bitcoincash/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_bitcoincash/Cargo.toml#L2) · line 2 · SHA-256 7d69a94fb1ac3079129ffdc5aea7f470cc63d814208e67607db93c87deddcade_
 
 ```
-package cosmos.multisig.v1beta1;
+rust/chains/tw_bitcoincash/ (9 files); Cargo.toml: name = "tw_bitcoincash"
+```
+
+_file_excerpt · [rust/chains/tw_cosmos/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_cosmos/Cargo.toml#L2) · line 2 · SHA-256 06462e856e16c44a7a22b31c7419edd0f8c520ecb7b9c2f496c8917ea4bb5463_
+
+```
+rust/chains/tw_cosmos/ (3 files); Cargo.toml: name = "tw_cosmos"
+```
+
+_file_excerpt · [rust/chains/tw_decred/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_decred/Cargo.toml#L2) · line 2 · SHA-256 89c361020dbb0944a06d97c0fa86f95231ac396cfad65769412fbeb9e49eaed0_
+
+```
+rust/chains/tw_decred/ (13 files); Cargo.toml: name = "tw_decred"
+```
+
+_file_excerpt · [rust/chains/tw_ethereum/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_ethereum/Cargo.toml#L2) · line 2 · SHA-256 0f304d282b4a612e4982d3bbaafb9109684ab17bc4c34c17834a7d1d449b6e20_
+
+```
+rust/chains/tw_ethereum/ (3 files); Cargo.toml: name = "tw_ethereum"
+```
+
+_file_excerpt · [rust/chains/tw_greenfield/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_greenfield/Cargo.toml#L2) · line 2 · SHA-256 1b3abeff6443cbc5e6cf1fc0edfd1128f2fb3c83c7f5f088fe429682e262f100_
+
+```
+rust/chains/tw_greenfield/ (18 files); Cargo.toml: name = "tw_greenfield"
+```
+
+_file_excerpt · [rust/chains/tw_internet_computer/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_internet_computer/Cargo.toml#L2) · line 2 · SHA-256 502018b856f829505a21af12c55d868890a465dfc6b8c0cf42d5d9be2612e082_
+
+```
+rust/chains/tw_internet_computer/ (17 files); Cargo.toml: name = "tw_internet_computer"
+```
+
+_file_excerpt · [rust/chains/tw_polkadot/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_polkadot/Cargo.toml#L2) · line 2 · SHA-256 8d1c9f08cb6bf15bd585a346c193b18accde0dd905d2bf09cf86e53e1b44eec1_
+
+```
+rust/chains/tw_polkadot/ (6 files); Cargo.toml: name = "tw_polkadot"
+```
+
+_file_excerpt · [rust/chains/tw_polymesh/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_polymesh/Cargo.toml#L2) · line 2 · SHA-256 d225cebd48b79f8dc7bcbc86a5ffbc7f2468b210deca70caf635bc6a1be3a0c3_
+
+```
+rust/chains/tw_polymesh/ (5 files); Cargo.toml: name = "tw_polymesh"
+```
+
+_file_excerpt · [rust/chains/tw_ripple/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_ripple/Cargo.toml#L2) · line 2 · SHA-256 bd05d132770b8b7ed149e02825f2603cfcee34e93d911fcdb978027d4131b476_
+
+```
+rust/chains/tw_ripple/ (42 files); Cargo.toml: name = "tw_ripple"
+```
+
+_file_excerpt · [rust/chains/tw_solana/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_solana/Cargo.toml#L2) · line 2 · SHA-256 fb8f6eaa61e2582b1a553630390f748311263b7082c446969bf36253a9d33510_
+
+```
+rust/chains/tw_solana/ (38 files); Cargo.toml: name = "tw_solana"
+```
+
+_file_excerpt · [rust/chains/tw_sui/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_sui/Cargo.toml#L2) · line 2 · SHA-256 1e3f19d614a51eb96c6716c27c2a0a9c307c7480ddd8a789e6e72f543ed99764_
+
+```
+rust/chains/tw_sui/ (21 files); Cargo.toml: name = "tw_sui"
+```
+
+_file_excerpt · [rust/chains/tw_ton/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_ton/Cargo.toml#L2) · line 2 · SHA-256 ef49693a7f188ae1de1acfc17a4a2ca5f0e1de3b531b426b957266dfb25b2763_
+
+```
+rust/chains/tw_ton/ (34 files); Cargo.toml: name = "tw_ton"
+```
+
+_file_excerpt · [rust/chains/tw_zcash/Cargo.toml](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/chains/tw_zcash/Cargo.toml#L2) · line 2 · SHA-256 7af29f56b87e7a2b73ef5cbf2e6ebe381ae09dbbf30a66f77da35b7a5065eb72_
+
+```
+rust/chains/tw_zcash/ (23 files); Cargo.toml: name = "tw_zcash"
 ```
 
 _file_excerpt · [rust/tw_cosmos_sdk/Protobuf/crypto_secp256k1_keys.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/crypto_secp256k1_keys.proto#L2) · line 2 · SHA-256 1accaa627d0a2e4488e3695402654fb0eb422b4f3979c9fa0482338d241c0cf2_
@@ -128,34 +200,10 @@ _file_excerpt · [rust/tw_cosmos_sdk/Protobuf/crypto_secp256k1_keys.proto](https
 package cosmos.crypto.secp256k1;
 ```
 
-_file_excerpt · [rust/tw_cosmos_sdk/Protobuf/distribution_tx.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/distribution_tx.proto#L2) · line 2 · SHA-256 dafd633ea087f93183fed900419ed3e79fae8f3b5d47fe88344a6a9de4e6f351_
-
-```
-package cosmos.distribution.v1beta1;
-```
-
-_file_excerpt · [rust/tw_cosmos_sdk/Protobuf/gov_tx.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/gov_tx.proto#L3) · line 3 · SHA-256 ba0c9e2ffb4bb2a322e5016428f1bce66760857ed1561c97b0d44b9bd486cb09_
-
-```
-package cosmos.gov.v1beta1;
-```
-
 _file_excerpt · [rust/tw_cosmos_sdk/Protobuf/greenfield_ethsecp256k1.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/greenfield_ethsecp256k1.proto#L2) · line 2 · SHA-256 1237ec9411d39cc3799dcd390f322ce07f05ccad9825620c825904cf31a22a24_
 
 ```
 package cosmos.crypto.eth.ethsecp256k1;
-```
-
-_file_excerpt · [rust/tw_cosmos_sdk/Protobuf/greenfield_tx.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/greenfield_tx.proto#L2) · line 2 · SHA-256 9352fcea9c50dbb0a78bc8d1d84b5c6f7062e40f3d8950be9adf3d046fec961b_
-
-```
-package greenfield.bridge;
-```
-
-_file_excerpt · [rust/tw_cosmos_sdk/Protobuf/staking_tx.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/staking_tx.proto#L2) · line 2 · SHA-256 8a188a9f34eeb14df30b980390fa4f5834a7cc864e32a8053a7f8162b7810ff5_
-
-```
-package cosmos.staking.v1beta1;
 ```
 
 _file_excerpt · [rust/tw_cosmos_sdk/Protobuf/tx.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/tx.proto#L2) · line 2 · SHA-256 316e69a8e877e3ec72d20d2ce558b58e30a2fa2d0978803fac8fbd5c61207758_
@@ -164,74 +212,26 @@ _file_excerpt · [rust/tw_cosmos_sdk/Protobuf/tx.proto](https://github.com/trust
 package cosmos.tx.v1beta1;
 ```
 
-_file_excerpt · [rust/tw_cosmos_sdk/Protobuf/tx_signing.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/tw_cosmos_sdk/Protobuf/tx_signing.proto#L2) · line 2 · SHA-256 9de8d719853a1cd08824252f18406868134274e1cdcc13332338944e4ec6ee96_
+_file_excerpt · [rust/wallet_core_rs/src/ffi/bitcoin/mod.rs](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/rust/wallet_core_rs/src/ffi/bitcoin/mod.rs#L1) · line 1 · SHA-256 adac57aec276ccd9b254d65593b68f979763a811324b4835ce40a40eefb02eaf_
 
 ```
-package cosmos.signing.v1beta1;
+rust/wallet_core_rs/src/ffi/bitcoin/ (1 files)
 ```
 
-_file_excerpt · [src/proto/Aeternity.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/src/proto/Aeternity.proto#L3) · line 3 · SHA-256 b32f557fe4f4e25313f57f6e57ced3b6bf6a64c497895b40a41bef25e50c1fd7_
-
-```
-package TW.Aeternity.Proto;
-```
-
-_file_excerpt · [src/proto/Aion.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/src/proto/Aion.proto#L3) · line 3 · SHA-256 2cf1ac7b573d07215d5268452762a72dfe4d941b9b33dcd58609f7beb91f0fa1_
-
-```
-package TW.Aion.Proto;
-```
-
-_file_excerpt · [src/proto/Algorand.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/src/proto/Algorand.proto#L3) · line 3 · SHA-256 3119a1d10cc445858e7dd50b2022654ad4d2102c3d2d3209a4bead909619b975_
-
-```
-package TW.Algorand.Proto;
-```
-
-_file_excerpt · [src/proto/Aptos.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/src/proto/Aptos.proto#L7) · line 7 · SHA-256 c5260f6a863e2a58db9012177aa7d6e5d2ef37019b1e7e11ac98d9b9d91f9904_
-
-```
-package TW.Aptos.Proto;
-```
-
-_file_excerpt · [src/proto/Binance.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/src/proto/Binance.proto#L3) · line 3 · SHA-256 b8e4866aabb8ab92e8e3fccb0f5ff5413e4473f433331f27b1d074cf8de803b0_
-
-```
-package TW.Binance.Proto;
-```
-
-_file_excerpt · [src/proto/Bitcoin.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/src/proto/Bitcoin.proto#L3) · line 3 · SHA-256 9b4140920cfccf896347d3b4cf899c480baeeafa8bfc00c1da01bcfe8283ed0c_
-
-```
-package TW.Bitcoin.Proto;
-```
-
-_file_excerpt · [src/proto/BitcoinV2.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/src/proto/BitcoinV2.proto#L3) · line 3 · SHA-256 24b9bbc3a287f3f2f14e3d1b1ec588fa35908a05babbef1bd208afe1cbdadcc7_
-
-```
-package TW.BitcoinV2.Proto;
-```
-
-_file_excerpt · [src/proto/Cardano.proto](https://github.com/trustwallet/wallet-core/blob/adf80f8bac989e18a4ef1922e2b9eaeb4bf804a9/src/proto/Cardano.proto#L3) · line 3 · SHA-256 8792838f34bf778627eb59b463b2cea7c3360b797c39f59a27a35f67563e1943_
-
-```
-package TW.Cardano.Proto;
-```
-
-**Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты); схемы — документированные подписи аккаунтов сетей, а не анализ кода подписи кошелька. Постквантовое состояние каждой сети — прочтение QSI её выпусков и опубликованных планов на дату проверки; планы и сроки меняются.
+**Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты) и каталогов кода по сетям (модуль на каждую сеть, например packages/coin-bitcoin или rust/apps/ethereum). Не учитываются копии стороннего кода в дереве, пакеты собственного узла сети или протокола и сети скопированного протокола аппаратного кошелька, которые собственный код кошелька не использует. Схемы — документированные подписи аккаунтов сетей, а не анализ кода подписи кошелька. Постквантовое состояние каждой сети — прочтение QSI её выпусков и опубликованных планов на дату проверки; планы и сроки меняются.
 
 **Рекомендация.** Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Algorand и NEAR уже принимают постквантовые подписи аккаунтов: предложите их пользователям сейчас, как позволяет каждая сеть. Сохраняйте криптогибкость слоя подписи по каждой сети (идентификаторы алгоритмов в сообщениях и хранилище, место под более длинные ключи и подписи) и отслеживайте постквантовые предложения сетей, чтобы добавить новую схему, когда сеть её активирует.
 
 **Повторная проверка.** Повторить, когда сеть активирует постквантовую схему подписи или кошелёк добавит её поддержку.
 
-### QSI-2026-56824 — Квантово-уязвимый ECDSA: подпись транзакций и сообщений (84 файл(ов))
+### QSI-2026-58684 — Квантово-уязвимый ECDSA: подпись транзакций и сообщений (84 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with. ECDSA across 84 files (211 references), anchored at include/TrustWalletCore/TWCurve.h:14 and running through every chain's signer, and Ed25519 across 33 files, are transaction and message signing: a CRQC derives the private key from a public key that is already on chain after the first spend. ECDSA at tw_internet_computer/src/protocol/identity.rs:6 is authentication and identity, a shorter-lived exposure. This repository is the largest single row count in the portfolio (355 inventory rows, 254 Shor-breakable) because it supports the most chains, not because it is the weakest code.
 - Затронутый актив: `source-code:ECDSA:transaction_signing`
 - Источник данных: include/TrustWalletCore/TWCurve.h
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: source_code 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -333,14 +333,14 @@ _file_excerpt · [rust/chains/tw_bitcoin/src/babylon/spending_info.rs](https://g
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-56825 — Квантово-уязвимый Ed25519: подпись транзакций и сообщений (38 файл(ов))
+### QSI-2026-58685 — Квантово-уязвимый Ed25519: подпись транзакций и сообщений (38 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with. ECDSA across 84 files (211 references), anchored at include/TrustWalletCore/TWCurve.h:14 and running through every chain's signer, and Ed25519 across 33 files, are transaction and message signing: a CRQC derives the private key from a public key that is already on chain after the first spend. ECDSA at tw_internet_computer/src/protocol/identity.rs:6 is authentication and identity, a shorter-lived exposure. This repository is the largest single row count in the portfolio (355 inventory rows, 254 Shor-breakable) because it supports the most chains, not because it is the weakest code.
 - Затронутый актив: `source-code:Ed25519:transaction_signing`
 - Источник данных: rust/chains/tw_aptos/src/address.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: source_code 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -442,14 +442,14 @@ _file_excerpt · [rust/chains/tw_polymesh/src/entry.rs](https://github.com/trust
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-56827 — Квантово-уязвимый Schnorr (BIP-340): подпись транзакций и сообщений (16 файл(ов))
+### QSI-2026-58687 — Квантово-уязвимый Schnorr (BIP-340): подпись транзакций и сообщений (16 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with. ECDSA across 84 files (211 references), anchored at include/TrustWalletCore/TWCurve.h:14 and running through every chain's signer, and Ed25519 across 33 files, are transaction and message signing: a CRQC derives the private key from a public key that is already on chain after the first spend. ECDSA at tw_internet_computer/src/protocol/identity.rs:6 is authentication and identity, a shorter-lived exposure. This repository is the largest single row count in the portfolio (355 inventory rows, 254 Shor-breakable) because it supports the most chains, not because it is the weakest code.
 - Затронутый актив: `source-code:Schnorr (BIP-340):transaction_signing`
 - Источник данных: rust/chains/tw_bitcoin/src/babylon/conditions.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: source_code 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -551,14 +551,14 @@ _file_excerpt · [rust/chains/tw_bitcoin/src/babylon/tx_builder/output.rs](https
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-56826 — Квантово-уязвимый ECDSA: роль не определена (22 файл(ов))
+### QSI-2026-58686 — Квантово-уязвимый ECDSA: роль не определена (22 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Role resolved: the anchors are the keypair implementation itself — rust/tw_keypair/src/ecdsa/{mod.rs,nist256p1/private.rs,nist256p1/public.rs} and schnorr/public.rs — plus per-chain signature types (tw_binance/src/signature.rs, tw_internet_computer/src/protocol/principal.rs). This is the secp256k1 and NIST P-256 ECDSA that every chain crate signs through, so it is the same exposure as the transaction-signing rows reached one layer lower. Count it once: it is where the migration work lands, not an extra surface.
 - Затронутый актив: `source-code:ECDSA:general`
 - Источник данных: rust/chains/tw_binance/src/signature.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: source_code 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -659,14 +659,14 @@ _file_excerpt · [rust/tw_keypair/src/ecdsa/signature.rs](https://github.com/tru
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-56828 — Квантово-уязвимый ECDSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (1 файл(ов))
+### QSI-2026-58688 — Квантово-уязвимый ECDSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (1 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with. ECDSA across 84 files (211 references), anchored at include/TrustWalletCore/TWCurve.h:14 and running through every chain's signer, and Ed25519 across 33 files, are transaction and message signing: a CRQC derives the private key from a public key that is already on chain after the first spend. ECDSA at tw_internet_computer/src/protocol/identity.rs:6 is authentication and identity, a shorter-lived exposure. This repository is the largest single row count in the portfolio (355 inventory rows, 254 Shor-breakable) because it supports the most chains, not because it is the weakest code.
 - Затронутый актив: `source-code:ECDSA:authentication`
 - Источник данных: rust/chains/tw_internet_computer/src/protocol/identity.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: source_code 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -696,14 +696,14 @@ _file_excerpt · [rust/chains/tw_internet_computer/src/protocol/identity.rs](htt
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-56829 — Квантово-уязвимый Ed25519: роль не определена (24 файл(ов))
+### QSI-2026-58689 — Квантово-уязвимый Ed25519: роль не определена (24 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Role resolved: rust/tw_keypair/src/tw/{private,public}.rs are the type-erased keypair wrappers, and the remaining anchors are per-chain compilers and request builders (tw_pactus, tw_ton). Transaction signing, reached through the generic keypair layer rather than named at the call site — which is exactly why the role came back undetermined.
 - Затронутый актив: `source-code:Ed25519:general`
 - Источник данных: rust/chains/tw_pactus/src/compiler.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: source_code 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -805,14 +805,14 @@ _file_excerpt · [rust/tw_keypair/src/ed25519/mod.rs](https://github.com/trustwa
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-56831 — Квантово-уязвимый Schnorr (BIP-340): роль не определена (3 файл(ов))
+### QSI-2026-58691 — Квантово-уязвимый Schnorr (BIP-340): роль не определена (3 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with. ECDSA across 84 files (211 references), anchored at include/TrustWalletCore/TWCurve.h:14 and running through every chain's signer, and Ed25519 across 33 files, are transaction and message signing: a CRQC derives the private key from a public key that is already on chain after the first spend. ECDSA at tw_internet_computer/src/protocol/identity.rs:6 is authentication and identity, a shorter-lived exposure. This repository is the largest single row count in the portfolio (355 inventory rows, 254 Shor-breakable) because it supports the most chains, not because it is the weakest code.
 - Затронутый актив: `source-code:Schnorr (BIP-340):general`
 - Источник данных: rust/tw_keypair/src/schnorr/mod.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: source_code 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -890,14 +890,14 @@ _file_excerpt · [rust/tw_keypair/src/schnorr/signature.rs](https://github.com/t
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-56832 — Квантово-уязвимый ECDH: роль не определена (1 файл(ов))
+### QSI-2026-58692 — Квантово-уязвимый ECDH: роль не определена (1 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Role resolved: trezor-crypto/crypto/bip32.c:710 is the vendored copy of trezor-crypto's hdnode_get_shared_key, the same ECDH-over-a-BIP-32-node function reviewed in trezor-firmware.yml. Session keys for identity and encryption features, so harvest-now-decrypt-later applies; one row, not a signing exposure.
 - Затронутый актив: `source-code:ECDH:general`
 - Источник данных: trezor-crypto/crypto/bip32.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: source_code 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -927,14 +927,14 @@ _file_excerpt · [trezor-crypto/crypto/bip32.c](https://github.com/trustwallet/w
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-56833 — Квантово-уязвимый X25519: роль не определена (3 файл(ов))
+### QSI-2026-58693 — Квантово-уязвимый X25519: роль не определена (3 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Role resolved: all three anchors are the vendored trezor-crypto C library (trezor-crypto/crypto/bip32.c:504, crypto/ed25519-donna/ed25519.c, include/TrezorCrypto/ed25519.h) — the curve25519 public-key derivation layer underneath the Ed25519 signing rows, not an independent use. In the inventory because the derivation changes in any post-quantum scheme; not additional exposure on top of the signing rows.
 - Затронутый актив: `source-code:X25519:general`
 - Источник данных: trezor-crypto/crypto/bip32.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: source_code 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -1004,14 +1004,14 @@ _file_excerpt · [trezor-crypto/include/TrezorCrypto/ed25519.h](https://github.c
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-56839 — crypto-bigint 0.5.1 затронут RUSTSEC-2026-0387 (без оценки серьёзности)
+### QSI-2026-58699 — crypto-bigint 0.5.1 затронут RUSTSEC-2026-0387 (без оценки серьёзности)
 
 - Серьёзность: **Средняя** · Классификация: Подтверждённая техническая уязвимость · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** crypto-bigint 0.5.1 (multiple timing variability issues in operations intended to be constant-time) is a hard, non-optional dependency of the signing path, so unlike in the BitBox02 firmware there is no feature flag to hide behind. rust/tw_keypair/Cargo.toml declares k256 0.13.0 with features ["ecdh", "ecdsa", "pkcs8", "schnorr", "std"] and p256 0.13.0 with ["ecdsa", "std"], both of which depend on elliptic-curve, which depends on crypto-bigint; starknet-crypto and starknet-ff reach it directly as well. Traced in rust/Cargo.lock: the workspace roots tw_tests and wallet_core_bin both reach it, by way of tw_keypair and therefore of every chain crate that signs. This is a library that signs on behalf of wallets on a host operating system, so timing variability in operations documented as constant-time is in scope rather than academic. No exploit is demonstrated and the attacker needs local measurement; medium, not high. Fixed in crypto-bigint 0.7.6, which is a breaking upgrade through elliptic-curve and will need k256/p256 to move first. _автоматическая серьёзность: Низкая._
 - Затронутый актив: `dependency:crates.io/crypto-bigint@0.5.1`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 27.7 / 100
 - CVSS v3.1: неприменимо
 
@@ -1039,13 +1039,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56840 — curve25519-dalek 4.1.3 затронут RUSTSEC-2026-0620 (без оценки серьёзности)
+### QSI-2026-58700 — curve25519-dalek 4.1.3 затронут RUSTSEC-2026-0620 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/curve25519-dalek@4.1.3`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1073,13 +1073,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0620](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56846 — serde_json 1.0.145 затронут RUSTSEC-2026-0649 (без оценки серьёзности)
+### QSI-2026-58706 — serde_json 1.0.145 затронут RUSTSEC-2026-0649 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/serde_json@1.0.145`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1107,13 +1107,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0649](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56847 — serde_json 1.0.145 затронут RUSTSEC-2026-0650 (без оценки серьёзности)
+### QSI-2026-58707 — serde_json 1.0.145 затронут RUSTSEC-2026-0650 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/serde_json@1.0.145`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1141,13 +1141,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0650](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56848 — serde_json 1.0.145 затронут RUSTSEC-2026-0659 (без оценки серьёзности)
+### QSI-2026-58708 — serde_json 1.0.145 затронут RUSTSEC-2026-0659 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/serde_json@1.0.145`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1175,14 +1175,14 @@ _tool_output · [OSV.dev RUSTSEC-2026-0659](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56849 — serde_with 3.16.0 затронут GHSA-7gcf-g7xr-8hxj
+### QSI-2026-58709 — serde_with 3.16.0 затронут GHSA-7gcf-g7xr-8hxj
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** wallet-core uses serde_with only in tw_zcash (PCZT transparent bundle) as serde_as(as = "BTreeMap<[_; 33], _>"); KeyValueMap, the type whose serialization panics, is not referenced anywhere in the tree. _автоматическая серьёзность: Средняя._
 - Затронутый актив: `dependency:crates.io/serde_with@3.16.0`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 35.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -1210,14 +1210,14 @@ _tool_output · [OSV.dev GHSA-7gcf-g7xr-8hxj](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56842 — keccak 0.1.3 затронут GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
+### QSI-2026-58702 — keccak 0.1.3 затронут GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** keccak 0.1.3's unsoundness is in the opt-in ARMv8 assembly backend behind the asm Cargo feature, which is off by default and which no manifest in the audited tree enables; the advisory's own CVSS vector (AV:L/AC:H/AT:P, exploit maturity unproven) reflects that. keccak arrives through sha3 and tw_hash, both using the portable implementation. Upgrading to 0.1.6 is routine maintenance. _автоматическая серьёзность: Низкая._
 - Затронутый актив: `dependency:crates.io/keccak@0.1.3`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 26.4 / 100
 - CVSS v3.1: неприменимо
 
@@ -1245,14 +1245,14 @@ _tool_output · [OSV.dev GHSA-3288-p39f-rqpv](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56845 — rand 0.8.5 затронут GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097)
+### QSI-2026-58705 — rand 0.8.5 затронут GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097)
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** rand 0.8.5 is unsound only when a custom global logger calls rand::rng() reentrantly. wallet-core installs no global logger; rand reaches the tree through secp256k1, ark-std, fixed-hash and move-core-types, none of which log from inside the generator. The affected functions rand::rng and rand::thread_rng are not named in the audited code. _автоматическая серьёзность: Низкая._
 - Затронутый актив: `dependency:crates.io/rand@0.8.5`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 26.4 / 100
 - CVSS v3.1: неприменимо
 
@@ -1280,14 +1280,14 @@ _tool_output · [OSV.dev GHSA-cq8v-f236-94qc](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56850 — time 0.3.44 затронут GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009)
+### QSI-2026-58710 — time 0.3.44 затронут GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009)
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** time 0.3.44 is pulled in only by serde_with (Cargo.lock), which wallet-core uses only for the BTreeMap adapter above; the affected RFC 2822 parsing functions are not reached. _автоматическая серьёзность: Средняя._
 - Затронутый актив: `dependency:crates.io/time@0.3.44`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 26.4 / 100
 - CVSS v3.1: неприменимо
 
@@ -1315,14 +1315,14 @@ _tool_output · [OSV.dev GHSA-r6v5-fh4h-64xc](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56836 — anyhow 1.0.75 затронут RUSTSEC-2026-0190 (без оценки серьёзности)
+### QSI-2026-58696 — anyhow 1.0.75 затронут RUSTSEC-2026-0190 (без оценки серьёзности)
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** anyhow 1.0.75 (unsoundness in Error::downcast_mut) arrives through move-core-types, so only the Aptos and Sui crates depend on it, and no audited file calls downcast_mut. Upgrading to 1.0.103 is routine maintenance rather than a fix for an exposure here. _автоматическая серьёзность: Низкая._
 - Затронутый актив: `dependency:crates.io/anyhow@1.0.75`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 20.9 / 100
 - CVSS v3.1: неприменимо
 
@@ -1350,14 +1350,14 @@ _tool_output · [OSV.dev RUSTSEC-2026-0190](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56837 — bincode 1.3.3: информационный бюллетень RUSTSEC-2025-0141 (unmaintained)
+### QSI-2026-58697 — bincode 1.3.3: информационный бюллетень RUSTSEC-2025-0141 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Высокая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** Five unmaintained-crate notices (bincode 1.3.3, derivative 2.2.0, paste 1.0.11, proc-macro-error 1.0.4, unsafe-libyaml 0.2.11). None reports a defect and none carries cryptography, so none bears on post-quantum readiness; recording the decision to keep them, which is what an informational advisory asks for.
 - Затронутый актив: `dependency:crates.io/bincode@1.3.3`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 19.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1385,14 +1385,14 @@ _tool_output · [OSV.dev RUSTSEC-2025-0141](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после изменения.
 
-### QSI-2026-56852 — 4 бюллетеней в 3 пакет(ах) crates.io, нужных только для разработки или сборки
+### QSI-2026-58712 — 4 бюллетеней в 3 пакет(ах) crates.io, нужных только для разработки или сборки
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** Three advisories in two build-only crates (ansi_term 0.12.1 RUSTSEC-2021-0139; atty 0.2.14 GHSA-g98v-hv3f-hcfr and RUSTSEC-2024-0375), neither of which ships in a built artefact. They are worth updating during routine maintenance, and worth watching only insofar as they run in CI with credentials.
 - Затронутый актив: `dependencies:crates.io:non-runtime`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch по точным версиям; область применения — из devDependencies, флагов dev в package-lock.json, разделов importers в pnpm, графа Cargo.lock от таблиц Cargo.toml и — для yarn.lock, который область не записывает вовсе — графа файла блокировки, пройденного от package.json. Если рабочее требование в файле блокировки разрешить не удалось, файл остаётся без классификации, чтобы пакет не был отложен в сторону по ошибке.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 18.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1422,14 +1422,14 @@ humantime@1.3.0 [build]: RUSTSEC-2026-0542
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-56830 — SHA-1 предоставляется функциями API (5 файл(ов))
+### QSI-2026-58690 — SHA-1 предоставляется функциями API (5 файл(ов))
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Accurate as stated, and the reason it cannot simply be removed is worth recording. rust/tw_hash/src/sha1.rs defines sha1() and rust/tw_hash/src/ffi.rs:128 exports it over the C FFI; it is published through the library's public surface as TWHash (include/TrustWalletCore/TWHash.h, src/interface/TWHash.cpp, src/Hash.h, src/Hash.cpp). No in-tree security decision depends on it, which is exactly what the rule says. But src/Bitcoin/OpCodes.h references SHA-1 because Bitcoin Script defines OP_SHA1, so a wallet library that evaluates or builds scripts has to be able to compute it: this is a consensus-level requirement, not a choice the library can revisit. Correct disposition is therefore to keep it, document it as script-compatibility only, and ensure no new caller uses it for integrity — not to delete it.
 - Затронутый актив: `source-code:SHA-1:api`
 - Источник данных: rust/tw_hash/src/ffi.rs
 - Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка; совпадение в определении, объявлении или внутри функции с именем алгоритма считается предоставлением.
-- Анализатор: source_code 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: source_code 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 16.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1523,14 +1523,14 @@ _file_excerpt · [src/interface/TWHash.cpp](https://github.com/trustwallet/walle
 
 **Повторная проверка.** Повторно просканируйте код после проверки.
 
-### QSI-2026-56835 — Не обнаружено криптобиблиотек с поддержкой PQC
+### QSI-2026-58695 — Не обнаружено криптобиблиотек с поддержкой PQC
 
 - Серьёзность: **Информационная** · Классификация: Недостаточность данных · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Accurate: across 47 dependency manifests the declared cryptography is curve25519-dalek, ecdsa, k256, p256 and secp256k1, with nothing PQC-capable. For a library that signs for 43 chains this is not a dependency that can usefully be added yet — each chain's signature scheme is set by its own consensus, so until a chain defines a post-quantum scheme there is nothing for the wallet to implement against. The actionable part is the opposite direction: the library should be ready to carry two schemes per chain during a transition, which is an architectural question about tw_keypair rather than a missing crate.
 - Затронутый актив: `dependencies`
 - Источник данных: dependency manifests
 - Метод обнаружения: Сопоставление названий зависимостей.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 15.0 / 100
 - CVSS v3.1: неприменимо
 
@@ -1558,14 +1558,14 @@ Crypto libraries: curve25519-dalek, ecdsa, k256, p256, secp256k1, starknet-crypt
 
 **Повторная проверка.** Повторите сканирование после обновлений.
 
-### QSI-2026-56838 — chrono 0.4.42: информационный бюллетень RUSTSEC-2026-0543 (unmaintained)
+### QSI-2026-58698 — chrono 0.4.42: информационный бюллетень RUSTSEC-2026-0543 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** Five unmaintained-crate notices (bincode 1.3.3, derivative 2.2.0, paste 1.0.11, proc-macro-error 1.0.4, unsafe-libyaml 0.2.11). None reports a defect and none carries cryptography, so none bears on post-quantum readiness; recording the decision to keep them, which is what an informational advisory asks for.
 - Затронутый актив: `dependency:crates.io/chrono@0.4.42`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 11.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1593,14 +1593,14 @@ _tool_output · [OSV.dev RUSTSEC-2026-0543](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после изменения.
 
-### QSI-2026-56841 — derivative 2.2.0: информационный бюллетень RUSTSEC-2024-0388 (unmaintained)
+### QSI-2026-58701 — derivative 2.2.0: информационный бюллетень RUSTSEC-2024-0388 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** Five unmaintained-crate notices (bincode 1.3.3, derivative 2.2.0, paste 1.0.11, proc-macro-error 1.0.4, unsafe-libyaml 0.2.11). None reports a defect and none carries cryptography, so none bears on post-quantum readiness; recording the decision to keep them, which is what an informational advisory asks for.
 - Затронутый актив: `dependency:crates.io/derivative@2.2.0`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 11.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1628,14 +1628,14 @@ _tool_output · [OSV.dev RUSTSEC-2024-0388](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после изменения.
 
-### QSI-2026-56843 — paste 1.0.11: информационный бюллетень RUSTSEC-2024-0436 (unmaintained)
+### QSI-2026-58703 — paste 1.0.11: информационный бюллетень RUSTSEC-2024-0436 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** Five unmaintained-crate notices (bincode 1.3.3, derivative 2.2.0, paste 1.0.11, proc-macro-error 1.0.4, unsafe-libyaml 0.2.11). None reports a defect and none carries cryptography, so none bears on post-quantum readiness; recording the decision to keep them, which is what an informational advisory asks for.
 - Затронутый актив: `dependency:crates.io/paste@1.0.11`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 11.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1663,14 +1663,14 @@ _tool_output · [OSV.dev RUSTSEC-2024-0436](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после изменения.
 
-### QSI-2026-56844 — proc-macro-error 1.0.4: информационный бюллетень RUSTSEC-2024-0370 (unmaintained)
+### QSI-2026-58704 — proc-macro-error 1.0.4: информационный бюллетень RUSTSEC-2024-0370 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** Five unmaintained-crate notices (bincode 1.3.3, derivative 2.2.0, paste 1.0.11, proc-macro-error 1.0.4, unsafe-libyaml 0.2.11). None reports a defect and none carries cryptography, so none bears on post-quantum readiness; recording the decision to keep them, which is what an informational advisory asks for.
 - Затронутый актив: `dependency:crates.io/proc-macro-error@1.0.4`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 11.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1698,14 +1698,14 @@ _tool_output · [OSV.dev RUSTSEC-2024-0370](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после изменения.
 
-### QSI-2026-56851 — unsafe-libyaml 0.2.11: информационный бюллетень RUSTSEC-2024-0449 (unmaintained)
+### QSI-2026-58711 — unsafe-libyaml 0.2.11: информационный бюллетень RUSTSEC-2024-0449 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** Five unmaintained-crate notices (bincode 1.3.3, derivative 2.2.0, paste 1.0.11, proc-macro-error 1.0.4, unsafe-libyaml 0.2.11). None reports a defect and none carries cryptography, so none bears on post-quantum readiness; recording the decision to keep them, which is what an informational advisory asks for.
 - Затронутый актив: `dependency:crates.io/unsafe-libyaml@0.2.11`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.38.0 · 2026-12-09 11:42 UTC
+- Анализатор: dependencies 1.39.0 · 2026-12-09 21:31 UTC
 - Балл приоритета: 11.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1766,9 +1766,9 @@ _Уровни: 0 — нет; 1 — есть, но не подключено; 2 �
 
 | Роль | Алгоритмы (файлы) | ID | Первый шаг |
 |---|---|---|---|
-| **подпись транзакций и сообщений** | ECDSA (143), Ed25519 (97), Schnorr (BIP-340) (75), BLS12-381 (59), sr25519 (59) | QSI-2026-56824, QSI-2026-56825, QSI-2026-56827, QSI-2026-56834 | Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями |
-| **аутентификация и идентификация (сертификаты, токены, аттестация устройств)** | ECDSA (1) | QSI-2026-56828 | Делайте учётные данные краткоживущими и планируйте сертификаты, токены и ключи ML-DSA по мере поддержки в экосистеме |
-| **роль не определена** | Ed25519 (24), ECDSA (22), Schnorr (BIP-340) (3), X25519 (3), ECDH (1) | QSI-2026-56826, QSI-2026-56829, QSI-2026-56831, QSI-2026-56832, QSI-2026-56833 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; введите уровень абстракции для криптогибкости |
+| **подпись транзакций и сообщений** | ECDSA (199), Ed25519 (153), Schnorr (BIP-340) (131), BLS12-381 (115), sr25519 (115) | QSI-2026-58684, QSI-2026-58685, QSI-2026-58687, QSI-2026-58694 | Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями |
+| **аутентификация и идентификация (сертификаты, токены, аттестация устройств)** | ECDSA (1) | QSI-2026-58688 | Делайте учётные данные краткоживущими и планируйте сертификаты, токены и ключи ML-DSA по мере поддержки в экосистеме |
+| **роль не определена** | Ed25519 (24), ECDSA (22), Schnorr (BIP-340) (3), X25519 (3), ECDH (1) | QSI-2026-58686, QSI-2026-58689, QSI-2026-58691, QSI-2026-58692, QSI-2026-58693 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; введите уровень абстракции для криптогибкости |
 
 _Роль определяется по путям файлов, именам функций и коду вокруг совпадений; проверка её подтверждает. Сначала — ключи корня доверия и обёрнутые ключи: их трудно заменить или можно записать уже сегодня._
 Анкета готовности для проекта не заполнялась.
@@ -1777,8 +1777,8 @@ _Роль определяется по путям файлов, именам ф
 
 | Квантовый алгоритм | Действие | Модель атаки | Алгоритмы из инвентаризации (строк) | Что это значит для аудита |
 |---|---|---|---|---|
-| Алгоритм Шора — дискретный логарифм в конечных полях | взламывает | Q1 | BLS12-381 (1) | Взламывает Диффи–Хеллмана в конечных полях и DSA при любом размере. Переводите установление ключей на ML-KEM (на переходный период — гибрид с X25519 или ECDH), подписи — на ML-DSA или SLH-DSA. |
-| Алгоритм Шора — дискретный логарифм на эллиптических кривых | взламывает | Q1 | BLS12-381 (1), ECDH (1), ECDSA (156), Ed25519 (103), Schnorr (BIP-340) (21), X25519 (9), sr25519 (2) | Ключи на эллиптических кривых, по оценкам, падут раньше ключей RSA сопоставимой классической стойкости. В блокчейнах первыми под угрозой монеты, чей открытый ключ уже опубликован (повторно используемые адреса, выходы pay-to-public-key и Taproot); планируйте переход на постквантовые подписи и до этого избегайте повторного использования ключей. |
+| Алгоритм Шора — дискретный логарифм в конечных полях | взламывает | Q1 | BLS12-381 (2) | Взламывает Диффи–Хеллмана в конечных полях и DSA при любом размере. Переводите установление ключей на ML-KEM (на переходный период — гибрид с X25519 или ECDH), подписи — на ML-DSA или SLH-DSA. |
+| Алгоритм Шора — дискретный логарифм на эллиптических кривых | взламывает | Q1 | BLS12-381 (2), ECDH (1), ECDSA (191), Ed25519 (134), Schnorr (BIP-340) (24), X25519 (9), sr25519 (7) | Ключи на эллиптических кривых, по оценкам, падут раньше ключей RSA сопоставимой классической стойкости. В блокчейнах первыми под угрозой монеты, чей открытый ключ уже опубликован (повторно используемые адреса, выходы pay-to-public-key и Taproot); планируйте переход на постквантовые подписи и до этого избегайте повторного использования ключей. |
 | Алгоритм Гровера — поиск ключа и прообразов | ослабляет (более длинные ключи восстанавливают запас) | Q1 | AES-128 (1), AES-192 (1), AES-256 (1), BLAKE2 (9), ChaCha20-Poly1305 (2), HMAC (8), Keccak-256 (38), PBKDF2 (2), Poly1305 (3), RC4 (2), RIPEMD-160 (3), SHA-1 (2), SHA-2 (9), SHA-3 (7), scrypt (2) | Не взлом. Ключи 256 бит (AES-256, ChaCha20) сохраняют хороший запас; AES-128 соответствует категории 1 NIST, но некоторые регуляторы требуют 256-битных ключей в квантово-устойчивых системах (см. запись AES-128). Для долгоживущих данных предпочитайте 256-битные ключи; 256-битные хеши для стойкости к прообразам менять не нужно. |
 | Брассар–Хойер–Тапп — поиск коллизий | ослабляет (более длинные ключи восстанавливают запас) | Q1 | BLAKE2 (9), Keccak-256 (38), RIPEMD-160 (3), SHA-1 (2), SHA-2 (9), SHA-3 (7) | 256-битные хеши (SHA-256, SHA3-256) остаются достаточными по стойкости к коллизиям; 160-битные хеши слабы уже классически (коллизии SHA-1 практичны). Где нужны категории NIST 4–5, используйте хеши на 384/512 бит. |
 
@@ -1787,7 +1787,7 @@ _Действие: взламывает — алгоритм нужно заме
 
 ### CNSA 2.0 АНБ и эта инвентаризация
 
-**Пока не CNSA 2.0. Строки инвентаризации: вне набора — 344; нужно проверить набор параметров — 29.**
+**Пока не CNSA 2.0. Строки инвентаризации: вне набора — 413; нужно проверить набор параметров — 35.**
 
 | Алгоритм (набор параметров) | Строк | Что требует CNSA 2.0 |
 |---|---|---|
@@ -1797,29 +1797,29 @@ _Действие: взламывает — алгоритм нужно заме
 | **Допустим при условии** | | |
 | SHA-3 (SHA3-512) | 1 | только для проверок целостности внутри аппаратуры производителя, например при безопасной загрузке |
 | **Не входит в CNSA 2.0** | | |
-| ECDSA (secp256k1) | 135 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
-| Ed25519 | 103 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| ECDSA (secp256k1) | 162 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| Ed25519 | 134 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | Keccak-256 | 38 | SHA-384 или SHA-512 |
-| Schnorr (BIP-340) | 21 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| Schnorr (BIP-340) | 24 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | BLAKE2 | 9 | SHA-384 или SHA-512 |
 | X25519 | 9 | ML-KEM-1024 |
-| ECDSA (P-256) | 4 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| sr25519 | 7 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| ECDSA (P-256) | 6 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | Poly1305 | 3 | HMAC на SHA-384 или SHA-512 |
 | RIPEMD-160 | 3 | SHA-384 или SHA-512 |
 | SHA-2 (SHA-256) | 3 | SHA-384 или SHA-512 |
+| BLS12-381 | 2 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | ChaCha20-Poly1305 | 2 | AES-256 |
 | ECDSA (STARK curve) | 2 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | RC4 | 2 | AES-256 |
 | SHA-1 | 2 | SHA-384 или SHA-512 |
-| sr25519 | 2 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | AES-128 | 1 | AES-256 |
 | AES-192 | 1 | AES-256 |
-| BLS12-381 | 1 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | HMAC (HMAC-SHA-256) | 1 | HMAC на SHA-384 или SHA-512 |
 | SHA-2 (SHA-224) | 1 | SHA-384 или SHA-512 |
 | SHA-3 (SHA3-256) | 1 | SHA-384 или SHA-512 |
 | **Зависит от набора параметров** | | |
-| ECDSA | 15 | P-384: только CNSA 1.0; CNSA 2.0: ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| ECDSA | 21 | P-384: только CNSA 1.0; CNSA 2.0: ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | HMAC | 7 | HMAC на SHA-384 или SHA-512 |
 | SHA-3 | 5 | SHA3-384, SHA3-512: только для проверок целостности внутри аппаратуры производителя, например при безопасной загрузке; в остальных случаях SHA-384 или SHA-512 |
 | ECDH | 1 | P-384: только CNSA 1.0; CNSA 2.0: ML-KEM-1024 |
@@ -1827,16 +1827,16 @@ _Действие: взламывает — алгоритм нужно заме
 
 _Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 4; строк библиотек — 15: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0._
 
-**Названо в рекомендации АНБ от 2 декабря 2026.** Рекомендация просит отметить в инвентаризации, в частности, DSA, эллиптические кривые, кроме P-384 и P-521, для ECDH и ECDSA, EdDSA, устаревшие группы Диффи — Хеллмана и криптографию на спариваниях. Строк инвентаризации этих видов: 254.
+**Названо в рекомендации АНБ от 2 декабря 2026.** Рекомендация просит отметить в инвентаризации, в частности, DSA, эллиптические кривые, кроме P-384 и P-521, для ECDH и ECDSA, EdDSA, устаревшие группы Диффи — Хеллмана и криптографию на спариваниях. Строк инвентаризации этих видов: 315.
 
 | Алгоритм (набор параметров) | Строк |
 |---|---|
-| ECDSA (secp256k1) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 135 |
+| ECDSA (secp256k1) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 162 |
 | X25519 — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 9 |
-| ECDSA (P-256) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 4 |
+| ECDSA (P-256) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 6 |
 | ECDSA (STARK curve) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 2 |
-| Ed25519 — EdDSA | 103 |
-| BLS12-381 — Криптография на спариваниях | 1 |
+| Ed25519 — EdDSA | 134 |
+| BLS12-381 — Криптография на спариваниях | 2 |
 
 _Ни один алгоритм АНБ сломанным не называет. Специалисты читают перечень как предупреждение о 256-битных эллиптических кривых (P-256, Curve25519/Ed25519); временной мерой рекомендация оставляет RSA от 3072 бит и P-384 и разрешает гибриды по RFC 10024. Другие схемы на тех же кривых (Schnorr BIP-340, FROST, sr25519) не названы и здесь не считаются, хотя опираются на тот же дискретный логарифм._
 
@@ -1873,61 +1873,61 @@ _CNSA 2.0 обязателен для систем национальной бе
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P2 | QSI-2026-56849 | Обновите serde_with до исправленной версии (3.21.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-7gcf-g7xr-8hxj. |
-| P2 | QSI-2026-56842 | Обновите keccak до исправленной версии (0.1.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
-| P2 | QSI-2026-56845 | Обновите rand до исправленной версии (0.10.1, 0.8.6, 0.9.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097). |
-| P2 | QSI-2026-56850 | Обновите time до исправленной версии (0.3.47). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009). |
+| P2 | QSI-2026-58709 | Обновите serde_with до исправленной версии (3.21.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-7gcf-g7xr-8hxj. |
+| P2 | QSI-2026-58702 | Обновите keccak до исправленной версии (0.1.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
+| P2 | QSI-2026-58705 | Обновите rand до исправленной версии (0.10.1, 0.8.6, 0.9.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097). |
+| P2 | QSI-2026-58710 | Обновите time до исправленной версии (0.3.47). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009). |
 ### 60 дн.
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P3 | QSI-2026-56839 | Разберите RUSTSEC-2026-0387; при необходимости обновите crypto-bigint до исправленной версии (0.7.6). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0387 или результат разбора записан. |
-| P3 | QSI-2026-56840 | Разберите RUSTSEC-2026-0620; при необходимости обновите curve25519-dalek до исправленной версии (5.1.0). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0620 или результат разбора записан. |
-| P3 | QSI-2026-56846 | Разберите RUSTSEC-2026-0649; при необходимости обновите serde_json до исправленной версии (1.0.157). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0649 или результат разбора записан. |
-| P3 | QSI-2026-56847 | Разберите RUSTSEC-2026-0650; при необходимости обновите serde_json до исправленной версии (1.0.157). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0650 или результат разбора записан. |
-| P3 | QSI-2026-56848 | Разберите RUSTSEC-2026-0659; при необходимости обновите serde_json до исправленной версии (1.0.156). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0659 или результат разбора записан. |
-| P3 | QSI-2026-56836 | Разберите RUSTSEC-2026-0190; при необходимости обновите anyhow до исправленной версии (1.0.103). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0190 или результат разбора записан. |
+| P3 | QSI-2026-58699 | Разберите RUSTSEC-2026-0387; при необходимости обновите crypto-bigint до исправленной версии (0.7.6). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0387 или результат разбора записан. |
+| P3 | QSI-2026-58700 | Разберите RUSTSEC-2026-0620; при необходимости обновите curve25519-dalek до исправленной версии (5.1.0). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0620 или результат разбора записан. |
+| P3 | QSI-2026-58706 | Разберите RUSTSEC-2026-0649; при необходимости обновите serde_json до исправленной версии (1.0.157). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0649 или результат разбора записан. |
+| P3 | QSI-2026-58707 | Разберите RUSTSEC-2026-0650; при необходимости обновите serde_json до исправленной версии (1.0.157). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0650 или результат разбора записан. |
+| P3 | QSI-2026-58708 | Разберите RUSTSEC-2026-0659; при необходимости обновите serde_json до исправленной версии (1.0.156). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0659 или результат разбора записан. |
+| P3 | QSI-2026-58696 | Разберите RUSTSEC-2026-0190; при необходимости обновите anyhow до исправленной версии (1.0.103). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0190 или результат разбора записан. |
 ### 90 дн.
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P3 | QSI-2026-56834 | Внесите использования BLS12-381, ECDSA, Ed25519, Schnorr (BIP-340), sr25519 в the wallet's transaction signing в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-56824 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-56825 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-56827 | Внесите использования Schnorr (BIP-340) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-56826 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-56828 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-56829 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-56831 | Внесите использования Schnorr (BIP-340) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-56832 | Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-56833 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P4 | QSI-2026-56834 | Запланируйте миграцию BLS12-381, ECDSA, Ed25519, Schnorr (BIP-340), sr25519 на ? (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ? или гибридной схемы. |
-| P4 | QSI-2026-56824 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-56825 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-56827 | Запланируйте миграцию Schnorr (BIP-340) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-56826 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-56828 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-56829 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-56831 | Запланируйте миграцию Schnorr (BIP-340) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-56832 | Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-56833 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-56837 | Замените bincode поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | bincode заменён или решение зафиксировано. |
-| P4 | QSI-2026-56852 | Обновите зависимости разработки и сборки из доказательства. | устранение первопричины | Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы. |
-| P4 | QSI-2026-56830 | Задокументируйте, зачем предоставляется SHA-1, и проверьте вызывающий код. | устранение первопричины | Вызывающий код проверен; SHA-1 оставлен только там, где его требует протокол. |
-| P4 | QSI-2026-56838 | Замените chrono поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | chrono заменён или решение зафиксировано. |
-| P4 | QSI-2026-56841 | Замените derivative поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | derivative заменён или решение зафиксировано. |
-| P4 | QSI-2026-56843 | Замените paste поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | paste заменён или решение зафиксировано. |
-| P4 | QSI-2026-56844 | Замените proc-macro-error поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | proc-macro-error заменён или решение зафиксировано. |
-| P4 | QSI-2026-56851 | Замените unsafe-libyaml поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | unsafe-libyaml заменён или решение зафиксировано. |
+| P3 | QSI-2026-58694 | Внесите использования BLS12-381, ECDSA, Ed25519, Schnorr (BIP-340), sr25519 в the wallet's transaction signing в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-58684 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-58685 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-58687 | Внесите использования Schnorr (BIP-340) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-58686 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-58688 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-58689 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-58691 | Внесите использования Schnorr (BIP-340) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-58692 | Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-58693 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P4 | QSI-2026-58694 | Запланируйте миграцию BLS12-381, ECDSA, Ed25519, Schnorr (BIP-340), sr25519 на ? (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ? или гибридной схемы. |
+| P4 | QSI-2026-58684 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-58685 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-58687 | Запланируйте миграцию Schnorr (BIP-340) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
+| P4 | QSI-2026-58686 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-58688 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-58689 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-58691 | Запланируйте миграцию Schnorr (BIP-340) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
+| P4 | QSI-2026-58692 | Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
+| P4 | QSI-2026-58693 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
+| P4 | QSI-2026-58697 | Замените bincode поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | bincode заменён или решение зафиксировано. |
+| P4 | QSI-2026-58712 | Обновите зависимости разработки и сборки из доказательства. | устранение первопричины | Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы. |
+| P4 | QSI-2026-58690 | Задокументируйте, зачем предоставляется SHA-1, и проверьте вызывающий код. | устранение первопричины | Вызывающий код проверен; SHA-1 оставлен только там, где его требует протокол. |
+| P4 | QSI-2026-58698 | Замените chrono поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | chrono заменён или решение зафиксировано. |
+| P4 | QSI-2026-58701 | Замените derivative поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | derivative заменён или решение зафиксировано. |
+| P4 | QSI-2026-58703 | Замените paste поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | paste заменён или решение зафиксировано. |
+| P4 | QSI-2026-58704 | Замените proc-macro-error поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | proc-macro-error заменён или решение зафиксировано. |
+| P4 | QSI-2026-58711 | Замените unsafe-libyaml поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | unsafe-libyaml заменён или решение зафиксировано. |
 
 ## 11. Использованные инструменты
 
 - blockchain 1.0.0
-- certificates 1.3.0
-- chain_map 1.1.0
+- certificates 1.3.1
+- chain_map 1.2.0
 - configs 1.3.0
 - crediting 1.5.2
-- dependencies 1.6.2
+- dependencies 1.6.3
 - hndl 1.0.0
 - inventory_document 1.1.0
 - jvm_crypto 1.0.0
@@ -1941,7 +1941,7 @@ _CNSA 2.0 обязателен для систем национальной бе
 - ton_contracts 1.0.0
 - validator_keys 1.2.0
 - wallet_login 1.0.0
-- qsi-engine 1.38.0
+- qsi-engine 1.39.0
 - OSV.dev API v1
 
 ## 12. Источники и нормативные документы
@@ -2013,7 +2013,7 @@ _CNSA 2.0 обязателен для систем национальной бе
 
 ## Приложения: Криптографическая инвентаризация
 
-По происхождению: манифесты зависимостей 15 (0 уязвимы для алгоритма Шора) · собственный код 295 (242 уязвимы для алгоритма Шора) · сторонний код в дереве 88 (51 уязвимы для алгоритма Шора).
+По происхождению: манифесты зависимостей 37 (22 уязвимы для алгоритма Шора) · собственный код 348 (295 уязвимы для алгоритма Шора) · сторонний код в дереве 88 (51 уязвимы для алгоритма Шора).
 
 | Алгоритм | Параметр | Библиотека | Квантовый статус | Классический статус | Количество | Мест | Примеры |
 |---|---|---|---|---|---|---|---|
@@ -2049,23 +2049,23 @@ _CNSA 2.0 обязателен для систем национальной бе
 | Crypto library | 0.13.0 | p256 (RustCrypto elliptic curves) | н/п | допустимо | 1 | 1 | rust/tw_keypair/Cargo.toml |
 | Crypto library | 0.5.0 | starknet-crypto (starknet-rs) | н/п | допустимо | 1 | 1 | rust/tw_keypair/Cargo.toml |
 | Crypto library | 4.1 | curve25519-dalek (ed25519-dalek) | н/п | допустимо | 1 | 1 | rust/tw_keypair/Cargo.toml |
-| BLS12-381 | BLS signatures |  | уязвим (Шор) | допустимо | 1 | 1 | src/proto/Filecoin.proto:3 |
+| BLS12-381 | BLS signatures |  | уязвим (Шор) | допустимо | 2 | 2 | src/Filecoin/Address.cpp:1; src/proto/Filecoin.proto:3 |
 | ECDH |  |  | уязвим (Шор) | допустимо | 1 | 1 | trezor-crypto/crypto/bip32.c:710 |
-| ECDSA | secp256k1 |  | уязвим (Шор) | допустимо | 135 | 135 | include/TrustWalletCore/TWCurve.h:14; rust/chains/tw_binance/src/compiler.rs:17; rust/chains/tw_binance/src/context.rs:7 |
+| ECDSA | secp256k1 |  | уязвим (Шор) | допустимо | 162 | 162 | include/TrustWalletCore/TWCurve.h:14; rust/chains/tw_binance/Cargo.toml:2; rust/chains/tw_binance/src/compiler.rs:17 |
+| ECDSA | secp256k1, P-256 |  | уязвим (Шор) | допустимо | 7 | 7 | rust/chains/tw_sui/Cargo.toml:2; src/EOS/Action.cpp:1; src/Sui/Entry.h:1 |
+| ECDSA | secp256k1, transparent addresses |  | уязвим (Шор) | допустимо | 3 | 3 | rust/chains/tw_zcash/Cargo.toml:2; src/Zcash/Entry.cpp:1; src/proto/Zcash.proto:3 |
 | ECDSA |  |  | уязвим (Шор) | допустимо | 11 | 11 | rust/tw_evm/src/modules/webauthn.rs:77; rust/tw_keypair/src/ecdsa/canonical.rs:21; rust/tw_keypair/src/ecdsa/signature.rs:16 |
-| ECDSA | P-256 |  | уязвим (Шор) | допустимо | 4 | 4 | rust/tw_keypair/src/ecdsa/nist256p1/private.rs:9; rust/tw_keypair/src/ecdsa/nist256p1/public.rs:8; src/proto/NEO.proto:3 |
+| ECDSA | P-256 |  | уязвим (Шор) | допустимо | 6 | 6 | rust/tw_keypair/src/ecdsa/nist256p1/private.rs:9; rust/tw_keypair/src/ecdsa/nist256p1/public.rs:8; src/NEO/Address.cpp:1 |
 | ECDSA | STARK curve |  | уязвим (Шор) | допустимо | 2 | 2 | rust/tw_keypair/src/starkex/private.rs:10; rust/tw_keypair/src/starkex/public.rs:9 |
-| ECDSA | secp256k1, P-256 |  | уязвим (Шор) | допустимо | 3 | 3 | src/proto/EOS.proto:3; src/proto/Sui.proto:7; src/proto/Tezos.proto:3 |
-| ECDSA | secp256k1, transparent addresses |  | уязвим (Шор) | допустимо | 1 | 1 | src/proto/Zcash.proto:3 |
+| Ed25519 |  |  | уязвим (Шор) | допустимо | 48 | 48 | rust/chains/tw_aptos/Cargo.toml:2; rust/chains/tw_internet_computer/Cargo.toml:2; rust/chains/tw_polkadot/Cargo.toml:2 |
 | Ed25519 | Ed25519 |  | уязвим (Шор) | допустимо | 82 | 82 | rust/chains/tw_aptos/src/address.rs:40; rust/chains/tw_aptos/src/signer.rs:25; rust/chains/tw_aptos/src/transaction.rs:14 |
-| Ed25519 |  |  | уязвим (Шор) | допустимо | 19 | 19 | src/proto/Aeternity.proto:3; src/proto/Aion.proto:3; src/proto/Algorand.proto:3 |
-| Ed25519 | BIP32-Ed25519 |  | уязвим (Шор) | допустимо | 1 | 1 | src/proto/Cardano.proto:3 |
-| Ed25519 | BLAKE2b variant |  | уязвим (Шор) | допустимо | 1 | 1 | src/proto/Nano.proto:3 |
+| Ed25519 | BIP32-Ed25519 |  | уязвим (Шор) | допустимо | 2 | 2 | src/Cardano/AddressV2.cpp:1; src/proto/Cardano.proto:3 |
+| Ed25519 | BLAKE2b variant |  | уязвим (Шор) | допустимо | 2 | 2 | src/Nano/Address.cpp:1; src/proto/Nano.proto:3 |
+| Schnorr (BIP-340) | secp256k1, Taproot |  | уязвим (Шор) | допустимо | 5 | 5 | rust/chains/tw_bitcoin/Cargo.toml:2; rust/wallet_core_rs/src/ffi/bitcoin/mod.rs:1; src/Bitcoin/Address.h:1 |
 | Schnorr (BIP-340) |  |  | уязвим (Шор) | допустимо | 19 | 19 | rust/chains/tw_bitcoin/src/babylon/conditions.rs:21; rust/chains/tw_bitcoin/src/babylon/multi_sig_ordered.rs:12; rust/chains/tw_bitcoin/src/babylon/proto_builder/mod.rs:57 |
-| Schnorr (BIP-340) | secp256k1, Taproot |  | уязвим (Шор) | допустимо | 2 | 2 | src/proto/Bitcoin.proto:3; src/proto/BitcoinV2.proto:3 |
 | X25519 | X25519 |  | уязвим (Шор) | допустимо | 3 | 3 | trezor-crypto/crypto/bip32.c:504; trezor-crypto/crypto/ed25519-donna/ed25519.c:256; trezor-crypto/include/TrezorCrypto/ed25519.h:27 |
 | X25519 |  |  | уязвим (Шор) | допустимо | 6 | 6 | trezor-crypto/crypto/ed25519-donna/curve25519-donna-32bit.c; trezor-crypto/crypto/ed25519-donna/curve25519-donna-helpers.c; trezor-crypto/crypto/ed25519-donna/curve25519-donna-scalarmult-base.c |
-| sr25519 |  |  | уязвим (Шор) | допустимо | 2 | 2 | src/proto/Polkadot.proto:3; src/proto/Polymesh.proto:7 |
+| sr25519 |  |  | уязвим (Шор) | допустимо | 7 | 7 | rust/chains/tw_polkadot/Cargo.toml:2; rust/chains/tw_polymesh/Cargo.toml:2; src/Kusama/Entry.h:1 |
 
 _Длинные списки здесь сгруппированы; полный список по файлам — в JSON-версии отчёта, подписанной тем же ключом._
 
