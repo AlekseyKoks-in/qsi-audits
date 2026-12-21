@@ -4,12 +4,12 @@
 | | |
 |---|---|
 | Организация | QSI |
-| Дата отчёта | 2026-12-09 21:14 UTC |
+| Дата отчёта | 2026-12-21 17:52 UTC |
 | Версия отчёта | 1 |
-| Запуск аудита | eb72e60d-d57e-4f45-9043-d6f5347bae0d (Документальный аудит) |
-| Версия анализатора | qsi-engine 1.39.0 |
+| Запуск аудита | 1c4e2d3f-770e-4f26-be9a-c0530aab6da8 (Документальный аудит) |
+| Версия анализатора | qsi-engine 1.44.3 |
 | Профиль риска | Криптобиржа, кастодиан или кошелёк |
-| SHA-256 содержимого | `f141fdee9de5e492fdb5cd463858fbf50811690ed0ebf1ae7736eebaa668a279` |
+| SHA-256 содержимого | `621d3ab0c23783afb4bb03c492bd2a8a66862e7145d82a9e186885131f11a9ae` |
 | Ключ подписи (отпечаток SHA-256 ключа Ed25519, затем ML-DSA-65, если он подписывает вместе с ним; подпись — отдельный файл report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > Отчёт содержит результаты автоматизированного и документального анализа в указанных границах. Он не является юридическим заключением, сертификацией или подтверждением соответствия какому-либо стандарту.
 
@@ -17,21 +17,21 @@
 
 - Критическая: **1**
 - Высокая: **8**
-- Средняя: **54**
+- Средняя: **53**
 - Низкая: **2**
-- Информационная: **15**
+- Информационная: **31**
 
-- Подтверждённая техническая уязвимость: 1
+- Подтверждённая техническая уязвимость: 3
 - Известная уязвимая версия компонента: 33
 - Подтверждённая ошибка конфигурации: 0
-- Потенциальный криптографический риск: 2
-- Долгосрочный постквантовый риск: 41
+- Потенциальный криптографический риск: 10
+- Долгосрочный постквантовый риск: 46
 - Рекомендация по улучшению: 2
 - Недостаточность данных: 1
 
 Неравенство Моски (x + y > z): x = 10, y = 5, z = 8 → при этом сценарии миграция завершится слишком поздно. _z — плановое допущение профиля риска, а не прогноз. Публично известного криптографически значимого квантового компьютера сегодня не существует._
 
-Проверка аналитика: подтверждено — 16, не применимо — 5, отклонено как ложные срабатывания — 0.
+Проверка аналитика: подтверждено — 21, не применимо — 5, отклонено как ложные срабатывания — 0.
 
 **Постквантовая зрелость: Уровень 0 из 4 — постквантовой криптографии нет.** Следующий шаг: Проведите инвентаризацию: где классическая криптография с открытым ключом защищает долгоживущие данные и ключи, и выберите первую миграцию — обычно гибридный обмен ключами TLS и обёрнутые ключи.
 
@@ -41,24 +41,27 @@
 
 Репозиторий: <https://github.com/BitBoxSwiss/bitbox02-firmware> @ `ae548ef4e40f548a17542ba457f138db4fa0069d` — ссылки в доказательствах открывают строки на этом коммите.
 
-2646 файлов, всего 52428190 байт, редактирований: 19; список SHA-256 по файлам — в приложении C.
+3180 файлов, всего 52244395 байт, редактирований: 24; список SHA-256 по файлам — в приложении C.
 
 ## 3. Методология
 
 | Область | Статус | Количество | Примеры |
 |---|---|---|---|
-| source_code | проверено | 2558 | external/CMSIS/Include/cmsis_armclang.h: 707 lines scanned with 23 rule patterns and 360 registry patterns; external/CMSIS/Include/cmsis_clang.h: 708 lines scanned with 23 rule patterns and 360 registry patterns; external/CMSIS/Include/cmsis_compiler.h: 292 lines scanned with 23 rule patterns and 360 registry patterns |
+| source_code | проверено | 3049 | external/CMSIS/Include/cmsis_armclang.h: 707 lines scanned with 27 rule patterns and 407 registry patterns; external/CMSIS/Include/cmsis_clang.h: 708 lines scanned with 27 rule patterns and 407 registry patterns; external/CMSIS/Include/cmsis_compiler.h: 292 lines scanned with 27 rule patterns and 407 registry patterns |
 | dependencies | проверено | 48 | py/pyproject.toml: 0 dependencies parsed (0 pinned); py/requirements.txt: 8 dependencies parsed (0 pinned); src/rust/Cargo.lock: 135 dependencies parsed (135 pinned) |
-| certificates_and_keys | проверено | 23 | releases/pubkeys/JuliusWiedemann.asc: certificates/keys parsed; releases/pubkeys/JunghoonLee.asc: certificates/keys parsed; releases/pubkeys/My1.asc: certificates/keys parsed |
+| certificates_and_keys | проверено | 28 | releases/pubkeys/JuliusWiedemann.asc: certificates/keys parsed; releases/pubkeys/JunghoonLee.asc: certificates/keys parsed; releases/pubkeys/My1.asc: certificates/keys parsed |
 | keys | Недостаточность данных | 1 | releases/pubkeys/psteiger.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry |
 | secrets | проверено | 9 | src/rust/bitbox-secp256k1/src/lib.rs: value(s) at line(s) 375 (test_dleq), 407 (test_secp256k1_sign), 441 (test_secp256k1_sign_zero_host_nonce_differs_from_no_host_nonce_sign), 456 (test_secp256k1_sign_no_host_nonce_deterministic), 491 (test_secp256k1_nonce_commit) are declared inside a fixture and treated as test data, although the file itself is not test code; src/rust/bitbox-secp256k1/src/lib.rs: 5 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name); src/rust/bitbox02-rust/src/hww/api/change_password.rs: value(s) at line(s) 196 (test_process_confirm_password_mismatch) are declared inside a fixture and treated as test data, although the file itself is not test code |
 | tls_code | Недостаточность данных | 1 | tools/atecc608/go.mod: go 1.19 — before Go 1.24 crypto/tls offers no X25519MLKEM768 by default; relevant if the module uses TLS |
-| certificates | проверено | 1 | external/cryptoauthlib/lib/atcacert/atcacert_pem.h line 37: BEGIN and END CERTIFICATE markers with no certificate data between them (code that reads or writes PEM) |
+| certificates | проверено | 3 | external/cryptoauthlib/lib/atcacert/atcacert_pem.h line 37: BEGIN and END CERTIFICATE markers with no certificate data between them (code that reads or writes PEM); external/optiga-trust-m/external/mbedtls/library/x509_crt.c line 1438: BEGIN and END CERTIFICATE markers with no certificate data between them (code that reads or writes PEM); external/optiga-trust-m/external/mbedtls/library/x509write_crt.c line 518: BEGIN and END CERTIFICATE markers with no certificate data between them (code that reads or writes PEM) |
+| certificates | ошибка (не проверено) | 8 | external/optiga-trust-m/external/mbedtls/library/certs.c line 30: certificate could not be parsed (ValueError); external/optiga-trust-m/external/mbedtls/library/certs.c line 134: certificate could not be parsed (ValueError); external/optiga-trust-m/external/mbedtls/library/certs.c line 236: certificate could not be parsed (ValueError) |
+| keys | проверено | 3 | external/optiga-trust-m/external/mbedtls/library/pkparse.c line 1455: BEGIN and END PUBLIC KEY markers with no key data between them (code that reads or writes PEM); external/optiga-trust-m/external/mbedtls/library/pkparse.c line 1489: BEGIN and END PUBLIC KEY markers with no key data between them (code that reads or writes PEM); external/optiga-trust-m/external/mbedtls/library/pkwrite.c line 468: BEGIN and END PUBLIC KEY markers with no key data between them (code that reads or writes PEM) |
 | chain_map | проверено | 4 | messages/btc.proto: Bitcoin; messages/cardano.proto: Cardano; messages/eth.proto: Ethereum and EVM chains |
-| entropy | проверено | 1 | random-number generation: 2558 code files read with 39727 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| entropy | проверено | 1 | random-number generation: 3049 code files read with 43701 macro definitions from the tree and 43 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| mpc | проверено | 1 | Paillier in 1 file(s), 0 in a multi-party context; modulus proofs absent |
 | crediting | проверено | 1 | payment crediting: 2 file(s) read incoming transfers on TON, the XRP Ledger (Xaman sign requests included), Tron or an EVM chain, 0 credit from a Tron or EVM node, 0 from fetched Solana transactions; 0 lead(s). A wait for confirmations or finality is recognised by its words, not traced; reorganisations and duplicate crediting are not checked |
 | key_storage | проверено | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (a KMS, HSM or vault service is used); author warnings: 0 |
-| govulncheck | проверено | 1 | govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-04: 1 of 1 Go module(s) scanned from their product packages |
+| govulncheck | проверено | 1 | govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: 1 of 1 Go module(s) scanned from their product packages |
 | osv_advisories | не проверено | 1 | 3 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: bip32-ed25519, bip39, rtt-target |
 | osv_advisories | проверено | 1 | 204 pinned packages queried at OSV.dev; 16 affected (1 of them only in development or build dependencies) |
 
@@ -68,26 +71,34 @@ _Длинные списки здесь сгруппированы; полный
 
 - keys — Недостаточность данных: releases/pubkeys/psteiger.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry
 - tls_code — Недостаточность данных: tools/atecc608/go.mod: go 1.19 — before Go 1.24 crypto/tls offers no X25519MLKEM768 by default; relevant if the module uses TLS
+- certificates — ошибка (не проверено): external/optiga-trust-m/external/mbedtls/library/certs.c line 30: certificate could not be parsed (ValueError)
+- certificates — ошибка (не проверено): external/optiga-trust-m/external/mbedtls/library/certs.c line 134: certificate could not be parsed (ValueError)
+- certificates — ошибка (не проверено): external/optiga-trust-m/external/mbedtls/library/certs.c line 236: certificate could not be parsed (ValueError)
+- certificates — ошибка (не проверено): external/optiga-trust-m/external/mbedtls/library/certs.c line 493: certificate could not be parsed (ValueError)
+- certificates — ошибка (не проверено): external/optiga-trust-m/external/mbedtls/library/certs.c line 591: certificate could not be parsed (ValueError)
+- certificates — ошибка (не проверено): external/optiga-trust-m/external/mbedtls/library/certs.c line 691: certificate could not be parsed (ValueError)
+- certificates — ошибка (не проверено): external/optiga-trust-m/external/mbedtls/library/certs.c line 942: certificate could not be parsed (ValueError)
+- certificates — ошибка (не проверено): external/optiga-trust-m/external/mbedtls/library/certs.c line 1034: certificate could not be parsed (ValueError)
 - osv_advisories — не проверено: 3 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: bip32-ed25519, bip39, rtt-target
 
 ## 5. Краткое описание архитектуры
 
-Static review of the source tree bitbox02-firmware at ae548ef4e40f548a17542ba457f138db4fa0069d. 2646 files analysed; of 8952 files, 4274 are test, fuzzing, benchmark or example code and were left out, 1519 are not read by any analyzer, 1 exceed the per-file limit and 512 did not fit the total limit. Files no analyzer reads include: .ci/README.md, .ci/check-container-sources-modified, .ci/check-container-version-published, .ci/check-hashes, .ci/check-pep8. Because the total limit bound, this inventory covers 2646 of 8952 candidate files (29%) and is a sample of the tree rather than a reading of it; a different limit gives a different figure. Files it could not fit include: external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/config.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/debug.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/des.h, external/optiga-trust-m/external/mbedtls/include/mbedtls/dhm.h. 15718 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. 1544 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: external/lvgl (1222), external/cryptoauthlib (240), external/optiga-trust-m/external/mbedtls (69), external/embedded-swd (12). No requests were sent to the owner's systems.
+Static review of the source tree bitbox02-firmware at ae548ef4e40f548a17542ba457f138db4fa0069d. 3180 files analysed; of 8952 files, 4274 are test, fuzzing, benchmark or example code and were left out, 1476 are not read by any analyzer, 1 exceed the per-file limit and 21 did not fit the total limit. Files no analyzer reads include: py/bitbox02/bitbox02/bitbox02/py.typed, py/bitbox02/bitbox02/communication/py.typed, py/bitbox02/bitbox02/py.typed, .containerversion, scripts/graphics/.gitignore. Because the total limit bound, 21 of the 3201 files to analyse did not fit, so this inventory covers 99% of them; a different limit gives a different figure. The limit is spent on the project's own files before pinned ones, smallest first, so the files left out are the largest: src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/precomputed_ecmult.c, external/lvgl/src/font/lv_font_source_han_sans_sc_16_cjk.c, external/lvgl/src/font/lv_font_source_han_sans_sc_14_cjk.c, external/lvgl/src/font/lv_font_montserrat_48.c, external/lvgl/src/libs/gltf/gltf_view/assets/chromatic.c. 15717 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. 2072 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: external/lvgl (1223), external/optiga-trust-m/external/mbedtls (329), external/cryptoauthlib (240), external/optiga-trust-m (142). No requests were sent to the owner's systems.
 
 ## 6. Общая оценка состояния безопасности
 
 - Ориентировочный индекс состояния: **0** / 100 — _Рассчитан по находкам в области проверки (подтверждённые и потенциальные проблемы, взвешенные по серьёзности). Ориентировочный; не сравним между аудитами с разной областью._
-- Доля квантово-уязвимых элементов инвентаризации: 57.6%
+- Доля квантово-уязвимых элементов инвентаризации: 60.2%
 
 ## 7. Подробное описание находок
 
-### QSI-2026-58512 — certifi 2022.12.7 затронут GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320)
+### QSI-2026-61626 — certifi 2022.12.7 затронут GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320)
 
 - Серьёзность: **Критическая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/certifi@2022.12.7`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 54.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -115,13 +126,13 @@ _tool_output · [OSV.dev GHSA-6q48-6c7w-9gw2](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58513 — certifi 2022.12.7 затронут GHSA-xqr8-7jwr-rhp7 (CVE-2023-37920, PYSEC-2023-135)
+### QSI-2026-61627 — certifi 2022.12.7 затронут GHSA-xqr8-7jwr-rhp7 (CVE-2023-37920, PYSEC-2023-135)
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/certifi@2022.12.7`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.2 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N`)
 
@@ -149,13 +160,13 @@ _tool_output · [OSV.dev GHSA-xqr8-7jwr-rhp7](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58517 — jinja2 3.1.2 затронут GHSA-gmj6-6f8f-6699 (CVE-2024-56201, PYSEC-2026-1472)
+### QSI-2026-61631 — jinja2 3.1.2 затронут GHSA-gmj6-6f8f-6699 (CVE-2024-56201, PYSEC-2026-1472)
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/jinja2@3.1.2`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.2 / 100
 - CVSS v3.1: 8.8 (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`)
 
@@ -183,13 +194,13 @@ _tool_output · [OSV.dev GHSA-gmj6-6f8f-6699](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58520 — jinja2 3.1.2 затронут GHSA-q2x7-8rv6-6q7h (CVE-2024-56326, PYSEC-2026-1475)
+### QSI-2026-61634 — jinja2 3.1.2 затронут GHSA-q2x7-8rv6-6q7h (CVE-2024-56326, PYSEC-2026-1475)
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/jinja2@3.1.2`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.2 / 100
 - CVSS v3.1: 7.8 (`CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`)
 
@@ -217,13 +228,13 @@ _tool_output · [OSV.dev GHSA-q2x7-8rv6-6q7h](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58527 — urllib3 1.26.15 затронут GHSA-2xpw-w6gg-jr37 (CVE-2025-66471, PYSEC-2026-1994)
+### QSI-2026-61641 — urllib3 1.26.15 затронут GHSA-2xpw-w6gg-jr37 (CVE-2025-66471, PYSEC-2026-1994)
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/urllib3@1.26.15`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -251,13 +262,13 @@ _tool_output · [OSV.dev GHSA-2xpw-w6gg-jr37](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58529 — urllib3 1.26.15 затронут GHSA-38jv-5279-wg99 (CVE-2026-21441, PYSEC-2026-1996)
+### QSI-2026-61643 — urllib3 1.26.15 затронут GHSA-38jv-5279-wg99 (CVE-2026-21441, PYSEC-2026-1996)
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/urllib3@1.26.15`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.2 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -285,13 +296,13 @@ _tool_output · [OSV.dev GHSA-38jv-5279-wg99](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58530 — urllib3 1.26.15 затронут GHSA-8988-9cw3-xx77 (CVE-2026-97687, PYSEC-2026-4175)
+### QSI-2026-61644 — urllib3 1.26.15 затронут GHSA-8988-9cw3-xx77 (CVE-2026-97687, PYSEC-2026-4175)
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/urllib3@1.26.15`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -319,13 +330,13 @@ _tool_output · [OSV.dev GHSA-8988-9cw3-xx77](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58532 — urllib3 1.26.15 затронут GHSA-gm62-xv2j-4w53 (CVE-2025-66418, PYSEC-2026-1998)
+### QSI-2026-61646 — urllib3 1.26.15 затронут GHSA-gm62-xv2j-4w53 (CVE-2025-66418, PYSEC-2026-1998)
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/urllib3@1.26.15`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -353,13 +364,13 @@ _tool_output · [OSV.dev GHSA-gm62-xv2j-4w53](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58536 — urllib3 1.26.15 затронут GHSA-vxq7-64xx-v4gw (CVE-2026-97689, PYSEC-2026-4177)
+### QSI-2026-61650 — urllib3 1.26.15 затронут GHSA-vxq7-64xx-v4gw (CVE-2026-97689, PYSEC-2026-4177)
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/urllib3@1.26.15`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -387,18 +398,18 @@ _tool_output · [OSV.dev GHSA-vxq7-64xx-v4gw](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58501 — Подпись транзакций для сетей (3) основана на подписях на эллиптических кривых
+### QSI-2026-61615 — Подпись транзакций для сетей (3) основана на подписях на эллиптических кривых
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** True by construction. messages/btc.proto, cardano.proto and eth.proto define the supported chains, whose signature schemes are set by consensus rather than by the wallet. The wallet cannot migrate them unilaterally, so this is a readiness map rather than a defect.
 - Затронутый актив: `chain-map`
 - Источник данных: messages/btc.proto
 - Метод обнаружения: Определения сообщений (.proto) и каталоги кода по сетям сопоставлены с таблицей схем подписи сетей QSI и с её проверкой постквантовых подписей аккаунтов в этих сетях.
-- Анализатор: chain_map 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: chain_map 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 56.8 / 100
 - CVSS v3.1: неприменимо
 
-Определения сообщений и модули кошелька (по одному на сеть) охватывают сети: Bitcoin, Cardano, Ethereum and EVM chains. Эти сети авторизуют транзакции подписями ECDSA, Ed25519, Schnorr (BIP-340), которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Постквантовые подписи аккаунтов в этих сетях (проверка QSI от 09.12.2026): Bitcoin — в планах: BIP-360 (Pay-to-Merkle-Root) — черновик, плана активации нет; Ethereum and EVM chains — в планах: в Ethereum прекомпиляции для проверки подписей ML-DSA (EIP-8051, EIP-8355) и Falcon (EIP-8052) — черновики, ни в одно обновление не включены; другие сети EVM решают сами.
+Определения сообщений и модули кошелька (по одному на сеть) охватывают сети: Bitcoin, Cardano, Ethereum and EVM chains. Эти сети авторизуют транзакции подписями ECDSA, Ed25519, Schnorr (BIP-340), которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Постквантовые подписи аккаунтов в этих сетях (проверка QSI от 14.12.2026): Bitcoin — в планах: девять разработчиков протокола 3 декабря 2026 г. заявили, что к концу января 2027 г. подготовят черновики: постквантовую схему подписи, её встраивание в Script и хотя бы один новый тип выходов; хеш-подпись SHRINCS 10 декабря подана черновиком BIP, BIP-360 (Pay-to-Merkle-Root) — черновик; плана активации нет ни у одного; Ethereum and EVM chains — в планах: в обновление Ethereum Hegotá (дата активации не назначена) включены фрейм-транзакции (EIP-8141, черновик) с проверкой хеш-подписи leanSPHINCS на уровне протокола; прекомпиляции для проверки ML-DSA и Falcon (EIP-8051, EIP-8052) — черновики, а EIP-8355 для Hegotá отклонён; другие сети EVM решают сами.
 
 **Возможные последствия.** Когда появится CRQC, атакующий, увидевший открытый ключ аккаунта, сможет вычислить закрытый ключ и вывести средства; когда ключи раскрываются, зависит от сети (повторное использование адресов, модель аккаунтов).
 
@@ -452,13 +463,13 @@ src/rust/bitbox02-rust/src/hww/api/ethereum/ (9 files)
 
 **Повторная проверка.** Повторить, когда сеть активирует постквантовую схему подписи или кошелёк добавит её поддержку.
 
-### QSI-2026-58460 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/JuliusWiedemann.asc
+### QSI-2026-61559 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/JuliusWiedemann.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/JuliusWiedemann.asc#line 1`
 - Источник данных: releases/pubkeys/JuliusWiedemann.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -492,13 +503,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58461 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/JunghoonLee.asc
+### QSI-2026-61560 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/JunghoonLee.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/JunghoonLee.asc#line 1`
 - Источник данных: releases/pubkeys/JunghoonLee.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -532,13 +543,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58462 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/My1.asc
+### QSI-2026-61561 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/My1.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/My1.asc#line 1`
 - Источник данных: releases/pubkeys/My1.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -566,13 +577,13 @@ OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58463 — Квантово-уязвимый ключ RSA (2048-bit) в releases/pubkeys/My1.asc
+### QSI-2026-61562 — Квантово-уязвимый ключ RSA (2048-bit) в releases/pubkeys/My1.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/My1.asc#line 1`
 - Источник данных: releases/pubkeys/My1.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -606,13 +617,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58464 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/TheCharlatan.asc
+### QSI-2026-61563 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/TheCharlatan.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/TheCharlatan.asc#line 1`
 - Источник данных: releases/pubkeys/TheCharlatan.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -658,13 +669,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58465 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/beerosagos.asc
+### QSI-2026-61564 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/beerosagos.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/beerosagos.asc#line 1`
 - Источник данных: releases/pubkeys/beerosagos.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -698,13 +709,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58466 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/benma.asc
+### QSI-2026-61565 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/benma.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/benma.asc#line 1`
 - Источник данных: releases/pubkeys/benma.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -744,13 +755,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58467 — Квантово-уязвимый ключ RSA (2048-bit) в releases/pubkeys/brianddk.asc
+### QSI-2026-61566 — Квантово-уязвимый ключ RSA (2048-bit) в releases/pubkeys/brianddk.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/brianddk.asc#line 1`
 - Источник данных: releases/pubkeys/brianddk.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -790,13 +801,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58468 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/cstenglein.asc
+### QSI-2026-61567 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/cstenglein.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/cstenglein.asc#line 1`
 - Источник данных: releases/pubkeys/cstenglein.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -830,13 +841,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58469 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/frknakk.asc
+### QSI-2026-61568 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/frknakk.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/frknakk.asc#line 1`
 - Источник данных: releases/pubkeys/frknakk.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -870,13 +881,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58470 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/guggerf.asc
+### QSI-2026-61569 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/guggerf.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/guggerf.asc#line 1`
 - Источник данных: releases/pubkeys/guggerf.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -910,13 +921,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58471 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/jonathancross.asc
+### QSI-2026-61570 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/jonathancross.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/jonathancross.asc#line 1`
 - Источник данных: releases/pubkeys/jonathancross.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -944,13 +955,13 @@ OpenPGP primary key: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58472 — Квантово-уязвимый ключ RSA (2048-bit) в releases/pubkeys/jonathancross.asc
+### QSI-2026-61571 — Квантово-уязвимый ключ RSA (2048-bit) в releases/pubkeys/jonathancross.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/jonathancross.asc#line 1`
 - Источник данных: releases/pubkeys/jonathancross.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -990,13 +1001,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58473 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/nickez.asc
+### QSI-2026-61572 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/nickez.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/nickez.asc#line 1`
 - Источник данных: releases/pubkeys/nickez.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1060,13 +1071,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58474 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/offbyn.asc
+### QSI-2026-61573 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/offbyn.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/offbyn.asc#line 1`
 - Источник данных: releases/pubkeys/offbyn.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1112,13 +1123,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58475 — Квантово-уязвимый ключ Ed25519 (Ed25519) в releases/pubkeys/psteiger.asc
+### QSI-2026-61574 — Квантово-уязвимый ключ Ed25519 (Ed25519) в releases/pubkeys/psteiger.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/psteiger.asc#line 1`
 - Источник данных: releases/pubkeys/psteiger.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1146,13 +1157,13 @@ OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58476 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/stadicus.asc
+### QSI-2026-61575 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/stadicus.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/stadicus.asc#line 1`
 - Источник данных: releases/pubkeys/stadicus.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1198,13 +1209,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58477 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/strnbrg.asc
+### QSI-2026-61576 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/strnbrg.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/strnbrg.asc#line 1`
 - Источник данных: releases/pubkeys/strnbrg.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1238,13 +1249,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58478 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/sutterseba.asc
+### QSI-2026-61577 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/sutterseba.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/sutterseba.asc#line 1`
 - Источник данных: releases/pubkeys/sutterseba.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1278,13 +1289,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58479 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/tomasvrba.asc
+### QSI-2026-61578 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/tomasvrba.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/tomasvrba.asc#line 1`
 - Источник данных: releases/pubkeys/tomasvrba.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1348,13 +1359,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58480 — Квантово-уязвимый ключ RSA (3072-bit) в releases/pubkeys/userofreddit44.asc
+### QSI-2026-61579 — Квантово-уязвимый ключ RSA (3072-bit) в releases/pubkeys/userofreddit44.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/userofreddit44.asc#line 1`
 - Источник данных: releases/pubkeys/userofreddit44.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1388,13 +1399,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 3072-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58481 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/x1ddos.asc
+### QSI-2026-61580 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/x1ddos.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/x1ddos.asc#line 1`
 - Источник данных: releases/pubkeys/x1ddos.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1428,13 +1439,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58482 — Квантово-уязвимый ключ RSA (2048-bit) в releases/pubkeys/x1ddos.asc
+### QSI-2026-61581 — Квантово-уязвимый ключ RSA (2048-bit) в releases/pubkeys/x1ddos.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/x1ddos.asc#line 1`
 - Источник данных: releases/pubkeys/x1ddos.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1468,13 +1479,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58483 — Квантово-уязвимый ключ RSA (3072-bit) в releases/pubkeys/x1ddos.asc
+### QSI-2026-61582 — Квантово-уязвимый ключ RSA (3072-bit) в releases/pubkeys/x1ddos.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/x1ddos.asc#line 1`
 - Источник данных: releases/pubkeys/x1ddos.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1502,13 +1513,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 3072-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58484 — Квантово-уязвимый ключ Ed25519 (Ed25519) в releases/pubkeys/yaziza.asc
+### QSI-2026-61583 — Квантово-уязвимый ключ Ed25519 (Ed25519) в releases/pubkeys/yaziza.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/yaziza.asc#line 1`
 - Источник данных: releases/pubkeys/yaziza.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1542,13 +1553,13 @@ OpenPGP subkey: algorithm ID 22 (Ed25519) Ed25519
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58485 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/yaziza.asc
+### QSI-2026-61584 — Квантово-уязвимый ключ RSA (4096-bit) в releases/pubkeys/yaziza.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:releases/pubkeys/yaziza.asc#line 1`
 - Источник данных: releases/pubkeys/yaziza.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1576,13 +1587,13 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58514 — idna 3.4 затронут GHSA-65pc-fj4g-8rjx (CVE-2026-45409, PYSEC-2026-215)
+### QSI-2026-61628 — idna 3.4 затронут GHSA-65pc-fj4g-8rjx (CVE-2026-45409, PYSEC-2026-215)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/idna@3.4`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L`)
 
@@ -1610,13 +1621,13 @@ _tool_output · [OSV.dev GHSA-65pc-fj4g-8rjx](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58515 — idna 3.4 затронут GHSA-jjg7-2v4v-x38h (CVE-2024-3651, PYSEC-2024-60)
+### QSI-2026-61629 — idna 3.4 затронут GHSA-jjg7-2v4v-x38h (CVE-2024-3651, PYSEC-2024-60)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/idna@3.4`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 6.2 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -1644,13 +1655,13 @@ _tool_output · [OSV.dev GHSA-jjg7-2v4v-x38h](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58516 — jinja2 3.1.2 затронут GHSA-cpwx-vrp4-4pq7 (CVE-2025-27516, PYSEC-2026-1471)
+### QSI-2026-61630 — jinja2 3.1.2 затронут GHSA-cpwx-vrp4-4pq7 (CVE-2025-27516, PYSEC-2026-1471)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/jinja2@3.1.2`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -1678,13 +1689,13 @@ _tool_output · [OSV.dev GHSA-cpwx-vrp4-4pq7](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58518 — jinja2 3.1.2 затронут GHSA-h5c8-rqwp-cp95 (CVE-2024-22195, PYSEC-2026-1473)
+### QSI-2026-61632 — jinja2 3.1.2 затронут GHSA-h5c8-rqwp-cp95 (CVE-2024-22195, PYSEC-2026-1473)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/jinja2@3.1.2`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 5.4 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N`)
 
@@ -1712,13 +1723,13 @@ _tool_output · [OSV.dev GHSA-h5c8-rqwp-cp95](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58519 — jinja2 3.1.2 затронут GHSA-h75v-3vvj-5mfj (CVE-2024-34064, PYSEC-2026-1474)
+### QSI-2026-61633 — jinja2 3.1.2 затронут GHSA-h75v-3vvj-5mfj (CVE-2024-34064, PYSEC-2026-1474)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/jinja2@3.1.2`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 5.4 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N`)
 
@@ -1746,13 +1757,13 @@ _tool_output · [OSV.dev GHSA-h75v-3vvj-5mfj](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58522 — pygments 2.14.0 затронут GHSA-mrwq-x4v8-fh7p (CVE-2022-40896, PYSEC-2023-117)
+### QSI-2026-61636 — pygments 2.14.0 затронут GHSA-mrwq-x4v8-fh7p (CVE-2022-40896, PYSEC-2023-117)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/pygments@2.14.0`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 5.5 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
 
@@ -1780,13 +1791,13 @@ _tool_output · [OSV.dev GHSA-mrwq-x4v8-fh7p](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58523 — requests 2.28.2 затронут GHSA-9hjg-9r4m-mvj7 (CVE-2024-47081, PYSEC-2026-1872)
+### QSI-2026-61637 — requests 2.28.2 затронут GHSA-9hjg-9r4m-mvj7 (CVE-2024-47081, PYSEC-2026-1872)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/requests@2.28.2`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N`)
 
@@ -1814,13 +1825,13 @@ _tool_output · [OSV.dev GHSA-9hjg-9r4m-mvj7](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58524 — requests 2.28.2 затронут GHSA-9wx4-h78v-vm56 (CVE-2024-35195, PYSEC-2026-1873)
+### QSI-2026-61638 — requests 2.28.2 затронут GHSA-9wx4-h78v-vm56 (CVE-2024-35195, PYSEC-2026-1873)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/requests@2.28.2`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 5.6 (`CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N`)
 
@@ -1848,13 +1859,13 @@ _tool_output · [OSV.dev GHSA-9wx4-h78v-vm56](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58525 — requests 2.28.2 затронут GHSA-gc5v-m9x4-r6x2 (CVE-2026-25645, PYSEC-2026-2275)
+### QSI-2026-61639 — requests 2.28.2 затронут GHSA-gc5v-m9x4-r6x2 (CVE-2026-25645, PYSEC-2026-2275)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/requests@2.28.2`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 4.4 (`CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N`)
 
@@ -1882,13 +1893,13 @@ _tool_output · [OSV.dev GHSA-gc5v-m9x4-r6x2](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58526 — requests 2.28.2 затронут GHSA-j8r2-6x86-q33q (CVE-2023-32681, PYSEC-2023-74)
+### QSI-2026-61640 — requests 2.28.2 затронут GHSA-j8r2-6x86-q33q (CVE-2023-32681, PYSEC-2023-74)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/requests@2.28.2`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 6.1 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N`)
 
@@ -1916,13 +1927,13 @@ _tool_output · [OSV.dev GHSA-j8r2-6x86-q33q](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58528 — urllib3 1.26.15 затронут GHSA-34jh-p97f-mpxf (CVE-2024-37891, PYSEC-2026-1995)
+### QSI-2026-61642 — urllib3 1.26.15 затронут GHSA-34jh-p97f-mpxf (CVE-2024-37891, PYSEC-2026-1995)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/urllib3@1.26.15`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 4.4 (`CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N`)
 
@@ -1950,13 +1961,13 @@ _tool_output · [OSV.dev GHSA-34jh-p97f-mpxf](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58531 — urllib3 1.26.15 затронут GHSA-g4mx-q9vg-27p4 (CVE-2023-45803, PYSEC-2023-212)
+### QSI-2026-61645 — urllib3 1.26.15 затронут GHSA-g4mx-q9vg-27p4 (CVE-2023-45803, PYSEC-2023-212)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/urllib3@1.26.15`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 4.2 (`CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N`)
 
@@ -1984,13 +1995,13 @@ _tool_output · [OSV.dev GHSA-g4mx-q9vg-27p4](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58533 — urllib3 1.26.15 затронут GHSA-pq67-6m6q-mj2v (CVE-2025-50181, PYSEC-2026-1999)
+### QSI-2026-61647 — urllib3 1.26.15 затронут GHSA-pq67-6m6q-mj2v (CVE-2025-50181, PYSEC-2026-1999)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/urllib3@1.26.15`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N`)
 
@@ -2018,13 +2029,13 @@ _tool_output · [OSV.dev GHSA-pq67-6m6q-mj2v](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58534 — urllib3 1.26.15 затронут GHSA-qccp-gfcp-xxvc (CVE-2026-44431, PYSEC-2026-141)
+### QSI-2026-61648 — urllib3 1.26.15 затронут GHSA-qccp-gfcp-xxvc (CVE-2026-44431, PYSEC-2026-141)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/urllib3@1.26.15`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N`)
 
@@ -2052,13 +2063,13 @@ _tool_output · [OSV.dev GHSA-qccp-gfcp-xxvc](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58535 — urllib3 1.26.15 затронут GHSA-v845-jxx5-vc9f (CVE-2023-43804, PYSEC-2023-192)
+### QSI-2026-61649 — urllib3 1.26.15 затронут GHSA-v845-jxx5-vc9f (CVE-2023-43804, PYSEC-2023-192)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/urllib3@1.26.15`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N`)
 
@@ -2086,13 +2097,13 @@ _tool_output · [OSV.dev GHSA-v845-jxx5-vc9f](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58537 — zipp 3.15.0 затронут GHSA-jfmj-5v4g-7637 (CVE-2024-5569, PYSEC-2026-2074)
+### QSI-2026-61651 — zipp 3.15.0 затронут GHSA-jfmj-5v4g-7637 (CVE-2024-5569, PYSEC-2026-2074)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/zipp@3.15.0`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 6.2 (`CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -2120,14 +2131,14 @@ _tool_output · [OSV.dev GHSA-jfmj-5v4g-7637](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58486 — Квантово-уязвимый ECDSA: проверка прошивки и загрузки (корень доверия) (3 файл(ов))
+### QSI-2026-61585 — Квантово-уязвимый ECDSA: проверка прошивки и загрузки (корень доверия) (3 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:ECDSA:root_of_trust`
 - Источник данных: src/bootloader/bootloader.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 43.4 / 100
 - CVSS v3.1: неприменимо
 
@@ -2197,14 +2208,14 @@ _file_excerpt · [src/rust/bitbox02-rust-c/src/firmware_c_api.rs](https://github
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58489 — Квантово-уязвимый X25519: обёртка ключей и шифрование хранимых данных (1 файл(ов))
+### QSI-2026-61588 — Квантово-уязвимый X25519: обёртка ключей и шифрование хранимых данных (1 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:X25519:key_wrapping`
 - Источник данных: src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 43.4 / 100
 - CVSS v3.1: неприменимо
 
@@ -2250,18 +2261,18 @@ _file_excerpt · [src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs](https://gith
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58459 — Квантово-уязвимый ECDSA: подпись транзакций и сообщений (16 файл(ов))
+### QSI-2026-61558 — Квантово-уязвимый ECDSA: подпись транзакций и сообщений (49 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:ECDSA:transaction_signing`
 - Источник данных: py/bitbox02/bitbox02/bitbox02/bitbox02.py
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
-56 упоминаний ECDSA в 16 файл(ах), например py/bitbox02/bitbox02/bitbox02/bitbox02.py:21. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.
+153 упоминаний ECDSA в 49 файл(ах), например py/bitbox02/bitbox02/bitbox02/bitbox02.py:21. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -2359,14 +2370,14 @@ _file_excerpt · [src/rust/bitbox02-rust-c/src/secp256k1.rs](https://github.com/
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58488 — Квантово-уязвимый X25519: обмен ключами в канале (TLS, Noise, рукопожатия) (5 файл(ов))
+### QSI-2026-61587 — Квантово-уязвимый X25519: обмен ключами в канале (TLS, Noise, рукопожатия) (5 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:X25519:channel`
 - Источник данных: src/rust/bitbox-noise/src/lib.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -2468,18 +2479,18 @@ _file_excerpt · [external/optiga-trust-m/external/mbedtls/3rdparty/everest/libr
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58491 — Квантово-уязвимый Schnorr (BIP-340): подпись транзакций и сообщений (3 файл(ов))
+### QSI-2026-61590 — Квантово-уязвимый Schnorr (BIP-340): подпись транзакций и сообщений (8 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:Schnorr (BIP-340):transaction_signing`
 - Источник данных: src/rust/bitbox02-rust/src/hww/api/bitcoin/common.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
-4 упоминаний Schnorr (BIP-340) в 3 файл(ах), например src/rust/bitbox02-rust/src/hww/api/bitcoin/common.rs:289. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.
+38 упоминаний Schnorr (BIP-340) в 8 файл(ах), например src/rust/bitbox02-rust/src/hww/api/bitcoin/common.rs:289. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -2523,20 +2534,68 @@ _file_excerpt · [src/rust/streaming-silent-payments/src/lib.rs](https://github.
    23 |     /// DLEQ proof that the host can use to verify that the pubkey has been created correctly.
 ```
 
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig.h#L82) · line 82 · SHA-256 6aae3b20f8f8b503597acb97fe491246b6777b5a9660b8a41542605d18aab6f4_
+
+```
+   81 |  */
+   82 | typedef struct secp256k1_schnorrsig_extraparams {
+   83 |     unsigned char magic[4];
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig.h#L86) · line 86 · SHA-256 43d5f6045ac4e6b23daf11fd6c10022dca16ca76afd775c3ee898ddbef44d5bd_
+
+```
+   85 |     void *ndata;
+   86 | } secp256k1_schnorrsig_extraparams;
+   87 | 
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig.h#L119) · line 119 · SHA-256 1e555d327421285c8a81345e58876f5f2f017571adb2f2168aafc7c44770594c_
+
+```
+  118 |  */
+  119 | SECP256K1_API int secp256k1_schnorrsig_sign32(
+  120 |     const secp256k1_context *ctx,
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig_halfagg.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig_halfagg.h#L43) · line 43 · SHA-256 b3d54ae6f144846b9769cfe141d006f33bf49fa9572bafb7307c2ade17fd95eb_
+
+```
+   42 |  */
+   43 | SECP256K1_API int secp256k1_schnorrsig_inc_aggregate(
+   44 |     const secp256k1_context *ctx,
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig_halfagg.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig_halfagg.h#L70) · line 70 · SHA-256 be378be4953e3b3d2e2b5a4ddab26874bc43e6f72392495b730cac093c057a7a_
+
+```
+   69 |  */
+   70 | SECP256K1_API int secp256k1_schnorrsig_aggregate(
+   71 |     const secp256k1_context *ctx,
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig_halfagg.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig_halfagg.h#L94) · line 94 · SHA-256 b10de912dd2b9f3e510c8fe909f0b6db3a25cde95edbbe0af55b109a33026fce_
+
+```
+   93 |  */
+   94 | SECP256K1_API SECP256K1_WARN_UNUSED_RESULT int secp256k1_schnorrsig_aggverify(
+   95 |     const secp256k1_context *ctx,
+```
+
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
 **Рекомендация.** Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58492 — Квантово-уязвимый Ed25519: подпись транзакций и сообщений (4 файл(ов))
+### QSI-2026-61591 — Квантово-уязвимый Ed25519: подпись транзакций и сообщений (4 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:Ed25519:transaction_signing`
 - Источник данных: src/rust/bitbox02-rust/src/hww/api/cardano/address.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -2606,14 +2665,14 @@ _file_excerpt · [src/rust/bitbox02-rust/src/keystore/ed25519.rs](https://github
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58487 — Квантово-уязвимый ECDSA: роль не определена (11 файл(ов))
+### QSI-2026-61586 — Квантово-уязвимый ECDSA: роль не определена (11 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Role resolved for all six files, and they are three different roles rather than one. src/pukcc/pukcc.c:181 is pukcc_ecdsa_verify, the ATSAM PUKCC hardware public-key controller performing ECDSA *verification* — the bootloader's signature check, so a root-of-trust item, and verification uses public keys only, which puts it outside any timing concern. src/rust/streaming-silent-payments/{lib,hash}.rs is BIP-352 silent payments, i.e. address derivation on secp256k1. src/rust/util/src/p256.rs is the U2F/FIDO P-256 signing described in the crypto-bigint decision above. Each has a different migration deadline, which is why leaving them merged as "role not determined" would be the wrong input to a plan.
 - Затронутый актив: `source-code:ECDSA:general`
 - Источник данных: src/pukcc/pukcc.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -2715,14 +2774,14 @@ _file_excerpt · [external/cryptoauthlib/lib/openssl/atca_openssl_interface.c](h
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58490 — Квантово-уязвимый Ed25519: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (1 файл(ов))
+### QSI-2026-61589 — Квантово-уязвимый Ed25519: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (1 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:Ed25519:authentication`
 - Источник данных: src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -2768,13 +2827,13 @@ _file_excerpt · [src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs](https://gith
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58510 — bytes 1.5.0 затронут GHSA-434x-w66g-qw3r (CVE-2026-25541, RUSTSEC-2026-0007)
+### QSI-2026-61624 — bytes 1.5.0 затронут GHSA-434x-w66g-qw3r (CVE-2026-25541, RUSTSEC-2026-0007)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
 - Затронутый актив: `dependency:crates.io/bytes@1.5.0`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 33.1 / 100
 - CVSS v3.1: неприменимо
 
@@ -2802,14 +2861,14 @@ _tool_output · [OSV.dev GHSA-434x-w66g-qw3r](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58505 — crypto-bigint 0.5.5 затронут RUSTSEC-2026-0387 (без оценки серьёзности)
+### QSI-2026-61619 — crypto-bigint 0.5.5 затронут RUSTSEC-2026-0387 (без оценки серьёзности)
 
 - Серьёзность: **Средняя** · Классификация: Подтверждённая техническая уязвимость · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** crypto-bigint 0.5.5 (multiple timing variability issues in operations intended to be constant-time) is reachable in shipped firmware, and the path is worth stating exactly because it is narrower than it looks. src/rust/util/Cargo.toml:17 takes p256 as an *optional* dependency with features ["arithmetic", "ecdsa"], and lib.rs guards it with #[cfg(feature = "p256")]. That feature is switched on in exactly one place: src/rust/bitbox02-rust-c/Cargo.toml, inside the app-u2f feature block ("util/p256"). So p256 -> elliptic-curve -> crypto-bigint is compiled in whenever the U2F/FIDO app is built — the Multi edition — and is absent from a Bitcoin-only build. What it does there is secret-dependent: util/src/p256.rs exports rust_p256_sign, which calls SigningKey::sign_prehash with a private key over the C FFI, i.e. U2F authentication signatures on NIST P-256. The keys at stake are therefore FIDO credentials, NOT bitcoin spending keys: those go through bitbox-secp256k1 (libsecp256k1 in C), which this advisory does not touch. Stated precisely: no exploit is demonstrated, and the attacker model is physical possession plus timing measurement, which is the threat a hardware wallet exists to resist — hence medium rather than low. Fix available in crypto-bigint 0.7.6; maintainers should match the advisory's named operations against p256's scalar arithmetic. _автоматическая серьёзность: Низкая._
 - Затронутый актив: `dependency:crates.io/crypto-bigint@0.5.5`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 27.7 / 100
 - CVSS v3.1: неприменимо
 
@@ -2837,48 +2896,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58498 — Некриптографический ГСЧ рядом с чувствительными идентификаторами в external/lvgl/docs/src/_static/jquery.js
-
-- Серьёзность: **Средняя** · Классификация: Потенциальный криптографический риск · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
-- Затронутый актив: `file:external/lvgl/docs/src/_static/jquery.js`
-- Источник данных: external/lvgl/docs/src/_static/jquery.js
-- Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
-- Балл приоритета: 25.2 / 100
-- CVSS v3.1: неприменимо
-
-«Math.random()» в строка 2 в строке, упоминающей key/token/secret/password/nonce.
-
-**Возможные последствия.** Предсказуемые значения могут позволить угадать токен или ключ.
-
-**Шаги воспроизведения.**
-
-```
-Откройте строка 2 в предоставленном файле external/lvgl/docs/src/_static/jquery.js и изучите приведённые строки (см. доказательство).
-```
-
-**Подтверждающие доказательства.**
-
-_file_excerpt · [external/lvgl/docs/src/_static/jquery.js](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/lvgl/docs/src/_static/jquery.js#L2) · line 2 · SHA-256 22dc2b5ae897fe9b7d69c804eda741771a2b85daae153267199b7d950838df19_
-
-```
-    1 | /*! jQuery v3.6.0 | (c) OpenJS Foundation and other contributors | jquery.org/license */
-    2 | !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exports?module.exports=e.document?t(e,!0):function(e){if(!e.document)throw new Error("jQuery requires a window with a document");return t(e)}:t(e)}("undefined"!=typeof window?window:this,function(C,e){"use strict";var t=[],
-```
-
-**Ограничения проверки.** Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
-
-**Рекомендация.** Используйте CSPRNG (secrets, crypto.getRandomValues, crypto/rand).
-
-**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
-
-### QSI-2026-58511 — certifi 2022.12.7 затронут GHSA-248v-346w-9cwc (CVE-2024-39689, PYSEC-2024-230)
+### QSI-2026-61625 — certifi 2022.12.7 затронут GHSA-248v-346w-9cwc (CVE-2024-39689, PYSEC-2024-230)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/certifi@2022.12.7`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 39.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -2906,13 +2930,13 @@ _tool_output · [OSV.dev GHSA-248v-346w-9cwc](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58521 — pygments 2.14.0 затронут GHSA-5239-wwwm-4pmq (CVE-2026-4539, PYSEC-2026-2987)
+### QSI-2026-61635 — pygments 2.14.0 затронут GHSA-5239-wwwm-4pmq (CVE-2026-4539, PYSEC-2026-2987)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:PyPI/pygments@2.14.0`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 39.2 / 100
 - CVSS v3.1: 3.3 (`CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L`)
 
@@ -2940,13 +2964,99 @@ _tool_output · [OSV.dev GHSA-5239-wwwm-4pmq](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58493 — В стороннем коде в дереве: Квантово-уязвимый ключ ECDSA (secp256r1) в external/cryptoauthlib/app/pkcs11/README.md
+### QSI-2026-61606 — В стороннем коде в дереве: Закрытый ключ присутствует в external/optiga-trust-m/external/mbedtls/library/certs.c
+
+- Серьёзность: **Информационная** · Классификация: Подтверждённая техническая уязвимость · Уверенность: Высокая
+- Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/library/certs.c`
+- Источник данных: external/optiga-trust-m/external/mbedtls/library/certs.c
+- Метод обнаружения: Обнаружение PEM-заголовков.
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 58.0 / 100
+- CVSS v3.1: 8.1 (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N`)
+
+Блок «EC PRIVATE KEY» найден в строке 98 файла external/optiga-trust-m/external/mbedtls/library/certs.c. QSI замаскировал ключ перед сохранением; исходный файл по-прежнему его содержит.
+
+**Возможные последствия.** Любой, кто имеет доступ к файлу (репозиторий, резервные копии, журналы CI), может выдать себя за владельца ключа или расшифровать данные.
+
+**Шаги воспроизведения.**
+
+```
+grep -n 'PRIVATE KEY-----' external/optiga-trust-m/external/mbedtls/library/certs.c
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/certs.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/certs.c#L98) · line 98 · SHA-256 265fbecb49b4e4dcbcfcec38ad6f87bc2ed3c4d1683ed86912a06fccfd464392_
+
+```
+Line 98: -----BEGIN EC PRIVATE KEY----- … [REDACTED BY QSI] … -----END …
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/certs.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/certs.c#L564) · line 564 · SHA-256 d8cf7150ed960067a9ea59bf04ba03ba8e5c33dbe9e7624d02979734e65de734_
+
+```
+Line 564: -----BEGIN EC PRIVATE KEY----- … [REDACTED BY QSI] … -----END …
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/certs.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/certs.c#L1007) · line 1007 · SHA-256 7b5d7ae73c337d2dc130ab9a5cbcf261986ebd97667e91eb841c560d19b96325_
+
+```
+Line 1007: -----BEGIN EC PRIVATE KEY----- … [REDACTED BY QSI] … -----END …
+```
+
+**Ограничения проверки.** QSI не может определить, используется ли ключ в продуктиве. Значение ключа не сохранялось.
+
+**Рекомендация.** Считайте ключ скомпрометированным: замените его, отзовите связанные сертификаты, удалите из истории версий, храните ключи в менеджере секретов/HSM.
+
+**Повторная проверка.** Найдите заголовки закрытых ключей в репозитории и его истории; убедитесь, что старый ключ отозван.
+
+### QSI-2026-61607 — В стороннем коде в дереве: Закрытый ключ присутствует в external/optiga-trust-m/external/mbedtls/library/certs.c
+
+- Серьёзность: **Информационная** · Классификация: Подтверждённая техническая уязвимость · Уверенность: Высокая
+- Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/library/certs.c`
+- Источник данных: external/optiga-trust-m/external/mbedtls/library/certs.c
+- Метод обнаружения: Обнаружение PEM-заголовков.
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 58.0 / 100
+- CVSS v3.1: 8.1 (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N`)
+
+Блок «RSA PRIVATE KEY» найден в строке 791 файла external/optiga-trust-m/external/mbedtls/library/certs.c. QSI замаскировал ключ перед сохранением; исходный файл по-прежнему его содержит.
+
+**Возможные последствия.** Любой, кто имеет доступ к файлу (репозиторий, резервные копии, журналы CI), может выдать себя за владельца ключа или расшифровать данные.
+
+**Шаги воспроизведения.**
+
+```
+grep -n 'PRIVATE KEY-----' external/optiga-trust-m/external/mbedtls/library/certs.c
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/certs.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/certs.c#L791) · line 791 · SHA-256 e8e0ae3a54d1ac7be0ca5aa6d9fd2db51df032be9eb57c85f8e94322553c7a85_
+
+```
+Line 791: -----BEGIN RSA PRIVATE KEY----- … [REDACTED BY QSI] … -----END …
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/certs.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/certs.c#L1136) · line 1136 · SHA-256 c0c6b025c144c61c8813bafc5c475a617a409c6856426a49c187e78007ce2b20_
+
+```
+Line 1136: -----BEGIN RSA PRIVATE KEY----- … [REDACTED BY QSI] … -----END …
+```
+
+**Ограничения проверки.** QSI не может определить, используется ли ключ в продуктиве. Значение ключа не сохранялось.
+
+**Рекомендация.** Считайте ключ скомпрометированным: замените его, отзовите связанные сертификаты, удалите из истории версий, храните ключи в менеджере секретов/HSM.
+
+**Повторная проверка.** Найдите заголовки закрытых ключей в репозитории и его истории; убедитесь, что старый ключ отозван.
+
+### QSI-2026-61592 — В стороннем коде в дереве: Квантово-уязвимый ключ ECDSA (secp256r1) в external/cryptoauthlib/app/pkcs11/README.md
 
 - Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:external/cryptoauthlib/app/pkcs11/README.md#line 280`
 - Источник данных: external/cryptoauthlib/app/pkcs11/README.md
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: certificates 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 39.0 / 100
 - CVSS v3.1: неприменимо
 
@@ -2974,14 +3084,14 @@ ECDSA public key, secp256r1
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58507 — keccak 0.1.4 затронут GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
+### QSI-2026-61621 — keccak 0.1.4 затронут GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** keccak 0.1.4's unsoundness is in the opt-in ARMv8 assembly backend behind the asm Cargo feature, which is off by default and which no manifest in src/rust enables. Its consumers are bitbox02-rust and sha3, both using the portable implementation. Upgrading to 0.1.6 is still the cheap move during routine maintenance.
 - Затронутый актив: `dependency:crates.io/keccak@0.1.4`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 35.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -3009,14 +3119,14 @@ _tool_output · [OSV.dev GHSA-3288-p39f-rqpv](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58508 — time 0.3.44 затронут GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009)
+### QSI-2026-61622 — time 0.3.44 затронут GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009)
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** time 0.3.44's stack-exhaustion issue is in the RFC 2822 and RFC 3339 parsing entry points (time::Date::parse, time::OffsetDateTime::parse and friends). time is pulled in by the workspace's own util crate, which uses it for datetime formatting in util/src/datetime.rs, not for parsing attacker-supplied strings, and no audited file names the affected functions. _автоматическая серьёзность: Средняя._
 - Затронутый актив: `dependency:crates.io/time@0.3.44`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 35.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -3044,14 +3154,14 @@ _tool_output · [OSV.dev GHSA-r6v5-fh4h-64xc](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58496 — В стороннем коде в дереве: Квантово-уязвимый MQV: обёртка ключей и шифрование хранимых данных (1 файл(ов))
+### QSI-2026-61596 — В стороннем коде в дереве: Квантово-уязвимый MQV: обёртка ключей и шифрование хранимых данных (1 файл(ов))
 
 - Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:MQV:key_wrapping`
 - Источник данных: external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 34.4 / 100
 - CVSS v3.1: неприменимо
 
@@ -3081,14 +3191,14 @@ _file_excerpt · [external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c](https://githu
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58497 — В стороннем коде в дереве: Квантово-уязвимый ECDH: обёртка ключей и шифрование хранимых данных (2 файл(ов))
+### QSI-2026-61597 — В стороннем коде в дереве: Квантово-уязвимый ECDH: обёртка ключей и шифрование хранимых данных (2 файл(ов))
 
 - Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:ECDH:key_wrapping`
 - Источник данных: external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 34.4 / 100
 - CVSS v3.1: неприменимо
 
@@ -3158,18 +3268,228 @@ _file_excerpt · [external/cryptoauthlib/python/cryptoauthlib/atcab.py](https://
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58494 — В стороннем коде в дереве: Квантово-уязвимый ECDH: роль не определена (4 файл(ов))
+### QSI-2026-61604 — В стороннем коде в дереве: Квантово-уязвимый ECDH: обмен ключами в канале (TLS, Noise, рукопожатия) (4 файл(ов))
+
+- Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
+> **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
+- Затронутый актив: `source-code:ECDH:channel`
+- Источник данных: external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_internal.h
+- Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 32.8 / 100
+- CVSS v3.1: неприменимо
+
+41 упоминаний ECDH в 4 файл(ах), например external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_internal.h:452. Роль по путям, именам функций и соседнему коду: обмен ключами в канале (TLS, Noise, рукопожатия). Трафик под этим обменом ключами можно записать сейчас и расшифровать позже; гибридный обмен сохраняет классические гарантии и добавляет постквантовые.
+
+**Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
+
+**Шаги воспроизведения.**
+
+```
+Откройте external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_internal.h:452 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_internal.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_internal.h#L452) · line 452 · SHA-256 ca306e5f81687f2ba5dd27fe0b906138a699800b024d4e5a2fd7698b02a75155_
+
+```
+  451 |         ssl_ecrs_ske_start_processing,  /*!< ServerKeyExchange: pk_verify() */
+  452 |         ssl_ecrs_cke_ecdh_calc_secret,  /*!< ClientKeyExchange: ECDH step 2 */
+  453 |         ssl_ecrs_crt_vrfy_sign,         /*!< CertificateVerify: pk_sign()   */
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_internal.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_internal.h#L483) · line 483 · SHA-256 fc022e226a507cbe7dd96d8ff9dbb47cd9c3f829f405ac02a2973450c2db8542_
+
+```
+  482 | #if defined(MBEDTLS_ECDH_C) || defined(MBEDTLS_ECDSA_C)
+  483 |     mbedtls_ecdh_context ecdh_ctx;              /*!<  ECDH key exchange       */
+  484 | 
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ssl_ciphersuites.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ssl_ciphersuites.c#L932) · line 932 · SHA-256 d397a956f2d3ed95892b3a5b2dad75f3820147b5832f584bfc6779a9848e3111_
+
+```
+  931 | #if defined(MBEDTLS_CIPHER_MODE_CBC)
+  932 |     { MBEDTLS_TLS_ECDH_RSA_WITH_AES_128_CBC_SHA, "TLS-ECDH-RSA-WITH-AES-128-CBC-SHA",
+  933 |       MBEDTLS_CIPHER_AES_128_CBC, MBEDTLS_MD_SHA1, MBEDTLS_KEY_EXCHANGE_ECDH_RSA,
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ssl_ciphersuites.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ssl_ciphersuites.c#L937) · line 937 · SHA-256 6ff4de960ab3f35e343dbb5369a3b996f45f97e0685fde52cd6597cbdd39d78d_
+
+```
+  936 |       0 },
+  937 |     { MBEDTLS_TLS_ECDH_RSA_WITH_AES_256_CBC_SHA, "TLS-ECDH-RSA-WITH-AES-256-CBC-SHA",
+  938 |       MBEDTLS_CIPHER_AES_256_CBC, MBEDTLS_MD_SHA1, MBEDTLS_KEY_EXCHANGE_ECDH_RSA,
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ssl_ciphersuites.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ssl_ciphersuites.c#L946) · line 946 · SHA-256 c05059382b674a10b664ee5580d84f99daae02f25857f9b3cdb988c9787afefe_
+
+```
+  945 | #if defined(MBEDTLS_CIPHER_MODE_CBC)
+  946 |     { MBEDTLS_TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256, "TLS-ECDH-RSA-WITH-AES-128-CBC-SHA256",
+  947 |       MBEDTLS_CIPHER_AES_128_CBC, MBEDTLS_MD_SHA256, MBEDTLS_KEY_EXCHANGE_ECDH_RSA,
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ssl_cli.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ssl_cli.c#L2585) · line 2585 · SHA-256 4a75d980d9d8760aec8918fe6088ef1c9ef66a3e7a7f03f229d3e85f19ba0a23_
+
+```
+ 2584 | 
+ 2585 |     MBEDTLS_SSL_DEBUG_MSG(2, ("ECDH curve: %s", curve_info->name));
+ 2586 | 
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ssl_cli.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ssl_cli.c#L2933) · line 2933 · SHA-256 4b7c306ce4a829951f32ced1ae1aaf5166e6edd95f1b3058bfdcc4dc0eeb348f_
+
+```
+ 2932 |     if (!mbedtls_pk_can_do(peer_pk, MBEDTLS_PK_ECKEY)) {
+ 2933 |         MBEDTLS_SSL_DEBUG_MSG(1, ("server key not ECDH capable"));
+ 2934 |         return MBEDTLS_ERR_SSL_PK_TYPE_MISMATCH;
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ssl_cli.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ssl_cli.c#L2946) · line 2946 · SHA-256 4699025e9be8668ba33c745a6fac139be20c8898ec4fb045212d0ba0b3a057bd_
+
+```
+ 2945 |     if (ssl_check_server_ecdh_params(ssl) != 0) {
+ 2946 |         MBEDTLS_SSL_DEBUG_MSG(1, ("bad server certificate (ECDH curve)"));
+ 2947 |         return MBEDTLS_ERR_SSL_BAD_HS_CERTIFICATE;
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ssl_srv.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ssl_srv.c#L3149) · line 3149 · SHA-256 4b96dc71ed034577e7b4eae46c846a64f9d28c457b093b6fdd241aeea9be3058_
+
+```
+ 3148 |         mbedtls_pk_get_type(own_key) != MBEDTLS_PK_ECKEY_DH) {
+ 3149 |         MBEDTLS_SSL_DEBUG_MSG(1, ("server key not ECDH capable"));
+ 3150 |         return MBEDTLS_ERR_SSL_PK_TYPE_MISMATCH;
+```
+
+**Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Переведите рукопожатие на гибридный обмен ключами (X25519MLKEM768 в TLS 1.3; гибридный KEM в протоколах на основе Noise).
+
+**Повторная проверка.** Повторите инвентаризацию после рефакторинга.
+
+### QSI-2026-61614 — В стороннем коде в дереве: Квантово-уязвимый Pedersen commitment: пороговая подпись и протоколы MPC (4 файл(ов))
+
+- Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
+> **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
+- Затронутый актив: `source-code:Pedersen commitment:threshold_mpc`
+- Источник данных: src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h
+- Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 32.8 / 100
+- CVSS v3.1: неприменимо
+
+28 упоминаний Pedersen commitment в 4 файл(ах), например src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h:103. Роль по путям, именам функций и соседнему коду: пороговая подпись и протоколы MPC. Paillier, обязательства Педерсена и доказательства на дискретном логарифме внутри пороговых ECDSA и EdDSA ломаются алгоритмом Шора; постквантовая пороговая схема — это смена протокола, а не параметра.
+
+**Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
+
+**Шаги воспроизведения.**
+
+```
+Откройте src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h:103 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h#L103) · line 103 · SHA-256 d38875c44317c36c86be3fe394abba88e6ed386a5a4edbe7598f7fc909d38168_
+
+```
+  102 |  */
+  103 | typedef struct secp256k1_pedersen_commitment {
+  104 |     unsigned char data[64];
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h#L105) · line 105 · SHA-256 f48ff97d98c1deec93515ef2c86dc691bede10b8d64e38a9c481ac3d0553386a_
+
+```
+  104 |     unsigned char data[64];
+  105 | } secp256k1_pedersen_commitment;
+  106 | 
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h#L114) · line 114 · SHA-256 81c39a71929f3075a83e187552dbfbd2b239b5745e644f51060b2c734b2a3d48_
+
+```
+  113 |  */
+  114 | SECP256K1_API SECP256K1_WARN_UNUSED_RESULT int secp256k1_pedersen_commitment_parse(
+  115 |     const secp256k1_context *ctx,
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_rangeproof.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_rangeproof.h#L74) · line 74 · SHA-256 e0ec2de7a8f6858673bc99a68296b288850dcb83508ad64c1603a8e9e91617ad_
+
+```
+   73 |   uint64_t *max_value,
+   74 |   const secp256k1_pedersen_commitment *commit,
+   75 |   const unsigned char *proof,
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_rangeproof.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_rangeproof.h#L111) · line 111 · SHA-256 efbfa6cfe40d522157082e81a0fdb5dee12fed7ad6f97c816cc2f62679a1db59_
+
+```
+  110 |   uint64_t *max_value,
+  111 |   const secp256k1_pedersen_commitment *commit,
+  112 |   const unsigned char *proof,
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_rangeproof.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_rangeproof.h#L159) · line 159 · SHA-256 ef2dd5a2c74c9eb7a75dfd692f78ae8f43aac89bd089056506c49b04bbbf3786_
+
+```
+  158 |   uint64_t min_value,
+  159 |   const secp256k1_pedersen_commitment *commit,
+  160 |   const unsigned char *blind,
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/generator/main_impl.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/generator/main_impl.h#L269) · line 269 · SHA-256 a75c0187f9dccef3ac2558286189dbb4626a0cce5fe025720a48cf1a3c9d3b04_
+
+```
+  268 | 
+  269 | static void secp256k1_pedersen_commitment_load(secp256k1_ge* ge, const secp256k1_pedersen_commitment* commit) {
+  270 |     secp256k1_fe fe;
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/generator/main_impl.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/generator/main_impl.h#L278) · line 278 · SHA-256 4e01525f306161d969896e03d16d0164913489c0c73b2a50984ff2787d5f91ef_
+
+```
+  277 | 
+  278 | static void secp256k1_pedersen_commitment_save(secp256k1_pedersen_commitment* commit, secp256k1_ge* ge) {
+  279 |     secp256k1_fe_normalize(&ge->x);
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/generator/main_impl.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/generator/main_impl.h#L284) · line 284 · SHA-256 1a52871cb62903736c1281851d7be8d357270c863180f85dfde94bae763cdc5a_
+
+```
+  283 | 
+  284 | int secp256k1_pedersen_commitment_parse(const secp256k1_context* ctx, secp256k1_pedersen_commitment* commit, const unsigned char *input) {
+  285 |     secp256k1_fe x;
+```
+
+_file_excerpt · [src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/rangeproof/main_impl.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/rangeproof/main_impl.h#L34) · line 34 · SHA-256 bedc78f15276f0ad54dc47861661b276f7b60ccc7ac7cb319edc690b82a52216_
+
+```
+   33 |  uint64_t *min_value, uint64_t *max_value,
+   34 |  const secp256k1_pedersen_commitment *commit, const unsigned char *proof, size_t plen, const unsigned char *extra_commit, size_t extra_commit_len, const secp256k1_generator* gen) {
+   35 |     const secp256k1_hash_ctx *hash_ctx = secp256k1_get_hash_context(ctx);
+```
+
+**Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Отслеживайте постквантовые пороговые подписи (NIST IR 8214C) и держите слой протоколов готовым к замене схемы подписи; зафиксируйте, сколько должны жить ключи и доли.
+
+**Повторная проверка.** Повторите инвентаризацию после рефакторинга.
+
+### QSI-2026-61593 — В стороннем коде в дереве: Квантово-уязвимый ECDH: роль не определена (14 файл(ов))
 
 - Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:ECDH:general`
 - Источник данных: external/cryptoauthlib/lib/calib/calib_command.h
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 31.2 / 100
 - CVSS v3.1: неприменимо
 
-8 упоминаний ECDH в 4 файл(ах), например external/cryptoauthlib/lib/calib/calib_command.h:181. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
+23 упоминаний ECDH в 14 файл(ах), например external/cryptoauthlib/lib/calib/calib_command.h:181. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -3237,20 +3557,89 @@ _file_excerpt · [external/cryptoauthlib/python/setup.py](https://github.com/Bit
   225 |         project_urls=_PROJECT_URLS,
 ```
 
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/ecdh.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/ecdh.h#L108) · line 108 · SHA-256 31e7387dd6affe28a38cdfe5076e1a72fcf2dcbe84521c5a1fb86d46e9863ae2_
+
+```
+  107 |     mbedtls_ecp_group_id grp_id;/*!< The elliptic curve used. */
+  108 |     mbedtls_ecdh_variant var;   /*!< The ECDH implementation/structure used. */
+  109 |     union {
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/debug.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/debug.c#L352) · line 352 · SHA-256 27080b4286c293dec20c65897bdd2f28b0fa90f8d0e11634be7faa860ca354d2_
+
+```
+  351 |         case MBEDTLS_DEBUG_ECDH_Q:
+  352 |             mbedtls_debug_print_ecp(ssl, level, file, line, "ECDH: Q",
+  353 |                                     &ctx->Q);
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/debug.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/debug.c#L356) · line 356 · SHA-256 44db1876e79d20afe967c527de5ffd1bf921fed1fa6c29a2319fd03dbeed5fdf_
+
+```
+  355 |         case MBEDTLS_DEBUG_ECDH_QP:
+  356 |             mbedtls_debug_print_ecp(ssl, level, file, line, "ECDH: Qp",
+  357 |                                     &ctx->Qp);
+```
+
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
 **Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58495 — В стороннем коде в дереве: Квантово-уязвимый Finite-field Diffie-Hellman: роль не определена (1 файл(ов))
+### QSI-2026-61594 — В стороннем коде в дереве: Квантово-уязвимый RSA: роль не определена (1 файл(ов))
+
+- Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
+> **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
+- Затронутый актив: `source-code:RSA:general`
+- Источник данных: external/cryptoauthlib/lib/openssl/atca_openssl_interface.c
+- Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 31.2 / 100
+- CVSS v3.1: неприменимо
+
+2 упоминаний RSA в 1 файл(ах), например external/cryptoauthlib/lib/openssl/atca_openssl_interface.c:734. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
+
+**Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
+
+**Шаги воспроизведения.**
+
+```
+Откройте external/cryptoauthlib/lib/openssl/atca_openssl_interface.c:734 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/cryptoauthlib/lib/openssl/atca_openssl_interface.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/cryptoauthlib/lib/openssl/atca_openssl_interface.c#L734) · line 734 · SHA-256 71410941fa6430285f77d4e40f0830a2981c2d510c3de4b2dc5f1b0b0f941072_
+
+```
+  733 |                 {
+  734 |                     ret = EVP_PKEY_CTX_set_rsa_padding(sign_ctx, RSA_PKCS1_PADDING);
+  735 |                 }
+```
+
+_file_excerpt · [external/cryptoauthlib/lib/openssl/atca_openssl_interface.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/cryptoauthlib/lib/openssl/atca_openssl_interface.c#L803) · line 803 · SHA-256 ac32836114923301be30030b312e4efe3c8bdd2d01f3bfd883281bbfe66152f8_
+
+```
+  802 |                     {
+  803 |                         ret = EVP_PKEY_CTX_set_rsa_padding(verify_ctx, RSA_PKCS1_PADDING);
+  804 |                     }
+```
+
+**Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; введите уровень абстракции для криптогибкости.
+
+**Повторная проверка.** Повторите инвентаризацию после рефакторинга.
+
+### QSI-2026-61595 — В стороннем коде в дереве: Квантово-уязвимый Finite-field Diffie-Hellman: роль не определена (1 файл(ов))
 
 - Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:Finite-field Diffie-Hellman:general`
 - Источник данных: external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 31.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -3280,18 +3669,18 @@ _file_excerpt · [external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c](https://githu
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58499 — В стороннем коде в дереве: Квантово-уязвимый X25519: роль не определена (6 файл(ов))
+### QSI-2026-61599 — В стороннем коде в дереве: Квантово-уязвимый X25519: роль не определена (7 файл(ов))
 
 - Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
 - Затронутый актив: `source-code:X25519:general`
 - Источник данных: external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/Hacl_Curve25519.h
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 31.2 / 100
 - CVSS v3.1: неприменимо
 
-6 упоминаний X25519 в 6 файл(ах), например external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/Hacl_Curve25519.h:18. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
+7 упоминаний X25519 в 7 файл(ах), например external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/Hacl_Curve25519.h:18. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -3350,19 +3739,189 @@ _file_excerpt · [external/optiga-trust-m/external/mbedtls/3rdparty/everest/libr
   770 | {
 ```
 
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ecp.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ecp.c#L531) · line 531 · SHA-256 ce40af135243993966581c6204064c1f6a3832c394f0f283dd67dca02abd87fd_
+
+```
+  530 | #if defined(MBEDTLS_ECP_DP_CURVE25519_ENABLED)
+  531 |     { MBEDTLS_ECP_DP_CURVE25519,   29,     256,    "x25519"            },
+  532 | #endif
+```
+
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
 **Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58500 — В стороннем коде в дереве: Режим ECB блочного шифра в external/optiga-trust-m/external/mbedtls/include/mbedtls/cipher.h
+### QSI-2026-61602 — В стороннем коде в дереве: Квантово-уязвимый ECDSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (9 файл(ов))
+
+- Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
+> **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
+- Затронутый актив: `source-code:ECDSA:authentication`
+- Источник данных: external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h
+- Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 31.2 / 100
+- CVSS v3.1: неприменимо
+
+47 упоминаний ECDSA в 9 файл(ах), например external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h:1902. Роль по путям, именам функций и соседнему коду: аутентификация и идентификация (сертификаты, токены, аттестация устройств). Краткоживущая аутентификация безопасна до появления CRQC; долгоживущим идентификаторам (аттестация устройств, ключи УЦ и SSH) план нужен раньше.
+
+**Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
+
+**Шаги воспроизведения.**
+
+```
+Откройте external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h:1902 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h#L1902) · line 1902 · SHA-256 72e5ae1b23d023faf82888b8774cdeaf56410fa2173af387ad4b4996be3be680_
+
+```
+ 1901 | #define ecdsa_init mbedtls_ecdsa_init
+ 1902 | #define ecdsa_read_signature mbedtls_ecdsa_read_signature
+ 1903 | #define ecdsa_sign mbedtls_ecdsa_sign
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h#L1903) · line 1903 · SHA-256 ed2bae03c7ec17180a9568e9e366c9c2764265bbc81cfb7721eb3c514b113b2d_
+
+```
+ 1902 | #define ecdsa_read_signature mbedtls_ecdsa_read_signature
+ 1903 | #define ecdsa_sign mbedtls_ecdsa_sign
+ 1904 | #define ecdsa_sign_det mbedtls_ecdsa_sign_det
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h#L1904) · line 1904 · SHA-256 6725ee61e0727f2eae109991404844c2b2707db0cb2f8da09bbc91e5e6c98184_
+
+```
+ 1903 | #define ecdsa_sign mbedtls_ecdsa_sign
+ 1904 | #define ecdsa_sign_det mbedtls_ecdsa_sign_det
+ 1905 | #define ecdsa_verify mbedtls_ecdsa_verify
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/ecdsa.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/ecdsa.h#L159) · line 159 · SHA-256 5875bc097b8c798f1e90356632c38e7aea2343b3cb75901449e9267db0433301_
+
+```
+  158 |  */
+  159 | int mbedtls_ecdsa_sign(mbedtls_ecp_group *grp, mbedtls_mpi *r, mbedtls_mpi *s,
+  160 |                        const mbedtls_mpi *d, const unsigned char *buf, size_t blen,
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/ecdsa.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/ecdsa.h#L218) · line 218 · SHA-256 8db6de4ceefbd88c7ba861bedf36059db330eb2be8563d62b9a61c5e3b522f4c_
+
+```
+  217 |  */
+  218 | int mbedtls_ecdsa_sign_det(mbedtls_ecp_group *grp, mbedtls_mpi *r,
+  219 |                            mbedtls_mpi *s, const mbedtls_mpi *d,
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/ecdsa.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/ecdsa.h#L265) · line 265 · SHA-256 882ad5c45c83ca2fc2b9cda1e1fef1e0ed94c375f0badfa0a4a3320045e0f3fc_
+
+```
+  264 |  */
+  265 | int mbedtls_ecdsa_sign_det_ext(mbedtls_ecp_group *grp, mbedtls_mpi *r,
+  266 |                                mbedtls_mpi *s, const mbedtls_mpi *d,
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ecdsa.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ecdsa.c#L386) · line 386 · SHA-256 3602c165d55e1de67511c1699a3527708db771a9774d386e21dc94b9216b5ae6_
+
+```
+  385 |  */
+  386 | int mbedtls_ecdsa_sign(mbedtls_ecp_group *grp, mbedtls_mpi *r, mbedtls_mpi *s,
+  387 |                        const mbedtls_mpi *d, const unsigned char *buf, size_t blen,
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ecdsa.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ecdsa.c#L460) · line 460 · SHA-256 7780b16f42c7f0fc695d6cf2aba564221b7bdcf46428295c4c38190617a66114_
+
+```
+  459 |     (void) p_rng_blind;
+  460 |     ret = mbedtls_ecdsa_sign(grp, r, s, d, buf, blen,
+  461 |                              mbedtls_hmac_drbg_random, p_rng);
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ecdsa.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ecdsa.c#L540) · line 540 · SHA-256 7a452578d734135126abfd716542c0200524abacb2f169941cd8eafbde06e609_
+
+```
+  539 | #if !defined(MBEDTLS_DEPRECATED_REMOVED)
+  540 | int mbedtls_ecdsa_sign_det(mbedtls_ecp_group *grp, mbedtls_mpi *r,
+  541 |                            mbedtls_mpi *s, const mbedtls_mpi *d,
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ecp.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ecp.c#L510) · line 510 · SHA-256 ab7040dd8463c52f60f8561675495fef194f29832ee8065c8119ff67214f653d_
+
+```
+  509 | #if defined(MBEDTLS_ECP_DP_SECP256R1_ENABLED)
+  510 |     { MBEDTLS_ECP_DP_SECP256R1,    23,     256,    "secp256r1"         },
+  511 | #endif
+```
+
+**Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Делайте учётные данные краткоживущими и планируйте сертификаты, токены и ключи ML-DSA по мере поддержки в экосистеме.
+
+**Повторная проверка.** Повторите инвентаризацию после рефакторинга.
+
+### QSI-2026-61612 — В стороннем коде в дереве: Квантово-уязвимый RSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (1 файл(ов))
+
+- Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
+> **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry roles the engine determined and review agrees with, each checked against the cited file. ECDSA at src/bootloader/bootloader.c:537 and stage0/stage1_sigcheck.c is firmware and boot verification, with the public keys fixed in the bootloader: the hardest item to migrate, because it needs new hardware or a signed transition path. X25519 at bitbox-noise/{lib,noise_xx,x25519}.rs is the Noise channel to the host — recordable now, decryptable later, answered by a hybrid exchange. X25519 at bitboxsync.rs is key wrapping at rest. ECDSA across bitbox-secp256k1 and bitbox02-rust (bip32.rs, bip39.rs, hww/api/bitcoin/signmsg.rs) is transaction and message signing on secp256k1. Ed25519 at bitbox02-rust/src/keystore/ed25519.rs is transaction signing on the Cardano path.
+- Затронутый актив: `source-code:RSA:authentication`
+- Источник данных: external/optiga-trust-m/external/mbedtls/library/pkcs11.c
+- Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 31.2 / 100
+- CVSS v3.1: неприменимо
+
+3 упоминаний RSA в 1 файл(ах), например external/optiga-trust-m/external/mbedtls/library/pkcs11.c:131. Роль по путям, именам функций и соседнему коду: аутентификация и идентификация (сертификаты, токены, аттестация устройств). Краткоживущая аутентификация безопасна до появления CRQC; долгоживущим идентификаторам (аттестация устройств, ключи УЦ и SSH) план нужен раньше.
+
+**Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
+
+**Шаги воспроизведения.**
+
+```
+Откройте external/optiga-trust-m/external/mbedtls/library/pkcs11.c:131 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/pkcs11.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/pkcs11.c#L131) · line 131 · SHA-256 c177e38cb89e5602f6c3fd1bba20abe9ae86a29f2dca274b1fd4e062ecf002d0_
+
+```
+  130 |     /* Determine size of output buffer */
+  131 |     if (pkcs11h_certificate_decryptAny(ctx->pkcs11h_cert, CKM_RSA_PKCS, input,
+  132 |                                        input_len, NULL, &output_len) != CKR_OK) {
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/pkcs11.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/pkcs11.c#L140) · line 140 · SHA-256 3fe93bcc4a2198206c84937d3e5b635471945a28973ac64d32cb31f8486a9300_
+
+```
+  139 | 
+  140 |     if (pkcs11h_certificate_decryptAny(ctx->pkcs11h_cert, CKM_RSA_PKCS, input,
+  141 |                                        input_len, output, &output_len) != CKR_OK) {
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/pkcs11.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/pkcs11.c#L213) · line 213 · SHA-256 584ff291bd953fc424e3ded98d1ce4093900013556214b857feea6b1850d096e_
+
+```
+  212 | 
+  213 |     if (pkcs11h_certificate_signAny(ctx->pkcs11h_cert, CKM_RSA_PKCS, sig,
+  214 |                                     asn_len + hashlen, sig, &sig_len) != CKR_OK) {
+```
+
+**Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Делайте учётные данные краткоживущими и планируйте сертификаты, токены и ключи ML-DSA по мере поддержки в экосистеме.
+
+**Повторная проверка.** Повторите инвентаризацию после рефакторинга.
+
+### QSI-2026-61600 — В стороннем коде в дереве: Режим ECB блочного шифра в external/optiga-trust-m/external/mbedtls/include/mbedtls/cipher.h
 
 - Серьёзность: **Информационная** · Классификация: Потенциальный криптографический риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/include/mbedtls/cipher.h`
 - Источник данных: external/optiga-trust-m/external/mbedtls/include/mbedtls/cipher.h
 - Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 26.0 / 100
 - CVSS v3.1: неприменимо
 
@@ -3394,14 +3953,388 @@ _file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/ciphe
 
 **Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
 
-### QSI-2026-58503 — anyhow 1.0.31 затронут RUSTSEC-2026-0190 (без оценки серьёзности)
+### QSI-2026-61601 — В стороннем коде в дереве: Режим ECB блочного шифра в external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h
+
+- Серьёзность: **Информационная** · Классификация: Потенциальный криптографический риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h`
+- Источник данных: external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h
+- Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 26.0 / 100
+- CVSS v3.1: неприменимо
+
+1 использований режима ECB (первое — строка 1270).
+
+**Возможные последствия.** ECB раскрывает закономерности в зашифрованных данных и не обеспечивает целостность.
+
+**Шаги воспроизведения.**
+
+```
+Откройте строка 1270 в предоставленном файле external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h и изучите приведённые строки (см. доказательство).
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h#L1270) · line 1270 · SHA-256 96b87840be227b4b63695365a5e7340625f5e9f5d84938d222a7f3f1e7769576_
+
+```
+ 1268 | #define POLARSSL_MODE_CFB MBEDTLS_MODE_CFB
+ 1269 | #define POLARSSL_MODE_CTR MBEDTLS_MODE_CTR
+ 1270 | #define POLARSSL_MODE_ECB MBEDTLS_MODE_ECB
+ 1271 | #define POLARSSL_MODE_GCM MBEDTLS_MODE_GCM
+ 1272 | #define POLARSSL_MODE_NONE MBEDTLS_MODE_NONE
+```
+
+**Ограничения проверки.** Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Используйте AEAD-режим (GCM) с уникальными nonce.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-61603 — В стороннем коде в дереве: Режим ECB блочного шифра в external/optiga-trust-m/external/mbedtls/include/mbedtls/psa_util.h
+
+- Серьёзность: **Информационная** · Классификация: Потенциальный криптографический риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/include/mbedtls/psa_util.h`
+- Источник данных: external/optiga-trust-m/external/mbedtls/include/mbedtls/psa_util.h
+- Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 26.0 / 100
+- CVSS v3.1: неприменимо
+
+1 использований режима ECB (первое — строка 75).
+
+**Возможные последствия.** ECB раскрывает закономерности в зашифрованных данных и не обеспечивает целостность.
+
+**Шаги воспроизведения.**
+
+```
+Откройте строка 75 в предоставленном файле external/optiga-trust-m/external/mbedtls/include/mbedtls/psa_util.h и изучите приведённые строки (см. доказательство).
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/include/mbedtls/psa_util.h](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/include/mbedtls/psa_util.h#L75) · line 75 · SHA-256 dfd42a19f1f91478251bc5c920327a26b718bb4e583d226f0484bd787c0546b9_
+
+```
+   73 | {
+   74 |     switch (mode) {
+   75 |         case MBEDTLS_MODE_ECB:
+   76 |             return PSA_ALG_ECB_NO_PADDING;
+   77 |         case MBEDTLS_MODE_GCM:
+```
+
+**Ограничения проверки.** Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Используйте AEAD-режим (GCM) с уникальными nonce.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-61605 — В стороннем коде в дереве: Режим ECB блочного шифра в external/optiga-trust-m/external/mbedtls/library/ccm.c
+
+- Серьёзность: **Информационная** · Классификация: Потенциальный криптографический риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/library/ccm.c`
+- Источник данных: external/optiga-trust-m/external/mbedtls/library/ccm.c
+- Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 26.0 / 100
+- CVSS v3.1: неприменимо
+
+1 использований режима ECB (первое — строка 61).
+
+**Возможные последствия.** ECB раскрывает закономерности в зашифрованных данных и не обеспечивает целостность.
+
+**Шаги воспроизведения.**
+
+```
+Откройте строка 61 в предоставленном файле external/optiga-trust-m/external/mbedtls/library/ccm.c и изучите приведённые строки (см. доказательство).
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/ccm.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/ccm.c#L61) · line 61 · SHA-256 7999e978145570d5e7c5ead02ba7c0873110132fa4af0d62ddc252a16dad0e24_
+
+```
+   59 | 
+   60 |     cipher_info = mbedtls_cipher_info_from_values(cipher, keybits,
+   61 |                                                   MBEDTLS_MODE_ECB);
+   62 |     if (cipher_info == NULL) {
+   63 |         return MBEDTLS_ERR_CCM_BAD_INPUT;
+```
+
+**Ограничения проверки.** Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Используйте AEAD-режим (GCM) с уникальными nonce.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-61608 — В стороннем коде в дереве: Режим ECB блочного шифра в external/optiga-trust-m/external/mbedtls/library/cipher.c
+
+- Серьёзность: **Информационная** · Классификация: Потенциальный криптографический риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/library/cipher.c`
+- Источник данных: external/optiga-trust-m/external/mbedtls/library/cipher.c
+- Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 26.0 / 100
+- CVSS v3.1: неприменимо
+
+3 использований режима ECB (первое — строка 514).
+
+**Возможные последствия.** ECB раскрывает закономерности в зашифрованных данных и не обеспечивает целостность.
+
+**Шаги воспроизведения.**
+
+```
+Откройте строка 514 в предоставленном файле external/optiga-trust-m/external/mbedtls/library/cipher.c и изучите приведённые строки (см. доказательство).
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/cipher.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/cipher.c#L514) · line 514 · SHA-256 5dc50d19cda433fd757da67a25c47f059fbc25b5a861da72c85d14440f14542c_
+
+```
+  512 |     }
+  513 | 
+  514 |     if (ctx->cipher_info->mode == MBEDTLS_MODE_ECB) {
+  515 |         if (ilen != block_size) {
+  516 |             return MBEDTLS_ERR_CIPHER_FULL_BLOCK_EXPECTED;
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/cipher.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/cipher.c#L933) · line 933 · SHA-256 8d34d067212ef474e763be8ad69152a396431166b54397b6fdc932659602d788_
+
+```
+  931 |     }
+  932 | 
+  933 |     if (MBEDTLS_MODE_ECB == ctx->cipher_info->mode) {
+  934 |         if (ctx->unprocessed_len != 0) {
+  935 |             return MBEDTLS_ERR_CIPHER_FULL_BLOCK_EXPECTED;
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/cipher.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/cipher.c#L1230) · line 1230 · SHA-256 5e5366f24dd28fa80ad3020815d0ef380365a281047e70dcdd77dfad7fea2a3a_
+
+```
+ 1228 |         }
+ 1229 | 
+ 1230 |         if (ctx->cipher_info->mode != MBEDTLS_MODE_ECB) {
+ 1231 |             status = psa_cipher_set_iv(&cipher_op, iv, iv_len);
+ 1232 |             if (status != PSA_SUCCESS) {
+```
+
+**Ограничения проверки.** Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Используйте AEAD-режим (GCM) с уникальными nonce.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-61609 — В стороннем коде в дереве: Режим ECB блочного шифра в external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c
+
+- Серьёзность: **Информационная** · Классификация: Потенциальный криптографический риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c`
+- Источник данных: external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c
+- Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 26.0 / 100
+- CVSS v3.1: неприменимо
+
+16 использований режима ECB (первое — строка 241).
+
+**Возможные последствия.** ECB раскрывает закономерности в зашифрованных данных и не обеспечивает целостность.
+
+**Шаги воспроизведения.**
+
+```
+Откройте строка 241 в предоставленном файле external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c и изучите приведённые строки (см. доказательство).
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c#L241) · line 241 · SHA-256 ba95ee0180ed858a72b8a00f06f8120f953e158e6002e9774cfdf2532b8c54b1_
+
+```
+  239 | static const mbedtls_cipher_info_t aes_128_ecb_info = {
+  240 |     MBEDTLS_CIPHER_AES_128_ECB,
+  241 |     MBEDTLS_MODE_ECB,
+  242 |     128,
+  243 |     "AES-128-ECB",
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c#L243) · line 243 · SHA-256 bbb1803b709256953ae9506ba4afc00bff8599ea7e752c5b4297587e6b6d26f1_
+
+```
+  241 |     MBEDTLS_MODE_ECB,
+  242 |     128,
+  243 |     "AES-128-ECB",
+  244 |     0,
+  245 |     0,
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c#L252) · line 252 · SHA-256 4a5af8b30937f7fdb94d1d94c065d0524a482045b9a09a389caac0d873d0800c_
+
+```
+  250 | static const mbedtls_cipher_info_t aes_192_ecb_info = {
+  251 |     MBEDTLS_CIPHER_AES_192_ECB,
+  252 |     MBEDTLS_MODE_ECB,
+  253 |     192,
+  254 |     "AES-192-ECB",
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c#L254) · line 254 · SHA-256 370671e744d82b5cb4c62875a4b7a255474e1cc5ec7f5d186685e44a54a761dc_
+
+```
+  252 |     MBEDTLS_MODE_ECB,
+  253 |     192,
+  254 |     "AES-192-ECB",
+  255 |     0,
+  256 |     0,
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c#L263) · line 263 · SHA-256 1a4c5a0471070aa9089272be2acef8c80d853111c342980fb8b0788e2b5427da_
+
+```
+  261 | static const mbedtls_cipher_info_t aes_256_ecb_info = {
+  262 |     MBEDTLS_CIPHER_AES_256_ECB,
+  263 |     MBEDTLS_MODE_ECB,
+  264 |     256,
+  265 |     "AES-256-ECB",
+```
+
+**Ограничения проверки.** Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Используйте AEAD-режим (GCM) с уникальными nonce.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-61610 — В стороннем коде в дереве: Режим ECB блочного шифра в external/optiga-trust-m/external/mbedtls/library/gcm.c
+
+- Серьёзность: **Информационная** · Классификация: Потенциальный криптографический риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/library/gcm.c`
+- Источник данных: external/optiga-trust-m/external/mbedtls/library/gcm.c
+- Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 26.0 / 100
+- CVSS v3.1: неприменимо
+
+1 использований режима ECB (первое — строка 131).
+
+**Возможные последствия.** ECB раскрывает закономерности в зашифрованных данных и не обеспечивает целостность.
+
+**Шаги воспроизведения.**
+
+```
+Откройте строка 131 в предоставленном файле external/optiga-trust-m/external/mbedtls/library/gcm.c и изучите приведённые строки (см. доказательство).
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/gcm.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/gcm.c#L131) · line 131 · SHA-256 3d522627aa4d9df7bc6581dc982607e9f0b7a1c2c9ff3f5937766b567206afca_
+
+```
+  129 | 
+  130 |     cipher_info = mbedtls_cipher_info_from_values(cipher, keybits,
+  131 |                                                   MBEDTLS_MODE_ECB);
+  132 |     if (cipher_info == NULL) {
+  133 |         return MBEDTLS_ERR_GCM_BAD_INPUT;
+```
+
+**Ограничения проверки.** Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Используйте AEAD-режим (GCM) с уникальными nonce.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-61611 — В стороннем коде в дереве: Режим ECB блочного шифра в external/optiga-trust-m/external/mbedtls/library/nist_kw.c
+
+- Серьёзность: **Информационная** · Классификация: Потенциальный криптографический риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/library/nist_kw.c`
+- Источник данных: external/optiga-trust-m/external/mbedtls/library/nist_kw.c
+- Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 26.0 / 100
+- CVSS v3.1: неприменимо
+
+1 использований режима ECB (первое — строка 62).
+
+**Возможные последствия.** ECB раскрывает закономерности в зашифрованных данных и не обеспечивает целостность.
+
+**Шаги воспроизведения.**
+
+```
+Откройте строка 62 в предоставленном файле external/optiga-trust-m/external/mbedtls/library/nist_kw.c и изучите приведённые строки (см. доказательство).
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/nist_kw.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/nist_kw.c#L62) · line 62 · SHA-256 0eb2ad0f028ebf8864e255fbe07ba0ae186ceb8001e035a3a08225ac12378782_
+
+```
+   60 |     cipher_info = mbedtls_cipher_info_from_values(cipher,
+   61 |                                                   keybits,
+   62 |                                                   MBEDTLS_MODE_ECB);
+   63 |     if (cipher_info == NULL) {
+   64 |         return MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA;
+```
+
+**Ограничения проверки.** Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Используйте AEAD-режим (GCM) с уникальными nonce.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-61613 — В стороннем коде в дереве: Режим ECB блочного шифра в external/optiga-trust-m/external/mbedtls/library/psa_crypto_cipher.c
+
+- Серьёзность: **Информационная** · Классификация: Потенциальный криптографический риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `file:external/optiga-trust-m/external/mbedtls/library/psa_crypto_cipher.c`
+- Источник данных: external/optiga-trust-m/external/mbedtls/library/psa_crypto_cipher.c
+- Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 26.0 / 100
+- CVSS v3.1: неприменимо
+
+2 использований режима ECB (первое — строка 59).
+
+**Возможные последствия.** ECB раскрывает закономерности в зашифрованных данных и не обеспечивает целостность.
+
+**Шаги воспроизведения.**
+
+```
+Откройте строка 59 в предоставленном файле external/optiga-trust-m/external/mbedtls/library/psa_crypto_cipher.c и изучите приведённые строки (см. доказательство).
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/psa_crypto_cipher.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/psa_crypto_cipher.c#L59) · line 59 · SHA-256 afb71e3db17be84c13756ef410c433ca64214363e55ab4d83d43269323f82f56_
+
+```
+   57 | #if defined(MBEDTLS_PSA_BUILTIN_ALG_ECB_NO_PADDING)
+   58 |             case PSA_ALG_ECB_NO_PADDING:
+   59 |                 mode = MBEDTLS_MODE_ECB;
+   60 |                 break;
+   61 | #endif
+```
+
+_file_excerpt · [external/optiga-trust-m/external/mbedtls/library/psa_crypto_cipher.c](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/optiga-trust-m/external/mbedtls/library/psa_crypto_cipher.c#L91) · line 91 · SHA-256 a68df7e2295c60fc425b20e8e853ccab5fe9ec0d2b2e63a37d2b0c876ba36bdc_
+
+```
+   89 |         }
+   90 |     } else if (alg == PSA_ALG_CMAC) {
+   91 |         mode = MBEDTLS_MODE_ECB;
+   92 |     } else {
+   93 |         return NULL;
+```
+
+**Ограничения проверки.** Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Используйте AEAD-режим (GCM) с уникальными nonce.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-61617 — anyhow 1.0.31 затронут RUSTSEC-2026-0190 (без оценки серьёзности)
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** anyhow 1.0.31 (unsoundness in Error::downcast_mut) enters only through prost-derive, which is a proc-macro crate, so it runs in the code generator at build time and is never linked into the firmware image. Traced in src/rust/Cargo.lock: anyhow <- prost-derive <- prost <- bitbox-proto <- bitbox02-rust <- bitbox02-rust-c. Error::downcast_mut is not called anywhere in the audited tree. _автоматическая серьёзность: Низкая._
 - Затронутый актив: `dependency:crates.io/anyhow@1.0.31`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 20.9 / 100
 - CVSS v3.1: неприменимо
 
@@ -3429,14 +4362,14 @@ _tool_output · [OSV.dev RUSTSEC-2026-0190](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58509 — anyhow 1.0.75 затронут RUSTSEC-2026-0190 (без оценки серьёзности)
+### QSI-2026-61623 — anyhow 1.0.75 затронут RUSTSEC-2026-0190 (без оценки серьёзности)
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** anyhow 1.0.31 (unsoundness in Error::downcast_mut) enters only through prost-derive, which is a proc-macro crate, so it runs in the code generator at build time and is never linked into the firmware image. Traced in src/rust/Cargo.lock: anyhow <- prost-derive <- prost <- bitbox-proto <- bitbox02-rust <- bitbox02-rust-c. Error::downcast_mut is not called anywhere in the audited tree. _автоматическая серьёзность: Низкая._
 - Затронутый актив: `dependency:crates.io/anyhow@1.0.75`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 20.9 / 100
 - CVSS v3.1: неприменимо
 
@@ -3464,13 +4397,48 @@ _tool_output · [OSV.dev RUSTSEC-2026-0190](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58506 — curve25519-dalek 4.1.3 затронут RUSTSEC-2026-0620 (без оценки серьёзности)
+### QSI-2026-61598 — В стороннем коде в дереве: Некриптографический ГСЧ рядом с чувствительными идентификаторами в external/lvgl/docs/src/_static/jquery.js
+
+- Серьёзность: **Информационная** · Классификация: Потенциальный криптографический риск · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `file:external/lvgl/docs/src/_static/jquery.js`
+- Источник данных: external/lvgl/docs/src/_static/jquery.js
+- Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
+- Анализатор: source_code 1.44.3 · 2026-12-21 17:52 UTC
+- Балл приоритета: 19.5 / 100
+- CVSS v3.1: неприменимо
+
+«Math.random()» в строка 2 в строке, упоминающей key/token/secret/password/nonce.
+
+**Возможные последствия.** Предсказуемые значения могут позволить угадать токен или ключ.
+
+**Шаги воспроизведения.**
+
+```
+Откройте строка 2 в предоставленном файле external/lvgl/docs/src/_static/jquery.js и изучите приведённые строки (см. доказательство).
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [external/lvgl/docs/src/_static/jquery.js](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/ae548ef4e40f548a17542ba457f138db4fa0069d/external/lvgl/docs/src/_static/jquery.js#L2) · line 2 · SHA-256 22dc2b5ae897fe9b7d69c804eda741771a2b85daae153267199b7d950838df19_
+
+```
+    1 | /*! jQuery v3.6.0 | (c) OpenJS Foundation and other contributors | jquery.org/license */
+    2 | !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exports?module.exports=e.document?t(e,!0):function(e){if(!e.document)throw new Error("jQuery requires a window with a document");return t(e)}:t(e)}("undefined"!=typeof window?window:this,function(C,e){"use strict";var t=[],
+```
+
+**Ограничения проверки.** Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
+
+**Рекомендация.** Используйте CSPRNG (secrets, crypto.getRandomValues, crypto/rand).
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-61620 — curve25519-dalek 4.1.3 затронут RUSTSEC-2026-0620 (без оценки серьёзности)
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/curve25519-dalek@4.1.3`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 17.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -3498,13 +4466,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0620](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58538 — 2 бюллетеней в 1 пакет(ах) crates.io, нужных только для разработки или сборки
+### QSI-2026-61652 — 2 бюллетеней в 1 пакет(ах) crates.io, нужных только для разработки или сборки
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependencies:crates.io:non-runtime`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch по точным версиям; область применения — из devDependencies, флагов dev в package-lock.json, разделов importers в pnpm, графа Cargo.lock от таблиц Cargo.toml и — для yarn.lock, который область не записывает вовсе — графа файла блокировки, пройденного от package.json. Если рабочее требование в файле блокировки разрешить не удалось, файл остаётся без классификации, чтобы пакет не был отложен в сторону по ошибке.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 15.5 / 100
 - CVSS v3.1: неприменимо
 
@@ -3532,14 +4500,14 @@ serde_json@1.0.120 [build]: RUSTSEC-2026-0650, RUSTSEC-2026-0659
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58502 — Не обнаружено криптобиблиотек с поддержкой PQC
+### QSI-2026-61616 — Не обнаружено криптобиблиотек с поддержкой PQC
 
 - Серьёзность: **Информационная** · Классификация: Недостаточность данных · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Accurate and the single most quotable row for a migration budget: across 40 dependency manifests the tree declares curve25519-dalek, ecdsa, ed25519-dalek, p256, secp256k1 and x25519-dalek, and nothing PQC-capable. On a Cortex-M target that is not an oversight — ML-DSA and SLH-DSA signature and key sizes are the constraint, and a no_std PQ implementation that fits the flash and RAM budget is itself the engineering problem. Worth stating as a finding precisely because the fix is not "add a crate".
 - Затронутый актив: `dependencies`
 - Источник данных: dependency manifests
 - Метод обнаружения: Сопоставление названий зависимостей.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 15.0 / 100
 - CVSS v3.1: неприменимо
 
@@ -3567,14 +4535,14 @@ Crypto libraries: curve25519-dalek, ecdsa, ed25519-dalek, p256, secp256k1, x2551
 
 **Повторная проверка.** Повторите сканирование после обновлений.
 
-### QSI-2026-58504 — bare-metal 0.2.5: информационный бюллетень RUSTSEC-2026-0110 (unmaintained)
+### QSI-2026-61618 — bare-metal 0.2.5: информационный бюллетень RUSTSEC-2026-0110 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Низкая
 > **Проверка аналитика (QSI review, 2026-10-28): не применимо к этому коду.** bare-metal 0.2.5 is flagged as deprecated, not vulnerable; the advisory reports no defect. Recording the decision to keep it, which is what an informational advisory asks for. It is relevant to post-quantum readiness only in the weak sense that an unmaintained crate will not gain PQ support, and this one carries no cryptography at all.
 - Затронутый актив: `dependency:crates.io/bare-metal@0.2.5`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:14 UTC
+- Анализатор: dependencies 1.44.3 · 2026-12-21 17:52 UTC
 - Балл приоритета: 11.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -3626,9 +4594,10 @@ _Допущения планирования: x для обмена ключам
 
 ### Постквантовая зрелость: Уровень 0 из 4 — постквантовой криптографии нет
 
-- Только классика — обмен ключами в канале (TLS, Noise, рукопожатия): X25519 (5 файл(ов))
+- Только классика — обмен ключами в канале (TLS, Noise, рукопожатия): ECDH, X25519 (9 файл(ов))
 - Только классика — обёртка ключей и шифрование хранимых данных: ECDH, MQV, X25519 (3 файл(ов))
 - Только классика — проверка прошивки и загрузки (корень доверия): ECDSA (3 файл(ов))
+- Только классика — пороговая подпись и протоколы MPC: Pedersen commitment (4 файл(ов))
 
 **Следующий шаг:** Проведите инвентаризацию: где классическая криптография с открытым ключом защищает долгоживущие данные и ключи, и выберите первую миграцию — обычно гибридный обмен ключами TLS и обёрнутые ключи.
 
@@ -3638,12 +4607,12 @@ _Уровни: 0 — нет; 1 — есть, но не подключено; 2 �
 
 | Роль | Алгоритмы (файлы) | ID | Первый шаг |
 |---|---|---|---|
-| **проверка прошивки и загрузки (корень доверия)** | ECDSA (3) | QSI-2026-58486 | Запланируйте гибридную подпись прошивки (классическая плюс ML-DSA или SLH-DSA, обе обязательны) и способ доставить новые ключи обновлением загрузчика |
-| **обёртка ключей и шифрование хранимых данных** | X25519 (1) | QSI-2026-58489 | Оборачивайте ключи ML-KEM или гибридным KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи; для данных, которые уже могли скопировать, нужна отдельная оценка |
-| **обмен ключами в канале (TLS, Noise, рукопожатия)** | X25519 (5) | QSI-2026-58488 | Переведите рукопожатие на гибридный обмен ключами (X25519MLKEM768 в TLS 1.3; гибридный KEM в протоколах на основе Noise) |
-| **подпись транзакций и сообщений** | ECDSA (22), Ed25519 (10), Schnorr (BIP-340) (9) | QSI-2026-58459, QSI-2026-58491, QSI-2026-58492, QSI-2026-58501 | Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями |
-| **аутентификация и идентификация (сертификаты, токены, аттестация устройств)** | Ed25519 (1) | QSI-2026-58490 | Делайте учётные данные краткоживущими и планируйте сертификаты, токены и ключи ML-DSA по мере поддержки в экосистеме |
-| **роль не определена** | ECDSA (11) | QSI-2026-58487 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; введите уровень абстракции для криптогибкости |
+| **проверка прошивки и загрузки (корень доверия)** | ECDSA (3) | QSI-2026-61585 | Запланируйте гибридную подпись прошивки (классическая плюс ML-DSA или SLH-DSA, обе обязательны) и способ доставить новые ключи обновлением загрузчика |
+| **обёртка ключей и шифрование хранимых данных** | X25519 (1) | QSI-2026-61588 | Оборачивайте ключи ML-KEM или гибридным KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи; для данных, которые уже могли скопировать, нужна отдельная оценка |
+| **обмен ключами в канале (TLS, Noise, рукопожатия)** | X25519 (5) | QSI-2026-61587 | Переведите рукопожатие на гибридный обмен ключами (X25519MLKEM768 в TLS 1.3; гибридный KEM в протоколах на основе Noise) |
+| **подпись транзакций и сообщений** | ECDSA (55), Schnorr (BIP-340) (14), Ed25519 (10) | QSI-2026-61558, QSI-2026-61590, QSI-2026-61591, QSI-2026-61615 | Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями |
+| **аутентификация и идентификация (сертификаты, токены, аттестация устройств)** | Ed25519 (1) | QSI-2026-61589 | Делайте учётные данные краткоживущими и планируйте сертификаты, токены и ключи ML-DSA по мере поддержки в экосистеме |
+| **роль не определена** | ECDSA (11) | QSI-2026-61586 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; введите уровень абстракции для криптогибкости |
 
 _Роль определяется по путям файлов, именам функций и коду вокруг совпадений; проверка её подтверждает. Сначала — ключи корня доверия и обёрнутые ключи: их трудно заменить или можно записать уже сегодня._
 Анкета готовности для проекта не заполнялась.
@@ -3652,64 +4621,72 @@ _Роль определяется по путям файлов, именам ф
 
 | Квантовый алгоритм | Действие | Модель атаки | Алгоритмы из инвентаризации (строк) | Что это значит для аудита |
 |---|---|---|---|---|
-| Алгоритм Шора — факторизация | взламывает | Q1 | RSA (41) | Взламывает RSA при любой длине ключа: более длинный модуль лишь полиномиально повышает стоимость. Планируйте переход на ML-KEM (или гибрид) для установления ключей и ML-DSA / SLH-DSA для подписей; начинайте с ключей, защищающих данные, которые должны оставаться конфиденциальными годами («собери сейчас — расшифруй потом»), и с долгоживущих подписей. |
+| Алгоритм Шора — факторизация | взламывает | Q1 | RSA (56) | Взламывает RSA при любой длине ключа: более длинный модуль лишь полиномиально повышает стоимость. Планируйте переход на ML-KEM (или гибрид) для установления ключей и ML-DSA / SLH-DSA для подписей; начинайте с ключей, защищающих данные, которые должны оставаться конфиденциальными годами («собери сейчас — расшифруй потом»), и с долгоживущих подписей. |
 | Алгоритм Шора — дискретный логарифм в конечных полях | взламывает | Q1 | Finite-field Diffie-Hellman (1) | Взламывает Диффи–Хеллмана в конечных полях и DSA при любом размере. Переводите установление ключей на ML-KEM (на переходный период — гибрид с X25519 или ECDH), подписи — на ML-DSA или SLH-DSA. |
-| Алгоритм Шора — дискретный логарифм на эллиптических кривых | взламывает | Q1 | ECDH (7), ECDSA (39), Ed25519 (12), MQV (1), Schnorr (BIP-340) (5), X25519 (15) | Ключи на эллиптических кривых, по оценкам, падут раньше ключей RSA сопоставимой классической стойкости. В блокчейнах первыми под угрозой монеты, чей открытый ключ уже опубликован (повторно используемые адреса, выходы pay-to-public-key и Taproot); планируйте переход на постквантовые подписи и до этого избегайте повторного использования ключей. |
-| Алгоритм Гровера — поиск ключа и прообразов | ослабляет (более длинные ключи восстанавливают запас) | Q1 | AES-128 (4), Blowfish (1), CMAC (3), Camellia (1), ChaCha20-Poly1305 (4), HKDF (1), HMAC (12), Keccak-256 (4), RC4 (1), RIPEMD-160 (1), SHA-1 (5), SHA-2 (31) | Не взлом. Ключи 256 бит (AES-256, ChaCha20) сохраняют хороший запас; AES-128 соответствует категории 1 NIST, но некоторые регуляторы требуют 256-битных ключей в квантово-устойчивых системах (см. запись AES-128). Для долгоживущих данных предпочитайте 256-битные ключи; 256-битные хеши для стойкости к прообразам менять не нужно. |
-| Брассар–Хойер–Тапп — поиск коллизий | ослабляет (более длинные ключи восстанавливают запас) | Q1 | Keccak-256 (4), RIPEMD-160 (1), SHA-1 (5), SHA-2 (31) | 256-битные хеши (SHA-256, SHA3-256) остаются достаточными по стойкости к коллизиям; 160-битные хеши слабы уже классически (коллизии SHA-1 практичны). Где нужны категории NIST 4–5, используйте хеши на 384/512 бит. |
-| Алгоритм Саймона — суперпозиционные атаки на симметричные конструкции | только при суперпозиционных запросах | Q2 | GCM mode (2) | Для обычного применения AES-GCM или CBC-MAC действий не требуется — модель атаки неприменима. Зафиксируйте это как допущение модели; для конструкций типа Even–Mansour см. офлайн-вариант. |
+| Алгоритм Шора — дискретный логарифм на эллиптических кривых | взламывает | Q1 | ECDH (23), ECDSA (97), Ed25519 (12), MQV (1), Pedersen commitment (4), Schnorr (BIP-340) (10), X25519 (17) | Ключи на эллиптических кривых, по оценкам, падут раньше ключей RSA сопоставимой классической стойкости. В блокчейнах первыми под угрозой монеты, чей открытый ключ уже опубликован (повторно используемые адреса, выходы pay-to-public-key и Taproot); планируйте переход на постквантовые подписи и до этого избегайте повторного использования ключей. |
+| Алгоритм Гровера — поиск ключа и прообразов | ослабляет (более длинные ключи восстанавливают запас) | Q1 | AES-128 (11), AES-192 (1), AES-256 (2), Blowfish (2), CMAC (4), Camellia (2), ChaCha20-Poly1305 (6), DES (2), HKDF (4), HMAC (21), Keccak-256 (4), MD4 (2), MD5 (2), PBKDF2 (2), Poly1305 (2), RC2 (1), RC4 (2), RIPEMD-160 (3), SHA-1 (7), SHA-2 (38) | Не взлом. Ключи 256 бит (AES-256, ChaCha20) сохраняют хороший запас; AES-128 соответствует категории 1 NIST, но некоторые регуляторы требуют 256-битных ключей в квантово-устойчивых системах (см. запись AES-128). Для долгоживущих данных предпочитайте 256-битные ключи; 256-битные хеши для стойкости к прообразам менять не нужно. |
+| Брассар–Хойер–Тапп — поиск коллизий | ослабляет (более длинные ключи восстанавливают запас) | Q1 | Keccak-256 (4), MD4 (2), MD5 (2), RIPEMD-160 (3), SHA-1 (7), SHA-2 (38) | 256-битные хеши (SHA-256, SHA3-256) остаются достаточными по стойкости к коллизиям; 160-битные хеши слабы уже классически (коллизии SHA-1 практичны). Где нужны категории NIST 4–5, используйте хеши на 384/512 бит. |
+| Алгоритм Саймона — суперпозиционные атаки на симметричные конструкции | только при суперпозиционных запросах | Q2 | GCM mode (4) | Для обычного применения AES-GCM или CBC-MAC действий не требуется — модель атаки неприменима. Зафиксируйте это как допущение модели; для конструкций типа Even–Mansour см. офлайн-вариант. |
 
 _Действие: взламывает — алгоритм нужно заменить; ослабляет — более длинные ключи или выходы восстанавливают запас; учтено в стандартных параметрах — при стандартных наборах действий не требуется; только при суперпозиционных запросах — к обычному применению неприменимо._
 
 
 ### CNSA 2.0 АНБ и эта инвентаризация
 
-**Пока не CNSA 2.0. Строки инвентаризации: вне набора — 114; CNSA 1.0, подлежат замене — 36; нужно проверить набор параметров — 37.**
+**Пока не CNSA 2.0. Строки инвентаризации: вне набора — 187; CNSA 1.0, подлежат замене — 36; нужно проверить набор параметров — 101.**
 
 | Алгоритм (набор параметров) | Строк | Что требует CNSA 2.0 |
 |---|---|---|
 | **Входит в CNSA 2.0** | | |
-| SHA-2 (SHA-512) | 1 | входит в набор |
+| SHA-2 (SHA-512) | 3 | входит в набор |
+| AES-256 | 2 | входит в набор |
 | **Допустим при условии** | | |
-| HKDF | 1 | только на SHA-384 или SHA-512 |
+| HKDF | 4 | только на SHA-384 или SHA-512 |
 | **Только CNSA 1.0: подлежит замене** | | |
 | RSA (RSA-4096) | 33 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | RSA (RSA-3072) | 3 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | **Не входит в CNSA 2.0** | | |
-| SHA-2 (SHA-256) | 26 | SHA-384 или SHA-512 |
-| ECDSA (secp256k1) | 23 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
-| X25519 | 15 | ML-KEM-1024 |
+| ECDSA (secp256k1) | 55 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| SHA-2 (SHA-256) | 30 | SHA-384 или SHA-512 |
+| X25519 | 17 | ML-KEM-1024 |
 | Ed25519 | 12 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| AES-128 | 11 | AES-256 |
+| Schnorr (BIP-340) | 10 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| SHA-1 | 7 | SHA-384 или SHA-512 |
+| ChaCha20-Poly1305 | 6 | AES-256 |
+| ECDSA (P-256) | 5 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | RSA (RSA-2048) | 5 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
-| SHA-1 | 5 | SHA-384 или SHA-512 |
-| Schnorr (BIP-340) | 5 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
-| AES-128 | 4 | AES-256 |
-| ChaCha20-Poly1305 | 4 | AES-256 |
+| CMAC | 4 | HMAC на SHA-384 или SHA-512 |
 | Keccak-256 | 4 | SHA-384 или SHA-512 |
-| CMAC | 3 | HMAC на SHA-384 или SHA-512 |
-| ECDSA (P-256) | 2 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
-| Blowfish | 1 | AES-256 |
-| Camellia | 1 | AES-256 |
+| RIPEMD-160 | 3 | SHA-384 или SHA-512 |
+| Blowfish | 2 | AES-256 |
+| Camellia | 2 | AES-256 |
+| DES | 2 | AES-256 |
+| MD4 | 2 | SHA-384 или SHA-512 |
+| MD5 | 2 | SHA-384 или SHA-512 |
+| Poly1305 | 2 | HMAC на SHA-384 или SHA-512 |
+| RC4 | 2 | AES-256 |
+| AES-192 | 1 | AES-256 |
 | HMAC (HMAC-SHA-256) | 1 | HMAC на SHA-384 или SHA-512 |
 | MQV | 1 | ML-KEM-1024 |
-| RC4 | 1 | AES-256 |
-| RIPEMD-160 | 1 | SHA-384 или SHA-512 |
+| RC2 | 1 | AES-256 |
 | **Зависит от набора параметров** | | |
-| ECDSA | 14 | P-384: только CNSA 1.0; CNSA 2.0: ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
-| HMAC | 11 | HMAC на SHA-384 или SHA-512 |
-| ECDH | 7 | P-384: только CNSA 1.0; CNSA 2.0: ML-KEM-1024 |
-| SHA-2 | 4 | в CNSA 2.0: SHA-384, SHA-512 |
+| ECDSA | 37 | P-384: только CNSA 1.0; CNSA 2.0: ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| ECDH | 23 | P-384: только CNSA 1.0; CNSA 2.0: ML-KEM-1024 |
+| HMAC | 20 | HMAC на SHA-384 или SHA-512 |
+| RSA | 15 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: только CNSA 1.0; CNSA 2.0: ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| SHA-2 | 5 | в CNSA 2.0: SHA-384, SHA-512 |
 | Finite-field Diffie-Hellman | 1 | ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192, dh-group-exchange: только CNSA 1.0; CNSA 2.0: ML-KEM-1024 |
 
-_Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 11; строк библиотек — 10: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0._
+_Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 24; строк библиотек — 10: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0._
 
-**Названо в рекомендации АНБ от 2 декабря 2026.** Рекомендация просит отметить в инвентаризации, в частности, DSA, эллиптические кривые, кроме P-384 и P-521, для ECDH и ECDSA, EdDSA, устаревшие группы Диффи — Хеллмана и криптографию на спариваниях. Строк инвентаризации этих видов: 52.
+**Названо в рекомендации АНБ от 2 декабря 2026.** Рекомендация просит отметить в инвентаризации, в частности, DSA, эллиптические кривые, кроме P-384 и P-521, для ECDH и ECDSA, EdDSA, устаревшие группы Диффи — Хеллмана и криптографию на спариваниях. Строк инвентаризации этих видов: 89.
 
 | Алгоритм (набор параметров) | Строк |
 |---|---|
-| ECDSA (secp256k1) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 23 |
-| X25519 — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 15 |
-| ECDSA (P-256) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 2 |
+| ECDSA (secp256k1) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 55 |
+| X25519 — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 17 |
+| ECDSA (P-256) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 5 |
 | Ed25519 — EdDSA | 12 |
 
 _Ни один алгоритм АНБ сломанным не называет. Специалисты читают перечень как предупреждение о 256-битных эллиптических кривых (P-256, Curve25519/Ed25519); временной мерой рекомендация оставляет RSA от 3072 бит и P-384 и разрешает гибриды по RFC 10024. Другие схемы на тех же кривых (Schnorr BIP-340, FROST, sr25519) не названы и здесь не считаются, хотя опираются на тот же дискретный логарифм._
@@ -3741,6 +4718,14 @@ _CNSA 2.0 обязателен для систем национальной бе
 - z — плановое допущение профиля риска, а не прогноз. Публично известного криптографически значимого квантового компьютера сегодня не существует.
 - keys: releases/pubkeys/psteiger.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry
 - tls_code: tools/atecc608/go.mod: go 1.19 — before Go 1.24 crypto/tls offers no X25519MLKEM768 by default; relevant if the module uses TLS
+- certificates: external/optiga-trust-m/external/mbedtls/library/certs.c line 30: certificate could not be parsed (ValueError)
+- certificates: external/optiga-trust-m/external/mbedtls/library/certs.c line 134: certificate could not be parsed (ValueError)
+- certificates: external/optiga-trust-m/external/mbedtls/library/certs.c line 236: certificate could not be parsed (ValueError)
+- certificates: external/optiga-trust-m/external/mbedtls/library/certs.c line 493: certificate could not be parsed (ValueError)
+- certificates: external/optiga-trust-m/external/mbedtls/library/certs.c line 591: certificate could not be parsed (ValueError)
+- certificates: external/optiga-trust-m/external/mbedtls/library/certs.c line 691: certificate could not be parsed (ValueError)
+- certificates: external/optiga-trust-m/external/mbedtls/library/certs.c line 942: certificate could not be parsed (ValueError)
+- certificates: external/optiga-trust-m/external/mbedtls/library/certs.c line 1034: certificate could not be parsed (ValueError)
 - osv_advisories: 3 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: bip32-ed25519, bip39, rtt-target
 
 ## 10. План устранения проблем / Приоритеты на 30, 60 и 90 дней
@@ -3749,157 +4734,181 @@ _CNSA 2.0 обязателен для систем национальной бе
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P2 | QSI-2026-58512 | Обновите certifi до исправленной версии (2026.10.18). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320). |
-| P2 | QSI-2026-58513 | Обновите certifi до исправленной версии (2023.7.22). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-xqr8-7jwr-rhp7 (CVE-2023-37920, PYSEC-2023-135). |
-| P2 | QSI-2026-58517 | Обновите jinja2 до исправленной версии (3.1.5). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-gmj6-6f8f-6699 (CVE-2024-56201, PYSEC-2026-1472). |
-| P2 | QSI-2026-58520 | Обновите jinja2 до исправленной версии (3.1.5). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-q2x7-8rv6-6q7h (CVE-2024-56326, PYSEC-2026-1475). |
-| P2 | QSI-2026-58527 | Обновите urllib3 до исправленной версии (2.6.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-2xpw-w6gg-jr37 (CVE-2025-66471, PYSEC-2026-1994). |
-| P2 | QSI-2026-58529 | Обновите urllib3 до исправленной версии (2.6.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-38jv-5279-wg99 (CVE-2026-21441, PYSEC-2026-1996). |
-| P2 | QSI-2026-58530 | Обновите urllib3 до исправленной версии (2.8.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-8988-9cw3-xx77 (CVE-2026-97687, PYSEC-2026-4175). |
-| P2 | QSI-2026-58532 | Обновите urllib3 до исправленной версии (2.6.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-gm62-xv2j-4w53 (CVE-2025-66418, PYSEC-2026-1998). |
-| P2 | QSI-2026-58536 | Обновите urllib3 до исправленной версии (2.8.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-vxq7-64xx-v4gw (CVE-2026-97689, PYSEC-2026-4177). |
-| P2 | QSI-2026-58514 | Обновите idna до исправленной версии (3.15). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-65pc-fj4g-8rjx (CVE-2026-45409, PYSEC-2026-215). |
-| P2 | QSI-2026-58515 | Обновите idna до исправленной версии (3.7). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-jjg7-2v4v-x38h (CVE-2024-3651, PYSEC-2024-60). |
-| P2 | QSI-2026-58516 | Обновите jinja2 до исправленной версии (3.1.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-cpwx-vrp4-4pq7 (CVE-2025-27516, PYSEC-2026-1471). |
-| P2 | QSI-2026-58518 | Обновите jinja2 до исправленной версии (3.1.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-h5c8-rqwp-cp95 (CVE-2024-22195, PYSEC-2026-1473). |
-| P2 | QSI-2026-58519 | Обновите jinja2 до исправленной версии (3.1.4). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-h75v-3vvj-5mfj (CVE-2024-34064, PYSEC-2026-1474). |
-| P2 | QSI-2026-58522 | Обновите pygments до исправленной версии (2.15.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-mrwq-x4v8-fh7p (CVE-2022-40896, PYSEC-2023-117). |
-| P2 | QSI-2026-58523 | Обновите requests до исправленной версии (2.32.4). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-9hjg-9r4m-mvj7 (CVE-2024-47081, PYSEC-2026-1872). |
-| P2 | QSI-2026-58524 | Обновите requests до исправленной версии (2.32.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-9wx4-h78v-vm56 (CVE-2024-35195, PYSEC-2026-1873). |
-| P2 | QSI-2026-58525 | Обновите requests до исправленной версии (2.33.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-gc5v-m9x4-r6x2 (CVE-2026-25645, PYSEC-2026-2275). |
-| P2 | QSI-2026-58526 | Обновите requests до исправленной версии (2.31.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-j8r2-6x86-q33q (CVE-2023-32681, PYSEC-2023-74). |
-| P2 | QSI-2026-58528 | Обновите urllib3 до исправленной версии (1.26.19, 2.2.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-34jh-p97f-mpxf (CVE-2024-37891, PYSEC-2026-1995). |
-| P2 | QSI-2026-58531 | Обновите urllib3 до исправленной версии (1.26.18, 2.0.7). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-g4mx-q9vg-27p4 (CVE-2023-45803, PYSEC-2023-212). |
-| P2 | QSI-2026-58533 | Обновите urllib3 до исправленной версии (2.5.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-pq67-6m6q-mj2v (CVE-2025-50181, PYSEC-2026-1999). |
-| P2 | QSI-2026-58534 | Обновите urllib3 до исправленной версии (2.7.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-qccp-gfcp-xxvc (CVE-2026-44431, PYSEC-2026-141). |
-| P2 | QSI-2026-58535 | Обновите urllib3 до исправленной версии (1.26.17, 2.0.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-v845-jxx5-vc9f (CVE-2023-43804, PYSEC-2023-192). |
-| P2 | QSI-2026-58537 | Обновите zipp до исправленной версии (3.19.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-jfmj-5v4g-7637 (CVE-2024-5569, PYSEC-2026-2074). |
-| P2 | QSI-2026-58510 | Обновите bytes до исправленной версии (1.11.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-434x-w66g-qw3r (CVE-2026-25541, RUSTSEC-2026-0007). |
-| P2 | QSI-2026-58511 | Обновите certifi до исправленной версии (2024.7.4). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-248v-346w-9cwc (CVE-2024-39689, PYSEC-2024-230). |
-| P2 | QSI-2026-58521 | Обновите pygments до исправленной версии (2.20.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-5239-wwwm-4pmq (CVE-2026-4539, PYSEC-2026-2987). |
-| P2 | QSI-2026-58507 | Обновите keccak до исправленной версии (0.1.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
-| P2 | QSI-2026-58508 | Обновите time до исправленной версии (0.3.47). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009). |
+| P1 | QSI-2026-61606 | Немедленно отзовите/замените ключ из external/optiga-trust-m/external/mbedtls/library/certs.c и ограничьте доступ к файлу. | краткосрочное снижение риска | Старый ключ отозван, новый развёрнут. |
+| P1 | QSI-2026-61607 | Немедленно отзовите/замените ключ из external/optiga-trust-m/external/mbedtls/library/certs.c и ограничьте доступ к файлу. | краткосрочное снижение риска | Старый ключ отозван, новый развёрнут. |
+| P2 | QSI-2026-61626 | Обновите certifi до исправленной версии (2026.10.18). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320). |
+| P2 | QSI-2026-61627 | Обновите certifi до исправленной версии (2023.7.22). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-xqr8-7jwr-rhp7 (CVE-2023-37920, PYSEC-2023-135). |
+| P2 | QSI-2026-61631 | Обновите jinja2 до исправленной версии (3.1.5). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-gmj6-6f8f-6699 (CVE-2024-56201, PYSEC-2026-1472). |
+| P2 | QSI-2026-61634 | Обновите jinja2 до исправленной версии (3.1.5). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-q2x7-8rv6-6q7h (CVE-2024-56326, PYSEC-2026-1475). |
+| P2 | QSI-2026-61641 | Обновите urllib3 до исправленной версии (2.6.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-2xpw-w6gg-jr37 (CVE-2025-66471, PYSEC-2026-1994). |
+| P2 | QSI-2026-61643 | Обновите urllib3 до исправленной версии (2.6.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-38jv-5279-wg99 (CVE-2026-21441, PYSEC-2026-1996). |
+| P2 | QSI-2026-61644 | Обновите urllib3 до исправленной версии (2.8.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-8988-9cw3-xx77 (CVE-2026-97687, PYSEC-2026-4175). |
+| P2 | QSI-2026-61646 | Обновите urllib3 до исправленной версии (2.6.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-gm62-xv2j-4w53 (CVE-2025-66418, PYSEC-2026-1998). |
+| P2 | QSI-2026-61650 | Обновите urllib3 до исправленной версии (2.8.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-vxq7-64xx-v4gw (CVE-2026-97689, PYSEC-2026-4177). |
+| P2 | QSI-2026-61628 | Обновите idna до исправленной версии (3.15). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-65pc-fj4g-8rjx (CVE-2026-45409, PYSEC-2026-215). |
+| P2 | QSI-2026-61629 | Обновите idna до исправленной версии (3.7). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-jjg7-2v4v-x38h (CVE-2024-3651, PYSEC-2024-60). |
+| P2 | QSI-2026-61630 | Обновите jinja2 до исправленной версии (3.1.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-cpwx-vrp4-4pq7 (CVE-2025-27516, PYSEC-2026-1471). |
+| P2 | QSI-2026-61632 | Обновите jinja2 до исправленной версии (3.1.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-h5c8-rqwp-cp95 (CVE-2024-22195, PYSEC-2026-1473). |
+| P2 | QSI-2026-61633 | Обновите jinja2 до исправленной версии (3.1.4). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-h75v-3vvj-5mfj (CVE-2024-34064, PYSEC-2026-1474). |
+| P2 | QSI-2026-61636 | Обновите pygments до исправленной версии (2.15.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-mrwq-x4v8-fh7p (CVE-2022-40896, PYSEC-2023-117). |
+| P2 | QSI-2026-61637 | Обновите requests до исправленной версии (2.32.4). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-9hjg-9r4m-mvj7 (CVE-2024-47081, PYSEC-2026-1872). |
+| P2 | QSI-2026-61638 | Обновите requests до исправленной версии (2.32.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-9wx4-h78v-vm56 (CVE-2024-35195, PYSEC-2026-1873). |
+| P2 | QSI-2026-61639 | Обновите requests до исправленной версии (2.33.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-gc5v-m9x4-r6x2 (CVE-2026-25645, PYSEC-2026-2275). |
+| P2 | QSI-2026-61640 | Обновите requests до исправленной версии (2.31.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-j8r2-6x86-q33q (CVE-2023-32681, PYSEC-2023-74). |
+| P2 | QSI-2026-61642 | Обновите urllib3 до исправленной версии (1.26.19, 2.2.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-34jh-p97f-mpxf (CVE-2024-37891, PYSEC-2026-1995). |
+| P2 | QSI-2026-61645 | Обновите urllib3 до исправленной версии (1.26.18, 2.0.7). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-g4mx-q9vg-27p4 (CVE-2023-45803, PYSEC-2023-212). |
+| P2 | QSI-2026-61647 | Обновите urllib3 до исправленной версии (2.5.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-pq67-6m6q-mj2v (CVE-2025-50181, PYSEC-2026-1999). |
+| P2 | QSI-2026-61648 | Обновите urllib3 до исправленной версии (2.7.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-qccp-gfcp-xxvc (CVE-2026-44431, PYSEC-2026-141). |
+| P2 | QSI-2026-61649 | Обновите urllib3 до исправленной версии (1.26.17, 2.0.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-v845-jxx5-vc9f (CVE-2023-43804, PYSEC-2023-192). |
+| P2 | QSI-2026-61651 | Обновите zipp до исправленной версии (3.19.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-jfmj-5v4g-7637 (CVE-2024-5569, PYSEC-2026-2074). |
+| P2 | QSI-2026-61624 | Обновите bytes до исправленной версии (1.11.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-434x-w66g-qw3r (CVE-2026-25541, RUSTSEC-2026-0007). |
+| P2 | QSI-2026-61625 | Обновите certifi до исправленной версии (2024.7.4). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-248v-346w-9cwc (CVE-2024-39689, PYSEC-2024-230). |
+| P2 | QSI-2026-61635 | Обновите pygments до исправленной версии (2.20.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-5239-wwwm-4pmq (CVE-2026-4539, PYSEC-2026-2987). |
+| P2 | QSI-2026-61621 | Обновите keccak до исправленной версии (0.1.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
+| P2 | QSI-2026-61622 | Обновите time до исправленной версии (0.3.47). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009). |
 ### 60 дн.
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P2 | QSI-2026-58498 | Используйте CSPRNG (secrets, crypto.getRandomValues, crypto/rand). | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
-| P3 | QSI-2026-58505 | Разберите RUSTSEC-2026-0387; при необходимости обновите crypto-bigint до исправленной версии (0.7.6). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0387 или результат разбора записан. |
-| P3 | QSI-2026-58503 | Разберите RUSTSEC-2026-0190; при необходимости обновите anyhow до исправленной версии (1.0.103). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0190 или результат разбора записан. |
-| P3 | QSI-2026-58509 | Разберите RUSTSEC-2026-0190; при необходимости обновите anyhow до исправленной версии (1.0.103). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0190 или результат разбора записан. |
-| P3 | QSI-2026-58506 | Разберите RUSTSEC-2026-0620; при необходимости обновите curve25519-dalek до исправленной версии (5.1.0). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0620 или результат разбора записан. |
+| P1 | QSI-2026-61606 | Перенесите хранение ключей в менеджер секретов или HSM; добавьте сканирование секретов в CI и pre-commit; очистите историю. | устранение первопричины | Сканирование секретов обязательно в CI; ключей в истории нет. |
+| P1 | QSI-2026-61607 | Перенесите хранение ключей в менеджер секретов или HSM; добавьте сканирование секретов в CI и pre-commit; очистите историю. | устранение первопричины | Сканирование секретов обязательно в CI; ключей в истории нет. |
+| P3 | QSI-2026-61619 | Разберите RUSTSEC-2026-0387; при необходимости обновите crypto-bigint до исправленной версии (0.7.6). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0387 или результат разбора записан. |
+| P3 | QSI-2026-61617 | Разберите RUSTSEC-2026-0190; при необходимости обновите anyhow до исправленной версии (1.0.103). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0190 или результат разбора записан. |
+| P3 | QSI-2026-61623 | Разберите RUSTSEC-2026-0190; при необходимости обновите anyhow до исправленной версии (1.0.103). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0190 или результат разбора записан. |
+| P3 | QSI-2026-61620 | Разберите RUSTSEC-2026-0620; при необходимости обновите curve25519-dalek до исправленной версии (5.1.0). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0620 или результат разбора записан. |
 ### 90 дн.
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P3 | QSI-2026-58501 | Внесите использования ECDSA, Ed25519, Schnorr (BIP-340) в the wallet's transaction signing в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58460 | Внесите использования RSA в file:releases/pubkeys/JuliusWiedemann.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58461 | Внесите использования RSA в file:releases/pubkeys/JunghoonLee.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58462 | Внесите использования RSA в file:releases/pubkeys/My1.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58463 | Внесите использования RSA в file:releases/pubkeys/My1.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58464 | Внесите использования RSA в file:releases/pubkeys/TheCharlatan.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58465 | Внесите использования RSA в file:releases/pubkeys/beerosagos.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58466 | Внесите использования RSA в file:releases/pubkeys/benma.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58467 | Внесите использования RSA в file:releases/pubkeys/brianddk.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58468 | Внесите использования RSA в file:releases/pubkeys/cstenglein.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58469 | Внесите использования RSA в file:releases/pubkeys/frknakk.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58470 | Внесите использования RSA в file:releases/pubkeys/guggerf.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58471 | Внесите использования RSA в file:releases/pubkeys/jonathancross.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58472 | Внесите использования RSA в file:releases/pubkeys/jonathancross.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58473 | Внесите использования RSA в file:releases/pubkeys/nickez.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58474 | Внесите использования RSA в file:releases/pubkeys/offbyn.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58475 | Внесите использования Ed25519 в file:releases/pubkeys/psteiger.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58476 | Внесите использования RSA в file:releases/pubkeys/stadicus.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58477 | Внесите использования RSA в file:releases/pubkeys/strnbrg.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58478 | Внесите использования RSA в file:releases/pubkeys/sutterseba.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58479 | Внесите использования RSA в file:releases/pubkeys/tomasvrba.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58480 | Внесите использования RSA в file:releases/pubkeys/userofreddit44.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58481 | Внесите использования RSA в file:releases/pubkeys/x1ddos.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58482 | Внесите использования RSA в file:releases/pubkeys/x1ddos.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58483 | Внесите использования RSA в file:releases/pubkeys/x1ddos.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58484 | Внесите использования Ed25519 в file:releases/pubkeys/yaziza.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58485 | Внесите использования RSA в file:releases/pubkeys/yaziza.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58486 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58489 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58459 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58488 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58491 | Внесите использования Schnorr (BIP-340) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58492 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58487 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58490 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58493 | Внесите использования ECDSA в file:external/cryptoauthlib/app/pkcs11/README.md в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58496 | Внесите использования MQV в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58497 | Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58494 | Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58495 | Внесите использования Finite-field Diffie-Hellman в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58499 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P4 | QSI-2026-58501 | Запланируйте миграцию ECDSA, Ed25519, Schnorr (BIP-340) на ? (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ? или гибридной схемы. |
-| P4 | QSI-2026-58460 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58461 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58462 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58463 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58464 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58465 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58466 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58467 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58468 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58469 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58470 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58471 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58472 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58473 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58474 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58475 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58476 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58477 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58478 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58479 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58480 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58481 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58482 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58483 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58484 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58485 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58486 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58489 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58459 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58488 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58491 | Запланируйте миграцию Schnorr (BIP-340) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-58492 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58487 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58490 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58493 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58496 | Запланируйте миграцию MQV на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58497 | Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58494 | Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58495 | Запланируйте миграцию Finite-field Diffie-Hellman на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58499 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58500 | Используйте AEAD-режим (GCM) с уникальными nonce. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
-| P4 | QSI-2026-58538 | Обновите зависимости разработки и сборки из доказательства. | устранение первопричины | Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы. |
-| P4 | QSI-2026-58504 | Замените bare-metal поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | bare-metal заменён или решение зафиксировано. |
+| P3 | QSI-2026-61615 | Внесите использования ECDSA, Ed25519, Schnorr (BIP-340) в the wallet's transaction signing в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61559 | Внесите использования RSA в file:releases/pubkeys/JuliusWiedemann.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61560 | Внесите использования RSA в file:releases/pubkeys/JunghoonLee.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61561 | Внесите использования RSA в file:releases/pubkeys/My1.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61562 | Внесите использования RSA в file:releases/pubkeys/My1.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61563 | Внесите использования RSA в file:releases/pubkeys/TheCharlatan.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61564 | Внесите использования RSA в file:releases/pubkeys/beerosagos.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61565 | Внесите использования RSA в file:releases/pubkeys/benma.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61566 | Внесите использования RSA в file:releases/pubkeys/brianddk.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61567 | Внесите использования RSA в file:releases/pubkeys/cstenglein.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61568 | Внесите использования RSA в file:releases/pubkeys/frknakk.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61569 | Внесите использования RSA в file:releases/pubkeys/guggerf.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61570 | Внесите использования RSA в file:releases/pubkeys/jonathancross.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61571 | Внесите использования RSA в file:releases/pubkeys/jonathancross.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61572 | Внесите использования RSA в file:releases/pubkeys/nickez.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61573 | Внесите использования RSA в file:releases/pubkeys/offbyn.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61574 | Внесите использования Ed25519 в file:releases/pubkeys/psteiger.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61575 | Внесите использования RSA в file:releases/pubkeys/stadicus.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61576 | Внесите использования RSA в file:releases/pubkeys/strnbrg.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61577 | Внесите использования RSA в file:releases/pubkeys/sutterseba.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61578 | Внесите использования RSA в file:releases/pubkeys/tomasvrba.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61579 | Внесите использования RSA в file:releases/pubkeys/userofreddit44.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61580 | Внесите использования RSA в file:releases/pubkeys/x1ddos.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61581 | Внесите использования RSA в file:releases/pubkeys/x1ddos.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61582 | Внесите использования RSA в file:releases/pubkeys/x1ddos.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61583 | Внесите использования Ed25519 в file:releases/pubkeys/yaziza.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61584 | Внесите использования RSA в file:releases/pubkeys/yaziza.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61585 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61588 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61558 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61587 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61590 | Внесите использования Schnorr (BIP-340) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61591 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61586 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61589 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61592 | Внесите использования ECDSA в file:external/cryptoauthlib/app/pkcs11/README.md в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61596 | Внесите использования MQV в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61597 | Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61604 | Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61614 | Внесите использования Pedersen commitment в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61593 | Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61594 | Внесите использования RSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61595 | Внесите использования Finite-field Diffie-Hellman в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61599 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61602 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-61612 | Внесите использования RSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P4 | QSI-2026-61615 | Запланируйте миграцию ECDSA, Ed25519, Schnorr (BIP-340) на ? (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ? или гибридной схемы. |
+| P4 | QSI-2026-61559 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61560 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61561 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61562 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61563 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61564 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61565 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61566 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61567 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61568 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61569 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61570 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61571 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61572 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61573 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61574 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61575 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61576 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61577 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61578 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61579 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61580 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61581 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61582 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61583 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61584 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61585 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-61588 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
+| P4 | QSI-2026-61558 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-61587 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
+| P4 | QSI-2026-61590 | Запланируйте миграцию Schnorr (BIP-340) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
+| P4 | QSI-2026-61591 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-61586 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-61589 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-61592 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P4 | QSI-2026-61596 | Запланируйте миграцию MQV на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
+| P4 | QSI-2026-61597 | Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
+| P4 | QSI-2026-61604 | Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
+| P4 | QSI-2026-61614 | Запланируйте миграцию Pedersen commitment на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
+| P4 | QSI-2026-61593 | Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
+| P4 | QSI-2026-61594 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-61595 | Запланируйте миграцию Finite-field Diffie-Hellman на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
+| P4 | QSI-2026-61599 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
+| P4 | QSI-2026-61602 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-61612 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P4 | QSI-2026-61600 | Используйте AEAD-режим (GCM) с уникальными nonce. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-61601 | Используйте AEAD-режим (GCM) с уникальными nonce. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-61603 | Используйте AEAD-режим (GCM) с уникальными nonce. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-61605 | Используйте AEAD-режим (GCM) с уникальными nonce. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-61608 | Используйте AEAD-режим (GCM) с уникальными nonce. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-61609 | Используйте AEAD-режим (GCM) с уникальными nonce. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-61610 | Используйте AEAD-режим (GCM) с уникальными nonce. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-61611 | Используйте AEAD-режим (GCM) с уникальными nonce. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-61613 | Используйте AEAD-режим (GCM) с уникальными nonce. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-61598 | Используйте CSPRNG (secrets, crypto.getRandomValues, crypto/rand). | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-61652 | Обновите зависимости разработки и сборки из доказательства. | устранение первопричины | Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы. |
+| P4 | QSI-2026-61618 | Замените bare-metal поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | bare-metal заменён или решение зафиксировано. |
 
 ## 11. Использованные инструменты
 
 - blockchain 1.0.0
 - certificates 1.3.1
-- chain_map 1.2.0
+- chain_map 1.2.1
 - configs 1.3.0
 - crediting 1.5.2
-- dependencies 1.6.3
-- hndl 1.0.0
+- dependencies 1.6.4
+- ebics 1.0.0
+- hndl 1.1.1
 - inventory_document 1.1.0
 - jvm_crypto 1.0.0
 - key_storage 1.0.0
 - mpc 1.0.0
 - pq_diversity 1.1.0
 - solidity 1.11.0
-- source_code 1.17.0
+- source_code 1.19.0
 - tls_code 1.1.0
 - tls_live 1.1.0
 - ton_contracts 1.0.0
 - validator_keys 1.2.0
 - wallet_login 1.0.0
-- qsi-engine 1.39.0
+- zk_params 1.0.0
+- qsi-engine 1.44.3
 - OSV.dev API v1
 
 ## 12. Источники и нормативные документы
@@ -3907,133 +4916,149 @@ _CNSA 2.0 обязателен для систем национальной бе
 1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
 2. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
 3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-4. BIP-360 — Pay-to-Merkle-Root (P2MR) — Bitcoin Improvement Proposals. <https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki> (Draft)
-5. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-6. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
-7. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
-8. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-9. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
-10. CWE-338 — Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) — MITRE. <https://cwe.mitre.org/data/definitions/338.html> (weakness catalogue entry: the consequence is predictable values where unpredictability was assumed, which is what makes a token or key guessable)
-11. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-12. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-13. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-14. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
-15. EIP-8051 — Precompile for ML-DSA signature verification — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8051> (Draft (created 2025-10-15))
-16. EIP-8052 — Precompile for Falcon support — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8052> (Draft (created 2025-10-17))
-17. EIP-8355 — Precompiles for ML-DSA Verification (levels II, III and V) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8355> (Draft (created 2026-07-30))
-18. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
-19. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-20. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-21. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-22. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-23. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
-24. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-25. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-26. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-27. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-28. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
-29. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
-30. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
-31. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-32. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-33. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
-34. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-35. NIST SP 800-131A Rev. 2 — Transitioning the Use of Cryptographic Algorithms and Key Lengths — NIST. <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> (final (2019))
-36. NIST SP 800-90A Rev. 1 — Recommendation for Random Number Generation Using Deterministic Random Bit Generators — NIST. <https://csrc.nist.gov/pubs/sp/800/90/a/r1/final> (final (June 2015; supersedes SP 800-90A of 2012): which constructions count as a cryptographically secure generator, and why a general-purpose PRNG does not)
-37. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-38. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
-39. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
-40. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
-41. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
-42. OSV advisory GHSA-248v-346w-9cwc — OSV.dev. <https://osv.dev/vulnerability/GHSA-248v-346w-9cwc> (modified 2026-09-10T03:50:15.994602411Z)
-43. OSV advisory GHSA-2xpw-w6gg-jr37 — OSV.dev. <https://osv.dev/vulnerability/GHSA-2xpw-w6gg-jr37> (modified 2026-09-25T17:15:05.968189421Z)
-44. OSV advisory GHSA-3288-p39f-rqpv — OSV.dev. <https://osv.dev/vulnerability/GHSA-3288-p39f-rqpv> (modified 2026-09-10T03:50:59.332505686Z)
-45. OSV advisory GHSA-34jh-p97f-mpxf — OSV.dev. <https://osv.dev/vulnerability/GHSA-34jh-p97f-mpxf> (modified 2026-09-10T03:50:14.811193644Z)
-46. OSV advisory GHSA-38jv-5279-wg99 — OSV.dev. <https://osv.dev/vulnerability/GHSA-38jv-5279-wg99> (modified 2026-09-10T03:50:32.562010895Z)
-47. OSV advisory GHSA-434x-w66g-qw3r — OSV.dev. <https://osv.dev/vulnerability/GHSA-434x-w66g-qw3r> (modified 2026-09-10T03:50:33.995841351Z)
-48. OSV advisory GHSA-5239-wwwm-4pmq — OSV.dev. <https://osv.dev/vulnerability/GHSA-5239-wwwm-4pmq> (modified 2026-09-10T03:50:59.780634752Z)
-49. OSV advisory GHSA-65pc-fj4g-8rjx — OSV.dev. <https://osv.dev/vulnerability/GHSA-65pc-fj4g-8rjx> (modified 2026-09-10T03:50:45.700124422Z)
-50. OSV advisory GHSA-6q48-6c7w-9gw2 — OSV.dev. <https://osv.dev/vulnerability/GHSA-6q48-6c7w-9gw2> (modified 2026-12-03T18:11:06.678427820Z)
-51. OSV advisory GHSA-8988-9cw3-xx77 — OSV.dev. <https://osv.dev/vulnerability/GHSA-8988-9cw3-xx77> (modified 2026-10-01T17:55:53.793608550Z)
-52. OSV advisory GHSA-9hjg-9r4m-mvj7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-9hjg-9r4m-mvj7> (modified 2026-10-19T20:00:04.716114530Z)
-53. OSV advisory GHSA-9wx4-h78v-vm56 — OSV.dev. <https://osv.dev/vulnerability/GHSA-9wx4-h78v-vm56> (modified 2026-09-10T03:50:13.740879755Z)
-54. OSV advisory GHSA-cpwx-vrp4-4pq7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-cpwx-vrp4-4pq7> (modified 2026-11-18T00:45:13.756181700Z)
-55. OSV advisory GHSA-g4mx-q9vg-27p4 — OSV.dev. <https://osv.dev/vulnerability/GHSA-g4mx-q9vg-27p4> (modified 2026-09-10T03:50:03.706889410Z)
-56. OSV advisory GHSA-gc5v-m9x4-r6x2 — OSV.dev. <https://osv.dev/vulnerability/GHSA-gc5v-m9x4-r6x2> (modified 2026-09-10T03:50:39.207922076Z)
-57. OSV advisory GHSA-gm62-xv2j-4w53 — OSV.dev. <https://osv.dev/vulnerability/GHSA-gm62-xv2j-4w53> (modified 2026-09-10T03:50:58.741847479Z)
-58. OSV advisory GHSA-gmj6-6f8f-6699 — OSV.dev. <https://osv.dev/vulnerability/GHSA-gmj6-6f8f-6699> (modified 2026-09-10T03:50:56.152882717Z)
-59. OSV advisory GHSA-h5c8-rqwp-cp95 — OSV.dev. <https://osv.dev/vulnerability/GHSA-h5c8-rqwp-cp95> (modified 2026-09-10T03:50:00.236017440Z)
-60. OSV advisory GHSA-h75v-3vvj-5mfj — OSV.dev. <https://osv.dev/vulnerability/GHSA-h75v-3vvj-5mfj> (modified 2026-09-10T03:50:13.786450101Z)
-61. OSV advisory GHSA-j8r2-6x86-q33q — OSV.dev. <https://osv.dev/vulnerability/GHSA-j8r2-6x86-q33q> (modified 2026-09-10T03:50:01.756149727Z)
-62. OSV advisory GHSA-jfmj-5v4g-7637 — OSV.dev. <https://osv.dev/vulnerability/GHSA-jfmj-5v4g-7637> (modified 2026-09-10T03:49:18.747455573Z)
-63. OSV advisory GHSA-jjg7-2v4v-x38h — OSV.dev. <https://osv.dev/vulnerability/GHSA-jjg7-2v4v-x38h> (modified 2026-09-10T03:50:12.774088619Z)
-64. OSV advisory GHSA-mrwq-x4v8-fh7p — OSV.dev. <https://osv.dev/vulnerability/GHSA-mrwq-x4v8-fh7p> (modified 2024-10-24T22:27:47.389299Z)
-65. OSV advisory GHSA-pq67-6m6q-mj2v — OSV.dev. <https://osv.dev/vulnerability/GHSA-pq67-6m6q-mj2v> (modified 2026-09-10T03:50:25.299291456Z)
-66. OSV advisory GHSA-q2x7-8rv6-6q7h — OSV.dev. <https://osv.dev/vulnerability/GHSA-q2x7-8rv6-6q7h> (modified 2026-09-10T03:50:21.662855250Z)
-67. OSV advisory GHSA-qccp-gfcp-xxvc — OSV.dev. <https://osv.dev/vulnerability/GHSA-qccp-gfcp-xxvc> (modified 2026-09-10T03:50:47.272765640Z)
-68. OSV advisory GHSA-r6v5-fh4h-64xc — OSV.dev. <https://osv.dev/vulnerability/GHSA-r6v5-fh4h-64xc> (modified 2026-09-10T03:50:35.583241382Z)
-69. OSV advisory GHSA-v845-jxx5-vc9f — OSV.dev. <https://osv.dev/vulnerability/GHSA-v845-jxx5-vc9f> (modified 2026-09-10T03:49:24.753610811Z)
-70. OSV advisory GHSA-vxq7-64xx-v4gw — OSV.dev. <https://osv.dev/vulnerability/GHSA-vxq7-64xx-v4gw> (modified 2026-10-01T17:55:57.514829071Z)
-71. OSV advisory GHSA-xqr8-7jwr-rhp7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xqr8-7jwr-rhp7> (modified 2026-09-10T03:50:08.653753752Z)
-72. OSV advisory RUSTSEC-2026-0110 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0110> (modified 2026-04-24T09:45:08.136572Z)
-73. OSV advisory RUSTSEC-2026-0190 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0190> (modified 2026-06-29T14:15:03.650725453Z)
-74. OSV advisory RUSTSEC-2026-0387 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0387> (modified 2026-12-04T13:45:02.302441111Z)
-75. OSV advisory RUSTSEC-2026-0620 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0620> (modified 2026-11-29T16:45:02.223195995Z)
-76. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
-77. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-78. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-79. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+4. BIP SHRINCS — a hash-based semi-stateful signature scheme (bitcoin/bips pull request 2407) — Bitcoin Improvement Proposals. <https://github.com/bitcoin/bips/pull/2407> (submitted on 10 December 2026; an open pull request, not yet a numbered BIP)
+5. BIP-360 — Pay-to-Merkle-Root (P2MR) — Bitcoin Improvement Proposals. <https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki> (Draft)
+6. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+7. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
+8. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
+9. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+10. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+11. CWE-338 — Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) — MITRE. <https://cwe.mitre.org/data/definitions/338.html> (weakness catalogue entry: the consequence is predictable values where unpredictability was assumed, which is what makes a token or key guessable)
+12. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+13. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+14. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+15. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
+16. EIP-8051 — Precompile for ML-DSA signature verification — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8051> (Draft (created 2025-10-15; revised on 10 December 2026 to ML-DSA-65 and ML-DSA-87 only))
+17. EIP-8052 — Precompile for Falcon support — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8052> (Draft (created 2025-10-17))
+18. EIP-8081 — Hardfork Meta - Hegotá — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8081> (Draft; no activation epoch set for Sepolia, Hoodi or mainnet (read 2026-12-11))
+19. EIP-8141 — Frame Transaction (protocol verifiers for secp256k1, P-256 and the hash-based leanSPHINCS signature) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8141> (Draft; Scheduled for Inclusion in the Hegotá upgrade since 27 August 2026 (EIP-8081))
+20. EIP-8355 — Precompiles for ML-DSA Verification (levels II, III and V) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8355> (Draft (created 2026-07-30); declined for inclusion in the Hegotá upgrade (EIP-8081))
+21. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+22. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+23. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+24. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+25. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+26. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
+27. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+28. Joint statement on post-quantum signature prioritization (3 December 2026): nine Bitcoin protocol developers intend to draft a post-quantum signature scheme, its integration into Bitcoin Script and at least one new output type by the end of January 2027 — Delving Bitcoin. <https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166> (statement of intent; no specification or activation plan yet)
+29. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+30. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+31. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+32. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
+33. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+34. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
+35. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+36. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+37. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+38. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+39. NIST SP 800-131A Rev. 2 — Transitioning the Use of Cryptographic Algorithms and Key Lengths — NIST. <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> (final (2019))
+40. NIST SP 800-90A Rev. 1 — Recommendation for Random Number Generation Using Deterministic Random Bit Generators — NIST. <https://csrc.nist.gov/pubs/sp/800/90/a/r1/final> (final (June 2015; supersedes SP 800-90A of 2012): which constructions count as a cryptographically secure generator, and why a general-purpose PRNG does not)
+41. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+42. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+43. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+44. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+45. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+46. OSV advisory GHSA-248v-346w-9cwc — OSV.dev. <https://osv.dev/vulnerability/GHSA-248v-346w-9cwc> (modified 2026-09-10T03:50:15.994602411Z)
+47. OSV advisory GHSA-2xpw-w6gg-jr37 — OSV.dev. <https://osv.dev/vulnerability/GHSA-2xpw-w6gg-jr37> (modified 2026-09-25T17:15:05.968189421Z)
+48. OSV advisory GHSA-3288-p39f-rqpv — OSV.dev. <https://osv.dev/vulnerability/GHSA-3288-p39f-rqpv> (modified 2026-09-10T03:50:59.332505686Z)
+49. OSV advisory GHSA-34jh-p97f-mpxf — OSV.dev. <https://osv.dev/vulnerability/GHSA-34jh-p97f-mpxf> (modified 2026-09-10T03:50:14.811193644Z)
+50. OSV advisory GHSA-38jv-5279-wg99 — OSV.dev. <https://osv.dev/vulnerability/GHSA-38jv-5279-wg99> (modified 2026-09-10T03:50:32.562010895Z)
+51. OSV advisory GHSA-434x-w66g-qw3r — OSV.dev. <https://osv.dev/vulnerability/GHSA-434x-w66g-qw3r> (modified 2026-09-10T03:50:33.995841351Z)
+52. OSV advisory GHSA-5239-wwwm-4pmq — OSV.dev. <https://osv.dev/vulnerability/GHSA-5239-wwwm-4pmq> (modified 2026-09-10T03:50:59.780634752Z)
+53. OSV advisory GHSA-65pc-fj4g-8rjx — OSV.dev. <https://osv.dev/vulnerability/GHSA-65pc-fj4g-8rjx> (modified 2026-09-10T03:50:45.700124422Z)
+54. OSV advisory GHSA-6q48-6c7w-9gw2 — OSV.dev. <https://osv.dev/vulnerability/GHSA-6q48-6c7w-9gw2> (modified 2026-12-03T18:11:06.678427820Z)
+55. OSV advisory GHSA-8988-9cw3-xx77 — OSV.dev. <https://osv.dev/vulnerability/GHSA-8988-9cw3-xx77> (modified 2026-10-01T17:55:53.793608550Z)
+56. OSV advisory GHSA-9hjg-9r4m-mvj7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-9hjg-9r4m-mvj7> (modified 2026-10-19T20:00:04.716114530Z)
+57. OSV advisory GHSA-9wx4-h78v-vm56 — OSV.dev. <https://osv.dev/vulnerability/GHSA-9wx4-h78v-vm56> (modified 2026-09-10T03:50:13.740879755Z)
+58. OSV advisory GHSA-cpwx-vrp4-4pq7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-cpwx-vrp4-4pq7> (modified 2026-11-18T00:45:13.756181700Z)
+59. OSV advisory GHSA-g4mx-q9vg-27p4 — OSV.dev. <https://osv.dev/vulnerability/GHSA-g4mx-q9vg-27p4> (modified 2026-09-10T03:50:03.706889410Z)
+60. OSV advisory GHSA-gc5v-m9x4-r6x2 — OSV.dev. <https://osv.dev/vulnerability/GHSA-gc5v-m9x4-r6x2> (modified 2026-09-10T03:50:39.207922076Z)
+61. OSV advisory GHSA-gm62-xv2j-4w53 — OSV.dev. <https://osv.dev/vulnerability/GHSA-gm62-xv2j-4w53> (modified 2026-09-10T03:50:58.741847479Z)
+62. OSV advisory GHSA-gmj6-6f8f-6699 — OSV.dev. <https://osv.dev/vulnerability/GHSA-gmj6-6f8f-6699> (modified 2026-09-10T03:50:56.152882717Z)
+63. OSV advisory GHSA-h5c8-rqwp-cp95 — OSV.dev. <https://osv.dev/vulnerability/GHSA-h5c8-rqwp-cp95> (modified 2026-09-10T03:50:00.236017440Z)
+64. OSV advisory GHSA-h75v-3vvj-5mfj — OSV.dev. <https://osv.dev/vulnerability/GHSA-h75v-3vvj-5mfj> (modified 2026-09-10T03:50:13.786450101Z)
+65. OSV advisory GHSA-j8r2-6x86-q33q — OSV.dev. <https://osv.dev/vulnerability/GHSA-j8r2-6x86-q33q> (modified 2026-09-10T03:50:01.756149727Z)
+66. OSV advisory GHSA-jfmj-5v4g-7637 — OSV.dev. <https://osv.dev/vulnerability/GHSA-jfmj-5v4g-7637> (modified 2026-09-10T03:49:18.747455573Z)
+67. OSV advisory GHSA-jjg7-2v4v-x38h — OSV.dev. <https://osv.dev/vulnerability/GHSA-jjg7-2v4v-x38h> (modified 2026-09-10T03:50:12.774088619Z)
+68. OSV advisory GHSA-mrwq-x4v8-fh7p — OSV.dev. <https://osv.dev/vulnerability/GHSA-mrwq-x4v8-fh7p> (modified 2024-10-24T22:27:47.389299Z)
+69. OSV advisory GHSA-pq67-6m6q-mj2v — OSV.dev. <https://osv.dev/vulnerability/GHSA-pq67-6m6q-mj2v> (modified 2026-09-10T03:50:25.299291456Z)
+70. OSV advisory GHSA-q2x7-8rv6-6q7h — OSV.dev. <https://osv.dev/vulnerability/GHSA-q2x7-8rv6-6q7h> (modified 2026-09-10T03:50:21.662855250Z)
+71. OSV advisory GHSA-qccp-gfcp-xxvc — OSV.dev. <https://osv.dev/vulnerability/GHSA-qccp-gfcp-xxvc> (modified 2026-09-10T03:50:47.272765640Z)
+72. OSV advisory GHSA-r6v5-fh4h-64xc — OSV.dev. <https://osv.dev/vulnerability/GHSA-r6v5-fh4h-64xc> (modified 2026-09-10T03:50:35.583241382Z)
+73. OSV advisory GHSA-v845-jxx5-vc9f — OSV.dev. <https://osv.dev/vulnerability/GHSA-v845-jxx5-vc9f> (modified 2026-09-10T03:49:24.753610811Z)
+74. OSV advisory GHSA-vxq7-64xx-v4gw — OSV.dev. <https://osv.dev/vulnerability/GHSA-vxq7-64xx-v4gw> (modified 2026-10-01T17:55:57.514829071Z)
+75. OSV advisory GHSA-xqr8-7jwr-rhp7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xqr8-7jwr-rhp7> (modified 2026-09-10T03:50:08.653753752Z)
+76. OSV advisory RUSTSEC-2026-0110 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0110> (modified 2026-04-24T09:45:08.136572Z)
+77. OSV advisory RUSTSEC-2026-0190 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0190> (modified 2026-06-29T14:15:03.650725453Z)
+78. OSV advisory RUSTSEC-2026-0387 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0387> (modified 2026-12-04T13:45:02.302441111Z)
+79. OSV advisory RUSTSEC-2026-0620 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0620> (modified 2026-11-29T16:45:02.223195995Z)
+80. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
+81. OWASP Application Security Verification Standard — OWASP. <https://owasp.org/www-project-application-security-verification-standard/> (living standard — check the project page for the current version)
+82. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+83. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+84. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Приложения: Криптографическая инвентаризация
 
-По происхождению: манифесты зависимостей 10 (0 уязвимы для алгоритма Шора) · ключи и сертификаты 44 (44 уязвимы для алгоритма Шора) · собственный код 93 (49 уязвимы для алгоритма Шора) · сторонний код в дереве 63 (28 уязвимы для алгоритма Шора).
+По происхождению: манифесты зависимостей 10 (0 уязвимы для алгоритма Шора) · ключи и сертификаты 44 (44 уязвимы для алгоритма Шора) · собственный код 93 (49 уязвимы для алгоритма Шора) · сторонний код в дереве 220 (128 уязвимы для алгоритма Шора).
 
 | Алгоритм | Параметр | Библиотека | Квантовый статус | Классический статус | Количество | Мест | Примеры |
 |---|---|---|---|---|---|---|---|
-| Blowfish |  |  | слаб классически | устаревающий | 1 | 1 | external/optiga-trust-m/external/mbedtls/include/mbedtls/blowfish.h |
-| RC4 |  |  | слаб классически | взломан | 1 | 1 | external/optiga-trust-m/external/mbedtls/include/mbedtls/arc4.h |
-| RIPEMD-160 | RIPEMD-160 |  | слаб классически | устаревающий | 1 | 1 | src/rust/bitbox02-rust/src/hww/api/bitcoin/policies.rs:51 |
-| SHA-1 | SHA-1 |  | слаб классически | устаревший | 5 | 5 | external/cryptoauthlib/lib/crypto/atca_crypto_sw_sha1.c; external/cryptoauthlib/lib/crypto/atca_crypto_sw_sha1.h; external/cryptoauthlib/lib/crypto/hashes/sha1_routines.c |
-| CMAC |  |  | сниженный запас (Гровер), одобрен | допустимо | 3 | 3 | external/cryptoauthlib/lib/crypto/atca_crypto_hw_aes_cmac.c; external/cryptoauthlib/lib/openssl/atca_openssl_interface.c:442; external/optiga-trust-m/external/mbedtls/include/mbedtls/cmac.h |
-| Camellia |  |  | сниженный запас (Гровер), одобрен | допустимо | 1 | 1 | external/optiga-trust-m/external/mbedtls/include/mbedtls/camellia.h |
-| ChaCha20-Poly1305 |  |  | сниженный запас (Гровер), одобрен | допустимо | 1 | 1 | external/optiga-trust-m/external/mbedtls/include/mbedtls/chacha20.h |
-| ChaCha20-Poly1305 | ChaCha20-Poly1305 |  | сниженный запас (Гровер), одобрен | допустимо | 3 | 3 | py/send_message.py:1778; src/rust/bitbox-noise/src/noise_xx.rs:9; src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs:549 |
-| HKDF |  |  | сниженный запас (Гровер), одобрен | допустимо | 1 | 1 | src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs:12 |
-| HMAC |  |  | сниженный запас (Гровер), одобрен | допустимо | 11 | 11 | external/cryptoauthlib/lib/calib/calib_hmac.c; external/cryptoauthlib/lib/openssl/atca_openssl_interface.c:512; external/cryptoauthlib/python/cryptoauthlib/atjwt.py:95 |
+| Blowfish |  |  | слаб классически | устаревающий | 2 | 2 | external/optiga-trust-m/external/mbedtls/include/mbedtls/blowfish.h; external/optiga-trust-m/external/mbedtls/library/blowfish.c |
+| DES | DES |  | слаб классически | взломан | 2 | 2 | external/optiga-trust-m/external/mbedtls/include/mbedtls/des.h; external/optiga-trust-m/external/mbedtls/library/des.c |
+| MD4 |  |  | слаб классически | взломан | 2 | 2 | external/optiga-trust-m/external/mbedtls/include/mbedtls/md4.h; external/optiga-trust-m/external/mbedtls/library/md4.c |
+| MD5 |  |  | слаб классически | взломан | 2 | 2 | external/optiga-trust-m/external/mbedtls/include/mbedtls/md5.h; external/optiga-trust-m/external/mbedtls/library/md5.c:112 |
+| RC2 |  |  | слаб классически | устаревающий | 1 | 1 | external/optiga-trust-m/external/mbedtls/include/mbedtls/oid.h:322 |
+| RC4 |  |  | слаб классически | взломан | 2 | 2 | external/optiga-trust-m/external/mbedtls/include/mbedtls/arc4.h; external/optiga-trust-m/external/mbedtls/library/arc4.c |
+| RIPEMD-160 | RIPEMD-160 |  | слаб классически | устаревающий | 3 | 3 | external/optiga-trust-m/external/mbedtls/include/mbedtls/ripemd160.h; external/optiga-trust-m/external/mbedtls/library/ripemd160.c; src/rust/bitbox02-rust/src/hww/api/bitcoin/policies.rs:51 |
+| SHA-1 | SHA-1 |  | слаб классически | устаревший | 7 | 7 | external/cryptoauthlib/lib/crypto/atca_crypto_sw_sha1.c; external/cryptoauthlib/lib/crypto/atca_crypto_sw_sha1.h; external/cryptoauthlib/lib/crypto/hashes/sha1_routines.c |
+| AES-192 | AES-192 |  | сниженный запас (Гровер), одобрен | допустимо | 1 | 1 | external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c:254 |
+| AES-256 | AES-256 |  | сниженный запас (Гровер), одобрен | допустимо | 2 | 2 | external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c:265; external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c:557 |
+| CMAC |  |  | сниженный запас (Гровер), одобрен | допустимо | 4 | 4 | external/cryptoauthlib/lib/crypto/atca_crypto_hw_aes_cmac.c; external/cryptoauthlib/lib/openssl/atca_openssl_interface.c:442; external/optiga-trust-m/external/mbedtls/include/mbedtls/cmac.h |
+| Camellia |  |  | сниженный запас (Гровер), одобрен | допустимо | 2 | 2 | external/optiga-trust-m/external/mbedtls/include/mbedtls/camellia.h; external/optiga-trust-m/external/mbedtls/library/camellia.c |
+| ChaCha20-Poly1305 |  |  | сниженный запас (Гровер), одобрен | допустимо | 2 | 2 | external/optiga-trust-m/external/mbedtls/include/mbedtls/chacha20.h; external/optiga-trust-m/external/mbedtls/library/chacha20.c |
+| ChaCha20-Poly1305 | ChaCha20-Poly1305 |  | сниженный запас (Гровер), одобрен | допустимо | 4 | 4 | external/optiga-trust-m/external/mbedtls/scripts/mbedtls_dev/crypto_knowledge.py:222; py/send_message.py:1778; src/rust/bitbox-noise/src/noise_xx.rs:9 |
+| HKDF |  |  | сниженный запас (Гровер), одобрен | допустимо | 4 | 4 | external/optiga-trust-m/external/mbedtls/include/mbedtls/hkdf.h; external/optiga-trust-m/external/mbedtls/library/hkdf.c; external/optiga-trust-m/external/mbedtls/scripts/mbedtls_dev/crypto_knowledge.py:342 |
+| HMAC |  |  | сниженный запас (Гровер), одобрен | допустимо | 20 | 20 | external/cryptoauthlib/lib/calib/calib_hmac.c; external/cryptoauthlib/lib/openssl/atca_openssl_interface.c:512; external/cryptoauthlib/python/cryptoauthlib/atjwt.py:95 |
 | HMAC | HMAC-SHA-256 |  | сниженный запас (Гровер), одобрен | допустимо | 1 | 1 | src/rust/bitbox02/src/securechip/imp_fake.rs:16 |
-| SHA-2 | SHA-512 |  | сниженный запас (Гровер), одобрен | допустимо | 1 | 1 | src/rust/bitbox02-rust/src/keystore/ed25519.rs:85 |
-| AES-128 | AES-128 |  | Гровер: допустимо по NIST, ниже рекомендаций ECCG/ANSSI | допустимо | 4 | 4 | external/cryptoauthlib/lib/mbedtls/atca_mbedtls_wrap.c:100; external/cryptoauthlib/lib/openssl/atca_openssl_interface.c:83; external/optiga-trust-m/external/mbedtls/configs/config-suite-b.h:90 |
+| PBKDF2 |  |  | сниженный запас (Гровер), одобрен | допустимо | 2 | 2 | external/optiga-trust-m/external/mbedtls/include/mbedtls/pkcs5.h:145; external/optiga-trust-m/external/mbedtls/library/pkcs5.c:227 |
+| Poly1305 |  |  | сниженный запас (Гровер), одобрен | допустимо | 2 | 2 | external/optiga-trust-m/external/mbedtls/include/mbedtls/poly1305.h; external/optiga-trust-m/external/mbedtls/library/poly1305.c |
+| SHA-2 | SHA-512 |  | сниженный запас (Гровер), одобрен | допустимо | 3 | 3 | external/optiga-trust-m/external/mbedtls/include/mbedtls/sha512.h; external/optiga-trust-m/external/mbedtls/library/sha512.c:134; src/rust/bitbox02-rust/src/keystore/ed25519.rs:85 |
+| AES-128 | AES-128 |  | Гровер: допустимо по NIST, ниже рекомендаций ECCG/ANSSI | допустимо | 11 | 11 | external/cryptoauthlib/lib/mbedtls/atca_mbedtls_wrap.c:100; external/cryptoauthlib/lib/openssl/atca_openssl_interface.c:83; external/optiga-trust-m/external/mbedtls/configs/config-suite-b.h:90 |
 | Keccak-256 | Keccak-256 |  | Гровер: допустимо по NIST, ниже рекомендаций ECCG/ANSSI | допустимо | 4 | 4 | src/rust/bitbox02-rust/src/hww/api/ethereum/address.rs:17; src/rust/bitbox02-rust/src/hww/api/ethereum/sighash.rs:3; src/rust/bitbox02-rust/src/hww/api/ethereum/sign_typed_msg.rs:274 |
-| SHA-2 |  |  | Гровер: допустимо по NIST, ниже рекомендаций ECCG/ANSSI | допустимо | 4 | 4 | external/cryptoauthlib/lib/crypto/atca_crypto_sw_sha2.c; external/cryptoauthlib/lib/crypto/atca_crypto_sw_sha2.h; external/cryptoauthlib/lib/crypto/hashes/sha2_routines.h |
-| SHA-2 | SHA-256 |  | Гровер: допустимо по NIST, ниже рекомендаций ECCG/ANSSI | допустимо | 26 | 26 | external/cryptoauthlib/lib/crypto/hashes/sha2_routines.c:52; py/bitbox02/bitbox02/bitbox02/bootloader.py:268; py/bitbox02/bitbox02/bitbox02/secp256k1.py:18 |
+| SHA-2 |  |  | Гровер: допустимо по NIST, ниже рекомендаций ECCG/ANSSI | допустимо | 5 | 5 | external/cryptoauthlib/lib/crypto/atca_crypto_sw_sha2.c; external/cryptoauthlib/lib/crypto/atca_crypto_sw_sha2.h; external/cryptoauthlib/lib/crypto/hashes/sha2_routines.h |
+| SHA-2 | SHA-256 |  | Гровер: допустимо по NIST, ниже рекомендаций ECCG/ANSSI | допустимо | 30 | 30 | external/cryptoauthlib/lib/crypto/hashes/sha2_routines.c:52; external/optiga-trust-m/external/mbedtls/include/mbedtls/sha256.h; external/optiga-trust-m/external/mbedtls/library/sha256.c:105 |
 | CBC mode |  |  | н/п | допустимо | 1 | 1 | external/cryptoauthlib/lib/crypto/atca_crypto_hw_aes_cbc.c |
-| CCM mode |  |  | н/п | допустимо | 4 | 4 | external/cryptoauthlib/lib/crypto/atca_crypto_hw_aes_ccm.c; external/optiga-trust-m/external/mbedtls/configs/config-ccm-psk-dtls1_2.h; external/optiga-trust-m/external/mbedtls/configs/config-ccm-psk-tls1_2.h |
-| CTR mode |  |  | н/п | допустимо | 2 | 2 | external/cryptoauthlib/lib/crypto/atca_crypto_hw_aes_ctr.c; external/optiga-trust-m/external/mbedtls/include/mbedtls/ctr_drbg.h |
+| CCM mode |  |  | н/п | допустимо | 5 | 5 | external/cryptoauthlib/lib/crypto/atca_crypto_hw_aes_ccm.c; external/optiga-trust-m/external/mbedtls/configs/config-ccm-psk-dtls1_2.h; external/optiga-trust-m/external/mbedtls/configs/config-ccm-psk-tls1_2.h |
+| CTR mode |  |  | н/п | допустимо | 4 | 4 | external/cryptoauthlib/lib/crypto/atca_crypto_hw_aes_ctr.c; external/optiga-trust-m/external/mbedtls/include/mbedtls/ctr_drbg.h; external/optiga-trust-m/external/mbedtls/library/ctr_drbg.c |
 | Crypto library | 0.13.2 | p256 (RustCrypto elliptic curves) | н/п | допустимо | 2 | 2 | src/rust/Cargo.lock; src/rust/util/Cargo.toml |
-| Crypto library | 0.16.9 | ecdsa (python-ecdsa) | н/п | допустимо | 1 | 1 | src/rust/Cargo.lock |
+| Crypto library | 0.16.9 | ecdsa (RustCrypto ecdsa) | н/п | допустимо | 1 | 1 | src/rust/Cargo.lock |
 | Crypto library | 0.29.0 | secp256k1 (secp256k1 bindings) | н/п | допустимо | 1 | 1 | src/rust/Cargo.lock |
 | Crypto library | 2.0.0 | x25519-dalek (ed25519-dalek) | н/п | допустимо | 3 | 3 | src/rust/Cargo.lock; src/rust/bitbox-noise/Cargo.toml; src/rust/bitbox02-rust/Cargo.toml |
 | Crypto library | 2.1.1 | ed25519-dalek (ed25519-dalek) | н/п | допустимо | 2 | 2 | src/rust/Cargo.lock; src/rust/bitbox02-rust/Cargo.toml |
 | Crypto library | 4.1.3 | curve25519-dalek (ed25519-dalek) | н/п | допустимо | 1 | 1 | src/rust/Cargo.lock |
-| GCM mode |  |  | н/п | допустимо | 2 | 2 | external/cryptoauthlib/lib/calib/calib_aes_gcm.c; external/cryptoauthlib/lib/calib/calib_aes_gcm.h |
+| GCM mode |  |  | н/п | допустимо | 4 | 4 | external/cryptoauthlib/lib/calib/calib_aes_gcm.c; external/cryptoauthlib/lib/calib/calib_aes_gcm.h; external/optiga-trust-m/external/mbedtls/include/mbedtls/gcm.h |
 | TLS 1.1 |  |  | н/п | устаревший | 1 | 1 | external/optiga-trust-m/external/mbedtls/configs/config-mini-tls1_1.h |
 | TLS 1.2 |  |  | н/п | допустимо | 1 | 1 | external/optiga-trust-m/external/mbedtls/configs/config-ccm-psk-tls1_2.h |
-| ECDH |  |  | уязвим (Шор) | допустимо | 7 | 7 | external/cryptoauthlib/lib/calib/calib_command.h:181; external/cryptoauthlib/lib/calib/calib_ecdh.c:159; external/cryptoauthlib/lib/mbedtls/atca_mbedtls_ecdh.c |
+| TLS 1.3 |  |  | н/п | допустимо | 2 | 2 | external/optiga-trust-m/external/mbedtls/library/ssl_tls13_keys.c; external/optiga-trust-m/external/mbedtls/library/ssl_tls13_keys.h |
+| ECDH |  |  | уязвим (Шор) | допустимо | 23 | 23 | external/cryptoauthlib/lib/calib/calib_command.h:181; external/cryptoauthlib/lib/calib/calib_ecdh.c:159; external/cryptoauthlib/lib/mbedtls/atca_mbedtls_ecdh.c |
 | ECDSA | secp256r1 |  | уязвим (Шор) | допустимо | 1 | 1 | external/cryptoauthlib/app/pkcs11/README.md (line 280) |
-| ECDSA |  |  | уязвим (Шор) | допустимо | 14 | 14 | external/cryptoauthlib/lib/crypto/atca_crypto_sw_ecdsa.c; external/cryptoauthlib/lib/crypto/atca_crypto_sw_ecdsa.h; external/cryptoauthlib/lib/mbedtls/atca_mbedtls_ecdsa.c:51 |
-| ECDSA | secp256k1 |  | уязвим (Шор) | допустимо | 23 | 23 | messages/btc.proto:4; messages/eth.proto:4; py/bitbox02/bitbox02/bitbox02/bitbox02.py:21 |
-| ECDSA | P-256 |  | уязвим (Шор) | допустимо | 1 | 1 | src/rust/util/src/p256.rs:28 |
+| ECDSA |  |  | уязвим (Шор) | допустимо | 37 | 37 | external/cryptoauthlib/lib/crypto/atca_crypto_sw_ecdsa.c; external/cryptoauthlib/lib/crypto/atca_crypto_sw_ecdsa.h; external/cryptoauthlib/lib/mbedtls/atca_mbedtls_ecdsa.c:51 |
+| ECDSA | P-256 |  | уязвим (Шор) | допустимо | 4 | 4 | external/optiga-trust-m/external/mbedtls/library/ecp.c:510; external/optiga-trust-m/external/mbedtls/library/ecp_curves.c:764; external/optiga-trust-m/external/mbedtls/library/oid.c:507 |
+| ECDSA | secp256k1 |  | уязвим (Шор) | допустимо | 55 | 55 | external/optiga-trust-m/external/mbedtls/library/ecp.c:513; external/optiga-trust-m/external/mbedtls/library/ecp_curves.c:794; external/optiga-trust-m/external/mbedtls/library/oid.c:537 |
 | Ed25519 | BIP32-Ed25519 |  | уязвим (Шор) | допустимо | 2 | 2 | messages/cardano.proto:4; src/rust/bitbox02-rust/src/hww/api/cardano/address.rs:1 |
 | Ed25519 | Ed25519 |  | уязвим (Шор) | допустимо | 10 | 10 | releases/pubkeys/psteiger.asc (line 1); releases/pubkeys/yaziza.asc (line 1); src/rust/bitbox02-rust/src/hww/api/bitboxsync.rs:11 |
 | Finite-field Diffie-Hellman |  |  | уязвим (Шор) | допустимо | 1 | 1 | external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c:125 |
 | MQV |  |  | уязвим (Шор) | допустимо | 1 | 1 | external/cryptoauthlib/lib/pkcs11/pkcs11_mech.c:105 |
+| Pedersen commitment |  |  | уязвим (Шор) | допустимо | 4 | 4 | src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h:103; src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_rangeproof.h:74; src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/generator/main_impl.h:269 |
+| RSA |  |  | уязвим (Шор) | допустимо | 15 | 15 | external/cryptoauthlib/lib/openssl/atca_openssl_interface.c:734; external/optiga-trust-m/external/mbedtls/include/mbedtls/rsa.h; external/optiga-trust-m/external/mbedtls/include/mbedtls/rsa_internal.h |
 | RSA | 4096-bit |  | уязвим (Шор) | допустимо | 33 | 33 | releases/pubkeys/JuliusWiedemann.asc (line 1); releases/pubkeys/JunghoonLee.asc (line 1); releases/pubkeys/My1.asc (line 1) |
 | RSA | 2048-bit |  | уязвим (Шор) | допустимо | 5 | 5 | releases/pubkeys/My1.asc (line 1); releases/pubkeys/brianddk.asc (line 1); releases/pubkeys/jonathancross.asc (line 1) |
 | RSA | 3072-bit |  | уязвим (Шор) | допустимо | 3 | 3 | releases/pubkeys/userofreddit44.asc (line 1); releases/pubkeys/x1ddos.asc (line 1) |
 | Schnorr (BIP-340) | secp256k1, Taproot |  | уязвим (Шор) | допустимо | 2 | 2 | messages/btc.proto:4; src/rust/bitbox02-rust/src/hww/api/bitcoin/bip143.rs:1 |
-| Schnorr (BIP-340) |  |  | уязвим (Шор) | допустимо | 3 | 3 | src/rust/bitbox02-rust/src/hww/api/bitcoin/common.rs:289; src/rust/bitbox02-rust/src/keystore.rs:897; src/rust/streaming-silent-payments/src/lib.rs:12 |
-| X25519 | X25519 |  | уязвим (Шор) | допустимо | 14 | 14 | external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/Hacl_Curve25519.h:18; external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/everest.h:25; external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/vs2010/Hacl_Curve25519.h:18 |
-| X25519 |  |  | уязвим (Шор) | допустимо | 1 | 1 | external/optiga-trust-m/external/mbedtls/3rdparty/everest/library/Hacl_Curve25519_joined.c |
+| Schnorr (BIP-340) |  |  | уязвим (Шор) | допустимо | 8 | 8 | src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig.h:82; src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig_halfagg.h:43; src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/musig/session_impl.h:621 |
+| X25519 | X25519 |  | уязвим (Шор) | допустимо | 15 | 15 | external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/Hacl_Curve25519.h:18; external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/everest.h:25; external/optiga-trust-m/external/mbedtls/3rdparty/everest/include/everest/vs2010/Hacl_Curve25519.h:18 |
+| X25519 |  |  | уязвим (Шор) | допустимо | 2 | 2 | external/optiga-trust-m/external/mbedtls/3rdparty/everest/library/Hacl_Curve25519_joined.c; external/optiga-trust-m/external/mbedtls/programs/pkey/ecdh_curve25519.c |
 
 _Длинные списки здесь сгруппированы; полный список по файлам — в JSON-версии отчёта, подписанной тем же ключом._
 
@@ -4042,6 +5067,8 @@ _Длинные списки здесь сгруппированы; полный
 | Файл | Размер | SHA-256 | Маскирования |
 |---|---|---|---|
 | .cargo/config.toml | 943 | `b3cb95e3866ea74ba9a0e56cb71a0bf3564d4242f1c06aa751705c79b8b25ccb` | 0 |
+| Makefile | 5781 | `1f87fd35894ba456f1521a0d2c6982a2b04ee74e5b3924b49c48d4c3cceb1ba7` | 0 |
+| arm.cmake | 964 | `eb0aa530c95e26ee987ea18f666b3abe901fa8367c9c7e4c891d8dc5524b2dde` | 0 |
 | external/CMSIS/Include/cmsis_armclang.h | 20706 | `f7361b36a56909eff2b1cecd778443fd9da21eaa86878dabf5e8e216f6bfea29` | 0 |
 | external/CMSIS/Include/cmsis_clang.h | 20700 | `015fd70aaca6475443082154b7c844d6db58e757b2dbe3fa3bd2673e0c353ba0` | 0 |
 | external/CMSIS/Include/cmsis_compiler.h | 9526 | `ef7a1f9cb34ac7731500ab17edb7a9516a9d29e984a23da90b9b18db3a9bed68` | 0 |
@@ -4494,6 +5521,8 @@ _Длинные списки здесь сгруппированы; полный
 | messages/mnemonic.proto | 282 | `9cd94eff3b2bdd7a9d60981db9f487d2104119088ff7a912a8536654d571024b` | 0 |
 | messages/perform_attestation.proto | 436 | `632df1278569322d391e4648de139ddf81ca83b26b5d14a0b3f0818605c0d5d5` | 0 |
 | messages/system.proto | 195 | `706284195da36379d9d511f54e0ecc6a910b8fa8fa8158a47459567129fde382` | 0 |
+| py/Makefile | 165 | `8e9b1f4f15d89ef04e859f1b930096f4444c454fd4526a539f51cfc65a931292` | 0 |
+| py/bitbox02/Makefile | 1755 | `f80645ab62d6d1c69e9c324a44876805fadf2b0cfdc4065c8ed2fd049dae6d3d` | 0 |
 | py/bitbox02/bitbox02/__init__.py | 882 | `d9c472a05bb8d5684e48938e061b5f9a10eb405c53853b22791c338f8ff5a13c` | 0 |
 | py/bitbox02/bitbox02/bitbox02/__init__.py | 1148 | `cfcf44d5cca32b8142d9d7d93829f89a61f5b77eaae024476f471a6970ce5976` | 0 |
 | py/bitbox02/bitbox02/bitbox02/bitbox02.py | 60915 | `fd62ecc298b45f0684968cf1b77d2e8357fa01583c3be6699e39867b633d7ba2` | 0 |
@@ -4558,6 +5587,7 @@ _Длинные списки здесь сгруппированы; полный
 | scripts/create_release.py | 14352 | `ffdeafdd62d7c7b55ac3916bc170791df35c44e4b190586410cc9da7bbfd0917` | 0 |
 | scripts/create_release_assertions.py | 6458 | `c2ac06c2099ada49cba1eabbf77d97164be0f20609741e05e03eb7fc8519a254` | 0 |
 | scripts/generate_version_headers.py | 17004 | `675bbd250e4d75df70f430abc30595ab8bc0ebf69592a44982a6e71f7747a994` | 0 |
+| scripts/graphics/Makefile | 254 | `9f0ce76f29ec4db4e22c55a26c05dd1970c63363f2121a7331908a9b95ac1dca` | 0 |
 | scripts/graphics/convert.py | 1832 | `9488be1ec0cc6aafd3f9d88fdaea5fb226f4e3dc628b26895cae23dc183dc7b1` | 0 |
 | scripts/image_header.py | 11499 | `b0b7aef7a47fb3ebdf6ce8309aca81c87d78d940aae82395afe7e3e3914bb822` | 0 |
 | scripts/probe.py | 5185 | `1e00bfa09028e533e317890133a1a549ba9f04f7d0aab89b3ae0ec1ac18a8890` | 0 |
@@ -5142,6 +6172,7 @@ _Длинные списки здесь сгруппированы; полный
 | tools/prost-build-proto/Cargo.lock | 10683 | `7082227fd2d30d56308df664b7832f0d586d68eb22710492096d6c86e442eb73` | 0 |
 | tools/prost-build-proto/Cargo.toml | 334 | `1f669b2998c5ed56cef2f50a1c27ecaa047877d58c4d16d4d134dc2bcef3b991` | 0 |
 | tools/prost-build-proto/src/main.rs | 437 | `b3f4fa1151df049a8db26afe78f28128843d6dd27f02c665f0a61a1194f8880e` | 0 |
+| tools/ttf2lvgl/Makefile | 543 | `881969b9a009d89324744ff9d70cbc74ad9849cf89842c67c385937a1f7833bc` | 0 |
 | tools/ttf2lvgl/ttf2lvgl.c | 41257 | `14e0cae684c38939e0b962515b027de2999b25f16cb5137b3ba3230936d2b40a` | 0 |
 | external/cryptoauthlib/app/api_206a/api_206a.c | 15307 | `d5ce1f2d962566807980f8c02fba4975a854dd93453a0acfa95e09cc5e88bb22` | 0 |
 | external/cryptoauthlib/app/api_206a/api_206a.h | 2891 | `becd7c920e878939d3c172ef89000633b0f66dd5614465f8f0c3e400ad77fdd7` | 0 |
@@ -5388,6 +6419,7 @@ _Длинные списки здесь сгруппированы; полный
 | external/embedded-swd/dap_config.h | 4040 | `c884d6e8418634980324b354e558cc8708063902c695fd7bdffcf21cd4247f9b` | 0 |
 | external/embedded-swd/dap_target.c | 3219 | `33bed9cd1c968b17a50c5eab41c51b908eaab8501bbd3b1dc1d1035ea1cf8e05` | 0 |
 | external/embedded-swd/main.c | 5566 | `5b525ade80cda064547da403bab33088091069d557fadb951f15b2beaa6f0bdd` | 0 |
+| external/embedded-swd/raspberry-pi/Makefile | 234 | `84c426a272eac685afa7ee877af8a17fb915f2b4ca86d436f82b478a8fa0d0bf` | 0 |
 | external/embedded-swd/raspberry-pi/dap.c | 10537 | `1af13298edba706a77639fcda65dee669b7571773e5a21c16a3c638df41ac065` | 0 |
 | external/embedded-swd/raspberry-pi/dap.h | 2572 | `fccdb45752ef643a8a6a26e6240abe4f55ca4538c627592590c42ded96d4e503` | 0 |
 | external/embedded-swd/raspberry-pi/dap_config.h | 3981 | `d83687a623aa46793496bf37054f297c821bc1e1d9844d3ac7932f6a7ef5562c` | 0 |
@@ -5395,6 +6427,9 @@ _Длинные списки здесь сгруппированы; полный
 | external/embedded-swd/raspberry-pi/hal_gpio.h | 7121 | `6248f2a07feca6ff5fe6d8005a44de40192217f5a0b7242f248bce1fff47ed75` | 0 |
 | external/embedded-swd/raspberry-pi/main.c | 6122 | `a388df9fa00862fbcdc50e2cc4cda54bea5a93460a5543b7203a3c5425b5ef08` | 0 |
 | external/embedded-swd/swd_hal_gpio.h | 5149 | `db63582c8a163d01a7a5b23543ec2854ffc224e85e11d85e3d6964b3c94b36a3` | 0 |
+| external/lvgl/SConscript | 192 | `c198a717bc55e7d6bfabd2a193e6237354f3de39248d87987525ef890982fa28` | 0 |
+| external/lvgl/component.mk | 3682 | `61a634676c1c71f60e163bd582b2ab789758bfef8790b6626f9ec298bd732088` | 0 |
+| external/lvgl/docs/Makefile | 1003 | `1cefb468727ecc78e420e26ec58d1601e064a8e475d03baaf798ca117405a1c9` | 0 |
 | external/lvgl/docs/add_translation.py | 1209 | `4f7f3ea87cae36fbb2e51bb149be6fb46c9f50bad5ae94b1679ca71fa79a7d30` | 0 |
 | external/lvgl/docs/announce.py | 3836 | `d498243f64e94469de0f5114250cb98b3d9d45eedd41585471a972083d821b16` | 0 |
 | external/lvgl/docs/api_doc_builder.py | 35433 | `01460953b7e211e20950de5c3629f93f7fc8e0dc09d58518d1144290e2b6f59e` | 0 |
@@ -5411,6 +6446,11 @@ _Длинные списки здесь сгруппированы; полный
 | external/lvgl/docs/src/_static/js/include_html.js | 999 | `67002468f527c257a6bc2550bc8c792fe097b5df05f709f9c7fa7fdf337600a5` | 0 |
 | external/lvgl/docs/src/conf.py | 38876 | `f7ff853b3f5566b3d017db44533e2112d514e0869ceff0896c8fa3e38731571c` | 0 |
 | external/lvgl/docs/src/lvgl_version.py | 1695 | `93c4f7ea0beb6b44d4d77e18bfe8d60f80dbf1c79362d636b5fdf69c32fbcc61` | 0 |
+| external/lvgl/env_support/cmake/esp.cmake | 3272 | `93a7fdd2a564352bdb057f6fde304c3f396c386c9dd9119e0deb7feb7001a141` | 0 |
+| external/lvgl/env_support/cmake/kconfig.cmake | 2134 | `1e6da4ce223098c73cdb14f6871edbe1fef2d07bb802403ebab3f16e42d78152` | 0 |
+| external/lvgl/env_support/cmake/micropython.cmake | 1006 | `05409f94110a86b4c761c50ef75bcad76d645dd1e230e02a29f8c9b921ba2a19` | 0 |
+| external/lvgl/env_support/cmake/os_desktop.cmake | 15825 | `00202d7dde1bea6213ba205dbfb50a7b098e2e08906dbf59a872c36ed48b5445` | 0 |
+| external/lvgl/env_support/cmake/version.cmake | 346 | `be73eb96ccdefd50755c169fcc244cec7382379e8fb157d1329759f96d22b8c5` | 0 |
 | external/lvgl/env_support/cmsis-pack/lv_conf_cmsis.h | 47770 | `4e6120b2b5148a24b104ad356be872cc9360145577a077e1024fde2516a09c59` | 0 |
 | external/lvgl/env_support/pikascript/pika_lv_point_t.c | 376 | `85d246f40965bafbbcb48bf36c544bd85ff82b94cfbb4340c112b4b8f7bdd19b` | 0 |
 | external/lvgl/env_support/pikascript/pika_lv_timer_t.c | 1395 | `4237a13e337846c3c8690d27098b65cc0390732da614394d28cdae97b7f21061` | 0 |
@@ -5420,8 +6460,18 @@ _Длинные списки здесь сгруппированы; полный
 | external/lvgl/env_support/pikascript/pika_lvgl_lv_event.c | 634 | `25ac679fa36c0393379d128c7985be6310c4781694791717fb0b1e5532f28090` | 0 |
 | external/lvgl/env_support/pikascript/pika_lvgl_lv_obj.c | 3756 | `a9788269f563d2b228fc7d97e3518f77d682a47b97069f3757c5afc9219f3270` | 0 |
 | external/lvgl/env_support/pikascript/pika_lvgl_lv_style_t.c | 2283 | `5f2c4adabae75e3045a518ed0bdfd49d4beb8afa6f586d3bef1579db08d9d3d2` | 0 |
+| external/lvgl/env_support/qnx/Makefile | 28 | `81a826668fecffcad1f8f6804017dd3babda30402c125167336ce11167efa2ca` | 0 |
+| external/lvgl/env_support/qnx/aarch64/Makefile | 32 | `519bf19f967145b55640d0310fd89014fa1890f597c89db70753a6fd956e6ce8` | 0 |
+| external/lvgl/env_support/qnx/aarch64/a.le/Makefile | 24 | `3af0eb7f2b5ac46eab75d4cbc744f1baf2c2d176dcc28b62ce0baa697fe6fb60` | 0 |
+| external/lvgl/env_support/qnx/aarch64/so.le/Makefile | 24 | `3af0eb7f2b5ac46eab75d4cbc744f1baf2c2d176dcc28b62ce0baa697fe6fb60` | 0 |
+| external/lvgl/env_support/qnx/common.mk | 3348 | `35b2da4ba4f3657ea39a728a09804740771ee1a8d48181a99b9eb34a21dfacc6` | 0 |
+| external/lvgl/env_support/qnx/x86_64/Makefile | 32 | `519bf19f967145b55640d0310fd89014fa1890f597c89db70753a6fd956e6ce8` | 0 |
+| external/lvgl/env_support/qnx/x86_64/a/Makefile | 24 | `3af0eb7f2b5ac46eab75d4cbc744f1baf2c2d176dcc28b62ce0baa697fe6fb60` | 0 |
+| external/lvgl/env_support/qnx/x86_64/so/Makefile | 24 | `3af0eb7f2b5ac46eab75d4cbc744f1baf2c2d176dcc28b62ce0baa697fe6fb60` | 0 |
+| external/lvgl/env_support/rt-thread/SConscript | 2424 | `6eba04b95114558cc3cad92d0bd8a61a8dfdc27d663666cc2738255de95d21a8` | 0 |
 | external/lvgl/env_support/rt-thread/lv_rt_thread_conf.h | 1646 | `8cad8d615b627e27a7d4ab176fedb686d24fccdb54b27409314fba0a9d63b2b7` | 0 |
 | external/lvgl/env_support/rt-thread/lv_rt_thread_port.c | 2369 | `098718c060699ff59c339f2beb269830c1d3c9a41045877a55d16a1408e51e53` | 0 |
+| external/lvgl/env_support/rt-thread/squareline/SConscript | 747 | `d0f691c891de350b69456560f9944f2a84c6a5f8aafdde1aa77d47859f55046e` | 0 |
 | external/lvgl/env_support/rt-thread/squareline/lv_ui_entry.c | 327 | `d9652420881c304d9ec81667af9aa7a7608263c5733e39e8c35e19cc62aee380` | 0 |
 | external/lvgl/env_support/rt-thread/squareline/ui/lvgl/lvgl.h | 323 | `c946643df67fa07b5b170d7bb04321671ef839347e3fbb4efa2571327fcfaf66` | 0 |
 | external/lvgl/libs/nema_gfx/include/build_version.h | 56 | `8e2782c46b5d13eface3d33395cffea72b5c46ac4c8a4ff236f4ffbb7a40035f` | 0 |
@@ -5454,6 +6504,7 @@ _Длинные списки здесь сгруппированы; полный
 | external/lvgl/lv_conf_template.h | 51370 | `ac25beccf7ca971a52b761a4a20d68a37c65ad54fc52cb11e29e7e2a42f886df` | 0 |
 | external/lvgl/lv_version.h | 248 | `9cf9add2c92c0f70b6a764766605a4f199d3885e5d3ed4e9dac32043bbfb0448` | 0 |
 | external/lvgl/lvgl.h | 5942 | `9f421571d2fbeaee457e24f8aaa8a94bdc6e31e4202bf5e6a6223f343d211664` | 0 |
+| external/lvgl/lvgl.mk | 447 | `bc231fa1155939058239881bfcaa6fcf3402a4d21d890b319022b87490345e42` | 0 |
 | external/lvgl/lvgl_private.h | 4639 | `89c13853ed6f348f4d4c3e8737f50a5ea75dba79e569d667e2e938a2b55809c5` | 0 |
 | external/lvgl/scripts/LVGLImage.py | 49858 | `cf02850de3b4b8ae89f8ae5a52c4d682cc6efac4d4e9d61d94681e2710af4ee8` | 0 |
 | external/lvgl/scripts/built_in_font/built_in_font_gen.py | 2465 | `e06f0e0feef35ea7343ce0b99e956f0827f3509ed65c59ce0150a453050198cb` | 0 |
@@ -5889,7 +6940,6 @@ _Длинные списки здесь сгруппированы; полный
 | external/lvgl/src/font/lv_binfont_loader.h | 1692 | `ae529c7706a7a53d9652b0380c9d54558ba2f50e51cc75c43c12a10168271664` | 0 |
 | external/lvgl/src/font/lv_font.c | 4958 | `64e6b5b180a2986a1f1b82a2884a89114165604be0588ebff7b740f3ea6234fd` | 0 |
 | external/lvgl/src/font/lv_font.h | 11377 | `f8628984c4f5f94a6ce6af1184f1e3e41bff567377b366619cccb882809fc884` | 0 |
-| external/lvgl/src/font/lv_font_dejavu_16_persian_hebrew.c | 287976 | `8599edbcdd1d2facbade0f07d09c6ab8bc82e8944bafc3668cd7219653cfca7c` | 0 |
 | external/lvgl/src/font/lv_font_fmt_txt.c | 22317 | `b462bdd8430e37dea15e69d4173b75f12b57b4e2f13e857d432f5ea36d4d386e` | 0 |
 | external/lvgl/src/font/lv_font_fmt_txt.h | 8342 | `06cc5c66d872d7349c3449b2625a99d45e161ea88ffd75f2d9d4cacc16e5bbf7` | 0 |
 | external/lvgl/src/font/lv_font_fmt_txt_private.h | 921 | `509384e80e9a679c82cc533b895594e02d1da9461faca3b89a908e1fae7a21ef` | 0 |
@@ -5905,19 +6955,7 @@ _Длинные списки здесь сгруппированы; полный
 | external/lvgl/src/font/lv_font_montserrat_26.c | 206668 | `6a0ab0686efc751cc41c0df15e77cff137c4f515d1674b65943d71bfffc17908` | 0 |
 | external/lvgl/src/font/lv_font_montserrat_28.c | 233057 | `779d47f0eb18c2563fb8bffe50dd9f797fcebced2abfe7edb9c961413f9fbce8` | 0 |
 | external/lvgl/src/font/lv_font_montserrat_28_compressed.c | 145127 | `6e104239c45fb0ddbcfb1fabd8125c1cfd33ea582c85588a7fb9871c4c749e4f` | 0 |
-| external/lvgl/src/font/lv_font_montserrat_30.c | 261203 | `d9dfc1bf226beb682eef29b3f0d72f69d36395df5258b2834a13d92af23505ab` | 0 |
-| external/lvgl/src/font/lv_font_montserrat_32.c | 284811 | `0f0b77e61b63d712b728e523d9139dcee810794055773d8699d9787c48aa63f7` | 0 |
-| external/lvgl/src/font/lv_font_montserrat_34.c | 323533 | `fce37859b82016ace4d1482319d31a227824b81779e3696befb809e828ed7aef` | 0 |
-| external/lvgl/src/font/lv_font_montserrat_36.c | 354598 | `2388d7a652aa52a479c6410bd0ebdf31e2e6d0f8be58f61ecf5b41e1981fc159` | 0 |
-| external/lvgl/src/font/lv_font_montserrat_38.c | 390343 | `823f2450ddca033e38addd2a08dd9cf2f01e840ab1a0a917444391f234976e8d` | 0 |
-| external/lvgl/src/font/lv_font_montserrat_40.c | 431710 | `0e13032310141859ec8c337358488d85af560e96d0dc18c81138e25212ddd25a` | 0 |
-| external/lvgl/src/font/lv_font_montserrat_42.c | 472438 | `b4fe50b53c59078d46db3315afee59559e629ef6fbb52c6cc80010a0b834ea27` | 0 |
-| external/lvgl/src/font/lv_font_montserrat_44.c | 511317 | `bb5b7ef84e4878ce37c64f3149afa956ee05b5ef284a89ceda33f73c2cc8354f` | 0 |
-| external/lvgl/src/font/lv_font_montserrat_46.c | 557657 | `75e6da97e36ef8d7c3c17d6e0b7b4f880265ef408bcb279521bf69092d674933` | 0 |
-| external/lvgl/src/font/lv_font_montserrat_48.c | 591315 | `e68fa0e706d2a18d66dfbe536d9fab83068145159b40091fd261e8be21ace985` | 0 |
 | external/lvgl/src/font/lv_font_montserrat_8.c | 52949 | `334eb715262c7d7df7b91a610a29afcc359f1a3c206b388cbf5294ba2219a7bb` | 0 |
-| external/lvgl/src/font/lv_font_source_han_sans_sc_14_cjk.c | 1020007 | `b7491cbd00936487ae1cf08c914ca202e64c0604d3b7c0c0aec56d90ac34bb4a` | 0 |
-| external/lvgl/src/font/lv_font_source_han_sans_sc_16_cjk.c | 1220369 | `4caaa2aff00bb59d1155227c838ced106ab4d61717afcaa66328cb0b3136785b` | 0 |
 | external/lvgl/src/font/lv_font_unscii_16.c | 24392 | `e794d86db88db9a1a9216ac6a564dece6f78e71eca6915f122bca97d0f0ff792` | 0 |
 | external/lvgl/src/font/lv_font_unscii_8.c | 16540 | `fc22dae14096a1a6f9365dbcd646c62216cc693cb89c77e22d66a205e61ffba6` | 0 |
 | external/lvgl/src/font/lv_symbol_def.h | 9423 | `67884ce07db66697d54f518d04e34dd7d521f7235b7196ed5f828cf1f240052b` | 0 |
@@ -5964,7 +7002,6 @@ _Длинные списки здесь сгруппированы; полный
 | external/lvgl/src/libs/expat/siphash.h | 13092 | `8f5fd5fe98e3da3732ed79605c32f60df7de79ba14cf68065f80ce81d849c01b` | 0 |
 | external/lvgl/src/libs/expat/utf8tab.h | 3600 | `1051bdd95827cc5f1da02853a13ea982e186f9cc38cc97866de362fa0e657909` | 0 |
 | external/lvgl/src/libs/expat/winconfig.h | 2116 | `fa36cfe1bfba4e3a6ce48b18948fb2948c2ebe0f1892cefcc72a8968b1712d5b` | 0 |
-| external/lvgl/src/libs/expat/xmlparse.c | 287077 | `68ad04fe38876258a1b742a9294f3fed80a7cc56961fd2fe438609f1f9678844` | 0 |
 | external/lvgl/src/libs/expat/xmlrole.c | 35553 | `c0dc74774865d8e4b10dbfb7dcc39fa801c1b98bd214ad9b8cc2f0c7e3f63bdd` | 0 |
 | external/lvgl/src/libs/expat/xmlrole.h | 4757 | `c7082469eacbad69a1e59486639993e68900a66f3bb632675b1221244f685dbf` | 0 |
 | external/lvgl/src/libs/expat/xmltok.c | 54424 | `efa3e7c677ce15a7187dd5eb40a2f88f4c4e7c13993f5d5047237749d72298e2` | 0 |
@@ -6023,7 +7060,6 @@ _Длинные списки здесь сгруппированы; полный
 | external/lvgl/src/libs/gltf/gltf_data/lv_gltf_data_texture.cpp | 2063 | `2b20dcaf815ce2aa1ffb97b84a28d1b2311644d697b8081468d2477d8c5f4737` | 0 |
 | external/lvgl/src/libs/gltf/gltf_data/lv_gltf_model.h | 4586 | `3e5f350939dca4facde29b419dd06d72605a65ec156783c491a35ea4adbe3d5c` | 0 |
 | external/lvgl/src/libs/gltf/gltf_data/lv_gltf_uniform_locations.cpp | 9603 | `4ed3971f0ed840161430a0fc5b89ca7730c0740c759d0faf62aa5146d0dc4f1a` | 0 |
-| external/lvgl/src/libs/gltf/gltf_view/assets/chromatic.c | 557855 | `2bd0f0553b2a96be5d0ae54ab9ccfb9119dba0e87b9c0c47a70d76f98e9aa652` | 0 |
 | external/lvgl/src/libs/gltf/gltf_view/assets/lv_gltf_view_shader.c | 118827 | `b7a5094ab552f184dc3275d9b8e1fc5f76acdd2176ce03e9dc8bc0ff1169c145` | 0 |
 | external/lvgl/src/libs/gltf/gltf_view/assets/lv_gltf_view_shader.h | 780 | `38a98d33a2fba8d0a354bcb931502f2678f7ba37c0554a4a5c142a2556b4c2e6` | 0 |
 | external/lvgl/src/libs/gltf/gltf_view/ibl/lv_gltf_ibl_sampler.c | 25041 | `52339f357a11111ecba219bd433cb63ef1a5b9d4b80d026a8733ba6d6d8b7020` | 0 |
@@ -6035,7 +7071,6 @@ _Длинные списки здесь сгруппированы; полный
 | external/lvgl/src/libs/gltf/gltf_view/lv_gltf_view_shader.cpp | 17453 | `31b03114051e74d7ba377c15fcb5428bf75927ac05c717f127225ee83af1c95f` | 0 |
 | external/lvgl/src/libs/gltf/math/lv_gltf_math.cpp | 2025 | `871294c14d234ec44db0fc08dad80835ccac867ee3e68121308f8e4be6e597f1` | 0 |
 | external/lvgl/src/libs/gltf/math/lv_gltf_math.hpp | 2399 | `838f98e47f3f428b8d0a4016fa8661383072816a65a7f9051e4d7d1e2a2f9e9e` | 0 |
-| external/lvgl/src/libs/gltf/stb_image/stb_image.h | 303477 | `d81d95287ae188e472fe66ddcad8635041e8f29d51a799cc77c65c6e94400f1c` | 0 |
 | external/lvgl/src/libs/gstreamer/lv_gstreamer.c | 20893 | `3f65c28ff411cf0ba0f0855f2af83afda1398da617ed05e4539a68cdba49c88d` | 0 |
 | external/lvgl/src/libs/gstreamer/lv_gstreamer.h | 5789 | `3e8f33004b0731521ca947edd3d3a1642ef3466b020959424269ac451aff410b` | 0 |
 | external/lvgl/src/libs/gstreamer/lv_gstreamer_internal.h | 1329 | `ac63d83ff7c18b145aaaa52e43c3689c0965d25204efa9a2038f78f7a9d11ec6` | 0 |
@@ -6043,7 +7078,6 @@ _Длинные списки здесь сгруппированы; полный
 | external/lvgl/src/libs/libjpeg_turbo/lv_libjpeg_turbo.h | 770 | `dda5ec8e9b10055a313d0755c26d85f405e3c16937ef16b06542ebf5dc6d5be2` | 0 |
 | external/lvgl/src/libs/libpng/lv_libpng.c | 9807 | `f500b381fb5c6877c6fc3fe9cc7057d6d8e1270e834ac4918f92aaf4c9eb1d36` | 0 |
 | external/lvgl/src/libs/libpng/lv_libpng.h | 707 | `f70a2a12727f3ef27521527bf4fef42b4e1526bf772932d86bbd66cec4d180c5` | 0 |
-| external/lvgl/src/libs/lodepng/lodepng.c | 328422 | `d8356d63aaf018f50eefea3153c37c969cada4490761736afb3a55a1d744cd7c` | 0 |
 | external/lvgl/src/libs/lodepng/lodepng.h | 104022 | `9c5db08ee60e791b0d74e1a1d2f5e4fe9310d5eace2647197068556fd791fb2b` | 0 |
 | external/lvgl/src/libs/lodepng/lv_lodepng.c | 8826 | `845fd3b2529cf2040850e1c74b7bd7f1f30a7c0856530a0c19345f2521a5c788` | 0 |
 | external/lvgl/src/libs/lodepng/lv_lodepng.h | 715 | `6595eb11cdc6ae9f22dbee944e19aebca9660e600cd20116da6929d0d8e5ac0c` | 0 |
@@ -6220,7 +7254,6 @@ _Длинные списки здесь сгруппированы; полный
 | external/lvgl/src/libs/vg_lite_driver/VGLite/Series/gc355/0x0_1216/vg_lite_options.h | 5621 | `98661466f2adb3ad1a1b16c188646beb9326f36cc6c218f9f0aa7d176d1146bc` | 0 |
 | external/lvgl/src/libs/vg_lite_driver/VGLite/Series/gc555/0x423/vg_lite_options.h | 4908 | `99a3f53c25cf1c98d5965d8fb7349ac34c7af5a9decb76ee3578e366f62dbd95` | 0 |
 | external/lvgl/src/libs/vg_lite_driver/VGLite/Series/gc555/0x423_ECO/vg_lite_options.h | 4901 | `4fa0c4e37a5bee7c168c50921bb95ec01a2dca6102384a828b9811d7ea36acfd` | 0 |
-| external/lvgl/src/libs/vg_lite_driver/VGLite/vg_lite.c | 246765 | `245267ce41526aa7452c8b17851c89c2c87b3e0dc40e37f2f76901b08fd1f9d0` | 0 |
 | external/lvgl/src/libs/vg_lite_driver/VGLite/vg_lite_context.h | 14042 | `64139ce95bd81c3a8e567cd1f0362d5c69a5556a499fb2abd73d78789e9192cb` | 0 |
 | external/lvgl/src/libs/vg_lite_driver/VGLite/vg_lite_image.c | 68825 | `646f96defc01df2ac023e7c902dd133b66907fe6e5e443142ea5e1436d5510c6` | 0 |
 | external/lvgl/src/libs/vg_lite_driver/VGLite/vg_lite_matrix.c | 4999 | `3b6cbde78015e7c2c2fe3b996d792b483ceb16ce3117bdde38a9017f14ee4625` | 0 |
@@ -6642,6 +7675,7 @@ _Длинные списки здесь сгруппированы; полный
 | external/optiga-trust-m/external/mbedtls/3rdparty/everest/library/kremlib/FStar_UInt64_FStar_UInt32_FStar_UInt16_FStar_UInt8.c | 5314 | `9a3504b115dcc34581dff4dd1f4adb96f7119d2d4d5e0612fc0342a1562727dc` | 0 |
 | external/optiga-trust-m/external/mbedtls/3rdparty/everest/library/legacy/Hacl_Curve25519.c | 24161 | `fd769ba72bed1ca61a4e286d7ef1751931fda5707881df514335f97ccafb5984` | 0 |
 | external/optiga-trust-m/external/mbedtls/3rdparty/everest/library/x25519.c | 5937 | `b4dc100b030f55689fdcde10014dfb3f0a57f6d1f3362ef2e5f0f70686b381ba` | 0 |
+| external/optiga-trust-m/external/mbedtls/Makefile | 4715 | `ef5b9d1443491c4635d9f1a45fdbe55f8017811acf8256bf53c98ffb62d8ce5f` | 0 |
 | external/optiga-trust-m/external/mbedtls/configs/config-ccm-psk-dtls1_2.h | 3142 | `c4f842bf5525957ea482df6003c742766fde695574a27c221d51f9c5b4a2fed6` | 0 |
 | external/optiga-trust-m/external/mbedtls/configs/config-ccm-psk-tls1_2.h | 2725 | `8e6f83df978d5fe30a8c1872ce957bb4f448d10f6d8886c8a7d4e11010a7ba3b` | 0 |
 | external/optiga-trust-m/external/mbedtls/configs/config-mini-tls1_1.h | 1978 | `9bfb7c3305fce663a9f1109ae39e05ce7375bb1d694c4be212e63d31638c8195` | 0 |
@@ -6649,7 +7683,10 @@ _Длинные списки здесь сгруппированы; полный
 | external/optiga-trust-m/external/mbedtls/configs/config-suite-b.h | 3418 | `1804e1026e204cc0b913577fa4253d14fbf651473f3ea31c5f609955f8a62d98` | 0 |
 | external/optiga-trust-m/external/mbedtls/configs/config-symmetric-only.h | 2179 | `436d2d57c0204a0abffab65b7713baf8f79bd339f106c54d83cc84ecf1ec8c1e` | 0 |
 | external/optiga-trust-m/external/mbedtls/configs/config-thread.h | 2221 | `e96fc915b82f3553e00af693c64712db4e13e4e8cf23acee4258bf729ef57cd4` | 0 |
+| external/optiga-trust-m/external/mbedtls/docs/Makefile | 1304 | `3356fc02145d2f39ed14c8486c770cd8e20129131c6bba5030da1fdffc8c2af7` | 0 |
+| external/optiga-trust-m/external/mbedtls/docs/architecture/Makefile | 508 | `950f39784a02eda61ae5a30a3a4825bb7fb6f2b4f9e67f4b45a499b518d59092` | 0 |
 | external/optiga-trust-m/external/mbedtls/docs/conf.py | 1179 | `ddb943e9ccdb4892b01b9b798519604def81196e1dd94097495d92f63dcf38ea` | 0 |
+| external/optiga-trust-m/external/mbedtls/docs/proposed/Makefile | 456 | `f5d9782e627022ad09f130e361e46f18620d0454ed4102d0d98450fc7d68e261` | 0 |
 | external/optiga-trust-m/external/mbedtls/docs/requirements.txt | 1344 | `dce4f3d684dc1e1270a8b811bbff57e50f6f293bfa448e2d725b22a1258449fc` | 0 |
 | external/optiga-trust-m/external/mbedtls/doxygen/input/doc_encdec.h | 2728 | `6c812f9c228d9cdc6b37748beeeabded85e85857f8c8f00d4c1d42b349eaff70` | 0 |
 | external/optiga-trust-m/external/mbedtls/doxygen/input/doc_hashing.h | 952 | `55fe54656b1ad1ab2d4a12e6ec41d5019475a23f4b7df4b7c9fbd8fc21c2a5e9` | 0 |
@@ -6677,13 +7714,535 @@ _Длинные списки здесь сгруппированы; полный
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/cipher.h | 53820 | `58fcbbcc35638a6ad1a71232f406441f1530ab15c25704643665524d4d74d991` | 0 |
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/cipher_internal.h | 4317 | `a2f3b2fb6347c613ba9eff1b5e16e2ccfe0b921874051a38430e47280b2936b9` | 0 |
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/cmac.h | 9798 | `a20ad14a7b8bf5c8277461d60725103b4fb3fef9ce51f0c8876256219c4f5896` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/compat-1.3.h | 129230 | `c07c960a741dbca73cc8150e9d54dbe46a8f8f0497501686fde87d83172d1bab` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/config.h | 147173 | `a328e8499691efc8aa6dc9396644c3cff5187b39e6b11d674b77f8a4d2c0c6de` | 0 |
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/config_psa.h | 26677 | `52c260c3883770d2fff61ec760f936d3b20e584afbeb85e0c133ec73434f05a0` | 0 |
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/constant_time.h | 954 | `0e4eb0021fe1f271edb21a2fc80bad0c3e25bc48000b789e5986bea7fe5c3ecf` | 0 |
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/ctr_drbg.h | 25108 | `39dd6377a415897d0e26e81ca6bf1f70f1de5898d5528a73a94f9e15d3645566` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/debug.h | 11428 | `59c8ff36f615ea83b2ed8dd08dbf23bd09a49fcf1db9dbc2e549aad5112efe18` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/des.h | 13029 | `e07f525daf3202097429a26b447973e3968b4b98a9542ce606681678b162c47f` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/dhm.h | 55744 | `921f8e3a67cc086a370a40365a9f488e0f4d324ff4fba4bbfe79737af3e07e0c` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ecdh.h | 18140 | `65d567eab928d8c4e1a2c12e26b6286bf714386a4e80ed1aa4d42c66a8f2389a` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ecdsa.h | 28616 | `5c22ee08205080719e393c118280d0288536f9b43f188fc2637fe730f5b54fda` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ecjpake.h | 10765 | `62573e94df6094c534fb188f0fb682a781333f317b891aabf70e7a54305e871f` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ecp.h | 59504 | `f20a1e54bec7655d929197a200814334c880828306342bfcc535a9b0a6437cce` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ecp_internal.h | 10850 | `e79a64631c42af80e1599bff624af355f2f4561502e5066e20c3d6aa32424ad8` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/entropy.h | 9331 | `5a1ecc06141f24233e58f90876a94e3c098e720dcad23eb2e722f71cfb0c2695` | 0 |
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/entropy_poll.h | 2692 | `82def6b820fa4127de1274e04c7e5deb344187acbc3d2bc7efbb5c98c2752448` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/error.h | 6561 | `bd3a690cd3afa396fd2b93ebfb54f12b4c1cb223f2420845ce5f93970d5e935e` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/gcm.h | 13455 | `e93997d4ff73e7c6ef88662258151f879dc6a964e8a044944c9f83efd2b65b20` | 0 |
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/havege.h | 1312 | `13a8f93d9b584e280e0a7dbc776c4efba7353e97e33ba5214bc0493048bfa35c` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/hkdf.h | 5282 | `016506fdf197da7a9c4ce57b25b99fe6a29641465b016b1bdffad9bd90137c43` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/hmac_drbg.h | 19277 | `85dc82afc930356a7968d7aea28f218901249c75c13752664861c405984d259b` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/md.h | 18021 | `ba0908c955d51666a7f33fe7516d86a95a9da3111ea7662ae291a7a71a297002` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/md2.h | 8639 | `ded322073931b9f0c827175e6ac70a39d438b087fcd8036494252713ac8c37bd` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/md4.h | 8868 | `bd114fd3569ddef8a1315fc875d7f9ec0a892f64599e6c9809f6772e1544fc06` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/md5.h | 8874 | `fdadc3084d2546ee762574785767de6f184ea1009b23f8f96ae470cba9d5aa88` | 0 |
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/md_internal.h | 1758 | `c9051fb71de46a292711465b8f7f07b1182a4f81e0cdc0a02943641b6e236816` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/memory_buffer_alloc.h | 4552 | `2bc3925a3b48b69cdc45ed02dab9ae1703c7124e74587f2c861715525c4bc1d4` | 0 |
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/net.h | 619 | `02c9a6ed25f9361bd5b3ee2df5a82a85848d45b1e603a396c5f7e99602571e57` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/net_sockets.h | 11481 | `731199c70a34d3093b4b123b3518bc51a7aeba865a438790aaa5a3147ce54f8f` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/nist_kw.h | 6996 | `88a1baa5dd216669e4f5168a71000b84816a66105c3a96a62957c2e5fdab40df` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/oid.h | 34214 | `6af5d886c61c8198ef342bc232fe83b90db55a6af761c7071bde4c0f202497cf` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/padlock.h | 3417 | `eb32a3f10c7d91c645a886df6dca2dfa5744cb6c87d1e5d287b0a498e87a2164` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/pem.h | 5026 | `8d54e34ef957972033a1abd75dc17c25f77c08d3e65ef246bf43df5f03a264e5` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/pk.h | 36172 | `ab7b0f79d604afa30a954fbaf4bd305c6357084f6561922187f26a49239ace57` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/pk_internal.h | 4034 | `bd7634c7ab54b3ebff780d1a1f4c01ea9458daed2fb968cc9ccfead9ca6c6344` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/pkcs11.h | 8898 | `4a34d3c73e35d5fd09347265e31629eec8323418ccfaf8d5f2f7207e42f74e38` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/pkcs12.h | 9188 | `305d9a6e9bb507bf9a97eb38061ce2b04de39d97b17ff9a3d54b0146a1e52329` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/pkcs5.h | 6489 | `7632ee435d1e85ad295cf747741bd1f6d98c17fa6d569ac0c8bc01030d62cca5` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/platform.h | 15380 | `adc84f13022ee0b0da587ed138e0f08d6830faf2914cefc7e12d7dc61189eed5` | 0 |
 | external/optiga-trust-m/external/mbedtls/include/mbedtls/platform_time.h | 1290 | `5c73695337557d898c3c5014c5b5e03e1d9c2690f7adae7d92b9dd63c3a15a7f` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/platform_util.h | 11135 | `7cc9a00e3443a44973da917368991a379218512e9afde165c953c69edacdad86` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/poly1305.h | 6391 | `7dac57b3bddf49fcbfaa55bba14a78737c877d60d2b58c322f703e2932753064` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/psa_util.h | 17415 | `c02b46611ab4e4884a833ef94e22afe8e35805883717811bbf0070f85d244d81` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ripemd160.h | 5983 | `dd5cc42ad26a18e6e5683e486cd1316b065aa05a910194c7a4d0486c21769f05` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/rsa.h | 69159 | `7aab8d900de6c8e4fdf16b49e384ca7277f7c71b651217de3cb22927ea39d9e2` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/rsa_internal.h | 8369 | `786ee057f43a42792071a314003ad2ace2eee79c4d9c1ab2d03cee26adf34905` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/sha1.h | 12200 | `782636cb30e6bc0f3d00d0d9ffbe2e47139485faca9325f5a64c953573f297b7` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/sha256.h | 10489 | `a8cade472b56f564fe7d900281f91da06faa92773abac4a8223730e9956cd910` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/sha512.h | 11209 | `170faee8d2af747ae34b78f1c16bfe85e8cf1f04e6ba8cf38a3a409edd437282` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl.h | 208239 | `4b81aba9e46b5fe0895c2de8d8b011c2a53a6437be049e7db6986da3b022ae84` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_cache.h | 4113 | `04c66158fa8b87adde2d59743e72b05055f40ebcfcd940c00186d000f65414a7` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_ciphersuites.h | 25808 | `3dc73651ad65d07500a7689479ab9a0337600f905b31c4ab54a1a2f2a84908a9` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_cookie.h | 2679 | `7a0f2bdcc4e55edcaaacf526526bacab964d81bc2b4110a066fa5d3472dcecb7` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_internal.h | 53389 | `6fdd0b02ce7d87eebe47833238a57a5a5dbe521c8c47f6f0f04e4a862c347de3` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/ssl_ticket.h | 3897 | `87665c490b39d00c7fd67ed31ffce59cf1a7557c3326b8fef4010cc0cc25e990` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/threading.h | 4042 | `c53a2728f80af1c783f5061d9e4958cdc744ecb8a30d3520cdcff3ceb5c074a6` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/timing.h | 4069 | `11d73b940fcb964991057bd2f3233c46b05e9b49650d42a9e2acdcab909b1f69` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/version.h | 2766 | `d63dd5253dc2f4cae6abddf8358346c76abb244be820bdaebd00765f04e049d9` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/x509.h | 16692 | `691a2ba4cdf4255260db54b30d1cf50d407cf844b2b534f0b6b39132a63c9be4` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/x509_crl.h | 5379 | `d1a390c9fd2b3d909437fdda1bdd09565254a0f09bbcde1a4cbcacb432bd0ddd` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/x509_crt.h | 48671 | `ab9e4e58771ebe02c3911c6ea4ed3543d92ea4444ca27f1dada4769b1aba3fab` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/x509_csr.h | 10377 | `c3687f536d6e5821703e10f776c5555fecac7a91c96eedcefcfbf415eb4018a0` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/mbedtls/xtea.h | 3111 | `10ccf07a7f92ee43b9f0b294ea441d4bdcdb685f4125f9d5c74e047688c1deda` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto.h | 188610 | `60a6848c8c6df8a37df553afa3757adc3dcccd325205a6257a212c1122a2e6bd` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_builtin_composites.h | 2445 | `746811c98fecaa1ce48d4bd59b8c7c89862365215c114e89cd28e98cc469dbaa` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_builtin_primitives.h | 3521 | `e14cbc77e87d93fcbe18e3bd366dc20daa6cae01af5778159b57be78c7d1e07e` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_compat.h | 24239 | `6df4bab8a88d16ba8f3b1cb820accd05728da3385913275b9da93e2eda921508` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_config.h | 4901 | `55ae1f20d9a5fbff261941d97227709bf08bae78998715c950d3c5ec7acc1505` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_driver_common.h | 1559 | `25207d12a91fc8c0670370596c3306c256ec054b4d6a6d1dd9b5bbb7d5bbe35b` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_driver_contexts_composites.h | 3263 | `4a094ec47522726ff3c8b13afdc16fecc11ca38bc105a44e077e444aa8d6f8b2` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_driver_contexts_primitives.h | 4077 | `a126b77de80a268a18d6ec52b5d30300791181976208ed7c39cdd4e151c9e4cf` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_extra.h | 33413 | `638a6b1249db30ded4959a94c579f31fa08d6a9c14f6df206ffefb073a3f981e` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_platform.h | 3241 | `caa2737bef963137fa897dd77fa1eebdaaf246f5ef6b79808d8d778511bb98bd` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_se_driver.h | 67107 | `6fa22c2966bb546fd38d397ba54f333c63a9a5d31c27801e33f740bb57fb389a` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_sizes.h | 51413 | `fddf78f1a969278c91e3f1453c36ad6f5d9e02468622ad13bf9be54cf4af8357` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_struct.h | 14960 | `eb0fee7b58a733a8606b018e49a1fcd6d6adb8cd608755ecaf83446db8295a6e` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_types.h | 17909 | `3c3d5dcdb0d002a65656fba1523e39099af71c46dee52aaf4de7ce6477ec0598` | 0 |
+| external/optiga-trust-m/external/mbedtls/include/psa/crypto_values.h | 103811 | `2a4f974b9071360966ace7c7929001e981eb5eb9a7d11e8dc41b767ee22c0da1` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/Makefile | 7218 | `55b2f5160c95055f4de0c538119e49bbec29a7d33dd13a139218bb1cdf9b3440` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/aes.c | 77140 | `588444c08e861f986079ebf0b6dfde690363086bbca97a24fb7830e49595f59a` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/aesni.c | 31427 | `e519961b2a7d883d963832f81328e898c763653d77e27176a0e93ac7567375e1` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/arc4.c | 3746 | `5026b0893fe27239b71416d4bf710d0a3f36679ddab1c9e015f7180d017425e8` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/aria.c | 37276 | `621a39f700a429fcbd81eecc60e2290594d171bda62d495b634f53c67b869a93` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/asn1parse.c | 11617 | `18ab79ae0673348759cf114bc585aa11e42de2c880d4c8b53ece80250fc2887d` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/asn1write.c | 13528 | `24fc429d764b9882b1c5e5da91589c84703d7da306d7f62615a34c63fc0ba524` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/base64.c | 6463 | `01d1d7b0d853f7e9d27647fe21815e336030c1e437ee0f2bd80aadb38527db50` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/bignum.c | 86871 | `96031aae3b70683bb552257c8ffca35af4d4f7c13d4864ddda1e8372037240ad` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/bignum_internal.h | 3002 | `f525175cc6520a40232a1d6bd0be5ccc90f50e447b693050390bc31348789a44` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/blowfish.c | 25972 | `990b92268e8ee85bc3e179672d1fbb7389452241b86636a9a654501b8e1cc81f` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/camellia.c | 35991 | `e50c1186db722878bfba87226974dc08e61491899e0ca7738e655301d0ab3541` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ccm.c | 16560 | `99a433fcb068bb7471a46adaf45fb36f3f2d597a82b9ee2670e4c89fc8e6e952` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/certs.c | 105761 | `a11c0dc43dea7addc8efa255bcfebedd2d5f33a78c83342a182598ab8b14f291` | 5 |
+| external/optiga-trust-m/external/mbedtls/library/chacha20.c | 18420 | `02dd577461922b442735a55a549ae14b3a4d371c9627ebe92dfa11a67f31ecb2` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/chachapoly.c | 15988 | `f2c5f640b8dc6c75dd3d8c8df0fe12adeb1703eef75bd3c4d7c7b92021a793e3` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/check_crypto_config.h | 2557 | `d195caa223a71a0a94b506e3b1df0a6faf325f225700b618bfbf91866809f03c` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/cipher.c | 53523 | `3f0f225415f3cf16c712f379b417b9c70e0443b3b88254941d63bbfde8b00895` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/cipher_wrap.c | 57956 | `7bacbe82be07def8495582affce33698b68730bdafeac757a4182052801a21b2` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/cmac.c | 33149 | `7e18efa5e7bc6e769248ba087c204579a3e156e10c97d657cdb1a704f79a80a7` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/common.h | 14033 | `feaf8afb7f7dbb92d3fabd3a2bd8e1ed5fac71d7c0bfda87a121d4d59946673a` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/constant_time.c | 27448 | `112e5f666688082b3e53b1dbc6dc4f1aa46f87d82b1387471303d4b743e788f8` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/constant_time_internal.h | 13445 | `4ef8435725c092698a22dabb9067157402c254443f84b656da9bc364b025b2a7` | 0 |
 | external/optiga-trust-m/external/mbedtls/library/constant_time_invasive.h | 1181 | `b9815a7c493a91d1b1d0d8bceed92415dec9132017c1854e2f88767bdbe87df5` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ctr_drbg.c | 28562 | `7a3c02a06f2b498a1a9ee6db123937ac8d750539ff3be874b80856d37eaa5e0c` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/debug.c | 11693 | `4ac74136fe9c15d691e14d84c335b56e01fac64c468dbc19ee7a7d7a2087a6cd` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/des.c | 32452 | `13ae8ec554aca255aa431680d6a1a6f015d52873159802638e322d3681d4b249` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/dhm.c | 19912 | `7948fc0e17eb4d65b01bd08ac3f0265f0ee42cdc441d23ca22095eee55a06f59` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ecdh.c | 22714 | `f11458b0c265ab7e4191dc844ccd623699b403ea134dcf1dace1887b88716581` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ecdsa.c | 32420 | `75ca12889befa286cbaa7c7c6b67eee0b2d9d057dfbc32a9ccbc5198043dad4e` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ecjpake.c | 39048 | `579fbe2e8a86bac046c0e56831aa59a42a8427d95ddc384d65866a540e76ffeb` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ecp.c | 116466 | `ed7f71d653d0ca82be7341ae8941f01829f8e1cd9b2aa9cd342ed6e851a6a5da` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ecp_curves.c | 58996 | `76faf4daff4cb0b1c6e44654047f44689504c3380ee50f3d73dae41e9213ff1d` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ecp_invasive.h | 2510 | `1605f4db394f0217c9767d166ad4679cb6cbb2eeec85af5f0317151fcb94a2cd` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/entropy.c | 20588 | `6fe5e774501075d4104019b5b3289f49580ca662dbf0c60749d07b3158981441` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/entropy_poll.c | 7148 | `5a4e42b098e54f8e07b0dec0d3cf8827e8a91d80fd343ddf649f392d2256be0b` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/error.c | 40939 | `6bd67e058c1f0d34d228731e853683c513fcdd2d2d645b6c28a4ea8d86ccbf5b` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/gcm.c | 33341 | `762fd8017d9f213d66b43622591c0e350f6d09759847f23b957dbbab313f2db7` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/havege.c | 8368 | `d6444f104129dc013eacda33e3263345eef3460c765c74418cb1775939ce69fb` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/hkdf.c | 3961 | `c23ddf951e5037cf279a8974a6b228711ecdc0e7ada33b0eb3937f540079391c` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/hmac_drbg.c | 19107 | `6165252af8f7b852be893123e30bd3b8f959f81e51dfefb6140211702a3c3c44` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/md.c | 22999 | `68dd76ca177cc4235abe2be33c3a0964bb41bdc320c6a5f720fb4c77293b3b9f` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/md2.c | 8723 | `1eae2d1674039f253c8cd1e06718471cc5fe960b38cce7daac4da77ff912b303` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/md4.c | 12723 | `8b9b9b6500336bb018df5277d263643d3bbc69cb178760286f6e406c799418f4` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/md5.c | 13534 | `0ed84c7fc09d5225901bcebf4aa3f7a39e1e2067a7a87a3570f44cff1d3d42c0` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/memory_buffer_alloc.c | 18428 | `62207d93d9f70b6cc4d092041439957fbe2acc9988bd95b2c7677848964ab741` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/mps_common.h | 7310 | `ff34ffcaec614863d545b74d227952d5327038bfd14c96e7c19c4e4d56226671` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/mps_error.h | 3159 | `bdf857247917b234f0264500345f8a3025a2dfdb85c726c0480f4973bea4bd4a` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/mps_reader.c | 19444 | `477106925d9eb4417d0fa593b90300c2856aef82ca12e65749f6754cdceea62e` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/mps_reader.h | 16990 | `5210c86b7808831d74d2a8425efab2b7286d4fedcaafbed6354e1311b2046bdd` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/mps_trace.c | 2296 | `3f83af053c7f7e3100b8670f8916a040b2034bda7870191fada367442a13334e` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/mps_trace.h | 5552 | `a3f50e5620a829ac8781db1cf82c019609a4e210e1a8e5960295d926aa273051` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/net_sockets.c | 18091 | `0e67aa693e2f5ff0ffcb470dd6f572c1a26aaeed0d3b81bf6144cf5343032da9` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/nist_kw.c | 21613 | `578345688262c6434197aa2bfc9e3c4ecc01c7d63ef2dd57fa0404091cf28ff5` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/oid.c | 28486 | `d26d9e3526ef92d2a7b2bbd7c75f94416076f9cb1d74c70f0ae0f5e554f880f6` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/padlock.c | 4160 | `9b5abe700a2700e813e166e62bcdd047397501160cfa9882ff9838827de591be` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/pem.c | 14185 | `d80131e06b5f65bb5fa5cee8175f9f64105376008194251f83c720b1b8716d04` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/pk.c | 18972 | `35949720795b4c2466eee4df54d449a9b29f3859bad67a0998da54b9a12ca64d` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/pk_wrap.c | 31703 | `973645d4a75158802b4395949dc98ba725e2e1df29572308f6f9c580b837aec5` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/pkcs11.c | 5709 | `738d5e954d786965a9ddf15ca5081e8780d175f9ff0deb4c399464aaf7b5fc71` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/pkcs12.c | 14196 | `8f0c62f0bbb9696bd92387194e67510562421b9d7925f8e097ec09f3e9c12cb2` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/pkcs5.c | 14436 | `f87c1a36f30bcbbfe623cf40a4327cc5f0f48166df0edce04cceb4b483c1910a` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/pkparse.c | 46959 | `dff2f1a1ff92dcdd430611ad9e24c00b14957d84ad6b57b67687a9ce4a3b3a0f` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/pkwrite.c | 19933 | `0d2b67da964185d50236ad6be8e80141c47ce177dc639ef49cb98a562594dd76` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/platform.c | 10086 | `4d85fe95a92d53d3447cf220de93f414f6e26a006d6abeb15ac27430402d56b4` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/platform_util.c | 4301 | `1cdcfdf0f75331aabe0770af6722f1a84180677ea20b08f58e58b11e1700fc6e` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/poly1305.c | 15178 | `a948edf300dfd96383b5633a13449ac3b86f535fabea09eb5f3df6fe96ccf5ea` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto.c | 193222 | `9e98ce141b8f01cc23740a5d030b34e69b328ae0342f79fcf6cdebb50d764dda` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_aead.c | 14084 | `59a53040a6ddd00824d7202ad3c759f5a276265123dd8291322df41b75eb13ff` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_aead.h | 7249 | `4b04ffc71a94788d92a5ee931a6926f2dd2468b618b4c8a63dcbbd4e1975f1f0` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_cipher.c | 19142 | `4180fe9761dde11ae9704e07921ebb1fd854281d150951e9de4019244bc68217` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_cipher.h | 14482 | `5f19e2899bb267a6f3bf919951b982e2addca1290bd7a8988e9e6495f6af1748` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_client.c | 1965 | `17b293e90e0df7b2ef671c0bdd3a0818da826075ad74d019979aa105a8a56c09` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_core.h | 20982 | `5318888e50eede9f0b771c430ba778f19f0afb98805952f236c57b1b82aa9133` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_driver_wrappers.c | 69126 | `d63f68ca5383f600b74f831dafe5706e41d90db69972d4f1445115d0c803abb2` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_driver_wrappers.h | 7618 | `81770b766f77aa8a842c7fc444427b2051af56b5b6733c2ff1f1731901629c8d` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_ecp.c | 15973 | `82d3f58fe6c0ad3065356503c41c268216180c715f3caa5347521c440badd3b6` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_ecp.h | 10074 | `bc36ab4f0af6af4f358b0f9bf8fa8161a95ff32786d9c1dfb00c2dbb80acb686` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_hash.c | 15054 | `d5f1842a73a633d51de072740867086b3d24dd86d1dac35ac3eaab465663aa81` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_hash.h | 9486 | `b31deac482df4c4527e3219cdf92e68c3737ca0ea29345ccd6d704484ece3190` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_invasive.h | 2739 | `8368b283c04dcedabb44b84181ad0a2cc52352054715088fac8a0c6e448f538e` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_its.h | 6516 | `880f792a1dce84f9fb661355d04dce8144b30f9dbc8ba22c2d0a697cd9605552` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_mac.c | 14996 | `d1657488d0680a0d2d076652d29210c07e892ba5df0efccdf51cf932b582fc15` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_mac.h | 11765 | `1d3d6bb5bcd2052ef8be653b3d7db5bd0fd31ce1a56380ee2bce27de98dc1d46` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_random_impl.h | 6523 | `b5449d0d1c57f6349d734dccdb86a0fe8c499ef3c874f3f44e333b44055690e5` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_rsa.c | 18239 | `b9571c0777dbef26e58760044bd61d5e2787767bdae0001049f67c49694878fc` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_rsa.h | 9587 | `f0aee3ce668f2ef4d8369985ca9ea11c61f886df6d48c5e539c2763d12f9b3d6` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_se.c | 12304 | `7ed16a3c95b2339367e240bd1305ae88490a1c991425f96899b9ba3eebe68076` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_se.h | 6502 | `78b6513fd6c39cbdf4eec1394ba2217049a3ef133655c14dff534d2f5bd16388` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_slot_management.c | 18091 | `ac9535b5fd16a06dc4e4f13c992233a0a4ca67d74ae2bec9da34170a19088e57` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_slot_management.h | 7621 | `eb3ce308c1230bffef9aaeb65ef978159830e6b16f5178a7a4039d7dd6d8c073` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_storage.c | 16357 | `a9f13f46b5efbf0d438fb069b726c2069827b2651656b1122aea71a324551435` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_crypto_storage.h | 15170 | `9721fc7378dfeef38fcc8fb370f5abf080ad5b0a5f899129ef99f4a168a74d13` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/psa_its_file.c | 7303 | `8d778080921d06b288d162cd9751832d9b29a7d015179134725a2cc39545a61c` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ripemd160.c | 17332 | `393289530b236a1e59b17e1681497317baae88599164fb86e2483936165a9db7` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/rsa.c | 80229 | `6f158d9f7a6814dbf704da0bca11ebee4345c5ba8b3de67abcde16f8409e08a6` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/rsa_internal.c | 13631 | `b4a7b8f7f1d44649afbda3ef3be45cac3d3818e52f669801b43e940223094a87` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/sha1.c | 15936 | `d181e7fc43d625a7aa9159111e41ec231bd55954baddfe0419c9150c62b9157c` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/sha256.c | 16414 | `d9f4fc60ca752bfeb2f966aa91a0395a2412eb6df68670cb01c78e281248392a` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/sha512.c | 19152 | `f031e4397aab648361e82eb6d798ff620551c412136fa5f903e4d821677aa2dc` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ssl_cache.c | 8735 | `ae9ffee5e76f09d461e3536c9301b08af6636f09db5c329d3502ad40af8946a4` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ssl_ciphersuites.c | 102657 | `89b7cd5658da58afc4df5efd04647c81f3869e5574c35c5e5b32e64b332e9cd6` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ssl_cli.c | 152841 | `122d8e8198091bee8be505987a2bfbc4ac387889a602d8cf0b4b78d64557cf1a` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ssl_cookie.c | 6618 | `a1241351db2618078da95968809cf8cda9271a5aed60baa836cf039bb04d0d87` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ssl_msg.c | 204502 | `0d424c196bec5d3975770d4cec91a320e817dae1b505e9d5e37bdb93ae94ad18` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ssl_srv.c | 163543 | `c18b4f3bcd5af0e98f52b7768a1ebd7dcd66db9263c1c088d1176badd188cecf` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ssl_ticket.c | 12076 | `6a74a69925b3d493174878a63f4cb902704b23c123bc1a3172dd3227815ad11e` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ssl_tls13_keys.c | 11852 | `67d21256cbda8f10203eae8d765fcc85df8b6e1ce44f0bd43eae54cc002b7ecd` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/ssl_tls13_keys.h | 10930 | `d17d4159ee45601e8eacb66b1c01e0df9738b55493881ac08f6372caceb83314` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/threading.c | 5697 | `1f79e07a96116e5f74ea36163f349f727e09d2c24044e3cad8e230f9fcb8d1c7` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/timing.c | 13872 | `0f44b540c64f2bcb0243ee06416458193c2df5660e9a1bf7af040f08aa55154d` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/version.c | 646 | `8a76e2b4647b9d26eaa49a9f297f245c99b2a2f05a29e30227cfa9fc6a95cadc` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/version_features.c | 30635 | `4e595e71a146a258ad3c458a5c07cd392f3e1088838a4c632e123e962fe10f27` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/x509.c | 31731 | `6621c6933be9448391c2935e1a868c96dcdb05841a0c22a59eb25302b2de7aaf` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/x509_create.c | 12917 | `92b8036c5c41d07451b21dd1b9fadf90c22b770d4f7f0c21f15cca0e490b746c` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/x509_crl.c | 21357 | `8e345e8d33d76ab5f2207e95e5507b75bd801b217945fc747e79d3a820b87469` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/x509_crt.c | 107834 | `775c25456678fdc32960761ef6d18cc18e32fe283fe0c578bc3ceeb77b9f38a5` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/x509_csr.c | 10511 | `8fe51440ef043f02e6aedee4ba06a3b4705aa8cac09ece6e8ae569c51ed34227` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/x509write_crt.c | 19425 | `8fbd7ff86258545aa2f7d9d96aeb8df39f4b7a33e3223f5ab7d778be1ee5cc00` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/x509write_csr.c | 10486 | `4149661e5b56972fd0d78aeb9162141fca4270d9c23a175ad72a4ef301e58589` | 0 |
+| external/optiga-trust-m/external/mbedtls/library/xtea.c | 5684 | `486559a0fba1e481dca6ba3ca849212f83ebb3746ae9c42ec36f6215bb1cfcb8` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/Makefile | 14888 | `8a62ee36dad37f800e02060d83fb1095f64f7b7e6da62a5814623e10943a3d32` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/aes/crypt_and_hash.c | 17872 | `5462b4f3c6745051ec2407f77805bd0a3b9f4f1b08904cbc5c629ebd19cba93d` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/hash/generic_sum.c | 5350 | `2cb7b45299c3faceba2bbb31808a5f61c1d5aad278165811801f739e6d14c844` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/hash/hello.c | 1053 | `b07791d0a4783b1d28a86967b07e720cc0acb6f644c9be8b4d39f7f4ec4fc75f` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/dh_client.c | 8204 | `2221b99cb32749f60e0c2475e80f6f4a6d092fe1c788675c77b5c00ee03ed595` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/dh_genprime.c | 4832 | `61f7a5a24541d89df5832f8193d975c55019efd141cf53d029d01835437d872e` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/dh_server.c | 9156 | `253f82848c2298e6fd217251e91b714d29a1fd4614911886a9cb84a63b723eae` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/ecdh_curve25519.c | 5658 | `b35e922dfce115023023ffa01347d5ccd536cec7a06c9f05adc575ffc09af810` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/ecdsa.c | 6191 | `31d3a34a16ee69913ddc90994182ba8a726a93d60aa45610616097e10f39b233` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/gen_key.c | 12846 | `25025ef7bfa41c7a0bc3440ed80e906a96400f31e1edcd083a00e28029c72701` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/key_app.c | 9353 | `778d914eaa79058d041e8dfa46808756a1bfde0b19bae49a4d9ba21c945ebe76` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/key_app_writer.c | 11791 | `a997a55b59b3eeb61b8bda68de0b63f6eecb4d02ca2183f792717dd5ded40ed8` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/mpi_demo.c | 3043 | `d90bbdb03e3b432066490b6f3f6353e5dea09269aef021dc51ec27fdaa6a220a` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/pk_decrypt.c | 4472 | `2bbae5f1f21376f3a81410450109de5615b8fba9a0762b2828f2b50ab299db92` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/pk_encrypt.c | 4626 | `f03d42bd39cba16efd818543d5d8ff316695227fed5e3d5b36fef0b3087d96a9` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/pk_sign.c | 4646 | `5247f6f5526a1034be4ce5746b00326cf57ff94f4f58fbf0b773e6c4749e2d54` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/pk_verify.c | 3566 | `3b10d1d28240ded0629903414765d1ba0880ca37b8e37d2e2e38ca844c397c03` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/rsa_decrypt.c | 5288 | `b364c0a166cc88ace28cf34538dc08bd440893338ee729a5fd496a28f801b452` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/rsa_encrypt.c | 4489 | `efb1d34a789f7f5dc463471c594a395b6561dcdecbc08c17351a694e19d59263` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/rsa_genkey.c | 4980 | `f9a56615c27e88a02ee033e0495e771265316b6e6009328f0f5d8f7edd8f77f5` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/rsa_sign.c | 4806 | `34148f4441d899e08aa5fc969336cbc6b2d801c2a010bf56e9492e686edf3282` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/rsa_sign_pss.c | 4702 | `dde5455fdb5339e037b94b352257ef03e830baef0499d08f377d9d7c44f92487` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/rsa_verify.c | 3541 | `ad9a60733a31f95ac870aecca0b6d9fb6710349c349f34213ad6bd2b61dde3e7` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/pkey/rsa_verify_pss.c | 3782 | `6df6a62c3d88ab6d02a1eb9beea5aa974954b18d8288f166cf0d9d58ef906e24` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/psa/crypto_examples.c | 11538 | `0d6fb86f599dcb107149b0596b1e6089d466830f6962d7150127975358c1b3c5` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/psa/key_ladder_demo.c | 25354 | `d9d4744b48e531a00011357c0524a6a36b82a3280e4304c9ee0f6c6fba7c490c` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/psa/psa_constant_names.c | 10642 | `147d74c14d0486722e0fcb78dd9bdf84c9b0d6202a4c91d8ffe292a733861060` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/psa/psa_constant_names_generated.c | 25621 | `a6751178b0b536bbb05c633ef097eeb19b5efe9c8e35ec02524120cacf3b75c8` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/random/gen_entropy.c | 1951 | `6b209f565e66a95ef2b3d0e638ea69e3e701f9dc712b3a2f7f7dfa2251e9dc7d` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/random/gen_random_ctr_drbg.c | 3157 | `a33f758aee6e941ba2ce2a6939c60cab56adaf4822a910e8863acfd82d64e9ca` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/random/gen_random_havege.c | 1943 | `6e3d53a170aa0a54df36ae789f7d34fed6c40ae46dfc1ff6f11d859ca44de9e2` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/dtls_client.c | 10199 | `f4e7cd2866b1cc8327979673e07f1b5ce321d7a538394881f44d67b9dda71eb1` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/dtls_server.c | 11913 | `a176ea6404962f96060e8e63d0533203ebf8ad0f7d8729709899f0c7bf836173` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/mini_client.c | 10014 | `921682f87aa11f24c8912a37b89a88c88a430c03ea839758c8354f039da56830` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_client1.c | 8555 | `020c756d47015d5f3f0f9deb08528e6f4ca37748a384b2b3956d1cbf1677929f` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_client2.c | 108872 | `91becf011cfb0ba9c3a40ab1ca8e965591820727523a6d8bb704d832c589e5bf` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_context_info.c | 31777 | `cfab3b5c7d0dba7e78d018190df114d6844c8ddca1b88e3be1fc0ce8487ea89a` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_fork_server.c | 12127 | `920f12a5ebf5f84a26fba63423fdeaae54c0577f818ee8bc7cea070f54e704c9` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_mail_client.c | 25298 | `bc9dd09ba6f839eae7d560d594468dbd37e735885c4afc53f6a602dcfd1b5c1b` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_pthread_server.c | 15038 | `e6ba24d9c4709959e3ca2d2b565a6d693616f28627c073d9af035ab4bf73ad52` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_server.c | 10904 | `5e43e1a3de1a8e77ce4e98168af1f7dd67be6253b287695936a3e88685d8bebd` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_server2.c | 143823 | `7f5f18c63130d392c3442f7665626423ac0bd2fda8af0562313c22ed6d726b3e` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_test_common_source.c | 9088 | `7794ec271249e1a25e6d699867fbc9b410a0fc103c14f966303acd4122c29ad7` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_test_lib.c | 9052 | `5630b1c00faebc1fd6b83c267a8546f724c9abf364ab7e787d089b9eeb3322e2` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/ssl/ssl_test_lib.h | 8980 | `80fa6c5ee0dae38d54a89eb515a9a5dcc1f0886bd722dee8d9ccc6f67acd969d` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/util/pem2der.c | 5773 | `b26da96a99c4a5a457e1f64fa743c40698b844ac3ce6b86c8159306e01919a77` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/util/strerror.c | 1587 | `6f18e80e1c29506cd0a67b6dd2e7e97a1705367a62a740a08cc34391329dcecf` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/wince_main.c | 623 | `31571695c3d1103b417df7c3d10f79415993503f847709abd4cccaead8d3a65d` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/x509/cert_app.c | 15105 | `f60bffc7246c6add5aba3c313756d4b0d2f599f9871dd3d8f7b6b43a533c2ca2` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/x509/cert_req.c | 13130 | `8c4d3f6ba1c96008e4df0aaae19bba1010f9e019192ceff4da943bcb5ca68ed7` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/x509/cert_write.c | 27829 | `12da4c19ed21bf3a9e59fea037bb1948b7c8cfc38cdeb572a48d2d807f9d98e8` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/x509/crl_app.c | 3251 | `74ee0c92617ff0f64f45017b48e351c6906d5aaafddd48632deb43584069fbaf` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/x509/load_roots.c | 4409 | `8c5b0f696ca2993999080cd0a66a7a391dd185d761f5f765a8109e23d4b0ae79` | 0 |
+| external/optiga-trust-m/external/mbedtls/programs/x509/req_app.c | 3269 | `0489cf767efe7a1429f8a2a9fcaa82247d41a404957313a69da1c026483894eb` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/abi_check.py | 27528 | `0799373a0af47c3c7c42cf412170607b0f2b8b107bd365b84bbf08dcbe6b8aff` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/assemble_changelog.py | 21022 | `d97f0066046437ab1c7efbfad666258d210c92bcdeb9b6f115759e24bc12f634` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/code_style.py | 9164 | `e2a482ba81dfeadc0ba478182994640dca9f4e7163aba1565eb80b968b097d32` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/config.py | 24055 | `b1ee20aeb1f4d79c3d7a3a6b89e3c490f257207ca6e75330702aeb7d59d6d8a9` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/generate_psa_constants.py | 12051 | `aa486f5149ea5a926ac4b56005fe99bf6874d44da74d994669dda71712bad29b` | 0 |
 | external/optiga-trust-m/external/mbedtls/scripts/mbedtls_dev/__init__.py | 146 | `b4c5c80120c7707ab1c6e27adc8b6dbab55388d5451547422263e071421f396b` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/mbedtls_dev/asymmetric_key_data.py | 13650 | `6119e20d30972b0862d8ed4b7ad5bc591bf23a7fad9ba65aebf60490fe13434d` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/mbedtls_dev/build_tree.py | 1800 | `66cf4ddc3f649edc7286db98481b05e831f461b90ebab2ad47263135b94ead3f` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/mbedtls_dev/c_build_helper.py | 5267 | `3d8e44865a5b128819f30938a697173fb7b91ab6c4d50e6f9e0ece18dd248a8b` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/mbedtls_dev/crypto_knowledge.py | 21565 | `57c8e9be81ba34f71bd99d872132b994490a596f15d1005dcc57ad8eda80ffa5` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/mbedtls_dev/macro_collector.py | 23164 | `8f3c473aab578ec275089d234a6108ffeb391e27a6738d28d6b4a7765ed04735` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/mbedtls_dev/psa_storage.py | 8042 | `ddea8540c19fbe27efc9be7429d0e205bfa3102ab0b8ddedb874795d8f8ae56a` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/mbedtls_dev/typing_util.py | 1053 | `6ccfce02b16b7586b58d84426f37297937c169f5a632fd7eedbf7135389443a8` | 0 |
+| external/optiga-trust-m/external/mbedtls/scripts/min_requirements.py | 5123 | `ebd8b3b685dfb5116ac999e617127e8d19aba6d404e7b18d2dae18fab9beb915` | 0 |
+| external/optiga-trust-m/extras/pal/NEW_PAL_TEMPLATE/pal.c | 427 | `621e0362378bd3633532f2cc50761a91144a71a77e9244c4ce4aa2d50e90f519` | 0 |
+| external/optiga-trust-m/extras/pal/NEW_PAL_TEMPLATE/pal_gpio.c | 1328 | `24d7cc95db172713d4037b658b29f44ac53076c1c7a77267cd54d4a3afd30a5e` | 0 |
+| external/optiga-trust-m/extras/pal/NEW_PAL_TEMPLATE/pal_i2c.c | 7973 | `55500b391f4da3004b061f32168e329e426853bace42efa11f9ec6101fe1a9d3` | 0 |
+| external/optiga-trust-m/extras/pal/NEW_PAL_TEMPLATE/pal_ifx_i2c_config.c | 1701 | `107698839346b407d69ae8afa676934780e9187266728e41a9fec69eaffc1df3` | 0 |
+| external/optiga-trust-m/extras/pal/NEW_PAL_TEMPLATE/pal_logger.c | 1473 | `e9ea008652c094a51752a62eac71fcb4e921760e5a09f17c356ff08d3010b2a3` | 0 |
+| external/optiga-trust-m/extras/pal/NEW_PAL_TEMPLATE/pal_os_datastore.c | 6985 | `84608a5bf646be321854c20e09679d63cd027a485a0d13d3c9af396465e89725` | 0 |
+| external/optiga-trust-m/extras/pal/NEW_PAL_TEMPLATE/pal_os_event.c | 2136 | `98a480748e38f61c378ba93adf4ec2983ae5288ca0c4c1fc68f5fa4cb0ba65f2` | 0 |
+| external/optiga-trust-m/extras/pal/NEW_PAL_TEMPLATE/pal_os_lock.c | 1467 | `972f1b22787bda3ea15a9086f960dad6c342eae8ec6f022a0dca708947512be1` | 0 |
+| external/optiga-trust-m/extras/pal/NEW_PAL_TEMPLATE/pal_os_timer.c | 1613 | `b92db115f9e71116a7b29097bd95cdf543508afd10a502fd3f2884fc6d1eebf5` | 0 |
+| external/optiga-trust-m/extras/pal/esp32_freertos/pal.c | 427 | `621e0362378bd3633532f2cc50761a91144a71a77e9244c4ce4aa2d50e90f519` | 0 |
+| external/optiga-trust-m/extras/pal/esp32_freertos/pal_gpio.c | 1351 | `2b8e77f4c992140f678da7b1b4978cb0aaf45a9194fcdcd43e06e2cc2e83c9eb` | 0 |
+| external/optiga-trust-m/extras/pal/esp32_freertos/pal_i2c.c | 5662 | `f75764f08a4719558efe78f5578e988a2f8ecc6776edb959473fee6b0338a819` | 0 |
+| external/optiga-trust-m/extras/pal/esp32_freertos/pal_ifx_i2c_config.c | 2492 | `eb8a64423b2324c5d193da641f2f190b7cdb1a76b266a6719890ecd12d64a4f3` | 0 |
+| external/optiga-trust-m/extras/pal/esp32_freertos/pal_logger.c | 1294 | `d093db0343078a681e462f86216856635230e38f46eff1f40b580e4c92939619` | 0 |
+| external/optiga-trust-m/extras/pal/esp32_freertos/pal_os_datastore.c | 6973 | `8a99f66dad97883422dd4022cf919733a8b68ff25c6095b1d60e1f878437a0cd` | 0 |
+| external/optiga-trust-m/extras/pal/esp32_freertos/pal_os_event.c | 5662 | `8f365e2202903ca85793274085e190ba3e15cbcfa3fa8dd705e5cbb1cbdb7c9f` | 0 |
+| external/optiga-trust-m/extras/pal/esp32_freertos/pal_os_lock.c | 1374 | `5e6078572936cd118aa27af03e38d68d2805db37ccb4054ce8ad2b42d350e5d0` | 0 |
+| external/optiga-trust-m/extras/pal/esp32_freertos/pal_os_memory.c | 839 | `c0ae26f86f304ffe67250ce4fe86b467f96653f6e7f7c3f35e621eaeb9acf37c` | 0 |
+| external/optiga-trust-m/extras/pal/esp32_freertos/pal_os_timer.c | 1251 | `206dcc128a7a9fc5ab58acf0a6ab0fdb184b368de089d3edadce28daaa725e7a` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/include/pal_common.h | 1855 | `dae35039cf5926433c811fc1ed52110c6d9e547ad6948df12f50eb7ff6ec0c45` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/include/pal_usb.h | 2847 | `f53692f01d8547148ec29f73074f7f98d55f2e279e585fe35c06fb649e0645ec` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal.c | 4208 | `f3a1c5cbbe3073ab884fcb55f651fa60700d1d390d01306cf41665cb94f37471` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal_common.c | 4837 | `73204ca05ae2c5b4f2036f03e0f534c833602a0b3ced34d0ea59f7ebb017cb46` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal_gpio.c | 3127 | `407c63c22a9faebce58ea2a13ea411e2f8ef5b9ce98880229a372bef93f992d6` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal_i2c.c | 19791 | `0bf83485dc92091ada0438c100b677fa08a7afa060d1c77b7812a6d41f5dfd74` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal_ifx_usb_config.c | 1878 | `24540c0c9f2a4ef397b0f12303dae20a6de64dceb4078f4b6be0ba0c86da2423` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal_logger.c | 671 | `264aff5b237bd3c9d611b5f47bf69d74107a0f252b3639178c8347f3fa940e5f` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal_os_datastore.c | 6985 | `57f940a64d55c7f29cdc629203c18b63698e07c1cabc6c95dcf7e37927818d92` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal_os_event.c | 8176 | `f6e053916b453b9e34c4095ee556fdb94288a052fa4921372ed28777f566de36` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal_os_lock.c | 1213 | `d12f2e81acfd1c22753c1318490e9e6e4a9da7a38a8b7ed47d9fb3b16a82d280` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal_os_memory.c | 819 | `ba7ba7d665ae7b923c0ccc2f857a6c2afd74950b609eb4122fd4e1e9fe4b531c` | 0 |
+| external/optiga-trust-m/extras/pal/libusb/pal_os_timer.c | 2933 | `17650ba787ecb331f669aede34ffe18918217de867504ff1fbf54adee1853dfe` | 0 |
+| external/optiga-trust-m/extras/pal/linux/include/pal_linux.h | 1096 | `30f9edb0d685ebb5c9d97420949397433da20f8710cbf29630d5acc7e22752c7` | 0 |
+| external/optiga-trust-m/extras/pal/linux/include/pal_shared_mutex.h | 2430 | `169c2c3f0ba12492afd685e00a9a08010d3184085eb4f5a0a1f5caf6452c3346` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal.c | 1091 | `3d432afdcd12d2abc62b80e8783cdba4bc9db8c39510801761fe9871006e150d` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal_gpio.c | 4456 | `690f41e642240d66d91667eb62fec7ab9b58b01a67fc9df253425071a000a268` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal_gpio_gpiod.c | 2107 | `faa5f67e611e0505c34be780fc83aeb5c6ade5c9ceecec030acac6644b33f1dd` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal_i2c.c | 9021 | `7316cf9961ea426788cee69fc6118d892a9b164f782ad834e2f9fc1f44063425` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal_logger.c | 671 | `264aff5b237bd3c9d611b5f47bf69d74107a0f252b3639178c8347f3fa940e5f` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal_os_datastore.c | 6985 | `57f940a64d55c7f29cdc629203c18b63698e07c1cabc6c95dcf7e37927818d92` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal_os_event.c | 6154 | `fbe03c26a4fc05d2d96eb9e5302c345158f690dd869d152f5cf335ab889470f3` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal_os_lock.c | 1259 | `32fb67981f635885898607075a95b100cb95b42a77ef23ded92c680186c992e6` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal_os_memory.c | 819 | `ba7ba7d665ae7b923c0ccc2f857a6c2afd74950b609eb4122fd4e1e9fe4b531c` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal_os_timer.c | 2570 | `c798f7e107625714a5e040d77cb1bd258127a241ce4212878cbccf18a2ce73f8` | 0 |
+| external/optiga-trust-m/extras/pal/linux/pal_shared_mutex.c | 5746 | `86d3a4bf7ca9e1e7deb5714c817b18b25d9313cc8b98aef5a11274cb7fc106eb` | 0 |
+| external/optiga-trust-m/extras/pal/linux/target/gpiod/pal_ifx_i2c_config.c | 1351 | `d0814ae0243de559c9608bc1ea8295ea0ef5d93193a511f6282d70d586aef9a3` | 0 |
+| external/optiga-trust-m/extras/pal/linux/target/rpi3/pal_ifx_i2c_config.c | 1290 | `471f441c3ba4dbd5edaf18f34156bcf9c7889a4e89fd1eb3cf8e01bd87af5002` | 0 |
+| external/optiga-trust-m/extras/pal/linux/target/ultra96/pal_ifx_i2c_config.c | 1495 | `a308a37366e12c52be615a80b2ebcdd4fc2b94093fea5afd0e60448ef48287aa` | 0 |
+| external/optiga-trust-m/extras/pal/linux_uart/optiga_comms_tc_uart.c | 12994 | `100560bfb0bc4bfbe933484b2c5c03e5e11c431f9ea6bf25aa43652f09320e17` | 0 |
+| external/optiga-trust-m/extras/pal/linux_uart/pal_config.c | 1246 | `da909303dcd1cf117015c998223fa948cbcaaacd4c361938a8f236020118aafe` | 0 |
+| external/optiga-trust-m/extras/pal/linux_uart/pal_gpio.c | 2647 | `4f03bda74d928e2f3b133975b6b72bf19fe57c9cda2b0b8cf7ad847c6f6bf104` | 0 |
+| external/optiga-trust-m/extras/pal/linux_uart/pal_logger.c | 663 | `cb5fc6b639c4d7eb7b67ff91aa6bb5d20eecc5237845de70633b8edad081caaf` | 0 |
+| external/optiga-trust-m/extras/pal/linux_uart/pal_os_datastore.c | 6969 | `c16dbd56f3a9ba3fb3db0a746c6e75049eeeab7a69dc4009aa68b8d541163c4a` | 0 |
+| external/optiga-trust-m/extras/pal/linux_uart/pal_os_event.c | 5408 | `e00a6fcabb80619e6caffb67d350fd5cb7f77d15c9ef9e376154edfb64213feb` | 0 |
+| external/optiga-trust-m/extras/pal/linux_uart/pal_os_lock.c | 1199 | `04dbb8fc244af486b96290a5d3b950dddb8290a35f5a6c155e0fa125686f8dae` | 0 |
+| external/optiga-trust-m/extras/pal/linux_uart/pal_os_memory.c | 806 | `5d24e35bfd6a766fe7aa5a70b20e9d68bd1db544b3ff447558aff4f335281827` | 0 |
+| external/optiga-trust-m/extras/pal/linux_uart/pal_os_timer.c | 2553 | `50ddc955bf53d16996cd18107a93f59262f7daacf32b8798de0cf2978f16ad99` | 0 |
+| external/optiga-trust-m/extras/pal/pal_crypt_mbedtls.c | 9145 | `516a98a06598f04a6612091547629ccc9a08d730d7663bcf7e7d1b13541814c2` | 0 |
+| external/optiga-trust-m/extras/pal/pal_crypt_openssl.c | 7298 | `8d2463832286f556e162cd21b76efa1866004443911adf61eda99f730e870c85` | 0 |
+| external/optiga-trust-m/extras/pal/pal_crypt_wolfssl.c | 5485 | `2c9cf7b5b1323a7661ee53dfee4b1e5ae15900f4ec59008e830857afde54ed8a` | 0 |
+| external/optiga-trust-m/extras/pal/windows_uart/optiga_comms_tc_uart.c | 12156 | `a60dbd36a270ff83aa9aefacc240912a46958a8ec94f68a88ca03146a784a0e2` | 0 |
+| external/optiga-trust-m/extras/pal/windows_uart/pal_config.c | 1490 | `b44f3d64aa97d677cd862d10cfd56b4818ab6569cbd778f3be1c0aa935c0ee70` | 0 |
+| external/optiga-trust-m/extras/pal/windows_uart/pal_gpio.c | 2645 | `841d6ea98512012c7e735d42ed7f8e354d49796f7cad78577b34d68625425a78` | 0 |
+| external/optiga-trust-m/extras/pal/windows_uart/pal_logger.c | 661 | `ceabf51d1753a9f71907f09b085ca42fdca7869f1f966ef095ba619906bccc95` | 0 |
+| external/optiga-trust-m/extras/pal/windows_uart/pal_os_datastore.c | 6967 | `3149a3f65d234ce711dee5cbc9c6ae28a14041fec53d641b8789f3ff8ca53fcf` | 0 |
+| external/optiga-trust-m/extras/pal/windows_uart/pal_os_event.c | 8164 | `eb58ff9d04fdb15662dd346f014757dcb9bc4fcab253c9d733f6646070172737` | 0 |
+| external/optiga-trust-m/extras/pal/windows_uart/pal_os_lock.c | 1197 | `762b4e58112fa1caeaa2510acae553bb488fe7711e7e3e38b9fb06a5e5d52c84` | 0 |
+| external/optiga-trust-m/extras/pal/windows_uart/pal_os_memory.c | 804 | `993d9c89f2fcf633fa2724e205b7276896ac1cf48b0cc38a662f37d0e2c05d2a` | 0 |
+| external/optiga-trust-m/extras/pal/windows_uart/pal_os_timer.c | 2918 | `9227155860b1f302ec4494821cce81931cff3e20385d25e75b4786bc65b07857` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800/pal.c | 427 | `873f337134f79c3f1e180061a0ddf2e828bb1e4e1618afaefe35c9f679b40f2c` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800/pal_gpio.c | 1100 | `8d5211361ac8abb6695c8b27017f5324428f77c449c83cf09ccb823c4edc5502` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800/pal_i2c.c | 7489 | `5b371eed426b07dc9bd420776c4f0031949cbd5d41cb098557de3c93ffaaf529` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800/pal_ifx_i2c_config.c | 1062 | `f6fccf014902d84742cea8d08ec00d28b7de52831e650682168177648d8abab8` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800/pal_logger.c | 4363 | `f6271c389ac5bd7e9c484e3e629550557d1050f28500e6c40d137e3b20901005` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800/pal_os_datastore.c | 6985 | `13b62b6a32ed7766d7c18caab6b3c15913b59de2ea68cb6065f6dd6d29db3ffe` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800/pal_os_event.c | 3103 | `aa134b396c1497c1087c5d0b07fdb4f6aeb9353f2ab3ed6805be99bdd1f53016` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800/pal_os_lock.c | 1217 | `bad165510a1641ba118a6bc6fe087aa37a0d2f16bdda74810dba1e1cc56fee80` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800/pal_os_memory.c | 838 | `ea531cc0d14c39fec594711d2457cce4b8b34ea0d68787fe48c272ce9ad163e3` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800/pal_os_timer.c | 1831 | `77480f27da45706a2e5ca0e4e63dc0444abeae4bb2b942e8cd13a1781abb7d73` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800_freertos/pal.c | 427 | `621e0362378bd3633532f2cc50761a91144a71a77e9244c4ce4aa2d50e90f519` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800_freertos/pal_gpio.c | 3852 | `6e36bbf66490ccdd5589b924bab7c4e5289bc54abac71992a41a1bed2d8d6b98` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800_freertos/pal_i2c.c | 19383 | `246e7fb5df70879a76c21f895693ffcf36e631b5738520d9d43c75da6cc11fe9` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800_freertos/pal_ifx_i2c_config.c | 2564 | `352ae0fa51c9e125e90664f300ec7e3b5489b30f8ee4c979324c70b1349e1732` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800_freertos/pal_os_datastore.c | 6985 | `57f940a64d55c7f29cdc629203c18b63698e07c1cabc6c95dcf7e37927818d92` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800_freertos/pal_os_event.c | 3831 | `546966b77f5424f83d937aa1533d0e15889765b446d696e9d81b90872f8279dd` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800_freertos/pal_os_lock.c | 1549 | `a01919e188f0530304c623b1a2512a9a5691a8be5c73d9e72f4c18110d876487` | 0 |
+| external/optiga-trust-m/extras/pal/xmc4800_freertos/pal_os_timer.c | 2410 | `f50b32f5cded28b0bd6994f61059ec095b772fae833e739cc9c07af357222b86` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal.c | 1022 | `a9f6cbccd28326da245f3226833ca53a91c176523d13d8ec845910361815eb0b` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal_gpio.c | 1877 | `8c13228c3106f4e4cff4afdfa26b48a11d48c24c1e7512e7c4ec6291fccbbfd1` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal_i2c.c | 9228 | `f5cf8fef25adc3c75e90545fc7ed124b229769fc0469338fc9c01d64e6d37c2e` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal_ifx_i2c_config.c | 1621 | `571a43e9bc1dc6adcdf5e7829ee4110d5e748dfc35c0b2d3850eb2098a57af0c` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal_logger.c | 1569 | `29767b24b32bde21f9d15dbd0eb5c4ebf00c821dd7b7b51e4a7ec97255b27784` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal_os_datastore.c | 8411 | `5225703be85f7e951bc2e83f90c06df457754fd9e19da13d00a4e2734cc77134` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal_os_datastore_flash.c | 10851 | `9dab3fea0d821be4b5d07a5bef67ad8216b976049fc4d69c44a6642a6b0d2e1a` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal_os_event.c | 2634 | `68b4c4274d78914705448cd13d627264fab4b139a334ea91db03111f36b65664` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal_os_lock.c | 1179 | `68f785faf7938379c91bb485af7654bf5416ee9e2b9ef94790c185988ada4759` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal_os_memory.c | 859 | `c81fcb8f17d6ab6c093fd1ee3dcc08e915823c32526f0655eca730d968d6caa0` | 0 |
+| external/optiga-trust-m/extras/pal/zephyr/pal_os_timer.c | 914 | `a7101e453d95fce2e54e48eaae8e588a965f9ebf08aefbaebb222f1302a912a0` | 0 |
+| external/optiga-trust-m/include/cmd/optiga_cmd.h | 36915 | `9c193ac6682fa2ed169ca6b2285cb09f423c5ef8b072b4d2b89b666cbe1f4f43` | 0 |
+| external/optiga-trust-m/include/common/optiga_lib_common.h | 20877 | `151eef2d0603947f3c0f2280030f7606253f8b6918d0341322d12ca8094e793b` | 0 |
+| external/optiga-trust-m/include/common/optiga_lib_common_internal.h | 3634 | `14984f2fa98ac5d74537e48817935f21356c8b8cceb315067b48111fd0828587` | 0 |
+| external/optiga-trust-m/include/common/optiga_lib_logger.h | 5725 | `533a906911553e2de8683ffb8ebc3c506d3a57b8bfda4470d562df1bfe0e8de4` | 0 |
+| external/optiga-trust-m/include/common/optiga_lib_return_codes.h | 4004 | `be609a59be623bb446913d23f0693236b1cb55bb9b92247b0da829e551242303` | 0 |
+| external/optiga-trust-m/include/common/optiga_lib_types.h | 1909 | `9a724f2eaede3c5cad90a71ac1b4ba3ea7e67938b823d699571446206716ed9b` | 0 |
+| external/optiga-trust-m/include/comms/optiga_comms.h | 12951 | `5ea4d8b9bbaafc30c318e3da6c09cc7821abaa84aeef73027e848c1008801a47` | 0 |
+| external/optiga-trust-m/include/ifx_i2c/ifx_i2c.h | 11854 | `899c686c98bd24b49f4c3b3d381c7c07d43ad154a9fdeae6a871cdf0b9d5b598` | 0 |
+| external/optiga-trust-m/include/ifx_i2c/ifx_i2c_config.h | 14691 | `0aa08b59b4b2a68a880975a23f70a709139d7a941c69aa960255477be757d2fa` | 0 |
+| external/optiga-trust-m/include/ifx_i2c/ifx_i2c_data_link_layer.h | 2823 | `9cb36c81e51612b8188139b52a51bbbfa6dd5f0890689ed602d753167a79d777` | 0 |
+| external/optiga-trust-m/include/ifx_i2c/ifx_i2c_physical_layer.h | 3358 | `97b1f18c22f686e4b9f6669ed36575f893536b0793e3706b08184796b36fe0be` | 0 |
+| external/optiga-trust-m/include/ifx_i2c/ifx_i2c_presentation_layer.h | 3217 | `061d65b30a8ccc9c9c0687a91f1b92ceccf433a312021190141c8992e2e34fd6` | 0 |
+| external/optiga-trust-m/include/ifx_i2c/ifx_i2c_transport_layer.h | 2279 | `ba60156c8b0c76d65fdd4100a9530b63e517649daaefe19e738d97aea9890d2e` | 0 |
+| external/optiga-trust-m/include/optiga_crypt.h | 158558 | `69c8c69ced4ba19a856867a06a019ad0a5323fbaf6793bea6e7c74adc2f90442` | 0 |
+| external/optiga-trust-m/include/optiga_lib_config.h | 819 | `1b0cce48a1b842780e16d034bf7100d5f428a533dc199b76f5366393a1a5392a` | 0 |
+| external/optiga-trust-m/include/optiga_lib_config_m_v1.h | 4118 | `e4e0df8c631d79e8c6a53987ae2d5bf5fe017b28fd7098b81a51ed71c7452d98` | 0 |
+| external/optiga-trust-m/include/optiga_lib_config_m_v3.h | 6307 | `ef09a1e14eeb94ec3488bf982594b2aa36db3b74660abe2e4a908ee74351369b` | 0 |
+| external/optiga-trust-m/include/optiga_lib_version.h | 551 | `8ef32ab0403246344e09b845f031fac2ddd912950949aa560e3b31dc6635e36e` | 0 |
+| external/optiga-trust-m/include/optiga_util.h | 30352 | `65a81695b700e8bee14894f37d3f903a800257df4d884ad7af7f82de3dd3ce45` | 0 |
+| external/optiga-trust-m/include/pal/pal.h | 1467 | `32b8161d657334aafcc102cbf4f4ce78c7af0d1ffa5beceadb03f4b833270f7f` | 0 |
+| external/optiga-trust-m/include/pal/pal_crypt.h | 6688 | `5948f0747f17f403309333f2afd8b379fd3b9ff11069bad99e0e16286c831c42` | 0 |
+| external/optiga-trust-m/include/pal/pal_gpio.h | 2465 | `d084a6bbce9f5e0533af1a434143f6c9accc8470ec290b0ba3bbb48c7066a641` | 0 |
+| external/optiga-trust-m/include/pal/pal_i2c.h | 8320 | `1ec49d19bb257d06b518022d6d7d6b31959eda57b5ae7989080f33f7f5436922` | 0 |
+| external/optiga-trust-m/include/pal/pal_ifx_i2c_config.h | 688 | `9066a7028f7e7fb708b6afd12442869f916cc38be4d4a83f079ed37092e4c45b` | 0 |
+| external/optiga-trust-m/include/pal/pal_linux.h | 1096 | `4a07a53f1f79ed447d3caf39143e40eb8a289dffa0139a6e300ffd6cbcfe008d` | 0 |
+| external/optiga-trust-m/include/pal/pal_logger.h | 3272 | `5ec364bbd2480f2dadd8d186b9049dfc0b37699a4faf7f3bf92160a4bff298f8` | 0 |
+| external/optiga-trust-m/include/pal/pal_os_datastore.h | 3397 | `62f9ed205e3994a0455bed1a00a6f477e6554b6d584ec459b3064bdaf24ee98e` | 0 |
+| external/optiga-trust-m/include/pal/pal_os_event.h | 3765 | `68e1956e627fb3a58b24591154ec03f3371acb904f4df68135dae6c48abcc378` | 0 |
+| external/optiga-trust-m/include/pal/pal_os_lock.h | 2329 | `e1598afd744a327ddc60363232aba74eae293d2fbfc91254a15f9a16a1061964` | 0 |
+| external/optiga-trust-m/include/pal/pal_os_memory.h | 2749 | `26086fa0ec8dfe973b0eb767181710d5c3586b33a3b6219387a64d7dab6270d0` | 0 |
+| external/optiga-trust-m/include/pal/pal_os_timer.h | 1837 | `bf424d46026ee9b59fab7987c74e064394e47c46e526cbd94a82e6197c0aff5b` | 0 |
+| external/optiga-trust-m/src/cmd/optiga_cmd.c | 208940 | `eafc02680133ec2c1bb35b040218d72bab18b627a6bcb8d9fc72112336392032` | 0 |
+| external/optiga-trust-m/src/common/optiga_lib_common.c | 1459 | `892c8c82d364ee440a310c88dfb56e4f8a05a41f1fe0d9bc51ee7712c6abaaa0` | 0 |
+| external/optiga-trust-m/src/common/optiga_lib_logger.c | 7599 | `74597bd82b4480f30a7c31ca0711244e9ac23915a81aab61b410624f95fa5207` | 0 |
+| external/optiga-trust-m/src/comms/ifx_i2c/ifx_i2c.c | 11105 | `c37f96ef0c358e4397730f2defaf1667e1dc4984b8adea54dafbe0d5c7447e3e` | 0 |
+| external/optiga-trust-m/src/comms/ifx_i2c/ifx_i2c_config.c | 5027 | `ac8f804c131465e0581ffdd4904f608b4934cd6d78ded00fda892b025604442a` | 0 |
+| external/optiga-trust-m/src/comms/ifx_i2c/ifx_i2c_data_link_layer.c | 24795 | `1204fcc0efb32b37f82539bea23af9990fba7a5b030e608cd07aecb6a95ced93` | 0 |
+| external/optiga-trust-m/src/comms/ifx_i2c/ifx_i2c_physical_layer.c | 30490 | `dad7d9882e0d7c96ae07a66f7480ae4ce3e3a9c526c63140c5efe55541abc0f1` | 0 |
+| external/optiga-trust-m/src/comms/ifx_i2c/ifx_i2c_presentation_layer.c | 47300 | `c23c5daaa079060c129325234934e3501d4279e3ca834b6f7c39f606eea385a6` | 0 |
+| external/optiga-trust-m/src/comms/ifx_i2c/ifx_i2c_transport_layer.c | 20422 | `59ee41e9a81e92829dcb258c8d8360fb7b083c16572349cf62032d0e99c82066` | 0 |
+| external/optiga-trust-m/src/comms/optiga_comms_ifx_i2c.c | 6786 | `d716669a40d01bb53b224eea9934e1cc7d46e099b2d3f88ac13a525d0a7eebf8` | 0 |
+| external/optiga-trust-m/src/crypt/optiga_crypt.c | 70410 | `753156b8549bb987ab4fcee4661e1d851326ca3a26ba5409685ba26c3ccb267f` | 0 |
+| external/optiga-trust-m/src/util/optiga_util.c | 18833 | `bba5ee2ea88daa1425b308131f9ceacfd1f49e8e23bcaea45da61a7fa7de8408` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/CheckArm32Assembly.cmake | 180 | `54e0fe566784cdc81303bb946d6adf670c0c7e64fb3abb46888c11382b9d5b49` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/CheckMemorySanitizer.cmake | 502 | `3bc84f6a89f4eaf5c8f3a9f53860f3c8011722354764ec8773e8f5d840293816` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/CheckStringOptionValue.cmake | 441 | `be1cf5216a1e2295eb59dd451f67929579fe8dcecf24ea075779788515901444` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/CheckX86_64Assembly.cmake | 395 | `14932027547282b6c1d4fd179155783695e8f1c967b6fc14558c5822544768ae` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/DiscoverTests.cmake | 2931 | `3d2a6bb791765eda5ab665c4e22961d26c0edf60a0fd8273be956b309c767083` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/FindValgrind.cmake | 913 | `1903c71941b5c2542cb3bd05289daede00d95a37baa28c636f4813bdc0cdd605` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/GeneratePkgConfigFile.cmake | 332 | `b94ae8deffc543863e4be000944b581fc83a28b382b9cf4b23c7d3a6c5042994` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/SetLibtoolAbiVersion.cmake | 2112 | `44aa94ab874b6c63e5bec0f97f9067508f973acd067cfde91ae7e5b3b240ae3a` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/TryAppendCFlags.cmake | 685 | `896470e31b7f4662fd865132644ad67300318ad854fbe4f5ecdaf009c7bba11e` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/arm-linux-gnueabihf.toolchain.cmake | 107 | `f676673885cc05509b1ca2d564f8b2ef378dae26bf3696f0bc1d2297f97db0d9` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/cmake/x86_64-w64-mingw32.toolchain.cmake | 111 | `fe3095d7f8daa7f0c63e0bf510b8a701289612f183e03477c42a4d9f7dc90ffc` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/contrib/lax_der_parsing.c | 3595 | `4da2ecdc0a3b9dbb9029d188bb0243764a3c2f2324613a688f1ac4d3fc878851` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/contrib/lax_der_parsing.h | 4230 | `7f3e8ba009f19a5f2759c9065af02cc8e62351100d69f8ae7e762fa4b65ea675` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/contrib/lax_der_privatekey_parsing.c | 5112 | `48352c75520eecd141936c0011601925510cdf60afd3e46e79f0a0547cbc78da` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/contrib/lax_der_privatekey_parsing.h | 4016 | `3420812d623c0f2f86debe0535f98eab9b929036bb2fee2de8e3b1adc3e1a0b9` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1.h | 44243 | `c04f49681ef8c9c5cf28ce0f9cc528ef39d64df0bace093bc3a18de4855b516e` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_bppp.h | 2761 | `bbd36b1d30ba8d181a84a234a29b91e1af6a6610cb24b7bc61326d12279d0feb` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_ecdh.h | 2560 | `ad314d14cb79a79d4113862f21e0deccf37962db7811c801dab2899f91dd8222` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_ecdsa_adaptor.h | 8168 | `c0f418ba9344aa4314ef9358fca624008db57ad17191f448b967daa16b45804e` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_ecdsa_s2c.h | 12269 | `ff02de0c7f482bd1bc68c725293d555e265809656b26a9d3c13adb2ccfa6926a` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_ellswift.h | 9148 | `620db468b1c13968946e9f404ceb59a3f11c895603bf1dcd3399567d7bf10e99` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_extrakeys.h | 10870 | `7c3468c9fd192ad152c5cf042cb44938961d752fcf19966123ce6a5e3fd31637` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_generator.h | 10816 | `1c08ef2a929eb52bff724c2d3d6e8d5a355382d76f9d510c2c4b769e5902ea6d` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_musig.h | 32175 | `e6e2595005881a64bce69a05cba3e2715e56a7a06398c029f736cc52bcfedc38` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_preallocated.h | 5966 | `b7283d4cc9c13bb2572dc92e69cea76f3270403baf5748ea4d91a1064b951b85` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_rangeproof.h | 12175 | `0b816f0b669a240ec5f0e90d724f43c21b03cd000926cb6dbf9ef8791e8e8ddc` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_recovery.h | 5225 | `3b2efb3ccf53e9f1bce93a4afae31946585958d5cba3b38fdfb1eea4c6ce2622` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig.h | 8177 | `8185d6c6ea3234fff05f38fad4b1b6f48f0574ab599dfc87297ab9bca0abfca5` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_schnorrsig_halfagg.h | 4908 | `89669a3ad2c904072c1177e7b783996af5d72635bb7590e02284e776cc4e085f` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_surjectionproof.h | 12407 | `f6b245fe8234309715225fb6a3fdf3a4d20a4f5a7f395c1686debae189af07a0` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/include/secp256k1_whitelist.h | 6944 | `12fba29620f0b7624ba1fd54bd4c7bfd8d73c259c725213d28d3a32518287efb` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/assumptions.h | 4667 | `cc875f356cc8f7f272def71f7d7261e44cc27a18a5b668cd8192c84d238e4e68` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/checkmem.h | 5355 | `f367089bffa53b8998047de2f718f75d627dad549a1e5dc2a9ce9ab9f581ffe8` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/eccommit.h | 2198 | `3b04b7fdae817984c26ce995fad4f3f6d72d5c05b9d3f78d5991c531a5e99eed` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/eccommit_impl.h | 3165 | `6c71a9cba341b7782302741603db3ae2179b699ce2e7670cb03a749b94d114ca` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecdsa.h | 1164 | `f97753416b0971133ad9d8acf9af02259931d0285a0333a9753201a353070ef6` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecdsa_impl.h | 10477 | `883ad9ac4dfa224a1cc97bc2a4cc09b1078545a1632917dac2524a18ba4e53ee` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/eckey.h | 1449 | `cf511599285faecd27ace6191eca3945d85bc852b11076a1b1727759a6b03056` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/eckey_impl.h | 3439 | `4d327c593520c3f60f7b86d407df0870c26cf58037e4156ba8f92258304fd6b6` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecmult.h | 2768 | `1e87f35efb7e7e5b6ea1d6ec22bbaeab33ccd4eacc41a9092ee518ece9237ced` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecmult_compute_table.h | 1073 | `5a8ce69b18d777c3ad608ef173fd6a47c75b9c37bc6801f19ca4c44eb4b9f8f6` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecmult_compute_table_impl.h | 1916 | `6082339f616cd5a628300df24e66353c1374a117e24ddd474fe6151dbc620d60` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecmult_const.h | 1354 | `4705e7baabcbf8fd1853f8cef45a7f6a3075b98925d91cc209afda2c956942ba` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecmult_const_impl.h | 19584 | `07238bcf17c3292bb8198f7f37baf068bdc9a6a57f843c439e220eb08f400607` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecmult_gen.h | 5584 | `b15359caff9a96a348d23305b20b6b0f24d667d2614e3e078b0749e3aaedeb75` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecmult_gen_compute_table.h | 672 | `51eb54b0cb7b49b25cf751efb2799322d73c97bc9bdd2a263feff2d2d6eeff9f` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecmult_gen_compute_table_impl.h | 4705 | `9ae524743bb5871bff7e41e48b61218336b1919769132aafa944283ef1bb88f2` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecmult_gen_impl.h | 16891 | `a97fb72b41a12644520c09e9290346e7bd52c48492a74d6c90613e869163f88b` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/ecmult_impl.h | 34325 | `ce70d26cb987c9bb2a2477389459437fc2831546c9c14404b58cf7ed07f32cc1` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/field.h | 15119 | `4a044d83637686a021448c152bcef029337af9c53ce5d70983b73fa450b58ffc` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/field_10x26.h | 2338 | `ba9a43b62e7e70e6e18af2787bd01dfc3a57fea527cf8ad0333194211ac7d7de` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/field_10x26_impl.h | 52106 | `6f209a533fd96e73f4c92b101bd3ca46a2f7553967ba7f44650a68ccbf4fbcf6` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/field_5x52.h | 2380 | `cbaa91c253ba84d99efcd334c7a39906c164d5edf3cde81200a44a606205cdce` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/field_5x52_impl.h | 19372 | `414438d05bb496a6cf4e84938bdc286a0c13902fe8ea5e4a4bb862f90176af41` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/field_5x52_int128_impl.h | 11353 | `9f3071c7da547b94e0e6eabe0dbedc42535ea7c470f1dc891d0a24aa5d19dcf7` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/field_impl.h | 14052 | `a0ffc1e76ae4087ecb0a38bff62924710c5094ba9a209aeadc73a291b2f7b2af` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/group.h | 12243 | `d5443ba9dc805fb378d6dcdab02bd616ab34409b7b91ceb342ff4cee12adcf7f` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/group_impl.h | 35125 | `663da90fb18b6fc8dace045ceb28ea8fae6e1c68081c209cf0c7dc954398f30d` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/hash.h | 2625 | `a7f39f2ed170d70841eff7d43d9c480dfda6cb2e8ee25e7e04bf7433c27193af` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/hash_impl.h | 15448 | `70247571d95e3c8824d6ca2e90956f6941c196a42d860083040690aaf9ccf6cc` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/hsort.h | 1685 | `220cb669835d34c252598ecff860c93edda337a9f8c2fc07b2b6cead7d48b284` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/hsort_impl.h | 4798 | `2861489c01b927b27d99efe173799a812434748b4addd30d102187ce4f3b66a9` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/int128.h | 3622 | `89ac5d91d64f857038d063dd70eec4b29b4f32aa218c790fe049137c347186cb` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/int128_impl.h | 376 | `5683c02dfc495639da259d80624711c1c449bbaee6186729e399e713a28b4719` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/int128_native.h | 581 | `b4c52c7ff091083f5eca9879b98641c7a38356a3c5321cbcc22ae1573e7711e1` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/int128_native_impl.h | 2881 | `ecaafefadbde3db034d4f44678096833d2d113fd21b4ff7044095b6153ec03a8` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/int128_struct.h | 229 | `0733b3a65719a1e9a8fb3564c71a38f2f31ca3522f40087d536dba90361b66e7` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/int128_struct_impl.h | 7884 | `0b4e2200327f5357078ba43b0e0514c58c2b1eb217b87ebc14d95efb913b5be2` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modinv32.h | 1865 | `774887ccd462b145434d1d6b9ae9455aa3618e791544a2b61267e18931d5010d` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modinv32_impl.h | 33492 | `befe02af7099a871677c7b05a81302dff5a4dc1d59f19b20bcb58cc28e096112` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modinv64.h | 1969 | `b71cf177d768beac28fcb4f0ef545aafaad16ad0f275c70ee4c60b5f7549ac41` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modinv64_impl.h | 37653 | `1254dc7ea941fc4d4ef0a85eed80db58d9e2647a8b8d19238d6afc048d63764d` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/bppp/bppp_norm_product_impl.h | 20378 | `13b376aadaf6ad496b82de06e57ce781c8dd591670405a50b41beb06d8b71614` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/bppp/bppp_transcript_impl.h | 1552 | `bc8b8afcf3e985bdb355e715c2f56f109e2fb5a109f393fb0359db17b8aafbe4` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/bppp/bppp_util.h | 2794 | `fb22fd546df224866adc6c756f76170b4aa2575cdda6872ee56f32af8079db95` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/bppp/main.h | 403 | `20d3c6914baf5513f17d02787e51a97ecaa1670202ea5ca15bf7b09a35b0aa80` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/bppp/main_impl.h | 3732 | `5b1f7a16c50b355846634222bf300c2887b094207b9a50f7488a2ff01b70cfa3` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/ecdh/main_impl.h | 2929 | `3cf3b168e8048cd7b03c9b4d56d072214ef859a31bc970e5a16c2cbeba8fc4eb` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/ecdsa_adaptor/dleq_impl.h | 8527 | `601af2921f4ae4f9964d440e0ea755ac15276b5dc90468ee640eb58e79f7cf69` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/ecdsa_adaptor/main_impl.h | 15218 | `30b5b37a9b7ae794427399ab9522c74400ecbb2f8cafde6dbd7352db28809262` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/ecdsa_s2c/main_impl.h | 8761 | `bbdeb3e19eff0731a80f2fbb07c5e44a2dc8d77a1944ead679bd3acfc0d51563` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/ellswift/main_impl.h | 27602 | `8deffa7b37a0602be2b87d0378419410e6cc9683ebcf3fb033d2eed56c4f8416` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/extrakeys/main_impl.h | 9961 | `a58762afb6a494aaec984d2e65adacf1125be5e55ad2904af0f26e490cc0d3b4` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/generator/main_impl.h | 17447 | `cde0530ab9af0b8b1d1d80e63fc8360484578fa68f2844295fb87d90e9284bf4` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/generator/pedersen.h | 904 | `6529271ae3f7e786df540f650164e66cae35478157b5bba6fc885cde61d3e81f` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/generator/pedersen_impl.h | 1733 | `ad22e7826eb983f0a629b20c7bb7d4caa452d09647248a9ea54be2c9f7bfdf6b` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/musig/adaptor_impl.h | 3359 | `e22baaaa040a80c84f0cd72a8aef3b6ba4c260a926d4039bebb2618d54b78010` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/musig/keyagg.h | 1324 | `5349443b84525a85434ff8f92a1e7542c0982b1b783a682613026203de4148dd` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/musig/keyagg_impl.h | 11171 | `fa67be67a1cdb0ad05fc6fd5fce158731ea499a18f1b616bd17fe3cf19dead87` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/musig/main_impl.h | 452 | `ea8d83ca27ceafc2d119c82d62975840302871978dd7a0309f8e3bcc132ed48e` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/musig/session.h | 861 | `c256c3742a68849520569845640f152a22a4a8c21a96040cf0c1054516983980` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/musig/session_impl.h | 31534 | `45c89618be2ef40dbc2006f96c6ee67d4ddabb84df2588731deb20e513c85c3c` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/rangeproof/borromean.h | 1167 | `204588b38d00b1db3765ab4b2c25e01f5afb5f5920a380cfeca381ace064377f` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/rangeproof/borromean_impl.h | 7934 | `0afc699394931d77dff7d20f8ef6a0a18dc5146cab67921faf8c9ec2cd0e87f1` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/rangeproof/main_impl.h | 5051 | `5403c2086d4b81f9e85a91f2290cafd3234e111fae7adbd065a2f5eb78adae82` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/rangeproof/rangeproof.h | 956 | `a8d6285ada07204cc46dab26087b3c61b732c3b37cbcbbbcb793a8705f0ff80f` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/rangeproof/rangeproof_impl.h | 26864 | `a691750d411ed06b4d15f1f566db992e77f7bb075f6ec52069038979dcfaa42d` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/recovery/main_impl.h | 6153 | `93fb7455adaa364a3c1f8acef82ba409b88a49f688dfe23ab8555510fc614c96` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/schnorrsig/main_impl.h | 10885 | `24e5cbbaaf25cfa613b42c4b0d2e146ab85188a9a262fded6cbc40024a77c440` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/schnorrsig_halfagg/main_impl.h | 7995 | `b39f484416360cfed7d061b0e7f80c0ded79c0ed68473d377a07e3f7f434b36e` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/surjection/main_impl.h | 17974 | `f34a06bebf853edad54e7363c122f422b72eafeb3677f52f6216e2ee08422f04` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/surjection/surjection.h | 1246 | `1a3179eb1793a56f224ac54942c07c5defad4d904382854090e5807877d76a34` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/surjection/surjection_impl.h | 5058 | `62b41c3676ac78bfc7258a9513676fdaeec6bef7ef90b3980ac098f08ff42b27` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/whitelist/main_impl.h | 6884 | `2f90904122c9b814a8f765c03c3c7d50bc57affb3ae720362ef2931ad2d3d306` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/modules/whitelist/whitelist_impl.h | 4915 | `3db091ee31cde1a3e2df2e2418fe07ce2f2d5c26cc63df71b1da49248efd4f1a` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/precompute_ecmult.c | 4017 | `8085ea86390eab2afeeec8b4f952036492fb81606dcd7bb038f940924b1b8400` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/precompute_ecmult_gen.c | 3864 | `23d1dadb40296d2752d024678e405b18d5c904fbd61d74598df3c8005ba64d2c` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/precomputed_ecmult.h | 1585 | `d792b8a49759deff5f1e4092558fa9ae11d24e02695e44bee63a8f0ba8e18503` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/precomputed_ecmult_gen.h | 973 | `8f514bed441bccf7e34ff05ff49d3a44e9395519a8fdcf176e6aeab7b5dbd5fc` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/scalar.h | 5732 | `fca33c29790cc58c71be8c8918a9f15a86b170e648e3770b08914dcfc2834017` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/scalar_4x64.h | 801 | `42aed583b28bda7982c54a6f63e50c0ae5f9c27d5f66d92ec6bf6c90e765735a` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/scalar_4x64_impl.h | 38397 | `1526b4710019a16d5ed719ad3559427366c662fa585206b1c0cf20d4e1d8f12c` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/scalar_8x32.h | 725 | `0614cea113aea88a47ef3b2ba8167722e850d7b2a696a4f16b03ec9a320ef1d6` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/scalar_8x32_impl.h | 32567 | `e1e3b7acc395ec440778e3ce99d139ffc9fd981981fe60976f3c042d7388c91b` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/scalar_impl.h | 12113 | `6ba654bd4edc0349d1d7f1dfc25ba2d73dd9f2ecdca8078e384bf7b7837d663f` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/scalar_low.h | 1135 | `3cab20db10224ff85ee7c6d975d2968c1370ed8e96ea26b94650f6e2bac31ac4` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/scalar_low_impl.h | 6503 | `0f47343a7d632e1aa983348c25be2fa011775208d66c6c6ddc1dba2d58172de0` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/scratch.h | 2224 | `4af5e1ff665c0418bcc5b1c2de954e7b377f9bdfdd4309e0296938918fac11ef` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/scratch_impl.h | 3677 | `294a55d429fa4cc9dec46ade345bbb2bfdff4055eb1cbf1ba6168a23e5e74db6` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/secp256k1.c | 34125 | `edf17de4216e2304af018511b54e3691021896811eb64693ae950254abbe7693` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/selftest.h | 1494 | `d695cd5a7369b372285ba0371edb6bebdb3dd79b719af336c714a3013adba6d3` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/util.h | 16909 | `950f48c6bce72ccc83cce14cefb441ddd7bc1377f8a675f453d2adcc0fa1108f` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/src/util_local_visibility.h | 402 | `d47d4a58f40157ab2a298151f366c5ebec8f7a1e7aaba88e36b530b1c01584ca` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/tools/symbol-check.py | 2428 | `1aa22d8ae539b6af24304679bc92bfc0bdde47818d9b81ee92af7800603bd34e` | 0 |
+| src/rust/bitbox-secp256k1/depend/secp256k1-zkp/tools/wycheproof_utils.py | 427 | `9f2c2368953eeb3c9b7c3b31a807cde76b3106df93fbb975993638d5eb1a1e8a` | 0 |

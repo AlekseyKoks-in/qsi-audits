@@ -4,22 +4,22 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-11-24 10:35 UTC |
+| Report date | 2026-12-21 17:45 UTC |
 | Report version | 1 |
-| Audit run | f55fca57-9790-4cb4-93ab-10d806c5e406 (Document audit) |
-| Analyzer engine | qsi-engine 1.20.0 |
+| Audit run | d636e1f8-2fe0-4e92-b48e-a49eb46a8d19 (Document audit) |
+| Analyzer engine | qsi-engine 1.44.3 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `dc65ef561c161acd326a516f353691eb311ab17579a9832e55d8bc0b913ec915` |
-| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| Content SHA-256 | `b0d5054bf7df2357967f55a6e187deb7dfa358ebca6b8ce256ddd38ef90dc762` |
+| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
 ## 1. Executive summary
 
 - Critical: **0**
 - High: **0**
-- Medium: **7**
+- Medium: **2**
 - Low: **0**
-- Info: **4**
+- Info: **9**
 
 - Confirmed technical vulnerability: 0
 - Known vulnerable component: 0
@@ -41,388 +41,71 @@ Mode: Document audit
 
 Repository: <https://github.com/selfcustody/krux> @ `9b3a4314a205767606b1ad9fbd1da06ad908f38e` — evidence links open the lines at this commit.
 
-244 files, 2849426 bytes in total, 0 redaction(s); the per-file SHA-256 list is in appendix C.
+254 files, 2862294 bytes in total, 0 redaction(s); the per-file SHA-256 list is in appendix C.
 
 ## 3. Methodology
 
 | Area | Status | Count | Examples |
 |---|---|---|---|
 | dependencies | checked | 3 | pyproject.toml: 2 dependencies parsed (0 pinned); vendor/embit/poetry.lock: 55 dependencies parsed (55 pinned); vendor/embit/pyproject.toml: 0 dependencies parsed (0 pinned) |
-| source_code | checked | 241 | src/boot.py: 182 lines scanned with 17 rule patterns and 340 registry patterns; src/krux/auto_shutdown.py: 79 lines scanned with 17 rule patterns and 340 registry patterns; src/krux/baseconv.py: 192 lines scanned with 17 rule patterns and 340 registry patterns |
-| tls_key_exchange_groups | Insufficient data | 56 | vendor/embit/poetry.lock line 9: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 25: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 46: not in the algorithm registry, not assessed: ["main"] |
-| tls_configuration | checked | 2 | vendor/embit/poetry.lock: openssl TLS directives parsed; vendor/embit/src/embit/slip39.py: openssl TLS directives parsed |
-| entropy | checked | 1 | random-number generation: 241 code files read with 966 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 1 weak key-generation site(s) |
+| source_code | checked | 241 | src/boot.py: 182 lines scanned with 27 rule patterns and 407 registry patterns; 2 lines in docstrings ignored; src/krux/auto_shutdown.py: 79 lines scanned with 27 rule patterns and 407 registry patterns; src/krux/baseconv.py: 192 lines scanned with 27 rule patterns and 407 registry patterns |
+| tls_key_exchange_groups | Insufficient data | 55 | vendor/embit/poetry.lock line 9: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 25: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 46: not in the algorithm registry, not assessed: ["main"] |
+| tls_configuration | checked | 1 | vendor/embit/poetry.lock: openssl TLS directives parsed |
+| entropy | checked | 1 | random-number generation: 241 code files read with 977 macro definitions from the tree and 10 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 1 weak key-generation site(s) |
 | mpc | checked | 1 | Paillier in 1 file(s), 0 in a multi-party context; modulus proofs absent |
 | crediting | checked | 1 | payment crediting: 0 file(s) read incoming transfers on TON, the XRP Ledger (Xaman sign requests included), Tron or an EVM chain, 0 credit from a Tron or EVM node, 0 from fetched Solana transactions; 0 lead(s). A wait for confirmations or finality is recognised by its words, not traced; reorganisations and duplicate crediting are not checked |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
 | osv_advisories | checked | 1 | 55 pinned packages queried at OSV.dev; 8 affected (8 of them only in development or build dependencies) |
+| osv_advisories | Insufficient data | 1 | PyPI/filelock@3.25.2: 36 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
 ## 4. Assets examined and not examined
 
-- tls_key_exchange_groups — Insufficient data: 56 (examples: vendor/embit/poetry.lock line 9: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 25: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 46: not in the algorithm registry, not assessed: ["main"])
+- tls_key_exchange_groups — Insufficient data: 55 (examples: vendor/embit/poetry.lock line 9: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 25: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 46: not in the algorithm registry, not assessed: ["main"])
+- osv_advisories — Insufficient data: 1 (examples: PyPI/filelock@3.25.2: 36 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest)
 
 ## 5. Architecture overview
 
-Static review of the source tree krux at 9b3a4314a205767606b1ad9fbd1da06ad908f38e. 244 files analysed; of 437 files, 73 are test, fuzzing, benchmark or example code and were left out, 120 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. The review was restricted to 6 path(s) of the repository: .coveragerc, .gitignore, firmware/Kboot, pyproject.toml, src, vendor; 8923 files outside them were not read. Files no analyzer reads include: .coveragerc, .gitignore, firmware/Kboot/.git, firmware/Kboot/.github/FUNDING.yml, firmware/Kboot/.gitignore. 157 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: vendor/embit/secp256k1/secp256k1-zkp (83), vendor/embit (57), firmware/Kboot (17). No requests were sent to the owner's systems.
+Static review of the source tree krux at 9b3a4314a205767606b1ad9fbd1da06ad908f38e. 254 files analysed; of 437 files, 73 are test, fuzzing, benchmark or example code and were left out, 110 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. The review was restricted to 6 path(s) of the repository: .coveragerc, .gitignore, firmware/Kboot, pyproject.toml, src, vendor; 849 files outside them were not read. Files no analyzer reads include: .coveragerc, .gitignore, vendor/embit/docs/.nojekyll, vendor/embit/docs/api/script.md, vendor/embit/docs/recepies/README.md. 167 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: vendor/embit/secp256k1/secp256k1-zkp (83), vendor/embit (58), firmware/Kboot (26). No requests were sent to the owner's systems.
 
 ## 6. Overall security posture
 
 - Indicative posture index: **95** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
-- Quantum-vulnerable share of inventory: 65.3%
+- Quantum-vulnerable share of inventory: 67.6%
 
 ## 7. Detailed findings
 
-### QSI-2026-47934 — Quantum-vulnerable ECDSA: transaction and message signing (31 file(s))
+### QSI-2026-61548 — Quantum-vulnerable ECDSA: transaction and message signing (33 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
-> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct, and this is the finding the audit exists to produce. 53 of the 98 inventory rows are ECDSA and they span the whole chain: src/krux/key.py:255 calls secp256k1.ecdsa_sign_recoverable through embit, which dispatches in vendor/embit/src/embit/util/secp256k1.py either to ctypes_secp256k1.py (the C library) or to py_secp256k1.py (a pure-Python fallback), and the C library itself is vendored again at vendor/embit/secp256k1/secp256k1-zkp/. Every spend this device authorises is a discrete-log signature over secp256k1, so Shor applies to the signing path in full. Forward-only rather than retroactive: a signature already published cannot be made more secret, but a public key that has been seen on chain can be attacked the day a CRQC exists, which is why address reuse is the behaviour worth changing before the scheme does.
+> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct, and this is the finding the audit exists to produce. Krux's own code signs through embit and names no algorithm: src/krux/psbt.py:480 signs every input of a PSBT with self.psbt.sign_with(self.wallet.key.root), src/krux/key.py:212 derives that root with bip32.HDKey.from_seed, and key.py:255 signs messages with secp256k1.ecdsa_sign_recoverable. Underneath, embit dispatches in vendor/embit/src/embit/util/secp256k1.py either to ctypes_secp256k1.py (the C library, vendored again at vendor/embit/secp256k1/secp256k1-zkp/) or to py_secp256k1.py (a pure-Python fallback); those files are embit's, and the report marks them third-party. Every spend this device authorises is a discrete-log signature over secp256k1, so Shor applies to the signing path in full. Forward-only rather than retroactive: a signature already published cannot be made more secret, but a public key that has been seen on chain can be attacked the day a CRQC exists, which is why address reuse is the behaviour worth changing before the scheme does. Rewritten for engine 1.44.2, which reads these embit calls (QSI review, 2026-12-21).
 - Affected asset: `source-code:ECDSA:transaction_signing`
-- Data source: vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c
-- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 10:35 UTC
-- Priority score: 41.8 / 100
-- CVSS v3.1: not applicable
-
-277 reference(s) to ECDSA across 31 file(s), e.g. vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c:11. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
-
-**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
-
-**Reproduction steps.**
-
-```
-Open vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c:11 and inspect the quoted lines; the evidence lists further files.
-```
-
-**Evidence.**
-
-_file_excerpt · [vendor/embit/src/embit/bip32.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/bip32.py#L3) · line 3 · SHA-256 a8b42d09eb77c177154252c5f274438dfbbcfc53100766c04a7cd71d251931dc_
-
-```
-    2 | from .base import EmbitKey, EmbitError
-    3 | from .misc import copy, const, secp256k1
-    4 | from .networks import NETWORKS
-```
-
-_file_excerpt · [vendor/embit/src/embit/bip32.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/bip32.py#L206) · line 206 · SHA-256 e32268ec589670320b2c900de23bf2dfa232ffc505dc50a6439f34032bb2f142_
-
-```
-  205 |         if self.is_private:
-  206 |             secret = secp256k1.ec_privkey_add(secret, self.key.serialize())
-  207 |             key = ec.PrivateKey(secret)
-```
-
-_file_excerpt · [vendor/embit/src/embit/bip32.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/bip32.py#L211) · line 211 · SHA-256 f257453c600d4d5996d932210ea616c21fbe2a6f6c7605004e30af206c8413ea_
-
-```
-  210 |             point = copy(self.key._point)
-  211 |             point = secp256k1.ec_pubkey_add(point, secret)
-  212 |             key = ec.PublicKey(point)
-```
-
-_file_excerpt · [vendor/embit/src/embit/liquid/descriptor.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/descriptor.py#L10) · line 10 · SHA-256 9e6fc96fc45bcab56439aca852a15109ab99d8319277e462ed8941438d9c9242_
-
-```
-    9 | from ..hashes import tagged_hash, sha256
-   10 | from ..misc import secp256k1
-   11 | 
-```
-
-_file_excerpt · [vendor/embit/src/embit/liquid/descriptor.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/descriptor.py#L134) · line 134 · SHA-256 acbb26082c3c5cb66804bc0fcf2a001176e9afb70621b673476f7041927b284e_
-
-```
-  133 |         if self.key.is_private:
-  134 |             secret = secp256k1.ec_privkey_add(self.key.secret, tweak)
-  135 |             # negate if it's odd
-```
-
-_file_excerpt · [vendor/embit/src/embit/liquid/descriptor.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/descriptor.py#L137) · line 137 · SHA-256 e58f68c5cca5a26f8189e094ced217234b3a26e975e5a15362f18573d4ef26fb_
-
-```
-  136 |             if ec.PrivateKey(secret).sec()[0] == 0x03:
-  137 |                 secp256k1.ec_privkey_negate(secret)
-  138 |             return ec.PrivateKey(secret)
-```
-
-_file_excerpt · [vendor/embit/src/embit/liquid/pset.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/pset.py#L4) · line 4 · SHA-256 be76bf3231c4ad587fec64719a03d297d6dc8dfc1361fc6c31881889e1935519_
-
-```
-    3 | if sys.implementation.name == "micropython":
-    4 |     import secp256k1
-    5 | else:
-```
-
-_file_excerpt · [vendor/embit/src/embit/liquid/pset.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/pset.py#L6) · line 6 · SHA-256 5409347930b60473b6df5803ef84dc9f039c5518a2506f2ee17591ca15c03c12_
-
-```
-    5 | else:
-    6 |     from ..util import secp256k1
-    7 | 
-```
-
-_file_excerpt · [vendor/embit/src/embit/liquid/pset.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/pset.py#L98) · line 98 · SHA-256 e5f7879369e8a16d51d09dc01e03454623a0fbcda076eb350c1723ffbbed1e6a_
-
-```
-   97 |         # verify
-   98 |         gen = secp256k1.generator_generate_blinded(asset, in_abf)
-   99 |         if gen != secp256k1.generator_parse(self.utxo.asset):
-```
-
-_file_excerpt · [vendor/embit/src/embit/liquid/transaction.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/transaction.py#L11) · line 11 · SHA-256 94c58e8f3830aad313664c73e1bd27aaad1d5dbfa17da0fb6df8cad31b4ebb5e_
-
-```
-   10 | if sys.implementation.name == "micropython":
-   11 |     import secp256k1
-   12 | else:
-```
-
-**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
-
-**Recommendation.** Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them.
-
-**Retest procedure.** Re-run the inventory after refactoring.
-
-### QSI-2026-47936 — Quantum-vulnerable Pedersen commitment: threshold signing and MPC protocols (6 file(s))
-
-- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
-> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct but narrow, and the narrowness is worth recording so nobody reads this as four more rows of spending exposure. All four are Liquid, not Bitcoin: vendor/embit/src/embit/liquid/pset.py:101 and liquid/transaction.py:90 call secp256k1.pedersen_commit for confidential-transaction value commitments, via util/secp256k1.py:51 and ctypes_secp256k1.py:949. The property at risk is the commitment's *binding*, which rests on the discrete log, so a CRQC could forge a value commitment; the *hiding* property is information-theoretic and no quantum computer touches it. A post-quantum signature standard does not fix this — it needs a different commitment scheme — and it only matters to users who spend Liquid assets.
-- Affected asset: `source-code:Pedersen commitment:threshold_mpc`
-- Data source: vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h
-- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 10:35 UTC
-- Priority score: 41.8 / 100
-- CVSS v3.1: not applicable
-
-54 reference(s) to Pedersen commitment across 6 file(s), e.g. vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h:24. Role, judged from paths, function names and nearby code: threshold signing and MPC protocols. Paillier, Pedersen commitments and the discrete-logarithm proofs inside threshold ECDSA and EdDSA protocols all fall to Shor's algorithm; a post-quantum threshold scheme is a protocol change, not a parameter change.
-
-**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
-
-**Reproduction steps.**
-
-```
-Open vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h:24 and inspect the quoted lines; the evidence lists further files.
-```
-
-**Evidence.**
-
-_file_excerpt · [vendor/embit/src/embit/liquid/pset.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/pset.py#L101) · line 101 · SHA-256 b66b1e583d90306b059a9fd44ead20cf204eaa731e5f490ea219c83b49b2b806_
-
-```
-  100 |             raise PSBTError("Invalid asset commitment")
-  101 |         cmt = secp256k1.pedersen_commit(vbf, value, gen)
-  102 |         if cmt != secp256k1.pedersen_commitment_parse(self.utxo.value):
-```
-
-_file_excerpt · [vendor/embit/src/embit/liquid/pset.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/pset.py#L102) · line 102 · SHA-256 06f441e13a3c4ee80a5e7bc1c367c410548b47089185765cf11a4af021382bbc_
-
-```
-  101 |         cmt = secp256k1.pedersen_commit(vbf, value, gen)
-  102 |         if cmt != secp256k1.pedersen_commitment_parse(self.utxo.value):
-  103 |             raise PSBTError("Invalid value commitment")
-```
-
-_file_excerpt · [vendor/embit/src/embit/liquid/pset.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/pset.py#L300) · line 300 · SHA-256 e13d6f4ff6fe3bd7adcceae1d254128bfd231d1754548bed4173819fd6551f55_
-
-```
-  299 |             if self.value_blinding_factor:
-  300 |                 value_commitment = secp256k1.pedersen_commit(
-  301 |                     self.value_blinding_factor, self.value, gen
-```
-
-_file_excerpt · [vendor/embit/src/embit/liquid/transaction.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/transaction.py#L90) · line 90 · SHA-256 ffe62aaa23ace0fd2936ab3f4a57b541efac76f5ce1fdc493f53d8712547af75_
-
-```
-   89 | 
-   90 |     commit = secp256k1.pedersen_commitment_parse(value_commitment)
-   91 |     gen = secp256k1.generator_parse(asset_commitment)
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L136) · line 136 · SHA-256 b810fda9a10a9dab0b144ab93143c6ab2021443be6f71a899bfc1984001da1d0_
-
-```
-  135 |         "secp256k1_generator_generate_blinded",
-  136 |         "secp256k1_pedersen_commitment_parse",
-  137 |         "secp256k1_rangeproof_rewind",
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L386) · line 386 · SHA-256 795912d3322a31cf802e9415aa3f5b36a2889e64d6a1bec7c5c56ce823f038ad_
-
-```
-  385 |         # pederson commitments
-  386 |         secp256k1.secp256k1_pedersen_commitment_parse.argtypes = [
-  387 |             c_void_p,
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L391) · line 391 · SHA-256 35ee436d654c634e4c192107844968cbbab0e819ab1c3de7a22c24b6439f02fa_
-
-```
-  390 |         ]
-  391 |         secp256k1.secp256k1_pedersen_commitment_parse.restype = c_int
-  392 | 
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/secp256k1.py#L51) · line 51 · SHA-256 4485c26fa3e644b515ed1a6abf59b2d50f2bc77722ad56b84c581a20e445d203_
-
-```
-   50 |             "generator_serialize": "secp256k1_generator_serialize",
-   51 |             "pedersen_commitment_parse": "secp256k1_pedersen_commitment_parse",
-   52 |             "pedersen_commitment_serialize": "secp256k1_pedersen_commitment_serialize",
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/secp256k1.py#L52) · line 52 · SHA-256 9ee2ecc76d93cb9f14a224de7eee8a4eb5a1dab003a01063faae76fc6b3515e0_
-
-```
-   51 |             "pedersen_commitment_parse": "secp256k1_pedersen_commitment_parse",
-   52 |             "pedersen_commitment_serialize": "secp256k1_pedersen_commitment_serialize",
-   53 |             "pedersen_commit": "secp256k1_pedersen_commit",
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/secp256k1.py#L53) · line 53 · SHA-256 b419e6b04ad1f224679bd93af0189ee4ac479a9d15402a9c1c3e8a73e7604079_
-
-```
-   52 |             "pedersen_commitment_serialize": "secp256k1_pedersen_commitment_serialize",
-   53 |             "pedersen_commit": "secp256k1_pedersen_commit",
-   54 |             "pedersen_blind_generator_blind_sum": (
-```
-
-**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
-
-**Recommendation.** Track post-quantum threshold signatures (NIST IR 8214C) and keep the protocol layer ready to swap the signature scheme; record which keys and shares must stay valid for how long.
-
-**Retest procedure.** Re-run the inventory after refactoring.
-
-### QSI-2026-47937 — Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (7 file(s))
-
-- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
-> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct. Seven rows, in vendor/embit/src/embit/util/secp256k1.py:33 and ctypes_secp256k1.py:287 and in the vendored library's own schnorrsig module. Taproot spends therefore sit in the same class as ECDSA ones: BIP-340 changes the signature's shape, not the hardness assumption it rests on.
-- Affected asset: `source-code:Schnorr (BIP-340):transaction_signing`
-- Data source: vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h
-- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 10:35 UTC
-- Priority score: 41.8 / 100
-- CVSS v3.1: not applicable
-
-21 reference(s) to Schnorr (BIP-340) across 7 file(s), e.g. vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h:82. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
-
-**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
-
-**Reproduction steps.**
-
-```
-Open vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h:82 and inspect the quoted lines; the evidence lists further files.
-```
-
-**Evidence.**
-
-_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L287) · line 287 · SHA-256 57e08893e8b0d02ff62160e83bf0ee2a5297829ebdd67694ce5df8eac407d88d_
-
-```
-  286 | 
-  287 |         secp256k1.secp256k1_schnorrsig_verify.argtypes = [
-  288 |             c_void_p,  # ctx
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L293) · line 293 · SHA-256 081fdf562b7a5fc864bee913ad182153c51fe01d652d42c0ccaec47ab8249e94_
-
-```
-  292 |         ]
-  293 |         secp256k1.secp256k1_schnorrsig_verify.restype = c_int
-  294 | 
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L295) · line 295 · SHA-256 ca6ef88f4a54753ab4313ab865dab0bd59f732d4276c85eb8d3f4d7a3600a616_
-
-```
-  294 | 
-  295 |         secp256k1.secp256k1_schnorrsig_sign.argtypes = [
-  296 |             c_void_p,  # ctx
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/py_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/py_secp256k1.py#L293) · line 293 · SHA-256 712f9c6407e423d0022ae7eb7b258108ded8bb698bb4fbd009eae1c779e839aa_
-
-```
-  292 |     sec = ec_pubkey_serialize(pubkey)
-  293 |     return _key.verify_schnorr(sec[1:33], sig, msg)
-  294 | 
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/py_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/py_secp256k1.py#L310) · line 310 · SHA-256 45e3ede2213f725fdbc233daf0dc53cdaf4c6585dbb5c3ad6b7efaeccb13f941_
-
-```
-  309 |         raise ValueError("Keypair should be 96 bytes long")
-  310 |     return _key.sign_schnorr(keypair[:32], msg, extra_data)
-  311 | 
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/secp256k1.py#L33) · line 33 · SHA-256 adb579a45705e6d888d7888b09c5050db942d38a241b5a2a87bb7a936d646be3_
-
-```
-   32 |             "xonly_pubkey_from_pubkey": "secp256k1_xonly_pubkey_from_pubkey",
-   33 |             "schnorrsig_verify": "secp256k1_schnorrsig_verify",
-   34 |             "schnorrsig_sign": "secp256k1_schnorrsig_sign",
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/secp256k1.py#L34) · line 34 · SHA-256 c80e8c18be40947686a82eb0ecc11060bb83dcc69e53c236ddf22e0459b702a5_
-
-```
-   33 |             "schnorrsig_verify": "secp256k1_schnorrsig_verify",
-   34 |             "schnorrsig_sign": "secp256k1_schnorrsig_sign",
-   35 |             "keypair_create": "secp256k1_keypair_create",
-```
-
-_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h#L82) · line 82 · SHA-256 44a2365db81547948644f36130e817fe690091caa187560ab468f34585def2d5_
-
-```
-   81 |  */
-   82 | SECP256K1_API int secp256k1_schnorrsig_sign(
-   83 |     const secp256k1_context* ctx,
-```
-
-_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h#L100) · line 100 · SHA-256 72dc7958413515e7228437fe19dec8a24a240083981c855296f98cdf0e8262f2_
-
-```
-   99 |  */
-  100 | SECP256K1_API SECP256K1_WARN_UNUSED_RESULT int secp256k1_schnorrsig_verify(
-  101 |     const secp256k1_context* ctx,
-```
-
-_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/musig/example.c](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/musig/example.c#L160) · line 160 · SHA-256 e6ab7181c8dbb6504611247b2678ae83985acb1cf70e10429645f5d869e047bd_
-
-```
-  159 |     printf("Verifying signature.....");
-  160 |     if (!secp256k1_schnorrsig_verify(ctx, sig, msg, &combined_pk)) {
-  161 |         printf("FAILED\n");
-```
-
-**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
-
-**Recommendation.** Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them.
-
-**Retest procedure.** Re-run the inventory after refactoring.
-
-### QSI-2026-47932 — Quantum-vulnerable ECDSA: role not determined (5 file(s))
-
-- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
-> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct, and this is the finding the audit exists to produce. 53 of the 98 inventory rows are ECDSA and they span the whole chain: src/krux/key.py:255 calls secp256k1.ecdsa_sign_recoverable through embit, which dispatches in vendor/embit/src/embit/util/secp256k1.py either to ctypes_secp256k1.py (the C library) or to py_secp256k1.py (a pure-Python fallback), and the C library itself is vendored again at vendor/embit/secp256k1/secp256k1-zkp/. Every spend this device authorises is a discrete-log signature over secp256k1, so Shor applies to the signing path in full. Forward-only rather than retroactive: a signature already published cannot be made more secret, but a public key that has been seen on chain can be attacked the day a CRQC exists, which is why address reuse is the behaviour worth changing before the scheme does.
-- Affected asset: `source-code:ECDSA:general`
 - Data source: src/krux/key.py
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 10:35 UTC
-- Priority score: 40.2 / 100
+- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Priority score: 41.8 / 100
 - CVSS v3.1: not applicable
 
-34 reference(s) to ECDSA across 5 file(s), e.g. src/krux/key.py:252. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+287 reference(s) to ECDSA across 33 file(s), e.g. src/krux/key.py:212. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
 **Reproduction steps.**
 
 ```
-Open src/krux/key.py:252 and inspect the quoted lines; the evidence lists further files.
+Open src/krux/key.py:212 and inspect the quoted lines; the evidence lists further files.
 ```
 
 **Evidence.**
+
+_file_excerpt · [src/krux/key.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/src/krux/key.py#L212) · line 212 · SHA-256 9b754ea8bcdb593a37e321e34bd653853a39f0a24aaea8c48bab6b060b9dbb03_
+
+```
+  211 |         """Calculate and return the BIP32 root key based on mnemonic"""
+  212 |         return bip32.HDKey.from_seed(
+  213 |             bip39.mnemonic_to_seed(mnemonic, passphrase), version=network["xprv"]
+```
 
 _file_excerpt · [src/krux/key.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/src/krux/key.py#L252) · line 252 · SHA-256 3571a45d6fb4255051dccedca3e72ab1bec1576060e8bce5a1d7dbe6401d2dcf_
 
@@ -440,213 +123,76 @@ _file_excerpt · [src/krux/key.py](https://github.com/selfcustody/krux/blob/9b3a
   256 |             message_hash, prv._secret  # pylint: disable=W0212
 ```
 
-_file_excerpt · [src/krux/key.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/src/krux/key.py#L261) · line 261 · SHA-256 70e842829bb3f2206eb1bc448bf9ec0a6a406c0ba40eff046043671116d548cc_
+_file_excerpt · [src/krux/psbt.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/src/krux/psbt.py#L480) · line 480 · SHA-256 bc3215023526c8dfdf894923cc830655797464f4b667783a2800527cd2d9bf23_
 
 ```
-  260 |         ec_signature = ec.Signature(sig[:64])
-  261 |         ser = flag + secp256k1.ecdsa_signature_serialize_compact(
-  262 |             ec_signature._sig  # pylint: disable=W0212
+  479 |         self.check_sighash()
+  480 |         sigs_added = self.psbt.sign_with(self.wallet.key.root)
+  481 |         if sigs_added == 0:
 ```
 
-_file_excerpt · [vendor/embit/src/embit/ec.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/ec.py#L3) · line 3 · SHA-256 2da5ac4f0aac6b95a77ebbf62d29881b49cb5b77b6b6b0e545c568d12aeab1d0_
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c#L11) · line 11 · SHA-256 9197354c850cb53bbc475b348c0f97bb3f550706fcced8bf483336d626575330_
 
 ```
-    2 | from . import hashes
-    3 | from .misc import secp256k1
-    4 | from .networks import NETWORKS
-```
-
-_file_excerpt · [vendor/embit/src/embit/ec.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/ec.py#L18) · line 18 · SHA-256 22af8149d1de86bdaa2f37e9a1ee21d18db2b64fbb9fcd55610a17ea2df854d2_
-
-```
-   17 |     def write_to(self, stream) -> int:
-   18 |         return stream.write(secp256k1.ecdsa_signature_serialize_der(self._sig))
-   19 | 
-```
-
-_file_excerpt · [vendor/embit/src/embit/ec.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/ec.py#L24) · line 24 · SHA-256 91eebf765cedecb0508205d819b8bdf939b5d9534e0cb94aab17156c7e3b5641_
-
-```
-   23 |         der += stream.read(der[1])
-   24 |         return cls(secp256k1.ecdsa_signature_parse_der(der))
-   25 | 
-```
-
-_file_excerpt · [vendor/embit/src/embit/misc.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/misc.py#L7) · line 7 · SHA-256 05b74d409d6158636eb6487a7526851bab9bc6f71ec1c6983c7c03cd2cc94eec_
-
-```
-    6 |     from micropython import const
-    7 |     import secp256k1
-    8 | else:
-```
-
-_file_excerpt · [vendor/embit/src/embit/misc.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/misc.py#L9) · line 9 · SHA-256 ff45e726cacf161b9a430429e3241edb8cf6b0a3b38b7970dee8086c42c5c030_
-
-```
-    8 | else:
-    9 |     from .util import secp256k1
    10 | 
+   11 | int ecdsa_signature_parse_der_lax(const secp256k1_context* ctx, secp256k1_ecdsa_signature* sig, const unsigned char *input, size_t inputlen) {
+   12 |     size_t rpos, rlen, spos, slen;
 ```
 
-_file_excerpt · [vendor/embit/src/embit/util/__init__.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/__init__.py#L1) · line 1 · SHA-256 00860f29eecbf17fef97f8df024ac6a0e1c1e9cbbe9369e049e938eacbea33e9_
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c#L19) · line 19 · SHA-256 234aeaaf6b28e1d2ff43854e60a3119e3c3f55229e18841e2dc766404eab65d0_
 
 ```
-    1 | from . import secp256k1
-    2 | 
+   18 |     /* Hack to initialize sig with a correctly-parsed but invalid signature. */
+   19 |     secp256k1_ecdsa_signature_parse_compact(ctx, sig, tmpsig);
+   20 | 
 ```
 
-_file_excerpt · [vendor/embit/src/embit/util/key.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/key.py#L3) · line 3 · SHA-256 fb27cc95d202f1f9be5c94d5caf6544118c775bffd007789a844330fdfa96171_
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c#L140) · line 140 · SHA-256 75ad5d0cba25ca64adb6d971da937879704b4abc8845c17dc1da9fa1eb773e5e_
 
 ```
-    2 | Copy-paste from key.py in bitcoin test_framework.
-    3 | This is a fallback option if the library can't do ctypes bindings to secp256k1 library.
-    4 | """
+  139 |     if (!overflow) {
+  140 |         overflow = !secp256k1_ecdsa_signature_parse_compact(ctx, sig, tmpsig);
+  141 |     }
 ```
 
-**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
-
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
-
-**Retest procedure.** Re-run the inventory after refactoring.
-
-### QSI-2026-47935 — Quantum-vulnerable ECDH: role not determined (4 file(s))
-
-- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
-> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Kept rather than dismissed. The rule could not classify the role for five files, and that is honest: the anchor is src/krux/key.py:252-255, where the import of embit.util.secp256k1 and the call to ecdsa_sign_recoverable sit together, so the role is in fact transaction signing and the surrounding rows say so. Left as "role not determined" in the report because the classifier's own confidence should not be overwritten by the analyst's reading of the same lines; the decision records the reading instead.
-- Affected asset: `source-code:ECDH:general`
-- Data source: vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h
-- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 10:35 UTC
-- Priority score: 40.2 / 100
-- CVSS v3.1: not applicable
-
-9 reference(s) to ECDH across 4 file(s), e.g. vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h:49. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
-
-**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
-
-**Reproduction steps.**
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h#L57) · line 57 · SHA-256 25af7e242d92af0d3c46ae8d8a48030e247c4bfdeba65068030e64eb4c88c912_
 
 ```
-Open vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h:49 and inspect the quoted lines; the evidence lists further files.
+   56 |    files (such as tests.c) without the need to set an explicit -I flag,
+   57 |    which would be necessary to locate secp256k1.h. */
+   58 | #ifndef SECP256K1_H
 ```
 
-**Evidence.**
-
-_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L131) · line 131 · SHA-256 25ed92dcf661ed2360a198512a0006c9e51c0e8a86d6e1e6cb0b64dc880c0d3f_
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h#L59) · line 59 · SHA-256 4c35a81e99a7eaf5ea7315346f3b8cacb0832f7c4a3b1a3d003ff0bd3b6a82c1_
 
 ```
-  130 |     preferred_symbols = (
-  131 |         "secp256k1_ecdh",
-  132 |         "secp256k1_xonly_pubkey_from_pubkey",
+   58 | #ifndef SECP256K1_H
+   59 | #include <secp256k1.h>
+   60 | #endif
 ```
 
-_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L265) · line 265 · SHA-256 de340041c8677f93a6eb25e7cd23f166d2c5a072a02c006e4f7b8610957dd194_
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h#L88) · line 88 · SHA-256 85efcade66268dd4d0b42e8f31b634ea4cd93d9d55cdc2e036715108d8697665_
 
 ```
-  264 |     try:
-  265 |         secp256k1.secp256k1_ecdh.argtypes = [
-  266 |             c_void_p,  # ctx
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L273) · line 273 · SHA-256 9d8302f1aac7f738489ca0a9b1da65674b762df2abcb1df8bf0ba178bd170608_
-
-```
-  272 |         ]
-  273 |         secp256k1.secp256k1_ecdh.restype = c_int
-  274 |     except Exception:  # noqa: S110
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/secp256k1.py#L31) · line 31 · SHA-256 4be965210b8e21d1911d60c3f2f6fcb51b6f14257125a3509ed6f700a5d8ed9a_
-
-```
-   30 |         _OPTIONAL_SYMBOLS = {
-   31 |             "ecdh": "secp256k1_ecdh",
-   32 |             "xonly_pubkey_from_pubkey": "secp256k1_xonly_pubkey_from_pubkey",
-```
-
-_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h#L49) · line 49 · SHA-256 72841f4795f99327f8d386d48f812972ad9b9c93c2aaa26a78a395894af2edb0_
-
-```
-   48 |  */
-   49 | SECP256K1_API SECP256K1_WARN_UNUSED_RESULT int secp256k1_ecdh(
-   50 |   const secp256k1_context* ctx,
-```
-
-_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/ecdh/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/ecdh/main_impl.h#L10) · line 10 · SHA-256 65d8983e01c7b44d6401a1272abfba2e129f3af0eaaa88497c0a871435e4b134_
-
-```
-    9 | 
-   10 | #include "../../../include/secp256k1_ecdh.h"
-   11 | #include "../../ecmult_const_impl.h"
-```
-
-_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/ecdh/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/ecdh/main_impl.h#L29) · line 29 · SHA-256 99bef9ddb51d26be8ad1c573044618a7a1801ccdcb8c468cbce745d4dbedb6bf_
-
-```
-   28 | 
-   29 | int secp256k1_ecdh(const secp256k1_context* ctx, unsigned char *output, const secp256k1_pubkey *point, const unsigned char *scalar, secp256k1_ecdh_hash_function hashfp, void *data) {
-   30 |     int ret = 0;
+   87 |     const secp256k1_context* ctx,
+   88 |     secp256k1_ecdsa_signature* sig,
+   89 |     const unsigned char *input,
 ```
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-47939 — Quantum-vulnerable Schnorr (BIP-340): role not determined (1 file(s))
-
-- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
-> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct. Seven rows, in vendor/embit/src/embit/util/secp256k1.py:33 and ctypes_secp256k1.py:287 and in the vendored library's own schnorrsig module. Taproot spends therefore sit in the same class as ECDSA ones: BIP-340 changes the signature's shape, not the hardness assumption it rests on.
-- Affected asset: `source-code:Schnorr (BIP-340):general`
-- Data source: vendor/embit/src/embit/util/key.py
-- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 10:35 UTC
-- Priority score: 40.2 / 100
-- CVSS v3.1: not applicable
-
-2 reference(s) to Schnorr (BIP-340) across 1 file(s), e.g. vendor/embit/src/embit/util/key.py:535. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
-
-**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
-
-**Reproduction steps.**
-
-```
-Open vendor/embit/src/embit/util/key.py:535 and inspect the quoted lines; the evidence lists further files.
-```
-
-**Evidence.**
-
-_file_excerpt · [vendor/embit/src/embit/util/key.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/key.py#L535) · line 535 · SHA-256 0597a48161191ebf461aaedda31f2a87a429eaaa13531cee7adae7137e912a39_
-
-```
-  534 | 
-  535 | def verify_schnorr(key, sig, msg):
-  536 |     """Verify a Schnorr signature (see BIP 340).
-```
-
-_file_excerpt · [vendor/embit/src/embit/util/key.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/key.py#L572) · line 572 · SHA-256 f0e6c6749e812b18bfc62efa05381551783c523260a6d2f23ec1e1f80d12e644_
-
-```
-  571 | 
-  572 | def sign_schnorr(key, msg, aux=None, flip_p=False, flip_r=False):
-  573 |     """Create a Schnorr signature (see BIP 340)."""
-```
-
-**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
-
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an abstraction layer for crypto-agility.
-
-**Retest procedure.** Re-run the inventory after refactoring.
-
-### QSI-2026-47931 — ECB block-cipher mode used in src/krux/kef.py
+### QSI-2026-61547 — ECB block-cipher mode used in src/krux/kef.py
 
 - Severity: **Medium** · Classification: Potential cryptographic risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Real and deliberate: src/krux/kef.py defines the Krux Encrypted Format, and of its eleven versions four are ECB — version 0 "AES-ECB v1" (released 2023.08 for BIP-39 entropy), 5 "AES-ECB", 6 "AES-ECB +p" and 7 "AES-ECB +c". So a user can store an encrypted mnemonic under ECB, and old backups already are. Reported at medium rather than high, because the usual reasons for calling ECB high do not all hold here and saying so is the point of a review. Every version carries an `auth` field sizing an authentication tag, so integrity is not left to the mode; GCM versions 20 and 21 exist in the same table; and the maintainers document the actual hazard themselves, version 6 reading "safe padding: for mid-sized plaintext w/o duplicate blocks" and 7 "may compact otherwise duplicate blocks". For the intended payload — one or two blocks of high-entropy mnemonic — ECB's block-repetition leak has little to bite on. What remains true, and is the actionable half: versions 6 and 7 exist precisely for larger plaintext, which is where duplicate blocks become possible, and ECB there leaks structure that CTR or GCM would not. The recommendation is not "remove ECB" (that would orphan 2023 backups) but to keep the ECB versions for decryption of old backups and stop offering them for new ones. _automated severity: High._
 - Affected asset: `file:src/krux/kef.py`
 - Data source: src/krux/kef.py
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.20.0 · 2026-11-24 10:35 UTC
+- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
 - Priority score: 39.6 / 100
 - CVSS v3.1: not applicable
 
@@ -718,14 +264,494 @@ _file_excerpt · [src/krux/kef.py](https://github.com/selfcustody/krux/blob/9b3a
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-47933 — ECB block-cipher mode used in src/krux/krux_settings.py
+### QSI-2026-61551 — In bundled third-party code: Quantum-vulnerable Pedersen commitment: threshold signing and MPC protocols (6 file(s))
+
+- Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
+> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct but narrow, and embit's: worth recording so nobody reads these six rows as spending exposure. All of them are Liquid, not Bitcoin: vendor/embit/src/embit/liquid/pset.py:101 and liquid/transaction.py:90 call secp256k1.pedersen_commit for confidential-transaction value commitments, via util/secp256k1.py and ctypes_secp256k1.py, and the vendored secp256k1-zkp defines them in its rangeproof module. The property at risk is the commitment's *binding*, which rests on the discrete log, so a CRQC could forge a value commitment; the *hiding* property is information-theoretic and no quantum computer touches it. A post-quantum signature standard does not fix this — it needs a different commitment scheme — and it only matters to users who spend Liquid assets (QSI review, 2026-12-21).
+- Affected asset: `source-code:Pedersen commitment:threshold_mpc`
+- Data source: vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Priority score: 32.8 / 100
+- CVSS v3.1: not applicable
+
+54 reference(s) to Pedersen commitment across 6 file(s), e.g. vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h:24. Role, judged from paths, function names and nearby code: threshold signing and MPC protocols. Paillier, Pedersen commitments and the discrete-logarithm proofs inside threshold ECDSA and EdDSA protocols all fall to Shor's algorithm; a post-quantum threshold scheme is a protocol change, not a parameter change.
+
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
+
+**Reproduction steps.**
+
+```
+Open vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h:24 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h#L24) · line 24 · SHA-256 2023d3da8059005e50b47d478224877deb73ce5636ec5d599c4d0f6c6d5a5d8d_
+
+```
+   23 |     unsigned char data[64];
+   24 | } secp256k1_pedersen_commitment;
+   25 | 
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h#L38) · line 38 · SHA-256 b7a582123c7d358c63d1c2fb5724cd261d0d20de15003f79bf0d6ebbefa47051_
+
+```
+   37 |  */
+   38 | SECP256K1_API SECP256K1_WARN_UNUSED_RESULT int secp256k1_pedersen_commitment_parse(
+   39 |     const secp256k1_context* ctx,
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h#L40) · line 40 · SHA-256 381032e4f3873c90fbd2824edf6d613d5f35ae502ebd91c4e0d3ac93b87cf3dd_
+
+```
+   39 |     const secp256k1_context* ctx,
+   40 |     secp256k1_pedersen_commitment* commit,
+   41 |     const unsigned char *input
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/rangeproof/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/rangeproof/main_impl.h#L36) · line 36 · SHA-256 5235e44c85b81c0845238cf76dbe4fb2c70f85d19e8ed1bac59bf92acda95084_
+
+```
+   35 | 
+   36 | static void secp256k1_pedersen_commitment_load(secp256k1_ge* ge, const secp256k1_pedersen_commitment* commit) {
+   37 |     secp256k1_fe fe;
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/rangeproof/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/rangeproof/main_impl.h#L45) · line 45 · SHA-256 a8cf65c0512c821bd666a593b4015bd84cf4ad791fa3b2b916b0a62d870a18c7_
+
+```
+   44 | 
+   45 | static void secp256k1_pedersen_commitment_save(secp256k1_pedersen_commitment* commit, secp256k1_ge* ge) {
+   46 |     secp256k1_fe_normalize(&ge->x);
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/rangeproof/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/rangeproof/main_impl.h#L51) · line 51 · SHA-256 8b24a0443d89eb0cbb3d9513e9d82887b6e87699e8d2caf6cb62e8b312b03f1d_
+
+```
+   50 | 
+   51 | int secp256k1_pedersen_commitment_parse(const secp256k1_context* ctx, secp256k1_pedersen_commitment* commit, const unsigned char *input) {
+   52 |     secp256k1_fe x;
+```
+
+_file_excerpt · [vendor/embit/src/embit/liquid/pset.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/pset.py#L101) · line 101 · SHA-256 b66b1e583d90306b059a9fd44ead20cf204eaa731e5f490ea219c83b49b2b806_
+
+```
+  100 |             raise PSBTError("Invalid asset commitment")
+  101 |         cmt = secp256k1.pedersen_commit(vbf, value, gen)
+  102 |         if cmt != secp256k1.pedersen_commitment_parse(self.utxo.value):
+```
+
+_file_excerpt · [vendor/embit/src/embit/liquid/pset.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/pset.py#L102) · line 102 · SHA-256 06f441e13a3c4ee80a5e7bc1c367c410548b47089185765cf11a4af021382bbc_
+
+```
+  101 |         cmt = secp256k1.pedersen_commit(vbf, value, gen)
+  102 |         if cmt != secp256k1.pedersen_commitment_parse(self.utxo.value):
+  103 |             raise PSBTError("Invalid value commitment")
+```
+
+_file_excerpt · [vendor/embit/src/embit/liquid/pset.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/pset.py#L300) · line 300 · SHA-256 e13d6f4ff6fe3bd7adcceae1d254128bfd231d1754548bed4173819fd6551f55_
+
+```
+  299 |             if self.value_blinding_factor:
+  300 |                 value_commitment = secp256k1.pedersen_commit(
+  301 |                     self.value_blinding_factor, self.value, gen
+```
+
+_file_excerpt · [vendor/embit/src/embit/liquid/transaction.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/transaction.py#L90) · line 90 · SHA-256 ffe62aaa23ace0fd2936ab3f4a57b541efac76f5ce1fdc493f53d8712547af75_
+
+```
+   89 | 
+   90 |     commit = secp256k1.pedersen_commitment_parse(value_commitment)
+   91 |     gen = secp256k1.generator_parse(asset_commitment)
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Track post-quantum threshold signatures (NIST IR 8214C) and keep the protocol layer ready to swap the signature scheme; record which keys and shares must stay valid for how long.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-61552 — In bundled third-party code: Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (10 file(s))
+
+- Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
+> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct, and embit's rather than krux's. The twelve Schnorr rows, ten filed under transaction signing and two whose role the classifier cannot tell, are all in vendor/embit: the Taproot branch of its PSBT signers (psbt.py:961, psbtview.py:693), the key methods of ec.py and bip32.py, the bindings in util/secp256k1.py, ctypes_secp256k1.py and py_secp256k1.py, Bitcoin Core's test key code in util/key.py, and the vendored library's schnorrsig and musig modules. Krux's own code calls none of them by name: a Taproot input it signs goes through the same psbt.sign_with call as any other, which the report files under ECDSA because the library chooses the scheme per input. Either way, Taproot spends sit in the same class as ECDSA ones: BIP-340 changes the signature's shape, not the hardness assumption it rests on (QSI review, 2026-12-21).
+- Affected asset: `source-code:Schnorr (BIP-340):transaction_signing`
+- Data source: vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Priority score: 32.8 / 100
+- CVSS v3.1: not applicable
+
+31 reference(s) to Schnorr (BIP-340) across 10 file(s), e.g. vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h:82. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
+
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
+
+**Reproduction steps.**
+
+```
+Open vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h:82 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h#L82) · line 82 · SHA-256 44a2365db81547948644f36130e817fe690091caa187560ab468f34585def2d5_
+
+```
+   81 |  */
+   82 | SECP256K1_API int secp256k1_schnorrsig_sign(
+   83 |     const secp256k1_context* ctx,
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h#L100) · line 100 · SHA-256 72dc7958413515e7228437fe19dec8a24a240083981c855296f98cdf0e8262f2_
+
+```
+   99 |  */
+  100 | SECP256K1_API SECP256K1_WARN_UNUSED_RESULT int secp256k1_schnorrsig_verify(
+  101 |     const secp256k1_context* ctx,
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/musig/example.c](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/musig/example.c#L160) · line 160 · SHA-256 e6ab7181c8dbb6504611247b2678ae83985acb1cf70e10429645f5d869e047bd_
+
+```
+  159 |     printf("Verifying signature.....");
+  160 |     if (!secp256k1_schnorrsig_verify(ctx, sig, msg, &combined_pk)) {
+  161 |         printf("FAILED\n");
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/musig/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/musig/main_impl.h#L460) · line 460 · SHA-256 8347c1cd3e521a8ba5e1c0b465436477efc94e0749e2b6314e1928dcfbe9a321_
+
+```
+  459 | 
+  460 |     secp256k1_schnorrsig_sha256_tagged(&sha);
+  461 |     secp256k1_xonly_pubkey_load(ctx, &rp, &session->combined_nonce);
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/schnorrsig/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/schnorrsig/main_impl.h#L98) · line 98 · SHA-256 e73ca8d800b70a374cf5e3972e2d153290a93d2d12334ada5196282ceec4cede_
+
+```
+   97 |  * SHA256 to SHA256("BIP0340/challenge")||SHA256("BIP0340/challenge"). */
+   98 | static void secp256k1_schnorrsig_sha256_tagged(secp256k1_sha256 *sha) {
+   99 |     secp256k1_sha256_initialize(sha);
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/schnorrsig/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/schnorrsig/main_impl.h#L111) · line 111 · SHA-256 0dd4fa6557933bdf32a316d69c6f05a1a458a5fd3f056f03a250c6cee3636b68_
+
+```
+  110 | 
+  111 | static void secp256k1_schnorrsig_challenge(secp256k1_scalar* e, const unsigned char *r32, const unsigned char *msg32, const unsigned char *pubkey32)
+  112 | {
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/schnorrsig/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/schnorrsig/main_impl.h#L117) · line 117 · SHA-256 d433a64049d5b15ad012fcc92d25efe3f9c0faef114da2cfbe07f26c8e3c3e2f_
+
+```
+  116 |     /* tagged hash(r.x, pk.x, msg32) */
+  117 |     secp256k1_schnorrsig_sha256_tagged(&sha);
+  118 |     secp256k1_sha256_write(&sha, r32, 32);
+```
+
+_file_excerpt · [vendor/embit/src/embit/bip32.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/bip32.py#L241) · line 241 · SHA-256 24c5563c349c326634615a56873184216dc1cc3d693048cdaeb22208ea1b3ba8_
+
+```
+  240 |             raise HDError("HD public key can't sign")
+  241 |         return self.key.schnorr_sign(msg_hash)
+  242 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/bip32.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/bip32.py#L247) · line 247 · SHA-256 6243293f29f0b5ac60c0ed24e3dcc2f062631f2963795cacd70e8fa5a77337f2_
+
+```
+  246 |     def schnorr_verify(self, sig, msg_hash) -> bool:
+  247 |         return self.key.schnorr_verify(sig, msg_hash)
+  248 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/psbt.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/psbt.py#L961) · line 961 · SHA-256 81d14af501c72ebf0c8c91ea6ee7b390bfebe38e84318c383c9e6a2fc6be5061_
+
+```
+  960 |             )
+  961 |             sig = pk.schnorr_sign(h)
+  962 |             sigdata = sig.serialize()
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-61550 — In bundled third-party code: Quantum-vulnerable ECDH: role not determined (4 file(s))
+
+- Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
+> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct as an inventory of embit's bindings, and informational: the four rows are the vendored secp256k1-zkp's ECDH header and module and the tables that expose it in util/ctypes_secp256k1.py and util/secp256k1.py. embit's PrivateKey.ecdh (ec.py:247) wraps that function, and Liquid's PSET derives its range-proof nonce from a shared point computed the same way (ec_pubkey_tweak_mul in liquid/pset.py). Krux's own code calls neither. A CRQC that recovered a blinding key from its public half would unblind Liquid amounts: a loss of confidentiality for Liquid users, not of spending authority (QSI review, 2026-12-21).
+- Affected asset: `source-code:ECDH:general`
+- Data source: vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Priority score: 31.2 / 100
+- CVSS v3.1: not applicable
+
+9 reference(s) to ECDH across 4 file(s), e.g. vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h:49. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
+
+**Reproduction steps.**
+
+```
+Open vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h:49 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h#L49) · line 49 · SHA-256 72841f4795f99327f8d386d48f812972ad9b9c93c2aaa26a78a395894af2edb0_
+
+```
+   48 |  */
+   49 | SECP256K1_API SECP256K1_WARN_UNUSED_RESULT int secp256k1_ecdh(
+   50 |   const secp256k1_context* ctx,
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/ecdh/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/ecdh/main_impl.h#L10) · line 10 · SHA-256 65d8983e01c7b44d6401a1272abfba2e129f3af0eaaa88497c0a871435e4b134_
+
+```
+    9 | 
+   10 | #include "../../../include/secp256k1_ecdh.h"
+   11 | #include "../../ecmult_const_impl.h"
+```
+
+_file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/src/modules/ecdh/main_impl.h](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/secp256k1/secp256k1-zkp/src/modules/ecdh/main_impl.h#L29) · line 29 · SHA-256 99bef9ddb51d26be8ad1c573044618a7a1801ccdcb8c468cbce745d4dbedb6bf_
+
+```
+   28 | 
+   29 | int secp256k1_ecdh(const secp256k1_context* ctx, unsigned char *output, const secp256k1_pubkey *point, const unsigned char *scalar, secp256k1_ecdh_hash_function hashfp, void *data) {
+   30 |     int ret = 0;
+```
+
+_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L131) · line 131 · SHA-256 25ed92dcf661ed2360a198512a0006c9e51c0e8a86d6e1e6cb0b64dc880c0d3f_
+
+```
+  130 |     preferred_symbols = (
+  131 |         "secp256k1_ecdh",
+  132 |         "secp256k1_xonly_pubkey_from_pubkey",
+```
+
+_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L265) · line 265 · SHA-256 de340041c8677f93a6eb25e7cd23f166d2c5a072a02c006e4f7b8610957dd194_
+
+```
+  264 |     try:
+  265 |         secp256k1.secp256k1_ecdh.argtypes = [
+  266 |             c_void_p,  # ctx
+```
+
+_file_excerpt · [vendor/embit/src/embit/util/ctypes_secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/ctypes_secp256k1.py#L273) · line 273 · SHA-256 9d8302f1aac7f738489ca0a9b1da65674b762df2abcb1df8bf0ba178bd170608_
+
+```
+  272 |         ]
+  273 |         secp256k1.secp256k1_ecdh.restype = c_int
+  274 |     except Exception:  # noqa: S110
+```
+
+_file_excerpt · [vendor/embit/src/embit/util/secp256k1.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/secp256k1.py#L31) · line 31 · SHA-256 4be965210b8e21d1911d60c3f2f6fcb51b6f14257125a3509ed6f700a5d8ed9a_
+
+```
+   30 |         _OPTIONAL_SYMBOLS = {
+   31 |             "ecdh": "secp256k1_ecdh",
+   32 |             "xonly_pubkey_from_pubkey": "secp256k1_xonly_pubkey_from_pubkey",
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-61553 — In bundled third-party code: Quantum-vulnerable ECDSA: role not determined (6 file(s))
+
+- Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
+> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** embit's own key code, and informational because none of it is krux's: six files of vendor/embit, among them ec.py (DER signatures over the secp256k1 bindings), bip85.py (child keys from BIP-85 entropy) and liquid/blip32.py (Liquid blinding keys). The classifier cannot tell their role, and it need not: krux's own calls into this code — the HD root in src/krux/key.py and the PSBT signature in src/krux/psbt.py — are in the transaction-signing finding, which carries the decision below (QSI review, 2026-12-21).
+- Affected asset: `source-code:ECDSA:general`
+- Data source: vendor/embit/src/embit/bip85.py
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Priority score: 31.2 / 100
+- CVSS v3.1: not applicable
+
+34 reference(s) to ECDSA across 6 file(s), e.g. vendor/embit/src/embit/bip85.py:43. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
+
+**Reproduction steps.**
+
+```
+Open vendor/embit/src/embit/bip85.py:43 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [vendor/embit/src/embit/bip85.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/bip85.py#L43) · line 43 · SHA-256 595d0539fc36903a71166a492d26dfd949ee206d3710bd828d7fb46d7ca721ac_
+
+```
+   42 |     entropy = derive_entropy(root, 2, [index])
+   43 |     return ec.PrivateKey(entropy[:32])
+   44 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/bip85.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/bip85.py#L49) · line 49 · SHA-256 d762fd1d0299650cac8214ac2a270ccae577a80b2f3261da8eed19dd09816f39_
+
+```
+   48 |     entropy = derive_entropy(root, 32, [index])
+   49 |     return bip32.HDKey(ec.PrivateKey(entropy[32:]), entropy[:32])
+   50 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/ec.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/ec.py#L3) · line 3 · SHA-256 2da5ac4f0aac6b95a77ebbf62d29881b49cb5b77b6b6b0e545c568d12aeab1d0_
+
+```
+    2 | from . import hashes
+    3 | from .misc import secp256k1
+    4 | from .networks import NETWORKS
+```
+
+_file_excerpt · [vendor/embit/src/embit/ec.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/ec.py#L18) · line 18 · SHA-256 22af8149d1de86bdaa2f37e9a1ee21d18db2b64fbb9fcd55610a17ea2df854d2_
+
+```
+   17 |     def write_to(self, stream) -> int:
+   18 |         return stream.write(secp256k1.ecdsa_signature_serialize_der(self._sig))
+   19 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/ec.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/ec.py#L24) · line 24 · SHA-256 91eebf765cedecb0508205d819b8bdf939b5d9534e0cb94aab17156c7e3b5641_
+
+```
+   23 |         der += stream.read(der[1])
+   24 |         return cls(secp256k1.ecdsa_signature_parse_der(der))
+   25 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/liquid/blip32.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/liquid/blip32.py#L12) · line 12 · SHA-256 9ed5b0c73cfb2f22a2bcb1e6e5cf6a7d872a8c29864e01405a8bd26c8abb52d6_
+
+```
+   11 |         raw = hmac.new(b"Elements blinding seed", seed, digestmod="sha512").digest()
+   12 |         private_key = ec.PrivateKey(raw[:32])
+   13 |         chain_code = raw[32:]
+```
+
+_file_excerpt · [vendor/embit/src/embit/misc.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/misc.py#L7) · line 7 · SHA-256 05b74d409d6158636eb6487a7526851bab9bc6f71ec1c6983c7c03cd2cc94eec_
+
+```
+    6 |     from micropython import const
+    7 |     import secp256k1
+    8 | else:
+```
+
+_file_excerpt · [vendor/embit/src/embit/misc.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/misc.py#L9) · line 9 · SHA-256 ff45e726cacf161b9a430429e3241edb8cf6b0a3b38b7970dee8086c42c5c030_
+
+```
+    8 | else:
+    9 |     from .util import secp256k1
+   10 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/util/__init__.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/__init__.py#L1) · line 1 · SHA-256 00860f29eecbf17fef97f8df024ac6a0e1c1e9cbbe9369e049e938eacbea33e9_
+
+```
+    1 | from . import secp256k1
+    2 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/util/key.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/key.py#L3) · line 3 · SHA-256 fb27cc95d202f1f9be5c94d5caf6544118c775bffd007789a844330fdfa96171_
+
+```
+    2 | Copy-paste from key.py in bitcoin test_framework.
+    3 | This is a fallback option if the library can't do ctypes bindings to secp256k1 library.
+    4 | """
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-61554 — In bundled third-party code: Quantum-vulnerable Schnorr (BIP-340): role not determined (2 file(s))
+
+- Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
+> **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct, and embit's rather than krux's. The twelve Schnorr rows, ten filed under transaction signing and two whose role the classifier cannot tell, are all in vendor/embit: the Taproot branch of its PSBT signers (psbt.py:961, psbtview.py:693), the key methods of ec.py and bip32.py, the bindings in util/secp256k1.py, ctypes_secp256k1.py and py_secp256k1.py, Bitcoin Core's test key code in util/key.py, and the vendored library's schnorrsig and musig modules. Krux's own code calls none of them by name: a Taproot input it signs goes through the same psbt.sign_with call as any other, which the report files under ECDSA because the library chooses the scheme per input. Either way, Taproot spends sit in the same class as ECDSA ones: BIP-340 changes the signature's shape, not the hardness assumption it rests on (QSI review, 2026-12-21).
+- Affected asset: `source-code:Schnorr (BIP-340):general`
+- Data source: vendor/embit/src/embit/ec.py
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Priority score: 31.2 / 100
+- CVSS v3.1: not applicable
+
+5 reference(s) to Schnorr (BIP-340) across 2 file(s), e.g. vendor/embit/src/embit/ec.py:102. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
+
+**Reproduction steps.**
+
+```
+Open vendor/embit/src/embit/ec.py:102 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [vendor/embit/src/embit/ec.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/ec.py#L102) · line 102 · SHA-256 ed35626b8f1928c45fab175b32ad73e88cead42358474d5ccd6e6ebdb93807c6_
+
+```
+  101 |     def schnorr_verify(self, sig, msg_hash) -> bool:
+  102 |         return bool(secp256k1.schnorrsig_verify(sig._sig, msg_hash, self._xonly()))
+  103 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/ec.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/ec.py#L235) · line 235 · SHA-256 1e01e36e2b5beb94fb6ba9f8ae0c44e404d666ac64b7901cc20ba87562c759bd_
+
+```
+  234 |     def schnorr_sign(self, msg_hash) -> SchnorrSig:
+  235 |         return SchnorrSig(secp256k1.schnorrsig_sign(msg_hash, self._secret))
+  236 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/ec.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/ec.py#L241) · line 241 · SHA-256 96c3d74849f742b5aa52152b870ec018804875a4ee98b6c5931a09e0a0b11ce1_
+
+```
+  240 |     def schnorr_verify(self, sig, msg_hash) -> bool:
+  241 |         return self.get_public_key().schnorr_verify(sig, msg_hash)
+  242 | 
+```
+
+_file_excerpt · [vendor/embit/src/embit/util/key.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/key.py#L535) · line 535 · SHA-256 0597a48161191ebf461aaedda31f2a87a429eaaa13531cee7adae7137e912a39_
+
+```
+  534 | 
+  535 | def verify_schnorr(key, sig, msg):
+  536 |     """Verify a Schnorr signature (see BIP 340).
+```
+
+_file_excerpt · [vendor/embit/src/embit/util/key.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/vendor/embit/src/embit/util/key.py#L572) · line 572 · SHA-256 f0e6c6749e812b18bfc62efa05381551783c523260a6d2f23ec1e1f80d12e644_
+
+```
+  571 | 
+  572 | def sign_schnorr(key, msg, aux=None, flip_p=False, flip_r=False):
+  573 |     """Create a Schnorr signature (see BIP 340)."""
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an abstraction layer for crypto-agility.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-61549 — ECB block-cipher mode used in src/krux/krux_settings.py
 
 - Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): not applicable to this code.** Not a use of the mode. src/krux/krux_settings.py:425 defines MODE_NAMES = {ucryptolib.MODE_ECB: "AES-ECB", ...}, a mapping from mode constant to the label shown in the settings menu, so the device can print which format a user picked. No key, no plaintext and no call to ucryptolib.aes appears here. The design decision this finding is really about is in src/krux/kef.py and is decided separately below; counting it twice would report one choice as two problems. _automated severity: High._
 - Affected asset: `file:src/krux/krux_settings.py`
 - Data source: src/krux/krux_settings.py
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.20.0 · 2026-11-24 10:35 UTC
+- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
 - Priority score: 30.6 / 100
 - CVSS v3.1: not applicable
 
@@ -757,14 +783,14 @@ _file_excerpt · [src/krux/krux_settings.py](https://github.com/selfcustody/krux
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-47938 — Low PBKDF2 iteration count (2500) in vendor/embit/src/embit/slip39.py
+### QSI-2026-61555 — In bundled third-party code: Low PBKDF2 iteration count (2500) in vendor/embit/src/embit/slip39.py
 
 - Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium
-> **Analyst review (QSI review, 2026-10-29): not applicable to this code.** The iteration count is a protocol constant, not a hardening parameter. vendor/embit/src/embit/slip39.py:51 calls hashlib.pbkdf2_hmac("sha256", i + passphrase, salt + right, 2500 << exponent, half) inside _crypt, which is SLIP-39's four-round Feistel construction: 2500 per round times four rounds is the specification's base iteration count of 10000, and `exponent` is SLIP-39's own iteration-exponent field, which a share carries so that any implementation can reproduce it. Raising it to OWASP's 600,000 — the rule's recommendation, which is correct guidance for password storage — would produce shares that no other SLIP-39 implementation could read, and would therefore destroy the interoperability that makes a backup standard worth using. The rule is right that 2500 is low for a password; it is the wrong question for a protocol constant. Worth separating from a real concern: SLIP-39's security rests on the share secret, not on the passphrase being hard to guess, so the iteration count is not what protects a strong share. _automated severity: Medium._
+> **Analyst review (QSI review, 2026-10-29): not applicable to this code.** The iteration count is a protocol constant, not a hardening parameter. vendor/embit/src/embit/slip39.py:51 calls hashlib.pbkdf2_hmac("sha256", i + passphrase, salt + right, 2500 << exponent, half) inside _crypt, which is SLIP-39's four-round Feistel construction: 2500 per round times four rounds is the specification's base iteration count of 10000, and `exponent` is SLIP-39's own iteration-exponent field, which a share carries so that any implementation can reproduce it. Raising it to OWASP's 600,000 — the rule's recommendation, which is correct guidance for password storage — would produce shares that no other SLIP-39 implementation could read, and would therefore destroy the interoperability that makes a backup standard worth using. The rule is right that 2500 is low for a password; it is the wrong question for a protocol constant. Worth separating from a real concern: SLIP-39's security rests on the share secret, not on the passphrase being hard to guess, so the iteration count is not what protects a strong share.
 - Affected asset: `file:vendor/embit/src/embit/slip39.py`
 - Data source: vendor/embit/src/embit/slip39.py
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.20.0 · 2026-11-24 10:35 UTC
+- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
 - Priority score: 30.6 / 100
 - CVSS v3.1: not applicable
 
@@ -796,14 +822,14 @@ _file_excerpt · [vendor/embit/src/embit/slip39.py](https://github.com/selfcusto
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-47940 — Non-cryptographic generator next to key or seed generation in vendor/embit/src/embit/util/key.py
+### QSI-2026-61556 — In bundled third-party code: Non-cryptographic generator next to key or seed generation in vendor/embit/src/embit/util/key.py
 
 - Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium
-> **Analyst review (QSI review, 2026-10-29): not applicable to this code.** The vendored copy of embit's util/key.py (Bitcoin Core's test_framework key.py, whose ECKey.generate() uses Python's random module). Krux never calls it: none of its source files under src/ imports embit.util.key, and on the device keys come from the C secp256k1 module. The finding belongs to embit, where it is recorded (QSI review, 2026-11-23). _automated severity: High._
+> **Analyst review (QSI review, 2026-10-29): not applicable to this code.** The vendored copy of embit's util/key.py (Bitcoin Core's test_framework key.py, whose ECKey.generate() uses Python's random module). Krux never calls it: none of its source files under src/ imports embit.util.key, and on the device keys come from the C secp256k1 module. The finding belongs to embit, where it is recorded (QSI review, 2026-11-23).
 - Affected asset: `vendor/embit/src/embit/util/key.py:keygen`
 - Data source: vendor/embit/src/embit/util/key.py
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: entropy 1.20.0 · 2026-11-24 10:35 UTC
+- Analyzer: entropy 1.44.3 · 2026-12-21 17:45 UTC
 - Priority score: 30.6 / 100
 - CVSS v3.1: not applicable
 
@@ -835,18 +861,18 @@ _file_excerpt · [vendor/embit/src/embit/util/key.py](https://github.com/selfcus
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-47941 — 41 advisories in 8 development or build-only PyPI package(s)
+### QSI-2026-61557 — 68 advisories in 8 development or build-only PyPI package(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): not applicable to this code.** Correct as a single non-runtime summary, and it is the one thing in this audit that the submodule fix made worse before a second fix made it right. vendor/embit/poetry.lock pins 55 packages and every one of them is `optional = true` behind `markers = 'extra == "dev"'`, so embit has no unconditional runtime dependencies at all: the lock file describes how embit is developed and documented, not what it ships. Read by Poetry groups alone they all appeared to be runtime — Poetry 2 files extras under the main group — and this repository briefly reported one critical and sixteen high advisories, eleven of them virtualenv, for a device that runs MicroPython on a K210 and pip-installs nothing. The parser now treats an optional package gated behind a development-shaped extra as non-runtime. Nothing in this group reaches the firmware.
 - Affected asset: `dependencies:PyPI:non-runtime`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch lookup of exact versions; scope from devDependencies, package-lock.json dev flags, pnpm importers sections, the Cargo.lock graph rooted at the Cargo.toml tables, and — for yarn.lock, which records no scope — the lock graph walked from package.json. Where a runtime requirement cannot be resolved in a lock, that lock is left unclassified rather than risking a package being set aside wrongly.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 10:35 UTC
+- Analyzer: dependencies 1.44.3 · 2026-12-21 17:45 UTC
 - Priority score: 18.3 / 100
 - CVSS v3.1: not applicable
 
-OSV.dev lists 41 advisories (17 rated high or critical) for 8 PyPI package(s) that only development or build tooling pulls in (vendor/embit/poetry.lock): e.g. black@26.3.1 [dev]: GHSA-cg8m-r9f2-5wm2; certifi@2026.2.25 [dev]: GHSA-6q48-6c7w-9gw2; filelock@3.25.2 [dev]: GHSA-567q-5qvw-pf92, GHSA-69hj-f68j-2879, GHSA-8mx5-7m5m-r77g, GHSA-9vhv-jxww-xfm5, GHSA-cwqr-hh33-gh44, GHSA-fq56-3cx3-fjxp, GHSA-j8f7-rjxc-mr56, GHSA-rfpc-qcw5-3pc4, GHSA-v4x8-3wr5-3wq8; idna@3.11 [dev]: GHSA-65pc-fj4g-8rjx; mkdocs-material@9.7.6 [dev]: GHSA-xvg9-69gf-fjrf. The manifests mark them as such (devDependencies, "dev": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships.
+OSV.dev lists 68 advisories (17 rated high or critical) for 8 PyPI package(s) that only development or build tooling pulls in (vendor/embit/poetry.lock): e.g. black@26.3.1 [dev]: GHSA-cg8m-r9f2-5wm2; certifi@2026.2.25 [dev]: GHSA-6q48-6c7w-9gw2; filelock@3.25.2 [dev]: GHSA-22wc-j8c9-7gxg, GHSA-386w-3w6q-9c53, GHSA-567q-5qvw-pf92, GHSA-57mc-wxv7-332q, GHSA-5qxg-3g64-7g62, GHSA-69hj-f68j-2879, GHSA-6hxh-7x44-pwfg, GHSA-6w8w-m5rc-xhvp, GHSA-7mx6-8qvh-pvc4, GHSA-8f2v-28m2-26xx, GHSA-8gxc-gmm5-cjc4, GHSA-8mx5-7m5m-r77g, GHSA-9vhv-jxww-xfm5, GHSA-c7vg-7rqj-fjhq, GHSA-cwqr-hh33-gh44, GHSA-cx2x-xp53-fq3w, GHSA-f37p-fqrx-f498, GHSA-f65c-c2qh-wf3m, GHSA-fff3-xpx8-wvvv, GHSA-fmp2-7mgr-gp5h (20 of 36 listed; see OSV.dev for the rest); idna@3.11 [dev]: GHSA-65pc-fj4g-8rjx; mkdocs-material@9.7.6 [dev]: GHSA-xvg9-69gf-fjrf. The evidence lists 52 of them: a report lists at most 20 advisories per package, and OSV.dev has 36 for filelock@3.25.2. The manifests mark them as such (devDependencies, "dev": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships.
 
 **Potential impact.** They do not reach users of the product. They can affect developer machines and CI (supply chain): a compromised or vulnerable tool can tamper with builds.
 
@@ -858,12 +884,12 @@ Look the packages listed in the evidence up at https://osv.dev and check their s
 
 **Evidence.**
 
-_tool_output · [OSV.dev (PyPI)](https://osv.dev/) · vendor/embit/poetry.lock · SHA-256 2d6fe2b52908656e3e44fd0bed4da22bff0a8ae66ddbf717612f3c274b9a4aaf_
+_tool_output · [OSV.dev (PyPI)](https://osv.dev/) · vendor/embit/poetry.lock · SHA-256 a71a4d9753127bf6130ba4bbe6d88e218d9ad1de7d6c42972664ab37911fb8f7_
 
 ```
 black@26.3.1 [dev]: GHSA-cg8m-r9f2-5wm2
 certifi@2026.2.25 [dev]: GHSA-6q48-6c7w-9gw2
-filelock@3.25.2 [dev]: GHSA-567q-5qvw-pf92, GHSA-69hj-f68j-2879, GHSA-8mx5-7m5m-r77g, GHSA-9vhv-jxww-xfm5, GHSA-cwqr-hh33-gh44, GHSA-fq56-3cx3-fjxp, GHSA-j8f7-rjxc-mr56, GHSA-rfpc-qcw5-3pc4, GHSA-v4x8-3wr5-3wq8
+filelock@3.25.2 [dev]: GHSA-22wc-j8c9-7gxg, GHSA-386w-3w6q-9c53, GHSA-567q-5qvw-pf92, GHSA-57mc-wxv7-332q, GHSA-5qxg-3g64-7g62, GHSA-69hj-f68j-2879, GHSA-6hxh-7x44-pwfg, GHSA-6w8w-m5rc-xhvp, GHSA-7mx6-8qvh-pvc4, GHSA-8f2v-28m2-26xx, GHSA-8gxc-gmm5-cjc4, GHSA-8mx5-7m5m-r77g, GHSA-9vhv-jxww-xfm5, GHSA-c7vg-7rqj-fjhq, GHSA-cwqr-hh33-gh44, GHSA-cx2x-xp53-fq3w, GHSA-f37p-fqrx-f498, GHSA-f65c-c2qh-wf3m, GHSA-fff3-xpx8-wvvv, GHSA-fmp2-7mgr-gp5h (20 of 36 listed; see OSV.dev for the rest)
 idna@3.11 [dev]: GHSA-65pc-fj4g-8rjx
 mkdocs-material@9.7.6 [dev]: GHSA-xvg9-69gf-fjrf
 pymdown-extensions@10.21 [dev]: GHSA-62q4-447f-wv8h, GHSA-9xwg-3r6f-jcx2, GHSA-gm37-52c6-37mw
@@ -911,9 +937,7 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **threshold signing and MPC protocols** | Pedersen commitment (6) | QSI-2026-47936 | Track post-quantum threshold signatures (NIST IR 8214C) and keep the protocol layer ready to swap the signature scheme; record which keys and shares must stay valid for how long |
-| **transaction and message signing** | ECDSA (31), Schnorr (BIP-340) (7) | QSI-2026-47934, QSI-2026-47937 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
-| **role not determined** | ECDSA (5), ECDH (4), Schnorr (BIP-340) (1) | QSI-2026-47932, QSI-2026-47935, QSI-2026-47939 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
+| **transaction and message signing** | ECDSA (33) | QSI-2026-61548 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -922,7 +946,7 @@ No readiness questionnaire was completed for this project.
 
 | Quantum algorithm | Effect | Attack model | Inventoried algorithms (rows) | What it means for this audit |
 |---|---|---|---|---|
-| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | ECDH (4), ECDSA (48), Pedersen commitment (6), Schnorr (BIP-340) (8) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
+| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | ECDH (4), ECDSA (51), Pedersen commitment (6), Schnorr (BIP-340) (12) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
 | Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | HMAC (6), PBKDF2 (4), RIPEMD-160 (2), SHA-2 (18) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
 | Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | RIPEMD-160 (2), SHA-2 (18) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
 | Simon's algorithm — superposition attacks on symmetric constructions | only with superposition queries | Q2 | GCM mode (2) | No action for ordinary deployments of AES-GCM or CBC-MAC — the attack model does not apply. Record it as a model assumption; see the offline variant for Even–Mansour-type designs. |
@@ -930,11 +954,59 @@ No readiness questionnaire was completed for this project.
 _Effects: breaks — replace the algorithm; weakens — larger keys or outputs restore the margin; included in standard parameters — no action at standard parameter sets; only with superposition queries — not applicable to ordinary deployments._
 
 
+### NSA's CNSA 2.0 and this inventory
+
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 66; parameter set to check — 27.**
+
+| Algorithm (parameter set) | Rows | CNSA 2.0 expects |
+|---|---|---|
+| **Not in CNSA 2.0** | | |
+| ECDSA (secp256k1) | 34 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| SHA-2 (SHA-256) | 18 | SHA-384 or SHA-512 |
+| Schnorr (BIP-340) | 12 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| RIPEMD-160 | 2 | SHA-384 or SHA-512 |
+| **Depends on the parameter set** | | |
+| ECDSA | 17 | P-384: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| HMAC | 6 | HMAC over SHA-384 or SHA-512 |
+| ECDH | 4 | P-384: CNSA 1.0 only; CNSA 2.0: ML-KEM-1024 |
+
+_Not judged: 15 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 0 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry._
+
+**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 34.
+
+| Algorithm (parameter set) | Rows |
+|---|---|
+| ECDSA (secp256k1) — ECDH or ECDSA on a curve other than P-384 or P-521 | 34 |
+
+_NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm._
+
+**NSA's timeline**
+
+| When | What | Sources |
+|---|---|---|
+| 2025 | Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 2026 | Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 13 Oct 2026 | CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added. | CNSA2-FAQ |
+| 2 Dec 2026 | Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim. | NSA-CSA-PQC-2026 |
+| 1 Jan 2027 | New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Operating systems: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| late 2027 | NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS. | CNSA2-FAQ |
+| 1 Jan 2028 | NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function. | NIAP-PL33 |
+| 2030 | Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory). | CNSA2 |
+| 31 Dec 2030 | NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 31 Dec 2031 | CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 2033 | 2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031. | CNSA2, CNSA2-FAQ |
+| 2035 | All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'._
+
+
 ## 9. Limitations and assumptions
 
 - This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
-- tls_key_exchange_groups: 56 (examples: vendor/embit/poetry.lock line 9: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 25: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 46: not in the algorithm registry, not assessed: ["main"])
+- tls_key_exchange_groups: 55 (examples: vendor/embit/poetry.lock line 9: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 25: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 46: not in the algorithm registry, not assessed: ["main"])
+- osv_advisories: 1 (examples: PyPI/filelock@3.25.2: 36 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest)
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
 
@@ -946,86 +1018,100 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P2 | QSI-2026-47931 | Use an AEAD mode (GCM) with unique nonces. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P2 | QSI-2026-61547 | Use an AEAD mode (GCM) with unique nonces. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
 ### 90 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-47934 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-47936 | Add Pedersen commitment usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-47937 | Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-47932 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-47935 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-47939 | Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P4 | QSI-2026-47934 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-47936 | Plan migration of Pedersen commitment to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-47937 | Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-47932 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-47935 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-47939 | Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-47933 | Use an AEAD mode (GCM) with unique nonces. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
-| P4 | QSI-2026-47938 | Follow current OWASP Password Storage guidance (e.g. 600,000 iterations for PBKDF2-HMAC-SHA256) or use Argon2id. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
-| P4 | QSI-2026-47940 | Use the platform CSPRNG (secrets, os.urandom, crypto.getRandomValues, crypto/rand, SecureRandom, OsRng) or a hardware TRNG for every key, seed and mnemonic. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
-| P4 | QSI-2026-47941 | Update the development and build dependencies listed in the evidence. | root-cause fix | The dependency scan reports no advisories for tooling packages, or the remaining ones are recorded. |
+| P3 | QSI-2026-61548 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-61551 | Add Pedersen commitment usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-61552 | Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-61550 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-61553 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-61554 | Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P4 | QSI-2026-61548 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
+| P4 | QSI-2026-61551 | Plan migration of Pedersen commitment to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
+| P4 | QSI-2026-61552 | Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
+| P4 | QSI-2026-61550 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
+| P4 | QSI-2026-61553 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
+| P4 | QSI-2026-61554 | Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
+| P4 | QSI-2026-61549 | Use an AEAD mode (GCM) with unique nonces. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P4 | QSI-2026-61555 | Follow current OWASP Password Storage guidance (e.g. 600,000 iterations for PBKDF2-HMAC-SHA256) or use Argon2id. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P4 | QSI-2026-61556 | Use the platform CSPRNG (secrets, os.urandom, crypto.getRandomValues, crypto/rand, SecureRandom, OsRng) or a hardware TRNG for every key, seed and mnemonic. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P4 | QSI-2026-61557 | Update the development and build dependencies listed in the evidence. | root-cause fix | The dependency scan reports no advisories for tooling packages, or the remaining ones are recorded. |
 
 ## 11. Tools used
 
 - blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.0
-- hndl 1.0.0
+- certificates 1.3.1
+- chain_map 1.2.1
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.6.4
+- ebics 1.0.0
+- hndl 1.1.1
 - inventory_document 1.1.0
+- jvm_crypto 1.0.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
+- pq_diversity 1.1.0
+- solidity 1.11.0
+- source_code 1.19.0
 - tls_code 1.1.0
-- tls_live 1.0.0
+- tls_live 1.1.0
 - ton_contracts 1.0.0
 - validator_keys 1.2.0
 - wallet_login 1.0.0
-- qsi-engine 1.20.0
+- zk_params 1.0.0
+- qsi-engine 1.44.3
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
 
-1. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-2. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-3. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-4. CVE-2023-31290 — Trust Wallet Core: 32 bits of mnemonic entropy (mt19937 seeded with one 32-bit value) — NIST NVD. <https://nvd.nist.gov/vuln/detail/CVE-2023-31290> (published 2023-04-27; Trust Wallet Core before 3.1.1 (browser extension 0.0.172-0.0.182), exploited in the wild in December 2022 and March 2023: only about four billion possible mnemonics)
-5. CVE-2023-39910 — Libbitcoin Explorer 'bx seed' entropy (Milk Sad): mt19937 limits it to 32 bits — NIST NVD. <https://nvd.nist.gov/vuln/detail/CVE-2023-39910> (published 2023-08-09; Libbitcoin Explorer 3.0.0-3.6.0, exploited in the wild in 2023)
-6. CWE-338 — Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) — MITRE. <https://cwe.mitre.org/data/definitions/338.html> (weakness catalogue entry: the consequence is predictable values where unpredictability was assumed, which is what makes a token or key guessable)
-7. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-8. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-9. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-10. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
-11. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-12. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-13. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-14. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-15. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
-16. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-17. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-18. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-19. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-20. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
-21. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-22. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-23. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-24. NIST SP 800-131A Rev. 2 — Transitioning the Use of Cryptographic Algorithms and Key Lengths — NIST. <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> (final (2019))
-25. NIST SP 800-132 — Recommendation for Password-Based Key Derivation — NIST. <https://csrc.nist.gov/pubs/sp/800/132/final> (final (2010))
-26. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-27. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
-28. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-29. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-30. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+4. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+5. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+6. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+7. CVE-2023-31290 — Trust Wallet Core: 32 bits of mnemonic entropy (mt19937 seeded with one 32-bit value) — NIST NVD. <https://nvd.nist.gov/vuln/detail/CVE-2023-31290> (published 2023-04-27; Trust Wallet Core before 3.1.1 (browser extension 0.0.172-0.0.182), exploited in the wild in December 2022 and March 2023: only about four billion possible mnemonics)
+8. CVE-2023-39910 — Libbitcoin Explorer 'bx seed' entropy (Milk Sad): mt19937 limits it to 32 bits — NIST NVD. <https://nvd.nist.gov/vuln/detail/CVE-2023-39910> (published 2023-08-09; Libbitcoin Explorer 3.0.0-3.6.0, exploited in the wild in 2023)
+9. CWE-338 — Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) — MITRE. <https://cwe.mitre.org/data/definitions/338.html> (weakness catalogue entry: the consequence is predictable values where unpredictability was assumed, which is what makes a token or key guessable)
+10. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+11. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+12. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+13. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
+14. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+15. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+16. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+17. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+18. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+19. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
+20. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+21. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+22. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+23. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+24. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+25. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
+26. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+27. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+28. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+29. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+30. NIST SP 800-131A Rev. 2 — Transitioning the Use of Cryptographic Algorithms and Key Lengths — NIST. <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> (final (2019))
+31. NIST SP 800-132 — Recommendation for Password-Based Key Derivation — NIST. <https://csrc.nist.gov/pubs/sp/800/132/final> (final (2010))
+32. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+33. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+34. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+35. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+36. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+37. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
+38. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+39. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+40. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Appendices: Cryptographic inventory
 
-By origin: own code 14 (1 Shor-breakable) · third-party code in the tree 87 (65 Shor-breakable).
+By origin: own code 15 (2 Shor-breakable) · third-party code in the tree 93 (71 Shor-breakable).
 
 | Algorithm | Parameter | Library | Quantum status | Classical status | Count | Locations | Examples |
 |---|---|---|---|---|---|---|---|
@@ -1037,10 +1123,10 @@ By origin: own code 14 (1 Shor-breakable) · third-party code in the tree 87 (65
 | CBC mode |  |  | n/a | acceptable | 3 | 3 | src/krux/encryption.py:77; src/krux/kef.py:71; src/krux/krux_settings.py:427 |
 | GCM mode |  |  | n/a | acceptable | 2 | 2 | src/krux/kef.py:109; src/krux/krux_settings.py:429 |
 | ECDH |  |  | vulnerable (Shor) | acceptable | 4 | 4 | vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h:49; vendor/embit/secp256k1/secp256k1-zkp/src/modules/ecdh/main_impl.h:10; vendor/embit/src/embit/util/ctypes_secp256k1.py:131 |
-| ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 31 | 31 | src/krux/key.py:252; vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h:57; vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_privatekey_parsing.h:34 |
+| ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 34 | 34 | src/krux/key.py:212; src/krux/psbt.py:480; vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h:57 |
 | ECDSA |  |  | vulnerable (Shor) | acceptable | 17 | 17 | vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c:11; vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h:88; vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_privatekey_parsing.c:69 |
 | Pedersen commitment |  |  | vulnerable (Shor) | acceptable | 6 | 6 | vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h:24; vendor/embit/secp256k1/secp256k1-zkp/src/modules/rangeproof/main_impl.h:36; vendor/embit/src/embit/liquid/pset.py:101 |
-| Schnorr (BIP-340) |  |  | vulnerable (Shor) | acceptable | 8 | 8 | vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h:82; vendor/embit/secp256k1/secp256k1-zkp/src/modules/musig/example.c:160; vendor/embit/secp256k1/secp256k1-zkp/src/modules/musig/main_impl.h:460 |
+| Schnorr (BIP-340) |  |  | vulnerable (Shor) | acceptable | 12 | 12 | vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h:82; vendor/embit/secp256k1/secp256k1-zkp/src/modules/musig/example.c:160; vendor/embit/secp256k1/secp256k1-zkp/src/modules/musig/main_impl.h:460 |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
@@ -1136,6 +1222,15 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/krux/wallet.py | 21233 | `810d6df697e709814bb9d650ecf51e737ff61c0f20133d40dbc644cebd6403cd` | 0 |
 | src/krux/wdt.py | 1277 | `63372e251d26ccea92c2c8d235f06bacd5f52c611267a71a5ec457c6cb8055c0` | 0 |
 | firmware/Kboot/build/ktool.py | 135603 | `800794f7d621f44e393400d31b291c2f087d0cabf986dd35ae727eb33729dca5` | 0 |
+| firmware/Kboot/cmake/common.cmake | 1305 | `ff13de395e6d27d14384161fbd5655fba46701785fc5d6f8a015972d09a5dc5a` | 0 |
+| firmware/Kboot/cmake/compile-flags.cmake | 1789 | `0d7d1dd62780d948c8e375c5b0420add577823645ce7d3b53c5dd0840a144e15` | 0 |
+| firmware/Kboot/cmake/dump-config.cmake | 806 | `026e2318f77cfcb6a040452c850709d543f9706f56f6cba4596e04428bff261b` | 0 |
+| firmware/Kboot/cmake/executable.cmake | 1406 | `8fbaa1aeb850d0038e3c92d6d7036286a6ee6352c8e149b491335d021154fe2a` | 0 |
+| firmware/Kboot/cmake/fix-9985.cmake | 258 | `9c07b5d4c3224ba9e22df35e541564a8f879cf4b459e9f2eee2c289232fcc163` | 0 |
+| firmware/Kboot/cmake/ide.cmake | 284 | `f5a92cb45d44cc8978f3a74bcc1382084fc366a904e90595243c52813eccde06` | 0 |
+| firmware/Kboot/cmake/macros.cmake | 2404 | `e050aacd442c9bd37dd1dc40641dcb89d81c1b96885d461e99528aa7458822e8` | 0 |
+| firmware/Kboot/cmake/macros.internal.cmake | 365 | `a2e06d66afcf18f1860202acedd76496d8f1283f8367f3892403eecf41640e00` | 0 |
+| firmware/Kboot/cmake/toolchain.cmake | 2535 | `602b0da0f89a93d0d5a7eaf6c18440f404389566ddcd7df435b3dcd20c6d6981` | 0 |
 | firmware/Kboot/src/bootloader_hi/fpioa.c | 108140 | `fe9bdd25e4404c6d37767038773edff55cdabf46c17fa35935685afb00c76023` | 0 |
 | firmware/Kboot/src/bootloader_hi/gpiohs.c | 2838 | `e7b45f7d005b0220bcd48604745b9c0b7a2d675071721abb59a1a9713e167789` | 0 |
 | firmware/Kboot/src/bootloader_hi/include/encoding.h | 46554 | `3ced07bdbd1389c035aed5422b64db521e17fee41e9a0796dd428a48ced0c88d` | 0 |
@@ -1154,6 +1249,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | firmware/Kboot/src/bootloader_lo/main.c | 7501 | `873afe5fe11e294dfa040fff18dbe8fbc74e59aeb8ecdd8834477b7b8d0740c3` | 0 |
 | vendor/embit/poetry.lock | 141384 | `2cb04f5c9e548a06fd72f23071379937898e90680cf8323c9ad76b732067b4c9` | 0 |
 | vendor/embit/pyproject.toml | 2272 | `13dbd4a607f5ab89d185fd59084e095ec07f61aff41ae796593140fe510f0e86` | 0 |
+| vendor/embit/secp256k1/Makefile | 1716 | `2f13f3b6b936165065cd725a72508ed8fd471f35e4c1a107af6de49afce2e927` | 0 |
 | vendor/embit/secp256k1/config/libsecp256k1-config.h | 1049 | `b89383e0d2b44a0ee82a1047507425812039ba509d5ef6c670b48bac2bfc5ddc` | 0 |
 | vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.c | 3575 | `14225148538be5587db2304dcb6ba6340b2f195352ada8de78da53ba9ca7eec1` | 0 |
 | vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h | 4234 | `79c479a9e6f51a5ad1e83b9efcde9df4e3431c2a3e894d37de8e9c9bc4538fb2` | 0 |

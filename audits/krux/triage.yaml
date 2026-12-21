@@ -1,28 +1,135 @@
-# Recovered from krux/report.json, which is where these decisions were signed.
-# Written back so a re-audit keeps them instead of discarding them.
-analyst: "QSI review, 2026-10-29"
+# Analyst decisions for selfcustody/krux, checked against the code at 9b3a4314a205.
+#
+# Krux is a signing device whose cryptography is not in its own tree: src/krux is UI, storage and glue, and the
+# Bitcoin work happens in vendor/embit, which itself nests Blockstream's secp256k1-zkp. The first audit of this
+# repository reported 13 inventory rows and one ECDSA row, because the walker's directory-skip list contained
+# `vendor` and silently overrode the declared scope. Following the pin gives 98 rows and 64 Shor-breakable. Two
+# consequences for this file: most CODE-QV rows are embit's and are correct by that library's purpose, and the
+# advisory findings that arrived with the submodule are embit's *development* lock file rather than anything the
+# device runs.
+#
+# Rewritten on 2026-12-21 for engine 1.44.2. Since 1.44.1 the report marks vendor/embit as embit's code (krux pins it
+# by the relative URL ../../diybitcoinhardware/embit), so a finding whose files are all embit's is informational; since
+# 1.44.2 the engine reads krux's own calls into embit (psbt.sign_with, HDKey.from_seed), so transaction signing is a
+# finding of krux's code again. The CODE-QV notes below describe that split; ECDH has its own entry, because the
+# "role not determined" entry of 29 October, written about src/krux/key.py, had been landing on embit's ECDH bindings.
+analyst: QSI review, 2026-10-29
 decisions:
-  - match: {rule: "CODE-ECB-MODE", asset: "*krux_settings.py*"}
+  - match: {rule: CODE-ECB-MODE, asset: "*krux_settings.py*"}
     decision: not_applicable
-    note: "Not a use of the mode. src/krux/krux_settings.py:425 defines MODE_NAMES = {ucryptolib.MODE_ECB: \"AES-ECB\", ...}, a mapping from mode constant to the label shown in the settings menu, so the device can print which format a user picked. No key, no plaintext and no call to ucryptolib.aes appears here. The design decision this finding is really about is in src/krux/kef.py and is decided separately below; counting it twice would report one choice as two problems."
-  - match: {rule: "CODE-ECB-MODE", asset: "*kef.py*"}
+    note: >-
+      Not a use of the mode. src/krux/krux_settings.py:425 defines MODE_NAMES = {ucryptolib.MODE_ECB: "AES-ECB",
+      ...}, a mapping from mode constant to the label shown in the settings menu, so the device can print which
+      format a user picked. No key, no plaintext and no call to ucryptolib.aes appears here. The design decision
+      this finding is really about is in src/krux/kef.py and is decided separately below; counting it twice would
+      report one choice as two problems.
+
+  - match: {rule: CODE-ECB-MODE, asset: "*kef.py*"}
     decision: confirmed
-    note: "Real and deliberate: src/krux/kef.py defines the Krux Encrypted Format, and of its eleven versions four are ECB — version 0 \"AES-ECB v1\" (released 2023.08 for BIP-39 entropy), 5 \"AES-ECB\", 6 \"AES-ECB +p\" and 7 \"AES-ECB +c\". So a user can store an encrypted mnemonic under ECB, and old backups already are. Reported at medium rather than high, because the usual reasons for calling ECB high do not all hold here and saying so is the point of a review. Every version carries an `auth` field sizing an authentication tag, so integrity is not left to the mode; GCM versions 20 and 21 exist in the same table; and the maintainers document the actual hazard themselves, version 6 reading \"safe padding: for mid-sized plaintext w/o duplicate blocks\" and 7 \"may compact otherwise duplicate blocks\". For the intended payload — one or two blocks of high-entropy mnemonic — ECB's block-repetition leak has little to bite on. What remains true, and is the actionable half: versions 6 and 7 exist precisely for larger plaintext, which is where duplicate blocks become possible, and ECB there leaks structure that CTR or GCM would not. The recommendation is not \"remove ECB\" (that would orphan 2023 backups) but to keep the ECB versions for decryption of old backups and stop offering them for new ones."
-  - match: {rule: "CODE-WEAK-PBKDF2", asset: "*slip39.py*"}
+    severity: medium
+    note: >-
+      Real and deliberate: src/krux/kef.py defines the Krux Encrypted Format, and of its eleven versions four
+      are ECB — version 0 "AES-ECB v1" (released 2023.08 for BIP-39 entropy), 5 "AES-ECB", 6 "AES-ECB +p" and
+      7 "AES-ECB +c". So a user can store an encrypted mnemonic under ECB, and old backups already are.
+      Reported at medium rather than high, because the usual reasons for calling ECB high do not all hold here
+      and saying so is the point of a review. Every version carries an `auth` field sizing an authentication
+      tag, so integrity is not left to the mode; GCM versions 20 and 21 exist in the same table; and the
+      maintainers document the actual hazard themselves, version 6 reading "safe padding: for mid-sized
+      plaintext w/o duplicate blocks" and 7 "may compact otherwise duplicate blocks". For the intended payload —
+      one or two blocks of high-entropy mnemonic — ECB's block-repetition leak has little to bite on.
+      What remains true, and is the actionable half: versions 6 and 7 exist precisely for larger plaintext,
+      which is where duplicate blocks become possible, and ECB there leaks structure that CTR or GCM would not.
+      The recommendation is not "remove ECB" (that would orphan 2023 backups) but to keep the ECB versions for
+      decryption of old backups and stop offering them for new ones.
+
+  - match: {rule: CODE-WEAK-PBKDF2, asset: "*slip39.py*"}
     decision: not_applicable
-    note: "The iteration count is a protocol constant, not a hardening parameter. vendor/embit/src/embit/slip39.py:51 calls hashlib.pbkdf2_hmac(\"sha256\", i + passphrase, salt + right, 2500 << exponent, half) inside _crypt, which is SLIP-39's four-round Feistel construction: 2500 per round times four rounds is the specification's base iteration count of 10000, and `exponent` is SLIP-39's own iteration-exponent field, which a share carries so that any implementation can reproduce it. Raising it to OWASP's 600,000 — the rule's recommendation, which is correct guidance for password storage — would produce shares that no other SLIP-39 implementation could read, and would therefore destroy the interoperability that makes a backup standard worth using. The rule is right that 2500 is low for a password; it is the wrong question for a protocol constant. Worth separating from a real concern: SLIP-39's security rests on the share secret, not on the passphrase being hard to guess, so the iteration count is not what protects a strong share."
-  - match: {rule: "CODE-QV-ASYMMETRIC", algorithm: "ECDSA"}
+    note: >-
+      The iteration count is a protocol constant, not a hardening parameter. vendor/embit/src/embit/slip39.py:51
+      calls hashlib.pbkdf2_hmac("sha256", i + passphrase, salt + right, 2500 << exponent, half) inside _crypt,
+      which is SLIP-39's four-round Feistel construction: 2500 per round times four rounds is the
+      specification's base iteration count of 10000, and `exponent` is SLIP-39's own iteration-exponent field,
+      which a share carries so that any implementation can reproduce it. Raising it to OWASP's 600,000 — the
+      rule's recommendation, which is correct guidance for password storage — would produce shares that no other
+      SLIP-39 implementation could read, and would therefore destroy the interoperability that makes a backup
+      standard worth using. The rule is right that 2500 is low for a password; it is the wrong question for a
+      protocol constant. Worth separating from a real concern: SLIP-39's security rests on the share secret, not
+      on the passphrase being hard to guess, so the iteration count is not what protects a strong share.
+
+  - match: {rule: CODE-QV-ASYMMETRIC, algorithm: ECDSA, title: "role not determined"}
     decision: confirmed
-    note: "Correct, and this is the finding the audit exists to produce. 43 of the 87 inventory rows are ECDSA (53 of 98 as first published on 2026-10-29, before eleven benchmark files of the vendored secp256k1-zkp were set aside) and they span the whole chain: src/krux/key.py:255 calls secp256k1.ecdsa_sign_recoverable through embit, which dispatches in vendor/embit/src/embit/util/secp256k1.py either to ctypes_secp256k1.py (the C library) or to py_secp256k1.py (a pure-Python fallback), and the C library itself is vendored again at vendor/embit/secp256k1/secp256k1-zkp/. Every spend this device authorises is a discrete-log signature over secp256k1, so Shor applies to the signing path in full. Forward-only rather than retroactive: a signature already published cannot be made more secret, but a public key that has been seen on chain can be attacked the day a CRQC exists, which is why address reuse is the behaviour worth changing before the scheme does."
-  - match: {rule: "CODE-QV-ASYMMETRIC", algorithm: "Schnorr (BIP-340)"}
+    note: >-
+      embit's own key code, and informational because none of it is krux's: six files of vendor/embit, among them
+      ec.py (DER signatures over the secp256k1 bindings), bip85.py (child keys from BIP-85 entropy) and
+      liquid/blip32.py (Liquid blinding keys). The classifier cannot tell their role, and it need not: krux's own
+      calls into this code — the HD root in src/krux/key.py and the PSBT signature in src/krux/psbt.py — are in the
+      transaction-signing finding, which carries the decision below (QSI review, 2026-12-21).
+
+  - match: {rule: CODE-QV-ASYMMETRIC, algorithm: ECDSA}
     decision: confirmed
-    note: "Correct. Six rows (seven as first published, one of them in a benchmark file): vendor/embit/src/embit/util/secp256k1.py:33 and ctypes_secp256k1.py:287, and the vendored library's own schnorrsig and musig modules. Taproot spends therefore sit in the same class as ECDSA ones: BIP-340 changes the signature's shape, not the hardness assumption it rests on."
-  - match: {rule: "CODE-QV-ASYMMETRIC", algorithm: "Pedersen commitment"}
+    note: >-
+      Correct, and this is the finding the audit exists to produce. Krux's own code signs through embit and names
+      no algorithm: src/krux/psbt.py:480 signs every input of a PSBT with
+      self.psbt.sign_with(self.wallet.key.root), src/krux/key.py:212 derives that root with bip32.HDKey.from_seed,
+      and key.py:255 signs messages with secp256k1.ecdsa_sign_recoverable. Underneath, embit dispatches in
+      vendor/embit/src/embit/util/secp256k1.py either to ctypes_secp256k1.py (the C library, vendored again at
+      vendor/embit/secp256k1/secp256k1-zkp/) or to py_secp256k1.py (a pure-Python fallback); those files are
+      embit's, and the report marks them third-party. Every spend this device authorises is a discrete-log
+      signature over secp256k1, so Shor applies to the signing path in full. Forward-only rather than retroactive:
+      a signature already published cannot be made more secret, but a public key that has been seen on chain can be
+      attacked the day a CRQC exists, which is why address reuse is the behaviour worth changing before the scheme
+      does. Rewritten for engine 1.44.2, which reads these embit calls (QSI review, 2026-12-21).
+
+  - match: {rule: CODE-QV-ASYMMETRIC, algorithm: "Schnorr (BIP-340)"}
     decision: confirmed
-    note: "Correct but narrow, and the narrowness is worth recording so nobody reads this as four more rows of spending exposure. All four are Liquid, not Bitcoin: vendor/embit/src/embit/liquid/pset.py:101 and liquid/transaction.py:90 call secp256k1.pedersen_commit for confidential-transaction value commitments, via util/secp256k1.py:51 and ctypes_secp256k1.py:949. The property at risk is the commitment's *binding*, which rests on the discrete log, so a CRQC could forge a value commitment; the *hiding* property is information-theoretic and no quantum computer touches it. A post-quantum signature standard does not fix this — it needs a different commitment scheme — and it only matters to users who spend Liquid assets."
-  - match: {rule: "CODE-QV-ASYMMETRIC", title: "role not determined"}
+    note: >-
+      Correct, and embit's rather than krux's. The twelve Schnorr rows, ten filed under transaction signing and two whose
+      role the classifier cannot tell, are all in vendor/embit: the Taproot branch of its
+      PSBT signers (psbt.py:961, psbtview.py:693), the key methods of ec.py and bip32.py, the bindings in
+      util/secp256k1.py, ctypes_secp256k1.py and py_secp256k1.py, Bitcoin Core's test key code in util/key.py, and
+      the vendored library's schnorrsig and musig modules. Krux's own code calls none of them by name: a Taproot input
+      it signs goes through the same psbt.sign_with call as any other, which the report files under ECDSA because the
+      library chooses the scheme per input. Either way, Taproot spends sit in the same class as ECDSA ones: BIP-340
+      changes the signature's shape, not the hardness assumption it rests on (QSI review, 2026-12-21).
+
+  - match: {rule: CODE-QV-ASYMMETRIC, algorithm: "Pedersen commitment"}
     decision: confirmed
-    note: "Kept rather than dismissed. The rule could not classify the role for five files, and that is honest: the anchor is src/krux/key.py:252-255, where the import of embit.util.secp256k1 and the call to ecdsa_sign_recoverable sit together, so the role is in fact transaction signing and the surrounding rows say so. Left as \"role not determined\" in the report because the classifier's own confidence should not be overwritten by the analyst's reading of the same lines; the decision records the reading instead."
-  - match: {rule: "DEP-ADVISORY-DEV"}
+    note: >-
+      Correct but narrow, and embit's: worth recording so nobody reads these six rows as spending exposure. All of
+      them are Liquid, not Bitcoin: vendor/embit/src/embit/liquid/pset.py:101 and liquid/transaction.py:90 call
+      secp256k1.pedersen_commit for confidential-transaction value commitments, via util/secp256k1.py and
+      ctypes_secp256k1.py, and the vendored secp256k1-zkp defines them in its rangeproof module. The property at
+      risk is the commitment's *binding*, which rests on the discrete log, so a CRQC could forge a value commitment;
+      the *hiding* property is information-theoretic and no quantum computer touches it. A post-quantum signature
+      standard does not fix this — it needs a different commitment scheme — and it only matters to users who spend
+      Liquid assets (QSI review, 2026-12-21).
+
+  - match: {rule: CODE-QV-ASYMMETRIC, algorithm: ECDH}
+    decision: confirmed
+    note: >-
+      Correct as an inventory of embit's bindings, and informational: the four rows are the vendored secp256k1-zkp's
+      ECDH header and module and the tables that expose it in util/ctypes_secp256k1.py and util/secp256k1.py.
+      embit's PrivateKey.ecdh (ec.py:247) wraps that function, and Liquid's PSET derives its range-proof nonce from a
+      shared point computed the same way (ec_pubkey_tweak_mul in liquid/pset.py). Krux's own code calls neither. A
+      CRQC that recovered a blinding key from its public half would unblind Liquid amounts: a loss of
+      confidentiality for Liquid users, not of spending authority (QSI review, 2026-12-21).
+
+  - match: {rule: DEP-ADVISORY-DEV}
     decision: not_applicable
-    note: "Correct as a single non-runtime summary, and it is the one thing in this audit that the submodule fix made worse before a second fix made it right. vendor/embit/poetry.lock pins 55 packages and every one of them is `optional = true` behind `markers = 'extra == \"dev\"'`, so embit has no unconditional runtime dependencies at all: the lock file describes how embit is developed and documented, not what it ships. Read by Poetry groups alone they all appeared to be runtime — Poetry 2 files extras under the main group — and this repository briefly reported one critical and sixteen high advisories, eleven of them virtualenv, for a device that runs MicroPython on a K210 and pip-installs nothing. The parser now treats an optional package gated behind a development-shaped extra as non-runtime. Nothing in this group reaches the firmware."
+    note: >-
+      Correct as a single non-runtime summary, and it is the one thing in this audit that the submodule fix made
+      worse before a second fix made it right. vendor/embit/poetry.lock pins 55 packages and every one of them is
+      `optional = true` behind `markers = 'extra == "dev"'`, so embit has no unconditional runtime dependencies
+      at all: the lock file describes how embit is developed and documented, not what it ships. Read by Poetry
+      groups alone they all appeared to be runtime — Poetry 2 files extras under the main group — and this
+      repository briefly reported one critical and sixteen high advisories, eleven of them virtualenv, for a
+      device that runs MicroPython on a K210 and pip-installs nothing. The parser now treats an optional package
+      gated behind a development-shaped extra as non-runtime. Nothing in this group reaches the firmware.
+
+  - match: {rule: RNG-WEAK-KEYGEN, asset: "vendor/embit/src/embit/util/key.py:keygen"}
+    decision: not_applicable
+    note: >-
+      The vendored copy of embit's util/key.py (Bitcoin Core's test_framework key.py, whose ECKey.generate() uses
+      Python's random module). Krux never calls it: none of its source files under src/ imports embit.util.key, and
+      on the device keys come from the C secp256k1 module. The finding belongs to embit, where it is recorded
+      (QSI review, 2026-11-23).

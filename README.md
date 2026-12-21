@@ -2,8 +2,8 @@
 
 61 audit bundles over **53 codebases**: a machine-readable inventory of every cryptographic
 primitive the scanner found, what it is used for, and what a quantum computer does to it. Across those codebases
-**4,120 inventory rows**, of which **2,066 fall to Shor's algorithm**, **28 are post-quantum** and
-**13 are hybrid** (post-quantum combined with classical), from **30,745 parsed files**. Those last two
+**4,284 inventory rows**, of which **2,173 fall to Shor's algorithm**, **28 are post-quantum** and
+**13 are hybrid** (post-quantum combined with classical), from **31,289 parsed files**. Those last two
 are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum" that was
 28+13-style addition of the two, which is why one number appeared in two different places.
 
@@ -14,18 +14,18 @@ table to read before quoting any other number in this repository.
 
 | what the row rests on | rows | Shor-breakable |
 |---|---:|---:|
-| a line of source code | 2,286 | 1,494 |
+| a line of source code | 2,394 | 1,578 |
 | name of a dependency in a manifest | 869 | 0 |
-| name of a source file (low confidence) | 348 | 155 |
+| name of a source file (low confidence) | 394 | 172 |
 | the chain a wallet supports | 189 | 189 |
 | a deployed smart contract | 121 | 3 |
 | OpenPGP key committed to the repository | 119 | 119 |
 | a certificate or key file | 101 | 53 |
-| other | 87 | 53 |
+| other | 97 | 59 |
 
 Two things in that table are worth saying out loud rather than leaving for a careful reader to notice.
 
-**155 of the 2,066 Shor-breakable rows rest on the name of a source file**, not on a line of
+**172 of the 2,173 Shor-breakable rows rest on the name of a source file**, not on a line of
 code. That signal exists because `trezor-firmware/crypto/pbkdf2.c` *defines* PBKDF2 instead of calling it, so no
 call-site pattern reaches it and the inventory missed it entirely — a file named after an algorithm is the project
 telling you what is in it. It is still weaker evidence than a call, the reports mark it `confidence: low`, and a
@@ -593,6 +593,31 @@ code itself but `CHAINMAP-QV`. The portfolio's figures move from 4,045 rows and 
 | `trezor-firmware` | 11 | **11** | 113 | **113** | 74 | **74** | 11 | **11** |
 | `trustwallet-wallet-core` | 43 | **44** | 398 | **473** | 293 | **368** | 29 | **29** |
 
+## Re-issue, 2026-12-21: whose code a finding is in
+
+Engine 1.44.1 recognises more of the code a repository pins from another project: a submodule whose relative URL
+names another owner (`krux` pins embit as `../../diybitcoinhardware/embit`), dependency directories inside a declared
+scope, the scripts Sphinx copies into `_static/`. As before, a finding whose every file is such code is informational,
+its title beginning *In bundled third-party code*. Engine 1.44.2 reads the calls a wallet makes into embit
+(`psbt.sign_with`, `HDKey.from_seed`, `ec.PrivateKey`, the BIP-340 methods), so the signing a wallet's own code does
+through it stays a finding of that code, and engine 1.44.3 counts every advisory OSV.dev has in the summary of
+development-only packages, not only the twenty a report lists for one package. The 3 bundles below
+(2 codebases and 1 English twin) were re-audited with engine 1.44.3 on 21 December at their
+recorded commit, tree, language and risk profile; every other bundle
+is byte for byte the one published before. Each, before and after, is in
+[reports/REISSUE-2026-12-21.md](reports/REISSUE-2026-12-21.md).
+
+**`krux`** had 7 medium findings and has **2**: transaction signing in its own code (ECDSA: `src/krux/psbt.py` signs every input of a PSBT through embit, `src/krux/key.py` derives the HD root and signs messages) and the ECB versions of its encrypted backup format in `src/krux/kef.py`. The other 5 post-quantum findings (BIP-340 Schnorr in two roles, ECDH, ECDSA whose role the code does not show, and Liquid's Pedersen commitments) are all in embit and now informational, and the 2 findings in embit that analyst decisions had made informational before carry the same prefix now. Its analyst decisions were rewritten for this re-issue, because the notes of 29 October counted embit's rows as krux's, and the bundle's `triage.yaml` is the new file. The inventory gains 7 rows (101 → 108, all Shor-breakable): krux's own PSBT signature and, in embit, 2 ECDSA and 4 BIP-340 call sites; the 10 more parsed files are CMake and Make files, which repository audits read for the random-number check only since engine 1.41.3. Its development-only advisory roll-up counts **68** advisories (17 rated high or critical) where it said 41: filelock 3.25.2 has 36 at OSV.dev now and had 9 when the bundle was issued, and since engine 1.44.3 the roll-up counts the advisories a report does not list as well. A report lists 20 for one package, as its coverage section says: 15 of filelock's listed now were published by OSV.dev on 4 December, and 4 listed before are among those the list leaves out.
+
+**`bitbox02-firmware`** had one medium finding that was not its own: the jQuery that lvgl's documentation ships in `_static/`, read as a non-cryptographic random-number generator. It is lvgl's, and now informational. The re-issue also reads more of the tree: since engine 1.41.1 the input limit, still spent on the project's own files before the pinned ones, takes the smallest files first, so the files that did not fit go from 512 to **21** and the parsed ones from 2,646 to **3,180**: 552 more, among them the mbedtls that `optiga-trust-m` vendors and the fork of secp256k1-zkp that `src/rust/bitbox-secp256k1` pins, and 18 of lvgl's largest files fewer, mostly fonts: the files the limit leaves out are now the largest ones, as the report says. No row went, and every one of the 157 it adds (100 Shor-breakable) is in code the project pins: 93 in mbedtls, 61 in secp256k1-zkp and 3 in the OpenSSL glue of `optiga-trust-m` and `cryptoauthlib`; the rows of its own code are as they were (93, 49 Shor-breakable). The 15 findings it adds are in that pinned code too, every one informational: ECB in mbedtls (8), 5 post-quantum findings of the pinned libraries, and 2 private-key blocks in mbedtls's `library/certs.c`, the library's test keys, masked in the report as every key is. Its critical and high findings are the 9 advisories of certifi, jinja2, and urllib3, as before, and the English twin reads the same.
+
+The portfolio's figures move from 4,120 rows and 2,066 Shor-breakable to **4,284** and **2,173**, and those of the Bitcoin self-custody slice from 827 and 574 to **991** and **681**.
+
+| codebase | engine before | parsed files | inventory rows | Shor-breakable | own-code rows | findings | medium | in bundled third-party code |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `bitbox02-firmware` | 1.39.0 | 2,646 → **3,180** | 210 → **367** | 121 → **221** | 93 | 80 → **95** | 54 → **53** | 7 → **23** |
+| `krux` | 1.20.0 | 244 → **254** | 101 → **108** | 66 → **73** | 14 → **15** | 11 | 7 → **2** | 0 → **7** |
+
 ## Institutional ledgers and bank-facing platforms
 
 A separate study, kept out of the totals above: Canton, Arc, Hyperledger Fabric and Besu, Corda and the Open Bank
@@ -624,7 +649,7 @@ These bundles use two of those three methods and **declare the third**: live net
 19 March 2027, so nobody can claim conformance to them yet.
 
 The memorandum's algorithm table names seven quantum-vulnerable algorithms and then adds "Other non-PQC
-Asymmetric Algorithms". Measured here, **40% of the 2,066 Shor-breakable rows fall only under
+Asymmetric Algorithms". Measured here, **39% of the 2,173 Shor-breakable rows fall only under
 that catch-all**, across 18 distinct algorithms, the largest being Ed25519 — which the memorandum never
 names. A tool built from the seven named algorithms finds RSA and ECDSA and misses the cryptography modern
 systems are actually built from. The full mapping, and the one gap this exercise found in my own registry (MQV,
@@ -634,9 +659,9 @@ the seventh named algorithm, which had no entry), are in
 
 On 27 October 2026 NIST published **IR 8547 in final form**, stricter than its 2024 draft: ECDSA, EdDSA, RSA and
 Diffie-Hellman are now deprecated after 2030 at every key size, not only at 112 bits. Measured here, that puts a
-2030 milestone on **344 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
-and up — and says nothing at all about the 504 secp256k1 rows, a curve NIST never approved; with the
-545 rows in families no NIST standard covers, about half of the exposure here (1,049 of 2,066 rows) sits outside NIST's dates.
+2030 milestone on **347 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
+and up — and says nothing at all about the 539 secp256k1 rows, a curve NIST never approved; with the
+558 rows in families no NIST standard covers, about half of the exposure here (1,097 of 2,173 rows) sits outside NIST's dates.
 The split is section 3 of the same report.
 
 ## A check any project can run: does your scanner have a word for this cryptography?
@@ -744,16 +769,16 @@ exclude all 8 so nothing is counted twice.
 
 ## The Bitcoin self-custody slice
 
-Ten codebases, **827 inventory rows, 574 Shor-breakable**. This is the slice cited in grant
+Ten codebases, **991 inventory rows, 681 Shor-breakable**. This is the slice cited in grant
 applications, so it is here in full.
 
 | codebase | upstream | commit | files | inventory rows | Shor-breakable | post-quantum |
 |---|---|---|---:|---:|---:|---:|
-| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 2646 | 210 | 121 | 0 |
+| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 367 | 221 | 0 |
 | `jade` | Blockstream (Jade) | `a59d14c2b397` | 733 | 149 | 112 | 0 |
 | `libwally-core` | Blockstream (libwally) | `374df231d054` | 245 | 108 | 86 | 0 |
 | `trezor-firmware` | SatoshiLabs (Trezor) | `72489948b3c4` | 411 | 113 | 74 | 7 |
-| `krux` | Krux (selfcustody) | `9b3a4314a205` | 244 | 101 | 66 | 0 |
+| `krux` | Krux (selfcustody) | `9b3a4314a205` | 254 | 108 | 73 | 0 |
 | `rust-secp256k1` | rust-secp256k1 | `fe8b3bec962f` | 114 | 49 | 48 | 0 |
 | `secp256k1` | Bitcoin Core (libsecp256k1) | `1b4181f93f7a` | 85 | 40 | 39 | 0 |
 | `rust-bitcoin` | rust-bitcoin | `f127ba2ae14e` | 125 | 47 | 24 | 0 |
@@ -772,7 +797,7 @@ none.
 | codebase | upstream | commit | files | inventory rows | Shor-breakable | post-quantum |
 |---|---|---|---:|---:|---:|---:|
 | `trustwallet-wallet-core` | Trust Wallet | `adf80f8bac98` | 1695 | 473 | 368 | 0 |
-| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 2646 | 210 | 121 | 0 |
+| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 367 | 221 | 0 |
 | `agave` | Anza (Solana) | `7700cb3128c1` | 1287 | 208 | 111 | 0 |
 | `jade` | Blockstream (Jade) | `a59d14c2b397` | 733 | 149 | 112 | 0 |
 | `zebra` | Zcash Foundation | `147a6a8bf7d3` | 437 | 146 | 68 | 0 |
@@ -782,9 +807,9 @@ none.
 | `ethers-js` | ethers.js project | `3ea4c226dd0b` | 759 | 116 | 43 | 0 |
 | `trezor-firmware` | SatoshiLabs (Trezor) | `72489948b3c4` | 411 | 113 | 74 | 7 |
 | `coinbase-cb-mpc` | Coinbase | `0b716706f998` | 174 | 108 | 93 | 2 |
+| `krux` | Krux (selfcustody) | `9b3a4314a205` | 254 | 108 | 73 | 0 |
 | `libwally-core` | Blockstream (libwally) | `374df231d054` | 245 | 108 | 86 | 0 |
 | `nitro` | Offchain Labs (Arbitrum) | `ccc5c828d9ea` | 1038 | 108 | 13 | 0 |
-| `krux` | Krux (selfcustody) | `9b3a4314a205` | 244 | 101 | 66 | 0 |
 | `foundry` | Foundry (Paradigm) | `7f0a409a5c20` | 757 | 100 | 18 | 0 |
 | `bitgo-mpc` | BitGo | `3c892fd6a388` | 271 | 97 | 71 | 0 |
 | `rustls` | rustls project | `84bf9eaa9857` | 120 | 97 | 22 | 0 |
@@ -854,7 +879,7 @@ inventory rows and no secp256k1 at all, because a shallow clone leaves git submo
 cryptography lives in one; materialised, it is 110 rows and 74 Shor-breakable. Krux measured 13 rows and a single
 ECDSA row, because the scanner's own directory-skip list silently overrode the audit scope that named
 `vendor/embit`, and did so before counting anything, so the report never mentioned what it had declined; read
-correctly, Krux is 101 rows and 66 Shor-breakable. A census then compared every stored audit's declared
+correctly, Krux is 108 rows and 73 Shor-breakable. A census then compared every stored audit's declared
 `.gitmodules` paths against the files its own signed bundle says it parsed and found **18 in-scope submodules
 that had never reached the scanner at all**. Both rules are now enforced by the runner and pinned by tests.
 
@@ -882,8 +907,8 @@ that is the most useful message I can get — the two corrections above both beg
 
 Подписанные комплекты аудита (61) по **53 кодовым базам**: машиночитаемая инвентаризация
 криптографических примитивов — какой алгоритм, где, для чего, и что с ним делает квантовый компьютер. Всего
-**4 120 строк инвентаризации**, из них **2 066 ломает алгоритм Шора**, и **28 уже
-постквантовых**; разобрано **30 745 файлов**.
+**4 284 строки инвентаризации**, из них **2 173 ломает алгоритм Шора**, и **28 уже
+постквантовых**; разобрано **31 289 файлов**.
 
 Каждый комплект привязан к коммиту апстрима, несёт подпись Ed25519 и CBOM в формате CycloneDX и сделан до того,
 как кто-либо за это заплатил. Смысл публикации в том, что ни одной цифре выше верить не нужно.
@@ -903,6 +928,16 @@ NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в �
 по бюллетеням в этих комплектах стало 1 454 вместо 433; инвентаризация не изменилась, кроме одной
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору
 1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). На прежнем пределе остаётся: `audits/nitro`.
+
+**Перевыпуск 21 декабря.** Движок 1.44.1 узнаёт больше кода, который репозиторий берёт
+из другого проекта (подмодуль с относительным адресом другого владельца, каталоги зависимостей внутри заданной области,
+скрипты Sphinx в `_static/`); как и прежде, находка, все файлы которой — такой код, информационная, с пометкой «В стороннем
+коде в дереве». Движок 1.44.2 читает вызовы, которыми кошелёк подписывает через embit, а движок 1.44.3 считает в
+сводке пакетов для разработки все бюллетени OSV.dev, а не только 20 перечисленных на пакет. Движком 1.44.3
+перевыпущены 3 комплекта (2 кодовые базы и английская версия) на тех же коммитах, деревьях,
+языках и профилях риска.
+У `krux` средних находок 7 → **2**: подпись транзакций в собственном коде (`src/krux/psbt.py` подписывает входы PSBT через embit) и версии ECB формата зашифрованных резервных копий в `src/krux/kef.py`; остальные 5 постквантовых находок — код embit, теперь информационные; ещё 2 находки embit, информационные и раньше по решению аналитика, теперь тоже с этой пометкой. Записи аналитика переписаны: прежние считали строки embit строками krux. Строк инвентаризации 101 → 108; сводка бюллетеней пакетов для разработки считает 68 бюллетеней (17 с оценкой high или critical) вместо 41: у filelock 3.25.2 на OSV.dev сейчас 36, при выпуске было 9, и с движка 1.44.3 сводка считает и те, что сверх 20 перечисленных на пакет. У `bitbox02-firmware` средняя находка по jQuery из документации lvgl (`_static/`) стала информационной: это код lvgl. Кроме того, с движка 1.41.1 лимит на объём входа расходуется с самых маленьких файлов, поэтому не поместившихся файлов 512 → 21, а прочитанных 2 646 → 3 180. Все 157 новых строк и 15 новых находок — в стороннем коде (mbedtls из optiga-trust-m, форк secp256k1-zkp, обёртки OpenSSL), находки информационные; строки собственного кода прежние. Итог портфеля: строк 4 120 → **4 284**, по Шору 2 066 → **2 173**; в биткоин-срезе 827 → 991 и 574 → 681. Таблица — в английском разделе, до и после — в
+[reports/REISSUE-2026-12-21.md](reports/REISSUE-2026-12-21.md).
 
 **Поправка 9 декабря.** `CHAINMAP-QV` называет сети, транзакции которых подписывает код кошелька, а в
 инвентаризации на каждую сеть, схему и место в коде, где это видно, есть строка. Движок 1.38.0 брал сети только из
@@ -978,7 +1013,7 @@ SPHINCS+ и ML-DSA сканер читал как Ed25519: в `trezor-vendored-c
 версии тех же аудитов, а `trezor-vendored-crypto` — подаудит вложенного каталога внутри `trezor-firmware`. В
 итогах они исключены, иначе портфель считал бы себя дважды.
 
-**Срез самостоятельного хранения биткоина:** десять кодовых баз, **827 строк, 574 ломает Шор**. Та же
+**Срез самостоятельного хранения биткоина:** десять кодовых баз, **991 строка, 681 ломает Шор**. Та же
 криптография лежит в трёх разных местах — Jade вносит исходники libwally в своё дерево, Krux подключает `embit`
 как git-подмодуль, SeedSigner — тот же `embit` как релиз с PyPI с замком по хешу, — поэтому аудит, не прошедший
 по закреплению, объявляет биткоин-подписанта чистым. И три самых рекомендуемых аппаратных кошелька разошлись: у
@@ -1005,7 +1040,7 @@ validator-keys-tool нет постквантового типа ключа. П�
 были отозваны**. Два провала метода, найденные измерением и закрытые тестами: Jade сначала дал 7 строк и ни одного
 secp256k1 (поверхностный клон оставляет подмодули пустыми) — после подтягивания 110 строк и 74 Шора; Krux дал 13
 строк и одну ECDSA, потому что список пропускаемых каталогов молча переопределил объявленную область с
-`vendor/embit`, — прочитанный правильно, 101 строка и 66. Затем перепись сравнила у каждого аудита пути из
+`vendor/embit`, — прочитанный правильно, 108 строк и 73. Затем перепись сравнила у каждого аудита пути из
 `.gitmodules` с файлами, которые его подписанный комплект называет разобранными, и нашла **18 подмодулей в области
 аудита, которые до сканера вообще не доходили**. Любая суммарная цифра здесь — **нижняя граница**.
 
