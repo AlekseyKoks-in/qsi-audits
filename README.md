@@ -785,6 +785,26 @@ way CI clones — shallow, no submodules — and require the tool to catch the e
 materialise the submodules and require it to pass. Four build a superproject with real git, offline, and hold
 the tool to what git actually does with `update = none`.
 
+## A check any validator operator can run: do the copies of one key contradict each other?
+
+`tools/leafcheck/leafcheck.py` compares the files of validator keys: keystores, their backups, and the signing
+histories clients export. Ethereum's drafts replace a validator's BLS key with a leanXMSS key, which signs once at
+each leaf of a tree; two different messages on one leaf can make its signatures forgeable. A signer guards its own
+record of used leaves. It cannot see a second keystore on another host, an old export in a backup, or a key that
+already signed on a test network.
+
+```
+python3 tools/leafcheck/leafcheck.py /path/to/keys /path/to/backups /path/to/exports
+python3 tools/leafcheck/leafcheck.py --counts /path/to/keys /path/to/backups   # numbers only, safe to share
+```
+
+One file, no dependencies, no network, no password: it only reads. It reports histories that contradict each other,
+one key on two networks, overlapping leaf ranges and forgotten copies, and counts today's BLS keys that sit in more
+than one keystore file. The leanXMSS formats are drafts (ERC-8519, EIP-8310, EIP-8559) that no client is known to
+write yet, so it was tested on the vector ERC-8519 publishes and on files built from the drafts. It also reads the
+export of tz-eth-signer, whose pre-release writes used leaves under field names of its own. The full list and the
+limits are in [tools/leafcheck/README.md](tools/leafcheck/README.md).
+
 ## Layout
 
 ```
@@ -795,6 +815,7 @@ mldsa65-kat.json   NIST ACVP test vectors for verify.py --self-test
 readiness.py       BIP-360 / BIP-361 readiness, measured from the bundles
 submodule-scope.py are your pinned submodules populated, and did your tools read them?
 test-submodule-scope.sh  its tests, including two against a real repository and four against git
+tools/leafcheck/   do the copies, backups and signing histories of one validator key contradict each other?
 audits/<name>/     report.json · report.md · report.html · report.pdf · cbom.cdx.json
                    report.sarif.json · bundle.sig.json · report.sig.json · public_key.pem
                    (+ public_key_mldsa.pem where co-signed)
