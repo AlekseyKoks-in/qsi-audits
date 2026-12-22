@@ -1,27 +1,27 @@
 # Post-quantum cryptography review: arc-node @ 6e764023ee65
 
-*One-page brief* · Reviewed: 2026-11-24 12:06 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: Circle (Arc) — public repository (passive review)
+*One-page brief* · Reviewed: 2026-12-22 09:27 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: Circle (Arc) — public repository (passive review)
 
 Source: https://github.com/circlefin/arc-node/tree/6e764023ee6515fe70573e123ed2db912a7207b4
 
 **Post-quantum maturity:** Level 2 of 4 — post-quantum in use outside the critical paths. **Next step:** Extend post-quantum protection to the critical roles that stay classical, starting with what can be recorded today (wrapped keys, channel key exchange).
 
-**Findings:** Critical 0 · High 16 · Medium 21 · Low 53 · Info 73 (of them advisories unlikely to apply: 24)
+**Findings:** Critical 0 · High 16 · Medium 22 · Low 57 · Info 73 (of them advisories unlikely to apply: 24)
 
 **Quantum timeline (Mosca: x + y − z):** Signatures 10 + 5 − 8 = 7 → too late
 
 ## What matters most
 
-1. **High** · rmcp 1.4.0 is affected by GHSA-33f5-2c5q-wgwj (CVE-2026-63127) (QSI-2026-50110)\
+1. **High** · rmcp 1.4.0 is affected by GHSA-33f5-2c5q-wgwj (CVE-2026-63127) (QSI-2026-62557)\
    What to do: Upgrade to a fixed version (2.0.0).
-2. **High** · hickory-proto 0.25.2 is affected by GHSA-3v94-mw7p-v465 (CVE-2026-123607, RUSTSEC-2026-0118) (QSI-2026-50063)\
+2. **High** · hickory-proto 0.25.2 is affected by GHSA-3v94-mw7p-v465 (CVE-2026-123607, RUSTSEC-2026-0118) (QSI-2026-62510)\
    What to do: Upgrade to a fixed version (0.26.0-beta.1).
-3. **High** · hickory-resolver 0.25.2 is affected by GHSA-5j98-2g5x-46v6 (CVE-2026-93657, RUSTSEC-2026-0514) (QSI-2026-50079)\
+3. **High** · hickory-resolver 0.25.2 is affected by GHSA-5j98-2g5x-46v6 (CVE-2026-93657, RUSTSEC-2026-0514) (QSI-2026-62526)\
    What to do: Upgrade to a fixed version (0.26.2).
-4. **High** · libp2p-quic 0.13.0 is affected by GHSA-5hq8-qhww-jm7q (CVE-2026-61544, RUSTSEC-2026-0525) (QSI-2026-50086)\
+4. **High** · libp2p-quic 0.13.0 is affected by GHSA-5hq8-qhww-jm7q (CVE-2026-61544, RUSTSEC-2026-0525) (QSI-2026-62533)\
    What to do: Upgrade to a fixed version (0.13.1).
 
-86 more in the full report.
+91 more in the full report.
 
 ## What the quantum-vulnerable cryptography protects
 
@@ -32,14 +32,14 @@ Source: https://github.com/circlefin/arc-node/tree/6e764023ee6515fe70573e123ed2d
 
 ## Known vulnerable components
 
-Advisories for the versions in use: 86; unlikely to apply to this build: 24 (no call path to the affected code, a module only tests use, functions not named in the code, a Cargo feature that is off or a platform not built); to review: 62.
+Advisories for the versions in use: 91; unlikely to apply to this build: 24 (no call path to the affected code, a module only tests use, functions not named in the code, a Cargo feature that is off or a platform not built); to review: 67.
 
 ---
 
-Static review of source code and manifests; files analysed: 1067. No requests were sent to the owner's systems.
+Static review of source code and manifests; files analysed: 1068. No requests were sent to the owner's systems.
 
-Full report, content SHA-256: `22b324bdd0a59050dec49995ac36001f537bafeaff4074fcd3da5139a3824ba4`
+Full report, content SHA-256: `c6fe330b2b07a61922d91dc90e6a4f6100881f4ccda0915b41d428ac905e6321`
 
-Full report signature (report.sig.json): Ed25519 key, then the ML-DSA-65 one where it co-signs, SHA-256 fingerprints `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a`. bundle.sig.json lists the SHA-256 of every file in this bundle and is signed too; verify-bundle checks it offline.
+Full report signature (report.sig.json): Ed25519 key, then the ML-DSA-65 one where it co-signs, SHA-256 fingerprints `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5`. bundle.sig.json lists the SHA-256 of every file in this bundle and is signed too; verify-bundle checks it offline.
 
 Preliminary findings need confirmation in the code; the full report gives the evidence, the limits of each check and how to re-test.

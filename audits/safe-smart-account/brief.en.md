@@ -1,6 +1,6 @@
 # Post-quantum cryptography review: safe-smart-account @ 247b8ce3bdbf
 
-*One-page brief* · Reviewed: 2026-11-24 11:14 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: Safe — public repository (passive review)
+*One-page brief* · Reviewed: 2026-12-22 09:21 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: Safe — public repository (passive review)
 
 Source: https://github.com/safe-global/safe-smart-account/tree/247b8ce3bdbf204a120e77f5b369d137424ddc58
 
@@ -12,13 +12,13 @@ Source: https://github.com/safe-global/safe-smart-account/tree/247b8ce3bdbf204a1
 
 ## What matters most
 
-1. **Medium** · Quantum-vulnerable ECDSA: transaction and message signing (2 file(s)) (QSI-2026-49216) · *preliminary*\
+1. **Medium** · Quantum-vulnerable ECDSA: transaction and message signing (2 file(s)) (QSI-2026-62425) · *preliminary*\
    What to do: Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains…
-2. **Low** · Floating pragma (>=0.7.0 <0.9.0) in 50 file(s) (QSI-2026-49215)\
+2. **Low** · Floating pragma (>=0.7.0 <0.9.0) in 50 file(s) (QSI-2026-62424)\
    What to do: Pin the compiler version used in testing.
-3. **Low** · Floating pragma (>=0.5.0 <0.9.0) in 1 file(s) (QSI-2026-49217)\
+3. **Low** · Floating pragma (>=0.5.0 <0.9.0) in 1 file(s) (QSI-2026-62426)\
    What to do: Pin the compiler version used in testing.
-4. **Low** · Floating pragma (>=0.7.4 <0.9.0) in 1 file(s) (QSI-2026-49218)\
+4. **Low** · Floating pragma (>=0.7.4 <0.9.0) in 1 file(s) (QSI-2026-62427)\
    What to do: Pin the compiler version used in testing.
 
 ## What the quantum-vulnerable cryptography protects
@@ -31,8 +31,8 @@ Source: https://github.com/safe-global/safe-smart-account/tree/247b8ce3bdbf204a1
 
 Static review of source code and manifests; files analysed: 74. No requests were sent to the owner's systems.
 
-Full report, content SHA-256: `c0d59d2d2b3db903b63814d71153935dc9813e60ce6414416a29a1b653a55b87`
+Full report, content SHA-256: `970703c1ed3b6ab4e11a424065770f73307f488210af4166deb5cf79a1d093d0`
 
-Full report signature (report.sig.json): Ed25519 key, then the ML-DSA-65 one where it co-signs, SHA-256 fingerprints `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a`. bundle.sig.json lists the SHA-256 of every file in this bundle and is signed too; verify-bundle checks it offline.
+Full report signature (report.sig.json): Ed25519 key, then the ML-DSA-65 one where it co-signs, SHA-256 fingerprints `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5`. bundle.sig.json lists the SHA-256 of every file in this bundle and is signed too; verify-bundle checks it offline.
 
 Preliminary findings need confirmation in the code; the full report gives the evidence, the limits of each check and how to re-test.

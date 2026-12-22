@@ -2,8 +2,8 @@
 
 61 audit bundles over **53 codebases**: a machine-readable inventory of every cryptographic
 primitive the scanner found, what it is used for, and what a quantum computer does to it. Across those codebases
-**4,284 inventory rows**, of which **2,173 fall to Shor's algorithm**, **28 are post-quantum** and
-**13 are hybrid** (post-quantum combined with classical), from **31,289 parsed files**. Those last two
+**4,290 inventory rows**, of which **2,173 fall to Shor's algorithm**, **28 are post-quantum** and
+**13 are hybrid** (post-quantum combined with classical), from **31,295 parsed files**. Those last two
 are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum" that was
 28+13-style addition of the two, which is why one number appeared in two different places.
 
@@ -15,7 +15,7 @@ table to read before quoting any other number in this repository.
 | what the row rests on | rows | Shor-breakable |
 |---|---:|---:|
 | a line of source code | 2,394 | 1,578 |
-| name of a dependency in a manifest | 869 | 0 |
+| name of a dependency in a manifest | 875 | 0 |
 | name of a source file (low confidence) | 394 | 172 |
 | the chain a wallet supports | 189 | 189 |
 | a deployed smart contract | 121 | 3 |
@@ -37,7 +37,7 @@ inventory, because a quantum computer forges a release signature as readily as a
 saw only the Shor total would take them for implemented cryptography. Every one carries `usage: OpenPGP primary
 key` or `OpenPGP subkey`, so one filter removes them from any figure here.
 
-The 869 manifest rows carry no quantum status at all —
+The 875 manifest rows carry no quantum status at all —
 a dependency's name is not an algorithm — which is why they add to the row count and nothing to the Shor count.
 
 Every bundle is pinned to an upstream commit, carries an Ed25519 signature and a CycloneDX CBOM, and was produced
@@ -618,6 +618,49 @@ The portfolio's figures move from 4,120 rows and 2,066 Shor-breakable to **4,284
 | `bitbox02-firmware` | 1.39.0 | 2,646 → **3,180** | 210 → **367** | 121 → **221** | 93 | 80 → **95** | 54 → **53** | 7 → **23** |
 | `krux` | 1.20.0 | 244 → **254** | 101 → **108** | 66 → **73** | 14 → **15** | 11 | 7 → **2** | 0 → **7** |
 
+## Re-issue, 2026-12-22: development-only summaries in full
+
+Engine 1.44.4 writes the summary of advisories in packages needed only for development or build in parts of at most
+5,000 characters and names every package in it, and since engine 1.44.3 its count includes the advisories past the
+twenty a report lists for one package version. Before 1.44.4 the engine kept the first 5,000 characters of a piece of
+evidence and dropped the rest without a mark, so the SHA-256 the report showed was not the hash of the text it showed,
+and the summary named at most 60 packages, then *… N more*. As published, the summary was cut that way in
+`aave-v3-origin` and `arc-node`, stopped at 60 packages in `agave` and `noir`, and was whole but counted only the advisories it
+listed in `lido-core` and `safe-smart-account`. These 6 codebases (7 bundles: `arc-node` is one bundle in both
+studies) were re-audited with engine 1.44.4 on 22 December at their recorded commit, tree, language and risk profile;
+every other bundle is byte for byte the one published before. Each, before and after, with every advisory that came or
+went and the day OSV.dev published or changed it, is in [reports/REISSUE-2026-12-22.md](reports/REISSUE-2026-12-22.md).
+
+The findings of the code itself are the same in all 6: the same rules on the same assets, with the same
+severities. The summaries now list 1,251 advisory ids where the published ones showed 990, and count
+1,322 where they said 1,129. Advisory findings rise in `lido-core` (79 → **98**), `noir` (39 → **46**), and `arc-node` (98 → **103**): OSV.dev published every advisory they gained
+after the bundle was issued, between 29 November and 16 December, except one it published on
+18 September and changed on 21 December; among them are critical advisories in cross-spawn 7.0.6 (`lido-core`) and vite 8.3.4 (`noir`). In
+`lido-core`, 3 advisories of tar 6.2.1 that it listed are now among those its list
+leaves out: OSV.dev has 25 for that version, and a report lists the first 20, as its coverage section says.
+
+10 more inventory rows name noble-ciphers (`@noble/ciphers`), which the library registry knows since engine
+1.30.0, in lock files of `lido-core`, `noir`, `safe-smart-account`, and `arc-node`. In `arc-node`, the 4 rows that named the Rust crate
+`jsonwebtoken` after the Node library of that name are gone: since engine 1.40.0 a package is looked up among the
+libraries of its own ecosystem first, and for the same reason the crate `ecdsa` is RustCrypto ecdsa, not the Python
+package python-ecdsa, in 3 rows of `noir` and `arc-node`. None of these rows is Shor-breakable or the
+codebase's own code. The parsed files gain build files (Makefiles, `*.mk` files, a `justfile`) in
+`aave-v3-origin`, `agave`, `noir`, and `arc-node`, which repository audits read since engine 1.41.3 for the random-number check only. All
+7 bundles are now signed three times: with Ed25519 and ML-DSA-65, which `verify.py` checks, and with
+SLH-DSA-SHA2-256s, whose key is the bundle's `public_key_slhdsa.pem`; 6 of them carried only the first two.
+
+The portfolio's figures move from 4,284 rows to **4,290**; the Shor-breakable stay 2,173, the Bitcoin
+self-custody slice is as it was, and `arc-node`'s rows are too, so the figures the studies quote do not move.
+
+| codebase | engine before | parsed files | inventory rows | findings | critical and high | advisory findings | development-only advisories counted | listed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `aave-v3-origin` | 1.20.0 | 569 → **571** | 95 | 46 | 0 | 1 | 200 → **230** | 187 → **218** |
+| `agave` | 1.39.0 | 1,287 → **1,290** | 208 | 115 | 4 | 104 | 216 → **241** | 159 → **223** |
+| `lido-core` | 1.20.0 | 267 | 70 → **72** | 104 → **123** | 43 → **58** | 79 → **98** | 117 → **124** | 117 → **122** |
+| `noir` | 1.20.0 | 782 → **783** | 68 → **71** | 44 → **51** | 12 → **14** | 39 → **46** | 175 → **239** | 166 → **237** |
+| `safe-smart-account` | 1.20.0 | 74 | 30 → **31** | 6 | 0 | 1 | 176 → **208** | 176 → **190** |
+| `arc-node` | 1.20.0 | 1,067 → **1,068** | 223 | 163 → **168** | 16 | 98 → **103** | 245 → **280** | 185 → **261** |
+
 ## Institutional ledgers and bank-facing platforms
 
 A separate study, kept out of the totals above: Canton, Arc, Hyperledger Fabric and Besu, Corda and the Open Bank
@@ -798,7 +841,7 @@ none.
 |---|---|---|---:|---:|---:|---:|
 | `trustwallet-wallet-core` | Trust Wallet | `adf80f8bac98` | 1695 | 473 | 368 | 0 |
 | `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 367 | 221 | 0 |
-| `agave` | Anza (Solana) | `7700cb3128c1` | 1287 | 208 | 111 | 0 |
+| `agave` | Anza (Solana) | `7700cb3128c1` | 1290 | 208 | 111 | 0 |
 | `jade` | Blockstream (Jade) | `a59d14c2b397` | 733 | 149 | 112 | 0 |
 | `zebra` | Zcash Foundation | `147a6a8bf7d3` | 437 | 146 | 68 | 0 |
 | `librustzcash` | Electric Coin Company (Zcash) | `8672a4b2d60f` | 333 | 144 | 23 | 0 |
@@ -813,15 +856,15 @@ none.
 | `foundry` | Foundry (Paradigm) | `7f0a409a5c20` | 757 | 100 | 18 | 0 |
 | `bitgo-mpc` | BitGo | `3c892fd6a388` | 271 | 97 | 71 | 0 |
 | `rustls` | rustls project | `84bf9eaa9857` | 120 | 97 | 22 | 0 |
-| `aave-v3-origin` | Aave DAO | `8305565ae342` | 569 | 95 | 11 | 0 |
+| `aave-v3-origin` | Aave DAO | `8305565ae342` | 571 | 95 | 11 | 0 |
 | `scroll` | scroll | `3046bbd18a6a` | 385 | 93 | 10 | 0 |
 | `fireblocks-mpc-lib` | Fireblocks | `00ae08b7f1bd` | 123 | 91 | 89 | 0 |
 | `embit` | embit (SeedSigner, Krux) | `2b375a33bd89` | 140 | 89 | 66 | 0 |
 | `zingolib` | Zingo Labs | `81d799775f11` | 204 | 82 | 3 | 1 |
+| `lido-core` | Lido | `2bd532298d85` | 267 | 72 | 8 | 0 |
 | `rabby` | Rabby Wallet (DeBank) | `663c0e80e9f6` | 1695 | 72 | 30 | 0 |
+| `noir` | Aztec / Noir | `5c98fecd3fe6` | 783 | 71 | 7 | 0 |
 | `reown-appkit` | Reown (ex-WalletConnect) | `8f9f39f1dfe0` | 1246 | 71 | 20 | 0 |
-| `lido-core` | Lido | `2bd532298d85` | 267 | 70 | 8 | 0 |
-| `noir` | Aztec / Noir | `5c98fecd3fe6` | 782 | 68 | 7 | 0 |
 | `orchard` | Electric Coin Company (Zcash) | `616a669df8c9` | 49 | 66 | 42 | 0 |
 | `halo2` | Electric Coin Company (Zcash) | `3442dd33754a` | 100 | 63 | 45 | 0 |
 | `openpgpjs` | OpenPGP.js project | `8bc35df48879` | 108 | 62 | 32 | 6 |
@@ -835,7 +878,7 @@ none.
 | `rage` | str4d (rage / age encryption) | `b5b68c4f4f7e` | 54 | 43 | 13 | 3 |
 | `zcash-swift-wallet-sdk` | Electric Coin Company (Zcash) | `4895ee058da9` | 205 | 43 | 3 | 0 |
 | `secp256k1` | Bitcoin Core (libsecp256k1) | `1b4181f93f7a` | 85 | 40 | 39 | 0 |
-| `safe-smart-account` | Safe | `247b8ce3bdbf` | 74 | 30 | 3 | 0 |
+| `safe-smart-account` | Safe | `247b8ce3bdbf` | 74 | 31 | 3 | 0 |
 | `signal-desktop` | Signal Messenger | `17502b9d1a9e` | 2198 | 28 | 5 | 4 |
 | `tachyon` | Tachyon (Zcash) | `6cdaebccf147` | 57 | 25 | 10 | 0 |
 | `bdk-wallet` | Bitcoin Dev Kit (bdk_wallet) | `09c677305139` | 27 | 14 | 11 | 0 |
@@ -907,8 +950,8 @@ that is the most useful message I can get — the two corrections above both beg
 
 Подписанные комплекты аудита (61) по **53 кодовым базам**: машиночитаемая инвентаризация
 криптографических примитивов — какой алгоритм, где, для чего, и что с ним делает квантовый компьютер. Всего
-**4 284 строки инвентаризации**, из них **2 173 ломает алгоритм Шора**, и **28 уже
-постквантовых**; разобрано **31 289 файлов**.
+**4 290 строк инвентаризации**, из них **2 173 ломает алгоритм Шора**, и **28 уже
+постквантовых**; разобрано **31 295 файлов**.
 
 Каждый комплект привязан к коммиту апстрима, несёт подпись Ed25519 и CBOM в формате CycloneDX и сделан до того,
 как кто-либо за это заплатил. Смысл публикации в том, что ни одной цифре выше верить не нужно.
@@ -928,6 +971,22 @@ NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в �
 по бюллетеням в этих комплектах стало 1 454 вместо 433; инвентаризация не изменилась, кроме одной
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору
 1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). На прежнем пределе остаётся: `audits/nitro`.
+
+**Перевыпуск 22 декабря.** Движок 1.44.4 пишет сводку бюллетеней пакетов, нужных только для
+разработки или сборки, частями до 5000 знаков и называет в ней каждый пакет, а с движка 1.44.3 её счёт включает
+бюллетени сверх 20, перечисляемых на версию пакета. Раньше доказательство обрезалось на 5000 знаках без пометки
+(показанный SHA-256 не был хешем показанного текста), а сводка называла не больше 60 пакетов. В опубликованных комплектах
+сводка была обрезана у `aave-v3-origin` и `arc-node`, остановлена на 60 пакетах у `agave` и `noir` и цела, но
+считала только перечисленное, у `lido-core` и `safe-smart-account`. Движком 1.44.4 перевыпущены 7 комплектов
+(6 кодовых баз: `arc-node` — один комплект в двух исследованиях) на тех же коммитах, деревьях, языках и
+профилях риска. Находки самого кода прежние. Сводки перечисляют 1 251
+бюллетень вместо 990 и считают 1 322 вместо 1 129;
+находок по бюллетеням больше у `lido-core` (79 → 98), `noir` (39 → 46) и `arc-node` (98 → 103): добавившиеся бюллетени OSV.dev опубликовал после выпуска комплекта, с
+29 ноября по 16 декабря, один изменил
+21 декабря; среди них критические в cross-spawn 7.0.6 (`lido-core`) и vite 8.3.4 (`noir`). Строк инвентаризации 4 284 →
+**4 290** (noble-ciphers в lock-файлах), по Шору без изменений; все 7 комплектов подписаны трижды
+(Ed25519, ML-DSA-65 и SLH-DSA-SHA2-256s). Таблица — в английском разделе, до и после — в
+[reports/REISSUE-2026-12-22.md](reports/REISSUE-2026-12-22.md).
 
 **Перевыпуск 21 декабря.** Движок 1.44.1 узнаёт больше кода, который репозиторий берёт
 из другого проекта (подмодуль с относительным адресом другого владельца, каталоги зависимостей внутри заданной области,
