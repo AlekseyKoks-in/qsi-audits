@@ -5,10 +5,13 @@ SHA-256 of a counter: shaped like a key, belonging to nobody.
 """
 
 import contextlib
+import gzip
 import hashlib
 import io
 import json
 import os
+import re
+import sqlite3
 import tempfile
 import unittest
 
@@ -60,6 +63,48 @@ def history(*keys, root=MAINNET, version="6"):
                      for key, used in keys]}
 
 
+def signed(blocks=(), votes=(), *keys, root=MAINNET):
+    """What a client of today exports (EIP-3076): blocks as (slot, message), attestations as (source, target, message)."""
+    def entry(message, **numbers):
+        return {**{k: str(v) for k, v in numbers.items()}, **({"signing_root": "0x" + hexes(400 + message)} if message else {})}
+    doc = history(*((key, []) for key in keys or (hexes(3, 96),)), root=root, version="5")
+    for item in doc["data"]:
+        item["signed_blocks"] = [entry(m, slot=s) for s, m in blocks]
+        item["signed_attestations"] = [entry(m, source_epoch=s, target_epoch=t) for s, t, m in votes]
+    return doc
+
+
+def database(blocks=(), votes=(), *keys, client="Lighthouse", root=MAINNET, beside=()):
+    """The signing record of a client, with the tables its source creates: sigp/lighthouse slashing_database.rs keeps the key as text and
+    no network, status-im/nimbus-eth2 slashing_protection_v2.nim keeps bytes. ``beside``: files next to it, by ending."""
+    def create(path):
+        db = sqlite3.connect(path)
+        db.executescript("CREATE TABLE validators (id INTEGER PRIMARY KEY, public_key BLOB NOT NULL UNIQUE);"
+                         "CREATE TABLE signed_blocks (validator_id INTEGER NOT NULL, slot INTEGER NOT NULL, signing_root BLOB NOT NULL);"
+                         "CREATE TABLE signed_attestations (validator_id INTEGER, source_epoch INTEGER NOT NULL, target_epoch INTEGER NOT NULL,"
+                         " signing_root BLOB NOT NULL);")
+        if client == "Nimbus":
+            db.execute("CREATE TABLE metadata (slashing_db_version INTEGER, genesis_validators_root BLOB NOT NULL)")
+            db.execute("INSERT INTO metadata VALUES (2, ?)", (bytes.fromhex(root[2:]),))
+        for i, key in enumerate(keys or (hexes(3, 96),), 1):
+            db.execute("INSERT INTO validators VALUES (?, ?)", (i, bytes.fromhex(key) if client == "Nimbus" else "0x" + key))
+            db.executemany(f"INSERT INTO signed_blocks VALUES ({i}, ?, ?)", [(s, bytes.fromhex(hexes(400 + m)) if m else bytes(32)) for s, m in blocks])
+            db.executemany(f"INSERT INTO signed_attestations VALUES ({i}, ?, ?, ?)",
+                           [(s, t, bytes.fromhex(hexes(400 + m)) if m else bytes(32)) for s, t, m in votes])
+        db.commit()
+        db.close()
+        for ending, content in beside:
+            with open(path + ending, "wb") as fh:
+                fh.write(content)
+    return create
+
+
+def teku(block, source, target, root=MAINNET):
+    """slashprotection/<key>.yml: the last block and attestation, null for never."""
+    return (f'---\ngenesisValidatorsRoot: "{root}"\nlastSignedBlockSlot: {block}\nlastSignedAttestationSourceEpoch: {source}\n'
+            f'lastSignedAttestationTargetEpoch: {target}\n')
+
+
 def handover(key, used, root=MAINNET):
     """What tz-eth-signer v0.5.0-rc.1 writes, taken from its source: crates/tz-admin-cli/src/commands_v25_eip8559.rs."""
     return {"format_version": 6, "slot_id": 0, "genesis_validators_root": root, "xmss_pk": "0x" + key, "mode": "orbit",
@@ -90,6 +135,13 @@ CASES = [
     ("state inside the file", {"k.json": eip8310(1, authority="embedded")}, ["state"]),
     ("counter mode with its own store", {"k.json": eip8310(1, mode="counter", authority="external")}, []),
     ("AES-128", {"k.json": erc8519(1, cipher="aes-128-ctr")}, ["cipher"]),
+    ("an old slashing-protection export", {"old.json": signed(votes=[(8, 9, 1)]), "new.json": signed([(900, 2)], [(8, 9, 1), (28, 29, 3)])}, ["bls_old"]),
+    ("the last marks alone", {"a.json": signed([(100, 1), (900, 2)], [(8, 9, 1), (28, 29, 3)]), "b.json": signed([(900, 0)], [(28, 29, 0)])}, []),
+    ("exports of two hosts", {"a.json": signed([(900, 2)], [(27, 28, 4)]), "b.json": signed([], [(28, 29, 3)])}, ["bls_split"]),
+    ("two blocks for one slot", {"a.json": signed([(900, 2)]), "b.json": signed([(900, 5)])}, ["signed_twice"]),
+    ("two attestations for one epoch", {"a.json": signed(votes=[(28, 29, 3)]), "b.json": signed(votes=[(28, 29, 4)])}, ["signed_twice"]),
+    ("an attestation around another", {"a.json": signed(votes=[(10, 20, 0)]), "b.json": signed(votes=[(12, 19, 0), (12, 21, 0)])}, ["signed_twice", "bls_old"]),
+    ("a BLS key on two networks", {"a.json": signed(votes=[(28, 29, 3)]), "b.json": signed(votes=[(8, 9, 3)], root=HOODI)}, []),
 ]
 
 
@@ -100,6 +152,9 @@ class LeafcheckTest(unittest.TestCase):
             for name, body in files.items():
                 path = os.path.join(top, *name.split("/"))
                 os.makedirs(os.path.dirname(path), exist_ok=True)
+                if callable(body):
+                    body(path)
+                    continue
                 with open(path, "w", encoding="utf-8") as fh:
                     fh.write(body if isinstance(body, str) else json.dumps(body))
             out = io.StringIO()
@@ -134,7 +189,90 @@ class LeafcheckTest(unittest.TestCase):
         files = {"a.json": bls(3), "b.json": bls(4), "h.json": history((hexes(3, 96), []), version="5")}
         code, out = self.run_on(files)
         self.assertEqual(code, 0)
-        self.assertIn("BLS keys missing from the slashing-protection history (EIP-3076) that is here: 1 of 2", out)
+        self.assertIn("BLS keys missing from the slashing-protection histories that are here: 1 of 2", out)
+
+    def test_a_restored_backup_beside_the_running_host(self):
+        """The directory of an operator of today: a second copy of the keystores and the export of an old move."""
+        two = (hexes(3, 96), hexes(4, 96))
+        files = {"host/k3.json": bls(3), "host/k4.json": bls(4), "backup/k3.json": bls(3),
+                 "backup/history.json": signed([], [(401199, 401200, 1)], *two), "export/history.json": signed([(12700000, 2)], [(497971, 497972, 3)], *two)}
+        code, out = self.run_on(files)
+        self.assertEqual(code, 1)
+        self.assertIn("LOW: An older slashing-protection history lies beside a newer one (2)", out)
+        self.assertIn("\n  backup/history.json: last attestation epoch 401,200 (2025-10-19); export/history.json: last attestation epoch "
+                      "497,972 (2026-12-23); keys: 2\n", out)
+        self.assertIn("BLS keys in more than one keystore file: 1 (1 in backup, host). Settle", out)
+        self.assertRegex(out, r"\nFiles are named from \S")
+        counts = json.loads(self.run_on(files, "--counts")[1])
+        self.assertEqual(counts["findings"], {"An older slashing-protection history lies beside a newer one": 2})
+
+    def test_folders_named_after_a_key_are_one_line(self):
+        """Lighthouse keeps validators/0x<key>/voting-keystore.json."""
+        out = self.run_on({f"{host}/validators/0x{hexes(i, 96)}/voting-keystore.json": bls(i) for host in ("backup", "host") for i in range(3, 12)})[1]
+        self.assertIn("BLS keys in more than one keystore file: 9 (9 in backup/validators/*, host/validators/*). Settle", out)
+
+    def test_the_record_a_client_keeps_is_compared_too(self):
+        """What lies in a server backup is this record, not an export."""
+        old, new = ([(100, 1)], [(8, 9, 1)]), ([(100, 1), (900, 2)], [(8, 9, 1), (28, 29, 3)])
+        key, other = hexes(3, 96), hexes(4, 96)
+
+        def other_program(path):
+            db = sqlite3.connect(path)
+            db.execute("CREATE TABLE validators (id INTEGER)")
+            db.close()
+
+        for name, files, expected in [
+            ("two databases of Lighthouse", {"backup/slashing_protection.sqlite": database(*old), "host/slashing_protection.sqlite": database(*new)}, ["bls_old"]),
+            ("two databases of Nimbus", {"b/slashing_protection.sqlite3": database(*old, client="Nimbus"),
+                                         "h/slashing_protection.sqlite3": database(*new, client="Nimbus")}, ["bls_old"]),
+            ("a move from Lighthouse to Nimbus", {"b/s.sqlite": database(*new), "h/s.sqlite3": database(*new, client="Nimbus")}, []),
+            ("a database and an old export", {"e/old.json": signed(*old), "h/s.sqlite": database(*new)}, ["bls_old"]),
+            ("a database and an export that contradicts it", {"e/x.json": signed([(900, 5)], [(28, 29, 3)]), "h/s.sqlite": database(*new)}, ["signed_twice"]),
+            ("a folder of Teku and a database", {f"t/slashprotection/{key}.yml": teku(100, 8, 9), "h/s.sqlite": database(*new)}, ["bls_old"]),
+            ("a key Teku has never signed with", {f"t/slashprotection/{key}.yml": teku("null", "null", "null"), "h/s.sqlite": database(*new)}, ["bls_old"]),
+            ("Prysm's minimal store, up to date", {f"p/slashing-protection/0x{key}.yaml": "latestSignedBlockSlot: 900\nlastSignedAttestationSourceEpoch: 28\n"
+                                                                                         "lastSignedAttestationTargetEpoch: 29\n", "h/s.sqlite": database(*new)}, []),
+            ("another key", {"b/s.sqlite": database(*old, other), "h/s.sqlite": database(*new)}, []),
+            ("another network", {"b/s.sqlite3": database(*old, client="Nimbus", root=HOODI), "h/s.json": signed(*new)}, []),
+            ("another program's database", {"b/s.sqlite": other_program}, []),
+        ]:
+            with self.subTest(name):
+                code, out = self.run_on(files, "--json")
+                found = json.loads(out)
+                self.assertEqual(([f["kind"] for f in found["findings"]], code, found["not_read"]), (expected, 1 if expected else 0, []))
+                self.assertFalse(re.search("[0-9a-f]{40}", out), "a key in the report")
+
+    def test_a_database_in_use_is_named_and_not_read(self):
+        new = [(900, 2)], [(28, 29, 3)]
+        magic = bytes.fromhex("d9d505f920a163d7")
+        for beside, read in [([("-wal", b"x" * 40)], False), ([("-wal", b"")], True), ([("-journal", magic + b"x" * 20)], False), ([("-journal", bytes(28))], True)]:
+            with self.subTest(beside=beside):
+                out = json.loads(self.run_on({"h/s.sqlite": database(*new, beside=beside)}, "--json")[1])
+                self.assertEqual(out["counts"]["bls_keys_in_histories"], 1 if read else 0)
+                self.assertEqual([n.split(".")[0] for n in out["not_read"]], [] if read else ["h/s"])
+
+    def test_a_database_is_left_as_it_was(self):
+        """No lock file, no change, although a client in WAL mode would leave files beside it."""
+        def wal(path):
+            database([(900, 2)], [(28, 29, 3)], client="Nimbus")(path)
+            db = sqlite3.connect(path)
+            db.execute("PRAGMA journal_mode = WAL")
+            db.close()
+            with open(path, "rb") as fh:
+                before.update(path=path, bytes=fh.read())
+
+        def report(f, found):
+            self.assertEqual(sorted(os.listdir(os.path.dirname(before["path"]))), ["s.sqlite3"])
+            with open(before["path"], "rb") as fh:
+                self.assertEqual(fh.read(), before["bytes"])
+            real(f, found)
+        before = {}
+        real, leafcheck.report = leafcheck.report, report
+        try:
+            code, out = self.run_on({"h/s.sqlite3": wal})
+        finally:
+            leafcheck.report = real
+        self.assertIn("h/s.sqlite3: epoch 29 (2020-12-01)", out)
 
     def test_a_signers_own_layout_is_named(self):
         code, out = self.run_on({"a.json": handover(K, [(0, 4)]), "b.json": {"closed_intervals": []}})
@@ -154,6 +292,33 @@ class LeafcheckTest(unittest.TestCase):
         self.assertEqual(code, 0)
         for text in ("a.json: a version 5 keystore of a scheme", "b.json: not valid JSON", "c.json: 1 entries"):
             self.assertIn(text, out)
+
+    def test_a_backup_that_is_not_opened_is_named(self):
+        """An operator's backup is mostly an archive: passing over it without a word would read as an answer."""
+        def raw(data):
+            def write(path):
+                with open(path, "wb") as fh:
+                    fh.write(data)
+            return write
+        files = {"backup/daily.tar.gz": raw(gzip.compress(b"x" * 90)), "backup/keys.zip": raw(b"PK\x03\x04" + bytes(30)),
+                 "backup/host.tar": raw(b"a" * 257 + b"ustar" + bytes(250)), "offline/keys.age": raw(b"age-encryption.org/v1\n-> X25519"),
+                 "offline/keys.txt": "-----BEGIN PGP MESSAGE-----\n", "teku/lib/teku.jar": raw(b"PK\x03\x04" + bytes(30)),
+                 "lodestar/validator-db/CURRENT": "MANIFEST-000002\n", "geth/chaindata/CURRENT": "MANIFEST-000002\n",
+                 "prysm/validator.db": raw(bytes(16) + bytes.fromhex("edda0ced") + bytes(40)), "other/validator.db": raw(bytes(60)),
+                 "borg/config": "[repository]\nsegments_per_dir = 1000\n", "borg/data/0": "", "git/config": "[core]\n", "git/data/0": "",
+                 **{f"restic/{d}/0": "" for d in ("data", "index", "keys", "snapshots")}, "restic/config": raw(b"\x07\x91\0\x15")}
+        code, out = self.run_on(files)
+        self.assertEqual(code, 0)
+        self.assertIn("No validator keystores, signing histories or registration requests found here.", out)
+        for line in ("archives: 3 (backup/daily.tar.gz, backup/host.tar, backup/keys.zip). Unpack them and run again",
+                     "repositories of Borg or restic: 2 (borg/config, restic/config). Restore a snapshot", "encrypted files: 2 (offline/keys.age, offline/keys.txt).",
+                     "databases of Lodestar: 1 (lodestar/validator-db/CURRENT). Export the history (EIP-3076)",
+                     "databases of Prysm's full store: 1 (prysm/validator.db). Export the history (EIP-3076)"):
+            self.assertIn(line, out)
+        shared = self.run_on(files, "--counts")[1]
+        self.assertEqual(json.loads(shared)["not_opened"], {"archives": 3, "repositories of Borg or restic": 2, "encrypted files": 2,
+                                                             "databases of Lodestar": 1, "databases of Prysm's full store": 1})
+        self.assertNotIn("backup", shared)
 
     def test_a_missing_directory_is_an_error(self):
         with contextlib.redirect_stderr(io.StringIO()):

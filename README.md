@@ -4,8 +4,8 @@
 primitive the scanner found, what it is used for, and what a quantum computer does to it. Across those codebases
 **4,290 inventory rows**, of which **2,173 fall to Shor's algorithm**, **28 are post-quantum** and
 **13 are hybrid** (post-quantum combined with classical), from **31,295 parsed files**. Those last two
-are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum" that was
-28+13-style addition of the two, which is why one number appeared in two different places.
+are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum", which was
+the two added together.
 
 ### What those rows rest on
 
@@ -785,24 +785,28 @@ way CI clones — shallow, no submodules — and require the tool to catch the e
 materialise the submodules and require it to pass. Four build a superproject with real git, offline, and hold
 the tool to what git actually does with `update = none`.
 
-## A check any validator operator can run: do the copies of one key contradict each other?
+## A check any validator operator can run: is the signing history in your backup older than the one in use?
 
-`tools/leafcheck/leafcheck.py` compares the files of validator keys: keystores, their backups, and the signing
-histories clients export. Ethereum's drafts replace a validator's BLS key with a leanXMSS key, which signs once at
-each leaf of a tree; two different messages on one leaf can make its signatures forgeable. A signer guards its own
-record of used leaves. It cannot see a second keystore on another host, an old export in a backup, or a key that
-already signed on a test network.
+`tools/leafcheck/leafcheck.py` compares the files of validator keys that an operator points it at.
+
+- **Today's BLS keys.** A client avoids slashing by its own record of what a key has signed. Any copy of that record is
+  out of date after the next attestation, and a signer restored from it may sign a second message for the same slot or
+  epoch. The tool says which copy is behind and by how much, and shows signatures that contradict each other. It reads
+  the exports all clients make (EIP-3076) and the own records of Lighthouse, Nimbus, Teku and Prysm's minimal store.
+- **The leanXMSS keys drafted to replace them.** Such a key signs once at each leaf of a tree; two different messages on
+  one leaf can make its signatures forgeable. The tool finds a second keystore, an old export or a run on a test network
+  that a signer cannot see by itself.
+- **The request that registers the new key (EIP-8483), before it is sent.** Its proof is verified the way the contract
+  will do it, and the mistakes the contract does not catch are reported.
 
 ```
-python3 tools/leafcheck/leafcheck.py /path/to/keys /path/to/backups /path/to/exports
-python3 tools/leafcheck/leafcheck.py --counts /path/to/keys /path/to/backups   # numbers only, safe to share
+python3 tools/leafcheck/leafcheck.py /path/to/validators /path/to/backup /path/to/exports
+python3 tools/leafcheck/leafcheck.py --counts /path/to/validators /path/to/backup   # numbers only, safe to share
 ```
 
-One file, no dependencies, no network, no password: it only reads. It reports histories that contradict each other,
-one key on two networks, overlapping leaf ranges and forgotten copies, and counts today's BLS keys that sit in more
-than one keystore file. The leanXMSS formats are drafts (ERC-8519, EIP-8310, EIP-8559) that no client is known to
-write yet, so it was tested on the vector ERC-8519 publishes and on files built from the drafts. It also reads the
-export of tz-eth-signer, whose pre-release writes used leaves under field names of its own. The full list and the
+One file, no dependencies, no network, no password: it only reads. The files of leanXMSS keys are drafts (ERC-8519,
+EIP-8310, EIP-8559) that no client is known to write yet, and the registration contracts are not deployed, so the tests
+use the vector ERC-8519 publishes, files built from the drafts and the bytecode EIP-8483 prints. The full list and the
 limits are in [tools/leafcheck/README.md](tools/leafcheck/README.md).
 
 ## Layout

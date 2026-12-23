@@ -1,40 +1,63 @@
 # leafcheck
 
-Do the copies, backups and signing histories of one validator key contradict each other? `leafcheck` compares the files
-you point it at and tells you.
+Is the slashing-protection history in your backup older than the one your validator signs with? Do the copies and
+histories of one key contradict each other? Will the request that registers its post-quantum key be accepted?
+`leafcheck` compares the files you point it at and tells you.
 
 It is one Python file with no dependencies. It only reads, asks for no password, decrypts nothing and opens no network
-connection, so you can read it in ten minutes and run it on an isolated machine.
+connection, so you can read it before you run it, on an isolated machine if you like.
 
 ## Why
 
-Ethereum's post-quantum drafts replace each validator's BLS key with a leanXMSS key. A BLS key can be copied and restored
-freely; running two copies risks slashing. A leanXMSS key signs once at each leaf of a tree, and two different messages
-signed at one leaf may let anyone forge the key's signatures. An old backup, a second copy or a run on a test network
-becomes a danger to the key itself. RFC 10033 describes this for every hash-based key with state.
+**Today.** A validator client avoids slashing by its own record of what each key has signed. Any copy of that record is
+out of date after the next attestation, 6.4 minutes later. A signer restored from an old copy has forgotten the rest and
+may sign a second message for the same slot or epoch. `leafcheck` says which copy is behind, and by how much.
 
-A signer guards its own record of used leaves. It cannot see a keystore on another host or an old export in a backup.
-That part stays with the operator.
+**After the change of keys.** Ethereum's post-quantum drafts replace each validator's BLS key with a leanXMSS key. A BLS
+key can be copied and restored without harm to the key; running two copies risks slashing. A leanXMSS key signs once at
+each leaf of a tree, and two different messages signed at one leaf may let anyone forge the key's signatures. An old
+backup, a second copy or a run on a test network becomes a danger to the key itself. RFC 10033 describes this for every
+hash-based key with state.
+
+**At the change.** The key is registered by a call from the validator's withdrawal address (EIP-8483). The contract
+checks the length and the proof of possession. A key that another validator already has, a sweep threshold with its bytes
+swapped or a wrong consolidation target passes, and the consensus layer drops or changes the request without an error.
+The proof is also the new key's first signature: it uses up a leaf that the signer has to know about. The draft leaves
+all of this to tooling.
 
 ## Run it
 
 ```
-python3 leafcheck.py /path/to/keys /path/to/backups /path/to/exports
+python3 leafcheck.py /path/to/validators /path/to/backup /path/to/exports
 ```
 
-Put everything that belongs to the same keys on the command line: it can only compare what it sees. The full report names
-files, never keys, and is meant for you.
+Put everything that belongs to the same keys on the command line: it can only compare what it sees. The full report is
+for you. It names files, slots and epochs; a block slot leads to the validator that proposed there, and some clients put
+a public key into a file name.
 
 ```
-python3 leafcheck.py --counts /path/to/keys /path/to/backups
+python3 leafcheck.py --counts /path/to/validators /path/to/backup
 ```
 
-prints only numbers: no file, key or host name. Share that one if someone asks. `--json` prints the full report for a script.
+prints only numbers: no file, key or host name. Share that one if someone asks. `--json` prints the full report for a
+script.
 
-Exit code: 0 nothing found, 1 something found, 2 not run. Tested on Python 3.12 and 3.13; the code uses nothing newer than
+Exit code: 0 nothing found, 1 something found, 2 not run. Tested on Python 3.13; the code uses nothing newer than
 Python 3.9.
 
 ## What it finds
+
+In the slashing-protection histories of today's BLS keys, exports and the clients' own records alike:
+
+| Finding | Severity |
+|---|---|
+| One key has signed two messages that contradict each other: two blocks for a slot, two attestations for an epoch, or one around another | high |
+| The histories of one key each lack what another records | medium |
+| An older history lies beside a newer one | low |
+
+Two histories that end at the same block and attestation are equal, even if one of them holds only its last entries.
+
+In the keystores and signing histories of leanXMSS keys:
 
 | Finding | Severity |
 |---|---|
@@ -46,39 +69,73 @@ Python 3.9.
 | An older signing history lies beside a newer one | low |
 | A version 5 keystore is encrypted with AES-128 | low |
 
-Notes, not findings: leanXMSS keys without a signing history, histories that only one signer can import, keys that run
-out of leaves, and today's BLS keys that are in more than one keystore file or missing from the slashing-protection
-export.
+In registration requests, before they are sent:
 
-Two copies are not reported when the files reserve a separate leaf range for each signer, as EIP-8310 allows.
+| Finding | Severity |
+|---|---|
+| A key has already signed two different proofs at one leaf, for example in a rehearsal on Hoodi | high |
+| One key is to be registered for several validators or builders | high |
+| A signing history does not know the leaf that a proof used up | high |
+| The contract would refuse the request: wrong proof, wrong network, wrong length or layout | medium |
+| The chain would drop the request without an error: a consolidation into itself or into a validator that is consolidated too | medium |
+| A sweep threshold outside 32 to 2,048 ETH or a VRF root of zero | medium |
+
+Notes, not findings: the day each slashing-protection history ends; today's BLS keys that are in more than one keystore
+file, that are missing from these histories or that have no registration request here; which proofs were verified and for
+which network; leanXMSS keys without a signing history; histories that only one signer can import; keys that run out of
+leaves.
+
+Two copies of a leanXMSS key are not reported when the files reserve a separate leaf range for each signer, as EIP-8310
+allows.
 
 ## Formats
 
-| File | Specification | Status on 22 December 2026 |
+| File | Defined by | Status on 23 December 2026 |
 |---|---|---|
+| Slashing-protection export, interchange version 5 | EIP-3076 | last call |
+| `slashing_protection.sqlite` | Lighthouse's source code | in use |
+| `slashing_protection.sqlite3` | Nimbus's source code | in use |
+| `slashprotection/<key>.yml` | Teku's source code | in use |
+| `slashing-protection/0x<key>.yaml` | Prysm's source code, minimal store | in use |
+| Keystore version 4 (BLS) | ERC-2335 | review |
 | Keystore version 5, `"scheme": "leanxmss"` | ERC-8519 | draft |
 | Keystore version 5, `scheme` and `state` objects | EIP-8310 | draft |
 | Signing history, interchange version 6 | EIP-8559 | draft |
-| Handover file of tz-eth-signer, under its own field names | source of v0.5.0-rc.1 | pre-release |
-| Signing history, interchange version 5 (BLS) | EIP-3076 | last call |
-| Keystore version 4 (BLS) | ERC-2335 | review |
+| Handover file of tz-eth-signer, under its own field names | source code of v0.5.0-rc.1 | pre-release |
+| Registration request: calldata in hexadecimal, in a Safe batch, a Foundry broadcast, a multiSend or Multicall3 call, JSON, CSV or text | EIP-8483 | draft, contracts not deployed |
 
 Both keystore drafts call themselves version 5. `leafcheck` tells them apart by the type of `scheme`.
 
 ## What it cannot do
 
-- See a copy on another host, or look into the database of a running client.
+- See a copy on another host.
+- Read a database that a client has open or did not close. It is named and skipped: stop the client, or export the
+  history.
+- Read the databases of Prysm's full store, Lodestar and Web3Signer. Export the history (EIP-3076) and compare the
+  exports.
+- Look into an archive, an encrypted file or a repository of Borg or restic. They are named under "Not read": unpack a
+  copy and compare that.
+- Ask the chain. Whether a validator exists, has begun to exit, has been slashed or belongs to the sender of a request is
+  not in these files.
 - Prove that a leaf was used twice. It shows that the files allow it.
-- Promise that tomorrow's files look like today's drafts. No client is known to write these files yet. One signer,
-  tz-eth-signer, exports used leaves in a pre-release, in a layout of its own, which `leafcheck` reads too. The tests use
-  the test vector ERC-8519 publishes and files built from the drafts and from that signer's source code.
+- Promise that tomorrow's files look like today's drafts. No client is known to write leanXMSS files yet. One signer,
+  tz-eth-signer, exports used leaves in a pre-release, in a layout of its own, which `leafcheck` reads too.
 
 ## Tests
 
 ```
-python3 -m unittest test_leafcheck
+python3 -m unittest test_leafcheck test_requests
 ```
+
+The clients' records are built from the tables and fields in their source code, not taken from a running client. The
+leanXMSS files are the test vector ERC-8519 publishes and files built from the drafts and from tz-eth-signer's source
+code. The draft's registration contracts are not deployed, so `test_requests` runs them: a small EVM executes the bytecode
+the draft prints (`eip8483.json`), and for 23 calls what `leafcheck` calls refused must be what the contract reverts on.
+
+The comparison of slashing-protection histories was also run over the 38 shared examples Ethereum clients use to test
+their imports (eth-clients/slashing-protection-interchange-tests). It accuses no history that the examples call sound.
+Where they let a client refuse to be on the safe side, for want of a signing root for example, it stays silent.
 
 ## Licence
 
-MIT, see `LICENSE`.
+MIT, see `LICENSE`. The bytecode in `eip8483.json` is from EIP-8483, whose copyright is waived via CC0.

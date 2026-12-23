@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""leafcheck: do the copies, backups and signing histories of one validator key contradict each other?
+"""leafcheck: do the files of one validator key contradict each other, and would its registration be accepted?
 
     python3 leafcheck.py DIR [DIR ...]            the full report, for you: it names files
     python3 leafcheck.py --counts DIR [DIR ...]   counts only, safe to share: no file, key or host name
@@ -8,20 +8,35 @@
 Ethereum's post-quantum drafts give every validator a leanXMSS key. It signs once at each leaf of a tree, and two
 different messages signed at one leaf may let anyone forge the key's signatures (RFC 10033, NIST SP 800-208). A signer
 guards its own record of used leaves; it cannot see a second keystore on another host, an old export in a backup, or a
-key that already signed on a test network. This tool compares the files you point it at. It also counts today's BLS
-keys that are kept in more than one keystore, a habit worth settling before the keys change.
+key that already signed on a test network. This tool compares the files you point it at.
+
+It does the same for today's BLS keys. Their slashing-protection exports go out of date with the next attestation, and a
+signer restored from an old one may sign a second message for a slot or epoch, for which the validator is slashed. The
+same goes for the client's own record in a server backup. The tool shows exports and records of one key that end at
+different points or contradict each other, and keys kept in more than one keystore.
+
+The key is registered by a call from the validator's withdrawal address (EIP-8483). The contract checks the length and
+the proof of possession; most other mistakes it takes, and the consensus layer drops the request without an error. So
+the tool also reads the calldata before it is sent, verifies each proof as the contract would, and compares the requests
+with each other, with the keystores and with the signing histories.
 
 One file, Python 3.9 or later, standard library only. It opens files for reading, never asks for a password, decrypts
 nothing, writes nothing and opens no network connection. Exit code: 0 nothing found, 1 something found, 2 not run.
 
-Formats, as they stood on 22 December 2026 (the first four are drafts or a pre-release and may change):
+Formats, as they stood on 23 December 2026 (the first five are drafts or a pre-release and may change):
 
+* EIP-8483: calldata of 2,394, 2,352 or 128 bytes in hexadecimal, wherever it is written: a Safe batch, a Foundry
+  broadcast, a multiSend or Multicall3 call, JSON, CSV or plain text
 * ERC-8519: keystore version 5 with "scheme": "leanxmss"; network and role in the path m/5326/3600/<chain>/<role>/<n>
 * EIP-8310: also keystore version 5, but scheme and state are objects; leaf ranges reserved for signers that share a key
 * EIP-8559: signing history, interchange version 6, with the leaf ranges each key has used
 * tz-eth-signer v0.5.0-rc.1: its handover file, which records the same for one key under field names of its own
-* EIP-3076: signing history of BLS keys, interchange version 5
+* EIP-3076: signing history of BLS keys, interchange version 5, the slashing-protection export of today's clients
 * ERC-2335: keystore version 4, a BLS key
+* the clients' own signing records: slashing_protection.sqlite of Lighthouse, slashing_protection.sqlite3 of Nimbus, the
+  folder slashprotection of Teku and slashing-protection of Prysm's minimal store. A database that a client has open is
+  named, not read; so are archives, encrypted files, Borg and restic repositories and the databases of Lodestar and of
+  Prysm's full store
 
 SPDX-License-Identifier: MIT
 """
@@ -29,17 +44,34 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
+import sqlite3
 import sys
+import time
 from collections import Counter, defaultdict
-from collections.abc import Iterable
-from dataclasses import dataclass, field
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field, replace
+from itertools import groupby
+from pathlib import Path
 from typing import Any
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 SIZE_MAX = 256 * 1024 * 1024  # a larger file is named, not read
+SQLITE = b"SQLite format 3\0"
+# What may hold keys and histories but is not opened here. Backups are mostly kept like this, and silence about them would
+# look like an answer.
+CLOSED = {
+    "archives": "Unpack them and run again: what is inside was not compared",
+    "repositories of Borg or restic": "Restore a snapshot and run again: what is inside was not compared",
+    "encrypted files": "What is inside was not compared",
+    "databases of Lodestar": "Export the history (EIP-3076) and run again",
+    "databases of Prysm's full store": "Export the history (EIP-3076) and run again",
+}
+ARCHIVES = (b"\x1f\x8b", b"PK\x03\x04", b"\xfd7zXZ\0", b"\x28\xb5\x2f\xfd", b"BZh", b"7z\xbc\xaf\x27\x1c")  # gzip, zip, xz, zstd, bzip2, 7z
+ENCRYPTED = (b"age-encryption.org/", b"-----BEGIN AGE ENCRYPTED FILE-----", b"-----BEGIN PGP MESSAGE-----")
 
 
 LEAF_MAX = 2**32 - 1
@@ -49,7 +81,14 @@ NETWORKS = {1: "mainnet", 560048: "Hoodi", 11155111: "Sepolia"}
 ROOTS = {"4b363db94e286120d76eb905340fdd4e54bfe9f06bf33ff6cf5ad27f511bfe95": "mainnet",
          "212f13fc4df078b6cb7db228f1c8307566dcecf900867401a92023d7ba99cb5f": "Hoodi",
          "d8ea171f3c94aea21ebc42a1ed61052acf3f9209c00e4efbaaddac09ed9b8078": "Sepolia"}
+# Their first slot (GET /eth/v1/beacon/genesis) and the length of an epoch: 32 slots of 12 seconds on all three from the
+# start, as their head slots of 23 December 2026 confirm. Only for naming the day an epoch fell on.
+GENESIS = {"mainnet": 1606824023, "Hoodi": 1742213400, "Sepolia": 1655733600}
+SLOTS, EPOCH_SECONDS = 32, 384
 ROLES = {"0": "validator", "1": "builder"}
+RECORD_FIELD = "lastSignedAttestationSourceEpoch"  # both clients write it, with or without a value
+_RECORD = re.compile(r'(?m)^(genesisValidatorsRoot|la(?:st|test)SignedBlockSlot|lastSignedAttestation(?:Source|Target)Epoch)'
+                     r':[ \t]*"?(\w+)"?[ \t]*\r?$')
 # The leanXMSS key that ERC-8519 stores and that the registration contract of EIP-8483 verifies (ethereum/lean-xmss at
 # 627950c): one tree of height 32, 80 hash chains of length 4, target sum 160.
 REGISTERED = {"tree_height": 32, "dimension": 80, "winternitz_w": 4, "target_sum": 160}
@@ -60,6 +99,7 @@ _HEX = re.compile(r"^(?:0x)?([0-9a-fA-F]{40,})$")
 _AUTHORITY = {"synchronized": "slashing-protection", "counter": "external"}
 
 Leaves = tuple[tuple[int, int], ...]  # merged, sorted, both ends included
+Marks = tuple[int, int, int]  # the last block slot, source epoch and target epoch a history records, -1 for none
 
 
 @dataclass(frozen=True)
@@ -100,10 +140,18 @@ class History:
     leanxmss: bool
     used: Leaves = ()
     own_layout: bool = False  # under a signer's own field names: a signer that follows EIP-8559 cannot import it
+    blocks: tuple[tuple[int, str], ...] = ()  # slot and signing root, "" when the file gives none
+    votes: tuple[tuple[int, int, str], ...] = ()  # source epoch, target epoch and signing root of each attestation
+    client: str = ""  # whose own record this is, "" for a file made for exchange
 
     @property
     def place(self) -> str:
         return self.file if self.own_layout else f"{self.file} data[{self.index}]"
+
+    @property
+    def last(self) -> Marks:
+        return (max((slot for slot, _ in self.blocks), default=-1), max((source for source, _, _ in self.votes), default=-1),
+                max((target for _, target, _ in self.votes), default=-1))
 
 
 @dataclass(frozen=True)
@@ -116,9 +164,10 @@ class Manifest:
 
 @dataclass(frozen=True)
 class Problem:
-    kind: str  # copies | old_history | split_history | networks | ranges | state | cipher
+    kind: str  # copies | old_history | split_history | networks | ranges | state | cipher | signed_twice | bls_split | bls_old
     files: tuple[str, ...]
     detail: str
+    keys: int = 1
 
 
 # --- leaf ranges ------------------------------------------------------------------------------------------------
@@ -243,6 +292,8 @@ def histories(file: str, obj: Any) -> tuple[list[History], int]:
     leanxmss = str(meta.get("interchange_format_version")) == "6" or any("used_leaf_ranges" in _dict(d) for d in data)
     first_at: dict[str, int] = {}
     used: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    blocks: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    votes: dict[str, list[tuple[int, int, str]]] = defaultdict(list)
     unreadable = 0
     for i, item in enumerate(data):
         key, ranges = public_key(_dict(item).get("pubkey")), _dict(item).get("used_leaf_ranges")
@@ -252,19 +303,60 @@ def histories(file: str, obj: Any) -> tuple[list[History], int]:
             continue
         first_at.setdefault(key, i)
         for r in ranges if isinstance(ranges, list) else []:
-            first, last = _leaf(_dict(r).get("first")), _leaf(_dict(r).get("last"))
+            first, last = _uint(_dict(r).get("first"), LEAF_MAX), _uint(_dict(r).get("last"), LEAF_MAX)
             if first is None or last is None or first > last:
                 unreadable += 1
             else:
                 used[key].append((first, last))
-    return [History(file, key, i, root, leanxmss, merge(used[key]), own is not None) for key, i in first_at.items()], unreadable
+        for b in _entries(item, "signed_blocks"):
+            if (slot := _uint(b.get("slot"))) is None:
+                unreadable += 1
+            else:
+                blocks[key].append((slot, _signing_root(b)))
+        for v in _entries(item, "signed_attestations"):
+            source, target = _uint(v.get("source_epoch")), _uint(v.get("target_epoch"))
+            if source is None or target is None or source > target:
+                unreadable += 1
+            else:
+                votes[key].append((source, target, _signing_root(v)))
+    return [History(file, key, i, root, leanxmss, merge(used[key]), own is not None, tuple(blocks[key]), tuple(votes[key]))
+            for key, i in first_at.items()], unreadable
 
 
-def _leaf(value: Any) -> int | None:
-    if isinstance(value, str) and value.isascii() and value.isdigit() and len(value) <= 10:
+def last_record(file: str, text: str) -> History | None:
+    """What Teku or Prysm's minimal store has noted for one key, or None for another file. There is a file per key, named after
+    it, so a folder of them stands for one history."""
+    folder, _, name = file.replace("\\", "/").rpartition("/")
+    stem, _, ending = name.rpartition(".")
+    key, said = public_key(stem), dict(_RECORD.findall(text))
+    if len(key) != 96 or RECORD_FIELD not in said:
+        return None
+    slot = _uint(said.get("lastSignedBlockSlot", said.get("latestSignedBlockSlot")))
+    source, target = _uint(said[RECORD_FIELD]), _uint(said.get("lastSignedAttestationTargetEpoch"))
+    return History(f"{folder}/*.{ending}" if folder else f"*.{ending}", key, 0, public_key(said.get("genesisValidatorsRoot")), False,
+                   blocks=((slot, ""),) if slot is not None else (),
+                   votes=((source, target, ""),) if source is not None and target is not None else (),
+                   client="Teku" if "lastSignedBlockSlot" in said else "Prysm")
+
+
+def _entries(item: Any, name: str) -> list[dict[str, Any]]:
+    entries = _dict(item).get(name)
+    return [_dict(e) for e in entries] if isinstance(entries, list) else []
+
+
+def _uint(value: Any, most: int = 2**64 - 1) -> int | None:
+    """A number from 0 to ``most``, which these files write as a decimal string."""
+    if isinstance(value, str) and value.isascii() and value.isdigit() and len(value) <= 20:
         value = int(value)
     n = _int(value)
-    return n if n is not None and 0 <= n <= LEAF_MAX else None
+    return n if n is not None and 0 <= n <= most else None
+
+
+def _signing_root(entry: dict[str, Any]) -> str:
+    """What was signed, or "" when the file does not say. A client that keeps only its last marks leaves the root out or writes
+    zeros (Teku, Nimbus)."""
+    root = public_key(entry.get("signing_root"))
+    return root if root.strip("0") else ""
 
 
 def manifest(doc: Any) -> Manifest | None:
@@ -287,13 +379,13 @@ def root_name(root: str) -> str:
     return ROOTS.get(root) or (f"genesis validators root 0x{root[:8]}…" if root else "")
 
 
-def _listed(items: list[str], more: str = "and {n} more") -> str:
+def _listed(items: list[str], more: str = "and {n} more", between: str = ", ") -> str:
     """The first five, and how many more: one key may sit in hundreds of files."""
-    return ", ".join(items[:5]) + (f" {more.format(n=len(items) - 5)}" if len(items) > 5 else "")
+    return between.join(items[:5]) + (f" {more.format(n=len(items) - 5)}" if len(items) > 5 else "")
 
 
 def problems(keystores: list[Keystore], signed: list[History]) -> list[Problem]:
-    """What the files say about each leanXMSS key when they are read together."""
+    """What the files say about each key when they are read together."""
     stores: dict[str, list[Keystore]] = defaultdict(list)
     for k in keystores:
         stores[k.key or f"file:{k.file}"].append(k)
@@ -316,7 +408,7 @@ def problems(keystores: list[Keystore], signed: list[History]) -> list[Problem]:
         # EIP-8310 rules out AES-128 in counter mode only, ERC-8519 everything but AES-256 in counter mode.
         if k.cipher == "aes-128-ctr" or (k.draft == "ERC-8519" and k.cipher.startswith("aes-128")):
             out.append(Problem("cipher", (k.file,), f"{k.file}: {k.draft}, {k.cipher}"))
-    return out
+    return out + _slashing(signed)
 
 
 def _networks(label: str, held: list[Keystore], logs: list[History]) -> list[Problem]:
@@ -409,19 +501,531 @@ def _copies(label: str, held: list[Keystore], reserved: set[Reserved]) -> list[P
     return [Problem("copies", files, f"key {label}: {_listed(list(files))}{en}")]
 
 
+# --- blocks and attestations ------------------------------------------------------------------------------------
+
+def _slashing(signed: list[History]) -> list[Problem]:
+    """What the protocol slashes, as far as the files show it: signatures of one key that contradict each other, and histories
+    of a BLS key that end before another one does. An export holds every key of a host, so keys with the same files are one
+    problem."""
+    roots: dict[str, set[str]] = defaultdict(set)
+    for h in signed:
+        roots[h.key] |= {h.root} - {""}
+    logs: dict[tuple[str, str], list[History]] = defaultdict(list)
+    for h in signed:
+        # Some clients' own records do not name the network. The other files of the key do, unless they name two.
+        logs[h.key, h.root or (min(roots[h.key]) if len(roots[h.key]) == 1 else "")].append(h)
+    twice: dict[tuple[str, ...], list[tuple[dict[tuple[int, ...], tuple[str, str]], str]]] = defaultdict(list)
+    apart: dict[tuple[str, tuple[str, ...]], list[tuple[int, dict[str, Marks], str]]] = defaultdict(list)
+    for (_, root), hs in logs.items():
+        if pairs := _contradictions(hs):
+            twice[tuple(dict.fromkeys(f for files in pairs.values() for f in files))].append((pairs, root))
+        ends = {h.file: h.last for h in hs}
+        newest = (max(e[0] for e in ends.values()), max(e[1] for e in ends.values()), max(e[2] for e in ends.values()))
+        if hs[0].leanxmss or set(ends.values()) == {newest}:  # the leaves of a leanXMSS key say more: _compare
+            continue
+        kind = "bls_old" if newest in ends.values() else "bls_split"
+        apart[kind, tuple(sorted(ends))].append((newest[2] - min(e[2] for e in ends.values()), ends, root))
+    out = []
+    for files, found in twice.items():
+        (pairs, root), n = found[0], sum(len(p) for p, _ in found)
+        numbers, where = next(iter(pairs.items()))
+        en = f"{' and '.join(dict.fromkeys(where))}: {_pair(numbers, root)}; such pairs: {n:,}; keys: {len(found):,}"
+        out.append(Problem("signed_twice", files, en, len(found)))
+    for (kind, _), hosts in apart.items():
+        _, ends, root = max(hosts, key=lambda x: x[0])  # the key whose files lie furthest apart
+        order = sorted(ends, key=lambda f: (ends[f][2], ends[f][0], ends[f][1]))
+        differ = [i for i in (2, 0, 1) if len({e[i] for e in ends.values()}) > 1][:1 if kind == "bls_old" else 3]
+        en = _listed([f"{f}: " + ", ".join(_mark(i, ends[f][i], root) for i in differ) for f in order], between="; ")
+        out.append(Problem(kind, tuple(order), f"{en}; keys: {len(hosts):,}", len(hosts)))
+    return out
+
+
+def _contradictions(logs: list[History]) -> dict[tuple[int, ...], tuple[str, str]]:
+    """The pairs of signatures that can be slashed, and the two files that hold each: two blocks for one slot (its number), two
+    attestations for one target epoch (0 and its number), one attestation around another (source and target of both).
+
+    A signing root tells two messages apart. Attestations with other epochs are other messages even without one: the highest
+    source and target a client keeps in place of its history belong to one real attestation, unless that history held a pair
+    like this itself. Two blocks, or two attestations with the same epochs, may be one message when a root is missing."""
+    out: dict[tuple[int, ...], tuple[str, str]] = {}
+    blocks: dict[int, tuple[str, str]] = {}
+    votes: dict[tuple[int, int], tuple[str, str]] = {}  # source and target -> signing root, file
+    for h in logs:
+        for slot, root in h.blocks:
+            if root and (first := blocks.setdefault(slot, (root, h.file)))[0] != root:
+                out.setdefault((slot,), (first[1], h.file))
+        for source, target, root in h.votes:
+            seen, file = votes.setdefault((source, target), (root, h.file))
+            if root and seen and seen != root:
+                out.setdefault((0, target), (file, h.file))
+            elif root and not seen:
+                votes[source, target] = (root, h.file)
+    by_target: dict[int, str] = {}
+    for (_, target), (_, file) in votes.items():
+        if target in by_target:  # from another source
+            out.setdefault((0, target), (by_target[target], file))
+        by_target.setdefault(target, file)
+    # An attestation lies inside another whose source is lower and whose target is higher.
+    widest: tuple[int, int, str] | None = None
+    ordered = sorted((source, target, file) for (source, target), (_, file) in votes.items())
+    for _, group in groupby(ordered, key=lambda v: v[0]):
+        same = list(group)
+        for source, target, file in same:
+            if widest and target < widest[1]:
+                out[(widest[0], widest[1], source, target)] = (widest[2], file)
+        widest = max([*([widest] if widest else []), *same], key=lambda v: v[1])
+    return out
+
+
+def _day(epoch: int, root: str) -> str:
+    start = GENESIS.get(ROOTS.get(root, ""))
+    return time.strftime(" (%Y-%m-%d)", time.gmtime(start + epoch * EPOCH_SECONDS)) if start and epoch < 10**7 else ""
+
+
+def _pair(numbers: tuple[int, ...], root: str) -> str:
+    if len(numbers) == 1:
+        return f"two different blocks for slot {numbers[0]:,}{_day(numbers[0] // SLOTS, root)}"
+    if len(numbers) == 2:
+        return f"two different attestations for epoch {numbers[1]:,}{_day(numbers[1], root)}"
+    return f"the attestation {numbers[0]:,} to {numbers[1]:,} surrounds {numbers[2]:,} to {numbers[3]:,}{_day(numbers[3], root)}"
+
+
+def _mark(which: int, n: int, root: str) -> str:
+    if n < 0:
+        return "no attestation" if which else "no block"
+    name = ("block slot", "source epoch", "attestation epoch")[which]
+    return f"last {name} {n:,}{_day(n if which else n // SLOTS, root)}"
+
+
+def last_epochs(signed: list[History]) -> dict[str, str]:
+    """The newest attestation in each slashing-protection history of today's keys, by file."""
+    ends: dict[str, tuple[int, str]] = {}
+    for h in signed:
+        if not h.leanxmss and h.votes:
+            ends[h.file] = max(ends.get(h.file, (-1, "")), (h.last[2], h.root))
+    return {f: f"epoch {n:,}{_day(n, root)}" for f, (n, root) in ends.items()}
+
+
+def history_notes(signed: list[History]) -> list[str]:
+    """What each slashing-protection history of today's keys says by itself: the day it ends, and keys that signed elsewhere."""
+    roots: dict[str, set[str]] = defaultdict(set)
+    for h in signed:
+        if not h.leanxmss:
+            roots[h.key] |= {h.root} - {""}
+    out = []
+    if days := [f"{f}: {end}" for f, end in last_epochs(signed).items()]:
+        out.append("last attestation in each slashing-protection history: " + _listed(days, between="; ")
+                   + ". A signer restored from one knows nothing its keys signed later")
+    if several := sum(1 for seen in roots.values() if len(seen) > 1):
+        out.append(f"BLS keys with a history on more than one network: {several}. A BLS key allows that, a leanXMSS key does not: its "
+                   "leaves are used up on every network it signs on")
+    return out
+
+
+# --- registration requests (EIP-8483) --------------------------------------------------------------------------
+
+VALIDATORS = "8874c93c00294137fc7f76089058d1cdf40a8483"
+BUILDERS = "b02e5e352e1abbd14ebb6968110cac90270b8483"
+VALIDATOR, BUILDER, CONSOLIDATION = "validator", "builder", "consolidation"
+# BLS key 48 and key data 80, threshold 2, proof 2,264; BLS key 48, leanXMSS key 40, proof; source 48, zeros 32, target 48.
+LENGTHS = {2394: VALIDATOR, 2352: BUILDER, 128: CONSOLIDATION}
+_DIGITS = {2 * n for n in LENGTHS}
+SWEEP_MIN, SWEEP_MAX = 32, 2048  # ETH; the fork replaces anything else by the validator's maximum (izar/fork.md)
+
+_RUN = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{256,}")
+_CONTRACT = re.compile(f"{VALIDATORS}|{BUILDERS}")
+_HEXADECIMAL = re.compile(r"(?:0x)?((?:[0-9a-fA-F]{2})+)")
+_CHAIN_KEYS = ("chainId", "chain_id", "chainID", "chain", "network")
+_CHAIN_TEXT = re.compile(r"(?i)\bchain[_-]?id\b[\"'\s:=]{1,6}(0x[0-9a-f]{1,8}|\d{1,10})\b")
+_CHAIN_NAMES = {"mainnet": 1, "ethereum": 1, "hoodi": 560048, "sepolia": 11155111}
+
+
+@dataclass(frozen=True)
+class Request:
+    file: str
+    place: str  # the file, and which request in it when it has several
+    kind: str  # VALIDATOR, BUILDER, CONSOLIDATION, or "" when a call to a contract has another length
+    size: int
+    contract: str = ""  # which of the two contracts the file sends it to, if it says
+    chain: int | None = None  # the network the file names beside it
+    owner: str = ""  # the BLS public key it is for, hexadecimal like the next two
+    key: str = ""
+    vrf_root: str = ""
+    target: str = ""
+    threshold: int = 0
+    proof: bytes = b""
+    networks: tuple[int, ...] = ()  # where the proof verifies
+    fault: str = ""  # why the contract refuses it whatever the proof
+
+    @property
+    def leaf(self) -> int:
+        return int.from_bytes(self.proof[:4], "big")
+
+
+# --- leanXMSS, verification only --------------------------------------------------------------------------------
+
+def _keccak_tables() -> tuple[list[int], list[tuple[int, int]]]:
+    constants, lanes, r, x, y = [], [], 1, 1, 0
+    for t in range(24):
+        c = 0
+        for j in range(7):
+            r = (r << 1 ^ (r >> 7) * 0x71) % 256
+            c ^= (r >> 1 & 1) << (1 << j) - 1
+        constants.append(c)
+        x, y = y, (2 * x + 3 * y) % 5
+        lanes.append((x + 5 * y, (t + 1) * (t + 2) // 2 % 64))
+    return constants, lanes
+
+
+_CONSTANTS, _LANES = _keccak_tables()
+_MASK = 2**64 - 1
+
+
+def _keccak256(data: bytes) -> bytes:
+    data += b"\x01" + bytes(-(len(data) + 1) % 136)
+    data = data[:-1] + bytes([data[-1] | 0x80])
+    s = [0] * 25
+    for at in range(0, len(data), 136):
+        for i in range(17):
+            s[i] ^= int.from_bytes(data[at + 8 * i:at + 8 * i + 8], "little")
+        for constant in _CONSTANTS:
+            c = [s[x] ^ s[x + 5] ^ s[x + 10] ^ s[x + 15] ^ s[x + 20] for x in range(5)]
+            d = [c[x - 1] ^ (c[x - 4] << 1 | c[x - 4] >> 63) & _MASK for x in range(5)]
+            s = [lane ^ d[i % 5] for i, lane in enumerate(s)]
+            moved = s[1]
+            for to, turn in _LANES:
+                moved, s[to] = s[to], (moved << turn | moved >> 64 - turn) & _MASK
+            s = [lane ^ ~s[(i + 1) % 5 + i // 5 * 5] & s[(i + 2) % 5 + i // 5 * 5] for i, lane in enumerate(s)]
+            s[0] ^= constant
+    return b"".join(lane.to_bytes(8, "little") for lane in s[:4])
+
+
+def _best_keccak() -> Callable[[bytes], bytes]:
+    """OpenSSL has Ethereum's Keccak-256 since 3.2 and is some hundred times faster; elsewhere the one above is used."""
+    try:
+        if hashlib.new("keccak-256", b"abc").digest() == _keccak256(b"abc"):
+            return lambda data: hashlib.new("keccak-256", data).digest()
+    except ValueError:
+        pass
+    return _keccak256
+
+
+keccak256 = _best_keccak()
+_DOMAIN = keccak256(b"leanXMSS registration proof of possession v1")
+_FRAME = b"\x00\x12leanXMSS:160-v1" + bytes(3)
+
+
+def verifies(key: bytes, message: bytes, signature: bytes) -> bool:
+    """Whether a leanXMSS signature of a 40-byte message is right, as the draft's verifier contract decides it."""
+    if len(key) != 40 or len(message) != 40 or len(signature) != 2264:
+        return False
+    leaf = int.from_bytes(signature[:4], "big")
+    digest = keccak256(signature[4:24] + key + _FRAME + message + signature[:4])
+    digits = [digest[i // 4] >> 6 - 2 * (i % 4) & 3 for i in range(80)]
+    if sum(digits) != 160:
+        return False
+
+    def tweaked(kind: int, address: tuple[int, int, int], data: bytes) -> bytes:
+        return keccak256(key[:20] + bytes(9) + bytes([kind]) + b"".join(n.to_bytes(4, "big") for n in address) + data)[:20]
+
+    ends = b""
+    for i, digit in enumerate(digits):
+        value = signature[24 + 20 * i:44 + 20 * i]
+        for step in range(digit, 3):
+            value = tweaked(0, (leaf, i, step), value)
+        ends += value
+    node = tweaked(1, (leaf, 0, 0), ends)
+    for level in range(1, 33):
+        sibling = signature[1604 + 20 * level:1624 + 20 * level]
+        pair = sibling + node if leaf >> level - 1 & 1 else node + sibling
+        node = tweaked(2, (0, level, leaf >> level), pair)
+    return node == key[20:]
+
+
+def possession_message(chain: int, owner: bytes, key: bytes) -> bytes:
+    return keccak256(_DOMAIN + chain.to_bytes(32, "big") + owner + key) + bytes(8)
+
+
+# --- requests in one file ---------------------------------------------------------------------------------------
+
+def _chain(value: Any) -> int | None:
+    text = str(value).strip().lower()
+    if text in _CHAIN_NAMES:
+        return _CHAIN_NAMES[text]
+    try:
+        number = value if isinstance(value, int) and not isinstance(value, bool) else int(text, 16 if text[:2] == "0x" else 10)
+    except ValueError:
+        return None
+    return number if 0 < number < 2**64 else None
+
+
+def _calls(node: Any, chain: int | None) -> Iterable[tuple[str, int | None, str]]:
+    """Every long hexadecimal string of a JSON document, with the network and the contract named beside it."""
+    if isinstance(node, dict):
+        chain = next((c for k in _CHAIN_KEYS if (c := _chain(node.get(k))) is not None), chain)
+        to = str(node.get("to") or "").lower().removeprefix("0x")
+        to = to if to in (VALIDATORS, BUILDERS) else ""
+        for name, value in node.items():
+            if not isinstance(value, str):
+                yield from _calls(value, chain)
+            elif to and name in ("data", "input", "calldata", "callData") and (body := _HEXADECIMAL.fullmatch(value.strip())):
+                yield body.group(1), chain, to
+            else:
+                yield from ((run, chain, inner) for run, inner in _written(value))
+    elif isinstance(node, list):
+        for value in node:
+            yield from ((run, chain, inner) for run, inner in _written(value)) if isinstance(value, str) else _calls(value, chain)
+
+
+def _written(text: str) -> Iterable[tuple[str, str]]:
+    """The calldata a text spells out, and the calls packed inside a longer one, such as a Safe's or Multicall3's batch:
+    there the contract's address is followed by a few words, the last of which is the length of its calldata."""
+    for run in _RUN.findall(text) if len(text) >= 256 else ():
+        if len(run) in _DIGITS:
+            yield run, ""
+            continue
+        run = run.lower()
+        for m in _CONTRACT.finditer(run):
+            for at in range(m.end() + 64, m.end() + 704, 64):
+                start, size = at + 64, int(run[at:at + 64] or "0", 16)
+                if size in LENGTHS and len(run) >= start + 2 * size and run[start] in "89ab":
+                    yield run[start:start + 2 * size], m.group()
+                    break
+
+
+def may_hold(text: str) -> bool:
+    """Whether a file is worth reading for requests: a quick look, with the scheme left out."""
+    if '"to"' in text and _CONTRACT.search(text.lower()):
+        return True
+    return any(run[0] in "89abAB" and (len(run) != 256 or run[96:160] == "0" * 64) if len(run) in _DIGITS
+               else _CONTRACT.search(run.lower()) is not None for run in _RUN.findall(text))
+
+
+def requests(file: str, text: str) -> list[Request]:
+    """The requests written out in a file, each once."""
+    calls: list[tuple[str, int | None, str]] | None = None
+    if text.lstrip()[:1] in ("{", "["):
+        try:
+            calls = list(_calls(json.loads(text), None))
+        except (ValueError, RecursionError):
+            pass
+    if calls is None:
+        named = {_chain(c) for c in _CHAIN_TEXT.findall(text)}
+        calls = [(run, next(iter(named)) if len(named) == 1 else None, inner) for run, inner in _written(text)]
+    found: dict[tuple[str, int | None], Request] = {}
+    for run, chain, contract in calls:
+        at = run.lower(), chain
+        if (request := _request(file, bytes.fromhex(run), chain, contract)) and (at not in found or contract):
+            found[at] = request
+    if len(found) == 1:
+        return list(found.values())
+    return [replace(r, place=f"{file}, request {i}") for i, r in enumerate(found.values(), 1)]
+
+
+def distinct(asked: Iterable[Request]) -> list[Request]:
+    """Without the copies of a request that lie in other files: sending one again changes nothing."""
+    first: dict[tuple[Any, ...], Request] = {}
+    for r in asked:
+        first.setdefault((r.owner, r.target, r.proof, r.threshold, r.chain, r.kind or r.place), r)
+    return list(first.values())
+
+
+def _request(file: str, raw: bytes, chain: int | None, contract: str) -> Request | None:
+    kind = LENGTHS.get(len(raw), "")
+    # A compressed BLS12-381 key has its first bit set and, unless it is the point at infinity, its second bit clear.
+    looks = kind and raw[0] >> 6 == 2 and (kind != CONSOLIDATION or (raw[48:80] == bytes(32) and raw[80] >> 6 == 2))
+    if not looks and not contract:
+        return None
+    found = Request(file, file, kind, len(raw), contract, chain, owner=raw[:48].hex())
+    if not kind or contract and (contract == BUILDERS) != (kind == BUILDER):
+        takes = "2,352 bytes" if contract == BUILDERS else "2,394 bytes for a registration and 128 for a consolidation"
+        return replace(found, kind="", owner="", fault=f"calldata of {len(raw):,} bytes, while the contract takes {takes}")
+    if kind == CONSOLIDATION:
+        return replace(found, target=raw[80:].hex(), fault="" if raw[48:80] == bytes(32) else
+                       "a consolidation needs 32 zero bytes before its target")
+    key, proof = raw[48:88], raw[-2264:]
+    if kind == VALIDATOR:
+        found = replace(found, vrf_root=raw[88:128].hex(), threshold=int.from_bytes(raw[128:130], "little"))
+        if key[:32] == bytes(32):
+            return replace(found, key=key.hex(), proof=proof,
+                           fault="the key data begins with 32 zero bytes, which marks a consolidation")
+    return replace(found, key=key.hex(), proof=proof, networks=tuple(
+        c for c in _tried(chain) if verifies(key, possession_message(c, raw[:48], key), proof)))
+
+
+def _tried(chain: int | None) -> dict[int, None]:
+    return dict.fromkeys([*([chain] if chain is not None else []), *NETWORKS])
+
+
+# --- several requests -------------------------------------------------------------------------------------------
+
+def _and(names: Iterable[str]) -> str:
+    items = list(names)
+    return ", ".join(items[:4]) + (f" and {len(items) - 4} more" if len(items) > 4 else "")
+
+
+def _problem(kind: str, involved: list[Request], detail: str, files: Iterable[str] = ()) -> Problem:
+    return Problem(kind, tuple(dict.fromkeys([*(r.file for r in involved), *files])), detail)
+
+
+def request_problems(asked: list[Request], held: list[Keystore], signed: list[History]) -> list[Problem]:
+    """What would go wrong with these requests, on the chain or with the keys they register."""
+    out = [p for r in asked for p in (*_alone(r), *_values(r))]
+    own = defaultdict(list)  # what each validator asks for itself
+    for r in asked:
+        if r.kind in (VALIDATOR, CONSOLIDATION):
+            own[r.owner].append(r)
+    for r in asked:
+        if r.kind == CONSOLIDATION and r.target != r.owner and (theirs := own.get(r.target)) \
+                and not any(t.kind == VALIDATOR for t in theirs):
+            out.append(_problem("ignored", [r], f"{r.place}: its target asks only to be consolidated itself ({theirs[0].place})"))
+    keys = defaultdict(list)
+    for r in asked:
+        if r.networks:  # only a proof that verifies shows that the key signed
+            keys[r.key].append(r)
+    for key, rs in keys.items():
+        out += _key(rs, [k for k in held if k.key == key], [h for h in signed if h.leanxmss and h.key == key])
+    return out
+
+
+def _alone(r: Request) -> list[Problem]:
+    why = r.fault
+    if why:
+        pass
+    elif r.kind == CONSOLIDATION:
+        if r.owner == r.target:
+            return [_problem("ignored", [r], f"{r.place}: consolidates a validator into itself")]
+        return []
+    elif not r.networks:
+        tried = _and(network(c) for c in _tried(r.chain))
+        why = f"the proof of possession does not verify for {tried}"
+    elif r.chain is not None and r.chain not in r.networks:
+        made = _and(network(c) for c in r.networks)
+        why = f"sent to {network(r.chain)}, but its proof was made for {made}"
+    return [_problem("rejected", [r], f"{r.place}: {why}")] if why else []
+
+
+def _values(r: Request) -> list[Problem]:
+    if r.kind != VALIDATOR:
+        return []
+    wrong, eth = [], r.threshold
+    if eth and not SWEEP_MIN <= eth <= SWEEP_MAX:
+        swapped = int.from_bytes(eth.to_bytes(2, "little"), "big")
+        meant = SWEEP_MIN <= swapped <= SWEEP_MAX
+        wrong.append(f"sweep threshold {eth:,} ETH" + (f", which is {swapped:,} with its two bytes swapped" if meant else ""))
+    if not int(r.vrf_root, 16):
+        wrong.append("the VRF root is zero")
+    return [_problem("values", [r], f"{r.place}: {'; '.join(wrong)}")] if wrong else []
+
+
+def _key(rs: list[Request], held: list[Keystore], logs: list[History]) -> list[Problem]:
+    out: list[Problem] = []
+    place = _and(r.place for r in rs)
+    owners = {(r.kind, r.owner) for r in rs}
+    if len(owners) > 1:
+        kinds = [(kind, n) for kind in (VALIDATOR, BUILDER) if (n := sum(1 for k, _ in owners if k == kind))]
+        whose = " and ".join(f"{n} {kind}{'s' if n > 1 else ''}" for kind, n in kinds)
+        out.append(_problem("shared", rs, f"{place}: one key for {whose}"))
+    leaves: dict[int, dict[bytes, Request]] = defaultdict(dict)
+    for r in rs:
+        leaves[r.leaf].setdefault(r.proof, r)
+    for leaf, made in leaves.items():
+        if len(made) > 1:  # two signatures that both verify and differ
+            two = list(made.values())
+            out.append(_problem("leaf_twice", two, f"{_and(r.place for r in two)}: {len(two)} different signatures at leaf {leaf:,}"))
+    out += _request_networks(rs, held, logs, place)
+    for r in rs:
+        known = [h for h in logs if ROOTS.get(h.root) in (None, *(NETWORKS.get(c) for c in r.networks))]
+        if known and not any(first <= r.leaf <= last for h in known for first, last in h.used):
+            names = tuple(dict.fromkeys(h.file for h in known))
+            out.append(_problem("unrecorded", [r], f"{r.place}: its proof used leaf {r.leaf:,}, which {_and(names)} does not record",
+                                names))
+    return out
+
+
+def _request_networks(rs: list[Request], held: list[Keystore], logs: list[History], place: str) -> list[Problem]:
+    seen = {network(c): r.file for r in rs for c in r.networks}
+    others = [(network(k.chain), k.file) for k in held if k.chain is not None] + [(ROOTS[h.root], h.file) for h in logs if h.root in ROOTS]
+    if len({name for name, _ in others}) > 1:
+        return []  # the keystores and histories disagree without the requests: problems() says so
+    for name, file in others:
+        seen.setdefault(name, file)
+    if len(seen) < 2:
+        return []
+    where = _and(f"{name} ({file})" for name, file in seen.items())
+    return [_problem("networks", rs, f"{place}: {where}", seen.values())]
+
+
+def request_notes(asked: list[Request], signed: list[History]) -> tuple[list[str], list[str]]:
+    """What was checked, and what these files cannot answer."""
+    known = [r for r in asked if r.kind]
+    proved = [r for r in known if r.networks]
+    per = Counter(network(c) for r in proved for c in r.networks)
+    done = [f"registration requests (EIP-8483): {_count(known)}" + (f"; {len(proved)} proof(s) of possession verify: "
+            + ", ".join(f"{name} {n}" for name, n in per.most_common()) if proved else "")]
+    latest: dict[tuple[bool, str], set[str]] = defaultdict(set)
+    for r in known:
+        latest[r.kind == BUILDER, r.owner].add(r.key or r.target)
+    if twice := sum(1 for asks in latest.values() if len(asks) > 1):
+        done.append(f"{twice} validator(s) or builder(s) have more than one request here: the one the chain takes last counts")
+    if plain := sum(1 for r in known if r.kind == VALIDATOR and not r.threshold):
+        done.append(f"{plain} registration(s) leave the sweep threshold at zero: the fork then keeps the validator's own maximum")
+    left = ["whether each validator exists, has not started to exit, has 0x01 or 0x02 credentials and sends the request from its "
+            "withdrawal address was not checked: that is on the chain, not in these files"]
+    if away := sum(1 for r in known if r.kind == CONSOLIDATION and (False, r.target) not in latest):
+        left.append(f"{away} consolidation(s) name a target without a registration in these files: it must have registered before them")
+    logged = {h.key for h in signed if h.leanxmss}
+    if new := [r for r in proved if r.key not in logged]:
+        leaves = _and(f"{leaf:,}" for leaf in sorted({r.leaf for r in new}))
+        left.append(f"{len({r.key for r in new})} key(s) registered here have no signing history among these files: their proofs used "
+                    f"leaf {leaves}, and the signer that will use the key has to know it")
+    return done, left
+
+
+def _count(rs: list[Request]) -> str:
+    kinds = Counter(r.kind for r in rs)
+    return ", ".join(f"{kinds[kind]} for {kind}s" if kind != CONSOLIDATION else f"{kinds[kind]} to consolidate"
+                     for kind in (VALIDATOR, BUILDER, CONSOLIDATION) if kinds[kind]) or "none that can be read"
+
+
 # --- the command line -------------------------------------------------------------------------------------------
 
 # kind -> (severity, title, what to do), in the order of the report
 KINDS = {
+    "signed_twice": ("high", "One key has signed two messages that contradict each other",
+                     "Stop every signer of the key and find the second one: another host, a failover, a restored backup. Import all of "
+                     "these histories into the signer that stays before it starts again. The validator can be slashed for a pair like "
+                     "this: look it up in a block explorer. Replace a leanXMSS key, both messages may share a leaf."),
+    "leaf_twice": ("high", "A new key has already signed two different proofs at one leaf",
+                   "Do not send the second request. Generate a new key and register it with one proof. Rebuild a stuck transaction "
+                   "with the same signature bytes instead of signing again."),
     "split_history": ("high", "Signing histories of one key disagree",
                       "Stop every signer of the key and find out which of them used it. Merge the histories before any signer imports "
                       "them. If a leaf may have been used twice, replace the key."),
     "networks": ("high", "One key is tied to more than one network",
                  "A leaf used on a test network is used up for mainnet too. Use a separate key for each network."),
+    "shared": ("high", "One key is to be registered for several validators or builders",
+               "Give each its own key and build the requests again. If one of them is already on the chain, keep that key for its validator."),
+    "unrecorded": ("high", "A signing history does not know the leaf that a registration used up",
+                   "Add the leaf to the history before the key signs anything else. If the client may have signed there already, replace the key."),
     "ranges": ("high", "Leaf ranges reserved for two signers of one key overlap",
                "Stop the signers and give each a new range that starts after every leaf already used."),
+    "rejected": ("medium", "The registration contract would refuse a request",
+                 "Build the request again for the right network, with the validator's own BLS key in the signed message and a proof at a new leaf."),
+    "ignored": ("medium", "The chain would drop a request without an error",
+                "A consolidation needs another validator as its target, and that target must have registered a key for itself first."),
+    "values": ("medium", "A request carries a value the fork will not use as meant",
+               "Write the sweep threshold as whole ETH in two little-endian bytes (32 ETH is 20 00) and take the VRF root from the tool "
+               "that made the key. The proof covers neither, so the same proof may be used again."),
     "state": ("medium", "A keystore presents itself as the signing state",
               "A file goes back in time with every restored copy. Keep the state in the signer's own database."),
+    "bls_split": ("medium", "Slashing-protection histories of one BLS key each lack what another records",
+                  "Stop every signer of the key and import all of these files into the one that stays: an import keeps the last block "
+                  "and attestation of each. Find out why two signers had the key."),
+    "bls_old": ("low", "An older slashing-protection history lies beside a newer one",
+                "Restore only from the newest file. An export is out of date as soon as its key signs again, so make it when a key "
+                "moves, after the old signer has stopped. If only an old file is left, start the signer at least one epoch after "
+                "anything the key may have signed."),
     "copies": ("low", "One leanXMSS key is kept in several keystore files",
                "Decide which copy signs. Keep recovery copies where no client loads them, and restore them only with the key's "
                "signing history."),
@@ -435,9 +1039,12 @@ KINDS = {
 class Found:
     keystores: list[Keystore] = field(default_factory=list)
     histories: list[History] = field(default_factory=list)
+    requests: list[Request] = field(default_factory=list)
     bls: dict[str, dict[str, None]] = field(default_factory=lambda: defaultdict(dict))  # public key -> its keystore files
     read: int = 0
-    unread: list[str] = field(default_factory=list)  # "file: why", only for files that look like keys or histories
+    unread: list[str] = field(default_factory=list)  # "file: why"
+    closed: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))  # a kind of CLOSED -> files
+    base: str = ""  # the folder that file names start from, "" for whole paths
 
 
 def walk(tops: list[str]) -> Iterable[str]:
@@ -449,10 +1056,38 @@ def walk(tops: list[str]) -> Iterable[str]:
             yield from (os.path.join(folder, n) for n in sorted(names))
 
 
+def shared_folder(tops: list[str]) -> str:
+    """The folder that holds everything given, "" when there is none below the root of a disk. Files are named from there on."""
+    try:
+        base = os.path.commonpath([os.path.abspath(top) for top in tops])
+    except ValueError:  # two disks
+        return ""
+    base = base if os.path.isdir(base) else os.path.dirname(base)
+    return "" if os.path.dirname(base) == base else base
+
+
+def closed(path: str, start: bytes) -> str:
+    """Which kind of CLOSED a file is, "" for any other. A program or a document in a zip container is none of them."""
+    folder, name = os.path.split(path)
+    beside = [d for d in ("data", "index", "keys", "snapshots") if name == "config" and os.path.isdir(os.path.join(folder, d))]
+    if len(beside) == 4 or (beside and b"segments_per_dir" in start):
+        return "repositories of Borg or restic"
+    if name == "CURRENT" and os.path.basename(folder) == "validator-db":
+        return "databases of Lodestar"
+    if name == "validator.db" and start[16:20] == b"\xed\xda\x0c\xed":  # the mark of a Bolt database
+        return "databases of Prysm's full store"
+    if start.startswith(ENCRYPTED) or name.lower().endswith((".age", ".gpg", ".pgp")):
+        return "encrypted files"
+    if (start.startswith(ARCHIVES) or start[257:262] == b"ustar") and not name.lower().endswith((".jar", ".war", ".whl", ".docx", ".xlsx", ".pptx", ".odt", ".ods")):
+        return "archives"
+    return ""
+
+
 def read(tops: list[str]) -> Found:
-    f = Found()
+    f = Found(base=shared_folder(tops))
     seen: set[tuple[int, int]] = set()  # a hard link is one file, not a copy
     for path in walk(tops):
+        name = (os.path.relpath(path, f.base) if f.base else path).replace(os.sep, "/")
         try:
             if os.path.islink(path) or not os.path.isfile(path):
                 continue
@@ -462,22 +1097,83 @@ def read(tops: list[str]) -> Found:
             seen.add((st.st_dev, st.st_ino))
             with open(path, "rb") as fh:
                 start = fh.read(65536)
-                if start.lstrip(b"\xef\xbb\xbf \t\r\n")[:1] != b"{":
+                sqlite = start.startswith(SQLITE)
+                if kind := closed(path, start):
+                    f.closed[kind].append(name)
+                    continue
+                if b"\0" in start and not sqlite:  # a program, a picture, the data of another database
                     continue
                 if st.st_size > SIZE_MAX:
-                    f.unread.append(f"{path}: larger than {SIZE_MAX // 1024 // 1024} MB")
+                    f.unread.append(f"{name}: larger than {SIZE_MAX // 1024 // 1024} MB")
                     continue
-                raw = start + fh.read()
+                raw = b"" if sqlite else start + fh.read()
         except OSError as e:
-            f.unread.append(f"{path}: {e.strerror or 'cannot be opened'}")
+            f.unread.append(f"{name}: {e.strerror or 'cannot be opened'}")
             continue
-        _take(f, path, raw)
+        if sqlite:
+            records, why = database(path, name)
+            f.histories += records
+            f.read += bool(records)
+            f.unread += [f"{name}: {why}"] if why else []
+        else:
+            _take(f, name, raw)
+    f.requests = distinct(f.requests)
     return f
 
 
+def database(path: str, name: str) -> tuple[list[History], str]:
+    """The signing record of Lighthouse or Nimbus: SQLite files with the same three tables. Or why it was not read. The file is
+    opened as it lies on the disk, without locks and without writing, so what a client keeps beside it would be missed."""
+    try:
+        with open(path + "-journal", "rb") as fh:
+            busy = bool(fh.read(8).strip(b"\0"))  # a finished journal starts with zeros
+    except OSError:
+        busy = False
+    if busy or (os.path.exists(path + "-wal") and os.path.getsize(path + "-wal")):
+        return [], "a client has this database open, or did not close it. Stop the client, or export its history (EIP-3076)"
+    try:
+        db = sqlite3.connect(Path(path).absolute().as_uri() + "?mode=ro&immutable=1", uri=True)
+    except sqlite3.Error as e:
+        return [], f"this database cannot be opened ({e})"
+    try:
+        tables = {table for (table,) in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        if not {"validators", "signed_blocks", "signed_attestations"} <= tables:
+            return [], ""
+        nimbus = "metadata" in tables  # Lighthouse does not note the network
+        root = _hex(next(iter(db.execute("SELECT genesis_validators_root FROM metadata")), ("",))[0]) if nimbus else ""
+        blocks: dict[int, list[tuple[int, str]]] = defaultdict(list)
+        votes: dict[int, list[tuple[int, int, str]]] = defaultdict(list)
+        for validator, slot, signed in db.execute("SELECT validator_id, slot, signing_root FROM signed_blocks"):
+            blocks[validator].append((slot, _hex(signed)))
+        for validator, source, target, signed in db.execute("SELECT validator_id, source_epoch, target_epoch, signing_root FROM signed_attestations"):
+            votes[validator].append((source, target, _hex(signed)))
+        return [History(name, _hex(key), i, root, False, blocks=tuple(blocks[i]), votes=tuple(votes[i]), client="Nimbus" if nimbus else "Lighthouse")
+                for i, key in db.execute("SELECT id, public_key FROM validators")], ""
+    except (sqlite3.Error, TypeError) as e:
+        return [], f"this signing database cannot be read ({e})"
+    finally:
+        db.close()
+
+
+def _hex(value: Any) -> str:
+    """A key or a signing root of a database, which one client stores as bytes and the other partly as text. A root of zeros says
+    that the client does not know it."""
+    text = value.hex() if isinstance(value, bytes) else public_key(value)
+    return text if text.strip("0") else ""
+
+
 def _take(f: Found, path: str, raw: bytes) -> None:
+    text = raw.decode("utf-8-sig", "replace")
+    if may_hold(text) and (asked := requests(path, text)):
+        f.requests += asked
+        f.read += 1
+        return
+    if RECORD_FIELD.encode() in raw and (record := last_record(path, text)):
+        f.histories.append(record)
+        f.read += 1
+        return
     ours = any(name in raw for name in (b'"interchange_format_version"', b'"closed_intervals"')) or (b'"crypto"' in raw and b'"cipher"' in raw)
-    if not ours:
+    if not ours or text.lstrip()[:1] != "{":
         return
     try:
         obj = json.loads(raw.decode("utf-8-sig"))
@@ -499,8 +1195,15 @@ def _take(f: Found, path: str, raw: bytes) -> None:
                                        else "a version 4 keystore without a public key"))
 
 
+def not_opened(f: Found) -> list[str]:
+    return [f"{kind}: {len(f.closed[kind])} ({_listed(f.closed[kind])}). {advice}" for kind, advice in CLOSED.items() if kind in f.closed]
+
+
 def notes(f: Found) -> list[str]:
     out = []
+    if f.requests:
+        done, left = request_notes(f.requests, f.histories)
+        out += done + left
     keys = {k.key for k in f.keystores if k.key}
     recorded = {h.key for h in f.histories if h.leanxmss}
     if without := len(keys - recorded):
@@ -516,11 +1219,19 @@ def notes(f: Found) -> list[str]:
     if other := sum(1 for k in f.keystores if not k.registrable):
         out.append(f"keystores with parameters other than {REGISTERED_TEXT}: {other}. EIP-8483 registers no other leanXMSS key")
     if several := [list(files) for files in f.bls.values() if len(files) > 1]:
-        out.append(f"BLS keys in more than one keystore file: {len(several)} (" + "; ".join(_listed(files) for files in several[:5])
-                   + (f"; {len(several) - 5} more not listed" if len(several) > 5 else "") + "). Settle which copy signs before the keys change")
+        # Lighthouse, Nimbus and Lodestar name a folder after each key: written as *, the keys of a host are one line.
+        where = Counter(tuple(dict.fromkeys(re.sub(r"(?i)(?:0x)?[0-9a-f]{96}", "*", name.rpartition("/")[0]) or "." for name in files)) for files in several)
+        out.append(f"BLS keys in more than one keystore file: {len(several)} ("
+                   + _listed([f"{n} {'in' if len(folders) > 1 else 'twice in'} {_listed(list(folders))}" for folders, n in where.most_common()], between="; ")
+                   + "). Settle which copy signs before the keys change")
+    out += history_notes(f.histories)
     protected = {h.key for h in f.histories if not h.leanxmss}
     if protected and (without := len(set(f.bls) - protected)):
-        out.append(f"BLS keys missing from the slashing-protection history (EIP-3076) that is here: {without} of {len(f.bls)}")
+        out.append(f"BLS keys missing from the slashing-protection histories that are here: {without} of {len(f.bls)}")
+    asked = {r.owner for r in f.requests if r.kind == VALIDATOR or r.kind == CONSOLIDATION}
+    if asked and f.bls and (without := len(set(f.bls) - asked)):
+        out.append(f"BLS keys with a keystore here and no registration request: {without} of {len(f.bls)}. A validator without a "
+                   "registered key is exited at the fork (EIP-8530)")
     return out
 
 
@@ -529,16 +1240,20 @@ def counts(f: Found, found: list[Problem]) -> dict[str, Any]:
     where = Counter(f"{k.role or 'validator or builder'}, {NETWORKS.get(k.chain, 'another network') if k.chain is not None else 'network not named'}"
                     for k in f.keystores)
     recorded = {h.key for h in f.histories if h.leanxmss}
+    asked = Counter(r.kind or "unreadable" for r in f.requests)
+    proved = Counter(NETWORKS.get(c, "another network") for r in f.requests for c in r.networks)
     return {"leanxmss_keystores": dict(sorted(where.items())), "leanxmss_keys_with_a_signing_history": len({k.key for k in f.keystores} & recorded),
-            "leanxmss_keys_in_histories": len(recorded), "bls_keys": len(f.bls),
+            "leanxmss_keys_in_histories": len(recorded), "registration_requests": dict(sorted(asked.items())),
+            "proofs_that_verify": dict(sorted(proved.items())), "bls_keys": len(f.bls),
             "bls_keys_in_several_keystores": sum(1 for files in f.bls.values() if len(files) > 1),
             "bls_keys_in_histories": len({h.key for h in f.histories if not h.leanxmss}),
-            "findings": {KINDS[k][1]: n for k in KINDS if (n := sum(1 for p in found if p.kind == k))}, "files_not_read": len(f.unread)}
+            "findings": {KINDS[k][1]: n for k in KINDS if (n := sum(p.keys for p in found if p.kind == k))}, "files_not_read": len(f.unread),
+            "not_opened": {kind: len(f.closed[kind]) for kind in CLOSED if kind in f.closed}}
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="leafcheck", description="Compare the keystores, backups and signing histories of validator keys.",
-                                 epilog="Reads only. Opens no network connection and asks for no password.")
+    ap = argparse.ArgumentParser(prog="leafcheck", description="Compare the keystores, backups, signing histories and registration requests of "
+                                 "validator keys.", epilog="Reads only. Opens no network connection and asks for no password.")
     ap.add_argument("paths", nargs="+", metavar="DIR")
     how = ap.add_mutually_exclusive_group()
     how.add_argument("--counts", action="store_true", help="print counts only, safe to share")
@@ -549,12 +1264,12 @@ def main(argv: list[str] | None = None) -> int:
         print("no such file or directory: " + ", ".join(missing), file=sys.stderr)
         return 2
     f = read(args.paths)
-    found = problems(f.keystores, f.histories)
+    found = problems(f.keystores, f.histories) + request_problems(f.requests, f.keystores, f.histories)
     if args.counts:
         print(json.dumps(counts(f, found), indent=2))
     elif args.json:
-        print(json.dumps({"findings": [{"kind": p.kind, "severity": KINDS[p.kind][0], "files": p.files, "detail": p.detail} for p in found],
-                          "notes": notes(f), "not_read": f.unread, "counts": counts(f, found)}, indent=2))
+        print(json.dumps({"names_from": f.base, "findings": [{"kind": p.kind, "severity": KINDS[p.kind][0], "files": p.files, "keys": p.keys, "detail": p.detail} for p in found],
+                          "notes": notes(f), "not_read": f.unread, "not_opened": f.closed, "counts": counts(f, found)}, indent=2))
     else:
         report(f, found)
     return 1 if found else 0
@@ -563,25 +1278,29 @@ def main(argv: list[str] | None = None) -> int:
 def report(f: Found, found: list[Problem]) -> None:
     histories_read = len({h.file for h in f.histories})
     print(f"leafcheck {__version__}: leanXMSS keystores {len(f.keystores)}, BLS keystores {sum(len(v) for v in f.bls.values())}, "
-          f"signing histories {histories_read}")
+          f"signing histories {histories_read}, registration requests {len(f.requests)}")
+    if f.base:
+        print(f"Files are named from {f.base}")
     for kind, (severity, title, action) in KINDS.items():
         if these := [p for p in found if p.kind == kind]:
-            print(f"\n{severity.upper()}: {title} ({len(these)})")
+            print(f"\n{severity.upper()}: {title} ({sum(p.keys for p in these)})")
             for p in these[:20]:
                 print(f"  {p.detail}")
             if len(these) > 20:
                 print(f"  and {len(these) - 20} more (--json lists them all)")
             print(f"  What to do: {action}")
     if not found:
-        print("\nNo contradiction found between these files." if f.keystores or f.histories else "\nNo leanXMSS key files here.")
-    for title, lines in (("Notes", notes(f)), ("Not read", f.unread)):
+        print("\nNo contradiction found in the files that were read." if f.keystores or f.histories or f.requests or f.bls else
+              "\nNo validator keystores, signing histories or registration requests found here.")
+    for title, lines in (("Notes", notes(f)), ("Not read", not_opened(f) + f.unread)):
         if lines:
             print(f"\n{title}")
             for line in lines[:20]:
                 print(f"  {line}")
             if len(lines) > 20:
                 print(f"  and {len(lines) - 20} more (--json lists them all)")
-    print("\nOnly these files were compared. A copy on another host, or the database of a running client, is not in this report.")
+    print("\nOnly these files were compared. A copy on another host, the database of a running client and the chain itself are not in "
+          "this report.")
 
 
 if __name__ == "__main__":
