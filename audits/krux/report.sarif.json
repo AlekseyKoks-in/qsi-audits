@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.44.3",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "CODE-QV-ASYMMETRIC",
@@ -61,6 +61,31 @@
               "helpUri": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
             },
             {
+              "id": "CODE-CONSTANT-IV",
+              "name": "CodeConstantIv",
+              "shortDescription": {
+                "text": "Constant initialization vector in firmware/Kboot/build/ktool.py"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "potential_crypto_risk"
+                ],
+                "security-severity": "5.0"
+              },
+              "fullDescription": {
+                "text": "At line 1168 (1 place(s)) a cipher receives an IV that is the same on every run: bytes written in the code, a value made only from such bytes, a zero-filled array, or none at all where the library then takes zeros. The evidence shows the call and where the value is written. Generate a new random IV for every encryption (SecureRandom, os.urandom, crypto.randomBytes, random_bytes) and store or send it with the ciphertext; better, move to AES-GCM with a random 96-bit nonce and keep its tag. Data flow without branches: the last assignment written before a use is taken as the value, and a parameter takes the values that some caller in the tree passes. Values built at run time from settings, files or the network are not followed. Confirm on the evidence that the value reaches this call in production code. A key that is used for one message only needs no fresh IV, and some protocols prescribe a zero IV with such a key (ICAO 9303 for passport chips): keys drawn at random beside the call are l…"
+              },
+              "help": {
+                "text": "At line 1168 (1 place(s)) a cipher receives an IV that is the same on every run: bytes written in the code, a value made only from such bytes, a zero-filled array, or none at all where the library then takes zeros. The evidence shows the call and where the value is written. Generate a new random IV for every encryption (SecureRandom, os.urandom, crypto.randomBytes, random_bytes) and store or send it with the ciphertext; better, move to AES-GCM with a random 96-bit nonce and keep its tag. Data flow without branches: the last assignment written before a use is taken as the value, and a parameter takes the values that some caller in the tree passes. Values built at run time from settings, files or the network are not followed. Confirm on the evidence that the value reaches this call in production code. A key that is used for one message only needs no fresh IV, and some protocols prescribe a zero IV with such a key (ICAO 9303 for passport chips): keys drawn at random beside the call are left out, others are not recognised."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/329.html"
+            },
+            {
               "id": "CODE-WEAK-PBKDF2",
               "name": "CodeWeakPbkdf2",
               "shortDescription": {
@@ -111,6 +136,31 @@
               "helpUri": "https://cwe.mitre.org/data/definitions/338.html"
             },
             {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 2 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "2 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is src/krux/sats_vb.py:43. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "2 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is src/krux/sats_vb.py:43. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
+            },
+            {
               "id": "DEP-ADVISORY-DEV",
               "name": "DepAdvisoryDev",
               "shortDescription": {
@@ -150,7 +200,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-61548",
+            "qsiId": "QSI-2026-71537",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -168,7 +218,7 @@
             "qsiFindingKey/v1": "31071d4a7b431ce46c8165938bc355d2"
           },
           "properties": {
-            "qsiId": "QSI-2026-61547",
+            "qsiId": "QSI-2026-71536",
             "severity": "medium",
             "confidence": "medium",
             "classification": "potential_crypto_risk",
@@ -188,6 +238,36 @@
           ]
         },
         {
+          "ruleId": "CODE-CONSTANT-IV",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Constant initialization vector in firmware/Kboot/build/ktool.py"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "04e04911581f9d3d2f2a865ef286100b"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71539",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "potential_crypto_risk",
+            "security-severity": "5.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "firmware/Kboot/build/ktool.py"
+                },
+                "region": {
+                  "startLine": 1168
+                }
+              }
+            }
+          ]
+        },
+        {
           "ruleId": "CODE-QV-ASYMMETRIC",
           "ruleIndex": 0,
           "level": "note",
@@ -198,7 +278,7 @@
             "qsiFindingKey/v1": "4401bcd6c35be444dde0ac6ac85e5fc3"
           },
           "properties": {
-            "qsiId": "QSI-2026-61551",
+            "qsiId": "QSI-2026-71541",
             "severity": "info",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -216,7 +296,7 @@
             "qsiFindingKey/v1": "e4a7477d9ffc12eb0bd0186a2fe1f3a0"
           },
           "properties": {
-            "qsiId": "QSI-2026-61552",
+            "qsiId": "QSI-2026-71542",
             "severity": "info",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -234,7 +314,7 @@
             "qsiFindingKey/v1": "22e492588f5031e09c2045ab9138ee42"
           },
           "properties": {
-            "qsiId": "QSI-2026-61550",
+            "qsiId": "QSI-2026-71540",
             "severity": "info",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -252,7 +332,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-61553",
+            "qsiId": "QSI-2026-71543",
             "severity": "info",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -270,7 +350,7 @@
             "qsiFindingKey/v1": "606525f239b63ec48e5f0094cfd33a41"
           },
           "properties": {
-            "qsiId": "QSI-2026-61554",
+            "qsiId": "QSI-2026-71544",
             "severity": "info",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -288,7 +368,7 @@
             "qsiFindingKey/v1": "e35ef95a522466c5cd2d6ec5edbfeca9"
           },
           "properties": {
-            "qsiId": "QSI-2026-61549",
+            "qsiId": "QSI-2026-71538",
             "severity": "info",
             "confidence": "medium",
             "classification": "potential_crypto_risk",
@@ -309,7 +389,7 @@
         },
         {
           "ruleId": "CODE-WEAK-PBKDF2",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "In bundled third-party code: Low PBKDF2 iteration count (2500) in vendor/embit/src/embit/slip39.py"
@@ -318,7 +398,7 @@
             "qsiFindingKey/v1": "854cceba3797609712e7f0d3b39a3975"
           },
           "properties": {
-            "qsiId": "QSI-2026-61555",
+            "qsiId": "QSI-2026-71545",
             "severity": "info",
             "confidence": "medium",
             "classification": "potential_crypto_risk",
@@ -339,7 +419,7 @@
         },
         {
           "ruleId": "RNG-WEAK-KEYGEN",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "In bundled third-party code: Non-cryptographic generator next to key or seed generation in vendor/embit/src/embit/util/key.py"
@@ -348,7 +428,7 @@
             "qsiFindingKey/v1": "2489d048adfe095e50872038083902bb"
           },
           "properties": {
-            "qsiId": "QSI-2026-61556",
+            "qsiId": "QSI-2026-71546",
             "severity": "info",
             "confidence": "medium",
             "classification": "potential_crypto_risk",
@@ -356,8 +436,26 @@
           }
         },
         {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Signature and key sizes fixed without naming the algorithm: 2 place(s)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71547",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
+        },
+        {
           "ruleId": "DEP-ADVISORY-DEV",
-          "ruleIndex": 4,
+          "ruleIndex": 6,
           "level": "note",
           "message": {
             "text": "68 advisories in 8 development or build-only PyPI package(s) (dependencies: PyPI:non-runtime)"
@@ -366,7 +464,7 @@
             "qsiFindingKey/v1": "090734ef78b1f0fda46107c2c0bb9ca1"
           },
           "properties": {
-            "qsiId": "QSI-2026-61557",
+            "qsiId": "QSI-2026-71548",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -384,13 +482,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/krux @ 9b3a4314a205/d636e1f8-2fe0-4e92-b48e-a49eb46a8d19"
+        "id": "qsi/krux @ 9b3a4314a205/68b189b7-bb7c-4d17-8805-1cd3668ac9fc"
       },
       "properties": {
-        "qsiContentSha256": "b0d5054bf7df2357967f55a6e187deb7dfa358ebca6b8ce256ddd38ef90dc762",
+        "qsiContentSha256": "d21056830ba207385f8a067e0a45cf9293a58ad7ce3a904b6930dd3cf01f886a",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-12-21T17:45:33.846694+00:00",
+        "qsiGeneratedAt": "2026-12-24T20:03:10.215895+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

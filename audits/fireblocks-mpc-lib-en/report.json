@@ -1,8 +1,8 @@
 {
-  "content_sha256": "df6d175a443556532de8ff641bcdfefaedb5ac20788c7ca9d15250a54e314e39",
+  "content_sha256": "41da0629a3ef33e460e98427d351357b83a93ac88e5cd3b4c9bf7b5f63a94b04",
   "schema": "qsi.report/1",
   "language": "en",
-  "generated_at": "2026-11-24T10:28:37.949834+00:00",
+  "generated_at": "2026-12-24T20:15:53.896280+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -15,13 +15,13 @@
     "is_demo": false
   },
   "audit": {
-    "id": "fbd292ed-dd52-4844-86c1-fa3a5f86de51",
+    "id": "f1c13d6f-87f3-4e63-8121-7787c9aacdfc",
     "mode": "document",
     "title": "Document audit: fireblocks-mpc-lib-en",
     "status": "completed",
-    "engine_version": "1.20.0",
-    "started_at": "2026-11-24T10:28:31.252800+00:00",
-    "finished_at": "2026-11-24T10:28:37.835638+00:00",
+    "engine_version": "1.57.0",
+    "started_at": "2026-12-24T20:15:39.513409+00:00",
+    "finished_at": "2026-12-24T20:15:53.775300+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Crypto exchange, custodian or wallet",
     "parameters": {
@@ -95,6 +95,9 @@
       },
       "language": "en",
       "repo_url": "https://github.com/fireblocks/mpc-lib",
+      "withheld": [
+        "bn254"
+      ],
       "osv_lookup": true,
       "public_review": true,
       "mosca_defaults": [
@@ -852,312 +855,312 @@
   "coverage": [
     {
       "area": "source_code",
-      "detail": "include/blockchain/mpc/hd_derive.h: 59 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/blockchain/mpc/hd_derive.h: 59 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/asymmetric_eddsa_cosigner.h: 54 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/asymmetric_eddsa_cosigner.h: 54 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/asymmetric_eddsa_cosigner_client.h: 51 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/asymmetric_eddsa_cosigner_client.h: 51 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/asymmetric_eddsa_cosigner_server.h: 79 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/asymmetric_eddsa_cosigner_server.h: 79 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_ecdsa_cosigner.h: 305 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_ecdsa_cosigner.h: 305 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_ecdsa_cosigner_client.h: 135 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_ecdsa_cosigner_client.h: 135 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_ecdsa_cosigner_server.h: 119 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_ecdsa_cosigner_server.h: 119 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_key_persistency_client.h: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_key_persistency_client.h: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_key_persistency_common.h: 28 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_key_persistency_common.h: 28 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_key_persistency_server.h: 25 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_key_persistency_server.h: 25 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_key_persistency_structures.h: 42 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_key_persistency_structures.h: 42 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_key_persistency_structures_client.h: 37 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_key_persistency_structures_client.h: 37 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_key_persistency_structures_server.h: 32 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_key_persistency_structures_server.h: 32 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_tx_persistency_client.h: 18 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_tx_persistency_client.h: 18 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_tx_persistency_common.h: 18 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_tx_persistency_common.h: 18 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_tx_persistency_server.h: 20 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_tx_persistency_server.h: 20 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_tx_persistency_structures.h: 42 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_tx_persistency_structures.h: 42 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_tx_persistency_structures_client.h: 13 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_tx_persistency_structures_client.h: 13 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/bam_tx_persistency_structures_server.h: 20 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/bam_tx_persistency_structures_server.h: 20 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/cmp_ecdsa_offline_signing_service.h: 60 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/cmp_ecdsa_offline_signing_service.h: 60 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/cmp_ecdsa_online_signing_service.h: 66 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/cmp_ecdsa_online_signing_service.h: 66 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/cmp_ecdsa_signing_service.h: 179 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/cmp_ecdsa_signing_service.h: 179 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/cmp_key_persistency.h: 67 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/cmp_key_persistency.h: 67 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/cmp_offline_refresh_service.h: 64 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/cmp_offline_refresh_service.h: 64 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/cmp_setup_service.h: 129 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/cmp_setup_service.h: 129 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/cmp_signature_preprocessed_data.h: 21 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/cmp_signature_preprocessed_data.h: 21 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/cosigner_exception.h: 164 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/cosigner_exception.h: 164 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/cosigner_status.h: 17 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/cosigner_status.h: 17 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/eddsa_online_signing_service.h: 81 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/eddsa_online_signing_service.h: 81 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/frost_cosigner.h: 130 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/frost_cosigner.h: 130 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/frost_cosigner_client.h: 56 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/frost_cosigner_client.h: 56 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/frost_cosigner_server.h: 52 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/frost_cosigner_server.h: 52 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/frost_key_persistency_client.h: 23 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/frost_key_persistency_client.h: 23 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/frost_key_persistency_common.h: 25 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/frost_key_persistency_common.h: 25 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/frost_key_persistency_server.h: 20 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/frost_key_persistency_server.h: 20 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/frost_key_persistency_structures.h: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/frost_key_persistency_structures.h: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/frost_key_persistency_structures_server.h: 19 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/frost_key_persistency_structures_server.h: 19 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/frost_tx_persistency.h: 23 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/frost_tx_persistency.h: 23 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/frost_tx_persistency_structures.h: 31 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/frost_tx_persistency_structures.h: 31 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/key_persistency_base.h: 15 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/key_persistency_base.h: 15 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/mpc_globals.h: 30 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/mpc_globals.h: 30 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/platform_service.h: 80 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/platform_service.h: 80 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/prf.h: 39 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/prf.h: 39 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/sign_algorithm.h: 15 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/sign_algorithm.h: 15 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/timing_map.h: 39 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/timing_map.h: 39 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/cosigner/types.h: 170 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/cosigner/types.h: 170 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/GFp_curve_algebra/GFp_curve_algebra.h: 62 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/GFp_curve_algebra/GFp_curve_algebra.h: 62 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/algebra_utils/algebra_utils.h: 225 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/algebra_utils/algebra_utils.h: 225 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/algebra_utils/status_convert.h: 17 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/algebra_utils/status_convert.h: 17 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/commitments/commitments.h: 60 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/commitments/commitments.h: 60 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/commitments/damgard_fujisaki.h: 180 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/commitments/damgard_fujisaki.h: 180 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/commitments/pedersen.h: 107 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/commitments/pedersen.h: 107 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/commitments/ring_pedersen.h: 56 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/commitments/ring_pedersen.h: 56 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/common/byteswap.h: 9 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/common/byteswap.h: 9 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/drng/drng.h: 32 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/drng/drng.h: 32 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/ed25519_algebra/ed25519_algebra.h: 76 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/ed25519_algebra/ed25519_algebra.h: 76 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/elliptic_curve_algebra/elliptic_curve256_algebra.h: 102 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/elliptic_curve_algebra/elliptic_curve256_algebra.h: 102 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/elliptic_curve_algebra/elliptic_curve_algebra_status.h: 16 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/elliptic_curve_algebra/elliptic_curve_algebra_status.h: 16 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/keccak1600/keccak1600.h: 35 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/keccak1600/keccak1600.h: 35 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/paillier/paillier.h: 84 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/paillier/paillier.h: 84 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/paillier_commitment/paillier_commitment.h: 347 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/paillier_commitment/paillier_commitment.h: 347 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/shamir_secret_sharing/verifiable_secret_sharing.h: 85 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/shamir_secret_sharing/verifiable_secret_sharing.h: 85 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
@@ -1167,318 +1170,328 @@
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/zero_knowledge_proof/diffie_hellman_log.h: 42 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/zero_knowledge_proof/diffie_hellman_log.h: 42 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/zero_knowledge_proof/range_proofs.h: 356 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/zero_knowledge_proof/range_proofs.h: 356 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/zero_knowledge_proof/schnorr.h: 34 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/zero_knowledge_proof/schnorr.h: 34 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/crypto/zero_knowledge_proof/zero_knowledge_proof_status.h: 14 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/crypto/zero_knowledge_proof/zero_knowledge_proof_status.h: 14 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/logging/logging_t.h: 35 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/logging/logging_t.h: 35 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/utils/string_utils.h: 33 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/utils/string_utils.h: 33 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/blockchain/mpc/hd_derive.cpp: 181 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/blockchain/mpc/hd_derive.cpp: 181 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/asymmetric_eddsa_cosigner.cpp: 83 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/asymmetric_eddsa_cosigner.cpp: 83 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/asymmetric_eddsa_cosigner_client.cpp: 202 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/asymmetric_eddsa_cosigner_client.cpp: 202 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/asymmetric_eddsa_cosigner_server.cpp: 551 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/asymmetric_eddsa_cosigner_server.cpp: 551 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/bam_ecdsa_cosigner.cpp: 373 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/bam_ecdsa_cosigner.cpp: 373 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/bam_ecdsa_cosigner_client.cpp: 790 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/bam_ecdsa_cosigner_client.cpp: 790 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/bam_ecdsa_cosigner_server.cpp: 974 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/bam_ecdsa_cosigner_server.cpp: 974 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/bam_key_persistency_structures.cpp: 20 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/bam_key_persistency_structures.cpp: 20 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/bam_well_formed_proof.cpp: 492 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/bam_well_formed_proof.cpp: 492 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/bam_well_formed_proof.h: 43 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/bam_well_formed_proof.h: 43 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/cmp_ecdsa_offline_signing_service.cpp: 490 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/cmp_ecdsa_offline_signing_service.cpp: 490 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/cmp_ecdsa_online_signing_service.cpp: 525 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/cmp_ecdsa_online_signing_service.cpp: 525 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/cmp_ecdsa_signing_service.cpp: 318 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/cmp_ecdsa_signing_service.cpp: 318 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/cmp_key_persistency.cpp: 12 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/cmp_key_persistency.cpp: 12 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/cmp_offline_refresh_service.cpp: 263 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/cmp_offline_refresh_service.cpp: 263 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/cmp_setup_service.cpp: 1023 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/cmp_setup_service.cpp: 1023 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/cosigner_bn.h: 73 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/cosigner_bn.h: 73 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/cosigner_exception.cpp: 158 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/cosigner_exception.cpp: 158 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/eddsa_online_signing_service.cpp: 509 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/eddsa_online_signing_service.cpp: 509 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/frost_cosigner.cpp: 374 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/frost_cosigner.cpp: 374 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/frost_cosigner_client.cpp: 313 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/frost_cosigner_client.cpp: 313 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/frost_cosigner_server.cpp: 450 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/frost_cosigner_server.cpp: 450 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/mta.cpp: 1671 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/mta.cpp: 1671 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/mta.h: 184 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/mta.h: 184 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/platform_service.cpp: 16 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/platform_service.cpp: 16 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/timing_map.cpp: 58 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/timing_map.cpp: 58 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/utils.cpp: 167 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/utils.cpp: 167 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/cosigner/utils.h: 89 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/cosigner/utils.h: 89 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/GFp_curve_algebra/GFp_curve_algebra.c: 1414 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/GFp_curve_algebra/GFp_curve_algebra.c: 1414 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/algebra_utils/algebra_utils.c: 406 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/algebra_utils/algebra_utils.c: 406 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/algebra_utils/status_convert.c: 81 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/algebra_utils/status_convert.c: 81 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/commitments/commitments.c: 133 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/commitments/commitments.c: 133 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/commitments/damgard_fujisaki.c: 959 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/commitments/damgard_fujisaki.c: 959 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/commitments/damgard_fujisaki_internal.h: 46 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/commitments/damgard_fujisaki_internal.h: 46 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/commitments/pedersen.c: 137 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/commitments/pedersen.c: 137 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/commitments/ring_pedersen.c: 1328 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/commitments/ring_pedersen.c: 1328 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/commitments/ring_pedersen_internal.h: 36 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/commitments/ring_pedersen_internal.h: 36 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/drng/drng.c: 74 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/drng/drng.c: 74 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/ed25519_algebra/curve25519.c: 5597 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/ed25519_algebra/curve25519.c: 5597 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/ed25519_algebra/ec_lcl.h: 16 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/ed25519_algebra/ec_lcl.h: 16 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/ed25519_algebra/ed25519_algebra.c: 1135 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/ed25519_algebra/ed25519_algebra.c: 1135 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/keccak1600/keccak1600.c: 86 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/keccak1600/keccak1600.c: 86 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/paillier/alpha.h: 984 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/paillier/alpha.h: 984 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/paillier/paillier.c: 1925 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/paillier/paillier.c: 1925 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/paillier/paillier_internal.h: 46 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/paillier/paillier_internal.h: 46 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/paillier/paillier_zkp.c: 1658 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/paillier/paillier_zkp.c: 1658 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/paillier_commitment/paillier_commitment.c: 1987 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/paillier_commitment/paillier_commitment.c: 1987 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/paillier_commitment/paillier_commitment_internal.h: 82 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/paillier_commitment/paillier_commitment_internal.h: 82 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/shamir_secret_sharing/verifiable_secret_sharing.c: 641 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/shamir_secret_sharing/verifiable_secret_sharing.c: 641 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/zero_knowledge_proof/damgard_fujisaki_zkp.c: 650 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/zero_knowledge_proof/damgard_fujisaki_zkp.c: 650 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/zero_knowledge_proof/diffie_hellman_log.c: 203 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/zero_knowledge_proof/diffie_hellman_log.c: 203 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/zero_knowledge_proof/range_proofs.c: 3575 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/zero_knowledge_proof/range_proofs.c: 3575 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/zero_knowledge_proof/schnorr.c: 186 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/zero_knowledge_proof/schnorr.c: 186 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/crypto/zero_knowledge_proof/zkp_constants_internal.h: 47 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/crypto/zero_knowledge_proof/zkp_constants_internal.h: 47 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common/logging/logging_t.c: 46 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common/logging/logging_t.c: 46 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "entropy",
-      "detail": "random-number generation: 123 code files read with 90 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
+      "detail": "random-number generation: 123 code files read with 90 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
       "status": "checked"
     },
     {
       "area": "mpc",
       "detail": "Paillier in 26 file(s), 9 in a multi-party context; modulus proofs present",
       "status": "checked"
+    },
+    {
+      "area": "size_limits",
+      "detail": "2 place(s) in 1 of 83 file(s) fix the size of a signature or public key without naming its algorithm",
+      "status": "checked"
+    },
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
     }
   ],
   "coverage_grouped": [
@@ -1488,9 +1501,9 @@
       "count": 123,
       "rows": 123,
       "examples": [
-        "include/blockchain/mpc/hd_derive.h: 59 lines scanned with 17 rule patterns and 340 registry patterns",
-        "include/cosigner/asymmetric_eddsa_cosigner.h: 54 lines scanned with 17 rule patterns and 340 registry patterns",
-        "include/cosigner/asymmetric_eddsa_cosigner_client.h: 51 lines scanned with 17 rule patterns and 340 registry patterns"
+        "include/blockchain/mpc/hd_derive.h: 59 lines scanned with 34 rule patterns and 547 registry patterns",
+        "include/cosigner/asymmetric_eddsa_cosigner.h: 54 lines scanned with 34 rule patterns and 547 registry patterns",
+        "include/cosigner/asymmetric_eddsa_cosigner_client.h: 51 lines scanned with 34 rule patterns and 547 registry patterns"
       ]
     },
     {
@@ -1508,7 +1521,7 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "random-number generation: 123 code files read with 90 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
+        "random-number generation: 123 code files read with 90 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
       ]
     },
     {
@@ -1519,15 +1532,50 @@
       "examples": [
         "Paillier in 26 file(s), 9 in a multi-party context; modulus proofs present"
       ]
+    },
+    {
+      "area": "size_limits",
+      "status": "checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "2 place(s) in 1 of 83 file(s) fix the size of a signature or public key without naming its algorithm"
+      ]
+    },
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
     }
   ],
-  "not_checked": [],
-  "not_checked_grouped": [],
+  "not_checked": [
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
+    }
+  ],
+  "not_checked_grouped": [
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
+    }
+  ],
   "compact_at": 30,
   "authorization": null,
   "assets": {
     "registered": [],
     "examined_inputs": [
+      "2 place(s) in 1 of 83 file(s) fix the size of a signature or public key without naming its algorithm",
       "Paillier in 26 file(s), 9 in a multi-party context; modulus proofs present",
       "include/blockchain/mpc/hd_derive.h",
       "include/cosigner/asymmetric_eddsa_cosigner.h",
@@ -1671,7 +1719,7 @@
       "high": 0,
       "medium": 7,
       "low": 0,
-      "info": 0
+      "info": 1
     },
     "by_classification": {
       "confirmed_vulnerability": 0,
@@ -1679,29 +1727,29 @@
       "confirmed_misconfiguration": 0,
       "potential_crypto_risk": 0,
       "pq_long_term_risk": 7,
-      "improvement": 0,
+      "improvement": 1,
       "insufficient_data": 0
     },
-    "total": 7,
+    "total": 8,
     "posture_index": 100,
-    "pq_vulnerable_share": 97.8,
-    "inventory_total": 91,
+    "pq_vulnerable_share": 95.7,
+    "inventory_total": 93,
     "inventory_by_quantum_status": {
-      "grover_margin": 1,
+      "grover_margin": 3,
       "grover_reduced": 1,
       "vulnerable_shor": 89
     },
     "inventory_by_origin": {
       "own": {
-        "total": 91,
+        "total": 93,
         "vulnerable_shor": 89
       }
     }
   },
   "findings": [
     {
-      "id": "3a0456c8-79e8-4b0b-977e-c6be5dcde3d6",
-      "public_id": "QSI-2026-47826",
+      "id": "80dc44b0-a138-48be-8ac6-632196967a14",
+      "public_id": "QSI-2026-71982",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Paillier: threshold signing and MPC protocols (30 file(s))",
       "description": "911 reference(s) to Paillier across 30 file(s), e.g. include/cosigner/bam_ecdsa_cosigner.h:59. Role, judged from paths, function names and nearby code: threshold signing and MPC protocols. Paillier, Pedersen commitments and the discrete-logarithm proofs inside threshold ECDSA and EdDSA protocols all fall to Shor's algorithm; a post-quantum threshold scheme is a protocol change, not a parameter change.",
@@ -1725,8 +1773,8 @@
       },
       "affected_asset": "source-code:Paillier:threshold_mpc",
       "data_source": "include/cosigner/bam_ecdsa_cosigner.h",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:28:37.760671+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:15:53.686413+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -1822,8 +1870,8 @@
           "content": "   58 |         server_setup_shared_data(const T& serialized) :\n   59 |             paillier_commitment_pub(serialized.paillier_commitment_pub.begin(), serialized.paillier_commitment_pub.end()),\n   60 |             paillier_blum_zkp(serialized.paillier_blum_zkp.begin(), serialized.paillier_blum_zkp.end()),",
           "content_sha256": "a3d30724e0d1cc720bdcee1ab854050dd97aae791a7595264635eaa4aae2f4aa",
           "source_sha256": "43a3eaafe7efc5873b9ad1c3f9e1adf530817a9afb8c7957d95bee435791e002",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.773438+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.700861+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_ecdsa_cosigner.h#L59"
         },
         {
@@ -1833,8 +1881,8 @@
           "content": "   59 |             paillier_commitment_pub(serialized.paillier_commitment_pub.begin(), serialized.paillier_commitment_pub.end()),\n   60 |             paillier_blum_zkp(serialized.paillier_blum_zkp.begin(), serialized.paillier_blum_zkp.end()),\n   61 |             small_factors_zkp(serialized.small_factors_zkp.begin(), serialized.small_factors_zkp.end()),",
           "content_sha256": "6be55d1352a2dadaba5b8b748068c0b73fc7c40c84c9cdd2df8d9c026ce9a6d4",
           "source_sha256": "43a3eaafe7efc5873b9ad1c3f9e1adf530817a9afb8c7957d95bee435791e002",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.773446+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.700870+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_ecdsa_cosigner.h#L60"
         },
         {
@@ -1844,8 +1892,8 @@
           "content": "   67 |         //paillier commitment key and proofs\n   68 |         byte_vector_t paillier_commitment_pub;\n   69 |         byte_vector_t paillier_blum_zkp;",
           "content_sha256": "13aec856ddc4a2742afb62c3e239209953f48d8c98885b60b7537ea741507e9b",
           "source_sha256": "43a3eaafe7efc5873b9ad1c3f9e1adf530817a9afb8c7957d95bee435791e002",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.773451+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.700874+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_ecdsa_cosigner.h#L68"
         },
         {
@@ -1855,8 +1903,8 @@
           "content": "  117 | \n  118 |     void well_formed_signature_range_proof_generate(const paillier_commitment_public_key_t *paillier,\n  119 |                                                     elliptic_curve256_algebra_ctx* algebra,",
           "content_sha256": "f87b02773d914f663d4646cfbba89121eafab8e9c02ebf47df13c4f36324d2fe",
           "source_sha256": "bbb3628a1a863822935009bbef8e29f3d0365bd91d6f7e29a8cd9888d00a596c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.773455+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.700877+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_ecdsa_cosigner_client.h#L118"
         },
         {
@@ -1866,8 +1914,8 @@
           "content": "   96 |                                const byte_vector_t& setup_aad,\n   97 |                                byte_vector_t& paillier_blum,\n   98 |                                byte_vector_t& small_factors,",
           "content_sha256": "27067a51e815109bc25c793e51c5d24aede4300c25a6dad08b3081ee25327f99",
           "source_sha256": "1f878ae3e3f65f63928b4c355ab773793c9ca8f6f7470ddcfaf7f1e0adcf0ccf",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.773460+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.700880+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_ecdsa_cosigner_server.h#L97"
         },
         {
@@ -1877,8 +1925,8 @@
           "content": "    4 | \n    5 | #include \"crypto/paillier_commitment/paillier_commitment.h\"\n    6 | #include \"crypto/commitments/damgard_fujisaki.h\"",
           "content_sha256": "395957d01b864c5bd185058af22e6930049851cbd1e6aefa4de8dfecd1bdf4e8",
           "source_sha256": "7cbd61de453cb52fb93e21b68e44f46e50e0826fa98faed3efb02a1f9c603dfa",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.773465+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.700883+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_key_persistency_structures_client.h#L5"
         },
         {
@@ -1888,8 +1936,8 @@
           "content": "   27 |     }\n   28 |     std::shared_ptr<paillier_commitment_public_key_t> paillier_commitment_pub;\n   29 | };",
           "content_sha256": "5d17cd62f0c574e2b2f1a94e2f78db87e6734ef470dff3f02288831acc6185e1",
           "source_sha256": "7cbd61de453cb52fb93e21b68e44f46e50e0826fa98faed3efb02a1f9c603dfa",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.773469+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.700886+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_key_persistency_structures_client.h#L28"
         },
         {
@@ -1899,8 +1947,8 @@
           "content": "    3 | #include \"bam_key_persistency_structures.h\"\n    4 | #include \"crypto/paillier_commitment/paillier_commitment.h\"\n    5 | #include \"crypto/commitments/damgard_fujisaki.h\"",
           "content_sha256": "0160e73aad94c69f987099154af5b60cceee8d9d5181eb475e0364e8a55eaee2",
           "source_sha256": "68e9a88bb24c8408be5bf6de351772ed4d89cd0e2e83b0defbf740061d2b1e1d",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.773474+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.700889+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_key_persistency_structures_server.h#L4"
         },
         {
@@ -1910,8 +1958,8 @@
           "content": "   15 |     bam_setup_auxilary_key_server() = default;\n   16 |     std::shared_ptr<paillier_commitment_private_key_t> paillier_commitment_priv;\n   17 | };",
           "content_sha256": "d6f03415a6648f23561345d5b5fea2159d25e656c36b6fadb75e89638abee531",
           "source_sha256": "68e9a88bb24c8408be5bf6de351772ed4d89cd0e2e83b0defbf740061d2b1e1d",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.773478+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.700892+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_key_persistency_structures_server.h#L16"
         },
         {
@@ -1921,15 +1969,15 @@
           "content": "    6 | #include \"cosigner/cosigner_exception.h\"\n    7 | #include \"crypto/paillier/paillier.h\"\n    8 | ",
           "content_sha256": "c4c325a0537c146aa80b2ea30c08fa653773649c24c2ea271ce97db12cf9d153",
           "source_sha256": "5f9cb66f067166d12e7f344c95b27bcb5591daac3fc218da8ef728e9eea5f2ad",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.773483+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.700896+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/cmp_ecdsa_signing_service.h#L7"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add Paillier usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add Paillier (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -1944,7 +1992,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of Paillier to No standardized post-quantum replacement. Plan threshold schemes over post-quantum signatures as they mature (NIST threshold call, IR 8214C), or protocols that avoid Paillier (oblivious-transfer based) (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from Paillier to a threshold protocol without Paillier (for example on oblivious transfer) now, and a post-quantum threshold signature once one is standardized; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -1954,14 +2002,14 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows No standardized post-quantum replacement. Plan threshold schemes over post-quantum signatures as they mature (NIST threshold call, IR 8214C), or protocols that avoid Paillier (oblivious-transfer based) or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds Paillier here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "a9ef3857-042f-4c8b-a818-9ad3e847a479",
-      "public_id": "QSI-2026-47827",
+      "id": "2165709b-c67c-48a8-9c3c-77ad22adc4a3",
+      "public_id": "QSI-2026-71983",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Pedersen commitment: threshold signing and MPC protocols (9 file(s))",
       "description": "29 reference(s) to Pedersen commitment across 9 file(s), e.g. include/cosigner/bam_ecdsa_cosigner_client.h:8. Role, judged from paths, function names and nearby code: threshold signing and MPC protocols. Paillier, Pedersen commitments and the discrete-logarithm proofs inside threshold ECDSA and EdDSA protocols all fall to Shor's algorithm; a post-quantum threshold scheme is a protocol change, not a parameter change.",
@@ -1985,8 +2033,8 @@
       },
       "affected_asset": "source-code:Pedersen commitment:threshold_mpc",
       "data_source": "include/cosigner/bam_ecdsa_cosigner_client.h",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:28:37.769891+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:15:53.695648+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -2082,8 +2130,8 @@
           "content": "    7 | struct elliptic_curve256_algebra_ctx;\n    8 | struct pedersen_commitment_two_generators;\n    9 | ",
           "content_sha256": "9d56e11fcd768b11849b71756b1600de96403ccc80d0f0f6fffcc2cf58a1036e",
           "source_sha256": "bbb3628a1a863822935009bbef8e29f3d0365bd91d6f7e29a8cd9888d00a596c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.788525+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.718986+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_ecdsa_cosigner_client.h#L8"
         },
         {
@@ -2093,8 +2141,8 @@
           "content": "  119 |                                                     elliptic_curve256_algebra_ctx* algebra,\n  120 |                                                     const pedersen_commitment_two_generators* ec_base,\n  121 |                                                     const commitments_sha256_t& signature_add,",
           "content_sha256": "45aa0403cca9b7fa8cc248f5d1f7ecb002b5931261882da9da59f8b7cca5a87f",
           "source_sha256": "bbb3628a1a863822935009bbef8e29f3d0365bd91d6f7e29a8cd9888d00a596c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.788534+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.718996+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_ecdsa_cosigner_client.h#L120"
         },
         {
@@ -2104,8 +2152,8 @@
           "content": "   19 |     //algorithm is required because because ec_base is points on a specific curve\n   20 |     pedersen_commitment_two_generators_t ec_base { {0}, {0} };\n   21 |     cosigner_sign_algorithm setup_algorithm{(cosigner_sign_algorithm)-1};",
           "content_sha256": "97396fe65efec08897595aa1688eadc04c0455a50d82b4a62bfb73496ee9283d",
           "source_sha256": "b8f440b5865c6694f9ba426c3d8168e5168e9ee5253c071aa1536566caaf36e7",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.788538+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.718999+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/bam_key_persistency_structures.h#L20"
         },
         {
@@ -2115,8 +2163,8 @@
           "content": "   24 |  */\n   25 | typedef struct pedersen_commitment_two_generators\n   26 | {",
           "content_sha256": "b4288862b6ee842d39e8fa2e3d914c30eace3e9e2350b0640f7d4eec0adad012",
           "source_sha256": "64f9b6334199aea590507c2d5dab9c695bf8069f3d893f92d478a349ca88c393",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.788543+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.719002+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/crypto/commitments/pedersen.h#L25"
         },
         {
@@ -2126,8 +2174,8 @@
           "content": "   28 |     elliptic_curve256_point_t f;\n   29 | } pedersen_commitment_two_generators_t;\n   30 | ",
           "content_sha256": "c382ef08fb01911ed7ae5b82f5d9e91c6af09a18a7fc1a4354286235c48c278a",
           "source_sha256": "64f9b6334199aea590507c2d5dab9c695bf8069f3d893f92d478a349ca88c393",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.788547+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.719005+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/crypto/commitments/pedersen.h#L29"
         },
         {
@@ -2137,8 +2185,8 @@
           "content": "   43 |  */\n   44 | COSIGNER_EXPORT commitments_status pedersen_commitment_two_generators_base_generate(pedersen_commitment_two_generators_t* base, \n   45 |                                                                                     const uint8_t* aad, ",
           "content_sha256": "c46469dcb7763521d974aa9032ad397fd4b3739244adf4b4b3de4665312438ca",
           "source_sha256": "64f9b6334199aea590507c2d5dab9c695bf8069f3d893f92d478a349ca88c393",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.788552+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.719009+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/crypto/commitments/pedersen.h#L44"
         },
         {
@@ -2148,8 +2196,8 @@
           "content": "  192 |     const byte_vector_t setup_aad = generate_setup_aad_bytes(setup_id, client_key_metadata.algorithm);\n  193 |     commitments_status com_status = pedersen_commitment_two_generators_base_generate(&client_key_metadata.ec_base, \n  194 |                                                                                      setup_aad.data(), ",
           "content_sha256": "926c08a32756c401a76a7ac45e4f3348475af84b60a0d4aac8e7821bfdd44229",
           "source_sha256": "d5e5a60b90b9d16e7f9259a789c48b3da7b09b952486f642ac71c89d13928846",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.788556+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.719012+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/src/common/cosigner/bam_ecdsa_cosigner_client.cpp#L193"
         },
         {
@@ -2159,8 +2207,8 @@
           "content": "  447 |                                                                            elliptic_curve256_algebra_ctx *algebra,\n  448 |                                                                            const pedersen_commitment_two_generators *ec_base, //two points h and f\n  449 |                                                                            const commitments_sha256_t& signature_aad,",
           "content_sha256": "7882963c7c7f8c7eb0be6fe7f3b6486898db202092a55a3821b09f998af2a200",
           "source_sha256": "d5e5a60b90b9d16e7f9259a789c48b3da7b09b952486f642ac71c89d13928846",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.788561+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.719015+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/src/common/cosigner/bam_ecdsa_cosigner_client.cpp#L448"
         },
         {
@@ -2170,8 +2218,8 @@
           "content": "  103 |     // Generate base commitment\n  104 |     const commitments_status com_status = pedersen_commitment_two_generators_base_generate(&server_setup_metadata.ec_base,\n  105 |                                                                                            setup_aad.data(),",
           "content_sha256": "f67b3d1bf5695c08b42ba40216c5c41bf8db4a2e207a15ab79c068cc4ab9dfbd",
           "source_sha256": "dfa91f27d28fe42406ad9f82703190fa39117aaaf8251409f585104d21c253dc",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.788565+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.719018+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/src/common/cosigner/bam_ecdsa_cosigner_server.cpp#L104"
         },
         {
@@ -2181,15 +2229,15 @@
           "content": "  166 |                                const commitments_sha256_t& signature_aad,\n  167 |                                const pedersen_commitment_two_generators_t& ec_base,\n  168 |                                const paillier_commitment_public_key_t& paillier,",
           "content_sha256": "82c45265099193cf93bfa2b7a5c7e63ed91ed5b2efc2c468e1e987afee1c17c1",
           "source_sha256": "e7393aba28ea97975f47837f376d0c6a71207cdc494d430110cb31905cd9d6a1",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.788570+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.719021+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/src/common/cosigner/bam_well_formed_proof.cpp#L167"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add Pedersen commitment usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add Pedersen commitment (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -2204,7 +2252,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of Pedersen commitment to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from Pedersen commitment to a proof system that rests on hashes, once the protocol supports one; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -2214,14 +2262,14 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows  or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds Pedersen commitment here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "275ef855-a5c7-4bab-a05c-dd9a44fc6305",
-      "public_id": "QSI-2026-47828",
+      "id": "d7950131-a561-4351-8e30-f79e3184de6c",
+      "public_id": "QSI-2026-71984",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Threshold ECDSA: threshold signing and MPC protocols (7 file(s))",
       "description": "43 reference(s) to Threshold ECDSA across 7 file(s), e.g. include/cosigner/cmp_ecdsa_offline_signing_service.h:5. Role, judged from paths, function names and nearby code: threshold signing and MPC protocols. Paillier, Pedersen commitments and the discrete-logarithm proofs inside threshold ECDSA and EdDSA protocols all fall to Shor's algorithm; a post-quantum threshold scheme is a protocol change, not a parameter change.",
@@ -2245,8 +2293,8 @@
       },
       "affected_asset": "source-code:Threshold ECDSA:threshold_mpc",
       "data_source": "include/cosigner/cmp_ecdsa_offline_signing_service.h",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:28:37.786085+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:15:53.715722+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -2342,8 +2390,8 @@
           "content": "    4 | \n    5 | #include \"cosigner/cmp_ecdsa_signing_service.h\"\n    6 | ",
           "content_sha256": "5d5a2072dbd88f509f650bb4bc0446ff74dc396986e369817da54bd87fd9cc9b",
           "source_sha256": "5f6e2ebfef941b6d5fcbaec28e9166686cb6bd90a9e50f1abd4f942632a482f3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.799011+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.730240+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/cmp_ecdsa_offline_signing_service.h#L5"
         },
         {
@@ -2353,8 +2401,8 @@
           "content": "   16 | // this class implements MPC CMP for offline signing based on https://eprint.iacr.org/2020/492 paper\n   17 | class COSIGNER_EXPORT cmp_ecdsa_offline_signing_service final : public cmp_ecdsa_signing_service\n   18 | {",
           "content_sha256": "1b5adf8d721446429fa3f1a9577872e40f6c67cb9e9ba843406425dd0263fa67",
           "source_sha256": "5f6e2ebfef941b6d5fcbaec28e9166686cb6bd90a9e50f1abd4f942632a482f3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.799019+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.730248+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/cmp_ecdsa_offline_signing_service.h#L17"
         },
         {
@@ -2364,8 +2412,8 @@
           "content": "   40 | \n   41 |     cmp_ecdsa_offline_signing_service(platform_service& service, const cmp_key_persistency& key_persistency, preprocessing_persistency& persistency) : cmp_ecdsa_signing_service(service, key_persistency), _preprocessing_persistency(persistency) {}\n   42 |     ",
           "content_sha256": "de949e60589397048d1a0c7cef04c62f2932210074f171b3237e3e02c300fae9",
           "source_sha256": "5f6e2ebfef941b6d5fcbaec28e9166686cb6bd90a9e50f1abd4f942632a482f3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.799024+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.730251+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/cmp_ecdsa_offline_signing_service.h#L41"
         },
         {
@@ -2375,8 +2423,8 @@
           "content": "    4 | \n    5 | #include \"cosigner/cmp_ecdsa_signing_service.h\"\n    6 | #include \"cosigner/timing_map.h\"",
           "content_sha256": "f4205c3420ea3979b75a127cf72d4b949b9147c13c1b4738337dc9cc41d3a0d7",
           "source_sha256": "88a9477e41b6be37e08d23543670a2617bfe0aac058e160f635c5c1efe8dab14",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.799028+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.730255+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/cmp_ecdsa_online_signing_service.h#L5"
         },
         {
@@ -2386,8 +2434,8 @@
           "content": "   33 | // this class implements MPC CMP for online signing based on https://eprint.iacr.org/2020/492 paper\n   34 | class COSIGNER_EXPORT cmp_ecdsa_online_signing_service final : public cmp_ecdsa_signing_service\n   35 | {",
           "content_sha256": "dee2ab8850981985bfdf4c16f5f5d12b130a8c509e89f261631c561cda4fc7a8",
           "source_sha256": "88a9477e41b6be37e08d23543670a2617bfe0aac058e160f635c5c1efe8dab14",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.799033+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.730258+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/cmp_ecdsa_online_signing_service.h#L34"
         },
         {
@@ -2397,8 +2445,8 @@
           "content": "   47 | \n   48 |     cmp_ecdsa_online_signing_service(platform_service& service, const cmp_key_persistency& key_persistency, signing_persistency& persistency);\n   49 | ",
           "content_sha256": "5ca1c386ac827ef9aab7b179add7e26d2de76ee53eefe31d4f119f834f90b7c6",
           "source_sha256": "88a9477e41b6be37e08d23543670a2617bfe0aac058e160f635c5c1efe8dab14",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.799037+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.730261+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/cmp_ecdsa_online_signing_service.h#L48"
         },
         {
@@ -2408,8 +2456,8 @@
           "content": "   89 | // this class holds the common functionality for cmp_ecdsa_online_signing_service and cmp_ecdsa_offline_signing_service\n   90 | class COSIGNER_EXPORT cmp_ecdsa_signing_service\n   91 | {",
           "content_sha256": "bfd7c0125f4d8f0be9349304cdef8653469765c8de87ffb6a5480761a8755085",
           "source_sha256": "5f9cb66f067166d12e7f344c95b27bcb5591daac3fc218da8ef728e9eea5f2ad",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.799042+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.730264+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/cmp_ecdsa_signing_service.h#L90"
         },
         {
@@ -2419,8 +2467,8 @@
           "content": "   92 | protected:\n   93 |     cmp_ecdsa_signing_service(platform_service& service, const cmp_key_persistency& key_persistency) : _service(service), _key_persistency(key_persistency) {}\n   94 |     virtual ~cmp_ecdsa_signing_service();",
           "content_sha256": "fe23a1ba2f04d34df7f16a613d5a3fe361f4801518c6b8b5cd3919af9db30a7a",
           "source_sha256": "5f9cb66f067166d12e7f344c95b27bcb5591daac3fc218da8ef728e9eea5f2ad",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.799046+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.730267+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/cmp_ecdsa_signing_service.h#L93"
         },
         {
@@ -2430,8 +2478,8 @@
           "content": "   93 |     cmp_ecdsa_signing_service(platform_service& service, const cmp_key_persistency& key_persistency) : _service(service), _key_persistency(key_persistency) {}\n   94 |     virtual ~cmp_ecdsa_signing_service();\n   95 | ",
           "content_sha256": "25164deb5b15a258b18482a7e9c6dd78cb34bff1dabcce66eb90681fc309e243",
           "source_sha256": "5f9cb66f067166d12e7f344c95b27bcb5591daac3fc218da8ef728e9eea5f2ad",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.799050+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.730271+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/cmp_ecdsa_signing_service.h#L94"
         },
         {
@@ -2441,15 +2489,15 @@
           "content": "    1 | #include \"cosigner/cmp_ecdsa_offline_signing_service.h\"\n    2 | #include \"cosigner/cmp_signature_preprocessed_data.h\"",
           "content_sha256": "bbf5a7f92ba6fdcdb5e3fbd07ed1dd31b4d507c8895f948bb52edef57fc1360f",
           "source_sha256": "29718caacb308f10d62e5499870b165ab530eb41f3ae28e45961760d5c0c5ed2",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.799055+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.730275+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/src/common/cosigner/cmp_ecdsa_offline_signing_service.cpp#L1"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add Threshold ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add Threshold ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -2464,7 +2512,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of Threshold ECDSA to The signature scheme is fixed by the blockchain or verifier. Track chain-level post-quantum proposals and threshold post-quantum signatures (NIST IR 8214C); keep key-share refresh and crypto-agility in the custody design (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from Threshold ECDSA to a threshold version of the post-quantum signature that the blockchain or the verifier adopts; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -2474,14 +2522,14 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows The signature scheme is fixed by the blockchain or verifier. Track chain-level post-quantum proposals and threshold post-quantum signatures (NIST IR 8214C); keep key-share refresh and crypto-agility in the custody design or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds Threshold ECDSA here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "e969b7ec-cd01-4e2a-be30-940be06176e6",
-      "public_id": "QSI-2026-47829",
+      "id": "23c3cd07-7a11-437b-8090-7ab6f5d861a5",
+      "public_id": "QSI-2026-71985",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable FROST: threshold signing and MPC protocols (7 file(s))",
       "description": "70 reference(s) to FROST across 7 file(s), e.g. include/cosigner/frost_cosigner.h:17. Role, judged from paths, function names and nearby code: threshold signing and MPC protocols. Paillier, Pedersen commitments and the discrete-logarithm proofs inside threshold ECDSA and EdDSA protocols all fall to Shor's algorithm; a post-quantum threshold scheme is a protocol change, not a parameter change.",
@@ -2505,8 +2553,8 @@
       },
       "affected_asset": "source-code:FROST:threshold_mpc",
       "data_source": "include/cosigner/frost_cosigner.h",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:28:37.796637+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:15:53.727488+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -2602,8 +2650,8 @@
           "content": "   16 | \n   17 | struct frost_signing_properties\n   18 | {",
           "content_sha256": "dfb2f2409ba54ee92edb786b2df6cd4951b60ef2e88d67fbcb2d6337fd383cba",
           "source_sha256": "cdfdfc52b15629df12a50a1b341ca816e02862988ac659b8be302c190fc779a1",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.809323+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.740561+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/frost_cosigner.h#L17"
         },
         {
@@ -2613,8 +2661,8 @@
           "content": "   21 | \n   22 | class COSIGNER_EXPORT frost_cosigner\n   23 | {",
           "content_sha256": "27e7eab089c30bb8844d3c4608c16973c9849ac4f27d80f734096c24d00f8bdb",
           "source_sha256": "cdfdfc52b15629df12a50a1b341ca816e02862988ac659b8be302c190fc779a1",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.809332+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.740570+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/frost_cosigner.h#L22"
         },
         {
@@ -2624,8 +2672,8 @@
           "content": "   67 | \n   68 |     explicit frost_cosigner(platform_service& platform_service);\n   69 | ",
           "content_sha256": "10e549016afff2225eb878fb7a3ace11b8fd27bbd59f3a44d84003573df22b8a",
           "source_sha256": "cdfdfc52b15629df12a50a1b341ca816e02862988ac659b8be302c190fc779a1",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.809336+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.740575+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/frost_cosigner.h#L68"
         },
         {
@@ -2635,8 +2683,8 @@
           "content": "    2 | \n    3 | #include \"cosigner/frost_cosigner.h\"\n    4 | #include <vector>",
           "content_sha256": "7f634f4c985a8e3630c7ba6f31a04f3e30f4521a6596c92408cabf121a3468b9",
           "source_sha256": "1fff442d632f1c26700d7c6ec8f1a48b0c2eb2cf529a4b48358b12916eb93b00",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.809341+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.740578+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/frost_cosigner_client.h#L3"
         },
         {
@@ -2646,8 +2694,8 @@
           "content": "   10 | \n   11 | class COSIGNER_EXPORT frost_cosigner_client : public frost_cosigner\n   12 | {",
           "content_sha256": "36ee4725d41505f6e6e6b590bcb911cc0e4600d890419fd354b72fdc6dee76be",
           "source_sha256": "1fff442d632f1c26700d7c6ec8f1a48b0c2eb2cf529a4b48358b12916eb93b00",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.809345+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.740581+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/frost_cosigner_client.h#L11"
         },
         {
@@ -2657,8 +2705,8 @@
           "content": "   13 | public:\n   14 |     frost_cosigner_client(platform_service& platform_service, frost_key_persistency_client& key_persistency);\n   15 |     virtual ~frost_cosigner_client() = default;",
           "content_sha256": "ecba6ee6af3bbfc8f96475a6d5dc031b9648949a55f35760529189323dcb2011",
           "source_sha256": "1fff442d632f1c26700d7c6ec8f1a48b0c2eb2cf529a4b48358b12916eb93b00",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.809350+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.740584+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/frost_cosigner_client.h#L14"
         },
         {
@@ -2668,8 +2716,8 @@
           "content": "    2 | \n    3 | #include \"cosigner/frost_cosigner.h\"\n    4 | #include <set>",
           "content_sha256": "4b2fa08b15d5c1b128a7c27b0cdca54af1f28727e21745a206e0b1ee8e82dcd0",
           "source_sha256": "423f364293a16ec6fb0bb45aa1f55c02e504a41c11b32015f2afd9a7de068a9b",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.809354+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.740587+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/frost_cosigner_server.h#L3"
         },
         {
@@ -2679,8 +2727,8 @@
           "content": "   12 | \n   13 | class COSIGNER_EXPORT frost_cosigner_server : public frost_cosigner\n   14 | {",
           "content_sha256": "8fe44e7e442644bec7724a4252325bebfed2dae8007387b7d28a554598e0290b",
           "source_sha256": "423f364293a16ec6fb0bb45aa1f55c02e504a41c11b32015f2afd9a7de068a9b",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.809359+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.740591+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/frost_cosigner_server.h#L13"
         },
         {
@@ -2690,8 +2738,8 @@
           "content": "   15 | public:\n   16 |     frost_cosigner_server(platform_service& platform_service, frost_key_persistency_server& key_persistency, frost_tx_persistency& tx_persistency);\n   17 |     virtual ~frost_cosigner_server() = default;",
           "content_sha256": "4f29d89dfa98bac9f5f7dc7b07f7a50dcf452b03d37fc499a18dfd9619989abd",
           "source_sha256": "423f364293a16ec6fb0bb45aa1f55c02e504a41c11b32015f2afd9a7de068a9b",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.809363+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.740596+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/frost_cosigner_server.h#L16"
         },
         {
@@ -2701,15 +2749,15 @@
           "content": "   19 | struct bam_signing_properties;\n   20 | struct frost_signing_properties;\n   21 | ",
           "content_sha256": "695e178fa96f0da1c35a5b8e52904e0224592499365aa54436b4b740d1869c06",
           "source_sha256": "9c7e53a65dd5bc6b1f23c3b967fbb7bc6c993089b03f0d53cf73c373dd46b719",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.809367+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.740599+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/platform_service.h#L20"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add FROST usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add FROST (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -2724,7 +2772,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of FROST to As for the single-signer scheme it produces: ML-DSA or SLH-DSA where the verifier allows; threshold post-quantum signatures are still research (NIST IR 8214C) (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from FROST to a threshold version of the post-quantum signature that the verifier accepts (still research, NIST IR 8214C); the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -2734,14 +2782,14 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows As for the single-signer scheme it produces: ML-DSA or SLH-DSA where the verifier allows; threshold post-quantum signatures are still research (NIST IR 8214C) or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds FROST here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "4a96bc7d-5fe8-47c1-a7d9-573e3ed34081",
-      "public_id": "QSI-2026-47830",
+      "id": "33de37fb-9164-4bfb-8984-5e0597f94de2",
+      "public_id": "QSI-2026-71986",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable ECDSA: threshold signing and MPC protocols (1 file(s))",
       "description": "2 reference(s) to ECDSA across 1 file(s), e.g. include/cosigner/sign_algorithm.h:10. Role, judged from paths, function names and nearby code: threshold signing and MPC protocols. Paillier, Pedersen commitments and the discrete-logarithm proofs inside threshold ECDSA and EdDSA protocols all fall to Shor's algorithm; a post-quantum threshold scheme is a protocol change, not a parameter change.",
@@ -2765,8 +2813,8 @@
       },
       "affected_asset": "source-code:ECDSA:threshold_mpc",
       "data_source": "include/cosigner/sign_algorithm.h",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:28:37.806816+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:15:53.738009+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -2862,8 +2910,8 @@
           "content": "    9 |     ECDSA_STARK,\n   10 |     SCHNORR_SECP256K1, // Schnorr signature on secp256k1\n   11 |     SCHNORR_SECP256R1, // Schnorr signature on secp256r1",
           "content_sha256": "7352349ce44da6c46a0059400e65ebf3677bd6b31dd5798edabce56faa7250fd",
           "source_sha256": "99f94f61f6a92527b18600cbda1f670165e5c81277ec57e2665b4f04569b2c7f",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.818309+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.750433+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/sign_algorithm.h#L10"
         },
         {
@@ -2873,15 +2921,15 @@
           "content": "   10 |     SCHNORR_SECP256K1, // Schnorr signature on secp256k1\n   11 |     SCHNORR_SECP256R1, // Schnorr signature on secp256r1\n   12 |     SCHNORR_STARK      // Schnorr signature on stark",
           "content_sha256": "42921b9b13eaa15a54bcf54577536b5f909c8ee17a9903904f23574aab6d0a8a",
           "source_sha256": "99f94f61f6a92527b18600cbda1f670165e5c81277ec57e2665b4f04569b2c7f",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.818317+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.750440+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/cosigner/sign_algorithm.h#L11"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -2896,7 +2944,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -2906,14 +2954,14 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "4e436afb-20b4-4ae3-89ae-d5f05e43d269",
-      "public_id": "QSI-2026-47832",
+      "id": "b02bcbb0-631b-4a3f-9f0d-f62b389de05d",
+      "public_id": "QSI-2026-71988",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Ed25519: threshold signing and MPC protocols (3 file(s))",
       "description": "4 reference(s) to Ed25519 across 3 file(s), e.g. src/common/cosigner/asymmetric_eddsa_cosigner_server.cpp:401. Role, judged from paths, function names and nearby code: threshold signing and MPC protocols. Paillier, Pedersen commitments and the discrete-logarithm proofs inside threshold ECDSA and EdDSA protocols all fall to Shor's algorithm; a post-quantum threshold scheme is a protocol change, not a parameter change.",
@@ -2937,8 +2985,8 @@
       },
       "affected_asset": "source-code:Ed25519:threshold_mpc",
       "data_source": "src/common/cosigner/asymmetric_eddsa_cosigner_server.cpp",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:28:37.823469+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:15:53.755704+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -3034,8 +3082,8 @@
           "content": "  400 |             memcpy(raw_sig + 32, sig.s, 32);\n  401 |             if (ed25519_verify(ed25519, (const uint8_t*)data.sig_data[i].message.data(), data.sig_data[i].message.size(), raw_sig, derived_public_key, data.sig_data[i].flags & EDDSA_KECCAK))\n  402 |             {",
           "content_sha256": "6e04b3a3cf25de443120e16f8ddcdb7aafa7990e30bdf5de33b1dc0767d9d6f1",
           "source_sha256": "15e49277a9de05d894ab60fec551a03a165cbf819503c0ef62c9731a8e940510",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.872234+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.767060+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/src/common/cosigner/asymmetric_eddsa_cosigner_server.cpp#L401"
         },
         {
@@ -3045,8 +3093,8 @@
           "content": "  496 |         memcpy(raw_sig + 32, cur_sig.s, 32);\n  497 |         if (ed25519_verify(ed25519, (const uint8_t*)data.sig_data[index].message.data(), data.sig_data[index].message.size(), raw_sig, derived_public_key, data.sig_data[index].flags & EDDSA_KECCAK))\n  498 |         {",
           "content_sha256": "8f5dbe923034531e4f5a747ea0773d731c8847ed0736b3a926eb779f1cb67ba3",
           "source_sha256": "15e49277a9de05d894ab60fec551a03a165cbf819503c0ef62c9731a8e940510",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.872243+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.767070+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/src/common/cosigner/asymmetric_eddsa_cosigner_server.cpp#L497"
         },
         {
@@ -3056,8 +3104,8 @@
           "content": "  381 |         memcpy(raw_sig + 32, cur_sig.s, 32);\n  382 |         if (ed25519_verify(ed25519, (const uint8_t*)data.sig_data[index].message.data(), data.sig_data[index].message.size(), raw_sig, derived_public_key, data.sig_data[index].flags & EDDSA_KECCAK))\n  383 |         {",
           "content_sha256": "d641b422ac935789b7ebad5d737cd2cba4e16e40fddb2b7fc4ce726830eea908",
           "source_sha256": "e8264a8e3e84d0925f268fb503668164566314721d12e7add8fa3c9cf6956585",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.872248+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.767074+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/src/common/cosigner/eddsa_online_signing_service.cpp#L382"
         },
         {
@@ -3067,15 +3115,15 @@
           "content": "   64 |         memcpy(raw_sig + 32, cur_sig.s, 32);\n   65 |         return ed25519_verify((ed25519_algebra_ctx_t *)ctx->ctx, message, message_len, raw_sig, *derived_public_key, use_keccak);\n   66 |     }",
           "content_sha256": "2a70a07e1414d949a17e73ec9234ce658a7c844cbec200b77d7b88e9143e8f1a",
           "source_sha256": "a356cd59f4b11d71d5c389462a1cd5335f82f73e1c2ba76e89f075d880fe8a59",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.872252+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.767079+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/src/common/cosigner/frost_cosigner_server.cpp#L65"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -3090,7 +3138,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -3100,14 +3148,14 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "5948644a-a56f-4443-9c05-8eccd31a9c1a",
-      "public_id": "QSI-2026-47831",
+      "id": "6b7284c7-48e0-46cf-9911-bbf773c71cf5",
+      "public_id": "QSI-2026-71987",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Ed25519: role not determined (2 file(s))",
       "description": "2 reference(s) to Ed25519 across 2 file(s), e.g. include/crypto/ed25519_algebra/ed25519_algebra.h:71. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.",
@@ -3131,8 +3179,8 @@
       },
       "affected_asset": "source-code:Ed25519:general",
       "data_source": "include/crypto/ed25519_algebra/ed25519_algebra.h",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:28:37.815853+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:15:53.747583+00:00",
       "risk_score": 40.2,
       "risk_breakdown": {
         "mosca": {
@@ -3228,8 +3276,8 @@
           "content": "   70 | /* Verifies the signature using the message and public_key key */\n   71 | COSIGNER_EXPORT int ed25519_verify(const ed25519_algebra_ctx_t *ctx, const uint8_t *message, size_t message_len, const uint8_t signature[64], const uint8_t public_key[32], uint8_t use_keccak);\n   72 | #ifdef __cplusplus",
           "content_sha256": "5d36dd9af9202966201c370110f445cf52d9bd129264d997a21fc82ed06dfd59",
           "source_sha256": "f2e14ae6c9654a17d94401fedf48d44faf89f98bbb7fa3ade977d78e16c859f5",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.825540+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.758349+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/crypto/ed25519_algebra/ed25519_algebra.h#L71"
         },
         {
@@ -3239,15 +3287,15 @@
           "content": "  670 | \n  671 | int ed25519_verify(const ed25519_algebra_ctx_t *ctx,\n  672 |                    const uint8_t *message,",
           "content_sha256": "e6eb5ecf7d33590258b8512c167df9e0bf49c6d9289b9bbf5840dae21e0ad146",
           "source_sha256": "f772f412431b5cd19b6a98ce6ca6211c53ed71bdaac46e2f1d620e4317ff39b3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:28:37.825548+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.758358+00:00",
           "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/src/common/crypto/ed25519_algebra/ed25519_algebra.c#L671"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -3262,7 +3310,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -3272,7 +3320,146 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "323593e6-f1f0-4172-89f4-731489dd4d31",
+      "public_id": "QSI-2026-71989",
+      "rule_id": "PQ-SIZE-LIMITS",
+      "title": "Signature and key sizes fixed without naming the algorithm: 2 place(s)",
+      "description": "2 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is include/blockchain/mpc/hd_derive.h:15.",
+      "impact": "An ML-DSA-65 signature is 3,309 bytes and its public key 1,952 (FIPS 204); an SLH-DSA-128s signature is 7,856 bytes (FIPS 205). Each of these places refuses them, so the library underneath can be ready while the product is not. Contracts, databases and interfaces take longest: a deployed contract cannot learn a new length, and other systems depend on the others. This is work for the migration plan, not a weakness today.",
+      "recommendation": "In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme.",
+      "retest": "Re-scan the source and review the call sites listed in the evidence.",
+      "limitations": "A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project.",
+      "method": "A classical size next to the name of a signature or public key, in a comparison, a fixed array, a constant, a column, a schema or a (v, r, s) parameter list; a size that names its algorithm, hashes, HMAC and webhook signatures, tests, generated and third-party code are left out.",
+      "repro": "Open include/blockchain/mpc/hd_derive.h:15 and inspect the quoted lines; the evidence lists further files.",
+      "category": "source_code",
+      "classification": "improvement",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": null,
+      "affected_asset": "source code",
+      "data_source": "include/blockchain/mpc/hd_derive.h",
+      "analyzer": "size_limits 1.57.0",
+      "detected_at": "2026-12-24T20:15:53.764448+00:00",
+      "risk_score": 30.4,
+      "risk_breakdown": {
+        "score": 30.4,
+        "factors": {
+          "ease": 0.6,
+          "asset": 0.6,
+          "impact": 0.54,
+          "urgency": 1.0,
+          "exposure": 0.6,
+          "severity": 0.05,
+          "exploitability": 0.05
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 38.05,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 10.8,
+          "urgency": 10.0,
+          "exposure": 9.0,
+          "severity": 1.25,
+          "exploitability": 1.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "FIPS204",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final",
+          "title": "FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+          "status": "final (August 2024)",
+          "publisher": "NIST"
+        },
+        {
+          "key": "FIPS205",
+          "url": "https://csrc.nist.gov/pubs/fips/205/final",
+          "title": "FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+          "status": "final (August 2024)",
+          "publisher": "NIST"
+        },
+        {
+          "key": "CIRCLE-PQ-TARGETS-2026",
+          "url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+          "title": "Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers",
+          "status": "published 2026-12-14; asks the ecosystem to aim for the same date",
+          "publisher": "Circle"
+        },
+        {
+          "key": "ERC-1271",
+          "url": "https://eips.ethereum.org/EIPS/eip-1271",
+          "title": "ERC-1271 — Standard Signature Validation Method for Contracts",
+          "status": "Final",
+          "publisher": "Ethereum Improvement Proposals"
+        },
+        {
+          "key": "ERC-7913",
+          "url": "https://eips.ethereum.org/EIPS/eip-7913",
+          "title": "ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key)",
+          "status": "Final",
+          "publisher": "Ethereum Improvement Proposals"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "file_excerpt",
+          "source": "include/blockchain/mpc/hd_derive.h",
+          "location": "line 15",
+          "content": "   15 | const unsigned int COMPRESSED_PUBLIC_KEY_SIZE  = 33;",
+          "content_sha256": "20c7e6440b321bf979de9dfa7a42ccca950a28407c655f7b1c96c7ba7f212b2c",
+          "source_sha256": "0784ee83beae49d092d35b9db7d53473fefc540c8be442909872c430e86caf78",
+          "collector": "size_limits 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.813658+00:00",
+          "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/blockchain/mpc/hd_derive.h#L15"
+        },
+        {
+          "kind": "file_excerpt",
+          "source": "include/blockchain/mpc/hd_derive.h",
+          "location": "line 16",
+          "content": "   16 | const unsigned int UNCOMPRESSED_PUBLIC_KEY_SIZE = 65;",
+          "content_sha256": "a2036b9322bcf2eb244c0a34a6e4116f6cb71161def93c1da17081eac424c93e",
+          "source_sha256": "0784ee83beae49d092d35b9db7d53473fefc540c8be442909872c430e86caf78",
+          "collector": "size_limits 1.57.0",
+          "collected_at": "2026-12-24T20:15:53.813708+00:00",
+          "url": "https://github.com/fireblocks/mpc-lib/blob/00ae08b7f1bdbb887aedece384aca2f942aae432/include/blockchain/mpc/hd_derive.h#L16"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme.",
+          "rationale": "An ML-DSA-65 signature is 3,309 bytes and its public key 1,952 (FIPS 204); an SLH-DSA-128s signature is 7,856 bytes (FIPS 205). Each of these places refuses them, so the library underneath can be ready while the product is not. Contracts, databases and interfaces take longest: a deployed contract cannot learn a new length, and other systems depend on the others. This is work for the migration plan, not a weakness today.",
+          "expected_outcome": "Re-scan the source and review the call sites listed in the evidence.",
+          "priority": "P4",
+          "horizon_days": 90,
+          "complexity": "medium",
+          "dependencies": "",
+          "side_effects": "",
+          "pre_tests": "Open include/blockchain/mpc/hd_derive.h:15 and inspect the quoted lines; the evidence lists further files.",
+          "post_tests": "Re-scan the source and review the call sites listed in the evidence.",
+          "closure_criteria": "Re-scan the source and review the call sites listed in the evidence.",
           "status": "todo"
         }
       ]
@@ -3299,13 +3486,13 @@
     },
     "assumptions": "Planning assumptions: x for key establishment, x for signatures, y are the defaults of the risk profile “Crypto exchange, custodian or wallet”, not the client's figures; with the client's actual lifetimes the verdict can change.",
     "pq_findings": [
-      "QSI-2026-47826",
-      "QSI-2026-47827",
-      "QSI-2026-47828",
-      "QSI-2026-47829",
-      "QSI-2026-47830",
-      "QSI-2026-47832",
-      "QSI-2026-47831"
+      "QSI-2026-71982",
+      "QSI-2026-71983",
+      "QSI-2026-71984",
+      "QSI-2026-71985",
+      "QSI-2026-71986",
+      "QSI-2026-71988",
+      "QSI-2026-71987"
     ],
     "roles": [
       {
@@ -3341,12 +3528,12 @@
           }
         ],
         "findings": [
-          "QSI-2026-47826",
-          "QSI-2026-47827",
-          "QSI-2026-47828",
-          "QSI-2026-47829",
-          "QSI-2026-47830",
-          "QSI-2026-47832"
+          "QSI-2026-71982",
+          "QSI-2026-71983",
+          "QSI-2026-71984",
+          "QSI-2026-71985",
+          "QSI-2026-71986",
+          "QSI-2026-71988"
         ],
         "files": 57
       },
@@ -3363,7 +3550,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-47831"
+          "QSI-2026-71987"
         ],
         "files": 2
       }
@@ -3478,7 +3665,7 @@
           },
           {
             "algorithm": "SHA-2",
-            "rows": 1
+            "rows": 3
           }
         ],
         "audit": "Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance.",
@@ -3501,7 +3688,7 @@
         "affected": [
           {
             "algorithm": "SHA-2",
-            "rows": 1
+            "rows": 3
           }
         ],
         "audit": "256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required.",
@@ -3514,6 +3701,307 @@
         ]
       }
     ],
+    "cnsa2": {
+      "verdict": "Not CNSA 2.0 yet. Inventory rows: outside the suite — 65; parameter set to check — 17.",
+      "counts": {
+        "cnsa2": 2,
+        "conditional": 0,
+        "cnsa1": 0,
+        "outside": 65,
+        "parameter": 17
+      },
+      "groups": [
+        {
+          "key": "cnsa2",
+          "label": "In CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "SHA-2",
+              "parameter": "SHA-512",
+              "registry_id": "sha-2",
+              "rows": 2,
+              "expects": "in the suite",
+              "nsa": "CNSA 2.0 hash functions: SHA-384 or SHA-512 at all classification levels (SHA-384 preferred in NSA's certificate profile). SHA-224, SHA-256, SHA-512/224 and SHA-512/256 are not part of the suite."
+            }
+          ]
+        },
+        {
+          "key": "outside",
+          "label": "Not in CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "Paillier",
+              "parameter": "",
+              "registry_id": "paillier",
+              "rows": 30,
+              "expects": "ML-KEM-1024",
+              "nsa": ""
+            },
+            {
+              "algorithm": "FROST",
+              "parameter": "",
+              "registry_id": "frost",
+              "rows": 14,
+              "expects": "ML-DSA-87 (LMS or XMSS for software and firmware signing)",
+              "nsa": "Threshold signatures have 'no generally approved solutions' for National Security Systems, whose owners consult NSA before using cryptography CNSA does not specify (FAQ v2.2). The scheme also rests on an elliptic-curve discrete logarithm."
+            },
+            {
+              "algorithm": "Ed25519",
+              "parameter": "Ed25519",
+              "registry_id": "ed25519",
+              "rows": 11,
+              "expects": "ML-DSA-87 (LMS or XMSS for software and firmware signing)",
+              "nsa": "EdDSA: NSA's advisory of 02.12.2026 names it among the algorithms to flag in the inventory; not part of CNSA 1.0 or CNSA 2.0."
+            },
+            {
+              "algorithm": "Threshold ECDSA",
+              "parameter": "",
+              "registry_id": "threshold-ecdsa",
+              "rows": 7,
+              "expects": "ML-DSA-87 (LMS or XMSS for software and firmware signing)",
+              "nsa": "Threshold signatures have 'no generally approved solutions' for National Security Systems, whose owners consult NSA before using cryptography CNSA does not specify (FAQ v2.2). The scheme also rests on an elliptic-curve discrete logarithm."
+            },
+            {
+              "algorithm": "ECDSA",
+              "parameter": "P-256",
+              "registry_id": "ecdsa",
+              "rows": 1,
+              "expects": "ML-DSA-87 (LMS or XMSS for software and firmware signing)",
+              "nsa": "NSA's advisory of 02.12.2026 names elliptic curves other than P-384 or P-521 for ECDSA among the algorithms to flag in the inventory; not part of CNSA 1.0 or CNSA 2.0."
+            },
+            {
+              "algorithm": "ECDSA",
+              "parameter": "secp256k1",
+              "registry_id": "ecdsa",
+              "rows": 1,
+              "expects": "ML-DSA-87 (LMS or XMSS for software and firmware signing)",
+              "nsa": "NSA's advisory of 02.12.2026 names elliptic curves other than P-384 or P-521 for ECDSA among the algorithms to flag in the inventory; not part of CNSA 1.0 or CNSA 2.0."
+            },
+            {
+              "algorithm": "X25519",
+              "parameter": "X25519",
+              "registry_id": "x25519",
+              "rows": 1,
+              "expects": "ML-KEM-1024",
+              "nsa": "ECDH on a curve other than P-384 or P-521: NSA's advisory of 02.12.2026 names these among the algorithms to flag in the inventory; not part of CNSA 1.0 or CNSA 2.0. In TLS the advisory's interim step is a hybrid per RFC 10024."
+            }
+          ]
+        },
+        {
+          "key": "parameter",
+          "label": "Depends on the parameter set",
+          "items": [
+            {
+              "algorithm": "ECDSA",
+              "parameter": "",
+              "registry_id": "ecdsa",
+              "rows": 13,
+              "expects": "P-384: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing)",
+              "nsa": "CNSA 1.0 only, and over P-384 only. CNSA 2.0 replaces it with ML-DSA-87."
+            },
+            {
+              "algorithm": "Finite-field Diffie-Hellman",
+              "parameter": "",
+              "registry_id": "ffdh",
+              "rows": 2,
+              "expects": "ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192, dh-group-exchange: CNSA 1.0 only; CNSA 2.0: ML-KEM-1024",
+              "nsa": "CNSA 1.0 only: Diffie-Hellman with a modulus of 3072 bits or more. CNSA 2.0 replaces it with ML-KEM-1024."
+            },
+            {
+              "algorithm": "HMAC",
+              "parameter": "",
+              "registry_id": "hmac",
+              "rows": 1,
+              "expects": "HMAC over SHA-384 or SHA-512",
+              "nsa": "CNSA 2.0 lists hash functions, not MACs; NSA's own profiles build HMAC and HKDF only on SHA-384 or SHA-512 (HKDF-SHA384 in TLS 1.3)."
+            },
+            {
+              "algorithm": "SHA-2",
+              "parameter": "",
+              "registry_id": "sha-2",
+              "rows": 1,
+              "expects": "in CNSA 2.0: SHA-384, SHA-512",
+              "nsa": "CNSA 2.0 hash functions: SHA-384 or SHA-512 at all classification levels (SHA-384 preferred in NSA's certificate profile). SHA-224, SHA-256, SHA-512/224 and SHA-512/256 are not part of the suite."
+            }
+          ]
+        }
+      ],
+      "apart": "Not judged: 9 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 0 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry.",
+      "not_assessed": 9,
+      "libraries": 0,
+      "unresolved": 0,
+      "advisory": {
+        "title": "Named in NSA's advisory of 2 December 2026",
+        "rows": 14,
+        "lead": "The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 14.",
+        "items": [
+          {
+            "category": "ecc",
+            "label": "ECDH or ECDSA on a curve other than P-384 or P-521",
+            "algorithm": "ECDSA",
+            "parameter": "P-256",
+            "rows": 1
+          },
+          {
+            "category": "ecc",
+            "label": "ECDH or ECDSA on a curve other than P-384 or P-521",
+            "algorithm": "ECDSA",
+            "parameter": "secp256k1",
+            "rows": 1
+          },
+          {
+            "category": "ecc",
+            "label": "ECDH or ECDSA on a curve other than P-384 or P-521",
+            "algorithm": "X25519",
+            "parameter": "X25519",
+            "rows": 1
+          },
+          {
+            "category": "eddsa",
+            "label": "EdDSA",
+            "algorithm": "Ed25519",
+            "parameter": "Ed25519",
+            "rows": 11
+          }
+        ],
+        "note": "NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm.",
+        "sources": [
+          "NSA-CSA-PQC-2026",
+          "VALSORDA-NSA-2026"
+        ]
+      },
+      "note": "CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'.",
+      "timeline": [
+        {
+          "when": "2025",
+          "what": "Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "2026",
+          "what": "Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "13 Oct 2026",
+          "what": "CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2 Dec 2026",
+          "what": "Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim.",
+          "sources": [
+            "NSA-CSA-PQC-2026"
+          ]
+        },
+        {
+          "when": "1 Jan 2027",
+          "what": "New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ",
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2027",
+          "what": "Operating systems: support and prefer CNSA 2.0 (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "late 2027",
+          "what": "NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "1 Jan 2028",
+          "what": "NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function.",
+          "sources": [
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2030",
+          "what": "Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "31 Dec 2030",
+          "what": "NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "31 Dec 2031",
+          "what": "CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2033",
+          "what": "2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2035",
+          "what": "All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        }
+      ],
+      "sources": [
+        "CNSA2",
+        "CNSA2-FAQ",
+        "CNSSP15",
+        "NSA-CNSA2-TLS",
+        "NSA-CNSA2-SSH",
+        "NSA-CNSA2-PKIX",
+        "NIAP-PL33",
+        "NSA-CSA-PQC-2026",
+        "NSA-PR-PQC-2026",
+        "VALSORDA-NSA-2026"
+      ]
+    },
+    "itsp40062": {
+      "title": "Cyber Centre ITSP.40.062: network protocol settings",
+      "verdict": "No TLS, SSH or IPsec setting was read from the inputs, so ITSP.40.062 was not applied.",
+      "counts": {
+        "recommended": 0,
+        "sufficient": 0,
+        "phase_out": 0,
+        "not_listed": 0,
+        "do_not_use": 0,
+        "deferred": 0
+      },
+      "total": 0,
+      "protocols": [],
+      "note": "ITSP.40.062 is the Cyber Centre's guidance for configuring TLS, IPsec and SSH for UNCLASSIFIED, PROTECTED A and PROTECTED B information; its lists name the settings that comply with ITSP.40.111. Section 9 defers post-quantum configuration until the protocol standards are final, so post-quantum and hybrid settings are marked \"deferred\", not \"not listed\". For TLS 1.3 that standard now exists: RFC 10024 (August 2026) defines X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. Cipher strings built from OpenSSL keywords (HIGH, ECDHE+AESGCM) expand differently by OpenSSL version and are not graded; the coverage notes name them.",
+      "sources": [
+        "CCCS-ITSP-40-062",
+        "RFC10024"
+      ]
+    },
     "crqc_basis": {
       "likelihood": [
         {
@@ -3553,7 +4041,7 @@
     "90": [
       {
         "kind": "mitigation",
-        "action": "Add Paillier usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add Paillier (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3565,13 +4053,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-47826",
+        "finding": "QSI-2026-71982",
         "finding_title": "Quantum-vulnerable Paillier: threshold signing and MPC protocols (30 file(s))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Add Pedersen commitment usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add Pedersen commitment (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3583,13 +4071,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-47827",
+        "finding": "QSI-2026-71983",
         "finding_title": "Quantum-vulnerable Pedersen commitment: threshold signing and MPC protocols (9 file(s))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Add Threshold ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add Threshold ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3601,13 +4089,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-47828",
+        "finding": "QSI-2026-71984",
         "finding_title": "Quantum-vulnerable Threshold ECDSA: threshold signing and MPC protocols (7 file(s))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Add FROST usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add FROST (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3619,13 +4107,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-47829",
+        "finding": "QSI-2026-71985",
         "finding_title": "Quantum-vulnerable FROST: threshold signing and MPC protocols (7 file(s))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3637,13 +4125,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-47830",
+        "finding": "QSI-2026-71986",
         "finding_title": "Quantum-vulnerable ECDSA: threshold signing and MPC protocols (1 file(s))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3655,13 +4143,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-47832",
+        "finding": "QSI-2026-71988",
         "finding_title": "Quantum-vulnerable Ed25519: threshold signing and MPC protocols (3 file(s))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3673,13 +4161,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-47831",
+        "finding": "QSI-2026-71987",
         "finding_title": "Quantum-vulnerable Ed25519: role not determined (2 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of Paillier to No standardized post-quantum replacement. Plan threshold schemes over post-quantum signatures as they mature (NIST threshold call, IR 8214C), or protocols that avoid Paillier (oblivious-transfer based) (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from Paillier to a threshold protocol without Paillier (for example on oblivious transfer) now, and a post-quantum threshold signature once one is standardized; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3689,15 +4177,15 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows No standardized post-quantum replacement. Plan threshold schemes over post-quantum signatures as they mature (NIST threshold call, IR 8214C), or protocols that avoid Paillier (oblivious-transfer based) or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds Paillier here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-47826",
+        "finding": "QSI-2026-71982",
         "finding_title": "Quantum-vulnerable Paillier: threshold signing and MPC protocols (30 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of Pedersen commitment to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from Pedersen commitment to a proof system that rests on hashes, once the protocol supports one; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3707,15 +4195,15 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows  or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds Pedersen commitment here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-47827",
+        "finding": "QSI-2026-71983",
         "finding_title": "Quantum-vulnerable Pedersen commitment: threshold signing and MPC protocols (9 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of Threshold ECDSA to The signature scheme is fixed by the blockchain or verifier. Track chain-level post-quantum proposals and threshold post-quantum signatures (NIST IR 8214C); keep key-share refresh and crypto-agility in the custody design (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from Threshold ECDSA to a threshold version of the post-quantum signature that the blockchain or the verifier adopts; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3725,15 +4213,15 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows The signature scheme is fixed by the blockchain or verifier. Track chain-level post-quantum proposals and threshold post-quantum signatures (NIST IR 8214C); keep key-share refresh and crypto-agility in the custody design or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds Threshold ECDSA here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-47828",
+        "finding": "QSI-2026-71984",
         "finding_title": "Quantum-vulnerable Threshold ECDSA: threshold signing and MPC protocols (7 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of FROST to As for the single-signer scheme it produces: ML-DSA or SLH-DSA where the verifier allows; threshold post-quantum signatures are still research (NIST IR 8214C) (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from FROST to a threshold version of the post-quantum signature that the verifier accepts (still research, NIST IR 8214C); the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3743,15 +4231,15 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows As for the single-signer scheme it produces: ML-DSA or SLH-DSA where the verifier allows; threshold post-quantum signatures are still research (NIST IR 8214C) or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds FROST here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-47829",
+        "finding": "QSI-2026-71985",
         "finding_title": "Quantum-vulnerable FROST: threshold signing and MPC protocols (7 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3761,15 +4249,15 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-47830",
+        "finding": "QSI-2026-71986",
         "finding_title": "Quantum-vulnerable ECDSA: threshold signing and MPC protocols (1 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3779,15 +4267,15 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-47832",
+        "finding": "QSI-2026-71988",
         "finding_title": "Quantum-vulnerable Ed25519: threshold signing and MPC protocols (3 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3797,45 +4285,75 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-47831",
+        "finding": "QSI-2026-71987",
         "finding_title": "Quantum-vulnerable Ed25519: role not determined (2 file(s))",
         "severity": "medium"
+      },
+      {
+        "kind": "root_cause",
+        "action": "In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme.",
+        "rationale": "An ML-DSA-65 signature is 3,309 bytes and its public key 1,952 (FIPS 204); an SLH-DSA-128s signature is 7,856 bytes (FIPS 205). Each of these places refuses them, so the library underneath can be ready while the product is not. Contracts, databases and interfaces take longest: a deployed contract cannot learn a new length, and other systems depend on the others. This is work for the migration plan, not a weakness today.",
+        "expected_outcome": "Re-scan the source and review the call sites listed in the evidence.",
+        "priority": "P4",
+        "horizon_days": 90,
+        "complexity": "medium",
+        "dependencies": "",
+        "side_effects": "",
+        "pre_tests": "Open include/blockchain/mpc/hd_derive.h:15 and inspect the quoted lines; the evidence lists further files.",
+        "post_tests": "Re-scan the source and review the call sites listed in the evidence.",
+        "closure_criteria": "Re-scan the source and review the call sites listed in the evidence.",
+        "status": "todo",
+        "finding": "QSI-2026-71989",
+        "finding_title": "Signature and key sizes fixed without naming the algorithm: 2 place(s)",
+        "severity": "info"
       }
     ]
   },
   "tools": [
     {
       "name": "blockchain",
-      "version": "1.0.0"
+      "version": "1.0.1"
+    },
+    {
+      "name": "bn254",
+      "version": "1.0.2"
     },
     {
       "name": "certificates",
-      "version": "1.2.0"
-    },
-    {
-      "name": "chain_map",
-      "version": "1.0.0"
-    },
-    {
-      "name": "configs",
-      "version": "1.1.0"
-    },
-    {
-      "name": "crediting",
       "version": "1.4.0"
     },
     {
+      "name": "chain_map",
+      "version": "1.2.5"
+    },
+    {
+      "name": "configs",
+      "version": "1.3.0"
+    },
+    {
+      "name": "crediting",
+      "version": "1.5.2"
+    },
+    {
       "name": "dependencies",
-      "version": "1.6.0"
+      "version": "1.7.0"
+    },
+    {
+      "name": "ebics",
+      "version": "1.1.0"
     },
     {
       "name": "hndl",
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "inventory_document",
+      "version": "1.2.1"
+    },
+    {
+      "name": "jvm_crypto",
       "version": "1.1.0"
     },
     {
@@ -3847,36 +4365,60 @@
       "version": "1.0.0"
     },
     {
-      "name": "solidity",
-      "version": "1.8.1"
-    },
-    {
-      "name": "source_code",
-      "version": "1.11.0"
-    },
-    {
-      "name": "tls_code",
+      "name": "pq_diversity",
       "version": "1.1.0"
     },
     {
-      "name": "tls_live",
+      "name": "reserve_keys",
       "version": "1.0.0"
+    },
+    {
+      "name": "size_limits",
+      "version": "1.1.0"
+    },
+    {
+      "name": "solidity",
+      "version": "1.12.3"
+    },
+    {
+      "name": "source_code",
+      "version": "1.27.0"
+    },
+    {
+      "name": "tls_code",
+      "version": "1.2.0"
+    },
+    {
+      "name": "tls_live",
+      "version": "1.1.0"
+    },
+    {
+      "name": "token_control",
+      "version": "1.1.0"
     },
     {
       "name": "ton_contracts",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "name": "validator_keys",
-      "version": "1.2.0"
+      "version": "1.5.0"
     },
     {
       "name": "wallet_login",
       "version": "1.0.0"
     },
     {
+      "name": "withdrawal_contracts",
+      "version": "1.0.0"
+    },
+    {
+      "name": "zk_params",
+      "version": "1.0.0"
+    },
+    {
       "name": "qsi-engine",
-      "version": "1.20.0"
+      "version": "1.57.0"
     },
     {
       "name": "OSV.dev API",
@@ -3884,6 +4426,20 @@
     }
   ],
   "references": [
+    {
+      "key": "NSA-CNSA2-SSH",
+      "title": "A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication."
+    },
+    {
+      "key": "NSA-CNSA2-TLS",
+      "title": "A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+      "status": "Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant."
+    },
     {
       "key": "CNS2017",
       "title": "A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847)",
@@ -3920,6 +4476,20 @@
       "status": "peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space"
     },
     {
+      "key": "CNSSP15",
+      "title": "CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025)",
+      "publisher": "Committee on National Security Systems",
+      "url": "https://www.cnss.gov/CNSS/issuances/Policies.cfm",
+      "status": "national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI."
+    },
+    {
+      "key": "CIRCLE-PQ-TARGETS-2026",
+      "url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+      "title": "Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers",
+      "status": "published 2026-12-14; asks the ecosystem to aim for the same date",
+      "publisher": "Circle"
+    },
+    {
       "key": "CVSS31",
       "title": "Common Vulnerability Scoring System v3.1: Specification Document",
       "publisher": "FIRST",
@@ -3939,6 +4509,27 @@
       "publisher": "arXiv",
       "url": "https://arxiv.org/abs/2306.08585",
       "status": "preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions"
+    },
+    {
+      "key": "ERC-1271",
+      "url": "https://eips.ethereum.org/EIPS/eip-1271",
+      "title": "ERC-1271 — Standard Signature Validation Method for Contracts",
+      "status": "Final",
+      "publisher": "Ethereum Improvement Proposals"
+    },
+    {
+      "key": "ERC-7913",
+      "url": "https://eips.ethereum.org/EIPS/eip-7913",
+      "title": "ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key)",
+      "status": "Final",
+      "publisher": "Ethereum Improvement Proposals"
+    },
+    {
+      "key": "VALSORDA-NSA-2026",
+      "title": "F. Valsorda — What to Make of the NSA Advisory",
+      "publisher": "words.filippo.io",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "status": "expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms"
     },
     {
       "key": "FIPS203",
@@ -4004,6 +4595,13 @@
       "status": "preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes"
     },
     {
+      "key": "NSA-CNSA2-PKIX",
+      "title": "M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted."
+    },
+    {
       "key": "MOSCA2018",
       "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
       "publisher": "IEEE",
@@ -4018,6 +4616,13 @@
       "status": "peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates"
     },
     {
+      "key": "NIAP-PL33",
+      "title": "NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations",
+      "publisher": "National Information Assurance Partnership (NIAP)",
+      "url": "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf",
+      "status": "as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01)"
+    },
+    {
       "key": "NISTIR8547",
       "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
       "publisher": "NIST",
@@ -4030,6 +4635,34 @@
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)",
       "status": "security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96"
+    },
+    {
+      "key": "CNSA2",
+      "title": "NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+      "status": "cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.'"
+    },
+    {
+      "key": "NSA-CSA-PQC-2026",
+      "title": "NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "status": "cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused)."
+    },
+    {
+      "key": "NSA-PR-PQC-2026",
+      "title": "NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "NSA",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "status": "press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement"
+    },
+    {
+      "key": "CNSA2-FAQ",
+      "title": "NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+      "status": "October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'."
     },
     {
       "key": "SHOR1997",
@@ -4062,6 +4695,32 @@
       "usage": "source code (1 reference(s))",
       "library": "",
       "location": "src/common/blockchain/mpc/hd_derive.cpp:37",
+      "quantum_status": "grover_margin",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 1,
+      "origin": "own"
+    },
+    {
+      "algorithm": "SHA-2",
+      "family": "hash",
+      "parameter": "SHA-512",
+      "usage": "source code (1 reference(s))",
+      "library": "",
+      "location": "src/common/crypto/drng/drng.c:31",
+      "quantum_status": "grover_margin",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 1,
+      "origin": "own"
+    },
+    {
+      "algorithm": "SHA-2",
+      "family": "hash",
+      "parameter": "SHA-512",
+      "usage": "source code (1 reference(s))",
+      "library": "",
+      "location": "src/common/crypto/ed25519_algebra/curve25519.c:5550",
       "quantum_status": "grover_margin",
       "classical_status": "ok",
       "confidence": "medium",
@@ -5250,6 +5909,19 @@
       "rows": 1,
       "examples": [
         "src/common/blockchain/mpc/hd_derive.cpp:37"
+      ]
+    },
+    {
+      "algorithm": "SHA-2",
+      "parameter": "SHA-512",
+      "library": "",
+      "quantum_status": "grover_margin",
+      "classical_status": "ok",
+      "count": 2,
+      "rows": 2,
+      "examples": [
+        "src/common/crypto/drng/drng.c:31",
+        "src/common/crypto/ed25519_algebra/curve25519.c:5550"
       ]
     },
     {

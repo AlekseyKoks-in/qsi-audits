@@ -8,13 +8,13 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
               "shortDescription": {
-                "text": "Quantum-vulnerable ECDSA: transaction and message signing (5 file(s))"
+                "text": "Quantum-vulnerable Ed25519: transaction and message signing (2 file(s))"
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -28,12 +28,62 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "27 reference(s) to ECDSA across 5 file(s), e.g. xrpl/core/keypairs/secp256k1.py:1. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "5 reference(s) to Ed25519 across 2 file(s), e.g. xrpl/asyncio/wallet/wallet_generation.py:76. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "help": {
-                "text": "27 reference(s) to ECDSA across 5 file(s), e.g. xrpl/core/keypairs/secp256k1.py:1. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "5 reference(s) to Ed25519 across 2 file(s), e.g. xrpl/asyncio/wallet/wallet_generation.py:76. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 11 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "11 place(s) in 7 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is xrpl/core/addresscodec/codec.py:27. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "11 place(s) in 7 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is xrpl/core/addresscodec/codec.py:27. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
+            },
+            {
+              "id": "DEP-ADVISORY-DEV",
+              "name": "DepAdvisoryDev",
+              "shortDescription": {
+                "text": "2 advisories in 1 development or build-only PyPI package(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "dependencies",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "OSV.dev lists 2 advisories (0 rated high or critical) for 1 PyPI package(s) that only development or build tooling pulls in (poetry.lock): e.g. docutils@0.21.2 [dev]: GHSA-c3cf-rq9c-2hg9, GHSA-v94f-35v7-v735. The manifests mark them as such (devDependencies, \"dev\": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or that produce release artefacts. Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality, never smaller."
+              },
+              "help": {
+                "text": "OSV.dev lists 2 advisories (0 rated high or critical) for 1 PyPI package(s) that only development or build tooling pulls in (poetry.lock): e.g. docutils@0.21.2 [dev]: GHSA-c3cf-rq9c-2hg9, GHSA-v94f-35v7-v735. The manifests mark them as such (devDependencies, \"dev\": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or that produce release artefacts. Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality, never smaller."
+              },
+              "helpUri": "https://osv.dev/"
             },
             {
               "id": "DEP-NO-PQC-LIBRARY",
@@ -69,13 +119,31 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable ECDSA: transaction and message signing (5 file(s))"
+            "text": "Quantum-vulnerable Ed25519: transaction and message signing (2 file(s))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71959",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable ECDSA: transaction and message signing (6 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-50303",
+            "qsiId": "QSI-2026-71962",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -93,7 +161,7 @@
             "qsiFindingKey/v1": "4401bcd6c35be444dde0ac6ac85e5fc3"
           },
           "properties": {
-            "qsiId": "QSI-2026-50305",
+            "qsiId": "QSI-2026-71964",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -105,13 +173,31 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable ECDSA: role not determined (7 file(s))"
+            "text": "Quantum-vulnerable ECDSA: role not determined (8 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-50302",
+            "qsiId": "QSI-2026-71960",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable Ed25519: role not determined (2 file(s))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71961",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -123,13 +209,13 @@
           "ruleIndex": 0,
           "level": "note",
           "message": {
-            "text": "Quantum-vulnerable EC-ElGamal: key wrapping and data encryption at rest (5 file(s))"
+            "text": "Quantum-vulnerable EC-ElGamal: key wrapping and data encryption (8 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "efdc4d587b2d71d3dce86b3cee0780ad"
           },
           "properties": {
-            "qsiId": "QSI-2026-50304",
+            "qsiId": "QSI-2026-71963",
             "severity": "low",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -141,31 +227,13 @@
           "ruleIndex": 0,
           "level": "note",
           "message": {
-            "text": "Quantum-vulnerable ElGamal: key wrapping and data encryption at rest (3 file(s))"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "0904b31236bfd574348786617dde92ca"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-50307",
-            "severity": "low",
-            "confidence": "medium",
-            "classification": "pq_long_term_risk",
-            "security-severity": "3.0"
-          }
-        },
-        {
-          "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
-          "level": "note",
-          "message": {
-            "text": "Quantum-vulnerable EC-ElGamal: role not determined (3 file(s))"
+            "text": "Quantum-vulnerable EC-ElGamal: role not determined (5 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "fa34198662ed4654d505a0eac8a789b5"
           },
           "properties": {
-            "qsiId": "QSI-2026-50306",
+            "qsiId": "QSI-2026-71965",
             "severity": "low",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -173,26 +241,53 @@
           }
         },
         {
-          "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 1,
           "level": "note",
           "message": {
-            "text": "Quantum-vulnerable ElGamal: role not determined (2 file(s))"
+            "text": "Signature and key sizes fixed without naming the algorithm: 11 place(s)"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "0bd5c25f34e48d0bbfdf54b444dd5c8a"
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
           },
           "properties": {
-            "qsiId": "QSI-2026-50308",
-            "severity": "low",
+            "qsiId": "QSI-2026-71966",
+            "severity": "info",
             "confidence": "medium",
-            "classification": "pq_long_term_risk",
-            "security-severity": "3.0"
+            "classification": "improvement",
+            "security-severity": "1.0"
           }
+        },
+        {
+          "ruleId": "DEP-ADVISORY-DEV",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "2 advisories in 1 development or build-only PyPI package(s) (dependencies: PyPI:non-runtime)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "090734ef78b1f0fda46107c2c0bb9ca1"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71968",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "poetry.lock"
+                }
+              }
+            }
+          ]
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 1,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "No post-quantum capable cryptographic library detected"
@@ -201,7 +296,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-50309",
+            "qsiId": "QSI-2026-71967",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -210,13 +305,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/xrpl-py @ d15d5a0f42b2/11d1cfe9-e969-43d0-9424-0f2f216cec78"
+        "id": "qsi/xrpl-py @ d15d5a0f42b2/c1775781-e38b-4df8-8107-397bef9ca795"
       },
       "properties": {
-        "qsiContentSha256": "c91e464cf94d2366ee05acf3e9e4a5a217f414f5df12257dc888ce322792a095",
+        "qsiContentSha256": "07181967880d41273c909cf23979aef4a070017ee79d3af6698719b170e419a5",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "web3",
-        "qsiGeneratedAt": "2026-11-24T12:25:35.723283+00:00",
+        "qsiGeneratedAt": "2026-12-24T20:14:57.312359+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

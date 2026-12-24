@@ -4,32 +4,34 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-11-24 12:02 UTC |
+| Report date | 2026-12-24 20:07 UTC |
 | Report version | 1 |
-| Audit run | 630aa0c7-322b-44e2-97a9-1d55c405f16c (Document audit) |
-| Analyzer engine | qsi-engine 1.20.0 |
+| Audit run | 9de0ee27-a0a0-4fc0-b7a2-270714467dfd (Document audit) |
+| Analyzer engine | qsi-engine 1.57.0 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `92a5d00f642106ef4521894ba02b2b0a048a6a1847f52c3f1848e345ec0e052b` |
-| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| Content SHA-256 | `f08cf73a5d8f022fe12c2b24372ad93f644f75b63f61e942c545c5e92cc0e338` |
+| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
 ## 1. Executive summary
 
 - Critical: **0**
 - High: **0**
-- Medium: **10**
+- Medium: **11**
 - Low: **0**
-- Info: **0**
+- Info: **3**
 
 - Confirmed technical vulnerability: 0
 - Known vulnerable component: 0
 - Confirmed configuration error: 0
 - Potential cryptographic risk: 0
-- Long-term post-quantum risk: 10
+- Long-term post-quantum risk: 14
 - Improvement recommendation: 0
 - Insufficient data: 0
 
 Mosca's inequality (x + y > z): x = 10, y = 5, z = 8 → migration would finish too late under this scenario. _z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today._
+
+Analyst review: 0 confirmed, 3 not applicable, 0 dismissed as false positives.
 
 **Post-quantum maturity: Level 2 of 4 — post-quantum in use outside the critical paths.** Next step: Extend post-quantum protection to the critical roles that stay classical, starting with what can be recorded today (wrapped keys, channel key exchange).
 
@@ -39,49 +41,51 @@ Mode: Document audit
 
 Repository: <https://github.com/aptos-labs/aptos-core> @ `81d89f428fe8e4b69d53b4916993e9a930afc37c` — evidence links open the lines at this commit.
 
-336 files, 3667051 bytes in total, 8 redaction(s); the per-file SHA-256 list is in appendix C.
+509 files, 6488798 bytes in total, 8 redaction(s); the per-file SHA-256 list is in appendix C.
 
 ## 3. Methodology
 
 | Area | Status | Count | Examples |
 |---|---|---|---|
-| source_code | checked | 331 | aptos-move/framework/src/aptos.rs: 223 lines scanned with 17 rule patterns and 340 registry patterns; aptos-move/framework/src/built_package.rs: 773 lines scanned with 17 rule patterns and 340 registry patterns; aptos-move/framework/src/chunked_publish.rs: 223 lines scanned with 17 rule patterns and 340 registry patterns |
+| source_code | checked | 327 | aptos-move/framework/src/aptos.rs: 223 lines scanned with 34 rule patterns and 547 registry patterns; aptos-move/framework/src/built_package.rs: 773 lines scanned with 34 rule patterns and 547 registry patterns; aptos-move/framework/src/chunked_publish.rs: 223 lines scanned with 34 rule patterns and 547 registry patterns |
 | dependencies | checked | 4 | crates/aptos-crypto/Cargo.toml: 78 dependencies parsed (0 pinned); keyless/pepper/common/Cargo.toml: 18 dependencies parsed (0 pinned); keyless/pepper/service/Cargo.toml: 36 dependencies parsed (0 pinned) |
 | secrets | checked | 3 | crates/aptos-crypto/src/x25519.rs: 2 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name); types/src/network_address/mod.rs: value(s) at line(s) 908 (test_network_address_display), 1069 (test_find_noise_proto), 1089 (test_parse_handshake) are declared inside a fixture and treated as test data, although the file itself is not test code; types/src/network_address/mod.rs: 5 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name) |
+| certificates_and_keys | checked | 4 | types/src/jwks/rsa/insecure_test_jwk.json: certificates/keys parsed; types/src/jwks/rsa/insecure_test_jwk_private_key.txt: certificates/keys parsed; types/src/jwks/rsa/mod.rs: certificates/keys parsed |
 | keys | checked | 1 | types/src/jwks/rsa/insecure_test_jwk_private_key.txt: private key block at line 1 is not reported: its path marks it as a non-production key ("insecure") |
-| certificates_and_keys | checked | 1 | types/src/jwks/rsa/insecure_test_jwk_private_key.txt: certificates/keys parsed |
-| entropy | checked | 1 | random-number generation: 331 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| entropy | checked | 1 | random-number generation: 327 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
 | osv_advisories | not checked | 1 | no exactly pinned versions to query |
+| bn254 | not checked | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
 ## 4. Assets examined and not examined
 
 - osv_advisories — not checked: no exactly pinned versions to query
+- bn254 — not checked: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Architecture overview
 
-Static review of the source tree aptos-core at 81d89f428fe8e4b69d53b4916993e9a930afc37c. 336 files analysed; of 625 files, 95 are test, fuzzing, benchmark or example code and were left out, 194 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. The review was restricted to 5 path(s) of the repository: aptos-move/framework/aptos-framework/sources, aptos-move/framework/src, crates/aptos-crypto, keyless, types; 22060 files outside them were not read. Files no analyzer reads include: aptos-move/framework/aptos-framework/sources/account/account.move, aptos-move/framework/aptos-framework/sources/account/account.spec.move, aptos-move/framework/aptos-framework/sources/account/account_abstraction.move, aptos-move/framework/aptos-framework/sources/account/account_abstraction.spec.move, aptos-move/framework/aptos-framework/sources/account/auth_data.move. No requests were sent to the owner's systems.
+Static review of the source tree aptos-core at 81d89f428fe8e4b69d53b4916993e9a930afc37c. 509 files analysed; of 625 files, 99 are test, fuzzing, benchmark or example code and were left out, 17 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. The review was restricted to 5 path(s) of the repository: aptos-move/framework/aptos-framework/sources, aptos-move/framework/src, crates/aptos-crypto, keyless, types; 21575 files outside them were not read. Files no analyzer reads include: keyless/pepper/scripts/docker-build-example.sh, keyless/pepper/scripts/start-firestore-emulator.sh, keyless/pepper/scripts/stop-firestore-emulator.sh, keyless/pepper/scripts/start-pepper-client.sh, aptos-move/framework/aptos-framework/sources/confidential_asset/README.md. No requests were sent to the owner's systems.
 
 ## 6. Overall security posture
 
 - Indicative posture index: **100** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
-- Quantum-vulnerable share of inventory: 59.1%
+- Quantum-vulnerable share of inventory: 60.7%
 
 ## 7. Detailed findings
 
-### QSI-2026-49977 — Quantum-vulnerable X25519: key wrapping and data encryption at rest (1 file(s))
+### QSI-2026-71730 — Quantum-vulnerable X25519: key wrapping and data encryption (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:X25519:key_wrapping`
 - Data source: crates/aptos-crypto/src/noise.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:02 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
 - Priority score: 36.9 / 100
 - CVSS v3.1: not applicable
 
-26 reference(s) to X25519 across 1 file(s), e.g. crates/aptos-crypto/src/noise.rs:65. Role, judged from paths, function names and nearby code: key wrapping and data encryption at rest. Keys or data encrypted to these public keys are stored: anyone who copies them now decrypts them once a CRQC exists (harvest now, decrypt later).
+26 reference(s) to X25519 across 1 file(s), e.g. crates/aptos-crypto/src/noise.rs:65. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later).
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -119,17 +123,17 @@ _file_excerpt · [crates/aptos-crypto/src/noise.rs](https://github.com/aptos-lab
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment.
+**Recommendation.** Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49974 — Quantum-vulnerable BLS12-381: transaction and message signing (4 file(s))
+### QSI-2026-71727 — Quantum-vulnerable BLS12-381: transaction and message signing (4 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:BLS12-381:transaction_signing`
 - Data source: crates/aptos-crypto/src/bls12381/bls12381_keys.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:02 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -223,17 +227,17 @@ _file_excerpt · [crates/aptos-crypto/src/constant_time/zkcrypto_scalar_mul.rs](
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49975 — Quantum-vulnerable Ed25519: transaction and message signing (10 file(s))
+### QSI-2026-71728 — Quantum-vulnerable Ed25519: transaction and message signing (9 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:transaction_signing`
 - Data source: crates/aptos-crypto/src/ed25519/ed25519_keys.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:02 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
-151 reference(s) to Ed25519 across 10 file(s), e.g. crates/aptos-crypto/src/ed25519/ed25519_keys.rs:9. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
+141 reference(s) to Ed25519 across 9 file(s), e.g. crates/aptos-crypto/src/ed25519/ed25519_keys.rs:9. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -331,13 +335,13 @@ _file_excerpt · [crates/aptos-crypto/src/multi_ed25519.rs](https://github.com/a
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49978 — Quantum-vulnerable ECDSA: transaction and message signing (3 file(s))
+### QSI-2026-71731 — Quantum-vulnerable ECDSA: transaction and message signing (3 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:transaction_signing`
 - Data source: crates/aptos-crypto/src/secp256k1_ecdsa.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:02 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -431,13 +435,49 @@ _file_excerpt · [crates/aptos-crypto/src/secp256r1_ecdsa/secp256r1_ecdsa_sigs.r
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49982 — Quantum-vulnerable BN254 (alt_bn128): transaction and message signing (1 file(s))
+### QSI-2026-71733 — Quantum-vulnerable RSA: transaction and message signing (1 file(s))
+
+- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
+- Affected asset: `source-code:RSA:transaction_signing`
+- Data source: keyless/pepper/service/src/dedicated_handlers/pepper_request.rs
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
+- Priority score: 35.6 / 100
+- CVSS v3.1: not applicable
+
+1 reference(s) to RSA across 1 file(s), e.g. keyless/pepper/service/src/dedicated_handlers/pepper_request.rs:34. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
+
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
+
+**Reproduction steps.**
+
+```
+Open keyless/pepper/service/src/dedicated_handlers/pepper_request.rs:34 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [keyless/pepper/service/src/dedicated_handlers/pepper_request.rs](https://github.com/aptos-labs/aptos-core/blob/81d89f428fe8e4b69d53b4916993e9a930afc37c/keyless/pepper/service/src/dedicated_handlers/pepper_request.rs#L34) · line 34 · SHA-256 4f7cae0a9d42a2ee1151e083f9286a1a72d461f9b25bce4a08920b5957ea3eeb_
+
+```
+   33 | };
+   34 | use jsonwebtoken::{Algorithm::RS256, DecodingKey, TokenData, Validation};
+   35 | use std::{
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-71739 — Quantum-vulnerable BN254 (alt_bn128): transaction and message signing (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:BN254 (alt_bn128):transaction_signing`
 - Data source: types/src/keyless/mod.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:02 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -475,13 +515,13 @@ _file_excerpt · [types/src/keyless/mod.rs](https://github.com/aptos-labs/aptos-
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49983 — Quantum-vulnerable X25519: channel key exchange (TLS, Noise, handshakes) (1 file(s))
+### QSI-2026-71740 — Quantum-vulnerable X25519: channel key exchange (TLS, Noise, handshakes) (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:X25519:channel`
 - Data source: types/src/network_address/mod.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:02 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -527,13 +567,13 @@ _file_excerpt · [types/src/network_address/mod.rs](https://github.com/aptos-lab
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49976 — Quantum-vulnerable X25519: role not determined (3 file(s))
+### QSI-2026-71729 — Quantum-vulnerable X25519: role not determined (3 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:X25519:general`
 - Data source: crates/aptos-crypto/src/lib.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:02 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -607,21 +647,21 @@ _file_excerpt · [types/src/account_address.rs](https://github.com/aptos-labs/ap
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49979 — Quantum-vulnerable Ed25519: role not determined (4 file(s))
+### QSI-2026-71732 — Quantum-vulnerable Ed25519: role not determined (3 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:general`
 - Data source: keyless/pepper/common/src/account_recovery_db.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:02 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-8 reference(s) to Ed25519 across 4 file(s), e.g. keyless/pepper/common/src/account_recovery_db.rs:6. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+5 reference(s) to Ed25519 across 3 file(s), e.g. keyless/pepper/common/src/account_recovery_db.rs:6. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -673,47 +713,23 @@ _file_excerpt · [keyless/pepper/service/src/dedicated_handlers/handlers.rs](htt
   333 |                 PepperServiceError::InternalError(format!(
 ```
 
-_file_excerpt · [types/src/keyless/circuit_testcases.rs](https://github.com/aptos-labs/aptos-core/blob/81d89f428fe8e4b69d53b4916993e9a930afc37c/types/src/keyless/circuit_testcases.rs#L20) · line 20 · SHA-256 80e0e13b47f0f080c33a94538f572b39340ce59d7a12ffc7c4d94c52db7ed7c6_
-
-```
-   19 | };
-   20 | use aptos_crypto::{ed25519::Ed25519PrivateKey, PrivateKey, Uniform};
-   21 | use ark_bn254::Bn254;
-```
-
-_file_excerpt · [types/src/keyless/circuit_testcases.rs](https://github.com/aptos-labs/aptos-core/blob/81d89f428fe8e4b69d53b4916993e9a930afc37c/types/src/keyless/circuit_testcases.rs#L151) · line 151 · SHA-256 ce8a0b28f35892a16fb066050c2e1a8d9466731b3a205679be1bbca33213f1e3_
-
-```
-  150 | 
-  151 | pub(crate) static SAMPLE_ESK: Lazy<Ed25519PrivateKey> =
-  152 |     Lazy::new(Ed25519PrivateKey::generate_for_testing);
-```
-
-_file_excerpt · [types/src/keyless/circuit_testcases.rs](https://github.com/aptos-labs/aptos-core/blob/81d89f428fe8e4b69d53b4916993e9a930afc37c/types/src/keyless/circuit_testcases.rs#L152) · line 152 · SHA-256 f97b86c13556a982a6661478a0b0cb7636899a3c523c02ae57c9eadf6b002ac5_
-
-```
-  151 | pub(crate) static SAMPLE_ESK: Lazy<Ed25519PrivateKey> =
-  152 |     Lazy::new(Ed25519PrivateKey::generate_for_testing);
-  153 | 
-```
-
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
 **Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49980 — Quantum-vulnerable BN254 (alt_bn128): role not determined (6 file(s))
+### QSI-2026-71734 — Quantum-vulnerable BN254 (alt_bn128): role not determined (5 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:BN254 (alt_bn128):general`
 - Data source: keyless/pepper/service/src/external_resources/groth16_vk.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:02 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-24 reference(s) to BN254 (alt_bn128) across 6 file(s), e.g. keyless/pepper/service/src/external_resources/groth16_vk.rs:6. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+22 reference(s) to BN254 (alt_bn128) across 5 file(s), e.g. keyless/pepper/service/src/external_resources/groth16_vk.rs:6. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -765,22 +781,6 @@ _file_excerpt · [types/src/keyless/circuit_constants.rs](https://github.com/apt
   103 |     pub prepared_vk: PreparedVerifyingKey<Bn254>,
 ```
 
-_file_excerpt · [types/src/keyless/circuit_testcases.rs](https://github.com/aptos-labs/aptos-core/blob/81d89f428fe8e4b69d53b4916993e9a930afc37c/types/src/keyless/circuit_testcases.rs#L21) · line 21 · SHA-256 b89ecf8dca334e4f373b14be738d126c94d3f8274b6b2b1b7dc43bf6c882fb43_
-
-```
-   20 | use aptos_crypto::{ed25519::Ed25519PrivateKey, PrivateKey, Uniform};
-   21 | use ark_bn254::Bn254;
-   22 | use ark_groth16::{PreparedVerifyingKey, VerifyingKey};
-```
-
-_file_excerpt · [types/src/keyless/circuit_testcases.rs](https://github.com/aptos-labs/aptos-core/blob/81d89f428fe8e4b69d53b4916993e9a930afc37c/types/src/keyless/circuit_testcases.rs#L205) · line 205 · SHA-256 7a31aaf35992b186681f27b482553c40ffd2901c7df978b53e36fe12774de45e_
-
-```
-  204 | /// A new Groth16 VK to test the VK rotation.  Using https://raw.githubusercontent.com/aptos-labs/devnet-groth16-keys/refs/heads/master/verification_key.json
-  205 | pub(crate) static SAMPLE_UPGRADED_VK: Lazy<PreparedVerifyingKey<Bn254>> = Lazy::new(|| {
-  206 |     let alpha_g1 = g1_projective_str_to_affine(
-```
-
 _file_excerpt · [types/src/keyless/groth16_sig.rs](https://github.com/aptos-labs/aptos-core/blob/81d89f428fe8e4b69d53b4916993e9a930afc37c/types/src/keyless/groth16_sig.rs#L17) · line 17 · SHA-256 ac3f63a07e42fdc8535a951ef251dd8fa1b4d283f116eb4f18904247b0c729b9_
 
 ```
@@ -805,23 +805,39 @@ _file_excerpt · [types/src/keyless/groth16_sig.rs](https://github.com/aptos-lab
   219 |     ) -> anyhow::Result<()> {
 ```
 
+_file_excerpt · [types/src/keyless/groth16_vk.rs](https://github.com/aptos-labs/aptos-core/blob/81d89f428fe8e4b69d53b4916993e9a930afc37c/types/src/keyless/groth16_vk.rs#L11) · line 11 · SHA-256 06baff3e67a7e27c14bf31d6e905e46fd5622e9866fd623b3426324f9d4f9b72_
+
+```
+   10 | use aptos_crypto_derive::{BCSCryptoHash, CryptoHasher};
+   11 | use ark_bn254::{Bn254, G1Affine, G2Affine};
+   12 | use ark_groth16::{PreparedVerifyingKey, VerifyingKey};
+```
+
+_file_excerpt · [types/src/keyless/groth16_vk.rs](https://github.com/aptos-labs/aptos-core/blob/81d89f428fe8e4b69d53b4916993e9a930afc37c/types/src/keyless/groth16_vk.rs#L54) · line 54 · SHA-256 057ddf58b4977a286b5969a70e1cb021e9c1a88e1075a65a8053427afc4a9e5a_
+
+```
+   53 | 
+   54 | impl TryFrom<Groth16VerificationKey> for PreparedVerifyingKey<Bn254> {
+   55 |     type Error = CryptoMaterialError;
+```
+
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to the post-quantum signature scheme that the network or protocol adopts; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49981 — Quantum-vulnerable RSA: role not determined (1 file(s))
+### QSI-2026-71737 — Quantum-vulnerable RSA: role not determined (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:RSA:general`
 - Data source: types/src/jwks/rsa/mod.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:02 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:07 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-3 reference(s) to RSA across 1 file(s), e.g. types/src/jwks/rsa/mod.rs:45. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+4 reference(s) to RSA across 1 file(s), e.g. types/src/jwks/rsa/mod.rs:45. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -859,9 +875,114 @@ _file_excerpt · [types/src/jwks/rsa/mod.rs](https://github.com/aptos-labs/aptos
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-71735 — Quantum-vulnerable RSA key (2048-bit) in types/src/jwks/rsa/insecure_test_jwk.json
+
+- Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: High
+> **Analyst review (QSI review, 2026-12-24): not applicable to this code.** The public halves of two RSA test keys of a sample sign-in provider, SECURE_TEST_RSA_JWK and INSECURE_TEST_RSA_JWK (types/src/jwks/rsa/mod.rs:37-41), and a copy of the first in secure_test_jwk() (mod.rs:79-87). At genesis the first is registered on every network except mainnet, for which the function returns nothing (genesis_jwk_initial_patches, aptos-move/vm-genesis/src/lib.rs:925-936); the second serves the test cases of the keyless circuit. No mainnet account depends on either. That keyless accounts verify RSA signatures of real providers stays reported in the inventory and in the finding on RSA in the code (QSI review, 2026-12-24). _automated severity: Medium._
+- Affected asset: `file:types/src/jwks/rsa/insecure_test_jwk.json#line 4`
+- Data source: types/src/jwks/rsa/insecure_test_jwk.json
+- Detection method: Public key parsing.
+- Analyzer: certificates 1.57.0 · 2026-12-24 20:07 UTC
+- Priority score: 39.0 / 100
+- CVSS v3.1: not applicable
+
+A RSA 2048-bit public key was found (line 4).
+
+**Potential impact.** Long-term risk once a CRQC exists; for key exchange, recorded traffic could be decrypted retroactively.
+
+**Reproduction steps.**
+
+```
+Open line 4 in the supplied file types/src/jwks/rsa/insecure_test_jwk.json and inspect the quoted lines (see evidence).
+```
+
+**Evidence.**
+
+_key · types/src/jwks/rsa/insecure_test_jwk.json · line 4 · SHA-256 18a205a944f30f7ef6cb2f728728bdda8ad7e5b207cf933acbff7cd753bf5f39_
+
+```
+RSA public key, 2048-bit, written in the code (JWK); its SHA-256 begins with f27e8af79377
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability.
+
+**Recommendation.** Inventory and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it.
+
+**Retest procedure.** Re-audit after migration.
+
+### QSI-2026-71736 — Quantum-vulnerable RSA key (2048-bit) in types/src/jwks/rsa/mod.rs
+
+- Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: High
+> **Analyst review (QSI review, 2026-12-24): not applicable to this code.** The public halves of two RSA test keys of a sample sign-in provider, SECURE_TEST_RSA_JWK and INSECURE_TEST_RSA_JWK (types/src/jwks/rsa/mod.rs:37-41), and a copy of the first in secure_test_jwk() (mod.rs:79-87). At genesis the first is registered on every network except mainnet, for which the function returns nothing (genesis_jwk_initial_patches, aptos-move/vm-genesis/src/lib.rs:925-936); the second serves the test cases of the keyless circuit. No mainnet account depends on either. That keyless accounts verify RSA signatures of real providers stays reported in the inventory and in the finding on RSA in the code (QSI review, 2026-12-24). _automated severity: Medium._
+- Affected asset: `file:types/src/jwks/rsa/mod.rs#line 82`
+- Data source: types/src/jwks/rsa/mod.rs
+- Detection method: Public key parsing.
+- Analyzer: certificates 1.57.0 · 2026-12-24 20:07 UTC
+- Priority score: 39.0 / 100
+- CVSS v3.1: not applicable
+
+A RSA 2048-bit public key was found (line 82).
+
+**Potential impact.** Long-term risk once a CRQC exists; for key exchange, recorded traffic could be decrypted retroactively.
+
+**Reproduction steps.**
+
+```
+Open line 82 in the supplied file types/src/jwks/rsa/mod.rs and inspect the quoted lines (see evidence).
+```
+
+**Evidence.**
+
+_key · types/src/jwks/rsa/mod.rs · line 82 · SHA-256 bde9eb9d039841f028e3560619bba92ffd79e3a3eeeaaf6cc1aee0a4332ace4f_
+
+```
+RSA public key, 2048-bit, written in the code (JWK); its SHA-256 begins with e0ee96349037
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability.
+
+**Recommendation.** Inventory and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it.
+
+**Retest procedure.** Re-audit after migration.
+
+### QSI-2026-71738 — Quantum-vulnerable RSA key (2048-bit) in types/src/jwks/rsa/secure_test_jwk.json
+
+- Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: High
+> **Analyst review (QSI review, 2026-12-24): not applicable to this code.** The public halves of two RSA test keys of a sample sign-in provider, SECURE_TEST_RSA_JWK and INSECURE_TEST_RSA_JWK (types/src/jwks/rsa/mod.rs:37-41), and a copy of the first in secure_test_jwk() (mod.rs:79-87). At genesis the first is registered on every network except mainnet, for which the function returns nothing (genesis_jwk_initial_patches, aptos-move/vm-genesis/src/lib.rs:925-936); the second serves the test cases of the keyless circuit. No mainnet account depends on either. That keyless accounts verify RSA signatures of real providers stays reported in the inventory and in the finding on RSA in the code (QSI review, 2026-12-24). _automated severity: Medium._
+- Affected asset: `file:types/src/jwks/rsa/secure_test_jwk.json#line 4`
+- Data source: types/src/jwks/rsa/secure_test_jwk.json
+- Detection method: Public key parsing.
+- Analyzer: certificates 1.57.0 · 2026-12-24 20:07 UTC
+- Priority score: 39.0 / 100
+- CVSS v3.1: not applicable
+
+A RSA 2048-bit public key was found (line 4).
+
+**Potential impact.** Long-term risk once a CRQC exists; for key exchange, recorded traffic could be decrypted retroactively.
+
+**Reproduction steps.**
+
+```
+Open line 4 in the supplied file types/src/jwks/rsa/secure_test_jwk.json and inspect the quoted lines (see evidence).
+```
+
+**Evidence.**
+
+_key · types/src/jwks/rsa/secure_test_jwk.json · line 4 · SHA-256 bde9eb9d039841f028e3560619bba92ffd79e3a3eeeaaf6cc1aee0a4332ace4f_
+
+```
+RSA public key, 2048-bit, written in the code (JWK); its SHA-256 begins with e0ee96349037
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability.
+
+**Recommendation.** Inventory and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it.
+
+**Retest procedure.** Re-audit after migration.
 
 
 ## 8. Post-quantum assessment
@@ -892,7 +1013,7 @@ _Planning assumptions: x for key establishment, x for signatures, y are the defa
 - Present, not wired: SLH-DSA — crates/aptos-crypto/src/slh_dsa_sha2_128s/slh_dsa_sigs.rs
 - A post-quantum library is declared as a dependency
 - Classical only — channel key exchange (TLS, Noise, handshakes): X25519 (1 file(s))
-- Classical only — key wrapping and data encryption at rest: X25519 (1 file(s))
+- Classical only — key wrapping and data encryption: X25519 (1 file(s))
 
 **Next step:** Extend post-quantum protection to the critical roles that stay classical, starting with what can be recorded today (wrapped keys, channel key exchange).
 
@@ -902,10 +1023,10 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **key wrapping and data encryption at rest** | X25519 (1) | QSI-2026-49977 | Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment |
-| **channel key exchange (TLS, Noise, handshakes)** | X25519 (1) | QSI-2026-49983 | Move the handshake to a hybrid key exchange (X25519MLKEM768 in TLS 1.3; a hybrid KEM in Noise-based protocols) |
-| **transaction and message signing** | Ed25519 (10), BLS12-381 (4), ECDSA (3), BN254 (alt_bn128) (1) | QSI-2026-49974, QSI-2026-49975, QSI-2026-49978, QSI-2026-49982 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
-| **role not determined** | BN254 (alt_bn128) (6), Ed25519 (4), X25519 (3), RSA (1) | QSI-2026-49976, QSI-2026-49979, QSI-2026-49980, QSI-2026-49981 | Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility |
+| **key wrapping and data encryption** | X25519 (1) | QSI-2026-71730 | Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment |
+| **channel key exchange (TLS, Noise, handshakes)** | X25519 (1) | QSI-2026-71740 | Move the handshake to a hybrid key exchange (X25519MLKEM768 in TLS 1.3; a hybrid KEM in Noise-based protocols) |
+| **transaction and message signing** | Ed25519 (9), BLS12-381 (4), ECDSA (3), BN254 (alt_bn128) (1), RSA (1) | QSI-2026-71727, QSI-2026-71728, QSI-2026-71731, QSI-2026-71733, QSI-2026-71739 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **role not determined** | BN254 (alt_bn128) (5), Ed25519 (3), X25519 (3), RSA (1) | QSI-2026-71729, QSI-2026-71732, QSI-2026-71734, QSI-2026-71737 | Classify each usage, record data lifetimes, and plan migration to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -914,9 +1035,9 @@ No readiness questionnaire was completed for this project.
 
 | Quantum algorithm | Effect | Attack model | Inventoried algorithms (rows) | What it means for this audit |
 |---|---|---|---|---|
-| Shor's algorithm — factoring | breaks | Q1 | RSA (2) | Breaks RSA at every key length: a longer modulus only raises the cost polynomially. Plan migration to ML-KEM (or a hybrid) for key establishment and ML-DSA / SLH-DSA for signatures; start with keys protecting data that must stay confidential for years (harvest now, decrypt later) and with long-lived signatures. |
-| Shor's algorithm — discrete logarithms in finite fields | breaks | Q1 | BLS12-381 (6), BN254 (alt_bn128) (8), ElGamal (1), Groth16 (3) | Breaks finite-field Diffie–Hellman and DSA at every size. Move key establishment to ML-KEM (hybrid with X25519 or ECDH during the transition) and signatures to ML-DSA or SLH-DSA. |
-| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | BLS12-381 (6), BN254 (alt_bn128) (8), ECDSA (4), Ed25519 (23), Groth16 (3), X25519 (8) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
+| Shor's algorithm — factoring | breaks | Q1 | RSA (6) | Breaks RSA at every key length: a longer modulus only raises the cost polynomially. Plan migration to ML-KEM (or a hybrid) for key establishment and ML-DSA / SLH-DSA for signatures; start with keys protecting data that must stay confidential for years (harvest now, decrypt later) and with long-lived signatures. |
+| Shor's algorithm — discrete logarithms in finite fields | breaks | Q1 | BLS12-381 (6), BN254 (alt_bn128) (7), Groth16 (3) | Breaks finite-field Diffie–Hellman and DSA at every size. Move key establishment to ML-KEM (hybrid with X25519 or ECDH during the transition) and signatures to ML-DSA or SLH-DSA. |
+| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | BLS12-381 (6), BN254 (alt_bn128) (7), EC-ElGamal (1), ECDSA (4), Ed25519 (19), Groth16 (3), X25519 (8) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
 | Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | AES-256 (2), HKDF (2), HMAC (2), Poseidon (9), SHA-2 (1), SHA-3 (4), SLH-DSA (3) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
 | Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | Poseidon (9), SHA-2 (1), SHA-3 (4) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
 | Simon's algorithm — superposition attacks on symmetric constructions | only with superposition queries | Q2 | GCM mode (1) | No action for ordinary deployments of AES-GCM or CBC-MAC — the attack model does not apply. Record it as a model assumption; see the offline variant for Even–Mansour-type designs. |
@@ -924,11 +1045,79 @@ No readiness questionnaire was completed for this project.
 _Effects: breaks — replace the algorithm; weakens — larger keys or outputs restore the margin; included in standard parameters — no action at standard parameter sets; only with superposition queries — not applicable to ordinary deployments._
 
 
+### NSA's CNSA 2.0 and this inventory
+
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 62; parameter set to check — 5.**
+
+| Algorithm (parameter set) | Rows | CNSA 2.0 expects |
+|---|---|---|
+| **In CNSA 2.0** | | |
+| AES-256 | 2 | in the suite |
+| **Allowed under a condition** | | |
+| HKDF | 2 | only over SHA-384 or SHA-512 |
+| SHA-3 (SHA3-512) | 2 | only for integrity checks inside a vendor's hardware, such as secure boot |
+| HMAC (HMAC-SHA-512) | 1 | only over SHA-384 or SHA-512 |
+| **Not in CNSA 2.0** | | |
+| Ed25519 | 19 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| Poseidon | 9 | SHA-384 or SHA-512 |
+| X25519 | 8 | ML-KEM-1024 |
+| BN254 (alt_bn128) | 7 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| BLS12-381 | 6 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| RSA (RSA-2048) | 3 | ML-DSA-87 where it signs (LMS or XMSS for software and firmware), ML-KEM-1024 where it encrypts |
+| SLH-DSA | 3 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ECDSA (P-256) | 2 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| SHA-3 (SHA3-256) | 2 | SHA-384 or SHA-512 |
+| EC-ElGamal | 1 | ML-KEM-1024 |
+| ECDSA (secp256k1) | 1 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| SHA-2 (SHA-256) | 1 | SHA-384 or SHA-512 |
+| **Depends on the parameter set** | | |
+| RSA | 2 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ECDSA | 1 | P-384: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| HMAC | 1 | HMAC over SHA-384 or SHA-512 |
+| RSA | 1 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 where it signs (LMS or XMSS for software and firmware), ML-KEM-1024 where it encrypts |
+
+_Not judged: 4 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 11 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry._
+
+**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 43.
+
+| Algorithm (parameter set) | Rows |
+|---|---|
+| X25519 — ECDH or ECDSA on a curve other than P-384 or P-521 | 8 |
+| ECDSA (P-256) — ECDH or ECDSA on a curve other than P-384 or P-521 | 2 |
+| ECDSA (secp256k1) — ECDH or ECDSA on a curve other than P-384 or P-521 | 1 |
+| Ed25519 — EdDSA | 19 |
+| BN254 (alt_bn128) — Pairing-based cryptography | 7 |
+| BLS12-381 — Pairing-based cryptography | 6 |
+
+_NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm._
+
+**NSA's timeline**
+
+| When | What | Sources |
+|---|---|---|
+| 2025 | Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 2026 | Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 13 Oct 2026 | CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added. | CNSA2-FAQ |
+| 2 Dec 2026 | Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim. | NSA-CSA-PQC-2026 |
+| 1 Jan 2027 | New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Operating systems: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| late 2027 | NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS. | CNSA2-FAQ |
+| 1 Jan 2028 | NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function. | NIAP-PL33 |
+| 2030 | Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory). | CNSA2 |
+| 31 Dec 2030 | NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 31 Dec 2031 | CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 2033 | 2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031. | CNSA2, CNSA2-FAQ |
+| 2035 | All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'._
+
+
 ## 9. Limitations and assumptions
 
 - This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
 - osv_advisories: no exactly pinned versions to query
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
 
@@ -944,82 +1133,109 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-49977 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49974 | Add BLS12-381 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49975 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49978 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49982 | Add BN254 (alt_bn128) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49983 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49976 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49979 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49980 | Add BN254 (alt_bn128) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49981 | Add RSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P4 | QSI-2026-49977 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-49974 | Plan migration of BLS12-381 to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-49975 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49978 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49982 | Plan migration of BN254 (alt_bn128) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-49983 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-49976 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-49979 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49980 | Plan migration of BN254 (alt_bn128) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-49981 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
+| P3 | QSI-2026-71730 | Add X25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71727 | Add BLS12-381 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71728 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71731 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71733 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71739 | Add BN254 (alt_bn128) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71740 | Add X25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71729 | Add X25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71732 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71734 | Add BN254 (alt_bn128) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71737 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71735 | Add RSA (file:types/src/jwks/rsa/insecure_test_jwk.json) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71736 | Add RSA (file:types/src/jwks/rsa/mod.rs) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71738 | Add RSA (file:types/src/jwks/rsa/secure_test_jwk.json) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P4 | QSI-2026-71730 | Plan the move from X25519 to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds X25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71727 | Plan the move from BLS12-381 to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds BLS12-381 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71728 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71731 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71733 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71739 | Plan the move from BN254 (alt_bn128) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds BN254 (alt_bn128) here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71740 | Plan the move from X25519 to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds X25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71729 | Plan the move from X25519 to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds X25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71732 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71734 | Plan the move from BN254 (alt_bn128) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds BN254 (alt_bn128) here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71737 | Plan the move from RSA to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71735 | Plan the move from RSA to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71736 | Plan the move from RSA to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71738 | Plan the move from RSA to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
 
 ## 11. Tools used
 
-- blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.0
-- hndl 1.0.0
-- inventory_document 1.1.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
-- tls_code 1.1.0
-- tls_live 1.0.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- pq_diversity 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
+- tls_live 1.1.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.20.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
 
-1. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-2. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-3. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
-4. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
-5. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-6. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-7. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-8. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-9. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
-10. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-11. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-12. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-13. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-14. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
-15. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-16. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-17. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-18. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-19. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
-20. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
-21. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-22. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-23. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-24. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-25. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-26. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-27. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+4. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+5. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
+6. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
+7. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+8. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+9. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+10. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+11. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+12. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
+13. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+14. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+15. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+16. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+17. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+18. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
+19. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+20. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+21. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+22. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+23. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
+24. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+25. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
+26. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+27. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+28. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+29. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+30. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+31. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+32. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+33. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+34. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+35. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+36. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+37. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Appendices: Cryptographic inventory
 
-By origin: dependency manifests 14 (0 Shor-breakable) · own code 79 (55 Shor-breakable).
+By origin: dependency manifests 11 (0 Shor-breakable) · own code 78 (54 Shor-breakable).
 
 | Algorithm | Parameter | Library | Quantum status | Classical status | Count | Locations | Examples |
 |---|---|---|---|---|---|---|---|
@@ -1031,27 +1247,27 @@ By origin: dependency manifests 14 (0 Shor-breakable) · own code 79 (55 Shor-br
 | Poseidon |  |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 9 | 9 | crates/aptos-crypto/src/lib.rs:24; crates/aptos-crypto/src/poseidon_bn254/constants.rs:4; crates/aptos-crypto/src/poseidon_bn254/keyless.rs:6 |
 | SHA-2 | SHA-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 1 | 1 | crates/aptos-crypto/src/noise.rs:189 |
 | SHA-3 | SHA3-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 2 | 2 | crates/aptos-crypto/src/asymmetric_encryption/elgamal_curve25519_aes256_gcm.rs:32; keyless/pepper/common/src/account_recovery_db.rs:28 |
-| Crypto library | workspace | bls12_381 (bls12_381) | n/a | acceptable | 1 | 1 | crates/aptos-crypto/Cargo.toml |
-| Crypto library | workspace | x25519-dalek (ed25519-dalek) | n/a | acceptable | 1 | 1 | crates/aptos-crypto/Cargo.toml |
 | Crypto library | workspace | ed25519-dalek (ed25519-dalek) | n/a | acceptable | 2 | 2 | crates/aptos-crypto/Cargo.toml; keyless/pepper/common/Cargo.toml |
-| Crypto library | workspace | p256 (RustCrypto elliptic curves) | n/a | acceptable | 2 | 2 | crates/aptos-crypto/Cargo.toml; types/Cargo.toml |
-| Crypto library | workspace | curve25519-dalek (ed25519-dalek) | n/a | acceptable | 1 | 1 | crates/aptos-crypto/Cargo.toml |
 | Crypto library | workspace | ring (ring (Rust)) | n/a | acceptable | 2 | 2 | crates/aptos-crypto/Cargo.toml; types/Cargo.toml |
-| Crypto library | workspace | jsonwebtoken (jsonwebtoken (Node)) | n/a | acceptable | 3 | 3 | keyless/pepper/common/Cargo.toml; keyless/pepper/service/Cargo.toml; types/Cargo.toml |
+| Crypto library | workspace | p256 (RustCrypto elliptic curves) | n/a | acceptable | 2 | 2 | crates/aptos-crypto/Cargo.toml; types/Cargo.toml |
+| Crypto library | workspace | x25519-dalek (ed25519-dalek) | n/a | acceptable | 1 | 1 | crates/aptos-crypto/Cargo.toml |
+| Crypto library | workspace | curve25519-dalek (ed25519-dalek) | n/a | acceptable | 1 | 1 | crates/aptos-crypto/Cargo.toml |
+| Crypto library | workspace | bls12_381 (bls12_381) | n/a | acceptable | 1 | 1 | crates/aptos-crypto/Cargo.toml |
 | Crypto library | workspace | rsa (RustCrypto rsa) | n/a | acceptable | 1 | 1 | types/Cargo.toml |
 | GCM mode |  |  | n/a | acceptable | 1 | 1 | crates/aptos-crypto/src/asymmetric_encryption/elgamal_curve25519_aes256_gcm.rs |
 | PQC library | workspace | slh-dsa (RustCrypto post-quantum crates) | post-quantum | acceptable | 1 | 1 | crates/aptos-crypto/Cargo.toml |
 | SLH-DSA |  |  | post-quantum | acceptable | 3 | 3 | crates/aptos-crypto/src/slh_dsa_sha2_128s/slh_dsa_keys.rs:18; crates/aptos-crypto/src/slh_dsa_sha2_128s/slh_dsa_sigs.rs:16; types/src/on_chain_config/aptos_features.rs:170 |
 | BLS12-381 |  |  | vulnerable (Shor) | acceptable | 6 | 6 | crates/aptos-crypto/src/bls12381/bls12381_keys.rs:36; crates/aptos-crypto/src/bls12381/bls12381_pop.rs:30; crates/aptos-crypto/src/bls12381/bls12381_sigs.rs:38 |
-| BN254 (alt_bn128) |  |  | vulnerable (Shor) | acceptable | 8 | 8 | keyless/pepper/service/src/external_resources/groth16_vk.rs:6; types/src/keyless/bn254_circom.rs; types/src/keyless/circuit_constants.rs:11 |
+| BN254 (alt_bn128) |  |  | vulnerable (Shor) | deprecated | 7 | 7 | keyless/pepper/service/src/external_resources/groth16_vk.rs:6; types/src/keyless/bn254_circom.rs; types/src/keyless/circuit_constants.rs:11 |
+| EC-ElGamal |  |  | vulnerable (Shor) | acceptable | 1 | 1 | crates/aptos-crypto/src/asymmetric_encryption/elgamal_curve25519_aes256_gcm.rs |
 | ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 1 | 1 | crates/aptos-crypto/src/secp256k1_ecdsa.rs:120 |
 | ECDSA |  |  | vulnerable (Shor) | acceptable | 1 | 1 | crates/aptos-crypto/src/secp256r1_ecdsa/mod.rs:44 |
 | ECDSA | P-256 |  | vulnerable (Shor) | acceptable | 2 | 2 | crates/aptos-crypto/src/secp256r1_ecdsa/secp256r1_ecdsa_keys.rs:26; crates/aptos-crypto/src/secp256r1_ecdsa/secp256r1_ecdsa_sigs.rs:24 |
-| Ed25519 | Ed25519 |  | vulnerable (Shor) | acceptable | 23 | 23 | crates/aptos-crypto/src/ed25519/ed25519_keys.rs:16; crates/aptos-crypto/src/ed25519/ed25519_keys.rs:9; crates/aptos-crypto/src/ed25519/ed25519_sigs.rs:19 |
-| ElGamal |  |  | vulnerable (Shor) | deprecated | 1 | 1 | crates/aptos-crypto/src/asymmetric_encryption/elgamal_curve25519_aes256_gcm.rs |
+| Ed25519 | Ed25519 |  | vulnerable (Shor) | acceptable | 19 | 19 | crates/aptos-crypto/src/ed25519/ed25519_keys.rs:16; crates/aptos-crypto/src/ed25519/ed25519_keys.rs:9; crates/aptos-crypto/src/ed25519/ed25519_sigs.rs:19 |
 | Groth16 |  |  | vulnerable (Shor) | acceptable | 3 | 3 | keyless/pepper/service/src/external_resources/groth16_vk.rs; types/src/keyless/groth16_sig.rs; types/src/keyless/groth16_vk.rs |
+| RSA | RS256 |  | vulnerable (Shor) | acceptable | 2 | 2 | keyless/pepper/service/src/dedicated_handlers/pepper_request.rs:34; types/src/jwks/rsa/mod.rs:62 |
+| RSA | 2048-bit |  | vulnerable (Shor) | acceptable | 3 | 3 | types/src/jwks/rsa/insecure_test_jwk.json (line 4); types/src/jwks/rsa/mod.rs (line 82); types/src/jwks/rsa/secure_test_jwk.json (line 4) |
 | RSA |  |  | vulnerable (Shor) | acceptable | 1 | 1 | types/src/jwks/rsa/mod.rs:45 |
-| RSA | RS256 |  | vulnerable (Shor) | acceptable | 1 | 1 | types/src/jwks/rsa/mod.rs:62 |
 | X25519 |  |  | vulnerable (Shor) | acceptable | 2 | 2 | crates/aptos-crypto/src/asymmetric_encryption/elgamal_curve25519_aes256_gcm.rs; crates/aptos-crypto/src/elgamal/curve25519.rs |
 | X25519 | X25519 |  | vulnerable (Shor) | acceptable | 6 | 6 | crates/aptos-crypto/src/lib.rs:34; crates/aptos-crypto/src/noise.rs:65; crates/aptos-crypto/src/x25519.rs:35 |
 
@@ -1061,6 +1277,181 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 
 | File | Size | SHA-256 | Redactions |
 |---|---|---|---|
+| aptos-move/framework/aptos-framework/sources/account/account.move | 98028 | `ade4e63ceab9b9893c747b5d1887d5cc0d24520b11d6086e4415aa58a3084293` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/account.spec.move | 40044 | `9614e0e4af9633eabf9af96e1fff662fdbd52624ddf4b0c3350e616e13a596e1` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/account_abstraction.move | 19899 | `cef761bf218e9e43d55cfa7f47b092621cda01415ccd6df72c21204575363548` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/account_abstraction.spec.move | 821 | `e6414e801a812b709892815c0adc8a91df5534f713dfccaf5e40a68ee712d490` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/auth_data.move | 1867 | `c71a86abd3181286fd4f9111bf027eb2c52721d18d0bddc33d40b264e1617f95` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/common_account_abstractions/base16.move | 941 | `890b09679924b03096e08a87c3ad4872b0a5ed6f107c07868a66cb8096f9e4a4` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/common_account_abstractions/base16.spec.move | 256 | `f957abbca10ef93e7fe5b801e8eb8077aea5e24a51121006e2e09a4153ba451d` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/common_account_abstractions/common_account_abstractions_utils.move | 6740 | `ef30690768913ccb5de74999231e4ae0334e67836a36c4321eaa8133379b330f` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/common_account_abstractions/ethereum_derivable_account.move | 26284 | `8d0428f2d698de37841ecc6714046af6673dc39563a4fdc34addc51f531710d9` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/common_account_abstractions/solana_derivable_account.move | 11638 | `1d9b48be47d067531d69ec42a80cfcc87641fcabdd7bc00dd46f7c6299c241ec` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/common_account_abstractions/sui_derivable_account.move | 21479 | `713c45b6def72673f4d452a9c8e04d05b9405bbde7f726e86e498b31310609ab` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/permissioned_delegation.move | 2318 | `30cd2fe8771c6220bd76fbe9a8af7294fdce43304aab587518b843ddfc8625b8` | 0 |
+| aptos-move/framework/aptos-framework/sources/account/rate_limiter.move | 7236 | `ef244fca1992d6d7edfb148e386ac08016deccb73feefac33036556ff8b52c00` | 0 |
+| aptos-move/framework/aptos-framework/sources/aggregator/aggregator.move | 2188 | `92d1876c69fdde76daef92bd92041e2a2a8156d18a1d645c8206c87cf4414ef8` | 0 |
+| aptos-move/framework/aptos-framework/sources/aggregator/aggregator.spec.move | 3131 | `ce7852483342eff93c43127153a448f19f030344bb18f5086c686adaff71f327` | 0 |
+| aptos-move/framework/aptos-framework/sources/aggregator/aggregator_factory.move | 3309 | `ccf668f4f620ddfafbeedc177c6df17b64d06ef2f1b2422fba3d2824f9bcf95a` | 0 |
+| aptos-move/framework/aptos-framework/sources/aggregator/aggregator_factory.spec.move | 3967 | `6335ba753c3fb8e87fd2b1caa21bd207ea1c805bbf6ed980bf7e72c7d0f44ccf` | 0 |
+| aptos-move/framework/aptos-framework/sources/aggregator/optional_aggregator.move | 10699 | `6d557b0286a33652324ce32a3ed01fb8f8120cad3b4f6042e3b4e79894bb8b35` | 0 |
+| aptos-move/framework/aptos-framework/sources/aggregator/optional_aggregator.spec.move | 7989 | `7d3ce9980abd9313584720c8eb64c99b6473a8b3c04babaa8e474074e0f0fb26` | 0 |
+| aptos-move/framework/aptos-framework/sources/aggregator_v2/aggregator_v2.move | 19454 | `aa45ae5cf5a36b6ba85e283370f3bbcfca4817cf0b997b399cd01fa0abbfdfd4` | 0 |
+| aptos-move/framework/aptos-framework/sources/aggregator_v2/aggregator_v2.spec.move | 3843 | `7117fb4531b845898caaac81c74055b472a7e8532ac487427e801c52a4cb7705` | 0 |
+| aptos-move/framework/aptos-framework/sources/aptos_account.move | 20449 | `05ffdde404b51b29936ef05245a82bca96f16cfcbae9e58224f5e25b453e5261` | 0 |
+| aptos-move/framework/aptos-framework/sources/aptos_account.spec.move | 16700 | `21cdb0d5b5b9ba12c9ee020d3466df14a88cbf7d6d34ed31f652852586365301` | 0 |
+| aptos-move/framework/aptos-framework/sources/aptos_coin.move | 8627 | `928980e571a8a859cd91b8398fafce1760027603476a0ff7e673b9db168ebb10` | 0 |
+| aptos-move/framework/aptos-framework/sources/aptos_coin.spec.move | 3781 | `87ec55aefd6e7bcb98877b9ef4240c0ecbaed3d6ce71d71679ee2ac0b4130302` | 0 |
+| aptos-move/framework/aptos-framework/sources/aptos_governance.move | 60987 | `42cd6ad550c987b1e823c5b9ed0368b0691ed259fc2d8351ffbd979237151ed3` | 0 |
+| aptos-move/framework/aptos-framework/sources/aptos_governance.spec.move | 44774 | `3a6d67a68b88ed5515d0669816a079f3188133f6aa9dc013b02631ecdd001a53` | 0 |
+| aptos-move/framework/aptos-framework/sources/block.move | 16965 | `593d19d8b219cb040cc0a4a3956141d188cbdffeaf2bf4b44aaa3966c1520bb8` | 0 |
+| aptos-move/framework/aptos-framework/sources/block.spec.move | 11126 | `0c79d9baaf0964df4f298cb57aa0f42ffef7cbcc83c3c5b9207bb5bfda09585e` | 0 |
+| aptos-move/framework/aptos-framework/sources/chain_id.move | 1389 | `c47a0654d5ce4b7909e701a6f59836959f629a7b63640584ed46139238ed432d` | 0 |
+| aptos-move/framework/aptos-framework/sources/chain_id.spec.move | 1618 | `d155b09d56e8cc310e9260e761b6464ce2c0957e2e95fea4d838ed0bc08b0098` | 0 |
+| aptos-move/framework/aptos-framework/sources/chain_status.move | 1849 | `d9266fdc7e4dfa56fb0caf1fac66f8aaca52bc90ec94140d458dd0b1ceb0bd40` | 0 |
+| aptos-move/framework/aptos-framework/sources/chain_status.spec.move | 2534 | `968ea4bf80190eedb58590a698dead1b9c32bbf58327c81d6da4cdbb3287730c` | 0 |
+| aptos-move/framework/aptos-framework/sources/chunky_dkg.move | 6426 | `e193465b9d4ae253d1ee2b17dd5bdfea2cb186ef7b186e475f56a5f539b21f9d` | 0 |
+| aptos-move/framework/aptos-framework/sources/chunky_dkg.spec.move | 2861 | `cfd08db58e84c6972d04e4b181a715391d8737cf16a5b2dc0ffa8532c500a0a4` | 0 |
+| aptos-move/framework/aptos-framework/sources/code.move | 17885 | `b2a331863e978e51375f5930a1f5ae89249c132bfae664d5c43b7e866d5c5b2f` | 0 |
+| aptos-move/framework/aptos-framework/sources/code.spec.move | 5280 | `bff9a4b91964e048ddf7dbb215ca4d75c4d397eab1cc35dd8b345b4a856192b1` | 0 |
+| aptos-move/framework/aptos-framework/sources/coin.move | 75910 | `d8eeef7404d8a051f9cd8f8509a858dc5f4a725162d4805f54aa9b3b9fccf291` | 0 |
+| aptos-move/framework/aptos-framework/sources/coin.spec.move | 24102 | `adf07a7457de3f63290ab8c97aa9d05384bc18d33ce50ef68060b01380bfea92` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/confidential_amount.move | 6772 | `174580a0cc4c94f91a51aec3959bef2abf2b8fbb47b7799efd73ebb32af82320` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/confidential_amount.spec.move | 45 | `0faabaf880688ce30393e5c6230871e8e7fea715ec30e5aa571276315b60c3bc` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/confidential_asset.move | 65449 | `687c87e0161d3ffde50a8bb61e50be3b98479988dc962a086f45ecb84b1350c0` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/confidential_asset.spec.move | 288 | `04230bc5a7e31544219fb1d8b99c3699ac9802b61aa7bf07193d4a1608027c98` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/confidential_balance.move | 12552 | `8ae15495c99bcdbe21eed11e3abc85ec70fbf5b94d706248cff2857febde99e6` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/confidential_balance.spec.move | 46 | `8ed637619b4788561e17ebf58cfb6479db721c47921831bb633fd2f9d79ebcc0` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/confidential_range_proofs.move | 3171 | `04bdad31e19bd6e0f860fb3c104603b4dd1c5ac5d6aee95a98fb32e6fbace836` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/confidential_range_proofs.spec.move | 126 | `e3f29ede2b2164fb0f101357230b713ea595d60b4f6fdf2328debc2bdfd5a1e1` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/proofs/sigma_protocol_key_rotation.move | 16431 | `86ded74be5dbe52b615b55559d09accd50149469bbf9ac92cf50ecc970ef48b0` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/proofs/sigma_protocol_registration.move | 8743 | `d46ada4ae08b35b21ef26ef4a1c79dd9dee10b87228e12711d58fb14d6c1e143` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/proofs/sigma_protocol_transfer.move | 26339 | `683d4c0210585fbc43a5ab74930a0db8a43c07388e03fb8a7e0dfd26feaf7903` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/proofs/sigma_protocol_withdraw.move | 17220 | `1b381cc3ee443260b9f12add8bd95d005d93f0bf8369e1fb4cf2f3851b763a76` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/sigma_protocol.move | 11629 | `faefec7a4c74760b6d5bcd13f43619b94a1ec0b23f0ef1e91ad623afcf717cce` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/sigma_protocol_fiat_shamir.move | 9788 | `7bdda27f87d5619dd6a79934a2ab169fa3ecc7082968a338a99d508fa3c0511a` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/sigma_protocol_homomorphism.move | 4464 | `617b2c27b21d8076dbe3b44fd5c4d55390c5abd11e2080681f037779937708a5` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/sigma_protocol_proof.move | 3383 | `5bbf6683cf3464cf1e885db20093fb441e38f82d5719b512bf54056cdb619484` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/sigma_protocol_representation.move | 3184 | `db81c9fe9d2b33f19cb82c197ec39003e6f3a65bb0c6497b1762f22a232ed748` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/sigma_protocol_representation_vec.move | 2614 | `3e887bd61a69e9a02cf2aef6aba3c29d68151018c9d31378bfaed2f6e4995fbc` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/sigma_protocol_statement.move | 2834 | `737eb5f5af5440679671960a31468f03a120882aa9c048e61e3619674c0ed2f2` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/sigma_protocol_statement_builder.move | 3821 | `abfa61fc99c08adffc0b0a1f76a1ce144a03c58ee2bb33e563205de47d29589d` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/sigma_protocol_utils.move | 3138 | `f2a18f0c9781e8aa54b03f5b140af9e518fae20fc9e8bb8baa5eef0686c37f15` | 0 |
+| aptos-move/framework/aptos-framework/sources/confidential_asset/sigma_protocols/sigma_protocol_witness.move | 1498 | `e6e8cf5740cf0f9cce4ac9c25e4880c89b60c51cb94e7331bd2d86e226a956ef` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/chunky_dkg_config.move | 7585 | `127de75da30a1070e585568d08697c463000623fc266fa6e43dc78bb03ffb832` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/chunky_dkg_config.spec.move | 1790 | `4c97e7f204cf8e9e11a0f60223a2b4bfe78cb37e251649592a698a71b131d9c4` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/chunky_dkg_config_seqnum.move | 3749 | `efa5b18ff1e0b8c94b803f36397d487b7f8afdff20732771a17707f025143bb9` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/chunky_dkg_config_seqnum.spec.move | 794 | `754eaf073a3dace4d9c4604a0d3d9e4408e30bcd6ba5b5f1f157930560a68110` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/config_buffer.move | 4513 | `538775894dc5a330dd81db0bc8725f742fc1ce788093f8146c4cbc39e40daf01` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/config_buffer.spec.move | 4969 | `124b56c44ca6ea1416de60fe6c97d70b079dc8b1bb6314fa56f55da4ae310e97` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/consensus_config.move | 3313 | `739b99f0a24a0f1d1ec13aa9ba8a4b493147cabae055795dadfa3265cdca0a7b` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/consensus_config.spec.move | 4392 | `ace7928655fef951e8e4bdaa0d86f727cc10145cf58ed6b8c962ca02e4e53600` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/epoch_timeout_config.move | 6596 | `fbafa286bcf568c5e4eea90e40938991c6605f21aa73f61ada54b7501151fc50` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/epoch_timeout_config.spec.move | 1444 | `bf1cd43ce63abcaa76308e33a19a89477539d2eafa86cc142972ad98c0cde29c` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/execution_config.move | 2791 | `c77916c34a76021e4341b8cdb6c09fd0e9a0df03422a19ec8362efd811a2848f` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/execution_config.spec.move | 1849 | `fac1adc87291220a7cabfa021a63a83b427eb43c9c6e01560573453bda7fdc8f` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/gas_schedule.move | 7717 | `6552bd066142765ea4c206e4cebfecd4c5ae18d24d081e9dc18b4d0494992203` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/gas_schedule.spec.move | 6579 | `68219a20586b8b749f2f7e3162c936a33346aa5816f76d413958954d6e06bb82` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/hot_state_config.move | 6316 | `4e65213334cd2c55dfed3f2ef8dd7518f652b58844a06b16ae6104a3f34b5865` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/hot_state_config.spec.move | 1380 | `4f295eada6ec7313635f21a1466e20944837e6b6e55dbd1af2851f1ad02602e6` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/jwk_consensus_config.move | 5476 | `6ec1148442a551bb8790133574ee85fd082157a65fa44cc55849c9e2359f78cb` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/jwk_consensus_config.spec.move | 917 | `2a78c9b52d47433f80e85e49aa13e1a6dccf47e7e10ba013d86538a18686f671` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/randomness_api_v0_config.move | 2604 | `93b05d59a2760bd0c67a0097bf4a98eb19943af74c516e52d3114a1d7d422771` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/randomness_api_v0_config.spec.move | 1519 | `1d0da664d428b7d794a176ffa26f16b597bd958a95d5065e818fac5ce2c2cf03` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/randomness_config.move | 6072 | `303335da96c849ddf680340c7434aff010d037ac60934f5b191dde87b9f5771a` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/randomness_config.spec.move | 1820 | `b4decbaa4746c83fe09904e8a7256f9caaa9840106e1cf691056acfe227c1dfb` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/randomness_config_seqnum.move | 3765 | `d2c798f220386a047c66e0078444ef39de7c4a6d3a49732ce2fb235eeac115d3` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/randomness_config_seqnum.spec.move | 801 | `9307ef9949ca5c3c686b540f4fc14f7916ed1ac62f57ea9a28f436a99f4e499d` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/staking_config.move | 33247 | `e786aacb011889ff48617dcccc9c8e1ea3497a06c0198d717846e6f3bbb29733` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/staking_config.spec.move | 18120 | `38bc675175cff6654ad63f4eb71565ff219a936da3ff4e0d1b4ea7ef451b3c1b` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/version.move | 5023 | `3dd05dbc793fb31b01f10ad5acbffa58d1b87af2ced0548188b7b5daf227acb0` | 0 |
+| aptos-move/framework/aptos-framework/sources/configs/version.spec.move | 3739 | `770ef1a3dc149344f5422d570770097f1cd477b76b0680177400bbe426ff3b2a` | 0 |
+| aptos-move/framework/aptos-framework/sources/create_signer.move | 1094 | `8d3189557f65560e91b79cf6f1159020430e23df792fa18afb508ad811433ad4` | 0 |
+| aptos-move/framework/aptos-framework/sources/create_signer.spec.move | 2248 | `88034bd22f6b88bdf837fbc58d4fae8d02485d1a2571fbb9461d9cf712470534` | 0 |
+| aptos-move/framework/aptos-framework/sources/datastructures/big_ordered_map.move | 130146 | `eac5e98b87fe3adab4a3edaf643adc8d6d90490a03ca2a623753734b7eb583fd` | 0 |
+| aptos-move/framework/aptos-framework/sources/datastructures/big_ordered_map.spec.move | 28089 | `fd4543f4ff5a247db9fe3dc51272edba33bb1752d8eb3e993b7f8913145a68aa` | 0 |
+| aptos-move/framework/aptos-framework/sources/datastructures/ordered_map.move | 53512 | `8e1eeeec0bb0c0341f7511eaae7edfa98be43b14b5d3dc59e82bc158e22cd941` | 0 |
+| aptos-move/framework/aptos-framework/sources/datastructures/ordered_map.spec.move | 14915 | `8a38785b8a76538f250899b71cd142d758528fb3af3ffbd991fa7aa6457cb524` | 0 |
+| aptos-move/framework/aptos-framework/sources/datastructures/storage_slot.move | 2124 | `dd09322dc1f00c90d21440ba03a9e45bc331361887dbbbc49aa251f4824f1444` | 0 |
+| aptos-move/framework/aptos-framework/sources/datastructures/storage_slot.spec.move | 1198 | `616968b3d6e30fe29820db07c987b4c008609ad867d936bdba2894245e537f49` | 0 |
+| aptos-move/framework/aptos-framework/sources/datastructures/storage_slot_or_inline.move | 3165 | `22a192dc6dcbc3e1b0227239d4bfe6a11c4ba2a2672d50776dfcca0776243e30` | 0 |
+| aptos-move/framework/aptos-framework/sources/datastructures/storage_slot_or_inline.spec.move | 321 | `47fcd385adb609e759088d5ed0f2db98c778df939fe01b1f8fcf1ee3cca4c9ec` | 0 |
+| aptos-move/framework/aptos-framework/sources/decryption.move | 6742 | `797332ee427620a484d1e59ab7e01a51c8405c823ac4c4fcd2526f095e62d224` | 0 |
+| aptos-move/framework/aptos-framework/sources/decryption.spec.move | 5750 | `6d426854ca05b1aeb2998a0684ebcf412de88bdf7272d4cb4d85465138a5d567` | 0 |
+| aptos-move/framework/aptos-framework/sources/delegation_pool.move | 248233 | `611403cc5cd4eca3cf5d5e841f4dccc411881a5758229ebb7dabf1b932c073d1` | 0 |
+| aptos-move/framework/aptos-framework/sources/delegation_pool.spec.move | 5055 | `c5f2f6c5697412972476e133ed5dcc26f3abe18f01fbf1e7e4840e61244d1771` | 0 |
+| aptos-move/framework/aptos-framework/sources/dispatchable_fungible_asset.move | 11762 | `e03f330bb82e97a1e3aba9985128d763f95fe49bf90db90ee2a6235428d05d90` | 0 |
+| aptos-move/framework/aptos-framework/sources/dispatchable_fungible_asset.spec.move | 1116 | `aa736ea473e7597c22c24f22adeba2e0ec4509ba3d48e309706cd5d0d86b5814` | 0 |
+| aptos-move/framework/aptos-framework/sources/dkg.move | 5726 | `3d1ceb0a3736f5fe0c9a1df0e255162ae726eb1c18d0df8dec92e6229ffde616` | 0 |
+| aptos-move/framework/aptos-framework/sources/dkg.spec.move | 3208 | `fec86dd86923b4b371aff3fe1539b745e9e9be2db30a813c77135a9d7c08a292` | 0 |
+| aptos-move/framework/aptos-framework/sources/event.move | 3369 | `1985aaff26e2bd58b7f319d5c2f37ed75ba05fcd631479abc47de19d75110cf6` | 0 |
+| aptos-move/framework/aptos-framework/sources/event.spec.move | 3496 | `9dec4900d74ff0a8224d42cb2d5fe2c5cfca8e7b503a9a35a412c94ca298be3a` | 0 |
+| aptos-move/framework/aptos-framework/sources/function_info.move | 4254 | `24ce06bb1df7942d62b59d105b54c808ebb49f3f8fb3d98757e77c017c7022c5` | 0 |
+| aptos-move/framework/aptos-framework/sources/function_info.spec.move | 1696 | `d59efd34cf327ca6f6f02de95383d43500b849ac5074937ae624ca3c62b50828` | 0 |
+| aptos-move/framework/aptos-framework/sources/fungible_asset.move | 84023 | `071fec2094a3ce243ab26e96e6ded45883fc904e2a5837250715ad50aee4d057` | 0 |
+| aptos-move/framework/aptos-framework/sources/fungible_asset.spec.move | 14598 | `b4d7d17a7110f37e11f027ff7d7261ace66c7c94b83d4a7bfc9056148e9f5c06` | 0 |
+| aptos-move/framework/aptos-framework/sources/genesis.move | 22979 | `3e5f5023275a92580103e429beeca50b1138582866d8c3ab0641105548621525` | 0 |
+| aptos-move/framework/aptos-framework/sources/genesis.spec.move | 8931 | `1424eb02b6fe2bfe57cce8d3d833fb7537e8e0215cad473bbdcdff907394fc59` | 0 |
+| aptos-move/framework/aptos-framework/sources/governance_proposal.move | 854 | `41a858825e043da9c41b55d0d4d3a4f5d95b7b024a5be74ddb78b35fab9a2607` | 0 |
+| aptos-move/framework/aptos-framework/sources/governance_proposal.spec.move | 1262 | `66d2b5d6382c5c7401935802939a0ebe5bfcff1c95b0c0bae61e6b51aa5ca4a1` | 0 |
+| aptos-move/framework/aptos-framework/sources/guid.move | 2104 | `77cc5b803d98784ad37aeb7f1749a2e4f1b3457aca95b85589521f8af040da11` | 0 |
+| aptos-move/framework/aptos-framework/sources/guid.spec.move | 3645 | `29b81b6e7ae4c7f8d377a37540a3849372d0257c9d1fc36e7f89704054f5bce6` | 0 |
+| aptos-move/framework/aptos-framework/sources/init.move | 14632 | `7675c1ed47a9633e4bf6d11c6d453ffec6a93807dba4cc757f9a7c28c0238b36` | 0 |
+| aptos-move/framework/aptos-framework/sources/init.spec.move | 670 | `b11c3e3dec191630c7b2b5db50f6efa9a00bfebce9d9f403426674c18aeec92e` | 0 |
+| aptos-move/framework/aptos-framework/sources/jwks.move | 44263 | `d23aa049fcdd518df4b7a903e30115334705ae7c5c90dbd144fa704fea2c2318` | 0 |
+| aptos-move/framework/aptos-framework/sources/jwks.spec.move | 5221 | `7ca703fc935786f1b9931b1e6dfadc3c4eb0067f1bf6af08bbb033f6c45f86eb` | 0 |
+| aptos-move/framework/aptos-framework/sources/keyless_account.move | 22420 | `f79471745e2eea2bdab3d5b397bf837c11cf92c28333a649b6fafe44138f6913` | 0 |
+| aptos-move/framework/aptos-framework/sources/keyless_account.spec.move | 170 | `ed852e20e907da8e4f8a8869a228bc6c7ff3bf7891aae8277c880b72991973c7` | 0 |
+| aptos-move/framework/aptos-framework/sources/managed_coin.move | 10096 | `5aa9e715bc735d5e8fffcc0af3420696508dd77be5d30db0c6b8fffc47e7c35e` | 0 |
+| aptos-move/framework/aptos-framework/sources/managed_coin.spec.move | 7349 | `84482a5db679ada0df15658ec2aadbcfee908737f7e53df1ec8fb14a45c92660` | 0 |
+| aptos-move/framework/aptos-framework/sources/multisig_account.move | 146182 | `9b9813fb48c319c6a4fa8aed59dae3ad3d9d6488853aa2b04fe63e3d6f11dc2f` | 0 |
+| aptos-move/framework/aptos-framework/sources/multisig_account.spec.move | 30664 | `34c4cfee31f88cd3bedc4ed25740ab809556f2b9bb1441fcaae623fc41969f8d` | 0 |
+| aptos-move/framework/aptos-framework/sources/nonce_validation.move | 12957 | `df6d2f5a02cb8d3e7d3ee818a8feb820d8ebdac36f1b2ab5629248d630646082` | 0 |
+| aptos-move/framework/aptos-framework/sources/object.move | 50889 | `b403ddda15670182ae1ec2d6532192d0cbdbde1ba96ba6b5af82b31fd78e991a` | 0 |
+| aptos-move/framework/aptos-framework/sources/object.spec.move | 23884 | `4a586da2ea6e7e262c4cb295247a92aaa1f788ca21a9a2db63b69c430b329f6f` | 0 |
+| aptos-move/framework/aptos-framework/sources/object_code_deployment.move | 8025 | `4f469a93dc631cd94274d245eb01ca62c1e200ad64a9a089f58adc41eb33b426` | 0 |
+| aptos-move/framework/aptos-framework/sources/permissioned_signer.move | 4435 | `7b83bbb1aefaaf8612fc49762783a97adbb6346f8a237ac192c3b50d3d35979d` | 0 |
+| aptos-move/framework/aptos-framework/sources/primary_fungible_store.move | 19765 | `b528b284706a6efb26f1b37c64104fd5b235e86ef5e205fb90052e3d390d0c75` | 0 |
+| aptos-move/framework/aptos-framework/sources/primary_fungible_store.spec.move | 10511 | `db074648abaf273e92f7b2691a19c0f09f875938a4bd61f9dc37f9ad3cb5d472` | 0 |
+| aptos-move/framework/aptos-framework/sources/randomness.spec.move | 5761 | `c2f915561c1099b013a9f318d5c991025db1268f1953ceaa179b5e43a1d3910c` | 0 |
+| aptos-move/framework/aptos-framework/sources/reconfiguration.move | 8486 | `3b2c69579d83e4fda197f83cfcdf3fc4f6ad030960d417d97fe02ae7858c92e3` | 0 |
+| aptos-move/framework/aptos-framework/sources/reconfiguration.spec.move | 8515 | `bba9dbec33d58fe05f32296d088e7271b289323dc020d88f6d2385a194ada9fe` | 0 |
+| aptos-move/framework/aptos-framework/sources/reconfiguration_state.move | 5085 | `0d07de12b1fe4719cb2eb7a6f6093d1df2348ad6b9a7dcc5f4ae04e7294f69d7` | 0 |
+| aptos-move/framework/aptos-framework/sources/reconfiguration_state.spec.move | 5014 | `c99d7600a27688736339785a6f282736afeac74ba14bd82d3cb02a631278442e` | 0 |
+| aptos-move/framework/aptos-framework/sources/reconfiguration_with_dkg.move | 9210 | `5f1389a4a80edd841cbdbd95d08dcd76869614dc9876863e0147cad1403e327a` | 0 |
+| aptos-move/framework/aptos-framework/sources/reconfiguration_with_dkg.spec.move | 5227 | `0e719d9cc4f624b8272148ee0b0e68503638f812d3e2712265c047b37a9a3f25` | 0 |
+| aptos-move/framework/aptos-framework/sources/resource_account.move | 10914 | `e06f6b09c814f91f4bfa0972164648218c5f4597ac87c03511b22a92fde7dff0` | 0 |
+| aptos-move/framework/aptos-framework/sources/resource_account.spec.move | 9344 | `afd580ac4ae913a0e56486cfa68a9213be2f0718c3a88d0b860542d1f6be9319` | 0 |
+| aptos-move/framework/aptos-framework/sources/stake.move | 186124 | `2543042b8964b46498ab74f5bcbe48b6275a7360e757a006f75a4a7545cbe4d1` | 0 |
+| aptos-move/framework/aptos-framework/sources/stake.spec.move | 51820 | `00e27f364b6522c62f5e6920e1d88051018a175490b3cad5d3b8fa1c3a235938` | 0 |
+| aptos-move/framework/aptos-framework/sources/staking_contract.move | 86459 | `124196a747a1e2e1a4554616a42abf2d21673a8d6374e16515757b8f40c0a512` | 0 |
+| aptos-move/framework/aptos-framework/sources/staking_contract.spec.move | 29899 | `4a216e6cbbeed13f5dd5547b3818943306c7bb53c6d99d807ad245a8cfac4370` | 0 |
+| aptos-move/framework/aptos-framework/sources/staking_proxy.move | 11834 | `b16d054a0660c3873ca4668d4aab01840e864347b96e05487e4271d13f7c9422` | 0 |
+| aptos-move/framework/aptos-framework/sources/staking_proxy.spec.move | 9733 | `444d6036ed288d85ce5707799145c9e3d83491e91775aa87df3cd3779f1d67b3` | 0 |
+| aptos-move/framework/aptos-framework/sources/state_storage.move | 2908 | `bd343573c61da4273bc1da40a9895398e10ac9a23ea0f82bba08b1e370513d9f` | 0 |
+| aptos-move/framework/aptos-framework/sources/state_storage.spec.move | 4710 | `9749c7bc2dffec14ad51fc65c6fb72941c8494c10819d99a03fd12ac6dea5541` | 0 |
+| aptos-move/framework/aptos-framework/sources/storage_gas.move | 24974 | `b9326250336c063a75a7902ca8d912c20b82b2771a25cbcc4a18ac86c8f63143` | 0 |
+| aptos-move/framework/aptos-framework/sources/storage_gas.spec.move | 8195 | `a6b46c39af801ec796f229df54df2682210dc412720bc95b272b734ec69619c3` | 0 |
+| aptos-move/framework/aptos-framework/sources/system_addresses.move | 2851 | `7df8fb163354f2df13780ed298e88996b057170c68876bf8bc13fd27fbbf66ca` | 0 |
+| aptos-move/framework/aptos-framework/sources/system_addresses.spec.move | 4357 | `f3ceecadb8bcc58740a73592e3b86559f13a698ac846c32aaf693c0da299aa07` | 0 |
+| aptos-move/framework/aptos-framework/sources/timestamp.move | 3576 | `4ef484eac7b25f91979b1c3c9959157c32e0023a922d54a8624f533fb9a0ca8e` | 0 |
+| aptos-move/framework/aptos-framework/sources/timestamp.spec.move | 3809 | `87e508f65b581de9618eb93643ff7ae4fc485eaab98b72112ab2f97a0aa00dee` | 0 |
+| aptos-move/framework/aptos-framework/sources/transaction_context.move | 17109 | `a8aba9f45f3126e7f8e5937416f9653e9697a21fc5b7ba0fa4756921fd4d28ef` | 0 |
+| aptos-move/framework/aptos-framework/sources/transaction_context.spec.move | 7066 | `a4a0fcf369a3a59d025ae1a3b24ee81c68cc0e2860585bd18fd8f5497e2eba6e` | 0 |
+| aptos-move/framework/aptos-framework/sources/transaction_fee.move | 7510 | `eb453e6f1353e29520d952f9326416e89d6c28c6d1a887380eda084f707c22de` | 0 |
+| aptos-move/framework/aptos-framework/sources/transaction_fee.spec.move | 8748 | `6a5a515a1820705d97b3aee07fcd0e7dac9c65b3f71f220eedcf1c8c2ba75901` | 0 |
+| aptos-move/framework/aptos-framework/sources/transaction_limits.move | 30190 | `a52bd87336a0d6c018ea3e6ae9b876f5c8f082c1079410f6e89f353cdc201c55` | 0 |
+| aptos-move/framework/aptos-framework/sources/transaction_limits.spec.move | 100 | `cfcde899ef03278679cc3d1628427952761d62a106dbbd93b38aef22d67f6ff8` | 0 |
+| aptos-move/framework/aptos-framework/sources/transaction_validation.move | 37753 | `e2b1020167b1f5916ad9964354ff0dee4b95aad13bc62dd480ed0833810f2557` | 0 |
+| aptos-move/framework/aptos-framework/sources/transaction_validation.spec.move | 19642 | `b997f1569a4b712a526ffeb9af9b6c4bc46ab71c83b74d1414174150387c32ed` | 0 |
+| aptos-move/framework/aptos-framework/sources/util.move | 876 | `4aded8999766e5b64b931cd74a73548664aad6e289332763b4a320d22e175749` | 0 |
+| aptos-move/framework/aptos-framework/sources/util.spec.move | 994 | `3ee12ef403209a1a4428b3af84e4e07a924c671804b80e54863743dbbc960a8f` | 0 |
+| aptos-move/framework/aptos-framework/sources/validator_consensus_info.move | 1302 | `d3ea4bea4d9bf7379ffd35997483ac84f0d4f36d6d7e559dc6d14933eeaef83f` | 0 |
+| aptos-move/framework/aptos-framework/sources/validator_consensus_info.spec.move | 105 | `400e5e6fde86aba87c95def7321b78f8e5afeb9b5adf23db6db9c899afaf0128` | 0 |
+| aptos-move/framework/aptos-framework/sources/vesting.move | 94718 | `693b897899f2115e3289f4f47dc65bf846d6c636fc640ccf1fdf99948d655618` | 0 |
+| aptos-move/framework/aptos-framework/sources/vesting.spec.move | 30581 | `837fbac801c4d694cec94a6efbbc7cdb2972526ef57bd0031e3c78e68beeaa57` | 0 |
+| aptos-move/framework/aptos-framework/sources/voting.move | 57241 | `81322417919f95bbd5f235883d19e0ecb7c49490ed520007fa15cf6290766dc3` | 0 |
+| aptos-move/framework/aptos-framework/sources/voting.spec.move | 26623 | `ba50ddda5dca6285e217af26d39e448defbdcfa65e40d7afb96fda828e1db9c0` | 0 |
 | aptos-move/framework/src/aptos.rs | 8542 | `fcf083dd26c8621f3790d2135561197bb2dde15dcb4dbc10281080bac9417997` | 0 |
 | aptos-move/framework/src/built_package.rs | 28767 | `c35c94adfde8f8bae53b6a85aecd0cf23c026c502a7f277eff372911e743d1a8` | 0 |
 | aptos-move/framework/src/chunked_publish.rs | 7922 | `0147d227083a1a99f03dc98e5b7d4902d782bdccc7278c7cfadfe0eb28926888` | 0 |
@@ -1284,12 +1675,13 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | types/src/jwks/jwk/mod.rs | 4028 | `604662d9550e09ded059a2e30569f13d82392e447f64cd5d1bd82f7f55486999` | 0 |
 | types/src/jwks/mod.rs | 15517 | `dc31f041e311baf548ee741823e000ccf6c82a6e8a69d1ec3fd3a5aca697d940` | 0 |
 | types/src/jwks/patch/mod.rs | 1233 | `1fe0d1ff6faddebce8e774199123b32a08b1d8c6389677d33f1bd96732f03716` | 0 |
+| types/src/jwks/rsa/insecure_test_jwk.json | 516 | `f421336994b0797ccc9bf98f7962bdc8655460ce35a2047867645f9e533ed6f5` | 0 |
 | types/src/jwks/rsa/insecure_test_jwk_private_key.txt | 96 | `20016265e8d12b02cde1ddbe782ce70e944d46e0d546bcc3bb99c45d10073143` | 1 |
 | types/src/jwks/rsa/mod.rs | 7011 | `f5389d0b7d210a3ce2ff377055ee7f2352c48d9893cf2cf8cf72f586e234bd15` | 0 |
+| types/src/jwks/rsa/secure_test_jwk.json | 516 | `0f61e9d06ae8175497e72fe290e03ad88065c8335948866593422249c8fce463` | 0 |
 | types/src/jwks/unsupported/mod.rs | 2238 | `c8a1faa6698059932f1b89d205af3d80ee931971890fe94ee88e17144e746465` | 0 |
 | types/src/keyless/bn254_circom.rs | 16339 | `8493c75c555dad296ad5867c5bc8ae58fd14bc3fb253d2c6b665aea39c359743` | 0 |
 | types/src/keyless/circuit_constants.rs | 4443 | `4e47662a9faa45b82f150000e9557dedeb476c0b1a13fb68fdcf589f9b15ec8b` | 0 |
-| types/src/keyless/circuit_testcases.rs | 10671 | `792305e4068a22b3a300c4734f5f2d27b29f506f04f1f3107bf5bb0872e216e8` | 0 |
 | types/src/keyless/configuration.rs | 3566 | `63b2c1dda971d46b27abefaf0100e9e47558e74d518b5376b185fe15d787e606` | 0 |
 | types/src/keyless/groth16_sig.rs | 8306 | `9de9c6410d73e6d2f7bd990b378957661e189b58e84c4e899b18d6cb3643ed8c` | 0 |
 | types/src/keyless/groth16_vk.rs | 5826 | `9f69a4e8d6e56d2ae1a57ecdb9473b0429f0e426bf79654e71efadcb54ce7c41` | 0 |
@@ -1334,13 +1726,10 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | types/src/on_chain_config/timestamp.rs | 564 | `9b9828e5d45ce4ca8b9eae722baf8030d5b3164a9235e14b40a97e442069beed` | 0 |
 | types/src/on_chain_config/transaction_fee.rs | 534 | `fe9c48693907de4f0153bded4d9d2fa0d4650eff54921958511656b11c8df917` | 0 |
 | types/src/on_chain_config/validator_set.rs | 3113 | `8566fa8178e7b1c8022afb6b0254b0f9c01398a30a93776c99f06d58786811df` | 0 |
-| types/src/proof/accumulator/mock.rs | 12581 | `e94346c424accd0c2e7b3522f037dd21b7ff41b08ae802948fa79be33b893e02` | 0 |
 | types/src/proof/accumulator/mod.rs | 15444 | `a23b47e6f3625080c47d4f9eab21977633df847a59e8928b9d9905f3cdae9b9d` | 0 |
 | types/src/proof/definition.rs | 37684 | `208c571bdaad6894a92892eae79bbe3fe19a4f6cce39fcea0c3ea16df00e1db2` | 0 |
 | types/src/proof/mod.rs | 3775 | `703ba773bb02adde8d2d052827caae891bd4b295f23f92e5504af0c96d5575c3` | 0 |
 | types/src/proof/position/mod.rs | 18304 | `7a3200534d3829481fb9e3448017207a67ce075537b7a101f8814bc8e427ba9b` | 0 |
-| types/src/proof/proptest_proof.rs | 5430 | `b81799ba3c19984b42acb560ccb85147d07f765056873e7c5f4fdfb5508a1976` | 0 |
-| types/src/proptest_types.rs | 45523 | `8f72d7856db3e71d1d5938d3a4be9ea2ec9ddede1ffc3a640557dad324c072a3` | 0 |
 | types/src/quorum_store/mod.rs | 1611 | `48b8fdec0d02837e434eb93216933528247e266bd2008786de1c8f24e4c89cc0` | 0 |
 | types/src/randomness.rs | 4002 | `0b85879162c6fab76de3ee0045520fab66319e5d4f20b6135340c0dab4741f02` | 0 |
 | types/src/secret_sharing.rs | 6979 | `cc7123acff99e51126a5d1ba7f3f7d445cc1b3463603641a6aafc18bef9be1a2` | 0 |

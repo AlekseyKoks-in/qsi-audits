@@ -1,8 +1,8 @@
 {
-  "content_sha256": "38836c16238cfd82af43afde60e71474b2a36f940a5af175899cb6b4f8400ae4",
+  "content_sha256": "73d8d427ec673478e737299a5d22995b5cf19db597cc262cd233ad56e3147106",
   "schema": "qsi.report/1",
   "language": "ru",
-  "generated_at": "2026-11-24T11:21:32.791707+00:00",
+  "generated_at": "2026-12-24T20:13:58.581329+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -11,17 +11,17 @@
     "id": "28ef5d2d-e536-4298-a4c4-f3aa32657fd5",
     "name": "secp256k1 @ 1b4181f93f7a",
     "client_name": "Bitcoin Core (libsecp256k1)",
-    "description": "Static review of the source tree secp256k1 at 1b4181f93f7a53639223ced4c347d0d0d2c2ff9c. 85 files analysed; of 189 files, 51 are test, fuzzing, benchmark or example code and were left out, 53 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .gitattributes, .github/actions/install-homebrew-valgrind/action.yml, .github/actions/print-logs/action.yml, .github/actions/run-in-docker-action/action.yml, .github/workflows/ci.yml. 88 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.",
+    "description": "Static review of the source tree secp256k1 at 1b4181f93f7a53639223ced4c347d0d0d2c2ff9c. 96 files analysed; of 189 files, 51 are test, fuzzing, benchmark or example code and were left out, 42 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: autogen.sh, .gitattributes, cmake/source_arm32.s, cmake/config.cmake.in, src/modules/extrakeys/Makefile.am.include. 92 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.",
     "is_demo": false
   },
   "audit": {
-    "id": "98fb01d1-85e3-4c02-8e9e-b43fb2851f9e",
+    "id": "ef56a2c6-1f20-4644-8d7c-40885db84a4b",
     "mode": "document",
     "title": "Document audit: secp256k1",
     "status": "completed",
-    "engine_version": "1.20.0",
-    "started_at": "2026-11-24T11:21:17.876409+00:00",
-    "finished_at": "2026-11-24T11:21:32.697634+00:00",
+    "engine_version": "1.57.0",
+    "started_at": "2026-12-24T20:13:30.321567+00:00",
+    "finished_at": "2026-12-24T20:13:58.420445+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Криптобиржа, кастодиан или кошелёк",
     "parameters": {
@@ -69,6 +69,9 @@
       },
       "language": "ru",
       "repo_url": "https://github.com/bitcoin-core/secp256k1",
+      "withheld": [
+        "bn254"
+      ],
       "osv_lookup": true,
       "public_review": true,
       "mosca_defaults": [
@@ -79,6 +82,72 @@
     }
   },
   "inputs": [
+    {
+      "name": "cmake/CheckArm32Assembly.cmake",
+      "size": 180,
+      "sha256": "54e0fe566784cdc81303bb946d6adf670c0c7e64fb3abb46888c11382b9d5b49",
+      "redactions": 0
+    },
+    {
+      "name": "cmake/CheckMemorySanitizer.cmake",
+      "size": 502,
+      "sha256": "3bc84f6a89f4eaf5c8f3a9f53860f3c8011722354764ec8773e8f5d840293816",
+      "redactions": 0
+    },
+    {
+      "name": "cmake/CheckStringOptionValue.cmake",
+      "size": 441,
+      "sha256": "be1cf5216a1e2295eb59dd451f67929579fe8dcecf24ea075779788515901444",
+      "redactions": 0
+    },
+    {
+      "name": "cmake/CheckX86_64Assembly.cmake",
+      "size": 395,
+      "sha256": "14932027547282b6c1d4fd179155783695e8f1c967b6fc14558c5822544768ae",
+      "redactions": 0
+    },
+    {
+      "name": "cmake/DiscoverTests.cmake",
+      "size": 2931,
+      "sha256": "3d2a6bb791765eda5ab665c4e22961d26c0edf60a0fd8273be956b309c767083",
+      "redactions": 0
+    },
+    {
+      "name": "cmake/FindValgrind.cmake",
+      "size": 913,
+      "sha256": "1903c71941b5c2542cb3bd05289daede00d95a37baa28c636f4813bdc0cdd605",
+      "redactions": 0
+    },
+    {
+      "name": "cmake/GeneratePkgConfigFile.cmake",
+      "size": 332,
+      "sha256": "b94ae8deffc543863e4be000944b581fc83a28b382b9cf4b23c7d3a6c5042994",
+      "redactions": 0
+    },
+    {
+      "name": "cmake/SetLibtoolAbiVersion.cmake",
+      "size": 2112,
+      "sha256": "44aa94ab874b6c63e5bec0f97f9067508f973acd067cfde91ae7e5b3b240ae3a",
+      "redactions": 0
+    },
+    {
+      "name": "cmake/TryAppendCFlags.cmake",
+      "size": 685,
+      "sha256": "896470e31b7f4662fd865132644ad67300318ad854fbe4f5ecdaf009c7bba11e",
+      "redactions": 0
+    },
+    {
+      "name": "cmake/arm-linux-gnueabihf.toolchain.cmake",
+      "size": 107,
+      "sha256": "f676673885cc05509b1ca2d564f8b2ef378dae26bf3696f0bc1d2297f97db0d9",
+      "redactions": 0
+    },
+    {
+      "name": "cmake/x86_64-w64-mingw32.toolchain.cmake",
+      "size": 111,
+      "sha256": "fe3095d7f8daa7f0c63e0bf510b8a701289612f183e03477c42a4d9f7dc90ffc",
+      "redactions": 0
+    },
     {
       "name": "contrib/lax_der_parsing.c",
       "size": 3595,
@@ -591,439 +660,439 @@
     }
   ],
   "inputs_total": {
-    "files": 85,
-    "bytes": 3522516,
+    "files": 96,
+    "bytes": 3531225,
     "redactions": 0
   },
   "coverage": [
     {
       "area": "source_code",
-      "detail": "contrib/lax_der_parsing.c: 148 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "contrib/lax_der_parsing.c: 148 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "contrib/lax_der_parsing.h: 97 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "contrib/lax_der_parsing.h: 97 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "contrib/lax_der_privatekey_parsing.c: 112 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "contrib/lax_der_privatekey_parsing.c: 112 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "contrib/lax_der_privatekey_parsing.h: 95 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "contrib/lax_der_privatekey_parsing.h: 95 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/secp256k1.h: 934 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/secp256k1.h: 934 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/secp256k1_ecdh.h: 63 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/secp256k1_ecdh.h: 63 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/secp256k1_ellswift.h: 200 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/secp256k1_ellswift.h: 200 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/secp256k1_extrakeys.h: 250 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/secp256k1_extrakeys.h: 250 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/secp256k1_musig.h: 588 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/secp256k1_musig.h: 588 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/secp256k1_preallocated.h: 134 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/secp256k1_preallocated.h: 134 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/secp256k1_recovery.h: 123 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/secp256k1_recovery.h: 123 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/secp256k1_schnorrsig.h: 179 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/secp256k1_schnorrsig.h: 179 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "include/secp256k1_silentpayments.h: 396 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "include/secp256k1_silentpayments.h: 396 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/assumptions.h: 77 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/assumptions.h: 77 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/checkmem.h: 117 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/checkmem.h: 117 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecdsa.h: 21 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecdsa.h: 21 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecdsa_impl.h: 315 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecdsa_impl.h: 315 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/eckey.h: 22 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/eckey.h: 22 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/eckey_impl.h: 55 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/eckey_impl.h: 55 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecmult.h: 72 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecmult.h: 72 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecmult_compute_table.h: 16 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecmult_compute_table.h: 16 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecmult_compute_table_impl.h: 49 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecmult_compute_table_impl.h: 49 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecmult_const.h: 39 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecmult_const.h: 39 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecmult_const_impl.h: 415 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecmult_const_impl.h: 415 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecmult_gen.h: 145 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecmult_gen.h: 145 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecmult_gen_compute_table.h: 14 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecmult_gen_compute_table.h: 14 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecmult_gen_compute_table_impl.h: 108 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecmult_gen_compute_table_impl.h: 108 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecmult_gen_impl.h: 347 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecmult_gen_impl.h: 347 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ecmult_impl.h: 860 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ecmult_impl.h: 860 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/field.h: 358 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/field.h: 358 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/field_10x26.h: 57 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/field_10x26.h: 57 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/field_10x26_impl.h: 1210 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/field_10x26_impl.h: 1210 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/field_5x52.h: 62 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/field_5x52.h: 62 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/field_5x52_impl.h: 496 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/field_5x52_impl.h: 496 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/field_5x52_int128_impl.h: 274 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/field_5x52_int128_impl.h: 274 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/field_impl.h: 457 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/field_impl.h: 457 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/group.h: 250 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/group.h: 250 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/group_impl.h: 1202 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/group_impl.h: 1202 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/hash.h: 56 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/hash.h: 56 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/hash_impl.h: 397 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/hash_impl.h: 397 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/hsort.h: 33 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/hsort.h: 33 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/hsort_impl.h: 125 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/hsort_impl.h: 125 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/int128.h: 90 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/int128.h: 90 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/int128_impl.h: 18 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/int128_impl.h: 18 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/int128_native.h: 19 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/int128_native.h: 19 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/int128_native_impl.h: 94 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/int128_native_impl.h: 94 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/int128_struct.h: 14 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/int128_struct.h: 14 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/int128_struct_impl.h: 205 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/int128_struct_impl.h: 205 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modinv32.h: 43 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modinv32.h: 43 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modinv32_impl.h: 725 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modinv32_impl.h: 725 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modinv64.h: 47 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modinv64.h: 47 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modinv64_impl.h: 780 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modinv64_impl.h: 780 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/ecdh/main_impl.h: 74 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/ecdh/main_impl.h: 74 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/ellswift/main_impl.h: 582 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/ellswift/main_impl.h: 582 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/extrakeys/main_impl.h: 292 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/extrakeys/main_impl.h: 292 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/musig/keyagg.h: 32 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/musig/keyagg.h: 32 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/musig/keyagg_impl.h: 275 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/musig/keyagg_impl.h: 275 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/musig/main_impl.h: 12 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/musig/main_impl.h: 12 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/musig/session.h: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/musig/session.h: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/musig/session_impl.h: 767 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/musig/session_impl.h: 767 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/recovery/main_impl.h: 159 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/recovery/main_impl.h: 159 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/schnorrsig/main_impl.h: 256 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/schnorrsig/main_impl.h: 256 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/modules/silentpayments/main_impl.h: 785 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/modules/silentpayments/main_impl.h: 785 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/precompute_ecmult.c: 91 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/precompute_ecmult.c: 91 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/precompute_ecmult_gen.c: 101 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/precompute_ecmult_gen.c: 101 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/precomputed_ecmult.c: 16456 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/precomputed_ecmult.c: 16456 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/precomputed_ecmult.h: 40 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/precomputed_ecmult.h: 40 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/precomputed_ecmult_gen.c: 1779 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/precomputed_ecmult_gen.c: 1779 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/precomputed_ecmult_gen.h: 28 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/precomputed_ecmult_gen.h: 28 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scalar.h: 105 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scalar.h: 105 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scalar_4x64.h: 19 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scalar_4x64.h: 19 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scalar_4x64_impl.h: 1005 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scalar_4x64_impl.h: 1005 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scalar_8x32.h: 19 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scalar_8x32.h: 19 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scalar_8x32_impl.h: 820 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scalar_8x32_impl.h: 820 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scalar_impl.h: 321 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scalar_impl.h: 321 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scalar_low.h: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scalar_low.h: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scalar_low_impl.h: 217 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scalar_low_impl.h: 217 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scratch.h: 44 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scratch.h: 44 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scratch_impl.h: 105 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scratch_impl.h: 105 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/secp256k1.c: 857 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/secp256k1.c: 857 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/selftest.h: 41 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/selftest.h: 41 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/util.h: 481 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/util.h: 481 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/util_local_visibility.h: 12 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/util_local_visibility.h: 12 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "tools/symbol-check.py: 72 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "tools/symbol-check.py: 72 lines scanned with 34 rule patterns and 547 registry patterns; 12 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "tools/wycheproof_utils.py: 12 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "tools/wycheproof_utils.py: 12 lines scanned with 34 rule patterns and 547 registry patterns; 3 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "entropy",
-      "detail": "random-number generation: 85 code files read with 147 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
+      "detail": "random-number generation: 85 code files read with 147 macro definitions from the tree and 11 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
       "status": "checked"
     },
     {
@@ -1035,6 +1104,16 @@
       "area": "key_storage",
       "detail": "key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0",
       "status": "checked"
+    },
+    {
+      "area": "size_limits",
+      "detail": "1 place(s) in 1 of 60 file(s) fix the size of a signature or public key without naming its algorithm",
+      "status": "checked"
+    },
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
     }
   ],
   "coverage_grouped": [
@@ -1044,9 +1123,9 @@
       "count": 85,
       "rows": 85,
       "examples": [
-        "contrib/lax_der_parsing.c: 148 lines scanned with 17 rule patterns and 340 registry patterns",
-        "contrib/lax_der_parsing.h: 97 lines scanned with 17 rule patterns and 340 registry patterns",
-        "contrib/lax_der_privatekey_parsing.c: 112 lines scanned with 17 rule patterns and 340 registry patterns"
+        "contrib/lax_der_parsing.c: 148 lines scanned with 34 rule patterns and 547 registry patterns",
+        "contrib/lax_der_parsing.h: 97 lines scanned with 34 rule patterns and 547 registry patterns",
+        "contrib/lax_der_privatekey_parsing.c: 112 lines scanned with 34 rule patterns and 547 registry patterns"
       ]
     },
     {
@@ -1055,7 +1134,7 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "random-number generation: 85 code files read with 147 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
+        "random-number generation: 85 code files read with 147 macro definitions from the tree and 11 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
       ]
     },
     {
@@ -1075,15 +1154,50 @@
       "examples": [
         "key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0"
       ]
+    },
+    {
+      "area": "size_limits",
+      "status": "checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "1 place(s) in 1 of 60 file(s) fix the size of a signature or public key without naming its algorithm"
+      ]
+    },
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
     }
   ],
-  "not_checked": [],
-  "not_checked_grouped": [],
+  "not_checked": [
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
+    }
+  ],
+  "not_checked_grouped": [
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
+    }
+  ],
   "compact_at": 30,
   "authorization": null,
   "assets": {
     "registered": [],
     "examined_inputs": [
+      "1 place(s) in 1 of 60 file(s) fix the size of a signature or public key without naming its algorithm",
       "Paillier in 1 file(s), 0 in a multi-party context; modulus proofs absent",
       "contrib/lax_der_parsing.c",
       "contrib/lax_der_parsing.h",
@@ -1190,7 +1304,7 @@
       "high": 0,
       "medium": 3,
       "low": 0,
-      "info": 1
+      "info": 2
     },
     "by_classification": {
       "confirmed_vulnerability": 0,
@@ -1198,10 +1312,10 @@
       "confirmed_misconfiguration": 0,
       "potential_crypto_risk": 0,
       "pq_long_term_risk": 4,
-      "improvement": 0,
+      "improvement": 1,
       "insufficient_data": 0
     },
-    "total": 4,
+    "total": 5,
     "posture_index": 100,
     "pq_vulnerable_share": 97.5,
     "inventory_total": 40,
@@ -1222,8 +1336,8 @@
   },
   "findings": [
     {
-      "id": "a674d31e-6a22-49c6-b196-9272cb52cd2a",
-      "public_id": "QSI-2026-49510",
+      "id": "b3cda0a9-5f08-4bec-b472-11937e56fed2",
+      "public_id": "QSI-2026-71941",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый ECDSA: подпись транзакций и сообщений (10 файл(ов))",
       "description": "51 упоминаний ECDSA в 10 файл(ах), например include/secp256k1.h:75. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.",
@@ -1247,8 +1361,8 @@
       },
       "affected_asset": "source-code:ECDSA:transaction_signing",
       "data_source": "include/secp256k1.h",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:21:32.660674+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:13:58.330041+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -1344,8 +1458,8 @@
           "content": "   74 |  */\n   75 | typedef struct secp256k1_ecdsa_signature {\n   76 |     unsigned char data[64];",
           "content_sha256": "b6351800fde3e84aa8aa2cf6b4bf534c2ea5100a379c226f948721e44e0a9df1",
           "source_sha256": "f9af5be29b0fbe1a2b65d4131e77832791d70d995472603c124b90fb5b427538",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.679344+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.371219+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1.h#L75"
         },
         {
@@ -1355,8 +1469,8 @@
           "content": "   76 |     unsigned char data[64];\n   77 | } secp256k1_ecdsa_signature;\n   78 | ",
           "content_sha256": "05e9164b839b31860fab9fa6dbbca49c52da2519809b7b247e37032176c76905",
           "source_sha256": "f9af5be29b0fbe1a2b65d4131e77832791d70d995472603c124b90fb5b427538",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.679356+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.371231+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1.h#L77"
         },
         {
@@ -1366,8 +1480,8 @@
           "content": "  540 |  */\n  541 | SECP256K1_API int secp256k1_ecdsa_signature_parse_compact(\n  542 |     const secp256k1_context *ctx,",
           "content_sha256": "d969cc0b74d4282326ee212faae09f740473600f0b9b3ca20b9352229ddc1593",
           "source_sha256": "f9af5be29b0fbe1a2b65d4131e77832791d70d995472603c124b90fb5b427538",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.679361+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.371237+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1.h#L541"
         },
         {
@@ -1377,8 +1491,8 @@
           "content": "    3 | \n    4 | #include \"secp256k1.h\"\n    5 | ",
           "content_sha256": "1b629d577e7d70d59383b1579315be3bf12eeca54bf16ca67903eecec13b55a4",
           "source_sha256": "ad314d14cb79a79d4113862f21e0deccf37962db7811c801dab2899f91dd8222",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.679366+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.371244+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_ecdh.h#L4"
         },
         {
@@ -1388,8 +1502,8 @@
           "content": "    3 | \n    4 | #include \"secp256k1.h\"\n    5 | ",
           "content_sha256": "1b629d577e7d70d59383b1579315be3bf12eeca54bf16ca67903eecec13b55a4",
           "source_sha256": "620db468b1c13968946e9f404ceb59a3f11c895603bf1dcd3399567d7bf10e99",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.679370+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.371250+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_ellswift.h#L4"
         },
         {
@@ -1399,8 +1513,8 @@
           "content": "    3 | \n    4 | #include \"secp256k1.h\"\n    5 | ",
           "content_sha256": "1b629d577e7d70d59383b1579315be3bf12eeca54bf16ca67903eecec13b55a4",
           "source_sha256": "7c3468c9fd192ad152c5cf042cb44938961d752fcf19966123ce6a5e3fd31637",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.679375+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.371256+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_extrakeys.h#L4"
         },
         {
@@ -1410,8 +1524,8 @@
           "content": "    3 | \n    4 | #include \"secp256k1.h\"\n    5 | ",
           "content_sha256": "1b629d577e7d70d59383b1579315be3bf12eeca54bf16ca67903eecec13b55a4",
           "source_sha256": "b7283d4cc9c13bb2572dc92e69cea76f3270403baf5748ea4d91a1064b951b85",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.679380+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.371262+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_preallocated.h#L4"
         },
         {
@@ -1421,8 +1535,8 @@
           "content": "    3 | \n    4 | #include \"secp256k1.h\"\n    5 | ",
           "content_sha256": "1b629d577e7d70d59383b1579315be3bf12eeca54bf16ca67903eecec13b55a4",
           "source_sha256": "3b2efb3ccf53e9f1bce93a4afae31946585958d5cba3b38fdfb1eea4c6ce2622",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.679384+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.371269+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_recovery.h#L4"
         },
         {
@@ -1432,8 +1546,8 @@
           "content": "   51 |     const secp256k1_context *ctx,\n   52 |     secp256k1_ecdsa_signature *sig,\n   53 |     const secp256k1_ecdsa_recoverable_signature *sigin",
           "content_sha256": "995bb88bfce1fba4d66a56f3a87a98cd29136c0be9615f1b82a3199c812c4092",
           "source_sha256": "3b2efb3ccf53e9f1bce93a4afae31946585958d5cba3b38fdfb1eea4c6ce2622",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.679389+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.371276+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_recovery.h#L52"
         },
         {
@@ -1443,15 +1557,15 @@
           "content": "   83 |  */\n   84 | SECP256K1_API int secp256k1_ecdsa_sign_recoverable(\n   85 |     const secp256k1_context *ctx,",
           "content_sha256": "c272ad9ed8375232acd4b7ccfcbb427af2bb07e4707e2f0c473309ffda296a45",
           "source_sha256": "3b2efb3ccf53e9f1bce93a4afae31946585958d5cba3b38fdfb1eea4c6ce2622",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.679394+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.371282+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_recovery.h#L84"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите ECDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -1466,7 +1580,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -1476,14 +1590,14 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь ECDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "7f43b410-7b0e-4b43-ab20-f4df90eed513",
-      "public_id": "QSI-2026-49512",
+      "id": "8ad4ccf2-3017-4274-9b31-31332e0b72e6",
+      "public_id": "QSI-2026-71943",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый Schnorr (BIP-340): подпись транзакций и сообщений (3 файл(ов))",
       "description": "18 упоминаний Schnorr (BIP-340) в 3 файл(ах), например include/secp256k1_schnorrsig.h:82. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.",
@@ -1507,8 +1621,8 @@
       },
       "affected_asset": "source-code:Schnorr (BIP-340):transaction_signing",
       "data_source": "include/secp256k1_schnorrsig.h",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:21:32.686930+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:13:58.384624+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -1604,8 +1718,8 @@
           "content": "   81 |  */\n   82 | typedef struct secp256k1_schnorrsig_extraparams {\n   83 |     unsigned char magic[4];",
           "content_sha256": "6aae3b20f8f8b503597acb97fe491246b6777b5a9660b8a41542605d18aab6f4",
           "source_sha256": "9b72c2199046d815df533d61a0287c1f4ca73cdef2195666c0c57d284e0c84cc",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.718862+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.407454+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_schnorrsig.h#L82"
         },
         {
@@ -1615,8 +1729,8 @@
           "content": "   85 |     void *ndata;\n   86 | } secp256k1_schnorrsig_extraparams;\n   87 | ",
           "content_sha256": "43d5f6045ac4e6b23daf11fd6c10022dca16ca76afd775c3ee898ddbef44d5bd",
           "source_sha256": "9b72c2199046d815df533d61a0287c1f4ca73cdef2195666c0c57d284e0c84cc",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.718872+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.407470+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_schnorrsig.h#L86"
         },
         {
@@ -1626,8 +1740,8 @@
           "content": "  118 |  */\n  119 | SECP256K1_API int secp256k1_schnorrsig_sign32(\n  120 |     const secp256k1_context *ctx,",
           "content_sha256": "1e555d327421285c8a81345e58876f5f2f017571adb2f2168aafc7c44770594c",
           "source_sha256": "9b72c2199046d815df533d61a0287c1f4ca73cdef2195666c0c57d284e0c84cc",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.718877+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.407479+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_schnorrsig.h#L119"
         },
         {
@@ -1637,8 +1751,8 @@
           "content": "  582 |     secp256k1_musig_nonce_process_internal(ctx, &session_i.fin_nonce_parity, fin_nonce, &session_i.noncecoef, aggnonce_pts, agg_pk32, msg32);\n  583 |     secp256k1_schnorrsig_challenge(&ctx->hash_ctx, &session_i.challenge, fin_nonce, msg32, 32, agg_pk32);\n  584 | ",
           "content_sha256": "2e03141f0127e0e58b8914535733b1f53be2291dc17ff0e8aaecf8ecc7e27d15",
           "source_sha256": "8ddcdf7e501a487213289db68f45e4183bd9cba6901c10c329b82efaecc24cf3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.718881+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.407488+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/src/modules/musig/session_impl.h#L583"
         },
         {
@@ -1648,8 +1762,8 @@
           "content": "   97 |  * SHA256 to SHA256(\"BIP0340/challenge\")||SHA256(\"BIP0340/challenge\"). */\n   98 | static void secp256k1_schnorrsig_sha256_tagged(secp256k1_sha256 *sha) {\n   99 |     static const uint32_t midstate[8] = {",
           "content_sha256": "a1153ae2ef17b61baf8d2585aa893927fd88f650b34ce0d8166071a4d0fd904f",
           "source_sha256": "06b4bce1f64657f9a21b78de77e8215e2d0b5f9da128fe4fa5f8dfe27f5dfe8e",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.718886+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.407498+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/src/modules/schnorrsig/main_impl.h#L98"
         },
         {
@@ -1659,8 +1773,8 @@
           "content": "  105 | \n  106 | static void secp256k1_schnorrsig_challenge(const secp256k1_hash_ctx *hash_ctx, secp256k1_scalar* e, const unsigned char *r32, const unsigned char *msg, size_t msglen, const unsigned char *pubkey32)\n  107 | {",
           "content_sha256": "f299d1f78d3628291910977b1ab869c1f4322bf525ee5240bf39f43fcf9a3411",
           "source_sha256": "06b4bce1f64657f9a21b78de77e8215e2d0b5f9da128fe4fa5f8dfe27f5dfe8e",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.718890+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.407507+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/src/modules/schnorrsig/main_impl.h#L106"
         },
         {
@@ -1670,15 +1784,15 @@
           "content": "  111 |     /* tagged hash(r.x, pk.x, msg) */\n  112 |     secp256k1_schnorrsig_sha256_tagged(&sha);\n  113 |     secp256k1_sha256_write(hash_ctx, &sha, r32, 32);",
           "content_sha256": "a0a16dc204430e96c9903e6ee6ef21caae66df417cf75c5030f669edff995e9b",
           "source_sha256": "06b4bce1f64657f9a21b78de77e8215e2d0b5f9da128fe4fa5f8dfe27f5dfe8e",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.718895+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.407516+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/src/modules/schnorrsig/main_impl.h#L112"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования Schnorr (BIP-340) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите Schnorr (BIP-340) (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -1693,7 +1807,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию Schnorr (BIP-340) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с Schnorr (BIP-340) на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -1703,19 +1817,19 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь Schnorr (BIP-340) только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "2c4dc5ad-46f4-4e6d-8ac7-a212047fc52f",
-      "public_id": "QSI-2026-49511",
+      "id": "5a29e178-e834-454c-a180-a408d760e397",
+      "public_id": "QSI-2026-71942",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый ECDH: роль не определена (4 файл(ов))",
       "description": "5 упоминаний ECDH в 4 файл(ах), например include/secp256k1_ecdh.h:50. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
       "impact": "Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).",
-      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.",
+      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.",
       "retest": "Повторите инвентаризацию после рефакторинга.",
       "limitations": "Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.",
       "method": "Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.",
@@ -1734,8 +1848,8 @@
       },
       "affected_asset": "source-code:ECDH:general",
       "data_source": "include/secp256k1_ecdh.h",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:21:32.676775+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:13:58.366935+00:00",
       "risk_score": 40.2,
       "risk_breakdown": {
         "mosca": {
@@ -1831,8 +1945,8 @@
           "content": "   49 |  */\n   50 | SECP256K1_API SECP256K1_WARN_UNUSED_RESULT int secp256k1_ecdh(\n   51 |   const secp256k1_context *ctx,",
           "content_sha256": "641884d8d53d3f43ec90d963426eda40966aae93ee201bbf706e33e7537f4b7b",
           "source_sha256": "ad314d14cb79a79d4113862f21e0deccf37962db7811c801dab2899f91dd8222",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.689367+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.389507+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_ecdh.h#L50"
         },
         {
@@ -1842,8 +1956,8 @@
           "content": "  184 |  */\n  185 | SECP256K1_API SECP256K1_WARN_UNUSED_RESULT int secp256k1_ellswift_xdh(\n  186 |   const secp256k1_context *ctx,",
           "content_sha256": "8d490ffc4815c2dafa571febfad7fdc9daec24e68abb60bbbe6b5ba4b16682fd",
           "source_sha256": "620db468b1c13968946e9f404ceb59a3f11c895603bf1dcd3399567d7bf10e99",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.689376+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.389520+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/include/secp256k1_ellswift.h#L185"
         },
         {
@@ -1853,8 +1967,8 @@
           "content": "    9 | \n   10 | #include \"../../../include/secp256k1_ecdh.h\"\n   11 | #include \"../../ecmult_const_impl.h\"",
           "content_sha256": "65d8983e01c7b44d6401a1272abfba2e129f3af0eaaa88497c0a871435e4b134",
           "source_sha256": "f28e34d72a3eeb1c726a8a8b390984eeef17089a5316153b71e234d9cf6c286f",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.689381+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.389527+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/src/modules/ecdh/main_impl.h#L10"
         },
         {
@@ -1864,8 +1978,8 @@
           "content": "   33 | \n   34 | int secp256k1_ecdh(const secp256k1_context* ctx, unsigned char *output, const secp256k1_pubkey *point, const unsigned char *scalar, secp256k1_ecdh_hash_function hashfp, void *data) {\n   35 |     int ret = 0;",
           "content_sha256": "ac3946003039187b7456e5d15a38ba2eaf4d0fd3561977c68503dc905bc42125",
           "source_sha256": "f28e34d72a3eeb1c726a8a8b390984eeef17089a5316153b71e234d9cf6c286f",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.689386+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.389533+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/src/modules/ecdh/main_impl.h#L34"
         },
         {
@@ -1875,15 +1989,15 @@
           "content": "  535 | \n  536 | int secp256k1_ellswift_xdh(const secp256k1_context *ctx, unsigned char *output, const unsigned char *ell_a64, const unsigned char *ell_b64, const unsigned char *seckey32, int party, secp256k1_ellswift_xdh_hash_function hashfp, void *data) {\n  537 |     int ret = 0;",
           "content_sha256": "1cf2bfcf58034a3e05e2b2902c067a78b504ed69a6d8b58a7c8c176eaa745cdc",
           "source_sha256": "5cafe952c236510ba2352ed59f6cca808037bed210bd76cbf3610aa7e2d3aaa3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.689390+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.389539+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/src/modules/ellswift/main_impl.h#L536"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите ECDH (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -1898,7 +2012,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с ECDH на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -1908,14 +2022,14 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь ECDH только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "f90ec33a-692f-4237-b5d9-4519767ceb18",
-      "public_id": "QSI-2026-49509",
+      "id": "e8b3e28d-c9ab-4ca4-9d26-1a31ff8e56b5",
+      "public_id": "QSI-2026-71940",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый ECDSA: роль не определена (13 файл(ов))",
       "description": "19 упоминаний ECDSA в 13 файл(ах), например contrib/lax_der_parsing.c:11. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
@@ -1939,8 +2053,8 @@
       },
       "affected_asset": "source-code:ECDSA:general",
       "data_source": "contrib/lax_der_parsing.c",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:21:32.652858+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:13:58.314472+00:00",
       "risk_score": 31.2,
       "risk_breakdown": {
         "mosca": {
@@ -2036,8 +2150,8 @@
           "content": "   10 | \n   11 | int ecdsa_signature_parse_der_lax(const secp256k1_context* ctx, secp256k1_ecdsa_signature* sig, const unsigned char *input, size_t inputlen) {\n   12 |     size_t rpos, rlen, spos, slen;",
           "content_sha256": "9197354c850cb53bbc475b348c0f97bb3f550706fcced8bf483336d626575330",
           "source_sha256": "4da2ecdc0a3b9dbb9029d188bb0243764a3c2f2324613a688f1ac4d3fc878851",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.664663+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.342089+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/contrib/lax_der_parsing.c#L11"
         },
         {
@@ -2047,8 +2161,8 @@
           "content": "   18 |     /* Hack to initialize sig with a correctly-parsed but invalid signature. */\n   19 |     secp256k1_ecdsa_signature_parse_compact(ctx, sig, tmpsig);\n   20 | ",
           "content_sha256": "234aeaaf6b28e1d2ff43854e60a3119e3c3f55229e18841e2dc766404eab65d0",
           "source_sha256": "4da2ecdc0a3b9dbb9029d188bb0243764a3c2f2324613a688f1ac4d3fc878851",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.664672+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.342111+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/contrib/lax_der_parsing.c#L19"
         },
         {
@@ -2058,8 +2172,8 @@
           "content": "  139 |     if (!overflow) {\n  140 |         overflow = !secp256k1_ecdsa_signature_parse_compact(ctx, sig, tmpsig);\n  141 |     }",
           "content_sha256": "75ad5d0cba25ca64adb6d971da937879704b4abc8845c17dc1da9fa1eb773e5e",
           "source_sha256": "4da2ecdc0a3b9dbb9029d188bb0243764a3c2f2324613a688f1ac4d3fc878851",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.664677+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.342122+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/contrib/lax_der_parsing.c#L140"
         },
         {
@@ -2069,8 +2183,8 @@
           "content": "   56 |    files (such as tests.c) without the need to set an explicit -I flag,\n   57 |    which would be necessary to locate secp256k1.h. */\n   58 | #ifndef SECP256K1_H",
           "content_sha256": "25af7e242d92af0d3c46ae8d8a48030e247c4bfdeba65068030e64eb4c88c912",
           "source_sha256": "7f3e8ba009f19a5f2759c9065af02cc8e62351100d69f8ae7e762fa4b65ea675",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.664682+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.342130+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/contrib/lax_der_parsing.h#L57"
         },
         {
@@ -2080,8 +2194,8 @@
           "content": "   58 | #ifndef SECP256K1_H\n   59 | #include <secp256k1.h>\n   60 | #endif",
           "content_sha256": "4c35a81e99a7eaf5ea7315346f3b8cacb0832f7c4a3b1a3d003ff0bd3b6a82c1",
           "source_sha256": "7f3e8ba009f19a5f2759c9065af02cc8e62351100d69f8ae7e762fa4b65ea675",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.664688+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.342139+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/contrib/lax_der_parsing.h#L59"
         },
         {
@@ -2091,8 +2205,8 @@
           "content": "   87 |     const secp256k1_context* ctx,\n   88 |     secp256k1_ecdsa_signature* sig,\n   89 |     const unsigned char *input,",
           "content_sha256": "85efcade66268dd4d0b42e8f31b634ea4cd93d9d55cdc2e036715108d8697665",
           "source_sha256": "7f3e8ba009f19a5f2759c9065af02cc8e62351100d69f8ae7e762fa4b65ea675",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.664692+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.342147+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/contrib/lax_der_parsing.h#L88"
         },
         {
@@ -2102,8 +2216,8 @@
           "content": "   33 |    files (such as tests.c) without the need to set an explicit -I flag,\n   34 |    which would be necessary to locate secp256k1.h. */\n   35 | #ifndef SECP256K1_H",
           "content_sha256": "163cac24f6b60e798317e2383fb603da718e728035262dc9759d7cf3fbd47b4f",
           "source_sha256": "3420812d623c0f2f86debe0535f98eab9b929036bb2fee2de8e3b1adc3e1a0b9",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.664697+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.342155+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/contrib/lax_der_privatekey_parsing.h#L34"
         },
         {
@@ -2113,8 +2227,8 @@
           "content": "   35 | #ifndef SECP256K1_H\n   36 | #include <secp256k1.h>\n   37 | #endif",
           "content_sha256": "2741d1869779ddac4f151ac1740c338ba299b2bed7b98a38e6042acb62fca350",
           "source_sha256": "3420812d623c0f2f86debe0535f98eab9b929036bb2fee2de8e3b1adc3e1a0b9",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.664702+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.342163+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/contrib/lax_der_privatekey_parsing.h#L36"
         },
         {
@@ -2124,8 +2238,8 @@
           "content": "   12 | \n   13 | #include \"../include/secp256k1.h\"\n   14 | ",
           "content_sha256": "61f85bd18d379195f21a0c30c8cd92f4b059f0d2b0cd5bf011746062d05a279c",
           "source_sha256": "4a30c765a9bd49b57bba6a0879fdea66f915f606e6f9f4c92abf580668d50999",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.664706+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.342171+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/src/hash.h#L13"
         },
         {
@@ -2135,15 +2249,15 @@
           "content": "    8 | \n    9 | #include \"../../../include/secp256k1.h\"\n   10 | #include \"../../../include/secp256k1_ellswift.h\"",
           "content_sha256": "8fa6b9f415ac1794e5b54b7b69fe2278bcaf5d885b59bc227dda4f5a01c0796b",
           "source_sha256": "5cafe952c236510ba2352ed59f6cca808037bed210bd76cbf3610aa7e2d3aaa3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:21:32.664711+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.342178+00:00",
           "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/src/modules/ellswift/main_impl.h#L9"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите ECDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -2158,7 +2272,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -2168,7 +2282,135 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь ECDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "5d37d26b-a144-4a7c-9f2a-c7894f360065",
+      "public_id": "QSI-2026-71944",
+      "rule_id": "PQ-SIZE-LIMITS",
+      "title": "Размеры подписей и ключей заданы без названия алгоритма: мест — 1",
+      "description": "Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 1, файлов: 1. Уровни: код. Первое место — src/modules/silentpayments/main_impl.h:68.",
+      "impact": "Подпись ML-DSA-65 занимает 3 309 байт, её открытый ключ — 1 952 (FIPS 204), подпись SLH-DSA-128s — 7 856 байт (FIPS 205). Каждое из этих мест их отклонит, поэтому библиотека под ними может быть готова, а продукт — нет. Дольше всего меняются контракты, базы данных и интерфейсы: развёрнутый контракт новой длине не научить, а от остального зависят другие системы. Это работа для плана перехода, а не слабость сегодня.",
+      "recommendation": "В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы.",
+      "retest": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+      "limitations": "Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта.",
+      "method": "Классический размер рядом с именем подписи или открытого ключа: в сравнении, массиве, константе, столбце, схеме или списке параметров (v, r, s); размеры, при которых назван алгоритм, хеши, подписи HMAC и вебхуков, тесты, сгенерированный и сторонний код не учтены.",
+      "repro": "Откройте src/modules/silentpayments/main_impl.h:68 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.",
+      "category": "source_code",
+      "classification": "improvement",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": null,
+      "affected_asset": "source code",
+      "data_source": "src/modules/silentpayments/main_impl.h",
+      "analyzer": "size_limits 1.57.0",
+      "detected_at": "2026-12-24T20:13:58.402040+00:00",
+      "risk_score": 30.4,
+      "risk_breakdown": {
+        "score": 30.4,
+        "factors": {
+          "ease": 0.6,
+          "asset": 0.6,
+          "impact": 0.54,
+          "urgency": 1.0,
+          "exposure": 0.6,
+          "severity": 0.05,
+          "exploitability": 0.05
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 38.05,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 10.8,
+          "urgency": 10.0,
+          "exposure": 9.0,
+          "severity": 1.25,
+          "exploitability": 1.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "FIPS204",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final",
+          "title": "FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+          "status": "final (August 2024)",
+          "publisher": "NIST"
+        },
+        {
+          "key": "FIPS205",
+          "url": "https://csrc.nist.gov/pubs/fips/205/final",
+          "title": "FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+          "status": "final (August 2024)",
+          "publisher": "NIST"
+        },
+        {
+          "key": "CIRCLE-PQ-TARGETS-2026",
+          "url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+          "title": "Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers",
+          "status": "published 2026-12-14; asks the ecosystem to aim for the same date",
+          "publisher": "Circle"
+        },
+        {
+          "key": "ERC-1271",
+          "url": "https://eips.ethereum.org/EIPS/eip-1271",
+          "title": "ERC-1271 — Standard Signature Validation Method for Contracts",
+          "status": "Final",
+          "publisher": "Ethereum Improvement Proposals"
+        },
+        {
+          "key": "ERC-7913",
+          "url": "https://eips.ethereum.org/EIPS/eip-7913",
+          "title": "ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key)",
+          "status": "Final",
+          "publisher": "Ethereum Improvement Proposals"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "file_excerpt",
+          "source": "src/modules/silentpayments/main_impl.h",
+          "location": "line 68",
+          "content": "   68 |     unsigned char pubkey_sum_ser[33];",
+          "content_sha256": "42002379abfb0073cd418d193e5f48addfc8217bc541cc513ef388fa1917ffc7",
+          "source_sha256": "5a6a8a55d141bd76689653d530cc4aa25e297d6d309985aab0b02e67d3a26cd7",
+          "collector": "size_limits 1.57.0",
+          "collected_at": "2026-12-24T20:13:58.462893+00:00",
+          "url": "https://github.com/bitcoin-core/secp256k1/blob/1b4181f93f7a53639223ced4c347d0d0d2c2ff9c/src/modules/silentpayments/main_impl.h#L68"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы.",
+          "rationale": "Подпись ML-DSA-65 занимает 3 309 байт, её открытый ключ — 1 952 (FIPS 204), подпись SLH-DSA-128s — 7 856 байт (FIPS 205). Каждое из этих мест их отклонит, поэтому библиотека под ними может быть готова, а продукт — нет. Дольше всего меняются контракты, базы данных и интерфейсы: развёрнутый контракт новой длине не научить, а от остального зависят другие системы. Это работа для плана перехода, а не слабость сегодня.",
+          "expected_outcome": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+          "priority": "P4",
+          "horizon_days": 90,
+          "complexity": "medium",
+          "dependencies": "",
+          "side_effects": "",
+          "pre_tests": "Откройте src/modules/silentpayments/main_impl.h:68 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.",
+          "post_tests": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+          "closure_criteria": "Повторно просканируйте код и проверьте места вызова из доказательства.",
           "status": "todo"
         }
       ]
@@ -2195,10 +2437,10 @@
     },
     "assumptions": "Допущения планирования: x для обмена ключами, x для подписей, y — значения по умолчанию профиля риска «Криптобиржа, кастодиан или кошелёк», а не данные клиента; с фактическими сроками клиента вывод может измениться.",
     "pq_findings": [
-      "QSI-2026-49510",
-      "QSI-2026-49512",
-      "QSI-2026-49511",
-      "QSI-2026-49509"
+      "QSI-2026-71941",
+      "QSI-2026-71943",
+      "QSI-2026-71942",
+      "QSI-2026-71940"
     ],
     "roles": [
       {
@@ -2218,15 +2460,15 @@
           }
         ],
         "findings": [
-          "QSI-2026-49510",
-          "QSI-2026-49512"
+          "QSI-2026-71941",
+          "QSI-2026-71943"
         ],
         "files": 13
       },
       {
         "role": "general",
         "label": "роль не определена",
-        "action": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости",
+        "action": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости",
         "criticality": 3,
         "severity": "medium",
         "algorithms": [
@@ -2240,8 +2482,8 @@
           }
         ],
         "findings": [
-          "QSI-2026-49509",
-          "QSI-2026-49511"
+          "QSI-2026-71940",
+          "QSI-2026-71942"
         ],
         "files": 17
       }
@@ -2331,6 +2573,224 @@
         ]
       }
     ],
+    "cnsa2": {
+      "verdict": "Пока не CNSA 2.0. Строки инвентаризации: вне набора — 24; нужно проверить набор параметров — 16.",
+      "counts": {
+        "cnsa2": 0,
+        "conditional": 0,
+        "cnsa1": 0,
+        "outside": 24,
+        "parameter": 16
+      },
+      "groups": [
+        {
+          "key": "outside",
+          "label": "Не входит в CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "ECDSA",
+              "parameter": "secp256k1",
+              "registry_id": "ecdsa",
+              "rows": 20,
+              "expects": "ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS)",
+              "nsa": "NSA's advisory of 02.12.2026 names elliptic curves other than P-384 or P-521 for ECDSA among the algorithms to flag in the inventory; not part of CNSA 1.0 or CNSA 2.0."
+            },
+            {
+              "algorithm": "Schnorr (BIP-340)",
+              "parameter": "",
+              "registry_id": "schnorr-bip340",
+              "rows": 3,
+              "expects": "ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS)",
+              "nsa": ""
+            },
+            {
+              "algorithm": "SHA-2",
+              "parameter": "SHA-256",
+              "registry_id": "sha-2",
+              "rows": 1,
+              "expects": "SHA-384 или SHA-512",
+              "nsa": "CNSA 2.0 uses SHA-384 or SHA-512."
+            }
+          ]
+        },
+        {
+          "key": "parameter",
+          "label": "Зависит от набора параметров",
+          "items": [
+            {
+              "algorithm": "ECDSA",
+              "parameter": "",
+              "registry_id": "ecdsa",
+              "rows": 12,
+              "expects": "P-384: только CNSA 1.0; CNSA 2.0: ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS)",
+              "nsa": "CNSA 1.0 only, and over P-384 only. CNSA 2.0 replaces it with ML-DSA-87."
+            },
+            {
+              "algorithm": "ECDH",
+              "parameter": "",
+              "registry_id": "ecdh",
+              "rows": 4,
+              "expects": "P-384: только CNSA 1.0; CNSA 2.0: ML-KEM-1024",
+              "nsa": "CNSA 1.0 only, and over P-384 only. CNSA 2.0 replaces it with ML-KEM-1024."
+            }
+          ]
+        }
+      ],
+      "apart": "",
+      "not_assessed": 0,
+      "libraries": 0,
+      "unresolved": 0,
+      "advisory": {
+        "title": "Названо в рекомендации АНБ от 2 декабря 2026",
+        "rows": 20,
+        "lead": "Рекомендация просит отметить в инвентаризации, в частности, DSA, эллиптические кривые, кроме P-384 и P-521, для ECDH и ECDSA, EdDSA, устаревшие группы Диффи — Хеллмана и криптографию на спариваниях. Строк инвентаризации этих видов: 20.",
+        "items": [
+          {
+            "category": "ecc",
+            "label": "ECDH или ECDSA на кривой, кроме P-384 и P-521",
+            "algorithm": "ECDSA",
+            "parameter": "secp256k1",
+            "rows": 20
+          }
+        ],
+        "note": "Ни один алгоритм АНБ сломанным не называет. Специалисты читают перечень как предупреждение о 256-битных эллиптических кривых (P-256, Curve25519/Ed25519); временной мерой рекомендация оставляет RSA от 3072 бит и P-384 и разрешает гибриды по RFC 10024. Другие схемы на тех же кривых (Schnorr BIP-340, FROST, sr25519) не названы и здесь не считаются, хотя опираются на тот же дискретный логарифм.",
+        "sources": [
+          "NSA-CSA-PQC-2026",
+          "VALSORDA-NSA-2026"
+        ]
+      },
+      "note": "CNSA 2.0 обязателен для систем национальной безопасности США и, через NIAP, для продуктов, которые для них оцениваются; для остальных это самый строгий публичный профиль. Перечень закрыт: алгоритм, которого в наборе нет, в него не входит. Это взгляд на инвентаризацию, а не заключение о соответствии: отвечает ли конфигурация TLS или SSH профилям АНБ (только TLS 1.3, единственная группа ML-KEM-1024, ML-DSA-87, без early data; для SSH — mlkem1024-sha384 и ssh-mldsa-87) и прошли ли реализации валидацию, проверяется отдельно. FAQ АНБ добавляет: криптовалюты, как правило, не относятся к системам национальной безопасности — их сообщества сами оценивают риски и решают, следовать ли публичным рекомендациям АНБ.",
+      "timeline": [
+        {
+          "when": "2025",
+          "what": "Подпись ПО и прошивок; браузеры, серверы и облачные сервисы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "2026",
+          "what": "Сетевое оборудование (VPN, маршрутизаторы): поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "13 окт. 2026",
+          "what": "FAQ CNSA 2.0, версия 2.2: повторяет сроки CNSS Policy 15; хеш-подписи сужены до одноуровневых LMS и XMSS; SLH-DSA, HashML-DSA и SHA-3 общего назначения не допускаются; FN-DSA добавлять не будут.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2 дек. 2026",
+          "what": "Рекомендация «Immediate Actions to Push Toward Post-Quantum»: ускорить переход сейчас; отметить DSA, кривые кроме P-384/P-521, EdDSA, устаревшие группы DH и спаривания; гибрид по RFC 10024, где нужен; корни — RSA от 3072 бит или P-384; CNSA 1.0 как временная мера.",
+          "sources": [
+            "NSA-CSA-PQC-2026"
+          ]
+        },
+        {
+          "when": "1 янв. 2027",
+          "what": "Новые закупки для систем национальной безопасности — только с CNSA 2.0, если не оговорено иное; ни одного нового продукта с зашитым корнем доверия на квантово-уязвимом примитиве; NIAP принимает на оценку только продукты, соответствующие хотя бы CNSA 1.0.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ",
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2027",
+          "what": "Операционные системы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "конец 2027",
+          "what": "NIAP, по ожиданию АНБ, начнёт архивировать сертификаты частично квантово-стойких и квантово-уязвимых продуктов; продукты с архивными сертификатами для систем нацбезопасности больше не годятся.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "1 янв. 2028",
+          "what": "NIAP принимает на оценку только продукты, у которых CNSA 2.0 во всех криптографических функциях.",
+          "sources": [
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2030",
+          "what": "Подпись ПО и прошивок, сетевое оборудование: только CNSA 2.0; специализированное оборудование: поддерживать и предпочитать (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "31 дек. 2030",
+          "what": "Оборудование и сервисы систем нацбезопасности, не поддерживающие CNSA 2.0, выводятся из эксплуатации, если нет исключения; шифрование, по ожиданию АНБ, становится квантово-стойким по умолчанию. Указ 14412: постквантовое установление ключей в федеральных гражданских системах из перечня.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "31 дек. 2031",
+          "what": "CNSA 2.0 обязателен, если не оговорено иное: полная квантовая стойкость систем нацбезопасности. Указ 14412: полная квантовая стойкость, включая подписи, в федеральных гражданских системах из перечня.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2033",
+          "what": "Рекомендация 2022 г.: браузеры, серверы, облачные сервисы, ОС и специализированное оборудование — только CNSA 2.0; собственные приложения и унаследованное оборудование обновлены или заменены. CNSS Policy 15 теперь требует полного перехода к 31.12.2031.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2035",
+          "what": "Все системы национальной безопасности устойчивы к квантовым атакам (NSM-10); АНБ рассчитывает успеть заметно раньше.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        }
+      ],
+      "sources": [
+        "CNSA2",
+        "CNSA2-FAQ",
+        "CNSSP15",
+        "NSA-CNSA2-TLS",
+        "NSA-CNSA2-SSH",
+        "NSA-CNSA2-PKIX",
+        "NIAP-PL33",
+        "NSA-CSA-PQC-2026",
+        "NSA-PR-PQC-2026",
+        "VALSORDA-NSA-2026"
+      ]
+    },
+    "itsp40062": {
+      "title": "ITSP.40.062 Киберцентра Канады: настройки сетевых протоколов",
+      "verdict": "В исходных данных нет настроек TLS, SSH или IPsec, поэтому ITSP.40.062 не применялся.",
+      "counts": {
+        "recommended": 0,
+        "sufficient": 0,
+        "phase_out": 0,
+        "not_listed": 0,
+        "do_not_use": 0,
+        "deferred": 0
+      },
+      "total": 0,
+      "protocols": [],
+      "note": "ITSP.40.062 — руководство Киберцентра Канады по настройке TLS, IPsec и SSH для информации UNCLASSIFIED, PROTECTED A и PROTECTED B; его перечни называют настройки, соответствующие ITSP.40.111. Раздел 9 откладывает постквантовые настройки до готовности стандартов протоколов, поэтому постквантовые и гибридные настройки помечены «документ откладывает», а не «нет в перечне». Для TLS 1.3 такой стандарт уже есть: RFC 10024 (август 2026) описывает X25519MLKEM768, SecP256r1MLKEM768 и SecP384r1MLKEM1024. Строки шифров из ключевых слов OpenSSL (HIGH, ECDHE+AESGCM) раскрываются по-разному в разных версиях OpenSSL и не оцениваются; их перечисляют заметки о покрытии.",
+      "sources": [
+        "CCCS-ITSP-40-062",
+        "RFC10024"
+      ]
+    },
     "crqc_basis": {
       "likelihood": [
         {
@@ -2370,7 +2830,7 @@
     "90": [
       {
         "kind": "mitigation",
-        "action": "Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите ECDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -2382,13 +2842,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-49510",
+        "finding": "QSI-2026-71941",
         "finding_title": "Квантово-уязвимый ECDSA: подпись транзакций и сообщений (10 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Внесите использования Schnorr (BIP-340) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите Schnorr (BIP-340) (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -2400,13 +2860,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-49512",
+        "finding": "QSI-2026-71943",
         "finding_title": "Квантово-уязвимый Schnorr (BIP-340): подпись транзакций и сообщений (3 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите ECDH (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -2418,13 +2878,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-49511",
+        "finding": "QSI-2026-71942",
         "finding_title": "Квантово-уязвимый ECDH: роль не определена (4 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите ECDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -2436,13 +2896,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-49509",
+        "finding": "QSI-2026-71940",
         "finding_title": "Квантово-уязвимый ECDSA: роль не определена (13 файл(ов))",
         "severity": "info"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -2452,15 +2912,15 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь ECDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-49510",
+        "finding": "QSI-2026-71941",
         "finding_title": "Квантово-уязвимый ECDSA: подпись транзакций и сообщений (10 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию Schnorr (BIP-340) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с Schnorr (BIP-340) на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -2470,15 +2930,15 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь Schnorr (BIP-340) только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-49512",
+        "finding": "QSI-2026-71943",
         "finding_title": "Квантово-уязвимый Schnorr (BIP-340): подпись транзакций и сообщений (3 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с ECDH на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -2488,15 +2948,15 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь ECDH только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-49511",
+        "finding": "QSI-2026-71942",
         "finding_title": "Квантово-уязвимый ECDH: роль не определена (4 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -2506,10 +2966,28 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь ECDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-49509",
+        "finding": "QSI-2026-71940",
         "finding_title": "Квантово-уязвимый ECDSA: роль не определена (13 файл(ов))",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы.",
+        "rationale": "Подпись ML-DSA-65 занимает 3 309 байт, её открытый ключ — 1 952 (FIPS 204), подпись SLH-DSA-128s — 7 856 байт (FIPS 205). Каждое из этих мест их отклонит, поэтому библиотека под ними может быть готова, а продукт — нет. Дольше всего меняются контракты, базы данных и интерфейсы: развёрнутый контракт новой длине не научить, а от остального зависят другие системы. Это работа для плана перехода, а не слабость сегодня.",
+        "expected_outcome": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+        "priority": "P4",
+        "horizon_days": 90,
+        "complexity": "medium",
+        "dependencies": "",
+        "side_effects": "",
+        "pre_tests": "Откройте src/modules/silentpayments/main_impl.h:68 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.",
+        "post_tests": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+        "closure_criteria": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+        "status": "todo",
+        "finding": "QSI-2026-71944",
+        "finding_title": "Размеры подписей и ключей заданы без названия алгоритма: мест — 1",
         "severity": "info"
       }
     ]
@@ -2517,34 +2995,46 @@
   "tools": [
     {
       "name": "blockchain",
-      "version": "1.0.0"
+      "version": "1.0.1"
+    },
+    {
+      "name": "bn254",
+      "version": "1.0.2"
     },
     {
       "name": "certificates",
-      "version": "1.2.0"
-    },
-    {
-      "name": "chain_map",
-      "version": "1.0.0"
-    },
-    {
-      "name": "configs",
-      "version": "1.1.0"
-    },
-    {
-      "name": "crediting",
       "version": "1.4.0"
     },
     {
+      "name": "chain_map",
+      "version": "1.2.5"
+    },
+    {
+      "name": "configs",
+      "version": "1.3.0"
+    },
+    {
+      "name": "crediting",
+      "version": "1.5.2"
+    },
+    {
       "name": "dependencies",
-      "version": "1.6.0"
+      "version": "1.7.0"
+    },
+    {
+      "name": "ebics",
+      "version": "1.1.0"
     },
     {
       "name": "hndl",
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "inventory_document",
+      "version": "1.2.1"
+    },
+    {
+      "name": "jvm_crypto",
       "version": "1.1.0"
     },
     {
@@ -2556,36 +3046,60 @@
       "version": "1.0.0"
     },
     {
-      "name": "solidity",
-      "version": "1.8.1"
-    },
-    {
-      "name": "source_code",
-      "version": "1.11.0"
-    },
-    {
-      "name": "tls_code",
+      "name": "pq_diversity",
       "version": "1.1.0"
     },
     {
-      "name": "tls_live",
+      "name": "reserve_keys",
       "version": "1.0.0"
+    },
+    {
+      "name": "size_limits",
+      "version": "1.1.0"
+    },
+    {
+      "name": "solidity",
+      "version": "1.12.3"
+    },
+    {
+      "name": "source_code",
+      "version": "1.27.0"
+    },
+    {
+      "name": "tls_code",
+      "version": "1.2.0"
+    },
+    {
+      "name": "tls_live",
+      "version": "1.1.0"
+    },
+    {
+      "name": "token_control",
+      "version": "1.1.0"
     },
     {
       "name": "ton_contracts",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "name": "validator_keys",
-      "version": "1.2.0"
+      "version": "1.5.0"
     },
     {
       "name": "wallet_login",
       "version": "1.0.0"
     },
     {
+      "name": "withdrawal_contracts",
+      "version": "1.0.0"
+    },
+    {
+      "name": "zk_params",
+      "version": "1.0.0"
+    },
+    {
       "name": "qsi-engine",
-      "version": "1.20.0"
+      "version": "1.57.0"
     },
     {
       "name": "OSV.dev API",
@@ -2593,6 +3107,20 @@
     }
   ],
   "references": [
+    {
+      "key": "NSA-CNSA2-SSH",
+      "title": "A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication."
+    },
+    {
+      "key": "NSA-CNSA2-TLS",
+      "title": "A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+      "status": "Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant."
+    },
     {
       "key": "CNS2017",
       "title": "A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847)",
@@ -2615,6 +3143,20 @@
       "status": "peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space"
     },
     {
+      "key": "CNSSP15",
+      "title": "CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025)",
+      "publisher": "Committee on National Security Systems",
+      "url": "https://www.cnss.gov/CNSS/issuances/Policies.cfm",
+      "status": "national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI."
+    },
+    {
+      "key": "CIRCLE-PQ-TARGETS-2026",
+      "url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+      "title": "Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers",
+      "status": "published 2026-12-14; asks the ecosystem to aim for the same date",
+      "publisher": "Circle"
+    },
+    {
       "key": "CVSS31",
       "title": "Common Vulnerability Scoring System v3.1: Specification Document",
       "publisher": "FIRST",
@@ -2634,6 +3176,27 @@
       "publisher": "arXiv",
       "url": "https://arxiv.org/abs/2306.08585",
       "status": "preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions"
+    },
+    {
+      "key": "ERC-1271",
+      "url": "https://eips.ethereum.org/EIPS/eip-1271",
+      "title": "ERC-1271 — Standard Signature Validation Method for Contracts",
+      "status": "Final",
+      "publisher": "Ethereum Improvement Proposals"
+    },
+    {
+      "key": "ERC-7913",
+      "url": "https://eips.ethereum.org/EIPS/eip-7913",
+      "title": "ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key)",
+      "status": "Final",
+      "publisher": "Ethereum Improvement Proposals"
+    },
+    {
+      "key": "VALSORDA-NSA-2026",
+      "title": "F. Valsorda — What to Make of the NSA Advisory",
+      "publisher": "words.filippo.io",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "status": "expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms"
     },
     {
       "key": "FIPS203",
@@ -2692,6 +3255,13 @@
       "status": "preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer"
     },
     {
+      "key": "NSA-CNSA2-PKIX",
+      "title": "M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted."
+    },
+    {
       "key": "MOSCA2018",
       "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
       "publisher": "IEEE",
@@ -2706,6 +3276,13 @@
       "status": "peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates"
     },
     {
+      "key": "NIAP-PL33",
+      "title": "NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations",
+      "publisher": "National Information Assurance Partnership (NIAP)",
+      "url": "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf",
+      "status": "as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01)"
+    },
+    {
       "key": "NISTIR8547",
       "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
       "publisher": "NIST",
@@ -2718,6 +3295,34 @@
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)",
       "status": "security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96"
+    },
+    {
+      "key": "CNSA2",
+      "title": "NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+      "status": "cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.'"
+    },
+    {
+      "key": "NSA-CSA-PQC-2026",
+      "title": "NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "status": "cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused)."
+    },
+    {
+      "key": "NSA-PR-PQC-2026",
+      "title": "NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "NSA",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "status": "press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement"
+    },
+    {
+      "key": "CNSA2-FAQ",
+      "title": "NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+      "status": "October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'."
     },
     {
       "key": "SHOR1997",

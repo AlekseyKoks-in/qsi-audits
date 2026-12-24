@@ -1,8 +1,8 @@
 {
-  "content_sha256": "56bf83fb5acdb1c11de32e15fb636ce9b74910de61615a8b421fbeb2a219fffc",
+  "content_sha256": "b44ade5a9d2d326f428f4ef5ac9e89f1be75d6c54ffe77e8fa38c1fa1cb8da9f",
   "schema": "qsi.report/1",
   "language": "en",
-  "generated_at": "2026-11-24T11:22:22.834043+00:00",
+  "generated_at": "2026-12-24T20:11:36.850281+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -11,17 +11,17 @@
     "id": "236b4f19-63be-4898-a417-8a36b632f884",
     "name": "seedsigner @ ada81cde050e",
     "client_name": "SeedSigner",
-    "description": "Static review of the source tree seedsigner at ada81cde050e46c19cb6e3fa73872b73955a138c. 76 files analysed; of 373 files, 70 are test, fuzzing, benchmark or example code and were left out, 226 are not read by any analyzer, 1 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .github/pull_request_template.md, .github/workflows/build.yml, .github/workflows/tests.yml, .gitignore, .gitmodules. 80 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. 3 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: src/seedsigner/resources/seedsigner-translations (3). No requests were sent to the owner's systems.",
+    "description": "Static review of the source tree seedsigner at ada81cde050e46c19cb6e3fa73872b73955a138c. 76 files analysed; of 373 files, 70 are test, fuzzing, benchmark or example code and were left out, 226 are not read by any analyzer, 1 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: docker/setup.sh, src/seedsigner/resources/icons/arrow-down.png, src/seedsigner/resources/icons/arrow-up.png, .gitignore, docker-compose.yml. 123 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. 3 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: src/seedsigner/resources/seedsigner-translations (3). No requests were sent to the owner's systems.",
     "is_demo": false
   },
   "audit": {
-    "id": "647301d9-9755-4f93-ba26-5920588624da",
+    "id": "fc4da8f5-5cd6-4c3b-abe4-25ee193561aa",
     "mode": "document",
     "title": "Document audit: seedsigner",
     "status": "completed",
-    "engine_version": "1.20.0",
-    "started_at": "2026-11-24T11:22:14.652190+00:00",
-    "finished_at": "2026-11-24T11:22:22.757635+00:00",
+    "engine_version": "1.57.0",
+    "started_at": "2026-12-24T20:11:17.747363+00:00",
+    "finished_at": "2026-12-24T20:11:36.697354+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Crypto exchange, custodian or wallet",
     "parameters": {
@@ -61,6 +61,9 @@
       },
       "language": "en",
       "repo_url": "https://github.com/SeedSigner/seedsigner",
+      "withheld": [
+        "bn254"
+      ],
       "osv_lookup": true,
       "public_review": true,
       "mosca_defaults": [
@@ -561,352 +564,352 @@
     },
     {
       "area": "source_code",
-      "detail": "setup.py: 8 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "setup.py: 8 lines scanned with 34 rule patterns and 547 registry patterns; 5 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/main.py: 53 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/main.py: 53 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/__init__.py: 0 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/__init__.py: 0 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/controller.py: 482 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/controller.py: 482 lines scanned with 34 rule patterns and 547 registry patterns; 74 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/__init__.py: 1 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/__init__.py: 1 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/components.py: 2011 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/components.py: 2011 lines scanned with 34 rule patterns and 547 registry patterns; 104 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/keyboard.py: 666 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/keyboard.py: 666 lines scanned with 34 rule patterns and 547 registry patterns; 25 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/renderer.py: 126 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/renderer.py: 126 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/screens/__init__.py: 1 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/screens/__init__.py: 1 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/screens/psbt_screens.py: 807 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/screens/psbt_screens.py: 807 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/screens/scan_screens.py: 266 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/screens/scan_screens.py: 266 lines scanned with 34 rule patterns and 547 registry patterns; 27 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/screens/screen.py: 1330 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/screens/screen.py: 1330 lines scanned with 34 rule patterns and 547 registry patterns; 53 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/screens/seed_screens.py: 1677 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/screens/seed_screens.py: 1677 lines scanned with 34 rule patterns and 547 registry patterns; 15 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/screens/settings_screens.py: 451 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/screens/settings_screens.py: 451 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/screens/tools_screens.py: 675 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/screens/tools_screens.py: 675 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/gui/toast.py: 341 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/gui/toast.py: 341 lines scanned with 34 rule patterns and 547 registry patterns; 25 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/hardware/__init__.py: 0 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/hardware/__init__.py: 0 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/hardware/buttons.py: 205 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/hardware/buttons.py: 205 lines scanned with 34 rule patterns and 547 registry patterns; 4 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/hardware/camera.py: 100 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/hardware/camera.py: 100 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/hardware/displays/ST7789.py: 180 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/hardware/displays/ST7789.py: 180 lines scanned with 34 rule patterns and 547 registry patterns; 9 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/hardware/displays/__init__.py: 0 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/hardware/displays/__init__.py: 0 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/hardware/displays/display_driver.py: 92 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/hardware/displays/display_driver.py: 92 lines scanned with 34 rule patterns and 547 registry patterns; 13 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/hardware/displays/ili9341.py: 369 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/hardware/displays/ili9341.py: 369 lines scanned with 34 rule patterns and 547 registry patterns; 25 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/hardware/displays/st7789_mpy.py: 1033 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/hardware/displays/st7789_mpy.py: 1033 lines scanned with 34 rule patterns and 547 registry patterns; 294 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/hardware/microsd.py: 75 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/hardware/microsd.py: 75 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/hardware/pivideostream.py: 65 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/hardware/pivideostream.py: 65 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/__init__.py: 0 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/__init__.py: 0 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/embit_utils.py: 210 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/embit_utils.py: 210 lines scanned with 34 rule patterns and 547 registry patterns; 12 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/l10n.py: 3 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/l10n.py: 3 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/mnemonic_generation.py: 112 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/mnemonic_generation.py: 112 lines scanned with 34 rule patterns and 547 registry patterns; 32 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/qr.py: 107 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/qr.py: 107 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/__init__.py: 0 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/__init__.py: 0 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/bytewords.py: 140 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/bytewords.py: 140 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/cbor_lite.py: 316 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/cbor_lite.py: 316 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/constants.py: 9 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/constants.py: 9 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/crc32.py: 40 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/crc32.py: 40 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/fountain_decoder.py: 341 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/fountain_decoder.py: 341 lines scanned with 34 rule patterns and 547 registry patterns; 5 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/fountain_encoder.py: 163 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/fountain_encoder.py: 163 lines scanned with 34 rule patterns and 547 registry patterns; 3 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/fountain_utils.py: 55 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/fountain_utils.py: 55 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/random_sampler.py: 65 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/random_sampler.py: 65 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/ur.py: 26 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/ur.py: 26 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/ur_decoder.py: 176 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/ur_decoder.py: 176 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/ur_encoder.py: 72 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/ur_encoder.py: 72 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/utils.py: 73 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/utils.py: 73 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/ur2/xoshiro256.py: 169 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/ur2/xoshiro256.py: 169 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/helpers/version.py: 901 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/helpers/version.py: 901 lines scanned with 34 rule patterns and 547 registry patterns; 228 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/__init__.py: 0 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/__init__.py: 0 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/decode_qr.py: 1174 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/decode_qr.py: 1174 lines scanned with 34 rule patterns and 547 registry patterns; 60 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/encode_qr.py: 406 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/encode_qr.py: 406 lines scanned with 34 rule patterns and 547 registry patterns; 14 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/psbt_parser.py: 1646 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/psbt_parser.py: 1646 lines scanned with 34 rule patterns and 547 registry patterns; 552 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/qr_type.py: 35 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/qr_type.py: 35 lines scanned with 34 rule patterns and 547 registry patterns; 2 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/seed.py: 241 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/seed.py: 241 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/seed_storage.py: 103 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/seed_storage.py: 103 lines scanned with 34 rule patterns and 547 registry patterns; 4 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/settings.py: 314 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/settings.py: 314 lines scanned with 34 rule patterns and 547 registry patterns; 39 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/settings_definition.py: 816 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/settings_definition.py: 816 lines scanned with 34 rule patterns and 547 registry patterns; 28 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/singleton.py: 33 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/singleton.py: 33 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/models/threads.py: 46 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/models/threads.py: 46 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/views/__init__.py: 1 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/views/__init__.py: 1 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/views/psbt_views.py: 1030 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/views/psbt_views.py: 1030 lines scanned with 34 rule patterns and 547 registry patterns; 118 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/views/scan_views.py: 229 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/views/scan_views.py: 229 lines scanned with 34 rule patterns and 547 registry patterns; 7 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/views/screensaver.py: 260 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/views/screensaver.py: 260 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/views/seed_views.py: 2270 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/views/seed_views.py: 2270 lines scanned with 34 rule patterns and 547 registry patterns; 74 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/views/settings_views.py: 387 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/views/settings_views.py: 387 lines scanned with 34 rule patterns and 547 registry patterns; 6 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/views/tools_views.py: 775 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/views/tools_views.py: 775 lines scanned with 34 rule patterns and 547 registry patterns; 36 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/views/view.py: 476 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/views/view.py: 476 lines scanned with 34 rule patterns and 547 registry patterns; 50 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "tools/mnemonic.py: 169 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "tools/mnemonic.py: 169 lines scanned with 34 rule patterns and 547 registry patterns; 9 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "tools/seed_phrase_to_qr.py: 44 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "tools/seed_phrase_to_qr.py: 44 lines scanned with 34 rule patterns and 547 registry patterns; 3 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "tools/write_versionfile.py: 47 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "tools/write_versionfile.py: 47 lines scanned with 34 rule patterns and 547 registry patterns; 29 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/resources/seedsigner-translations/.github/diff_report/diff_screenshots.py: 138 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/resources/seedsigner-translations/.github/diff_report/diff_screenshots.py: 138 lines scanned with 34 rule patterns and 547 registry patterns; 16 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/seedsigner/resources/seedsigner-translations/tools/extract_characters_from_babel_mo.py: 74 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/seedsigner/resources/seedsigner-translations/tools/extract_characters_from_babel_mo.py: 74 lines scanned with 34 rule patterns and 547 registry patterns; 6 lines in docstrings ignored",
       "status": "checked"
     },
     {
@@ -916,7 +919,7 @@
     },
     {
       "area": "entropy",
-      "detail": "random-number generation: 70 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 2 weak key-generation site(s)",
+      "detail": "random-number generation: 70 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 1 weak key-generation site(s)",
       "status": "checked"
     },
     {
@@ -928,6 +931,11 @@
       "area": "osv_advisories",
       "detail": "5 pinned packages queried at OSV.dev; 0 affected",
       "status": "checked"
+    },
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
     }
   ],
   "coverage_grouped": [
@@ -957,9 +965,9 @@
       "count": 70,
       "rows": 70,
       "examples": [
-        "setup.py: 8 lines scanned with 17 rule patterns and 340 registry patterns",
-        "src/main.py: 53 lines scanned with 17 rule patterns and 340 registry patterns",
-        "src/seedsigner/__init__.py: 0 lines scanned with 17 rule patterns and 340 registry patterns"
+        "setup.py: 8 lines scanned with 34 rule patterns and 547 registry patterns; 5 lines in docstrings ignored",
+        "src/main.py: 53 lines scanned with 34 rule patterns and 547 registry patterns",
+        "src/seedsigner/__init__.py: 0 lines scanned with 34 rule patterns and 547 registry patterns"
       ]
     },
     {
@@ -968,7 +976,7 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "random-number generation: 70 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 2 weak key-generation site(s)"
+        "random-number generation: 70 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 1 weak key-generation site(s)"
       ]
     },
     {
@@ -988,10 +996,35 @@
       "examples": [
         "5 pinned packages queried at OSV.dev; 0 affected"
       ]
+    },
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
     }
   ],
-  "not_checked": [],
-  "not_checked_grouped": [],
+  "not_checked": [
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
+    }
+  ],
+  "not_checked_grouped": [
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
+    }
+  ],
   "compact_at": 30,
   "authorization": null,
   "assets": {
@@ -1078,29 +1111,21 @@
       "tools/write_versionfile.py"
     ]
   },
-  "dismissed": [
-    {
-      "public_id": "QSI-2026-49515",
-      "rule_id": "RNG-WEAK-KEYGEN",
-      "title": "Non-cryptographic generator next to key or seed generation in src/seedsigner/views/seed_views.py",
-      "note": "Not key generation: the \"Verify Word #N\" quiz picks decoy words to show beside the right one. The mnemonic already exists when the view runs; the random choice only decides which wrong answers are offered (QSI review, 2026-11-23).",
-      "analyst": "QSI review, 2026-10-29"
-    }
-  ],
+  "dismissed": [],
   "triage": {
     "analyst": "QSI review, 2026-10-29",
     "counts": {
-      "confirmed": 1,
+      "confirmed": 2,
       "not_applicable": 1,
-      "false_positive": 1
+      "false_positive": 0
     },
-    "text": "Analyst review: 1 confirmed, 1 not applicable, 1 dismissed as false positives."
+    "text": "Analyst review: 2 confirmed, 1 not applicable, 0 dismissed as false positives."
   },
   "summary": {
     "by_severity": {
       "critical": 0,
       "high": 0,
-      "medium": 2,
+      "medium": 3,
       "low": 0,
       "info": 1
     },
@@ -1109,18 +1134,18 @@
       "known_vulnerable_component": 0,
       "confirmed_misconfiguration": 0,
       "potential_crypto_risk": 1,
-      "pq_long_term_risk": 2,
+      "pq_long_term_risk": 3,
       "improvement": 0,
       "insufficient_data": 0
     },
-    "total": 3,
+    "total": 4,
     "posture_index": 100,
-    "pq_vulnerable_share": 33.3,
-    "inventory_total": 9,
+    "pq_vulnerable_share": 57.1,
+    "inventory_total": 14,
     "inventory_by_quantum_status": {
       "grover_margin": 2,
       "grover_reduced": 4,
-      "vulnerable_shor": 3
+      "vulnerable_shor": 8
     },
     "inventory_by_origin": {
       "key_material": {
@@ -1128,20 +1153,20 @@
         "vulnerable_shor": 2
       },
       "own": {
-        "total": 7,
-        "vulnerable_shor": 1
+        "total": 12,
+        "vulnerable_shor": 6
       }
     }
   },
   "findings": [
     {
-      "id": "56374c1a-9379-4607-8739-31e97c784697",
-      "public_id": "QSI-2026-49513",
+      "id": "8f238e7a-52c0-4393-ad0c-239852911faa",
+      "public_id": "QSI-2026-71879",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Quantum-vulnerable RSA key (3072-bit) in seedsigner_pubkey.gpg",
       "description": "A RSA 3072-bit public key was found (line 1).",
       "impact": "Long-term risk once a CRQC exists; for key exchange, recorded traffic could be decrypted retroactively.",
-      "recommendation": "Inventory and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..",
+      "recommendation": "Inventory and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it.",
       "retest": "Re-audit after migration.",
       "limitations": "This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability.",
       "method": "Public key parsing.",
@@ -1155,8 +1180,8 @@
       "triage": null,
       "affected_asset": "file:seedsigner_pubkey.gpg#line 1",
       "data_source": "seedsigner_pubkey.gpg",
-      "analyzer": "certificates 1.20.0",
-      "detected_at": "2026-11-24T11:22:22.721042+00:00",
+      "analyzer": "certificates 1.57.0",
+      "detected_at": "2026-12-24T20:11:36.627098+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -1245,8 +1270,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 3072-bit",
           "content_sha256": "315636b2f7e00661811d8d8feee53223db00c9277ae1194dcaf9d4fb25bf6194",
           "source_sha256": "cb7d694d3c7f3c655d9d2e7a30a45b60fd6d8fb30e37afc53440eb156df9e57a",
-          "collector": "certificates 1.20.0",
-          "collected_at": "2026-11-24T11:22:22.731207+00:00",
+          "collector": "certificates 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.644331+00:00",
           "url": null
         },
         {
@@ -1256,15 +1281,15 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 3072-bit",
           "content_sha256": "6ccbdce52e43463e8b282489a66bb4553923cec099cc342f213f584e97c81df4",
           "source_sha256": "cb7d694d3c7f3c655d9d2e7a30a45b60fd6d8fb30e37afc53440eb156df9e57a",
-          "collector": "certificates 1.20.0",
-          "collected_at": "2026-11-24T11:22:22.731215+00:00",
+          "collector": "certificates 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.644340+00:00",
           "url": null
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add RSA usages at file:seedsigner_pubkey.gpg to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add RSA (file:seedsigner_pubkey.gpg) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -1279,7 +1304,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from RSA to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -1289,17 +1314,17 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds RSA here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "289c2366-d2c1-42ba-96d2-e1f6f600b281",
-      "public_id": "QSI-2026-49514",
+      "id": "27732a94-eb94-4729-9ad6-13fc11cf4c63",
+      "public_id": "QSI-2026-71880",
       "rule_id": "CODE-QV-ASYMMETRIC",
-      "title": "Quantum-vulnerable ECDSA: transaction and message signing (1 file(s))",
-      "description": "3 reference(s) to ECDSA across 1 file(s), e.g. src/seedsigner/helpers/embit_utils.py:10. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.",
+      "title": "Quantum-vulnerable ECDSA: transaction and message signing (5 file(s))",
+      "description": "11 reference(s) to ECDSA across 5 file(s), e.g. src/seedsigner/helpers/embit_utils.py:10. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.",
       "impact": "Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).",
       "recommendation": "Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them.",
       "retest": "Re-run the inventory after refactoring.",
@@ -1320,8 +1345,8 @@
       },
       "affected_asset": "source-code:ECDSA:transaction_signing",
       "data_source": "src/seedsigner/helpers/embit_utils.py",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:22:22.727676+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:11:36.639789+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -1417,37 +1442,103 @@
           "content": "    9 | from embit.networks import NETWORKS\n   10 | from embit.util import secp256k1\n   11 | ",
           "content_sha256": "1e5604518dfe3ecc40df631b9df1ab8a9e5e838974ac1c814502658edc7d3fd3",
           "source_sha256": "c087d1932303317654685fd24b3753429964a5b4f63c5d927f1663bc9b18c3d1",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:22:22.742982+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.667796+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/helpers/embit_utils.py#L10"
         },
         {
           "kind": "file_excerpt",
           "source": "src/seedsigner/helpers/embit_utils.py",
-          "location": "line 204",
-          "content": "  203 |     prv = root.derive(derivation).key\n  204 |     sig = secp256k1.ecdsa_sign_recoverable(msghash, prv._secret)\n  205 |     flag = sig[64]",
-          "content_sha256": "1060384364a8c023d525064551aeed7ece6fd577f80394a1a55de0cce5980c19",
+          "location": "line 62",
+          "content": "   61 | def get_xpub(seed_bytes, derivation_path: str, embit_network: str = \"main\") -> HDKey:\n   62 |     root = bip32.HDKey.from_seed(seed_bytes, version=NETWORKS[embit_network][\"xprv\"])\n   63 |     xprv = root.derive(derivation_path)",
+          "content_sha256": "7bccf53ffb52aa1977fd87babb39927a26946315130bffe9dc7959522a36f631",
           "source_sha256": "c087d1932303317654685fd24b3753429964a5b4f63c5d927f1663bc9b18c3d1",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:22:22.742991+00:00",
-          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/helpers/embit_utils.py#L204"
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.667809+00:00",
+          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/helpers/embit_utils.py#L62"
         },
         {
           "kind": "file_excerpt",
           "source": "src/seedsigner/helpers/embit_utils.py",
-          "location": "line 209",
-          "content": "  208 |     flag = bytes([27 + flag + c])\n  209 |     ser = flag + secp256k1.ecdsa_signature_serialize_compact(sig._sig)\n  210 |     return b2a_base64(ser).strip().decode()",
-          "content_sha256": "1e4a07630105e8ba280ad6a4b597896533871c3bfe4f6dc7bdfcc27b6efb125e",
+          "location": "line 202",
+          "content": "  201 | \n  202 |     root = bip32.HDKey.from_seed(seed_bytes, version=NETWORKS[embit_network][\"xprv\"])\n  203 |     prv = root.derive(derivation).key",
+          "content_sha256": "a86b5987f264392ec6f4ca52fd6644e7518363756ad1407b7d9801dc6e8fa086",
           "source_sha256": "c087d1932303317654685fd24b3753429964a5b4f63c5d927f1663bc9b18c3d1",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:22:22.742996+00:00",
-          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/helpers/embit_utils.py#L209"
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.667815+00:00",
+          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/helpers/embit_utils.py#L202"
+        },
+        {
+          "kind": "file_excerpt",
+          "source": "src/seedsigner/models/encode_qr.py",
+          "location": "line 161",
+          "content": "  160 |         version = self.seed.detect_version(self.derivation, self.network, self.sig_type)\n  161 |         self.root = bip32.HDKey.from_seed(self.seed.seed_bytes, version=NETWORKS[SettingsConstants.map_network_to_embit(self.network)][\"xprv\"])\n  162 |         self.fingerprint = self.root.child(0).fingerprint",
+          "content_sha256": "cde237f088b2d469f22462d4fb8908da27c2d411a259894888ff0977ec210533",
+          "source_sha256": "cba66b93b19ed0831e27bec44c49e6e488cf1634f2b82e5c5f3e9cffe9695957",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.667821+00:00",
+          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/models/encode_qr.py#L161"
+        },
+        {
+          "kind": "file_excerpt",
+          "source": "src/seedsigner/models/psbt_parser.py",
+          "location": "line 314",
+          "content": "  313 |     def _set_root(self):\n  314 |         self.root = bip32.HDKey.from_seed(self.seed.seed_bytes, version=NETWORKS[SettingsConstants.map_network_to_embit(self.network)][\"xprv\"])\n  315 | ",
+          "content_sha256": "a8620cc02cd03d32b975980a8254c632a0670028ee0750f453ea0d70556da80b",
+          "source_sha256": "3f8cbba4d378aa4f82ac9a1d4c05b5b7017f9b720eb92c38d530f4aab3dafbe3",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.667829+00:00",
+          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/models/psbt_parser.py#L314"
+        },
+        {
+          "kind": "file_excerpt",
+          "source": "src/seedsigner/models/psbt_parser.py",
+          "location": "line 1358",
+          "content": " 1357 |             if derivation_path_obj.fingerprint == b\"\\x00\\x00\\x00\\x00\":\n 1358 |                 root = bip32.HDKey.from_seed(seed.seed_bytes, version=NETWORKS[SettingsConstants.map_network_to_embit(network)][\"xprv\"])\n 1359 |                 try:",
+          "content_sha256": "80bd5d736ba5120c6da65381afa0bb6024e0b8a9bfb77de55b6726cfb4935397",
+          "source_sha256": "3f8cbba4d378aa4f82ac9a1d4c05b5b7017f9b720eb92c38d530f4aab3dafbe3",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.667836+00:00",
+          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/models/psbt_parser.py#L1358"
+        },
+        {
+          "kind": "file_excerpt",
+          "source": "src/seedsigner/models/seed.py",
+          "location": "line 149",
+          "content": "  148 |     def get_fingerprint(self, network: str = SettingsConstants.MAINNET) -> str:\n  149 |         root = bip32.HDKey.from_seed(self.seed_bytes, version=NETWORKS[SettingsConstants.map_network_to_embit(network)][\"xprv\"])\n  150 |         return hexlify(root.child(0).fingerprint).decode('utf-8')",
+          "content_sha256": "0b84f1836e29fdc446510bfea313371d90d2c552d5ff8928c1e7da5b7c70ae6b",
+          "source_sha256": "4f612eeae59dd972bd9187818c6648a70efe7e258f4d5c81662f9175060a7658",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.667842+00:00",
+          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/models/seed.py#L149"
+        },
+        {
+          "kind": "file_excerpt",
+          "source": "src/seedsigner/models/seed.py",
+          "location": "line 161",
+          "content": "  160 |         \"\"\"Derives the seed's nth BIP-85 child mnemonic\"\"\"\n  161 |         root = bip32.HDKey.from_seed(self.seed_bytes, version=NETWORKS[SettingsConstants.map_network_to_embit(network)][\"xprv\"])\n  162 | ",
+          "content_sha256": "00a109578f5490e424c39819636752bebfe51ed1026c754b2ab79cfee33eae5d",
+          "source_sha256": "4f612eeae59dd972bd9187818c6648a70efe7e258f4d5c81662f9175060a7658",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.667848+00:00",
+          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/models/seed.py#L161"
+        },
+        {
+          "kind": "file_excerpt",
+          "source": "src/seedsigner/views/psbt_views.py",
+          "location": "line 974",
+          "content": "  973 |             sig_cnt = PSBTParser.sig_count(psbt)\n  974 |             psbt.sign_with(psbt_parser.root)\n  975 |             trimmed_psbt = PSBTParser.trim(psbt)",
+          "content_sha256": "4fc0170b4d12a4ad9ad1c8cf98cf70886fbf8d3df9586100b2c8d270fb39cf8a",
+          "source_sha256": "47fff120f41e2710226560d722b70d51a8bee0ece389b9b3567092988b413750",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.667853+00:00",
+          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/views/psbt_views.py#L974"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -1462,7 +1553,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -1472,14 +1563,175 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "e7deaab3-1b54-4127-af3e-92494f95e36e",
-      "public_id": "QSI-2026-49516",
+      "id": "21a0daa1-4b2c-49ea-8da0-41dd12a7ce96",
+      "public_id": "QSI-2026-71881",
+      "rule_id": "CODE-QV-ASYMMETRIC",
+      "title": "Quantum-vulnerable ECDSA: role not determined (1 file(s))",
+      "description": "1 reference(s) to ECDSA across 1 file(s), e.g. src/seedsigner/views/seed_views.py:930. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.",
+      "impact": "Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).",
+      "recommendation": "Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.",
+      "retest": "Re-run the inventory after refactoring.",
+      "limitations": "This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.",
+      "method": "Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.",
+      "repro": "Open src/seedsigner/views/seed_views.py:930 and inspect the quoted lines; the evidence lists further files.",
+      "category": "post_quantum",
+      "classification": "pq_long_term_risk",
+      "severity": "medium",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Correct, and it is the only row of its kind because it is the only place SeedSigner touches the primitive itself: src/seedsigner/helpers/embit_utils.py:10, the wrapper around embit. Everything that signs is embit's, and embit is not in this tree. Three consequences worth stating rather than leaving implied. First, the honest reading of \"1 Shor-breakable row\" is \"this repository delegates its signing\", not \"this device is nearly post-quantum\". Second, the pin is exact and hash-locked (embit==0.8.0 with a sha256 --hash), so the audited exposure is a specific, reproducible artefact rather than a version range — which is what makes the delegation auditable at all, and is the opposite of a criticism. Third, the migration question for SeedSigner is therefore not \"when will SeedSigner adopt a post-quantum signature\" but \"when will embit\", and after that, \"how fast can a hash-locked pin be moved\" — which is a release away, not a redesign. Compare Krux, which pins the same library as a git submodule and so carries the same code inside its own tree: 98 rows and 64 Shor-breakable for the same cryptography, differing only in where it is kept.",
+        "analyst": "QSI review, 2026-10-29",
+        "decision": "confirmed",
+        "severity_before": "medium"
+      },
+      "affected_asset": "source-code:ECDSA:general",
+      "data_source": "src/seedsigner/views/seed_views.py",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:11:36.663143+00:00",
+      "risk_score": 40.2,
+      "risk_breakdown": {
+        "mosca": {
+          "x": 10.0,
+          "y": 5.0,
+          "z": 8.0,
+          "kind": "signature",
+          "note": "z is an assumed planning scenario, not a forecast",
+          "urgency": 1.0,
+          "verdict": "migration_late_under_scenario",
+          "scenario": "early",
+          "x_source": "project signature lifetime",
+          "margin_years": 7.0
+        },
+        "score": 40.2,
+        "factors": {
+          "ease": 0.3,
+          "asset": 0.6,
+          "impact": 0.54,
+          "urgency": 1.0,
+          "exposure": 0.6,
+          "severity": 0.5,
+          "exploitability": 0.1
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 50.3,
+        "references": [
+          {
+            "key": "CVSS31",
+            "url": "https://www.first.org/cvss/v3.1/specification-document",
+            "title": "Common Vulnerability Scoring System v3.1: Specification Document",
+            "status": "final",
+            "publisher": "FIRST"
+          },
+          {
+            "key": "MOSCA2018",
+            "url": "https://doi.org/10.1109/MSP.2018.3761723",
+            "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
+            "status": "peer-reviewed article; source of the x + y > z migration inequality",
+            "publisher": "IEEE"
+          }
+        ],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 10.8,
+          "urgency": 10.0,
+          "exposure": 9.0,
+          "severity": 12.5,
+          "exploitability": 2.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "SHOR1997",
+          "url": "https://doi.org/10.1137/S0097539795293172",
+          "title": "P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997)",
+          "status": "peer-reviewed article",
+          "publisher": "SIAM"
+        },
+        {
+          "key": "NISTIR8547",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+          "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
+          "status": "final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems",
+          "publisher": "NIST"
+        },
+        {
+          "key": "MOSCA2018",
+          "url": "https://doi.org/10.1109/MSP.2018.3761723",
+          "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
+          "status": "peer-reviewed article; source of the x + y > z migration inequality",
+          "publisher": "IEEE"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "file_excerpt",
+          "source": "src/seedsigner/views/seed_views.py",
+          "location": "line 930",
+          "content": "  929 |                 )\n  930 |                 root = HDKey.from_seed(\n  931 |                     self.seed.seed_bytes,",
+          "content_sha256": "671fe51eb00a37658e658a0615a2d5802a02c11502f4bbfe488cbe07976e977a",
+          "source_sha256": "4c977bac0dbf3e893b0e58b7fabdf0ab89b141f32717e038de659a097e470d4c",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.687657+00:00",
+          "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/views/seed_views.py#L930"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "mitigation",
+          "action": "Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
+          "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
+          "priority": "P3",
+          "horizon_days": 90,
+          "complexity": "medium",
+          "dependencies": "Access to system owners.",
+          "side_effects": "None (documentation and design work).",
+          "pre_tests": "Confirm the inventory entry matches the deployed configuration.",
+          "post_tests": "Inventory review signed off by the system owner.",
+          "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
+          "status": "todo"
+        },
+        {
+          "kind": "root_cause",
+          "action": "Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
+          "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
+          "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
+          "priority": "P4",
+          "horizon_days": 90,
+          "complexity": "high",
+          "dependencies": "Library/protocol support (e.g. OpenSSL ≥ 3.5, HSM firmware), interoperability with peers.",
+          "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
+          "pre_tests": "Interoperability tests in a staging environment.",
+          "post_tests": "Verify the negotiated/used algorithm on the production asset.",
+          "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "3195c32e-76dd-4c72-8323-ff47f408bfe7",
+      "public_id": "QSI-2026-71882",
       "rule_id": "RNG-WEAK-KEYGEN",
       "title": "Non-cryptographic generator next to key or seed generation in tools/mnemonic.py",
       "description": "'random.randint(' at line 84, within a few lines of 'mnemonic_generation' (4 occurrence(s)).",
@@ -1503,8 +1755,8 @@
       },
       "affected_asset": "tools/mnemonic.py:keygen",
       "data_source": "tools/mnemonic.py",
-      "analyzer": "entropy 1.20.0",
-      "detected_at": "2026-11-24T11:22:22.749689+00:00",
+      "analyzer": "entropy 1.57.0",
+      "detected_at": "2026-12-24T20:11:36.681777+00:00",
       "risk_score": 30.6,
       "risk_breakdown": {
         "score": 30.6,
@@ -1573,8 +1825,8 @@
           "content": "   82 |     if method == 'dice':\n   83 |         if zero_indexed_dice:\n   84 |             entropy = ''.join([str(random.randint(0, 5)) for i in range(mnemonic_generation.DICE__NUM_ROLLS__12WORD if mnemonic_length == 12 else mnemonic_generation.DICE__NUM_ROLLS__24WORD)])\n   85 |         else:\n   86 |             entropy = ''.join([str(random.randint(1, 6)) for i in range(mnemonic_generation.DICE__NUM_ROLLS__12WORD if mnemonic_length == 12 else mnemonic_generation.DICE__NUM_ROLLS__24WORD)])",
           "content_sha256": "81554da16391deb1865464a4df4ebb0a2b7e3b8ad2020319c7c6e0dc836cce93",
           "source_sha256": "92d3059fc0eb86241d4d8839d6c64116423291526d093bb4f1b37fdd95c13f60",
-          "collector": "entropy 1.20.0",
-          "collected_at": "2026-11-24T11:22:22.769972+00:00",
+          "collector": "entropy 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.732474+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/tools/mnemonic.py#L84"
         },
         {
@@ -1584,8 +1836,8 @@
           "content": "   84 |             entropy = ''.join([str(random.randint(0, 5)) for i in range(mnemonic_generation.DICE__NUM_ROLLS__12WORD if mnemonic_length == 12 else mnemonic_generation.DICE__NUM_ROLLS__24WORD)])\n   85 |         else:\n   86 |             entropy = ''.join([str(random.randint(1, 6)) for i in range(mnemonic_generation.DICE__NUM_ROLLS__12WORD if mnemonic_length == 12 else mnemonic_generation.DICE__NUM_ROLLS__24WORD)])\n   87 | \n   88 |     elif method == 'coins':",
           "content_sha256": "1a73f1c331308a7e40d04099df3a3eed3986396f4951026ee1a73b191c8a3444",
           "source_sha256": "92d3059fc0eb86241d4d8839d6c64116423291526d093bb4f1b37fdd95c13f60",
-          "collector": "entropy 1.20.0",
-          "collected_at": "2026-11-24T11:22:22.769981+00:00",
+          "collector": "entropy 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.732492+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/tools/mnemonic.py#L86"
         },
         {
@@ -1595,8 +1847,8 @@
           "content": "   87 | \n   88 |     elif method == 'coins':\n   89 |         entropy = ''.join([str(random.randint(0, 1)) for i in range(128 if mnemonic_length == 12 else 256)])\n   90 | \n   91 |     elif method == 'final_word':",
           "content_sha256": "c781ae848a2442a4d4da68c06d6cebc1b94de618065507f33f9975fe6d87ac02",
           "source_sha256": "92d3059fc0eb86241d4d8839d6c64116423291526d093bb4f1b37fdd95c13f60",
-          "collector": "entropy 1.20.0",
-          "collected_at": "2026-11-24T11:22:22.769986+00:00",
+          "collector": "entropy 1.57.0",
+          "collected_at": "2026-12-24T20:11:36.732502+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/tools/mnemonic.py#L89"
         }
       ],
@@ -1640,8 +1892,9 @@
     },
     "assumptions": "Planning assumptions: x for key establishment, x for signatures, y are the defaults of the risk profile “Crypto exchange, custodian or wallet”, not the client's figures; with the client's actual lifetimes the verdict can change.",
     "pq_findings": [
-      "QSI-2026-49513",
-      "QSI-2026-49514"
+      "QSI-2026-71879",
+      "QSI-2026-71880",
+      "QSI-2026-71881"
     ],
     "roles": [
       {
@@ -1653,11 +1906,28 @@
         "algorithms": [
           {
             "algorithm": "ECDSA",
+            "files": 5
+          }
+        ],
+        "findings": [
+          "QSI-2026-71880"
+        ],
+        "files": 5
+      },
+      {
+        "role": "general",
+        "label": "role not determined",
+        "action": "Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility",
+        "criticality": 3,
+        "severity": "medium",
+        "algorithms": [
+          {
+            "algorithm": "ECDSA",
             "files": 1
           }
         ],
         "findings": [
-          "QSI-2026-49514"
+          "QSI-2026-71881"
         ],
         "files": 1
       }
@@ -1701,7 +1971,7 @@
         "affected": [
           {
             "algorithm": "ECDSA",
-            "rows": 1
+            "rows": 6
           }
         ],
         "audit": "Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime.",
@@ -1765,6 +2035,222 @@
         ]
       }
     ],
+    "cnsa2": {
+      "verdict": "Not CNSA 2.0 yet. Inventory rows: outside the suite — 10; CNSA 1.0, due for replacement — 2.",
+      "counts": {
+        "cnsa2": 1,
+        "conditional": 0,
+        "cnsa1": 2,
+        "outside": 10,
+        "parameter": 0
+      },
+      "groups": [
+        {
+          "key": "cnsa2",
+          "label": "In CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "SHA-2",
+              "parameter": "SHA-512",
+              "registry_id": "sha-2",
+              "rows": 1,
+              "expects": "in the suite",
+              "nsa": "CNSA 2.0 hash functions: SHA-384 or SHA-512 at all classification levels (SHA-384 preferred in NSA's certificate profile). SHA-224, SHA-256, SHA-512/224 and SHA-512/256 are not part of the suite."
+            }
+          ]
+        },
+        {
+          "key": "cnsa1",
+          "label": "CNSA 1.0 only: to be replaced",
+          "items": [
+            {
+              "algorithm": "RSA",
+              "parameter": "RSA-3072",
+              "registry_id": "rsa",
+              "rows": 2,
+              "expects": "ML-DSA-87 where it signs (LMS or XMSS for software and firmware), ML-KEM-1024 where it encrypts",
+              "nsa": "CNSA 1.0 only: RSA with a modulus of 3072 bits or more, for key establishment and signatures. CNSA 2.0 replaces it with ML-KEM-1024 and ML-DSA-87 on NSA's transition timeline."
+            }
+          ]
+        },
+        {
+          "key": "outside",
+          "label": "Not in CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "ECDSA",
+              "parameter": "secp256k1",
+              "registry_id": "ecdsa",
+              "rows": 6,
+              "expects": "ML-DSA-87 (LMS or XMSS for software and firmware signing)",
+              "nsa": "NSA's advisory of 02.12.2026 names elliptic curves other than P-384 or P-521 for ECDSA among the algorithms to flag in the inventory; not part of CNSA 1.0 or CNSA 2.0."
+            },
+            {
+              "algorithm": "SHA-2",
+              "parameter": "SHA-256",
+              "registry_id": "sha-2",
+              "rows": 4,
+              "expects": "SHA-384 or SHA-512",
+              "nsa": "CNSA 2.0 uses SHA-384 or SHA-512."
+            }
+          ]
+        }
+      ],
+      "apart": "Not judged: 1 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 0 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry.",
+      "not_assessed": 1,
+      "libraries": 0,
+      "unresolved": 0,
+      "advisory": {
+        "title": "Named in NSA's advisory of 2 December 2026",
+        "rows": 6,
+        "lead": "The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 6.",
+        "items": [
+          {
+            "category": "ecc",
+            "label": "ECDH or ECDSA on a curve other than P-384 or P-521",
+            "algorithm": "ECDSA",
+            "parameter": "secp256k1",
+            "rows": 6
+          }
+        ],
+        "note": "NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm.",
+        "sources": [
+          "NSA-CSA-PQC-2026",
+          "VALSORDA-NSA-2026"
+        ]
+      },
+      "note": "CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'.",
+      "timeline": [
+        {
+          "when": "2025",
+          "what": "Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "2026",
+          "what": "Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "13 Oct 2026",
+          "what": "CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2 Dec 2026",
+          "what": "Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim.",
+          "sources": [
+            "NSA-CSA-PQC-2026"
+          ]
+        },
+        {
+          "when": "1 Jan 2027",
+          "what": "New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ",
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2027",
+          "what": "Operating systems: support and prefer CNSA 2.0 (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "late 2027",
+          "what": "NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "1 Jan 2028",
+          "what": "NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function.",
+          "sources": [
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2030",
+          "what": "Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "31 Dec 2030",
+          "what": "NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "31 Dec 2031",
+          "what": "CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2033",
+          "what": "2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2035",
+          "what": "All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        }
+      ],
+      "sources": [
+        "CNSA2",
+        "CNSA2-FAQ",
+        "CNSSP15",
+        "NSA-CNSA2-TLS",
+        "NSA-CNSA2-SSH",
+        "NSA-CNSA2-PKIX",
+        "NIAP-PL33",
+        "NSA-CSA-PQC-2026",
+        "NSA-PR-PQC-2026",
+        "VALSORDA-NSA-2026"
+      ]
+    },
+    "itsp40062": {
+      "title": "Cyber Centre ITSP.40.062: network protocol settings",
+      "verdict": "No TLS, SSH or IPsec setting was read from the inputs, so ITSP.40.062 was not applied.",
+      "counts": {
+        "recommended": 0,
+        "sufficient": 0,
+        "phase_out": 0,
+        "not_listed": 0,
+        "do_not_use": 0,
+        "deferred": 0
+      },
+      "total": 0,
+      "protocols": [],
+      "note": "ITSP.40.062 is the Cyber Centre's guidance for configuring TLS, IPsec and SSH for UNCLASSIFIED, PROTECTED A and PROTECTED B information; its lists name the settings that comply with ITSP.40.111. Section 9 defers post-quantum configuration until the protocol standards are final, so post-quantum and hybrid settings are marked \"deferred\", not \"not listed\". For TLS 1.3 that standard now exists: RFC 10024 (August 2026) defines X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. Cipher strings built from OpenSSL keywords (HIGH, ECDHE+AESGCM) expand differently by OpenSSL version and are not graded; the coverage notes name them.",
+      "sources": [
+        "CCCS-ITSP-40-062",
+        "RFC10024"
+      ]
+    },
     "crqc_basis": {
       "likelihood": [
         {
@@ -1804,7 +2290,7 @@
     "90": [
       {
         "kind": "mitigation",
-        "action": "Add RSA usages at file:seedsigner_pubkey.gpg to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add RSA (file:seedsigner_pubkey.gpg) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -1816,13 +2302,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-49513",
+        "finding": "QSI-2026-71879",
         "finding_title": "Quantum-vulnerable RSA key (3072-bit) in seedsigner_pubkey.gpg",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -1834,13 +2320,31 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-49514",
-        "finding_title": "Quantum-vulnerable ECDSA: transaction and message signing (1 file(s))",
+        "finding": "QSI-2026-71880",
+        "finding_title": "Quantum-vulnerable ECDSA: transaction and message signing (5 file(s))",
+        "severity": "medium"
+      },
+      {
+        "kind": "mitigation",
+        "action": "Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
+        "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
+        "priority": "P3",
+        "horizon_days": 90,
+        "complexity": "medium",
+        "dependencies": "Access to system owners.",
+        "side_effects": "None (documentation and design work).",
+        "pre_tests": "Confirm the inventory entry matches the deployed configuration.",
+        "post_tests": "Inventory review signed off by the system owner.",
+        "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
+        "status": "todo",
+        "finding": "QSI-2026-71881",
+        "finding_title": "Quantum-vulnerable ECDSA: role not determined (1 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from RSA to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -1850,15 +2354,15 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds RSA here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-49513",
+        "finding": "QSI-2026-71879",
         "finding_title": "Quantum-vulnerable RSA key (3072-bit) in seedsigner_pubkey.gpg",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -1868,10 +2372,28 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-49514",
-        "finding_title": "Quantum-vulnerable ECDSA: transaction and message signing (1 file(s))",
+        "finding": "QSI-2026-71880",
+        "finding_title": "Quantum-vulnerable ECDSA: transaction and message signing (5 file(s))",
+        "severity": "medium"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
+        "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
+        "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
+        "priority": "P4",
+        "horizon_days": 90,
+        "complexity": "high",
+        "dependencies": "Library/protocol support (e.g. OpenSSL ≥ 3.5, HSM firmware), interoperability with peers.",
+        "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
+        "pre_tests": "Interoperability tests in a staging environment.",
+        "post_tests": "Verify the negotiated/used algorithm on the production asset.",
+        "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
+        "status": "todo",
+        "finding": "QSI-2026-71881",
+        "finding_title": "Quantum-vulnerable ECDSA: role not determined (1 file(s))",
         "severity": "medium"
       },
       {
@@ -1888,7 +2410,7 @@
         "post_tests": "Re-scan the source and review the call sites listed in the evidence.",
         "closure_criteria": "Re-scan the source and review the call sites listed in the evidence.",
         "status": "todo",
-        "finding": "QSI-2026-49516",
+        "finding": "QSI-2026-71882",
         "finding_title": "Non-cryptographic generator next to key or seed generation in tools/mnemonic.py",
         "severity": "info"
       }
@@ -1897,34 +2419,46 @@
   "tools": [
     {
       "name": "blockchain",
-      "version": "1.0.0"
+      "version": "1.0.1"
+    },
+    {
+      "name": "bn254",
+      "version": "1.0.2"
     },
     {
       "name": "certificates",
-      "version": "1.2.0"
-    },
-    {
-      "name": "chain_map",
-      "version": "1.0.0"
-    },
-    {
-      "name": "configs",
-      "version": "1.1.0"
-    },
-    {
-      "name": "crediting",
       "version": "1.4.0"
     },
     {
+      "name": "chain_map",
+      "version": "1.2.5"
+    },
+    {
+      "name": "configs",
+      "version": "1.3.0"
+    },
+    {
+      "name": "crediting",
+      "version": "1.5.2"
+    },
+    {
       "name": "dependencies",
-      "version": "1.6.0"
+      "version": "1.7.0"
+    },
+    {
+      "name": "ebics",
+      "version": "1.1.0"
     },
     {
       "name": "hndl",
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "inventory_document",
+      "version": "1.2.1"
+    },
+    {
+      "name": "jvm_crypto",
       "version": "1.1.0"
     },
     {
@@ -1936,36 +2470,60 @@
       "version": "1.0.0"
     },
     {
-      "name": "solidity",
-      "version": "1.8.1"
-    },
-    {
-      "name": "source_code",
-      "version": "1.11.0"
-    },
-    {
-      "name": "tls_code",
+      "name": "pq_diversity",
       "version": "1.1.0"
     },
     {
-      "name": "tls_live",
+      "name": "reserve_keys",
       "version": "1.0.0"
+    },
+    {
+      "name": "size_limits",
+      "version": "1.1.0"
+    },
+    {
+      "name": "solidity",
+      "version": "1.12.3"
+    },
+    {
+      "name": "source_code",
+      "version": "1.27.0"
+    },
+    {
+      "name": "tls_code",
+      "version": "1.2.0"
+    },
+    {
+      "name": "tls_live",
+      "version": "1.1.0"
+    },
+    {
+      "name": "token_control",
+      "version": "1.1.0"
     },
     {
       "name": "ton_contracts",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "name": "validator_keys",
-      "version": "1.2.0"
+      "version": "1.5.0"
     },
     {
       "name": "wallet_login",
       "version": "1.0.0"
     },
     {
+      "name": "withdrawal_contracts",
+      "version": "1.0.0"
+    },
+    {
+      "name": "zk_params",
+      "version": "1.0.0"
+    },
+    {
       "name": "qsi-engine",
-      "version": "1.20.0"
+      "version": "1.57.0"
     },
     {
       "name": "OSV.dev API",
@@ -1973,6 +2531,20 @@
     }
   ],
   "references": [
+    {
+      "key": "NSA-CNSA2-SSH",
+      "title": "A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication."
+    },
+    {
+      "key": "NSA-CNSA2-TLS",
+      "title": "A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+      "status": "Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant."
+    },
     {
       "key": "CNS2017",
       "title": "A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847)",
@@ -2007,6 +2579,13 @@
       "publisher": "APS",
       "url": "https://doi.org/10.1103/PhysRevA.60.2746",
       "status": "peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space"
+    },
+    {
+      "key": "CNSSP15",
+      "title": "CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025)",
+      "publisher": "Committee on National Security Systems",
+      "url": "https://www.cnss.gov/CNSS/issuances/Policies.cfm",
+      "status": "national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI."
     },
     {
       "key": "CVE-2023-31290",
@@ -2049,6 +2628,13 @@
       "publisher": "arXiv",
       "url": "https://arxiv.org/abs/2306.08585",
       "status": "preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions"
+    },
+    {
+      "key": "VALSORDA-NSA-2026",
+      "title": "F. Valsorda — What to Make of the NSA Advisory",
+      "publisher": "words.filippo.io",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "status": "expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms"
     },
     {
       "key": "FIPS203",
@@ -2107,6 +2693,13 @@
       "status": "preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer"
     },
     {
+      "key": "NSA-CNSA2-PKIX",
+      "title": "M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted."
+    },
+    {
       "key": "MOSCA2018",
       "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
       "publisher": "IEEE",
@@ -2121,6 +2714,13 @@
       "status": "peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates"
     },
     {
+      "key": "NIAP-PL33",
+      "title": "NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations",
+      "publisher": "National Information Assurance Partnership (NIAP)",
+      "url": "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf",
+      "status": "as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01)"
+    },
+    {
       "key": "NISTIR8547",
       "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
       "publisher": "NIST",
@@ -2133,6 +2733,34 @@
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)",
       "status": "security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96"
+    },
+    {
+      "key": "CNSA2",
+      "title": "NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+      "status": "cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.'"
+    },
+    {
+      "key": "NSA-CSA-PQC-2026",
+      "title": "NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "status": "cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused)."
+    },
+    {
+      "key": "NSA-PR-PQC-2026",
+      "title": "NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "NSA",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "status": "press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement"
+    },
+    {
+      "key": "CNSA2-FAQ",
+      "title": "NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+      "status": "October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'."
     },
     {
       "key": "SHOR1997",
@@ -2240,20 +2868,85 @@
       "algorithm": "ECDSA",
       "family": "signature",
       "parameter": "secp256k1",
-      "usage": "source code (3 reference(s))",
+      "usage": "source code (5 reference(s))",
       "library": "",
       "location": "src/seedsigner/helpers/embit_utils.py:10",
       "quantum_status": "vulnerable_shor",
       "classical_status": "ok",
       "confidence": "medium",
-      "occurrences": 3,
+      "occurrences": 5,
+      "origin": "own"
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "signature",
+      "parameter": "secp256k1",
+      "usage": "source code (1 reference(s))",
+      "library": "",
+      "location": "src/seedsigner/models/encode_qr.py:161",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 1,
+      "origin": "own"
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "signature",
+      "parameter": "secp256k1",
+      "usage": "source code (2 reference(s))",
+      "library": "",
+      "location": "src/seedsigner/models/psbt_parser.py:314",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 2,
+      "origin": "own"
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "signature",
+      "parameter": "secp256k1",
+      "usage": "source code (2 reference(s))",
+      "library": "",
+      "location": "src/seedsigner/models/seed.py:149",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 2,
+      "origin": "own"
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "signature",
+      "parameter": "secp256k1",
+      "usage": "source code (1 reference(s))",
+      "library": "",
+      "location": "src/seedsigner/views/psbt_views.py:974",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 1,
+      "origin": "own"
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "signature",
+      "parameter": "secp256k1",
+      "usage": "source code (1 reference(s))",
+      "library": "",
+      "location": "src/seedsigner/views/seed_views.py:930",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 1,
       "origin": "own"
     },
     {
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "3072-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "seedsigner_pubkey.gpg (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -2266,7 +2959,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "3072-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "seedsigner_pubkey.gpg (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -2321,10 +3014,12 @@
       "library": "",
       "quantum_status": "vulnerable_shor",
       "classical_status": "ok",
-      "count": 1,
-      "rows": 1,
+      "count": 6,
+      "rows": 6,
       "examples": [
-        "src/seedsigner/helpers/embit_utils.py:10"
+        "src/seedsigner/helpers/embit_utils.py:10",
+        "src/seedsigner/models/encode_qr.py:161",
+        "src/seedsigner/models/psbt_parser.py:314"
       ]
     },
     {

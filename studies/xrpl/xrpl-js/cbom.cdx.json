@@ -1,16 +1,16 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:4f00d5e4-56b0-470f-a019-64bc59a0d1eb",
+  "serialNumber": "urn:uuid:27734a62-69d4-4129-b7a9-513b8327e977",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T12:24:34Z",
+    "timestamp": "2026-12-24T20:04:59Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.57.0"
         }
       ]
     },
@@ -22,48 +22,7 @@
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9208d57b-61c9-4e59-ad1d-e17b9dbab706",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package-lock.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c7b90333-e762-488e-ab79-5d3347d5728a",
+      "bom-ref": "b751d428-f140-4cf6-974b-e21e4036f642",
       "name": "Crypto library",
       "properties": [
         {
@@ -104,48 +63,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "cff16fc8-ee14-42c3-b6ca-aff5a90a9967",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package-lock.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@xrplf/mpt-crypto (xrpl.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "35547db3-3c68-4aaf-b0d1-5b02b5471bd0",
+      "bom-ref": "a8132e5a-07ff-461f-954a-7f622a136890",
       "name": "Crypto library",
       "properties": [
         {
@@ -186,7 +104,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1bdd0ab6-a689-4c5e-8f89-0a3871d478ad",
+      "bom-ref": "0fdfcc06-c0eb-4d27-bf2a-55b2b4465d39",
       "name": "Crypto library",
       "properties": [
         {
@@ -227,7 +145,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "22866d65-fc5a-4da8-b348-7576e9bb18ce",
+      "bom-ref": "d4dd8be6-9cab-4f7b-9ee0-c12c6735d191",
       "name": "Crypto library",
       "properties": [
         {
@@ -268,7 +186,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "014689d2-89a4-44b4-b96e-6435f858373a",
+      "bom-ref": "33324f96-2d93-411d-b49f-3c8f889958a9",
       "name": "Crypto library",
       "properties": [
         {
@@ -309,7 +227,89 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d0dde589-2420-41d3-ad3f-b7516e47a5c0",
+      "bom-ref": "8387b61b-6846-442b-aafa-c7409bbe360e",
+      "name": "Crypto library",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "package-lock.json"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "npm dependency"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "@noble/curves (noble-curves)"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "6c6431df-2374-4aab-a2e9-f7d0b1e11a54",
+      "name": "Crypto library",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "package-lock.json"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "npm dependency"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "@xrplf/mpt-crypto (xrpl.js)"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "076f194b-b64e-4354-ad89-3ed520851beb",
       "name": "Crypto library",
       "properties": [
         {
@@ -350,7 +350,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e1a7792a-6314-488c-a875-ad38486d5ecd",
+      "bom-ref": "2b06ee14-0c04-4799-9158-40baf135a452",
       "name": "Crypto library",
       "properties": [
         {
@@ -391,7 +391,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "2929f709-cc5b-48c6-8712-6966cab13b34",
+      "bom-ref": "1fb9caa9-002a-4c35-8c77-9c8bf611ed92",
       "name": "Crypto library",
       "properties": [
         {
@@ -432,7 +432,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "48daf4fa-a60c-4e41-a521-555043005e37",
+      "bom-ref": "5be56983-be71-4c74-a0cd-1cc9831ac3cc",
       "name": "Crypto library",
       "properties": [
         {
@@ -473,7 +473,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9677f1e3-0195-4c1d-8255-becc1119f1da",
+      "bom-ref": "fd0aa740-3adb-450f-9fed-98997e0864d8",
       "name": "Crypto library",
       "properties": [
         {
@@ -514,7 +514,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a9c9814b-51c9-476a-968b-9522995a3e06",
+      "bom-ref": "cd499f35-8834-4d52-a592-a4aee95d0b00",
       "name": "Crypto library",
       "properties": [
         {
@@ -555,7 +555,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ff002b65-e553-4feb-9ff5-e5fac721b913",
+      "bom-ref": "ea91dd21-5a72-4757-a443-48de4bad31a0",
       "name": "Crypto library",
       "properties": [
         {
@@ -596,7 +596,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "99066775-09cb-43de-9860-d5a27daad716",
+      "bom-ref": "cf9ddf5c-0693-4d56-851b-a07a2ac1af45",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -630,6 +630,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -646,7 +650,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "95fd153c-86e2-4afa-928d-17a496d5c924",
+      "bom-ref": "4b0469da-558c-4a4f-a62a-8e27cc9cf9ce",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -680,6 +684,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -696,7 +704,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e2d6cd55-bb21-4f2b-99bd-68bf13850ced",
+      "bom-ref": "6258ee45-1388-4053-8140-517231b39ca2",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -730,6 +738,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -746,7 +758,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b995bc10-3a9b-45a3-b2ed-5a054ea21b9b",
+      "bom-ref": "957f2f7e-325e-4970-9b8a-145f70e63109",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -780,6 +792,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -796,7 +812,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4c5d4b98-db44-457d-b679-d7164fe1dc26",
+      "bom-ref": "23fcb1e8-dd7f-4c8a-a2fe-bc91ce642ea8",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -830,6 +846,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -846,7 +866,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "39e6e31c-c669-4b4d-a0ad-4b503e53b8f2",
+      "bom-ref": "64131dca-1cc2-4828-9fe0-7e30e7bf937e",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -880,6 +900,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -896,7 +920,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5e6af5a7-d149-46e6-a8a7-fc70cdc33e7a",
+      "bom-ref": "5013d4fa-1c78-4c0a-a177-9a9ae90d35c6",
       "name": "ECDSA",
       "properties": [
         {
@@ -930,6 +954,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -952,7 +984,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8e9323ba-e997-4099-8e52-83550e934e59",
+      "bom-ref": "712fd0e1-b78d-4577-bddd-3ed48442b6ff",
       "name": "ECDSA",
       "properties": [
         {
@@ -986,6 +1018,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1008,7 +1048,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "943f7494-cd22-429e-8959-86f4f8fbe266",
+      "bom-ref": "471ba09a-966e-4671-bc32-f2b8a3273b9b",
       "name": "ECDSA",
       "properties": [
         {
@@ -1042,6 +1082,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1064,7 +1112,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d8a500f0-5e69-4c2c-b681-2337ed7980f8",
+      "bom-ref": "00504fcd-ec69-4b93-822d-fdbad815facb",
       "name": "ECDSA",
       "properties": [
         {
@@ -1098,6 +1146,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1120,7 +1176,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e8cd0f4b-4711-49b6-b573-c7db084c760c",
+      "bom-ref": "cc86622a-78fc-4e4f-b2ad-19e9c795f089",
       "name": "ECDSA",
       "properties": [
         {
@@ -1154,6 +1210,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1176,7 +1240,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c80b112e-4490-47be-bc22-1110afc89a34",
+      "bom-ref": "333fb2bf-068f-4c3c-a2e1-4c6dce82fb18",
       "name": "ECDSA",
       "properties": [
         {
@@ -1210,6 +1274,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1232,7 +1304,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "69e0f505-8614-4702-812e-3b92dab69118",
+      "bom-ref": "07d3a2f5-dcfa-4e5d-810a-254bf81e40a1",
       "name": "ECDSA",
       "properties": [
         {
@@ -1266,6 +1338,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1288,7 +1368,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c72088f8-b7fd-408b-a0ba-040b05e45af1",
+      "bom-ref": "cf9c3803-6dbc-4d12-86b2-894f15417993",
       "name": "ECDSA",
       "properties": [
         {
@@ -1322,6 +1402,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1344,7 +1432,71 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "390935b6-168c-4c54-9ed9-3a371ac342b7",
+      "bom-ref": "592e45cb-4aba-41b2-beda-73e14b9e4681",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/secret-numbers/src/schema/Account.ts:88"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/secret-numbers/src/schema/Account.ts#L88"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (2 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "8a55149b-bd33-43e4-a790-66c53b49aae4",
       "name": "ECDSA",
       "properties": [
         {
@@ -1378,6 +1530,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1400,7 +1560,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ee96d4bc-7a10-4ad9-a1b6-bd4f18a4da3e",
+      "bom-ref": "41fab57d-deab-4bed-a008-720b793639b9",
       "name": "ECDSA",
       "properties": [
         {
@@ -1413,15 +1573,15 @@
         },
         {
           "name": "qsi:location",
-          "value": "packages/xrpl/src/Wallet/index.ts:281"
+          "value": "packages/xrpl/src/Wallet/authorizeChannel.ts:25"
         },
         {
           "name": "qsi:url",
-          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/index.ts#L281"
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/authorizeChannel.ts#L25"
         },
         {
           "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
+          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
@@ -1434,6 +1594,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1456,7 +1624,263 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7d554a8a-c4d0-4298-bbd2-ada0e49aefe8",
+      "bom-ref": "f40239f1-f9e6-45b1-90ff-ca8d8eed3262",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/batchSigner.ts:146"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/batchSigner.ts#L146"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "26923652-650e-4288-851e-d1368b5386d5",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/index.ts:141"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/index.ts#L141"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (7 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "bc12a1f9-1af4-45f4-bbe2-762d66fae1d7",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/signer.ts:90"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/signer.ts#L90"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "e23e092f-d7f4-481a-87af-9489bd987113",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/utils.ts:137"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/utils.ts#L137"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (2 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "16b4dc54-a865-4e79-a421-60472ad93af2",
       "name": "ECDSA",
       "properties": [
         {
@@ -1490,6 +1914,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1512,7 +1944,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "be481abb-5af5-44e6-8067-17c2de51633a",
+      "bom-ref": "dcf1db0e-3d16-4ab2-8e70-bfae1c964d6b",
       "name": "ECDSA",
       "properties": [
         {
@@ -1533,7 +1965,7 @@
         },
         {
           "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "value": "source code (3 reference(s))"
         },
         {
           "name": "qsi:confidence",
@@ -1546,6 +1978,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1568,7 +2008,199 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "589d2c7c-a171-4c22-a6af-8c5ab76acf73",
+      "bom-ref": "ce93e060-f672-47fb-8cea-d892d1d8c12e",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/utils/index.ts:83"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/utils/index.ts#L83"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "36a036bb-9200-46c4-9f4a-aa648c4442de",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/utils/signPaymentChannelClaim.ts:24"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/utils/signPaymentChannelClaim.ts#L24"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "c28fd811-b3e6-435e-a847-2397d889e498",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/utils/verifyPaymentChannelClaim.ts:27"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/utils/verifyPaymentChannelClaim.ts#L27"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "c004b0e2-2c25-450c-9b51-116e1c7e2046",
       "name": "Ed25519",
       "properties": [
         {
@@ -1602,6 +2234,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -1624,7 +2264,765 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4aad4939-9409-4766-9bd4-832bd13daf4c",
+      "bom-ref": "6e44846e-e0bd-49fa-ad2e-d0bf2173f0d7",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/secret-numbers/src/schema/Account.ts:88"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/secret-numbers/src/schema/Account.ts#L88"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (2 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "62fa937c-c826-4adc-8438-e6d1cffccdbd",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/authorizeChannel.ts:25"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/authorizeChannel.ts#L25"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "0a4b771b-431d-490a-8165-d08914119eea",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/batchSigner.ts:146"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/batchSigner.ts#L146"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "b51febbc-fbbb-4c77-b8c4-020042dd4a4e",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/index.ts:141"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/index.ts#L141"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (6 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "7f5f1fa0-2c7a-40d1-b4f3-f99fdd329b9e",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/index.ts:24"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/index.ts#L24"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "d3ee663f-14ef-48fd-ae88-21b7af05083c",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/signer.ts:90"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/signer.ts#L90"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ada697cd-12ad-4c8b-a045-530992ff2f12",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/utils.ts:137"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/utils.ts#L137"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (2 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "1195efe1-a06a-425e-9e93-030bf36bc021",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/client/index.ts:1240"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/client/index.ts#L1240"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ae423cab-0d4d-4c53-8a67-2fe3d52c6d43",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/utils/index.ts:83"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/utils/index.ts#L83"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "84c07643-fbfb-402e-93f3-b5ef2c2c4277",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/utils/signPaymentChannelClaim.ts:24"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/utils/signPaymentChannelClaim.ts#L24"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "1334efd7-43d9-423b-8ed0-0188e9886a31",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/utils/verifyPaymentChannelClaim.ts:27"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/utils/verifyPaymentChannelClaim.ts#L27"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "4b63488d-cc86-4e77-bdbc-e922c09957b9",
+      "name": "PBKDF2",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/xrpl/src/Wallet/index.ts:253"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/xrpl/src/Wallet/index.ts#L253"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "pbkdf2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "PBKDF2",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        },
+        "oid": "1.2.840.113549.1.5.12"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "e7de877a-4822-4556-8970-bc1d948d8bca",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1670,7 +3068,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "375daaff-096f-4c75-a2a4-4360f0745c59",
+      "bom-ref": "2b61e8d8-d7a1-4bc3-9e4b-5a3eab9288c2",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1716,7 +3114,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "09b7cc7c-be68-4799-a6a4-b3207a1f3973",
+      "bom-ref": "6982a523-1643-424c-acab-359df53f5815",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1762,7 +3160,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8ad3bb51-fddf-49a5-82fa-c2ea83f3776a",
+      "bom-ref": "72519f49-46a8-499b-8506-75102aab5940",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1808,7 +3206,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4d211cee-286a-4168-b85b-17ca65cb9fd4",
+      "bom-ref": "125c2cac-5a35-42eb-9993-1ed5359cb63d",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1854,7 +3252,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "386ddc51-d6c5-4c56-b4c9-131482ff5efd",
+      "bom-ref": "e73b4de9-7c58-44c5-9f0c-6e97248ede2e",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1900,7 +3298,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4fe0576e-f666-4359-8556-a3cbe75a4255",
+      "bom-ref": "ab56cd1e-6a11-4bda-bc6a-8b15d5c75381",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1946,7 +3344,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "06a3e483-9f8d-4807-9aeb-895da9ebc822",
+      "bom-ref": "cf3be9c5-6267-490e-9e89-3881b782a806",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1992,7 +3390,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a58a64ae-7c45-445d-af7c-c2caa190da38",
+      "bom-ref": "132c891f-103c-4679-a99d-c7645aff7578",
       "name": "RSA",
       "properties": [
         {
@@ -2022,6 +3420,14 @@
         {
           "name": "qsi:registry_id",
           "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "cnsa1"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2040,7 +3446,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "07bf4a52-1f31-4831-ba07-c60a891b5b37",
+      "bom-ref": "c547f887-04c7-4ebb-85e4-8139b4343939",
       "name": "RSA",
       "properties": [
         {
@@ -2070,6 +3476,14 @@
         {
           "name": "qsi:registry_id",
           "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "cnsa1"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2088,7 +3502,121 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d5b52eb5-4444-44b0-9e57-a12e423f1f5d",
+      "bom-ref": "d04b469c-7d9d-4c24-a85a-808b456a2657",
+      "name": "SHA-2",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_reduced"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/isomorphic/src/sha256/browser.ts:1"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/isomorphic/src/sha256/browser.ts#L1"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "d997f3d5-ec26-4e8c-af07-4a90998772ea",
+      "name": "SHA-2",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_reduced"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "packages/isomorphic/src/sha512/browser.ts:1"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl.js/blob/126168271b8cbe784baf77fec05d2cd8c1837815/packages/isomorphic/src/sha512/browser.ts#L1"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "7e3f3e97-ca30-4c08-862c-5c48d1ce8885",
       "name": "SHA-2",
       "properties": [
         {
@@ -2118,6 +3646,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "cnsa2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {

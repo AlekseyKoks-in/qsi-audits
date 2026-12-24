@@ -4,12 +4,12 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-12-21 17:45 UTC |
+| Report date | 2026-12-24 20:03 UTC |
 | Report version | 1 |
-| Audit run | d636e1f8-2fe0-4e92-b48e-a49eb46a8d19 (Document audit) |
-| Analyzer engine | qsi-engine 1.44.3 |
+| Audit run | 68b189b7-bb7c-4d17-8805-1cd3668ac9fc (Document audit) |
+| Analyzer engine | qsi-engine 1.57.0 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `b0d5054bf7df2357967f55a6e187deb7dfa358ebca6b8ce256ddd38ef90dc762` |
+| Content SHA-256 | `d21056830ba207385f8a067e0a45cf9293a58ad7ce3a904b6930dd3cf01f886a` |
 | Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
@@ -17,16 +17,16 @@
 
 - Critical: **0**
 - High: **0**
-- Medium: **2**
+- Medium: **3**
 - Low: **0**
-- Info: **9**
+- Info: **10**
 
 - Confirmed technical vulnerability: 0
 - Known vulnerable component: 0
 - Confirmed configuration error: 0
-- Potential cryptographic risk: 4
+- Potential cryptographic risk: 5
 - Long-term post-quantum risk: 6
-- Improvement recommendation: 1
+- Improvement recommendation: 2
 - Insufficient data: 0
 
 Mosca's inequality (x + y > z): x = 10, y = 5, z = 8 → migration would finish too late under this scenario. _z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today._
@@ -48,15 +48,17 @@ Repository: <https://github.com/selfcustody/krux> @ `9b3a4314a205767606b1ad9fbd1
 | Area | Status | Count | Examples |
 |---|---|---|---|
 | dependencies | checked | 3 | pyproject.toml: 2 dependencies parsed (0 pinned); vendor/embit/poetry.lock: 55 dependencies parsed (55 pinned); vendor/embit/pyproject.toml: 0 dependencies parsed (0 pinned) |
-| source_code | checked | 241 | src/boot.py: 182 lines scanned with 27 rule patterns and 407 registry patterns; 2 lines in docstrings ignored; src/krux/auto_shutdown.py: 79 lines scanned with 27 rule patterns and 407 registry patterns; src/krux/baseconv.py: 192 lines scanned with 27 rule patterns and 407 registry patterns |
+| source_code | checked | 241 | src/boot.py: 182 lines scanned with 34 rule patterns and 547 registry patterns; 2 lines in docstrings ignored; src/krux/auto_shutdown.py: 79 lines scanned with 34 rule patterns and 547 registry patterns; src/krux/baseconv.py: 192 lines scanned with 34 rule patterns and 547 registry patterns |
 | tls_key_exchange_groups | Insufficient data | 55 | vendor/embit/poetry.lock line 9: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 25: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 46: not in the algorithm registry, not assessed: ["main"] |
 | tls_configuration | checked | 1 | vendor/embit/poetry.lock: openssl TLS directives parsed |
 | entropy | checked | 1 | random-number generation: 241 code files read with 977 macro definitions from the tree and 10 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 1 weak key-generation site(s) |
 | mpc | checked | 1 | Paillier in 1 file(s), 0 in a multi-party context; modulus proofs absent |
 | crediting | checked | 1 | payment crediting: 0 file(s) read incoming transfers on TON, the XRP Ledger (Xaman sign requests included), Tron or an EVM chain, 0 credit from a Tron or EVM node, 0 from fetched Solana transactions; 0 lead(s). A wait for confirmations or finality is recognised by its words, not traced; reorganisations and duplicate crediting are not checked |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
+| size_limits | checked | 1 | 2 place(s) in 1 of 154 file(s) fix the size of a signature or public key without naming its algorithm |
 | osv_advisories | checked | 1 | 55 pinned packages queried at OSV.dev; 8 affected (8 of them only in development or build dependencies) |
 | osv_advisories | Insufficient data | 1 | PyPI/filelock@3.25.2: 36 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest |
+| bn254 | not checked | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
@@ -64,6 +66,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 
 - tls_key_exchange_groups — Insufficient data: 55 (examples: vendor/embit/poetry.lock line 9: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 25: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 46: not in the algorithm registry, not assessed: ["main"])
 - osv_advisories — Insufficient data: 1 (examples: PyPI/filelock@3.25.2: 36 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest)
+- bn254 — not checked: 1 (examples: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request)
 
 ## 5. Architecture overview
 
@@ -71,19 +74,19 @@ Static review of the source tree krux at 9b3a4314a205767606b1ad9fbd1da06ad908f38
 
 ## 6. Overall security posture
 
-- Indicative posture index: **95** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
-- Quantum-vulnerable share of inventory: 67.6%
+- Indicative posture index: **92** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
+- Quantum-vulnerable share of inventory: 67.0%
 
 ## 7. Detailed findings
 
-### QSI-2026-61548 — Quantum-vulnerable ECDSA: transaction and message signing (33 file(s))
+### QSI-2026-71537 — Quantum-vulnerable ECDSA: transaction and message signing (33 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct, and this is the finding the audit exists to produce. Krux's own code signs through embit and names no algorithm: src/krux/psbt.py:480 signs every input of a PSBT with self.psbt.sign_with(self.wallet.key.root), src/krux/key.py:212 derives that root with bip32.HDKey.from_seed, and key.py:255 signs messages with secp256k1.ecdsa_sign_recoverable. Underneath, embit dispatches in vendor/embit/src/embit/util/secp256k1.py either to ctypes_secp256k1.py (the C library, vendored again at vendor/embit/secp256k1/secp256k1-zkp/) or to py_secp256k1.py (a pure-Python fallback); those files are embit's, and the report marks them third-party. Every spend this device authorises is a discrete-log signature over secp256k1, so Shor applies to the signing path in full. Forward-only rather than retroactive: a signature already published cannot be made more secret, but a public key that has been seen on chain can be attacked the day a CRQC exists, which is why address reuse is the behaviour worth changing before the scheme does. Rewritten for engine 1.44.2, which reads these embit calls (QSI review, 2026-12-21).
 - Affected asset: `source-code:ECDSA:transaction_signing`
 - Data source: src/krux/key.py
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 41.8 / 100
 - CVSS v3.1: not applicable
 
@@ -185,14 +188,14 @@ _file_excerpt · [vendor/embit/secp256k1/secp256k1-zkp/contrib/lax_der_parsing.h
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-61547 — ECB block-cipher mode used in src/krux/kef.py
+### QSI-2026-71536 — ECB block-cipher mode used in src/krux/kef.py
 
 - Severity: **Medium** · Classification: Potential cryptographic risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Real and deliberate: src/krux/kef.py defines the Krux Encrypted Format, and of its eleven versions four are ECB — version 0 "AES-ECB v1" (released 2023.08 for BIP-39 entropy), 5 "AES-ECB", 6 "AES-ECB +p" and 7 "AES-ECB +c". So a user can store an encrypted mnemonic under ECB, and old backups already are. Reported at medium rather than high, because the usual reasons for calling ECB high do not all hold here and saying so is the point of a review. Every version carries an `auth` field sizing an authentication tag, so integrity is not left to the mode; GCM versions 20 and 21 exist in the same table; and the maintainers document the actual hazard themselves, version 6 reading "safe padding: for mid-sized plaintext w/o duplicate blocks" and 7 "may compact otherwise duplicate blocks". For the intended payload — one or two blocks of high-entropy mnemonic — ECB's block-repetition leak has little to bite on. What remains true, and is the actionable half: versions 6 and 7 exist precisely for larger plaintext, which is where duplicate blocks become possible, and ECB there leaks structure that CTR or GCM would not. The recommendation is not "remove ECB" (that would orphan 2023 backups) but to keep the ECB versions for decryption of old backups and stop offering them for new ones. _automated severity: High._
 - Affected asset: `file:src/krux/kef.py`
 - Data source: src/krux/kef.py
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 39.6 / 100
 - CVSS v3.1: not applicable
 
@@ -264,14 +267,52 @@ _file_excerpt · [src/krux/kef.py](https://github.com/selfcustody/krux/blob/9b3a
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-61551 — In bundled third-party code: Quantum-vulnerable Pedersen commitment: threshold signing and MPC protocols (6 file(s))
+### QSI-2026-71539 — Constant initialization vector in firmware/Kboot/build/ktool.py
+
+- Severity: **Medium** · Classification: Potential cryptographic risk · Confidence: Medium · _preliminary — requires further verification_
+- Affected asset: `file:firmware/Kboot/build/ktool.py`
+- Data source: firmware/Kboot/build/ktool.py
+- Detection method: Constant values followed through variables, fields, class constants and method parameters of the Java and Kotlin files to the cryptographic call. In the other languages the value is followed through the variables and constants of its own file to the call of the cipher, or read where it is written under the name of an IV.
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:03 UTC
+- Priority score: 33.7 / 100
+- CVSS v3.1: not applicable
+
+At line 1168 (1 place(s)) a cipher receives an IV that is the same on every run: bytes written in the code, a value made only from such bytes, a zero-filled array, or none at all where the library then takes zeros. The evidence shows the call and where the value is written.
+
+**Potential impact.** With CBC, equal plaintexts under one key give equal ciphertexts and equal leading blocks give equal leading blocks, so an observer learns which messages or records repeat; an IV known in advance also opens CBC to chosen-plaintext attacks. With CTR or GCM a repeated IV is a reused nonce, which is worse.
+
+**Reproduction steps.**
+
+```
+Open line 1168 in the supplied file firmware/Kboot/build/ktool.py and inspect the quoted lines (see evidence).
+```
+
+**Evidence.**
+
+_file_excerpt · [firmware/Kboot/build/ktool.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/firmware/Kboot/build/ktool.py#L1168) · line 1168 · SHA-256 aa063e89f0dd0a377db9538ad0f77584c5f7cba06f097c5249f9929502f450c7_
+
+```
+ 1166 |                     # Encryption
+ 1167 |                     if aes_key:
+ 1168 |                         enc = AES_128_CBC(aes_key, iv=b'\x00'*16).encrypt
+ 1169 |                         padded = firmware_bin + b'\x00'*15 # zero pad
+ 1170 |                         firmware_bin = b''.join([enc(padded[i*16:i*16+16]) for i in range(len(padded)//16)])
+```
+
+**Limitations of the check.** Data flow without branches: the last assignment written before a use is taken as the value, and a parameter takes the values that some caller in the tree passes. Values built at run time from settings, files or the network are not followed. Confirm on the evidence that the value reaches this call in production code. A key that is used for one message only needs no fresh IV, and some protocols prescribe a zero IV with such a key (ICAO 9303 for passport chips): keys drawn at random beside the call are left out, others are not recognised.
+
+**Recommendation.** Generate a new random IV for every encryption (SecureRandom, os.urandom, crypto.randomBytes, random_bytes) and store or send it with the ciphertext; better, move to AES-GCM with a random 96-bit nonce and keep its tag.
+
+**Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
+
+### QSI-2026-71541 — In bundled third-party code: Quantum-vulnerable Pedersen commitment: threshold signing and MPC protocols (6 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct but narrow, and embit's: worth recording so nobody reads these six rows as spending exposure. All of them are Liquid, not Bitcoin: vendor/embit/src/embit/liquid/pset.py:101 and liquid/transaction.py:90 call secp256k1.pedersen_commit for confidential-transaction value commitments, via util/secp256k1.py and ctypes_secp256k1.py, and the vendored secp256k1-zkp defines them in its rangeproof module. The property at risk is the commitment's *binding*, which rests on the discrete log, so a CRQC could forge a value commitment; the *hiding* property is information-theoretic and no quantum computer touches it. A post-quantum signature standard does not fix this — it needs a different commitment scheme — and it only matters to users who spend Liquid assets (QSI review, 2026-12-21).
 - Affected asset: `source-code:Pedersen commitment:threshold_mpc`
 - Data source: vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_rangeproof.h
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 32.8 / 100
 - CVSS v3.1: not applicable
 
@@ -373,14 +414,14 @@ _file_excerpt · [vendor/embit/src/embit/liquid/transaction.py](https://github.c
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-61552 — In bundled third-party code: Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (10 file(s))
+### QSI-2026-71542 — In bundled third-party code: Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (10 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct, and embit's rather than krux's. The twelve Schnorr rows, ten filed under transaction signing and two whose role the classifier cannot tell, are all in vendor/embit: the Taproot branch of its PSBT signers (psbt.py:961, psbtview.py:693), the key methods of ec.py and bip32.py, the bindings in util/secp256k1.py, ctypes_secp256k1.py and py_secp256k1.py, Bitcoin Core's test key code in util/key.py, and the vendored library's schnorrsig and musig modules. Krux's own code calls none of them by name: a Taproot input it signs goes through the same psbt.sign_with call as any other, which the report files under ECDSA because the library chooses the scheme per input. Either way, Taproot spends sit in the same class as ECDSA ones: BIP-340 changes the signature's shape, not the hardness assumption it rests on (QSI review, 2026-12-21).
 - Affected asset: `source-code:Schnorr (BIP-340):transaction_signing`
 - Data source: vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_schnorrsig.h
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 32.8 / 100
 - CVSS v3.1: not applicable
 
@@ -482,14 +523,14 @@ _file_excerpt · [vendor/embit/src/embit/psbt.py](https://github.com/selfcustody
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-61550 — In bundled third-party code: Quantum-vulnerable ECDH: role not determined (4 file(s))
+### QSI-2026-71540 — In bundled third-party code: Quantum-vulnerable ECDH: role not determined (4 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct as an inventory of embit's bindings, and informational: the four rows are the vendored secp256k1-zkp's ECDH header and module and the tables that expose it in util/ctypes_secp256k1.py and util/secp256k1.py. embit's PrivateKey.ecdh (ec.py:247) wraps that function, and Liquid's PSET derives its range-proof nonce from a shared point computed the same way (ec_pubkey_tweak_mul in liquid/pset.py). Krux's own code calls neither. A CRQC that recovered a blinding key from its public half would unblind Liquid amounts: a loss of confidentiality for Liquid users, not of spending authority (QSI review, 2026-12-21).
 - Affected asset: `source-code:ECDH:general`
 - Data source: vendor/embit/secp256k1/secp256k1-zkp/include/secp256k1_ecdh.h
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 31.2 / 100
 - CVSS v3.1: not applicable
 
@@ -563,18 +604,18 @@ _file_excerpt · [vendor/embit/src/embit/util/secp256k1.py](https://github.com/s
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-61553 — In bundled third-party code: Quantum-vulnerable ECDSA: role not determined (6 file(s))
+### QSI-2026-71543 — In bundled third-party code: Quantum-vulnerable ECDSA: role not determined (6 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** embit's own key code, and informational because none of it is krux's: six files of vendor/embit, among them ec.py (DER signatures over the secp256k1 bindings), bip85.py (child keys from BIP-85 entropy) and liquid/blip32.py (Liquid blinding keys). The classifier cannot tell their role, and it need not: krux's own calls into this code — the HD root in src/krux/key.py and the PSBT signature in src/krux/psbt.py — are in the transaction-signing finding, which carries the decision below (QSI review, 2026-12-21).
 - Affected asset: `source-code:ECDSA:general`
 - Data source: vendor/embit/src/embit/bip85.py
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 31.2 / 100
 - CVSS v3.1: not applicable
 
@@ -675,14 +716,14 @@ _file_excerpt · [vendor/embit/src/embit/util/key.py](https://github.com/selfcus
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-61554 — In bundled third-party code: Quantum-vulnerable Schnorr (BIP-340): role not determined (2 file(s))
+### QSI-2026-71544 — In bundled third-party code: Quantum-vulnerable Schnorr (BIP-340): role not determined (2 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): confirmed by the analyst.** Correct, and embit's rather than krux's. The twelve Schnorr rows, ten filed under transaction signing and two whose role the classifier cannot tell, are all in vendor/embit: the Taproot branch of its PSBT signers (psbt.py:961, psbtview.py:693), the key methods of ec.py and bip32.py, the bindings in util/secp256k1.py, ctypes_secp256k1.py and py_secp256k1.py, Bitcoin Core's test key code in util/key.py, and the vendored library's schnorrsig and musig modules. Krux's own code calls none of them by name: a Taproot input it signs goes through the same psbt.sign_with call as any other, which the report files under ECDSA because the library chooses the scheme per input. Either way, Taproot spends sit in the same class as ECDSA ones: BIP-340 changes the signature's shape, not the hardness assumption it rests on (QSI review, 2026-12-21).
 - Affected asset: `source-code:Schnorr (BIP-340):general`
 - Data source: vendor/embit/src/embit/ec.py
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 31.2 / 100
 - CVSS v3.1: not applicable
 
@@ -740,18 +781,18 @@ _file_excerpt · [vendor/embit/src/embit/util/key.py](https://github.com/selfcus
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to the post-quantum signature scheme that the network or protocol adopts; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-61549 — ECB block-cipher mode used in src/krux/krux_settings.py
+### QSI-2026-71538 — ECB block-cipher mode used in src/krux/krux_settings.py
 
 - Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): not applicable to this code.** Not a use of the mode. src/krux/krux_settings.py:425 defines MODE_NAMES = {ucryptolib.MODE_ECB: "AES-ECB", ...}, a mapping from mode constant to the label shown in the settings menu, so the device can print which format a user picked. No key, no plaintext and no call to ucryptolib.aes appears here. The design decision this finding is really about is in src/krux/kef.py and is decided separately below; counting it twice would report one choice as two problems. _automated severity: High._
 - Affected asset: `file:src/krux/krux_settings.py`
 - Data source: src/krux/krux_settings.py
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 30.6 / 100
 - CVSS v3.1: not applicable
 
@@ -783,14 +824,14 @@ _file_excerpt · [src/krux/krux_settings.py](https://github.com/selfcustody/krux
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-61555 — In bundled third-party code: Low PBKDF2 iteration count (2500) in vendor/embit/src/embit/slip39.py
+### QSI-2026-71545 — In bundled third-party code: Low PBKDF2 iteration count (2500) in vendor/embit/src/embit/slip39.py
 
 - Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): not applicable to this code.** The iteration count is a protocol constant, not a hardening parameter. vendor/embit/src/embit/slip39.py:51 calls hashlib.pbkdf2_hmac("sha256", i + passphrase, salt + right, 2500 << exponent, half) inside _crypt, which is SLIP-39's four-round Feistel construction: 2500 per round times four rounds is the specification's base iteration count of 10000, and `exponent` is SLIP-39's own iteration-exponent field, which a share carries so that any implementation can reproduce it. Raising it to OWASP's 600,000 — the rule's recommendation, which is correct guidance for password storage — would produce shares that no other SLIP-39 implementation could read, and would therefore destroy the interoperability that makes a backup standard worth using. The rule is right that 2500 is low for a password; it is the wrong question for a protocol constant. Worth separating from a real concern: SLIP-39's security rests on the share secret, not on the passphrase being hard to guess, so the iteration count is not what protects a strong share.
 - Affected asset: `file:vendor/embit/src/embit/slip39.py`
 - Data source: vendor/embit/src/embit/slip39.py
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 30.6 / 100
 - CVSS v3.1: not applicable
 
@@ -822,14 +863,14 @@ _file_excerpt · [vendor/embit/src/embit/slip39.py](https://github.com/selfcusto
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-61556 — In bundled third-party code: Non-cryptographic generator next to key or seed generation in vendor/embit/src/embit/util/key.py
+### QSI-2026-71546 — In bundled third-party code: Non-cryptographic generator next to key or seed generation in vendor/embit/src/embit/util/key.py
 
 - Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): not applicable to this code.** The vendored copy of embit's util/key.py (Bitcoin Core's test_framework key.py, whose ECKey.generate() uses Python's random module). Krux never calls it: none of its source files under src/ imports embit.util.key, and on the device keys come from the C secp256k1 module. The finding belongs to embit, where it is recorded (QSI review, 2026-11-23).
 - Affected asset: `vendor/embit/src/embit/util/key.py:keygen`
 - Data source: vendor/embit/src/embit/util/key.py
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: entropy 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: entropy 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 30.6 / 100
 - CVSS v3.1: not applicable
 
@@ -861,14 +902,54 @@ _file_excerpt · [vendor/embit/src/embit/util/key.py](https://github.com/selfcus
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-61557 — 68 advisories in 8 development or build-only PyPI package(s)
+### QSI-2026-71547 — Signature and key sizes fixed without naming the algorithm: 2 place(s)
+
+- Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium
+- Affected asset: `source code`
+- Data source: src/krux/sats_vb.py
+- Detection method: A classical size next to the name of a signature or public key, in a comparison, a fixed array, a constant, a column, a schema or a (v, r, s) parameter list; a size that names its algorithm, hashes, HMAC and webhook signatures, tests, generated and third-party code are left out.
+- Analyzer: size_limits 1.57.0 · 2026-12-24 20:03 UTC
+- Priority score: 30.4 / 100
+- CVSS v3.1: not applicable
+
+2 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is src/krux/sats_vb.py:43.
+
+**Potential impact.** An ML-DSA-65 signature is 3,309 bytes and its public key 1,952 (FIPS 204); an SLH-DSA-128s signature is 7,856 bytes (FIPS 205). Each of these places refuses them, so the library underneath can be ready while the product is not. Contracts, databases and interfaces take longest: a deployed contract cannot learn a new length, and other systems depend on the others. This is work for the migration plan, not a weakness today.
+
+**Reproduction steps.**
+
+```
+Open src/krux/sats_vb.py:43 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [src/krux/sats_vb.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/src/krux/sats_vb.py#L43) · line 43 · SHA-256 1e1cfb05025c17b74f555fd86c563a6c3ef12e3aed89f31e6e502a7e717ccdb9_
+
+```
+   43 |     PUBKEY_SIZE = 33
+```
+
+_file_excerpt · [src/krux/sats_vb.py](https://github.com/selfcustody/krux/blob/9b3a4314a205767606b1ad9fbd1da06ad908f38e/src/krux/sats_vb.py#L44) · line 44 · SHA-256 bfcf6fe3aa6f451d7e56f999f40444ce42513cb60003fd33f76a44f8eff69d34_
+
+```
+   44 |     SIGNATURE_SIZE = 72
+```
+
+**Limitations of the check.** A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project.
+
+**Recommendation.** In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme.
+
+**Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
+
+### QSI-2026-71548 — 68 advisories in 8 development or build-only PyPI package(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium
 > **Analyst review (QSI review, 2026-10-29): not applicable to this code.** Correct as a single non-runtime summary, and it is the one thing in this audit that the submodule fix made worse before a second fix made it right. vendor/embit/poetry.lock pins 55 packages and every one of them is `optional = true` behind `markers = 'extra == "dev"'`, so embit has no unconditional runtime dependencies at all: the lock file describes how embit is developed and documented, not what it ships. Read by Poetry groups alone they all appeared to be runtime — Poetry 2 files extras under the main group — and this repository briefly reported one critical and sixteen high advisories, eleven of them virtualenv, for a device that runs MicroPython on a K210 and pip-installs nothing. The parser now treats an optional package gated behind a development-shaped extra as non-runtime. Nothing in this group reaches the firmware.
 - Affected asset: `dependencies:PyPI:non-runtime`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch lookup of exact versions; scope from devDependencies, package-lock.json dev flags, pnpm importers sections, the Cargo.lock graph rooted at the Cargo.toml tables, and — for yarn.lock, which records no scope — the lock graph walked from package.json. Where a runtime requirement cannot be resolved in a lock, that lock is left unclassified rather than risking a package being set aside wrongly.
-- Analyzer: dependencies 1.44.3 · 2026-12-21 17:45 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Priority score: 18.3 / 100
 - CVSS v3.1: not applicable
 
@@ -937,7 +1018,7 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **transaction and message signing** | ECDSA (33) | QSI-2026-61548 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **transaction and message signing** | ECDSA (33) | QSI-2026-71537 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -947,7 +1028,7 @@ No readiness questionnaire was completed for this project.
 | Quantum algorithm | Effect | Attack model | Inventoried algorithms (rows) | What it means for this audit |
 |---|---|---|---|---|
 | Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | ECDH (4), ECDSA (51), Pedersen commitment (6), Schnorr (BIP-340) (12) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
-| Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | HMAC (6), PBKDF2 (4), RIPEMD-160 (2), SHA-2 (18) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
+| Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | AES (size set by the key) (1), HMAC (6), PBKDF2 (4), RIPEMD-160 (2), SHA-2 (18) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
 | Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | RIPEMD-160 (2), SHA-2 (18) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
 | Simon's algorithm — superposition attacks on symmetric constructions | only with superposition queries | Q2 | GCM mode (2) | No action for ordinary deployments of AES-GCM or CBC-MAC — the attack model does not apply. Record it as a model assumption; see the offline variant for Even–Mansour-type designs. |
 
@@ -956,7 +1037,7 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 ### NSA's CNSA 2.0 and this inventory
 
-**Not CNSA 2.0 yet. Inventory rows: outside the suite — 66; parameter set to check — 27.**
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 66; parameter set to check — 28.**
 
 | Algorithm (parameter set) | Rows | CNSA 2.0 expects |
 |---|---|---|
@@ -969,6 +1050,7 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 | ECDSA | 17 | P-384: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
 | HMAC | 6 | HMAC over SHA-384 or SHA-512 |
 | ECDH | 4 | P-384: CNSA 1.0 only; CNSA 2.0: ML-KEM-1024 |
+| AES (size set by the key) | 1 | AES-256 |
 
 _Not judged: 15 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 0 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry._
 
@@ -1007,6 +1089,7 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
 - tls_key_exchange_groups: 55 (examples: vendor/embit/poetry.lock line 9: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 25: not in the algorithm registry, not assessed: ["main"]; vendor/embit/poetry.lock line 46: not in the algorithm registry, not assessed: ["main"])
 - osv_advisories: 1 (examples: PyPI/filelock@3.25.2: 36 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest)
+- bn254: 1 (examples: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request)
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
 
@@ -1018,52 +1101,59 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P2 | QSI-2026-61547 | Use an AEAD mode (GCM) with unique nonces. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P2 | QSI-2026-71536 | Use an AEAD mode (GCM) with unique nonces. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P2 | QSI-2026-71539 | Generate a random IV for every encryption at the calls in firmware/Kboot/build/ktool.py. | root-cause fix | Every encryption in firmware/Kboot/build/ktool.py receives a freshly generated IV. |
 ### 90 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-61548 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-61551 | Add Pedersen commitment usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-61552 | Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-61550 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-61553 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-61554 | Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P4 | QSI-2026-61548 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-61551 | Plan migration of Pedersen commitment to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-61552 | Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-61550 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-61553 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-61554 | Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-61549 | Use an AEAD mode (GCM) with unique nonces. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
-| P4 | QSI-2026-61555 | Follow current OWASP Password Storage guidance (e.g. 600,000 iterations for PBKDF2-HMAC-SHA256) or use Argon2id. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
-| P4 | QSI-2026-61556 | Use the platform CSPRNG (secrets, os.urandom, crypto.getRandomValues, crypto/rand, SecureRandom, OsRng) or a hardware TRNG for every key, seed and mnemonic. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
-| P4 | QSI-2026-61557 | Update the development and build dependencies listed in the evidence. | root-cause fix | The dependency scan reports no advisories for tooling packages, or the remaining ones are recorded. |
+| P3 | QSI-2026-71537 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71541 | Add Pedersen commitment (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71542 | Add Schnorr (BIP-340) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71540 | Add ECDH (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71543 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71544 | Add Schnorr (BIP-340) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P4 | QSI-2026-71537 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71541 | Plan the move from Pedersen commitment to a proof system that rests on hashes, once the protocol supports one; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Pedersen commitment here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71542 | Plan the move from Schnorr (BIP-340) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Schnorr (BIP-340) here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71540 | Plan the move from ECDH to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDH here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71543 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71544 | Plan the move from Schnorr (BIP-340) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Schnorr (BIP-340) here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71538 | Use an AEAD mode (GCM) with unique nonces. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P4 | QSI-2026-71545 | Follow current OWASP Password Storage guidance (e.g. 600,000 iterations for PBKDF2-HMAC-SHA256) or use Argon2id. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P4 | QSI-2026-71546 | Use the platform CSPRNG (secrets, os.urandom, crypto.getRandomValues, crypto/rand, SecureRandom, OsRng) or a hardware TRNG for every key, seed and mnemonic. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P4 | QSI-2026-71547 | In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P4 | QSI-2026-71548 | Update the development and build dependencies listed in the evidence. | root-cause fix | The dependency scan reports no advisories for tooling packages, or the remaining ones are recorded. |
 
 ## 11. Tools used
 
-- blockchain 1.0.0
-- certificates 1.3.1
-- chain_map 1.2.1
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
 - configs 1.3.0
 - crediting 1.5.2
-- dependencies 1.6.4
-- ebics 1.0.0
+- dependencies 1.7.0
+- ebics 1.1.0
 - hndl 1.1.1
-- inventory_document 1.1.0
-- jvm_crypto 1.0.0
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
 - pq_diversity 1.1.0
-- solidity 1.11.0
-- source_code 1.19.0
-- tls_code 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
 - tls_live 1.1.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
+- withdrawal_contracts 1.0.0
 - zk_params 1.0.0
-- qsi-engine 1.44.3
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
@@ -1076,46 +1166,51 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 6. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
 7. CVE-2023-31290 — Trust Wallet Core: 32 bits of mnemonic entropy (mt19937 seeded with one 32-bit value) — NIST NVD. <https://nvd.nist.gov/vuln/detail/CVE-2023-31290> (published 2023-04-27; Trust Wallet Core before 3.1.1 (browser extension 0.0.172-0.0.182), exploited in the wild in December 2022 and March 2023: only about four billion possible mnemonics)
 8. CVE-2023-39910 — Libbitcoin Explorer 'bx seed' entropy (Milk Sad): mt19937 limits it to 32 bits — NIST NVD. <https://nvd.nist.gov/vuln/detail/CVE-2023-39910> (published 2023-08-09; Libbitcoin Explorer 3.0.0-3.6.0, exploited in the wild in 2023)
-9. CWE-338 — Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) — MITRE. <https://cwe.mitre.org/data/definitions/338.html> (weakness catalogue entry: the consequence is predictable values where unpredictability was assumed, which is what makes a token or key guessable)
-10. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-11. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-12. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-13. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
-14. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
-15. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-16. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-17. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-18. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-19. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
-20. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-21. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-22. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-23. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-24. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
-25. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
-26. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-27. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-28. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
-29. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-30. NIST SP 800-131A Rev. 2 — Transitioning the Use of Cryptographic Algorithms and Key Lengths — NIST. <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> (final (2019))
-31. NIST SP 800-132 — Recommendation for Password-Based Key Derivation — NIST. <https://csrc.nist.gov/pubs/sp/800/132/final> (final (2010))
-32. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-33. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
-34. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
-35. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
-36. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
-37. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
-38. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-39. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-40. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+9. CWE-329 — Generation of Predictable IV with CBC Mode — MITRE. <https://cwe.mitre.org/data/definitions/329.html> (weakness catalogue entry: an IV that repeats or can be predicted lets CBC show which plaintexts repeat and opens it to chosen-plaintext attacks)
+10. CWE-338 — Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) — MITRE. <https://cwe.mitre.org/data/definitions/338.html> (weakness catalogue entry: the consequence is predictable values where unpredictability was assumed, which is what makes a token or key guessable)
+11. Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers — Circle. <https://www.circle.com/blog/circles-post-quantum-readiness-targets> (published 2026-12-14; asks the ecosystem to aim for the same date)
+12. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+13. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+14. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+15. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
+16. ERC-1271 — Standard Signature Validation Method for Contracts — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-1271> (Final)
+17. ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-7913> (Final)
+18. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+19. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+20. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+21. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+22. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+23. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
+24. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+25. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+26. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+27. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+28. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+29. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
+30. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+31. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+32. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+33. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+34. NIST SP 800-131A Rev. 2 — Transitioning the Use of Cryptographic Algorithms and Key Lengths — NIST. <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> (final (2019))
+35. NIST SP 800-132 — Recommendation for Password-Based Key Derivation — NIST. <https://csrc.nist.gov/pubs/sp/800/132/final> (final (2010))
+36. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+37. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+38. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+39. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+40. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+41. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
+42. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+43. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+44. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Appendices: Cryptographic inventory
 
-By origin: own code 15 (2 Shor-breakable) · third-party code in the tree 93 (71 Shor-breakable).
+By origin: own code 16 (2 Shor-breakable) · third-party code in the tree 93 (71 Shor-breakable).
 
 | Algorithm | Parameter | Library | Quantum status | Classical status | Count | Locations | Examples |
 |---|---|---|---|---|---|---|---|
 | RIPEMD-160 | RIPEMD-160 |  | weak classically | legacy | 2 | 2 | vendor/embit/src/embit/descriptor/miniscript.py:245; vendor/embit/src/embit/hashes.py:6 |
+| AES (size set by the key) |  |  | reduced margin (Grover), approved | acceptable | 1 | 1 | firmware/Kboot/build/ktool.py:107 |
 | HMAC |  |  | reduced margin (Grover), approved | acceptable | 6 | 6 | vendor/embit/src/embit/bip32.py:53; vendor/embit/src/embit/bip85.py:26; vendor/embit/src/embit/liquid/blip32.py:11 |
 | PBKDF2 |  |  | reduced margin (Grover), approved | acceptable | 3 | 3 | src/krux/encryption.py:70; vendor/embit/src/embit/bip39.py:81; vendor/embit/src/embit/slip39.py:51 |
 | PBKDF2 | 2500 iterations |  | reduced margin (Grover), approved | legacy | 1 | 1 | vendor/embit/src/embit/slip39.py:51 |

@@ -8,13 +8,13 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
               "shortDescription": {
-                "text": "Quantum-vulnerable ECDH: key wrapping and data encryption at rest (5 file(s))"
+                "text": "Quantum-vulnerable ECDH: key wrapping and data encryption (5 file(s))"
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -28,12 +28,62 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "5 reference(s) to ECDH across 5 file(s), e.g. include-internal/cbmpc/internal/protocol/pve_base.h:213. Role, judged from paths, function names and nearby code: key wrapping and data encryption at rest. Keys or data encrypted to these public keys are stored: anyone who copies them now decrypts them once a CRQC exists (harvest now, decrypt later). Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "5 reference(s) to ECDH across 5 file(s), e.g. include-internal/cbmpc/internal/protocol/pve_base.h:213. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later). Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "help": {
-                "text": "5 reference(s) to ECDH across 5 file(s), e.g. include-internal/cbmpc/internal/protocol/pve_base.h:213. Role, judged from paths, function names and nearby code: key wrapping and data encryption at rest. Keys or data encrypted to these public keys are stored: anyone who copies them now decrypts them once a CRQC exists (harvest now, decrypt later). Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "5 reference(s) to ECDH across 5 file(s), e.g. include-internal/cbmpc/internal/protocol/pve_base.h:213. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later). Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 3 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "3 place(s) in 2 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is include-internal/cbmpc/internal/crypto/ec25519_core.h:34. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "3 place(s) in 2 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is include-internal/cbmpc/internal/crypto/ec25519_core.h:34. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
+            },
+            {
+              "id": "PQC-SINGLE-FOUNDATION",
+              "name": "PqcSingleFoundation",
+              "shortDescription": {
+                "text": "One post-quantum foundation for key establishment: structured lattices only"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "post_quantum",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "The post-quantum algorithms the code uses for key establishment (ML-KEM-768; first at include-internal/cbmpc/internal/crypto/mlkem768.h:0, 2 file(s)) all rest on structured (module or NTRU) lattices. On 30 Nov 2026 CIRG assessed a new quantum algorithm for some module-lattice problems, found by Anthropic: far from practical against today's parameters, but expected to improve. CIRG recommends hybrids that combine schemes with different mathematical foundations, and systems in which a scheme can be replaced quickly. Continue the migration. Where the application allows, combine ML-KEM with a KEM on another foundation: code-based (HQC, Classic McEliece) or unstructured-lattice (FrodoKEM). Choose the highest parameter set each use supports, and keep the algorithm choice in configuration so that a scheme can be replaced. Key establishment and signatures are assessed separately: a second foundation in one does not cover the other. Read from the algorithms the source code uses, not from TLS o…"
+              },
+              "help": {
+                "text": "The post-quantum algorithms the code uses for key establishment (ML-KEM-768; first at include-internal/cbmpc/internal/crypto/mlkem768.h:0, 2 file(s)) all rest on structured (module or NTRU) lattices. On 30 Nov 2026 CIRG assessed a new quantum algorithm for some module-lattice problems, found by Anthropic: far from practical against today's parameters, but expected to improve. CIRG recommends hybrids that combine schemes with different mathematical foundations, and systems in which a scheme can be replaced quickly. Continue the migration. Where the application allows, combine ML-KEM with a KEM on another foundation: code-based (HQC, Classic McEliece) or unstructured-lattice (FrodoKEM). Choose the highest parameter set each use supports, and keep the algorithm choice in configuration so that a scheme can be replaced. Key establishment and signatures are assessed separately: a second foundation in one does not cover the other. Read from the algorithms the source code uses, not from TLS or SSH group and key names (the standard hybrids there all rest on ML-KEM or ML-DSA), a toolchain's defaults or the code of a post-quantum library itself (a directory named after the algorithm, a vendored copy); a project's own module named after the algorithm counts. A scheme used only in a part of the system the audit did not see is not counted."
+              },
+              "helpUri": "https://cirg.org/statements/1/"
             }
           ]
         }
@@ -44,13 +94,31 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable ECDH: key wrapping and data encryption at rest (5 file(s))"
+            "text": "Quantum-vulnerable ECDH: key wrapping and data encryption (5 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "1fa9c922eb483a5ac90d8375c9759995"
           },
           "properties": {
-            "qsiId": "QSI-2026-47780",
+            "qsiId": "QSI-2026-71910",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable RSA: key wrapping and data encryption (2 file(s))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "63ed1a0fe276081a1c0530a2e556915d"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71915",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -68,7 +136,7 @@
             "qsiFindingKey/v1": "caadb0817a8af347815ab91cd52576b5"
           },
           "properties": {
-            "qsiId": "QSI-2026-47774",
+            "qsiId": "QSI-2026-71904",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -86,7 +154,7 @@
             "qsiFindingKey/v1": "56ce4b42a955143d4d6555212784bad6"
           },
           "properties": {
-            "qsiId": "QSI-2026-47778",
+            "qsiId": "QSI-2026-71908",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -104,7 +172,7 @@
             "qsiFindingKey/v1": "bec890f753512e16cda5732a4d1d9cd0"
           },
           "properties": {
-            "qsiId": "QSI-2026-47779",
+            "qsiId": "QSI-2026-71909",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -122,7 +190,7 @@
             "qsiFindingKey/v1": "4401bcd6c35be444dde0ac6ac85e5fc3"
           },
           "properties": {
-            "qsiId": "QSI-2026-47781",
+            "qsiId": "QSI-2026-71911",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -140,7 +208,7 @@
             "qsiFindingKey/v1": "5cbcb5815d8848ab9b8496655468e460"
           },
           "properties": {
-            "qsiId": "QSI-2026-47782",
+            "qsiId": "QSI-2026-71912",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -158,7 +226,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-47784",
+            "qsiId": "QSI-2026-71914",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -176,7 +244,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-47775",
+            "qsiId": "QSI-2026-71905",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -194,25 +262,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-47783",
-            "severity": "medium",
-            "confidence": "medium",
-            "classification": "pq_long_term_risk",
-            "security-severity": "5.0"
-          }
-        },
-        {
-          "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "Quantum-vulnerable RSA: role not determined (1 file(s))"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "03839e83face834cc2d9cd1a759474aa"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-47785",
+            "qsiId": "QSI-2026-71913",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -230,7 +280,7 @@
             "qsiFindingKey/v1": "606525f239b63ec48e5f0094cfd33a41"
           },
           "properties": {
-            "qsiId": "QSI-2026-47776",
+            "qsiId": "QSI-2026-71906",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -248,22 +298,58 @@
             "qsiFindingKey/v1": "fa34198662ed4654d505a0eac8a789b5"
           },
           "properties": {
-            "qsiId": "QSI-2026-47777",
+            "qsiId": "QSI-2026-71907",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
             "security-severity": "5.0"
           }
+        },
+        {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Signature and key sizes fixed without naming the algorithm: 3 place(s)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71916",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "PQC-SINGLE-FOUNDATION",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "One post-quantum foundation for key establishment: structured lattices only"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "57b93e20a06aef4175b5d84979929a91"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71917",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
         }
       ],
       "automationDetails": {
-        "id": "qsi/coinbase-cb-mpc-en @ 0b716706f998/d2d46164-ab81-4cc0-80c6-410d282fb712"
+        "id": "qsi/coinbase-cb-mpc-en @ 0b716706f998/50a61c18-c29b-4683-baf1-b07436a0b6c5"
       },
       "properties": {
-        "qsiContentSha256": "53c056dbcd13421495c8b7bfb99852ce237651ea493a3264c5baa1e8a360c0c6",
+        "qsiContentSha256": "b16e74a14a5cef51771b472c2a1d7f1d73619882f99143f98f89dc9e229b5152",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T10:24:54.205794+00:00",
+        "qsiGeneratedAt": "2026-12-24T20:12:40.682599+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

@@ -8,13 +8,13 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
               "shortDescription": {
-                "text": "Quantum-vulnerable ECDH: key wrapping and data encryption at rest (10 file(s))"
+                "text": "Quantum-vulnerable ECDH: key wrapping and data encryption (9 file(s))"
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -28,10 +28,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "31 reference(s) to ECDH across 10 file(s), e.g. community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:57. Role, judged from paths, function names and nearby code: key wrapping and data encryption at rest. Keys or data encrypted to these public keys are stored: anyone who copies them now decrypts them once a CRQC exists (harvest now, decrypt later). Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "29 reference(s) to ECDH across 9 file(s), e.g. community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:57. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later). Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "help": {
-                "text": "31 reference(s) to ECDH across 10 file(s), e.g. community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:57. Role, judged from paths, function names and nearby code: key wrapping and data encryption at rest. Keys or data encrypted to these public keys are stored: anyone who copies them now decrypts them once a CRQC exists (harvest now, decrypt later). Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "29 reference(s) to ECDH across 9 file(s), e.g. community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:57. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later). Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -128,12 +128,62 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "The X.509 certificate with subject localhost expired on 2024-01-11 (1047 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
+                "text": "The X.509 certificate with subject localhost expired on 2024-01-11 (1077 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
               },
               "help": {
-                "text": "The X.509 certificate with subject localhost expired on 2024-01-11 (1047 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
+                "text": "The X.509 certificate with subject localhost expired on 2024-01-11 (1077 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
               },
               "helpUri": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+            },
+            {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 1 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala:279. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala:279. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
+            },
+            {
+              "id": "PQC-SINGLE-FOUNDATION",
+              "name": "PqcSingleFoundation",
+              "shortDescription": {
+                "text": "One post-quantum foundation for signatures: structured lattices only"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "post_quantum",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "The post-quantum algorithms the code uses for signatures (ML-DSA-65; first at community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala:53, 2 file(s)) all rest on structured (module or NTRU) lattices. On 30 Nov 2026 CIRG assessed a new quantum algorithm for some module-lattice problems, found by Anthropic: far from practical against today's parameters, but expected to improve. CIRG recommends hybrids that combine schemes with different mathematical foundations, and systems in which a scheme can be replaced quickly. Continue the migration. Where the application allows, add a hash-based signature (SLH-DSA, XMSS, LMS), first for long-lived keys and roots of trust. Choose the highest parameter set each use supports, and keep the algorithm choice in configuration so that a scheme can be replaced. Key establishment and signatures are assessed separately: a second foundation in one does not cover the other. Read from the algorithms the source code u…"
+              },
+              "help": {
+                "text": "The post-quantum algorithms the code uses for signatures (ML-DSA-65; first at community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala:53, 2 file(s)) all rest on structured (module or NTRU) lattices. On 30 Nov 2026 CIRG assessed a new quantum algorithm for some module-lattice problems, found by Anthropic: far from practical against today's parameters, but expected to improve. CIRG recommends hybrids that combine schemes with different mathematical foundations, and systems in which a scheme can be replaced quickly. Continue the migration. Where the application allows, add a hash-based signature (SLH-DSA, XMSS, LMS), first for long-lived keys and roots of trust. Choose the highest parameter set each use supports, and keep the algorithm choice in configuration so that a scheme can be replaced. Key establishment and signatures are assessed separately: a second foundation in one does not cover the other. Read from the algorithms the source code uses, not from TLS or SSH group and key names (the standard hybrids there all rest on ML-KEM or ML-DSA), a toolchain's defaults or the code of a post-quantum library itself (a directory named after the algorithm, a vendored copy); a project's own module named after the algorithm counts. A scheme used only in a part of the system the audit did not see is not counted."
+              },
+              "helpUri": "https://cirg.org/statements/1/"
             }
           ]
         }
@@ -144,13 +194,31 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable ECDH: key wrapping and data encryption at rest (10 file(s))"
+            "text": "Quantum-vulnerable ECDH: key wrapping and data encryption (9 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "1fa9c922eb483a5ac90d8375c9759995"
           },
           "properties": {
-            "qsiId": "QSI-2026-49872",
+            "qsiId": "QSI-2026-70828",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable RSA: key wrapping and data encryption (1 file(s))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "63ed1a0fe276081a1c0530a2e556915d"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-70830",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -168,7 +236,7 @@
             "qsiFindingKey/v1": "e4197449254ae9407e0d6f48a6adc865"
           },
           "properties": {
-            "qsiId": "QSI-2026-49868",
+            "qsiId": "QSI-2026-70823",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -186,7 +254,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-49869",
+            "qsiId": "QSI-2026-70824",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -204,7 +272,7 @@
             "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
           },
           "properties": {
-            "qsiId": "QSI-2026-49870",
+            "qsiId": "QSI-2026-70825",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -222,7 +290,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-49867",
+            "qsiId": "QSI-2026-70822",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -234,13 +302,31 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable RSA: authentication and identity (certificates, tokens, device attestation) (2 file(s))"
+            "text": "Quantum-vulnerable RSA: authentication and identity (certificates, tokens, device attestation) (3 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "b302032650de6c165e0e74b7d843d367"
           },
           "properties": {
-            "qsiId": "QSI-2026-49871",
+            "qsiId": "QSI-2026-70826",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (4 file(s))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "a0ab6acfa522e5871a59de356f7555aa"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-70827",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -258,25 +344,7 @@
             "qsiFindingKey/v1": "03839e83face834cc2d9cd1a759474aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-49873",
-            "severity": "medium",
-            "confidence": "medium",
-            "classification": "pq_long_term_risk",
-            "security-severity": "5.0"
-          }
-        },
-        {
-          "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (2 file(s))"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "a0ab6acfa522e5871a59de356f7555aa"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-49874",
+            "qsiId": "QSI-2026-70829",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -294,7 +362,7 @@
             "qsiFindingKey/v1": "0aba2e2bcd7b95bfa30682b0b2fddff5"
           },
           "properties": {
-            "qsiId": "QSI-2026-49875",
+            "qsiId": "QSI-2026-70831",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -312,7 +380,7 @@
             "qsiFindingKey/v1": "4bd6e1c17a3acae2db7d2b7d30a7777b"
           },
           "properties": {
-            "qsiId": "QSI-2026-49877",
+            "qsiId": "QSI-2026-70833",
             "severity": "low",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -330,7 +398,7 @@
             "qsiFindingKey/v1": "4bd6e1c17a3acae2db7d2b7d30a7777b"
           },
           "properties": {
-            "qsiId": "QSI-2026-49881",
+            "qsiId": "QSI-2026-70837",
             "severity": "low",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -348,7 +416,7 @@
             "qsiFindingKey/v1": "734b288cb1743c98e382f9edee4506d2"
           },
           "properties": {
-            "qsiId": "QSI-2026-49878",
+            "qsiId": "QSI-2026-70834",
             "severity": "low",
             "confidence": "high",
             "classification": "improvement",
@@ -366,7 +434,7 @@
             "qsiFindingKey/v1": "734b288cb1743c98e382f9edee4506d2"
           },
           "properties": {
-            "qsiId": "QSI-2026-49882",
+            "qsiId": "QSI-2026-70838",
             "severity": "low",
             "confidence": "high",
             "classification": "improvement",
@@ -384,7 +452,7 @@
             "qsiFindingKey/v1": "711c43778147b2bee4f6d5209b74e1ca"
           },
           "properties": {
-            "qsiId": "QSI-2026-49879",
+            "qsiId": "QSI-2026-70835",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_vulnerability",
@@ -414,7 +482,7 @@
             "qsiFindingKey/v1": "dc7875b62245eeb6bfd808e64473f492"
           },
           "properties": {
-            "qsiId": "QSI-2026-49883",
+            "qsiId": "QSI-2026-70839",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_vulnerability",
@@ -444,7 +512,7 @@
             "qsiFindingKey/v1": "b21c1a030979dd904f316c8c6a79bc2d"
           },
           "properties": {
-            "qsiId": "QSI-2026-49876",
+            "qsiId": "QSI-2026-70832",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_misconfiguration",
@@ -462,22 +530,58 @@
             "qsiFindingKey/v1": "b21c1a030979dd904f316c8c6a79bc2d"
           },
           "properties": {
-            "qsiId": "QSI-2026-49880",
+            "qsiId": "QSI-2026-70836",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_misconfiguration",
             "security-severity": "1.0"
           }
+        },
+        {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Signature and key sizes fixed without naming the algorithm: 1 place(s)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-70840",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "PQC-SINGLE-FOUNDATION",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "One post-quantum foundation for signatures: structured lattices only"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "621cf6cbecc88fa9b486a1f9a460410f"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-70841",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
         }
       ],
       "automationDetails": {
-        "id": "qsi/canton @ 4eab7a047040/60149455-d756-4fae-b005-0222417ff078"
+        "id": "qsi/canton @ 4eab7a047040/5e5ea2fd-88c6-4e34-94d4-14557b83b0d5"
       },
       "properties": {
-        "qsiContentSha256": "a3022d675db4507885eafda80ccb312cec929c7f1cb8fb6535eaf1a9e4579994",
+        "qsiContentSha256": "ec29b1bc12cb4dab3b6460b930b438d494d640d87edc90233a66d5db5cce7316",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T11:53:19.346133+00:00",
+        "qsiGeneratedAt": "2026-12-24T19:45:42.817920+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

@@ -1,6 +1,6 @@
 # Post-quantum cryptography review: halo2 @ 3442dd33754a
 
-*One-page brief* · Reviewed: 2026-11-24 10:30 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: Electric Coin Company (Zcash) — public repository (passive review)
+*One-page brief* · Reviewed: 2026-12-24 20:11 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: Electric Coin Company (Zcash) — public repository (passive review)
 
 Source: https://github.com/zcash/halo2/tree/3442dd33754ae0d44b8970e5a4eea79b0c3360bf
 
@@ -12,10 +12,10 @@ Source: https://github.com/zcash/halo2/tree/3442dd33754ae0d44b8970e5a4eea79b0c33
 
 ## What matters most
 
-1. **Medium** · Quantum-vulnerable Halo 2 (IPA): role not determined (34 file(s)) (QSI-2026-47850) · *preliminary*\
-   What to do: Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an abstraction layer for…
-2. **Medium** · Quantum-vulnerable Sinsemilla: role not determined (9 file(s)) (QSI-2026-47851) · *preliminary*\
-   What to do: Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an abstraction layer for…
+1. **Medium** · Quantum-vulnerable Halo 2 (IPA): role not determined (33 file(s)) (QSI-2026-71883) · *preliminary*\
+   What to do: Classify each usage, record data lifetimes, and plan migration to a proof system that rests on hashes, once the protocol supports one…
+2. **Medium** · Quantum-vulnerable Sinsemilla: role not determined (9 file(s)) (QSI-2026-71884) · *preliminary*\
+   What to do: Classify each usage, record data lifetimes, and plan migration to a hash with no algebraic-group structure (Poseidon, SHA-2, SHA-3…
 
 1 more in the full report.
 
@@ -23,7 +23,7 @@ Source: https://github.com/zcash/halo2/tree/3442dd33754ae0d44b8970e5a4eea79b0c33
 
 | Role | Algorithms | What to do |
 |---|---|---|
-| **Medium** · role not determined | Halo 2 (IPA), Sinsemilla | Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an… |
+| **Medium** · role not determined | Halo 2 (IPA), Sinsemilla | Classify each usage, record data lifetimes, and plan migration to a proof system that rests on hashes, once… |
 
 ## Known vulnerable components
 
@@ -31,10 +31,10 @@ Advisories for the versions in use: 1; unlikely to apply to this build: 1 (no ca
 
 ---
 
-Static review of source code and manifests; files analysed: 100. No requests were sent to the owner's systems.
+Static review of source code and manifests; files analysed: 99. No requests were sent to the owner's systems.
 
-Full report, content SHA-256: `c5b91e62b96ab0c245aff635ada673c90c5e56b142331152240cfdce11f8a7db`
+Full report, content SHA-256: `920c1a9b6ce0793d6777d57b40daf36dbf2376f7b52311a338a751bf296c7231`
 
-Full report signature (report.sig.json): Ed25519 key, then the ML-DSA-65 one where it co-signs, SHA-256 fingerprints `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a`. bundle.sig.json lists the SHA-256 of every file in this bundle and is signed too; verify-bundle checks it offline.
+Full report signature (report.sig.json): Ed25519 key, then the ML-DSA-65 one where it co-signs, SHA-256 fingerprints `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5`. bundle.sig.json lists the SHA-256 of every file in this bundle and is signed too; verify-bundle checks it offline.
 
 Preliminary findings need confirmation in the code; the full report gives the evidence, the limits of each check and how to re-test.

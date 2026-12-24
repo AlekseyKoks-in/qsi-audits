@@ -2,8 +2,8 @@
 
 61 audit bundles over **53 codebases**: a machine-readable inventory of every cryptographic
 primitive the scanner found, what it is used for, and what a quantum computer does to it. Across those codebases
-**4,290 inventory rows**, of which **2,173 fall to Shor's algorithm**, **28 are post-quantum** and
-**13 are hybrid** (post-quantum combined with classical), from **31,295 parsed files**. Those last two
+**4,431 inventory rows**, of which **2,239 fall to Shor's algorithm**, **30 are post-quantum** and
+**13 are hybrid** (post-quantum combined with classical), from **31,339 parsed files**. Those last two
 are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum", which was
 the two added together.
 
@@ -14,18 +14,18 @@ table to read before quoting any other number in this repository.
 
 | what the row rests on | rows | Shor-breakable |
 |---|---:|---:|
-| a line of source code | 2,394 | 1,578 |
-| name of a dependency in a manifest | 875 | 0 |
-| name of a source file (low confidence) | 394 | 172 |
+| a line of source code | 2,519 | 1,664 |
+| name of a dependency in a manifest | 874 | 0 |
+| name of a source file (low confidence) | 409 | 155 |
 | the chain a wallet supports | 189 | 189 |
 | a deployed smart contract | 121 | 3 |
 | OpenPGP key committed to the repository | 119 | 119 |
-| a certificate or key file | 101 | 53 |
-| other | 97 | 59 |
+| other | 103 | 59 |
+| a certificate or key file | 97 | 50 |
 
 Two things in that table are worth saying out loud rather than leaving for a careful reader to notice.
 
-**172 of the 2,173 Shor-breakable rows rest on the name of a source file**, not on a line of
+**155 of the 2,239 Shor-breakable rows rest on the name of a source file**, not on a line of
 code. That signal exists because `trezor-firmware/crypto/pbkdf2.c` *defines* PBKDF2 instead of calling it, so no
 call-site pattern reaches it and the inventory missed it entirely — a file named after an algorithm is the project
 telling you what is in it. It is still weaker evidence than a call, the reports mark it `confidence: low`, and a
@@ -37,7 +37,7 @@ inventory, because a quantum computer forges a release signature as readily as a
 saw only the Shor total would take them for implemented cryptography. Every one carries `usage: OpenPGP primary
 key` or `OpenPGP subkey`, so one filter removes them from any figure here.
 
-The 875 manifest rows carry no quantum status at all —
+The 874 manifest rows carry no quantum status at all —
 a dependency's name is not an algorithm — which is why they add to the row count and nothing to the Shor count.
 
 Every bundle is pinned to an upstream commit, carries an Ed25519 signature and a CycloneDX CBOM, and was produced
@@ -116,7 +116,9 @@ inventory rows with 1 Shor-breakable, which is correct — and its signing path 
 `embit==0.8.0` with a sha256 hash lock in `requirements.txt`, verified at the audited commit. `embit` is audited
 here too, at `2b375a33bd89`: **77 inventory rows, 55 of them Shor-breakable**, including its own
 pinned `secp256k1-zkp` submodule, and **7 Schnorr (BIP-340) rows** — so SeedSigner does hold taproot primitives,
-one repository away. **1 versus 55 is the cost of auditing the repository with the wallet's name on it.**
+one repository away. **1 versus 55 is the cost of auditing the repository with the wallet's name on it.** Those are
+the figures of 29 October. Calls into `embit` are read since engine 1.44.2, so the bundles here now show
+14 rows with 8 Shor-breakable for `seedsigner`, and 95 with 72 for `embit`.
 `readiness.py` now resolves each zero to the audited destination and prints its measured figures, so the chain
 `bdk` → `bdk_wallet` → `rust-secp256k1` and `seedsigner` → `embit` is traceable rather than asserted.
 
@@ -661,6 +663,67 @@ self-custody slice is as it was, and `arc-node`'s rows are too, so the figures t
 | `safe-smart-account` | 1.20.0 | 74 | 30 → **31** | 6 | 0 | 1 | 176 → **208** | 176 → **190** |
 | `arc-node` | 1.20.0 | 1,067 → **1,068** | 223 | 163 → **168** | 16 | 98 → **103** | 245 → **280** | 185 → **261** |
 
+## Re-issue, 2026-12-24: work plans that named no target
+
+Every report carries a work plan: what to move, to which algorithm, in what order. In 62 of the bundles that stood
+here that plan was faulty. In 49 of them a step named no target at all, as in "Plan migration of Schnorr (BIP-340)
+to  (or a hybrid scheme)", in 206 places; in the rest a sentence was broken in the middle, or RSA was sent to a signature
+algorithm where it may just as well encrypt. The engine had done this since its first versions and 1.53.1 corrected it. No
+finding and no inventory row depended on it. The 62 bundles were made again with engine 1.57.0 at the same
+commit, tree, language and risk profile, and are signed three times (Ed25519, ML-DSA-65 and SLH-DSA-SHA2-256s). The other
+19 are unchanged, byte for byte.
+
+**Rows that were wrong.** Every inventory row that had not stood here before was read against its source (the protocol hosts
+of `stellar-core` by comparison with `rs-soroban-env`, whose code they are), and then two random samples of the projects' own
+rows, 516 in total. That also found errors in rows that stood here, and the engine was corrected before these
+bundles were made. Of the 209 rows in the second sample, drawn from these bundles, none was wrong.
+
+- Test contracts, benchmarks and modules that are built only for tests had been counted as product code: 151
+  rows in `stellar-core` (93), `rs-soroban-env` (29), `zebra` (11), `aptos-core` (5), `orchard` (3), `besu` (3), `canton` (3), `trezor-firmware` (2), `halo2` (1), and `corda` (1).
+- ElGamal over an elliptic curve had been filed as the ElGamal of OpenPGP, and so called deprecated, in
+  `agave`, `coinbase-cb-mpc`, `aptos-core`, `xrpl-go`, and `xrpl-py`. It is EC-ElGamal; a quantum computer breaks both.
+- libsodium's XChaCha20-Poly1305 files had been filed as XSalsa20-Poly1305 in `go-algorand` and `stellar-core`.
+
+**What moved.** The portfolio goes from 4,290 inventory rows to **4,431** and from 2,173 Shor-breakable to
+**2,239**, the ten-codebase slice from 991 and 681 to **1,081** and **710**. Most of what came is
+code that was there all along and is read now: the secp256k1 keys behind alloy's signer crates (`foundry`, 18 to 47
+Shor-breakable), the signing calls of `ripple-keypairs` and the algorithm they name (`xrpl-js`, 29 to 48), mbedtls's own names for AES, RSA
+and ECDH (`bitbox02-firmware`, 367 to 430 rows), calls into `embit` (`seedsigner`, 3 to 8), and
+the Soroban hosts of protocols 21 to 30 instead of 21 to 24 (`stellar-core`, 388 to 509 rows).
+
+No critical or high finding in the projects' own code came. A rule rates the constant IV of `besu`'s RLPx frames high; the
+analyst's decision makes it medium, because the protocol prescribes it and lists it among its known issues. One high finding
+went: the private key in `sigstore-js` that was reported to the project in November. The project answered that nothing uses
+the key and has removed the file; the report now records that. The one that remains is in `scroll`, as before. Medium findings
+go from 356 to 370. Library advisories are OSV.dev's of 24 December, 1,197 instead of 1,121, the largest
+part of the difference in `scroll`. `besu`, `hyperledger-fabric`, and `aptos-core` carry an analyst's decisions for the first
+time; each is signed with its report and gives its reason.
+
+**What is left out on purpose.** The engine can also map everything in a project that rests on the BN254 curve. That map is not
+part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on
+request. All 62 reports say so under what was not checked. Their inventories still name the curve where the code uses it.
+
+The codebases whose inventory moved by five rows or more; before and after for all 62 bundles, with every finding that
+came or went, are in [reports/REISSUE-2026-12-24.md](reports/REISSUE-2026-12-24.md):
+
+| codebase | engine before | parsed files | inventory rows | Shor-breakable | findings of the code: critical / high / medium / low / info | advisory findings |
+|---|---|---:|---:|---:|---|---:|
+| `stellar-core` | 1.20.0 | 3,401 → **3,829** | 388 → **509** | 149 → **145** | 0 / 0 / 8 / 0 / 2 → **0 / 0 / 7 / 0 / 5** | 57 → **58** |
+| `bitbox02-firmware` | 1.44.3 | 3,180 | 367 → **430** | 221 → **242** | 0 / 0 / 35 / 0 / 24 → **0 / 0 / 35 / 1 / 26** | 36 → **38** |
+| `rs-soroban-env` | 1.20.0 | 252 → **129** | 68 → **39** | 31 → **11** | 0 / 0 / 7 / 0 / 0 → **0 / 0 / 5 / 0 / 1** | 30 → **21** |
+| `foundry` | 1.21.0 | 757 → **759** | 100 → **128** | 18 → **47** | 0 / 0 / 6 / 2 / 1 → **0 / 0 / 6 / 2 / 2** | 43 → **49** |
+| `xrpl-js` | 1.20.0 | 377 | 44 → **66** | 29 → **48** | 0 / 0 / 4 / 3 / 1 → **0 / 0 / 5 / 3 / 2** | 1 |
+| `zebra` | 1.20.0 | 437 → **411** | 146 → **136** | 68 → **58** | 0 / 0 / 13 / 0 / 1 → **0 / 0 / 13 / 1 / 1** | 21 → **25** |
+| `trezor-firmware` | 1.39.0 | 411 → **413** | 113 → **122** | 74 → **72** | 0 / 0 / 11 / 0 / 0 → **0 / 0 / 11 / 0 / 1** | 0 |
+| `jade` | 1.20.0 | 733 → **747** | 149 → **157** | 112 → **115** | 0 / 0 / 16 / 0 / 6 → **0 / 0 / 18 / 0 / 7** | 1 |
+| `scroll` | 1.21.0 | 385 → **401** | 93 → **101** | 10 → **15** | 0 / 1 / 6 / 3 / 33 | 228 → **243** |
+| `embit` | 1.20.0 | 140 → **141** | 89 → **95** | 66 → **72** | 0 / 0 / 6 / 1 / 0 | 1 |
+| `monero` | 1.39.0 | 1,117 → **1,169** | 137 → **143** | 99 | 0 / 0 / 39 / 0 / 2 → **0 / 0 / 39 / 1 / 2** | 2 |
+| `trustwallet-wallet-core` | 1.39.0 | 1,695 | 473 → **479** | 368 → **371** | 0 / 0 / 10 / 0 / 2 → **0 / 0 / 10 / 0 / 3** | 17 |
+| `xrpl-py` | 1.20.0 | 295 → **296** | 38 → **44** | 32 → **38** | 0 / 0 / 3 / 4 / 1 → **0 / 0 / 5 / 2 / 2** | 0 → **1** |
+| `seedsigner` | 1.20.0 | 76 | 9 → **14** | 3 → **8** | 0 / 0 / 2 / 0 / 1 → **0 / 0 / 3 / 0 / 1** | 0 |
+| `canton` | 1.20.0 | 3,315 → **3,310** | 77 → **82** | 37 → **42** | 0 / 0 / 9 / 4 / 4 → **0 / 0 / 10 / 4 / 6** | 0 |
+
 ## Institutional ledgers and bank-facing platforms
 
 A separate study, kept out of the totals above: Canton, Arc, Hyperledger Fabric and Besu, Corda and the Open Bank
@@ -692,8 +755,8 @@ These bundles use two of those three methods and **declare the third**: live net
 19 March 2027, so nobody can claim conformance to them yet.
 
 The memorandum's algorithm table names seven quantum-vulnerable algorithms and then adds "Other non-PQC
-Asymmetric Algorithms". Measured here, **39% of the 2,173 Shor-breakable rows fall only under
-that catch-all**, across 18 distinct algorithms, the largest being Ed25519 — which the memorandum never
+Asymmetric Algorithms". Measured here, **38% of the 2,239 Shor-breakable rows fall only under
+that catch-all**, across 19 distinct algorithms, the largest being Ed25519 — which the memorandum never
 names. A tool built from the seven named algorithms finds RSA and ECDSA and misses the cryptography modern
 systems are actually built from. The full mapping, and the one gap this exercise found in my own registry (MQV,
 the seventh named algorithm, which had no entry), are in
@@ -702,9 +765,9 @@ the seventh named algorithm, which had no entry), are in
 
 On 27 October 2026 NIST published **IR 8547 in final form**, stricter than its 2024 draft: ECDSA, EdDSA, RSA and
 Diffie-Hellman are now deprecated after 2030 at every key size, not only at 112 bits. Measured here, that puts a
-2030 milestone on **347 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
-and up — and says nothing at all about the 539 secp256k1 rows, a curve NIST never approved; with the
-558 rows in families no NIST standard covers, about half of the exposure here (1,097 of 2,173 rows) sits outside NIST's dates.
+2030 milestone on **349 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
+and up — and says nothing at all about the 584 secp256k1 rows, a curve NIST never approved; with the
+554 rows in families no NIST standard covers, about half of the exposure here (1,138 of 2,239 rows) sits outside NIST's dates.
 The split is section 3 of the same report.
 
 ## A check any project can run: does your scanner have a word for this cryptography?
@@ -837,20 +900,20 @@ exclude all 8 so nothing is counted twice.
 
 ## The Bitcoin self-custody slice
 
-Ten codebases, **991 inventory rows, 681 Shor-breakable**. This is the slice cited in grant
+Ten codebases, **1,081 inventory rows, 710 Shor-breakable**. This is the slice cited in grant
 applications, so it is here in full.
 
 | codebase | upstream | commit | files | inventory rows | Shor-breakable | post-quantum |
 |---|---|---|---:|---:|---:|---:|
-| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 367 | 221 | 0 |
-| `jade` | Blockstream (Jade) | `a59d14c2b397` | 733 | 149 | 112 | 0 |
-| `libwally-core` | Blockstream (libwally) | `374df231d054` | 245 | 108 | 86 | 0 |
-| `trezor-firmware` | SatoshiLabs (Trezor) | `72489948b3c4` | 411 | 113 | 74 | 7 |
-| `krux` | Krux (selfcustody) | `9b3a4314a205` | 254 | 108 | 73 | 0 |
-| `rust-secp256k1` | rust-secp256k1 | `fe8b3bec962f` | 114 | 49 | 48 | 0 |
-| `secp256k1` | Bitcoin Core (libsecp256k1) | `1b4181f93f7a` | 85 | 40 | 39 | 0 |
-| `rust-bitcoin` | rust-bitcoin | `f127ba2ae14e` | 125 | 47 | 24 | 0 |
-| `seedsigner` | SeedSigner | `ada81cde050e` | 76 | 9 | 3 | 0 |
+| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 430 | 242 | 0 |
+| `jade` | Blockstream (Jade) | `a59d14c2b397` | 747 | 157 | 115 | 0 |
+| `libwally-core` | Blockstream (libwally) | `374df231d054` | 256 | 110 | 86 | 0 |
+| `krux` | Krux (selfcustody) | `9b3a4314a205` | 254 | 109 | 73 | 0 |
+| `trezor-firmware` | SatoshiLabs (Trezor) | `72489948b3c4` | 413 | 122 | 72 | 9 |
+| `rust-secp256k1` | rust-secp256k1 | `fe8b3bec962f` | 124 | 49 | 48 | 0 |
+| `secp256k1` | Bitcoin Core (libsecp256k1) | `1b4181f93f7a` | 96 | 40 | 39 | 0 |
+| `rust-bitcoin` | rust-bitcoin | `f127ba2ae14e` | 125 | 49 | 26 | 0 |
+| `seedsigner` | SeedSigner | `ada81cde050e` | 76 | 14 | 8 | 0 |
 | `bdk` | Bitcoin Dev Kit | `f2528da88b10` | 44 | 1 | 1 | 0 |
 
 Two things this slice shows that no single-repository audit does. **The same cryptography lives in three
@@ -864,57 +927,57 @@ none.
 
 | codebase | upstream | commit | files | inventory rows | Shor-breakable | post-quantum |
 |---|---|---|---:|---:|---:|---:|
-| `trustwallet-wallet-core` | Trust Wallet | `adf80f8bac98` | 1695 | 473 | 368 | 0 |
-| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 367 | 221 | 0 |
-| `agave` | Anza (Solana) | `7700cb3128c1` | 1290 | 208 | 111 | 0 |
-| `jade` | Blockstream (Jade) | `a59d14c2b397` | 733 | 149 | 112 | 0 |
-| `zebra` | Zcash Foundation | `147a6a8bf7d3` | 437 | 146 | 68 | 0 |
+| `trustwallet-wallet-core` | Trust Wallet | `adf80f8bac98` | 1695 | 479 | 371 | 0 |
+| `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 430 | 242 | 0 |
+| `agave` | Anza (Solana) | `7700cb3128c1` | 1288 | 211 | 113 | 0 |
+| `jade` | Blockstream (Jade) | `a59d14c2b397` | 747 | 157 | 115 | 0 |
 | `librustzcash` | Electric Coin Company (Zcash) | `8672a4b2d60f` | 333 | 144 | 23 | 0 |
-| `monero` | Monero | `3fd0f88c20f5` | 1117 | 137 | 99 | 0 |
+| `monero` | Monero | `3fd0f88c20f5` | 1169 | 143 | 99 | 0 |
+| `zebra` | Zcash Foundation | `147a6a8bf7d3` | 411 | 136 | 58 | 0 |
+| `foundry` | Foundry (Paradigm) | `7f0a409a5c20` | 759 | 128 | 47 | 0 |
+| `trezor-firmware` | SatoshiLabs (Trezor) | `72489948b3c4` | 413 | 122 | 72 | 9 |
 | `bitwarden-sdk` | Bitwarden | `25b6c8c3860a` | 1625 | 120 | 13 | 5 |
 | `ethers-js` | ethers.js project | `3ea4c226dd0b` | 759 | 116 | 43 | 0 |
-| `trezor-firmware` | SatoshiLabs (Trezor) | `72489948b3c4` | 411 | 113 | 74 | 7 |
-| `coinbase-cb-mpc` | Coinbase | `0b716706f998` | 174 | 108 | 93 | 2 |
-| `krux` | Krux (selfcustody) | `9b3a4314a205` | 254 | 108 | 73 | 0 |
-| `libwally-core` | Blockstream (libwally) | `374df231d054` | 245 | 108 | 86 | 0 |
+| `libwally-core` | Blockstream (libwally) | `374df231d054` | 256 | 110 | 86 | 0 |
+| `coinbase-cb-mpc` | Coinbase | `0b716706f998` | 174 | 109 | 94 | 2 |
+| `krux` | Krux (selfcustody) | `9b3a4314a205` | 254 | 109 | 73 | 0 |
 | `nitro` | Offchain Labs (Arbitrum) | `ccc5c828d9ea` | 1038 | 108 | 13 | 0 |
-| `foundry` | Foundry (Paradigm) | `7f0a409a5c20` | 757 | 100 | 18 | 0 |
-| `bitgo-mpc` | BitGo | `3c892fd6a388` | 271 | 97 | 71 | 0 |
+| `scroll` | scroll | `3046bbd18a6a` | 401 | 101 | 15 | 0 |
+| `bitgo-mpc` | BitGo | `3c892fd6a388` | 271 | 99 | 73 | 0 |
 | `rustls` | rustls project | `84bf9eaa9857` | 120 | 97 | 22 | 0 |
 | `aave-v3-origin` | Aave DAO | `8305565ae342` | 571 | 95 | 11 | 0 |
-| `scroll` | scroll | `3046bbd18a6a` | 385 | 93 | 10 | 0 |
-| `fireblocks-mpc-lib` | Fireblocks | `00ae08b7f1bd` | 123 | 91 | 89 | 0 |
-| `embit` | embit (SeedSigner, Krux) | `2b375a33bd89` | 140 | 89 | 66 | 0 |
-| `zingolib` | Zingo Labs | `81d799775f11` | 204 | 82 | 3 | 1 |
-| `lido-core` | Lido | `2bd532298d85` | 267 | 72 | 8 | 0 |
+| `embit` | embit (SeedSigner, Krux) | `2b375a33bd89` | 141 | 95 | 72 | 0 |
+| `fireblocks-mpc-lib` | Fireblocks | `00ae08b7f1bd` | 123 | 93 | 89 | 0 |
+| `zingolib` | Zingo Labs | `81d799775f11` | 201 | 82 | 3 | 1 |
+| `lido-core` | Lido | `2bd532298d85` | 267 | 74 | 10 | 0 |
 | `rabby` | Rabby Wallet (DeBank) | `663c0e80e9f6` | 1695 | 72 | 30 | 0 |
-| `noir` | Aztec / Noir | `5c98fecd3fe6` | 783 | 71 | 7 | 0 |
+| `noir` | Aztec / Noir | `5c98fecd3fe6` | 782 | 71 | 7 | 0 |
 | `reown-appkit` | Reown (ex-WalletConnect) | `8f9f39f1dfe0` | 1246 | 71 | 20 | 0 |
-| `orchard` | Electric Coin Company (Zcash) | `616a669df8c9` | 49 | 66 | 42 | 0 |
-| `halo2` | Electric Coin Company (Zcash) | `3442dd33754a` | 100 | 63 | 45 | 0 |
+| `orchard` | Electric Coin Company (Zcash) | `616a669df8c9` | 46 | 64 | 40 | 0 |
+| `halo2` | Electric Coin Company (Zcash) | `3442dd33754a` | 99 | 62 | 44 | 0 |
 | `openpgpjs` | OpenPGP.js project | `8bc35df48879` | 108 | 62 | 32 | 6 |
 | `cairo` | StarkWare | `68a61f6c6251` | 673 | 61 | 25 | 0 |
-| `frost` | Zcash Foundation | `0966bd1529aa` | 61 | 57 | 33 | 0 |
 | `sapling-crypto` | Electric Coin Company (Zcash) | `88a7946b4a30` | 37 | 56 | 39 | 0 |
+| `frost` | Zcash Foundation | `0966bd1529aa` | 60 | 53 | 30 | 0 |
 | `metamask-extension` | MetaMask (Consensys) | `d2db7ee9a19b` | 4856 | 53 | 13 | 0 |
-| `rust-secp256k1` | rust-secp256k1 | `fe8b3bec962f` | 114 | 49 | 48 | 0 |
-| `zcash-android-wallet-sdk` | Electric Coin Company (Zcash) | `a95780ac00e0` | 350 | 48 | 7 | 0 |
-| `rust-bitcoin` | rust-bitcoin | `f127ba2ae14e` | 125 | 47 | 24 | 0 |
+| `rust-bitcoin` | rust-bitcoin | `f127ba2ae14e` | 125 | 49 | 26 | 0 |
+| `rust-secp256k1` | rust-secp256k1 | `fe8b3bec962f` | 124 | 49 | 48 | 0 |
+| `zcash-android-wallet-sdk` | Electric Coin Company (Zcash) | `a95780ac00e0` | 317 | 48 | 7 | 0 |
+| `zcash-swift-wallet-sdk` | Electric Coin Company (Zcash) | `4895ee058da9` | 207 | 44 | 3 | 0 |
 | `rage` | str4d (rage / age encryption) | `b5b68c4f4f7e` | 54 | 43 | 13 | 3 |
-| `zcash-swift-wallet-sdk` | Electric Coin Company (Zcash) | `4895ee058da9` | 205 | 43 | 3 | 0 |
-| `secp256k1` | Bitcoin Core (libsecp256k1) | `1b4181f93f7a` | 85 | 40 | 39 | 0 |
+| `secp256k1` | Bitcoin Core (libsecp256k1) | `1b4181f93f7a` | 96 | 40 | 39 | 0 |
 | `safe-smart-account` | Safe | `247b8ce3bdbf` | 74 | 31 | 3 | 0 |
 | `signal-desktop` | Signal Messenger | `17502b9d1a9e` | 2198 | 28 | 5 | 4 |
-| `tachyon` | Tachyon (Zcash) | `6cdaebccf147` | 57 | 25 | 10 | 0 |
-| `bdk-wallet` | Bitcoin Dev Kit (bdk_wallet) | `09c677305139` | 27 | 14 | 11 | 0 |
+| `tachyon` | Tachyon (Zcash) | `6cdaebccf147` | 58 | 25 | 10 | 0 |
+| `bdk-wallet` | Bitcoin Dev Kit (bdk_wallet) | `09c677305139` | 28 | 14 | 11 | 0 |
+| `seedsigner` | SeedSigner | `ada81cde050e` | 76 | 14 | 8 | 0 |
 | `rustcrypto-rsa` | RustCrypto project | `f96c4b5d629a` | 35 | 11 | 6 | 0 |
-| `sigstore-js` | Sigstore project | `769a53d87132` | 180 | 10 | 3 | 0 |
-| `lightwalletd` | Electric Coin Company (Zcash) | `4abfe9cd7b9b` | 34 | 9 | 3 | 0 |
+| `sigstore-js` | Sigstore project | `769a53d87132` | 181 | 11 | 4 | 0 |
+| `lightwalletd` | Electric Coin Company (Zcash) | `4abfe9cd7b9b` | 35 | 9 | 3 | 0 |
 | `reddsa` | Zcash Foundation | `04e973bcf8d4` | 15 | 9 | 4 | 0 |
-| `seedsigner` | SeedSigner | `ada81cde050e` | 76 | 9 | 3 | 0 |
-| `zodl-android` | Zodl (ex-Zashi, ECC) | `229dd3bff749` | 1609 | 8 | 3 | 0 |
+| `zodl-android` | Zodl (ex-Zashi, ECC) | `229dd3bff749` | 1597 | 8 | 3 | 0 |
+| `pasta-curves` | Electric Coin Company (Zcash) | `e3c0f0246f56` | 36 | 7 | 7 | 0 |
 | `matrix-js-sdk` | Matrix.org Foundation | `61b08bd037a3` | 240 | 6 | 1 | 0 |
-| `pasta-curves` | Electric Coin Company (Zcash) | `e3c0f0246f56` | 35 | 5 | 5 | 0 |
 | `bdk` | Bitcoin Dev Kit | `f2528da88b10` | 44 | 1 | 1 | 0 |
 | `lottery-demo` | Демо-клиент | — | 1 | 1 | 0 | 0 |
 
@@ -947,7 +1010,7 @@ inventory rows and no secp256k1 at all, because a shallow clone leaves git submo
 cryptography lives in one; materialised, it is 110 rows and 74 Shor-breakable. Krux measured 13 rows and a single
 ECDSA row, because the scanner's own directory-skip list silently overrode the audit scope that named
 `vendor/embit`, and did so before counting anything, so the report never mentioned what it had declined; read
-correctly, Krux is 108 rows and 73 Shor-breakable. A census then compared every stored audit's declared
+correctly, Krux is 109 rows and 73 Shor-breakable. A census then compared every stored audit's declared
 `.gitmodules` paths against the files its own signed bundle says it parsed and found **18 in-scope submodules
 that had never reached the scanner at all**. Both rules are now enforced by the runner and pinned by tests.
 
@@ -975,8 +1038,8 @@ that is the most useful message I can get — the two corrections above both beg
 
 Подписанные комплекты аудита (61) по **53 кодовым базам**: машиночитаемая инвентаризация
 криптографических примитивов — какой алгоритм, где, для чего, и что с ним делает квантовый компьютер. Всего
-**4 290 строк инвентаризации**, из них **2 173 ломает алгоритм Шора**, и **28 уже
-постквантовых**; разобрано **31 295 файлов**.
+**4 431 строка инвентаризации**, из них **2 239 ломает алгоритм Шора**, и **30 уже
+постквантовых**; разобрано **31 339 файлов**.
 
 Каждый комплект привязан к коммиту апстрима, несёт подпись Ed25519 и CBOM в формате CycloneDX и сделан до того,
 как кто-либо за это заплатил. Смысл публикации в том, что ни одной цифре выше верить не нужно.
@@ -996,6 +1059,25 @@ NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в �
 по бюллетеням в этих комплектах стало 1 454 вместо 433; инвентаризация не изменилась, кроме одной
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору
 1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). На прежнем пределе остаётся: `audits/nitro`.
+
+**Перевыпуск 24 декабря: планы работ без цели.** Каждый отчёт заканчивается планом работ: что переводить, на
+какой алгоритм, в каком порядке. В 62 комплектах этот план был с ошибкой: в
+49 из них шаг не называл алгоритма, на который переходить (206 мест), в остальных фраза обрывалась
+или RSA отправляли на алгоритм подписи там, где он может и шифровать. Так движок писал с первых версий, исправлено в 1.53.1;
+находки и строки инвентаризации от этого не зависели. Комплекты сделаны заново движком 1.57.0 на тех же коммитах,
+деревьях, языках и профилях риска и подписаны трижды; остальные 19 не изменились ни на байт. Перед выпуском каждая
+новая строка инвентаризации прочитана по исходному коду, затем две случайные выборки строк собственного кода проектов,
+516 в сумме; во второй, взятой из этих комплектов, неверных не нашлось. Ошибки были и в строках, которые здесь
+стояли, они исправлены: тестовый код и замеры скорости считались кодом продукта (151
+строка: `stellar-core`, `rs-soroban-env`, `zebra`, `aptos-core`, `orchard`, `besu`, `canton`, `trezor-firmware`, `halo2` и `corda`), а ElGamal на
+эллиптической кривой назывался устаревшим ElGamal из OpenPGP (`agave`, `coinbase-cb-mpc`, `aptos-core`, `xrpl-go` и `xrpl-py`). Строк
+инвентаризации 4 290 → **4 431**, уязвимых для алгоритма Шора 2 173 → **2 239**. Критических и
+высоких находок в собственном коде не прибавилось (постоянный IV в кадрах RLPx у `besu` предписан протоколом, решением
+аналитика это medium); ушла одна: ключ в `sigstore-js`, о котором проекту сообщили в ноябре, — проект ответил, что ключ нигде
+не используется, и удалил файл. Намеренно оставлено за рамками одно: карта всего, что держится
+на кривой BN254, в публичный отчёт не входит, пользуется ею проект или нет, её получает сам проект по запросу. Об этом сказано
+в каждом из 62 отчётов. Таблица — в английском разделе, до и после по каждому комплекту — в
+[reports/REISSUE-2026-12-24.md](reports/REISSUE-2026-12-24.md).
 
 **Перевыпуск 22 декабря.** Движок 1.44.4 пишет сводку бюллетеней пакетов, нужных только для
 разработки или сборки, частями до 5000 знаков и называет в ней каждый пакет, а с движка 1.44.3 её счёт включает
@@ -1097,7 +1179,7 @@ SPHINCS+ и ML-DSA сканер читал как Ed25519: в `trezor-vendored-c
 версии тех же аудитов, а `trezor-vendored-crypto` — подаудит вложенного каталога внутри `trezor-firmware`. В
 итогах они исключены, иначе портфель считал бы себя дважды.
 
-**Срез самостоятельного хранения биткоина:** десять кодовых баз, **991 строка, 681 ломает Шор**. Та же
+**Срез самостоятельного хранения биткоина:** десять кодовых баз, **1 081 строка, 710 ломает Шор**. Та же
 криптография лежит в трёх разных местах — Jade вносит исходники libwally в своё дерево, Krux подключает `embit`
 как git-подмодуль, SeedSigner — тот же `embit` как релиз с PyPI с замком по хешу, — поэтому аудит, не прошедший
 по закреплению, объявляет биткоин-подписанта чистым. И три самых рекомендуемых аппаратных кошелька разошлись: у
@@ -1124,7 +1206,7 @@ validator-keys-tool нет постквантового типа ключа. П�
 были отозваны**. Два провала метода, найденные измерением и закрытые тестами: Jade сначала дал 7 строк и ни одного
 secp256k1 (поверхностный клон оставляет подмодули пустыми) — после подтягивания 110 строк и 74 Шора; Krux дал 13
 строк и одну ECDSA, потому что список пропускаемых каталогов молча переопределил объявленную область с
-`vendor/embit`, — прочитанный правильно, 108 строк и 73. Затем перепись сравнила у каждого аудита пути из
+`vendor/embit`, — прочитанный правильно, 109 строк и 73. Затем перепись сравнила у каждого аудита пути из
 `.gitmodules` с файлами, которые его подписанный комплект называет разобранными, и нашла **18 подмодулей в области
 аудита, которые до сканера вообще не доходили**. Любая суммарная цифра здесь — **нижняя граница**.
 

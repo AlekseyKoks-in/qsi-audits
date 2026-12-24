@@ -1,16 +1,16 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:a1bec3c7-1ea5-4811-a504-f4102229bfcf",
+  "serialNumber": "urn:uuid:478075fe-0746-4bf5-b646-365e62daa6c0",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T10:25:47Z",
+    "timestamp": "2026-12-24T20:14:30Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.57.0"
         }
       ]
     },
@@ -22,7 +22,7 @@
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "3d2e9f24-143c-43b4-a484-4999e7c4cc2c",
+      "bom-ref": "b0c308f5-ee17-4333-901e-993effec63c2",
       "name": "AES-128",
       "properties": [
         {
@@ -56,6 +56,14 @@
         {
           "name": "qsi:registry_id",
           "value": "aes-128"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -76,7 +84,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "27c58093-a39a-4817-877a-d338307f9cdf",
+      "bom-ref": "2dbfe33e-9378-4c2f-add4-2f832afbb945",
       "name": "AES-192",
       "properties": [
         {
@@ -110,6 +118,14 @@
         {
           "name": "qsi:registry_id",
           "value": "aes-192"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -130,7 +146,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6fe2cf7f-e23d-47f3-adbc-c85b57004d1f",
+      "bom-ref": "1f9e4b6e-aada-4d49-99e0-d87561057306",
       "name": "AES-256",
       "properties": [
         {
@@ -164,6 +180,14 @@
         {
           "name": "qsi:registry_id",
           "value": "aes-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "cnsa2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -184,7 +208,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c4df01da-4938-45db-b77f-a2811db603a8",
+      "bom-ref": "ae7b3dfa-4431-4bef-9259-3fb0baa68afa",
       "name": "BLAKE2",
       "properties": [
         {
@@ -218,6 +242,10 @@
         {
           "name": "qsi:registry_id",
           "value": "blake2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -233,7 +261,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b94b4303-5ed5-45cc-8a3d-efb43b9ea158",
+      "bom-ref": "3dff5f2b-023f-4633-adc7-2edcf676d6a7",
       "name": "BN254 (alt_bn128)",
       "properties": [
         {
@@ -242,7 +270,7 @@
         },
         {
           "name": "qsi:classical_status",
-          "value": "ok"
+          "value": "deprecated"
         },
         {
           "name": "qsi:location",
@@ -263,6 +291,10 @@
         {
           "name": "qsi:registry_id",
           "value": "bn254"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -276,7 +308,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8b279bc5-b072-4b3a-b936-35ee80be8a8e",
+      "bom-ref": "134efaac-b31a-45a6-8841-a87c458caa53",
       "name": "BN254 (alt_bn128)",
       "properties": [
         {
@@ -285,7 +317,7 @@
         },
         {
           "name": "qsi:classical_status",
-          "value": "ok"
+          "value": "deprecated"
         },
         {
           "name": "qsi:location",
@@ -306,6 +338,10 @@
         {
           "name": "qsi:registry_id",
           "value": "bn254"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -319,7 +355,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "670b14ec-e52c-471a-9585-4d2a5d0169c6",
+      "bom-ref": "cfce6349-1f96-41c2-a3e0-814559408a88",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -353,6 +389,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -369,7 +409,57 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "3156510a-2ea3-4ca2-bf28-79dab6f24c3a",
+      "bom-ref": "c1344a93-5cfa-428d-8873-9f4fbeaa1323",
+      "name": "EC-ElGamal",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "include-internal/cbmpc/internal/zk/zk_elgamal_com.h"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "implemented in a file of this name"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "61e3b4c1-4252-4c43-8f05-fb06eb7544fc",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -403,6 +493,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -419,7 +513,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d5e63c1d-82c6-431c-a7c3-40e30c307029",
+      "bom-ref": "6b0a1b7f-6373-4be1-8b31-ba466f2176c8",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -453,6 +547,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -469,7 +567,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "94b7b55c-a49b-4ef4-8cf1-6603c19f8796",
+      "bom-ref": "075d1d38-259c-435e-b279-066097e61297",
       "name": "ECDH",
       "properties": [
         {
@@ -503,6 +601,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdh"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -519,7 +625,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "16549a37-d62a-4a5c-b774-b17853af4db0",
+      "bom-ref": "1550865f-ce56-4e00-9894-694c5d0f1fab",
       "name": "ECDH",
       "properties": [
         {
@@ -553,6 +659,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdh"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -569,7 +683,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "f6e430c5-6ef4-498a-9ec0-6af7776aa757",
+      "bom-ref": "fd54f505-389d-45ff-ba6a-db7518075038",
       "name": "ECDH",
       "properties": [
         {
@@ -603,6 +717,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdh"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -619,7 +741,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "11953bf5-71e8-4581-bddc-e75013816514",
+      "bom-ref": "1ff0307a-64d3-4360-9861-47b1fd15aa37",
       "name": "ECDH",
       "properties": [
         {
@@ -653,6 +775,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdh"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -669,7 +799,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5590085a-7b67-4288-b3b9-798c35740bc6",
+      "bom-ref": "a4d42174-9ace-425e-baab-0dff760f9c96",
       "name": "ECDH",
       "properties": [
         {
@@ -703,6 +833,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdh"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -719,7 +857,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "3151a031-94fc-43e2-80f4-819c8173ebc1",
+      "bom-ref": "570b12bc-b5e0-4f72-aac7-165f0e605fa3",
       "name": "ECDSA",
       "properties": [
         {
@@ -753,6 +891,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -775,7 +921,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6b90d3f9-efa6-4f71-ba80-48e890b5a86d",
+      "bom-ref": "5bb3af38-d719-41db-bbbd-912f00c0cdcb",
       "name": "ECDSA",
       "properties": [
         {
@@ -805,6 +951,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -823,7 +977,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e89f05f4-1e7b-46ca-9b84-b3575ec566eb",
+      "bom-ref": "1c5068f9-f839-4bb8-9cff-7b2fd63ab2ae",
       "name": "ECDSA",
       "properties": [
         {
@@ -853,6 +1007,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -871,7 +1033,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "450248cc-465f-4f79-b03a-5bb0716fd2b4",
+      "bom-ref": "dd6f3830-f253-4eb1-9c62-c178e048353d",
       "name": "ECDSA",
       "properties": [
         {
@@ -901,6 +1063,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -919,7 +1089,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d4562dfb-48d3-4671-8fc9-0f6b32fddfbc",
+      "bom-ref": "c63b76cf-2451-40ee-9ea5-24c5071a3dae",
       "name": "ECDSA",
       "properties": [
         {
@@ -953,6 +1123,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -975,7 +1153,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a858b9b3-22dd-4b8e-b7c5-db9dc6ad1536",
+      "bom-ref": "adb84b0a-6885-4d3e-8999-a3e84b007a91",
       "name": "ECDSA",
       "properties": [
         {
@@ -1009,6 +1187,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -1031,7 +1217,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "2783994f-02cc-40b5-b696-70e86b47e2a3",
+      "bom-ref": "ec662409-39be-4464-b2f9-ef238e61c148",
       "name": "ECDSA",
       "properties": [
         {
@@ -1061,6 +1247,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1079,7 +1273,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "05c634e7-6b59-4436-ad80-8b6a2bde568e",
+      "bom-ref": "a716b4e1-777d-4263-bb0d-d78e68854f50",
       "name": "ECDSA",
       "properties": [
         {
@@ -1109,6 +1303,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1127,7 +1329,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6cae5131-c741-48ef-8ee8-ab2eb03eed4e",
+      "bom-ref": "859ca6af-4e0a-4af1-a1bf-93a2ce964462",
       "name": "ECDSA",
       "properties": [
         {
@@ -1157,6 +1359,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1175,7 +1385,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8c47a068-7b80-4cdf-96c5-d04594df1f88",
+      "bom-ref": "d23c74fa-e070-405b-bd7c-13e628088209",
       "name": "ECDSA",
       "properties": [
         {
@@ -1205,6 +1415,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1223,7 +1441,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d9e5cd7b-e9e1-4f24-8888-114ac5bbf844",
+      "bom-ref": "04cfebf9-fa61-4e9d-9f00-10b58f485162",
       "name": "ECDSA",
       "properties": [
         {
@@ -1253,6 +1471,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1271,7 +1497,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "59fcd260-03b7-4b21-908f-1284dc2d77ca",
+      "bom-ref": "682b31b5-8c15-4bbc-b04b-95e89bf25001",
       "name": "ECDSA",
       "properties": [
         {
@@ -1305,6 +1531,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1327,7 +1561,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "bf162549-d516-486a-90c8-0688cb9ee0f7",
+      "bom-ref": "3068d8be-1d8c-4892-84d1-920853bc0dc7",
       "name": "ECDSA",
       "properties": [
         {
@@ -1357,6 +1591,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1375,7 +1617,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4264e49f-6637-4fcf-9083-3a03a052cf60",
+      "bom-ref": "e6dc59b5-9cdf-405f-af40-e6d8af125c76",
       "name": "ECDSA",
       "properties": [
         {
@@ -1405,6 +1647,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1423,7 +1673,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "993c621a-7dc0-47a1-841d-d46b36ff8db8",
+      "bom-ref": "248b413b-11a5-4f14-9946-460d9beecccd",
       "name": "ECDSA",
       "properties": [
         {
@@ -1457,6 +1707,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1479,7 +1737,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "09f764ac-35d2-44ab-a168-df2032ac22d9",
+      "bom-ref": "ea91eeb9-e639-4a83-b711-093cef0c1426",
       "name": "ECDSA",
       "properties": [
         {
@@ -1513,6 +1771,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1535,7 +1801,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "582562a3-21c5-43da-b8a6-1077179e9cdc",
+      "bom-ref": "135605b8-3997-4b04-93f8-3d27f5739070",
       "name": "ECDSA",
       "properties": [
         {
@@ -1565,6 +1831,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1583,7 +1857,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "34e3f8c1-54a3-43c9-9181-d25d4e42a3ae",
+      "bom-ref": "0abc09be-b61d-4907-b9a7-a28bce4cf0a7",
       "name": "ECDSA",
       "properties": [
         {
@@ -1617,6 +1891,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1639,7 +1921,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "431479e1-612a-41a8-83dd-623473612ff1",
+      "bom-ref": "90390b5d-3be0-44d5-866e-ba09f2518fa5",
       "name": "ECDSA",
       "properties": [
         {
@@ -1673,6 +1955,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1695,7 +1985,67 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4e348abb-8da7-45a7-8359-aacae43a9ebf",
+      "bom-ref": "91ca5378-4d11-447b-b796-6db9edf0372a",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "src/cbmpc/crypto/base_ecc.cpp:984"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_ecc.cpp#L984"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (3 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "42b71c60-0978-4c71-bfd0-af227505a63d",
       "name": "ECDSA",
       "properties": [
         {
@@ -1729,6 +2079,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1751,7 +2109,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "0ef12c9f-8696-418c-8429-aea008929f66",
+      "bom-ref": "b7f92e0d-47e6-48cf-8752-7c009f978786",
       "name": "ECDSA",
       "properties": [
         {
@@ -1781,6 +2139,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1799,7 +2165,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c426d7fa-5afe-4510-9484-9c400bd001e3",
+      "bom-ref": "2669f325-1cda-46d5-a377-c909b6890459",
       "name": "ECDSA",
       "properties": [
         {
@@ -1829,6 +2195,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1847,7 +2221,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a1e195fe-a63b-458a-bdeb-56736907bde9",
+      "bom-ref": "31d3541d-b52b-45a7-8a96-27010b07a0f7",
       "name": "ECDSA",
       "properties": [
         {
@@ -1877,6 +2251,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -1895,7 +2277,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "78c4797f-b82e-441c-95d5-4d63f7042819",
+      "bom-ref": "1f9da650-2689-4b4c-90ca-a0949d89965b",
       "name": "ECDSA",
       "properties": [
         {
@@ -1929,6 +2311,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1951,7 +2341,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "df172876-a110-49eb-a798-893f8e58c4d3",
+      "bom-ref": "d3d6eb78-e078-4e0e-a50d-3641e1c4f0f7",
       "name": "ECDSA",
       "properties": [
         {
@@ -1985,6 +2375,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -2007,7 +2405,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "08eeb31d-03f1-4ae8-a887-a370f1515ff8",
+      "bom-ref": "9602031f-53cc-4c87-aa2d-15f2d03b92e4",
       "name": "Ed25519",
       "properties": [
         {
@@ -2037,6 +2435,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2058,7 +2464,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "09e3999c-eebc-4949-b05e-bde15f250afe",
+      "bom-ref": "79e90f7e-9837-4b90-a114-0d39b66622d3",
       "name": "Ed25519",
       "properties": [
         {
@@ -2092,6 +2498,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2114,7 +2528,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "3bfda24a-9ab6-485f-82d7-daba1400f10f",
+      "bom-ref": "5fcbffa9-b1bf-43e1-b877-b5ae4faca3c4",
       "name": "Ed25519",
       "properties": [
         {
@@ -2148,6 +2562,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2170,7 +2592,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "53059e1b-7331-4159-910b-e4b743fad8e5",
+      "bom-ref": "47a0118b-a0ae-4d21-9648-f1160ca9959e",
       "name": "Ed25519",
       "properties": [
         {
@@ -2204,6 +2626,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2226,7 +2656,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a70a8422-808b-4f2d-8af1-1605cc86f095",
+      "bom-ref": "6e05a4db-b18d-4d6f-bf0c-c3d3a4dabac6",
       "name": "Ed25519",
       "properties": [
         {
@@ -2256,6 +2686,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2277,7 +2715,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "dce6430a-736f-4984-b2ec-48fa0ffaa210",
+      "bom-ref": "614bb33b-3400-4e0b-8ea3-5c8454a5d2fd",
       "name": "Ed25519",
       "properties": [
         {
@@ -2307,6 +2745,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2328,7 +2774,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "039fc523-7f0b-44e5-a465-0111e7515387",
+      "bom-ref": "ecd39994-3c8e-438b-bc7c-59b6777ff774",
       "name": "Ed25519",
       "properties": [
         {
@@ -2358,6 +2804,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2379,7 +2833,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "11512a9a-2cfe-4482-805a-c9e44ee023ec",
+      "bom-ref": "37205f98-4598-4d38-b9d9-74ae2c7594fd",
       "name": "Ed25519",
       "properties": [
         {
@@ -2409,6 +2863,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2430,7 +2892,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "59875ca5-371f-4c02-a84d-7c041bb4843e",
+      "bom-ref": "e34b22f6-41e8-4cda-821b-92e9f712a60f",
       "name": "Ed25519",
       "properties": [
         {
@@ -2464,6 +2926,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2486,7 +2956,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9af9cc76-e212-434f-98d4-c028b3c2b476",
+      "bom-ref": "4cdb3c78-1b38-4874-929b-007944068526",
       "name": "Ed25519",
       "properties": [
         {
@@ -2516,6 +2986,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2537,7 +3015,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "f30f021a-c1d5-480b-963e-08dfab440e41",
+      "bom-ref": "08e13f35-e9a6-4772-a0ab-cb37d8c24f8a",
       "name": "Ed25519",
       "properties": [
         {
@@ -2571,6 +3049,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2593,7 +3079,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "dca5a731-a853-4032-82cb-ec33e88a00f7",
+      "bom-ref": "13e66ecb-2b5b-489e-a92d-006162ba41cb",
       "name": "Ed25519",
       "properties": [
         {
@@ -2627,6 +3113,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2649,7 +3143,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9818aca4-202c-4634-bbda-39ca1a529797",
+      "bom-ref": "5ad6984d-379b-4531-8a6c-6dcfb3c17849",
       "name": "Ed25519",
       "properties": [
         {
@@ -2679,6 +3173,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2700,7 +3202,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c9fb1513-94c1-438d-9057-4e98d43b9fb6",
+      "bom-ref": "9102aafb-9adf-40e3-ab9a-8146b0280038",
       "name": "Ed25519",
       "properties": [
         {
@@ -2734,6 +3236,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2756,7 +3266,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b4c6d824-f5f3-4e32-b0f1-e5b1bbc4bf68",
+      "bom-ref": "b8187a25-77ba-46b3-859c-45e5933fe51b",
       "name": "Ed25519",
       "properties": [
         {
@@ -2790,6 +3300,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2812,7 +3330,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a8a97bb5-947a-4f1e-9198-57ccb055e1f1",
+      "bom-ref": "dc08e8db-a3ce-47d8-90d8-54702a10b908",
       "name": "Ed25519",
       "properties": [
         {
@@ -2846,6 +3364,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2868,7 +3394,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "19fedfac-267d-4c6c-bc93-42442634dfb2",
+      "bom-ref": "b772bd9c-9356-4f78-b909-fe81989c470c",
       "name": "Ed25519",
       "properties": [
         {
@@ -2902,6 +3428,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2924,7 +3458,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "81cefadf-b30a-4641-8a8d-7ececdadd355",
+      "bom-ref": "9b59de93-f50c-41fa-bb61-bcb2e6ac44f8",
       "name": "Ed25519",
       "properties": [
         {
@@ -2958,6 +3492,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -2980,7 +3522,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c0d4d8b2-3731-4aab-b6c4-9110c8f0ae1d",
+      "bom-ref": "16381583-28cb-4b82-aff8-fccc66ee478e",
       "name": "Ed25519",
       "properties": [
         {
@@ -3014,6 +3556,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -3036,7 +3586,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9d39ee8d-f6f3-49e3-b03a-445d0fea453f",
+      "bom-ref": "872926d8-f4e7-4aa4-83d0-18f0198e6762",
       "name": "Ed25519",
       "properties": [
         {
@@ -3070,6 +3620,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -3092,54 +3650,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7da57cc2-f6e2-44b7-8a59-98a578c1490e",
-      "name": "ElGamal",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/zk/zk_elgamal_com.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "elgamal"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "algorithmFamily": "ElGamal",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f5dc39d4-6718-4158-ba0b-4da090f51a5f",
+      "bom-ref": "3f8ac047-e719-4b6c-96df-d65b7fcb21dd",
       "name": "HKDF",
       "properties": [
         {
@@ -3173,6 +3684,14 @@
         {
           "name": "qsi:registry_id",
           "value": "hkdf"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "conditional"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -3188,7 +3707,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6875ce28-b3b2-4dd0-a111-84b55d591d6b",
+      "bom-ref": "c812ad1e-db54-47af-927a-c1fe8ad4cf02",
       "name": "HKDF",
       "properties": [
         {
@@ -3222,6 +3741,14 @@
         {
           "name": "qsi:registry_id",
           "value": "hkdf"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "conditional"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -3237,7 +3764,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c84fa6b3-1682-4206-b429-75e00fe17a95",
+      "bom-ref": "1e8ace78-f976-4cf3-9e5c-21f098d0e1b4",
       "name": "HKDF",
       "properties": [
         {
@@ -3271,6 +3798,14 @@
         {
           "name": "qsi:registry_id",
           "value": "hkdf"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "conditional"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -3286,7 +3821,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b5f2571b-f377-45b9-8dc7-4b8865bcfb87",
+      "bom-ref": "5f7777a7-1ae1-42f1-af9b-4a54d8b17c0a",
       "name": "HMAC",
       "properties": [
         {
@@ -3320,6 +3855,14 @@
         {
           "name": "qsi:registry_id",
           "value": "hmac"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -3335,7 +3878,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ccbccfe2-fc84-471e-81e4-ca7b1b1c74ce",
+      "bom-ref": "d0f3899e-2eaf-480d-bee7-28b91af3872e",
       "name": "ML-KEM",
       "properties": [
         {
@@ -3365,6 +3908,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ml-kem"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -3386,7 +3937,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c5233cdf-9dd2-4b2c-9ce5-5987fa2068be",
+      "bom-ref": "a08d38f5-0b81-4952-a79b-fefc55869407",
       "name": "ML-KEM",
       "properties": [
         {
@@ -3420,6 +3971,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ml-kem"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -3441,7 +4000,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "800f7aca-2070-4452-a193-797a1388e1e1",
+      "bom-ref": "074eca9e-0191-4bd8-94f3-d095ca7bb688",
       "name": "Paillier",
       "properties": [
         {
@@ -3475,6 +4034,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3491,7 +4054,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e6497956-cda8-413c-b4bd-a031613ac339",
+      "bom-ref": "c35b0ae5-8f2c-45d9-92e3-64f403d294ec",
       "name": "Paillier",
       "properties": [
         {
@@ -3525,6 +4088,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3541,7 +4108,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "debe502f-c339-4af4-b0a6-44ad7f18555a",
+      "bom-ref": "3a8c42ab-58d9-4c61-8aaa-e86bf95342e0",
       "name": "Paillier",
       "properties": [
         {
@@ -3575,6 +4142,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3591,7 +4162,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1ca7c879-245a-4104-b46c-291a7399dc68",
+      "bom-ref": "4009587e-848b-4e5a-9344-7920b50f4d93",
       "name": "Paillier",
       "properties": [
         {
@@ -3625,6 +4196,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3641,7 +4216,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "f996f90c-0e38-4f1e-80f6-60c1cb68d87a",
+      "bom-ref": "09acb8cf-80e3-44e4-99fd-0bdd8a924f92",
       "name": "Paillier",
       "properties": [
         {
@@ -3675,6 +4250,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3691,7 +4270,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "56914a24-6a87-4ba9-a54f-81c94476fed8",
+      "bom-ref": "adbcb059-5df4-4d92-b5e5-75e4eedeb96c",
       "name": "Paillier",
       "properties": [
         {
@@ -3725,6 +4304,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3741,7 +4324,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "0473b607-30f9-4a8e-bf4f-79194a732506",
+      "bom-ref": "a3c63cec-73d4-493c-92de-b9f70ffb9238",
       "name": "Paillier",
       "properties": [
         {
@@ -3775,6 +4358,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3791,7 +4378,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "127c2097-54b6-41ca-bf67-23023533aa3f",
+      "bom-ref": "33d45ae1-f166-4203-9f3a-ec585c21d7ab",
       "name": "Paillier",
       "properties": [
         {
@@ -3825,6 +4412,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3841,7 +4432,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ae04690f-61dd-4f82-9fba-073c18bea4b5",
+      "bom-ref": "30113812-70ea-4bf7-9402-196a7f82cedf",
       "name": "Paillier",
       "properties": [
         {
@@ -3875,6 +4466,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3891,7 +4486,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "21999be3-27c4-47ac-a899-ef53951142a2",
+      "bom-ref": "535f7cc6-dcc1-4284-85f7-ee2bb89cebc9",
       "name": "Paillier",
       "properties": [
         {
@@ -3925,6 +4520,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3941,7 +4540,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "93753215-eecc-4392-9e2b-7c253bd47f4c",
+      "bom-ref": "74c01f09-9015-4325-b2fd-38f42954d14c",
       "name": "Paillier",
       "properties": [
         {
@@ -3975,6 +4574,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3991,7 +4594,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "0a721981-6dbf-487a-9338-0cf21151e4ed",
+      "bom-ref": "4cf0215a-1a3c-4b72-a2aa-f88fea3f6d17",
       "name": "Paillier",
       "properties": [
         {
@@ -4025,6 +4628,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4041,7 +4648,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ad0c09dc-6248-434f-a656-f1a76d30c62c",
+      "bom-ref": "8a39d184-c93f-4b3b-b426-5c7ef09318ea",
       "name": "Paillier",
       "properties": [
         {
@@ -4075,6 +4682,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4091,7 +4702,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "66c29a6b-7016-411a-ab66-b96c1c04dfa1",
+      "bom-ref": "b9180b59-2edd-4441-9785-6077f0aedcff",
       "name": "Paillier",
       "properties": [
         {
@@ -4125,6 +4736,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4141,7 +4756,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "15dfc1bf-b044-4c23-a2dd-895a49cf26a5",
+      "bom-ref": "a881c2c9-eab6-4f35-9a42-9983f7a47809",
       "name": "Paillier",
       "properties": [
         {
@@ -4175,6 +4790,10 @@
         {
           "name": "qsi:registry_id",
           "value": "paillier"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4191,7 +4810,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "3f25f15d-28e1-4ab0-98df-33b98884a297",
+      "bom-ref": "ae732e2d-0df6-4cc4-b870-e401502bba2f",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -4237,7 +4856,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e59cde96-9d63-4e70-a8fe-49b86258b1fb",
+      "bom-ref": "4ab39467-d736-455d-9840-8b7688bde4db",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -4283,7 +4902,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6701c8f9-f455-43b3-8870-e8a26737b29f",
+      "bom-ref": "e677588a-68fa-4d3a-b9cd-0590e00e78af",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -4329,7 +4948,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "f8ffe388-ae45-444d-812f-d7651e82fc11",
+      "bom-ref": "7867ef30-a83f-40b5-823c-2549a78c6693",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -4375,7 +4994,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "23be21f8-ecc6-486a-bee2-a13e3dc2bcfd",
+      "bom-ref": "d13fbe3b-e2a6-4723-833a-a78d7894eaf5",
       "name": "RIPEMD-160",
       "properties": [
         {
@@ -4409,6 +5028,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ripemd-160"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4426,7 +5049,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "348dd947-46e2-4fdd-ab41-71dffb22e9aa",
+      "bom-ref": "23035ae4-4e1d-4093-ad57-a7c4571dec36",
       "name": "RSA",
       "properties": [
         {
@@ -4456,6 +5079,14 @@
         {
           "name": "qsi:registry_id",
           "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -4473,7 +5104,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d23e1228-4fc0-44c6-9bcd-8a412de9de18",
+      "bom-ref": "b7d09aa5-4a34-4a7b-937a-fee1a76139be",
       "name": "RSA",
       "properties": [
         {
@@ -4486,15 +5117,15 @@
         },
         {
           "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_rsa.cpp:96"
+          "value": "src/cbmpc/crypto/base_rsa.cpp:47"
         },
         {
           "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_rsa.cpp#L96"
+          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_rsa.cpp#L47"
         },
         {
           "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "value": "source code (6 reference(s))"
         },
         {
           "name": "qsi:confidence",
@@ -4507,6 +5138,14 @@
         {
           "name": "qsi:registry_id",
           "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -4524,7 +5163,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "da898ac4-a603-45c8-9f73-eec645a8c2ba",
+      "bom-ref": "f2f5801f-4058-4eba-9f3b-ddf2fc5aea7c",
       "name": "RSA",
       "properties": [
         {
@@ -4537,15 +5176,19 @@
         },
         {
           "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_rsa_oaep.cpp"
+          "value": "src/cbmpc/crypto/base_rsa_oaep.cpp:163"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_rsa_oaep.cpp#L163"
         },
         {
           "name": "qsi:usage",
-          "value": "implemented in a file of this name"
+          "value": "source code (3 reference(s)); RSAES-OAEP"
         },
         {
           "name": "qsi:confidence",
-          "value": "low"
+          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4554,15 +5197,24 @@
         {
           "name": "qsi:registry_id",
           "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "signature",
+          "primitive": "pke",
+          "algorithmFamily": "RSAES-OAEP",
           "cryptoFunctions": [
-            "sign",
-            "verify"
+            "encrypt",
+            "decrypt"
           ],
           "nistQuantumSecurityLevel": 0
         },
@@ -4571,7 +5223,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "083b3cf1-c718-4664-8979-bbaabe8b7ba0",
+      "bom-ref": "8897cfbf-a892-4d3d-96ae-04f71bafd020",
       "name": "SHA-1",
       "properties": [
         {
@@ -4605,6 +5257,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-1"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "deprecated"
         }
       ],
       "cryptoProperties": {
@@ -4623,7 +5283,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "f8004321-07c3-40b3-83a0-903628b16199",
+      "bom-ref": "c0c89172-c6c5-4ce2-9b20-86ac9a676604",
       "name": "SHA-2",
       "properties": [
         {
@@ -4657,6 +5317,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -4672,7 +5340,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4f569c90-331c-4bbc-a4c5-dce8fcb32ea3",
+      "bom-ref": "910e62d9-c26c-4405-9d51-30f4fb82ab7c",
       "name": "SHA-2",
       "properties": [
         {
@@ -4706,6 +5374,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -4721,7 +5397,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "0587da9b-5c43-4a63-945d-2abb4750d222",
+      "bom-ref": "38643bbe-91ea-40e5-8ae7-0f47a519447e",
       "name": "SHA-3",
       "properties": [
         {
@@ -4755,6 +5431,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-3"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -4770,7 +5454,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "03a5ebbb-a0e9-4926-9607-45722d95d55e",
+      "bom-ref": "f67a046c-a199-4a0f-bbb9-44bfe5daf143",
       "name": "Schnorr (BIP-340)",
       "properties": [
         {
@@ -4804,6 +5488,10 @@
         {
           "name": "qsi:registry_id",
           "value": "schnorr-bip340"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4821,7 +5509,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "40c12587-f9aa-48c2-bb98-b0e1369d279e",
+      "bom-ref": "e2a19e35-462a-47b2-9bd9-aaf5522ed576",
       "name": "Schnorr (BIP-340)",
       "properties": [
         {
@@ -4855,6 +5543,10 @@
         {
           "name": "qsi:registry_id",
           "value": "schnorr-bip340"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4872,7 +5564,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ca9d8cbb-8afe-4895-bda4-7d16e79c3f11",
+      "bom-ref": "4b26dcad-f8fc-44b7-b645-4ae12a7e4b0e",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -4906,6 +5598,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4923,7 +5619,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c3213439-6aa6-48a2-b554-5bab99f1f8d7",
+      "bom-ref": "cc87fadc-d61a-4e0e-a9d2-c44c3dc34d39",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -4957,6 +5653,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4974,7 +5674,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9552ec6f-924a-4310-83c8-94b5354b6b76",
+      "bom-ref": "64aad497-6b86-4841-876a-f16eee2d765c",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5008,6 +5708,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -5025,7 +5729,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "3226b634-8509-434d-84a9-706ae8cd31f1",
+      "bom-ref": "788efe17-2518-4665-b6c7-8e6f81218fd8",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5059,6 +5763,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -5076,7 +5784,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "059f1bd7-c488-46bb-8e8c-669819f7b5b9",
+      "bom-ref": "a5807185-0c23-4e49-831d-68471253dea1",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5110,6 +5818,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -5127,7 +5839,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e52dce7c-e8af-4852-95a3-f39067186140",
+      "bom-ref": "5365ad22-6554-473a-9293-ff82cf9d594b",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5161,6 +5873,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -5178,7 +5894,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ae1d5be5-c4e7-4565-b46e-36302c5879f1",
+      "bom-ref": "54114ffd-eea2-4127-83f1-7c3738ed5e72",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5212,6 +5928,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -5229,7 +5949,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "3771fd06-d7fc-49cf-a80e-e9fb4e8497ac",
+      "bom-ref": "2201d6dd-73bb-4117-851e-7f6c5e63d20b",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5263,6 +5983,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -5280,7 +6004,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "fb30f127-c88d-4de4-8fce-75d33bc94185",
+      "bom-ref": "e58aeb12-afca-4a25-b89c-defd7eb4eaea",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5314,6 +6038,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -5331,7 +6059,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "bf9d0872-2db6-4376-b704-8e4192dd41e0",
+      "bom-ref": "9f586aa8-7bf8-429f-9a1a-b21de3bb13bb",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5365,6 +6093,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -5382,7 +6114,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "48814469-78b2-41a8-9617-309cb0d23447",
+      "bom-ref": "7c5a24ef-1b96-4b37-86f6-fba4facc9b14",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5416,6 +6148,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -5433,7 +6169,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "feba9ae3-7e1e-440c-aef4-98da8673a4fa",
+      "bom-ref": "6ffcd45b-3a69-4192-8295-bbda26fa6728",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5467,6 +6203,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -5484,7 +6224,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5efe39d0-172d-464a-a436-c98870e29122",
+      "bom-ref": "9ec3294d-38f9-4db8-9dae-8ca288f321df",
       "name": "Threshold ECDSA",
       "properties": [
         {
@@ -5518,6 +6258,10 @@
         {
           "name": "qsi:registry_id",
           "value": "threshold-ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {

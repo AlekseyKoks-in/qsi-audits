@@ -1,6 +1,6 @@
 # Post-quantum cryptography review: pasta-curves @ e3c0f0246f56
 
-*One-page brief* · Reviewed: 2026-11-24 10:59 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: Electric Coin Company (Zcash) — public repository (passive review)
+*One-page brief* · Reviewed: 2026-12-24 19:20 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: Electric Coin Company (Zcash) — public repository (passive review)
 
 Source: https://github.com/zcash/pasta_curves/tree/e3c0f0246f56d351f1a94ff0a74c8d201dbf87d9
 
@@ -12,21 +12,21 @@ Source: https://github.com/zcash/pasta_curves/tree/e3c0f0246f56d351f1a94ff0a74c8
 
 ## What matters most
 
-1. **Medium** · Quantum-vulnerable Pasta curves (Pallas/Vesta): role not determined (4 file(s)) (QSI-2026-48405) · *preliminary*\
-   What to do: Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an abstraction layer for…
+1. **Medium** · Quantum-vulnerable Pasta curves (Pallas/Vesta): role not determined (4 file(s)) (QSI-2026-69919) · *preliminary*\
+   What to do: Classify each usage, record data lifetimes, and plan migration to a proof system that rests on hashes, once the protocol supports one…
 
 ## What the quantum-vulnerable cryptography protects
 
 | Role | Algorithms | What to do |
 |---|---|---|
-| **Medium** · role not determined | Pasta curves (Pallas/Vesta) | Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an… |
+| **Medium** · role not determined | Pasta curves (Pallas/Vesta) | Classify each usage, record data lifetimes, and plan migration to a proof system that rests on hashes, once… |
 
 ---
 
-Static review of source code and manifests; files analysed: 35. No requests were sent to the owner's systems.
+Static review of source code and manifests; files analysed: 36. No requests were sent to the owner's systems.
 
-Full report, content SHA-256: `c5f9e7c0b4883c413f6f347a9c3d6f4f2f8a5a1d6961fb9cb9eef9f8b1754023`
+Full report, content SHA-256: `a7d51b5821df2a5f82a8181ecf3ba5f6469333fe808c839a4551a2bc12b4068f`
 
-Full report signature (report.sig.json): Ed25519 key, then the ML-DSA-65 one where it co-signs, SHA-256 fingerprints `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a`. bundle.sig.json lists the SHA-256 of every file in this bundle and is signed too; verify-bundle checks it offline.
+Full report signature (report.sig.json): Ed25519 key, then the ML-DSA-65 one where it co-signs, SHA-256 fingerprints `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5`. bundle.sig.json lists the SHA-256 of every file in this bundle and is signed too; verify-bundle checks it offline.
 
 Preliminary findings need confirmation in the code; the full report gives the evidence, the limits of each check and how to re-test.

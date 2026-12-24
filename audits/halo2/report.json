@@ -1,8 +1,8 @@
 {
-  "content_sha256": "c5b91e62b96ab0c245aff635ada673c90c5e56b142331152240cfdce11f8a7db",
+  "content_sha256": "920c1a9b6ce0793d6777d57b40daf36dbf2376f7b52311a338a751bf296c7231",
   "schema": "qsi.report/1",
   "language": "ru",
-  "generated_at": "2026-11-24T10:30:56.422416+00:00",
+  "generated_at": "2026-12-24T20:11:59.184675+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -11,23 +11,26 @@
     "id": "c2146954-b9d2-4777-8c53-a23eaa6cfc23",
     "name": "halo2 @ 3442dd33754a",
     "client_name": "Electric Coin Company (Zcash)",
-    "description": "Static review of the source tree halo2 at 3442dd33754ae0d44b8970e5a4eea79b0c3360bf. 100 files analysed; of 235 files, 55 are test, fuzzing, benchmark or example code and were left out, 80 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .github/ISSUE_TEMPLATE/eli15.md, .github/actions/prepare/action.yml, .github/dependabot.yml, .github/workflows/bench.yml, .github/workflows/book.yml. 51 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.",
+    "description": "Static review of the source tree halo2 at 3442dd33754ae0d44b8970e5a4eea79b0c3360bf. 99 files analysed; of 235 files, 56 are test, fuzzing, benchmark or example code and were left out, 80 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: book/.gitignore, book/src/user/gadgets.md, book/src/design/implementation.md, book/src/README.md, .gitignore. 101 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.",
     "is_demo": false
   },
   "audit": {
-    "id": "f53137ed-aeab-4c05-a5f7-08b851b6fb86",
+    "id": "54020ebb-e154-4137-a15f-4162d736bfa2",
     "mode": "document",
     "title": "Document audit: halo2",
     "status": "completed",
-    "engine_version": "1.20.0",
-    "started_at": "2026-11-24T10:30:43.676548+00:00",
-    "finished_at": "2026-11-24T10:30:56.321613+00:00",
+    "engine_version": "1.57.0",
+    "started_at": "2026-12-24T20:11:36.613193+00:00",
+    "finished_at": "2026-12-24T20:11:59.044721+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Криптобиржа, кастодиан или кошелёк",
     "parameters": {
       "ref": "3442dd33754ae0d44b8970e5a4eea79b0c3360bf",
       "language": "ru",
       "repo_url": "https://github.com/zcash/halo2",
+      "withheld": [
+        "bn254"
+      ],
       "osv_lookup": true,
       "public_review": true,
       "mosca_defaults": [
@@ -96,12 +99,6 @@
       "name": "halo2_gadgets/src/ecc/chip/constants.rs",
       "size": 11090,
       "sha256": "4598ca03006b5c001af74425ca19f96e439a20ca7e9a573a1697656b96aa20a9",
-      "redactions": 0
-    },
-    {
-      "name": "halo2_gadgets/src/ecc/chip/layout_dump.rs",
-      "size": 13318,
-      "sha256": "0ddff158e1d972a0ab1c268b84d13b8658c886b170cac56ef867b68d0cee1682",
       "redactions": 0
     },
     {
@@ -640,8 +637,8 @@
     }
   ],
   "inputs_total": {
-    "files": 100,
-    "bytes": 1451944,
+    "files": 99,
+    "bytes": 1438626,
     "redactions": 0
   },
   "coverage": [
@@ -662,7 +659,7 @@
     },
     {
       "area": "source_code",
-      "detail": "halo2/src/lib.rs: 7 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2/src/lib.rs: 7 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
@@ -672,147 +669,142 @@
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc.rs: 1117 lines scanned with 17 rule patterns and 340 registry patterns; 474 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/ecc.rs: 1117 lines scanned with 34 rule patterns and 547 registry patterns; 474 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip.rs: 719 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/ecc/chip.rs: 719 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/add.rs: 440 lines scanned with 17 rule patterns and 340 registry patterns; 115 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/ecc/chip/add.rs: 440 lines scanned with 34 rule patterns and 547 registry patterns; 115 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/add_incomplete.rs: 191 lines scanned with 17 rule patterns and 340 registry patterns; 47 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/ecc/chip/add_incomplete.rs: 191 lines scanned with 34 rule patterns and 547 registry patterns; 47 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/constants.rs: 280 lines scanned with 17 rule patterns and 340 registry patterns; 52 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/ecc/chip/constants.rs: 280 lines scanned with 34 rule patterns and 547 registry patterns; 52 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/layout_dump.rs: 355 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/ecc/chip/mul.rs: 863 lines scanned with 34 rule patterns and 547 registry patterns; 403 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/mul.rs: 863 lines scanned with 17 rule patterns and 340 registry patterns; 403 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/ecc/chip/mul/complete.rs: 193 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/mul/complete.rs: 193 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/ecc/chip/mul/incomplete.rs: 401 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/mul/incomplete.rs: 401 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/ecc/chip/mul/overflow.rs: 209 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/mul/overflow.rs: 209 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/ecc/chip/mul_fixed.rs: 488 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/mul_fixed.rs: 488 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/ecc/chip/mul_fixed/base_field_elem.rs: 528 lines scanned with 34 rule patterns and 547 registry patterns; 148 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/mul_fixed/base_field_elem.rs: 528 lines scanned with 17 rule patterns and 340 registry patterns; 148 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/ecc/chip/mul_fixed/full_width.rs: 319 lines scanned with 34 rule patterns and 547 registry patterns; 140 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/mul_fixed/full_width.rs: 319 lines scanned with 17 rule patterns and 340 registry patterns; 140 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/ecc/chip/mul_fixed/short.rs: 968 lines scanned with 34 rule patterns and 547 registry patterns; 660 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/mul_fixed/short.rs: 968 lines scanned with 17 rule patterns and 340 registry patterns; 660 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/ecc/chip/witness_point.rs: 275 lines scanned with 34 rule patterns and 547 registry patterns; 63 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/ecc/chip/witness_point.rs: 275 lines scanned with 17 rule patterns and 340 registry patterns; 63 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/lib.rs: 30 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/lib.rs: 30 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/poseidon.rs: 286 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/poseidon.rs: 286 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/poseidon/pow5.rs: 912 lines scanned with 34 rule patterns and 547 registry patterns; 323 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/poseidon/pow5.rs: 912 lines scanned with 17 rule patterns and 340 registry patterns; 323 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/sinsemilla.rs: 936 lines scanned with 34 rule patterns and 547 registry patterns; 403 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/sinsemilla.rs: 936 lines scanned with 17 rule patterns and 340 registry patterns; 403 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/sinsemilla/chip.rs: 376 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/sinsemilla/chip.rs: 376 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/sinsemilla/chip/generator_table.rs: 96 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/sinsemilla/chip/generator_table.rs: 96 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/sinsemilla/chip/hash_to_point.rs: 594 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/sinsemilla/chip/hash_to_point.rs: 594 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/sinsemilla/merkle.rs: 636 lines scanned with 34 rule patterns and 547 registry patterns; 464 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/sinsemilla/merkle.rs: 636 lines scanned with 17 rule patterns and 340 registry patterns; 464 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/sinsemilla/merkle/chip.rs: 582 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/sinsemilla/merkle/chip.rs: 582 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/sinsemilla/message.rs: 65 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/sinsemilla/message.rs: 65 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_gadgets/src/utilities.rs: 497 lines scanned with 34 rule patterns and 547 registry patterns; 258 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/utilities.rs: 497 lines scanned with 17 rule patterns and 340 registry patterns; 258 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/utilities/cond_swap.rs: 649 lines scanned with 34 rule patterns and 547 registry patterns; 352 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/utilities/cond_swap.rs: 649 lines scanned with 17 rule patterns and 340 registry patterns; 352 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/utilities/decompose_running_sum.rs: 416 lines scanned with 34 rule patterns and 547 registry patterns; 182 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_gadgets/src/utilities/decompose_running_sum.rs: 416 lines scanned with 17 rule patterns and 340 registry patterns; 182 lines in #[cfg(test)] modules ignored",
-      "status": "checked"
-    },
-    {
-      "area": "source_code",
-      "detail": "halo2_gadgets/src/utilities/lookup_range_check.rs: 1258 lines scanned with 17 rule patterns and 340 registry patterns; 394 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_gadgets/src/utilities/lookup_range_check.rs: 1258 lines scanned with 34 rule patterns and 547 registry patterns; 394 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -822,32 +814,32 @@
     },
     {
       "area": "source_code",
-      "detail": "halo2_poseidon/src/fp.rs: 1431 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_poseidon/src/fp.rs: 1431 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_poseidon/src/fq.rs: 1431 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_poseidon/src/fq.rs: 1431 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_poseidon/src/grain.rs: 195 lines scanned with 17 rule patterns and 340 registry patterns; 12 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_poseidon/src/grain.rs: 195 lines scanned with 34 rule patterns and 547 registry patterns; 12 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_poseidon/src/lib.rs: 502 lines scanned with 17 rule patterns and 340 registry patterns; 23 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_poseidon/src/lib.rs: 502 lines scanned with 34 rule patterns and 547 registry patterns; 23 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_poseidon/src/mds.rs: 131 lines scanned with 17 rule patterns and 340 registry patterns; 26 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_poseidon/src/mds.rs: 131 lines scanned with 34 rule patterns and 547 registry patterns; 26 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_poseidon/src/p128pow5t3.rs: 322 lines scanned with 17 rule patterns and 340 registry patterns; 254 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_poseidon/src/p128pow5t3.rs: 322 lines scanned with 34 rule patterns and 547 registry patterns; 254 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -857,292 +849,292 @@
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/arithmetic.rs: 733 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/arithmetic.rs: 733 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/circuit.rs: 597 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/circuit.rs: 597 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/circuit/floor_planner.rs: 6 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/circuit/floor_planner.rs: 6 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/circuit/floor_planner/single_pass.rs: 418 lines scanned with 17 rule patterns and 340 registry patterns; 54 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/circuit/floor_planner/single_pass.rs: 418 lines scanned with 34 rule patterns and 547 registry patterns; 54 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/circuit/floor_planner/v1.rs: 531 lines scanned with 17 rule patterns and 340 registry patterns; 53 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/circuit/floor_planner/v1.rs: 531 lines scanned with 34 rule patterns and 547 registry patterns; 53 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/circuit/floor_planner/v1/strategy.rs: 282 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/circuit/floor_planner/v1/strategy.rs: 282 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/circuit/layouter.rs: 285 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/circuit/layouter.rs: 285 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/circuit/table_layouter.rs: 407 lines scanned with 17 rule patterns and 340 registry patterns; 256 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/circuit/table_layouter.rs: 407 lines scanned with 34 rule patterns and 547 registry patterns; 256 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/circuit/value.rs: 717 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/circuit/value.rs: 717 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev.rs: 1146 lines scanned with 17 rule patterns and 340 registry patterns; 216 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/dev.rs: 1146 lines scanned with 34 rule patterns and 547 registry patterns; 216 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev/circuit_fixture.rs: 613 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/dev/circuit_fixture.rs: 613 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev/cost.rs: 549 lines scanned with 17 rule patterns and 340 registry patterns; 34 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/dev/cost.rs: 549 lines scanned with 34 rule patterns and 547 registry patterns; 34 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev/failure.rs: 561 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/dev/failure.rs: 561 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev/failure/emitter.rs: 163 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/dev/failure/emitter.rs: 163 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev/gates.rs: 278 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/dev/gates.rs: 278 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev/graph.rs: 189 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/dev/graph.rs: 189 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev/graph/layout.rs: 320 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/dev/graph/layout.rs: 320 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev/metadata.rs: 175 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/dev/metadata.rs: 175 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev/tfp.rs: 483 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/dev/tfp.rs: 483 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/dev/util.rs: 161 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/dev/util.rs: 161 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/helpers.rs: 16 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/helpers.rs: 16 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/lib.rs: 20 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/lib.rs: 20 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/multicore.rs: 120 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/multicore.rs: 120 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk.rs: 179 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk.rs: 179 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/assigned.rs: 693 lines scanned with 17 rule patterns and 340 registry patterns; 298 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/plonk/assigned.rs: 693 lines scanned with 34 rule patterns and 547 registry patterns; 298 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/circuit.rs: 1547 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/circuit.rs: 1547 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/circuit/compress_selectors.rs: 351 lines scanned with 17 rule patterns and 340 registry patterns; 123 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/plonk/circuit/compress_selectors.rs: 351 lines scanned with 34 rule patterns and 547 registry patterns; 123 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/circuit/fixture.rs: 350 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/circuit/fixture.rs: 350 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/error.rs: 140 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/error.rs: 140 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/fingerprint/mod.rs: 72 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/fingerprint/mod.rs: 72 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/fingerprint/transcript.rs: 98 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/fingerprint/transcript.rs: 98 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/fingerprint/vesta_lean.rs: 1538 lines scanned with 17 rule patterns and 340 registry patterns; 65 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/plonk/fingerprint/vesta_lean.rs: 1538 lines scanned with 34 rule patterns and 547 registry patterns; 65 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/keygen.rs: 341 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/keygen.rs: 341 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/lookup.rs: 72 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/lookup.rs: 72 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/lookup/prover.rs: 649 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/lookup/prover.rs: 649 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/lookup/verifier.rs: 209 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/lookup/verifier.rs: 209 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/permutation.rs: 92 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/permutation.rs: 92 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/permutation/keygen.rs: 210 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/permutation/keygen.rs: 210 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/permutation/prover.rs: 432 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/permutation/prover.rs: 432 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/permutation/verifier.rs: 241 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/permutation/verifier.rs: 241 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/prover.rs: 813 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/prover.rs: 813 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/vanishing.rs: 11 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/vanishing.rs: 11 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/vanishing/prover.rs: 173 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/vanishing/prover.rs: 173 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/vanishing/verifier.rs: 140 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/vanishing/verifier.rs: 140 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/verifier.rs: 503 lines scanned with 17 rule patterns and 340 registry patterns; 126 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/plonk/verifier.rs: 503 lines scanned with 34 rule patterns and 547 registry patterns; 126 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/plonk/verifier/batch.rs: 125 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/plonk/verifier/batch.rs: 125 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/poly.rs: 365 lines scanned with 17 rule patterns and 340 registry patterns; 40 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/poly.rs: 365 lines scanned with 34 rule patterns and 547 registry patterns; 40 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/poly/commitment.rs: 404 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/poly/commitment.rs: 404 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/poly/commitment/msm.rs: 267 lines scanned with 17 rule patterns and 340 registry patterns; 50 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/poly/commitment/msm.rs: 267 lines scanned with 34 rule patterns and 547 registry patterns; 50 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/poly/commitment/prover.rs: 161 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/poly/commitment/prover.rs: 161 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/poly/commitment/verifier.rs: 169 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/poly/commitment/verifier.rs: 169 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/poly/domain.rs: 617 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/poly/domain.rs: 617 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/poly/evaluator.rs: 663 lines scanned with 17 rule patterns and 340 registry patterns; 47 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/poly/evaluator.rs: 663 lines scanned with 34 rule patterns and 547 registry patterns; 47 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/poly/multiopen.rs: 603 lines scanned with 17 rule patterns and 340 registry patterns; 119 lines in #[cfg(test)] modules ignored",
+      "detail": "halo2_proofs/src/poly/multiopen.rs: 603 lines scanned with 34 rule patterns and 547 registry patterns; 119 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/poly/multiopen/prover.rs: 161 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/poly/multiopen/prover.rs: 161 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/poly/multiopen/verifier.rs: 150 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/poly/multiopen/verifier.rs: 150 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "halo2_proofs/src/transcript.rs: 305 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "halo2_proofs/src/transcript.rs: 305 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "entropy",
-      "detail": "random-number generation: 93 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
+      "detail": "random-number generation: 92 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
       "status": "checked"
     },
     {
@@ -1152,8 +1144,13 @@
     },
     {
       "area": "osv_advisories",
-      "detail": "223 pinned packages queried at OSV.dev; 4 affected (2 of them only in development or build dependencies)",
+      "detail": "223 pinned packages queried at OSV.dev; 5 affected (3 of them only in development or build dependencies)",
       "status": "checked"
+    },
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
     }
   ],
   "coverage_grouped": [
@@ -1171,12 +1168,12 @@
     {
       "area": "source_code",
       "status": "checked",
-      "count": 93,
-      "rows": 93,
+      "count": 92,
+      "rows": 92,
       "examples": [
-        "halo2/src/lib.rs: 7 lines scanned with 17 rule patterns and 340 registry patterns",
-        "halo2_gadgets/src/ecc.rs: 1117 lines scanned with 17 rule patterns and 340 registry patterns; 474 lines in #[cfg(test)] modules ignored",
-        "halo2_gadgets/src/ecc/chip.rs: 719 lines scanned with 17 rule patterns and 340 registry patterns"
+        "halo2/src/lib.rs: 7 lines scanned with 34 rule patterns and 547 registry patterns",
+        "halo2_gadgets/src/ecc.rs: 1117 lines scanned with 34 rule patterns and 547 registry patterns; 474 lines in #[cfg(test)] modules ignored",
+        "halo2_gadgets/src/ecc/chip.rs: 719 lines scanned with 34 rule patterns and 547 registry patterns"
       ]
     },
     {
@@ -1185,7 +1182,7 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "random-number generation: 93 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
+        "random-number generation: 92 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
       ]
     },
     {
@@ -1203,18 +1200,43 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "223 pinned packages queried at OSV.dev; 4 affected (2 of them only in development or build dependencies)"
+        "223 pinned packages queried at OSV.dev; 5 affected (3 of them only in development or build dependencies)"
+      ]
+    },
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
       ]
     }
   ],
-  "not_checked": [],
-  "not_checked_grouped": [],
+  "not_checked": [
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
+    }
+  ],
+  "not_checked_grouped": [
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
+    }
+  ],
   "compact_at": 30,
   "authorization": null,
   "assets": {
     "registered": [],
     "examined_inputs": [
-      "223 pinned packages queried at OSV.dev; 4 affected (2 of them only in development or build dependencies)",
+      "223 pinned packages queried at OSV.dev; 5 affected (3 of them only in development or build dependencies)",
       "Cargo.lock",
       "Cargo.toml",
       "halo2/Cargo.toml",
@@ -1225,7 +1247,6 @@
       "halo2_gadgets/src/ecc/chip/add.rs",
       "halo2_gadgets/src/ecc/chip/add_incomplete.rs",
       "halo2_gadgets/src/ecc/chip/constants.rs",
-      "halo2_gadgets/src/ecc/chip/layout_dump.rs",
       "halo2_gadgets/src/ecc/chip/mul.rs",
       "halo2_gadgets/src/ecc/chip/mul/complete.rs",
       "halo2_gadgets/src/ecc/chip/mul/incomplete.rs",
@@ -1339,12 +1360,12 @@
     },
     "total": 6,
     "posture_index": 99,
-    "pq_vulnerable_share": 71.4,
-    "inventory_total": 63,
+    "pq_vulnerable_share": 71.0,
+    "inventory_total": 62,
     "inventory_by_quantum_status": {
       "grover_reduced": 4,
       "not_applicable": 14,
-      "vulnerable_shor": 45
+      "vulnerable_shor": 44
     },
     "inventory_by_origin": {
       "dependency": {
@@ -1352,20 +1373,20 @@
         "vulnerable_shor": 0
       },
       "own": {
-        "total": 49,
-        "vulnerable_shor": 45
+        "total": 48,
+        "vulnerable_shor": 44
       }
     }
   },
   "findings": [
     {
-      "id": "0eb713b1-b20f-4a36-a2e5-11b93c3da407",
-      "public_id": "QSI-2026-47850",
+      "id": "2177cab3-3938-4276-843a-9432e0f8600a",
+      "public_id": "QSI-2026-71883",
       "rule_id": "CODE-QV-ASYMMETRIC",
-      "title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (34 файл(ов))",
-      "description": "41 упоминаний Halo 2 (IPA) в 34 файл(ах), например halo2_gadgets/src/ecc.rs:5. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
+      "title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (33 файл(ов))",
+      "description": "38 упоминаний Halo 2 (IPA) в 33 файл(ах), например halo2_gadgets/src/ecc.rs:5. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
       "impact": "Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).",
-      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости.",
+      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на систему доказательств на хешах, когда её поддержит протокол; введите уровень абстракции для криптогибкости.",
       "retest": "Повторите инвентаризацию после рефакторинга.",
       "limitations": "Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.",
       "method": "Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.",
@@ -1379,8 +1400,8 @@
       "triage": null,
       "affected_asset": "source-code:Halo 2 (IPA):general",
       "data_source": "halo2_gadgets/src/ecc.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:30:56.265745+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:11:58.955705+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -1476,8 +1497,8 @@
           "content": "    4 | \n    5 | use halo2_proofs::{\n    6 |     arithmetic::CurveAffine,",
           "content_sha256": "9e744d2ffbb0484896345bbcd45ec0752fe8a6897889f019f125dfdd1c1bc8d4",
           "source_sha256": "59b832b8e6dd618a572fb726f6f45b3aea939baf7b5c9398ae9cd1d4a2c6f510",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.278489+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:58.975379+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc.rs#L5"
         },
         {
@@ -1487,8 +1508,8 @@
           "content": "   11 | use group::CurveAffine as _;\n   12 | use halo2_proofs::{\n   13 |     circuit::{AssignedCell, Chip, Layouter, Value},",
           "content_sha256": "ae82b6164e511c052b5f66681f77f732f4d79a6a62a7990fe1f8b2a57746dfc8",
           "source_sha256": "9d001517c6028308060d635f6c10772308c2af7c2c430f6666290f4d4fc20a09",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.278498+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:58.975389+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip.rs#L12"
         },
         {
@@ -1498,8 +1519,8 @@
           "content": "    3 | use group::ff::PrimeField;\n    4 | use halo2_proofs::{\n    5 |     circuit::Region,",
           "content_sha256": "ba8fe6bf018f9e7feb579efe8423698eba158ff884d9faf434822de4bc328c90",
           "source_sha256": "a81bad0a96c5991a25f4f3d5ea24a41823cd2e1fdbd423d4ec4db16e1f421c75",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.278503+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:58.975393+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/add.rs#L4"
         },
         {
@@ -1509,8 +1530,8 @@
           "content": "    3 | use super::NonIdentityEccPoint;\n    4 | use halo2_proofs::{\n    5 |     circuit::Region,",
           "content_sha256": "e0b2038aa27837669eb57d099d4381d764f3e354417ca59b395ca7b8020fefa1",
           "source_sha256": "1e0083b20f89a8469c42ad18d7d6915012c2132b3a86b1ab772f714b5ae98bad",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.278508+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:58.975396+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/add_incomplete.rs#L4"
         },
         {
@@ -1520,42 +1541,9 @@
           "content": "    4 | use group::ff::{Field, PrimeField};\n    5 | use halo2_proofs::arithmetic::lagrange_interpolate;\n    6 | use pasta_curves::{",
           "content_sha256": "be4c7428a26ba3d085a1f0820c0fd1ea0cdacd7c2ccb2e543d1e4b0a87fcdd88",
           "source_sha256": "4598ca03006b5c001af74425ca19f96e439a20ca7e9a573a1697656b96aa20a9",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.278512+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:58.975400+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/constants.rs#L5"
-        },
-        {
-          "kind": "file_excerpt",
-          "source": "halo2_gadgets/src/ecc/chip/layout_dump.rs",
-          "location": "line 5",
-          "content": "    4 | use crate::utilities::lookup_range_check::{LookupRangeCheck, PallasLookupRangeCheckConfig};\n    5 | use halo2_proofs::{\n    6 |     circuit::{Layouter, SimpleFloorPlanner, Value},",
-          "content_sha256": "26379000da5a020d9e36dd44dc3f25f2e77afe45c558c5ce0ce14e727690a68d",
-          "source_sha256": "0ddff158e1d972a0ab1c268b84d13b8658c886b170cac56ef867b68d0cee1682",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.278517+00:00",
-          "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/layout_dump.rs#L5"
-        },
-        {
-          "kind": "file_excerpt",
-          "source": "halo2_gadgets/src/ecc/chip/layout_dump.rs",
-          "location": "line 231",
-          "content": "  230 | \n  231 | const MUL_LAYOUT_HEADER: &str = \"-- Auto-generated by halo2 `dump_lean` (Halo2-Clean VK-matching, Phase 2 layout). Do not edit by hand.\n  232 | -- Phase 2 layout of the isolated mul chain (`configure_mul` / `MulDumpCircuit`,",
-          "content_sha256": "190334e42429d1f6b19211a6528e7cd0b73bafac8fa3ae184eab0f0d03c97009",
-          "source_sha256": "0ddff158e1d972a0ab1c268b84d13b8658c886b170cac56ef867b68d0cee1682",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.278521+00:00",
-          "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/layout_dump.rs#L231"
-        },
-        {
-          "kind": "file_excerpt",
-          "source": "halo2_gadgets/src/ecc/chip/layout_dump.rs",
-          "location": "line 268",
-          "content": "  267 | const MUL_SELMAP_HEADER: &str =\n  268 |     \"-- Auto-generated by halo2 `dump_lean` (Halo2-Clean VK-matching). Do not edit by hand.\n  269 | -- Selector-compression map (see `compress_selectors.rs`): per selector, the packed",
-          "content_sha256": "01cee9ca5f2a30bac8a9913250ac1f295b7ee0c13cba13f7af224ed6bef62fc6",
-          "source_sha256": "0ddff158e1d972a0ab1c268b84d13b8658c886b170cac56ef867b68d0cee1682",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.278526+00:00",
-          "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/layout_dump.rs#L268"
         },
         {
           "kind": "file_excerpt",
@@ -1564,8 +1552,8 @@
           "content": "   11 | use ff::{Field, PrimeField};\n   12 | use halo2_proofs::{\n   13 |     circuit::{AssignedCell, Layouter, Region, Value},",
           "content_sha256": "7acb57b0c0ef4067d0352685d00d393e28cf04d42062857429e73befaa763f51",
           "source_sha256": "5bd412ea5e8c90006ffd3e653d92918a4a33ce58c120e7b5acec3848864b66f0",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.278530+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:58.975403+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/mul.rs#L12"
         },
         {
@@ -1575,15 +1563,48 @@
           "content": "    4 | \n    5 | use halo2_proofs::{\n    6 |     circuit::{Region, Value},",
           "content_sha256": "a7d7ad8a617509d058101e1f6e166614219a8f55d79c054028c433fece5f4596",
           "source_sha256": "514390b1e77f4e81d2745418ba7209b80958ad3fe4dbc8dc0f894a8e7c8abcc3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.278535+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:58.975407+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/mul/complete.rs#L5"
+        },
+        {
+          "kind": "file_excerpt",
+          "source": "halo2_gadgets/src/ecc/chip/mul/incomplete.rs",
+          "location": "line 6",
+          "content": "    5 | use group::ff::PrimeField;\n    6 | use halo2_proofs::{\n    7 |     circuit::{Region, Value},",
+          "content_sha256": "3855d0d7a7cad47a191bf49a566d720974c215ef27b85b89178feebe30ed310e",
+          "source_sha256": "4bfadb52be382f57421201840cf295938055c482bf66e11536c0df167d0dd0f6",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:58.975410+00:00",
+          "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/mul/incomplete.rs#L6"
+        },
+        {
+          "kind": "file_excerpt",
+          "source": "halo2_gadgets/src/ecc/chip/mul/overflow.rs",
+          "location": "line 8",
+          "content": "    7 | use group::ff::PrimeField;\n    8 | use halo2_proofs::circuit::AssignedCell;\n    9 | use halo2_proofs::{",
+          "content_sha256": "f37bfab56d180f4d2246194d5b124e832c042a2524cbd69415ee05257bd679a4",
+          "source_sha256": "20acfebd3f3ed5dd71fa04c0115d3ccb77dcf919968c8809d03a6df979c0e77a",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:58.975413+00:00",
+          "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/mul/overflow.rs#L8"
+        },
+        {
+          "kind": "file_excerpt",
+          "source": "halo2_gadgets/src/ecc/chip/mul/overflow.rs",
+          "location": "line 9",
+          "content": "    8 | use halo2_proofs::circuit::AssignedCell;\n    9 | use halo2_proofs::{\n   10 |     circuit::Layouter,",
+          "content_sha256": "871316ebc62bd9bff300c33666e5b012a4c56e289703a2ff93549487d72cf726",
+          "source_sha256": "20acfebd3f3ed5dd71fa04c0115d3ccb77dcf919968c8809d03a6df979c0e77a",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:58.975416+00:00",
+          "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/mul/overflow.rs#L9"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования Halo 2 (IPA) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите Halo 2 (IPA) (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -1598,7 +1619,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию Halo 2 (IPA) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с Halo 2 (IPA) на систему доказательств на хешах, когда её поддержит протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -1608,19 +1629,19 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь Halo 2 (IPA) только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "3b275934-dca1-40d2-9e21-017c1a70848e",
-      "public_id": "QSI-2026-47851",
+      "id": "f12de36a-2788-4258-ac2d-77ecdcd56dab",
+      "public_id": "QSI-2026-71884",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый Sinsemilla: роль не определена (9 файл(ов))",
       "description": "173 упоминаний Sinsemilla в 9 файл(ах), например halo2_gadgets/src/ecc/chip/mul/overflow.rs:3. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
       "impact": "Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).",
-      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости.",
+      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на хеш без структуры алгебраической группы (Poseidon, SHA-2, SHA-3, BLAKE2/3); введите уровень абстракции для криптогибкости.",
       "retest": "Повторите инвентаризацию после рефакторинга.",
       "limitations": "Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.",
       "method": "Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.",
@@ -1634,8 +1655,8 @@
       "triage": null,
       "affected_asset": "source-code:Sinsemilla:general",
       "data_source": "halo2_gadgets/src/ecc/chip/mul/overflow.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:30:56.274862+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:11:58.968293+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -1731,8 +1752,8 @@
           "content": "    2 | use crate::{\n    3 |     sinsemilla::primitives as sinsemilla,\n    4 |     utilities::lookup_range_check::{PallasLookupRangeCheck, PallasLookupRangeCheckConfig},",
           "content_sha256": "61473701044b00a24e8b2948c40c32dbc3e16a230dab868526877e8a5a09db8b",
           "source_sha256": "20acfebd3f3ed5dd71fa04c0115d3ccb77dcf919968c8809d03a6df979c0e77a",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.293451+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.003860+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/mul/overflow.rs#L3"
         },
         {
@@ -1742,8 +1763,8 @@
           "content": "  195 |         // Number of k-bit words we can use in the lookup decomposition.\n  196 |         let num_words = 130 / sinsemilla::K;\n  197 |         assert!(num_words * sinsemilla::K == 130);",
           "content_sha256": "d2f4cb9aa13b9f5ccf2304d9a9ee85fd54de84c51ab8c4564a2a0908e5b25cba",
           "source_sha256": "20acfebd3f3ed5dd71fa04c0115d3ccb77dcf919968c8809d03a6df979c0e77a",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.293460+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.003869+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/mul/overflow.rs#L196"
         },
         {
@@ -1753,8 +1774,8 @@
           "content": "  196 |         let num_words = 130 / sinsemilla::K;\n  197 |         assert!(num_words * sinsemilla::K == 130);\n  198 | ",
           "content_sha256": "5bbefdc3ba4e31fe189d9510accebddf6ee3906a4ee0647237cd0fe017f4c732",
           "source_sha256": "20acfebd3f3ed5dd71fa04c0115d3ccb77dcf919968c8809d03a6df979c0e77a",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.293465+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.003872+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/mul/overflow.rs#L197"
         },
         {
@@ -1764,8 +1785,8 @@
           "content": "   25 | pub mod poseidon;\n   26 | pub mod sinsemilla;\n   27 | pub mod utilities;",
           "content_sha256": "7f45c76f548f226657d7df19a6981a3f52ab4069301de34bed3372100aa241ea",
           "source_sha256": "4434c72bd5a92f8cba995ec280ae3b20a25308accbf6058e411fa84988b49dac",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.293469+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.003876+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/lib.rs#L26"
         },
         {
@@ -1775,8 +1796,8 @@
           "content": "   19 | \n   20 | pub use ::sinsemilla as primitives;\n   21 | ",
           "content_sha256": "8e138d1047bdd1d0ed85ffbdc93ada1a7eb922d7d4f9b76ae4173aa08ffca322",
           "source_sha256": "99d33149e2725ac6d4458f8fb123537347bb0e1627fafd2d8a480e1b1a697f3e",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.293474+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.003879+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/sinsemilla.rs#L20"
         },
         {
@@ -1786,8 +1807,8 @@
           "content": "   25 | /// number of words that a single hash instance can process.\n   26 | pub trait SinsemillaInstructions<C: CurveAffine, const K: usize, const MAX_WORDS: usize> {\n   27 |     /// A variable in the circuit.",
           "content_sha256": "99a1d2d2b6a53adc468da6ef45edfd75eecc776d41d76bd2d2706e2d4bf414f9",
           "source_sha256": "99d33149e2725ac6d4458f8fb123537347bb0e1627fafd2d8a480e1b1a697f3e",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.293478+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.003882+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/sinsemilla.rs#L26"
         },
         {
@@ -1797,8 +1818,8 @@
           "content": "  120 | #[derive(Clone, Debug)]\n  121 | pub struct Message<C: CurveAffine, SinsemillaChip, const K: usize, const MAX_WORDS: usize>\n  122 | where",
           "content_sha256": "43755b6d17985b02c033966cd61a74f023cb2aa64a145e7ee02fd3e05ad14292",
           "source_sha256": "99d33149e2725ac6d4458f8fb123537347bb0e1627fafd2d8a480e1b1a697f3e",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.293483+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.003885+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/sinsemilla.rs#L121"
         },
         {
@@ -1808,8 +1829,8 @@
           "content": "    4 |     message::{Message, MessagePiece},\n    5 |     primitives as sinsemilla, CommitDomains, HashDomains, SinsemillaInstructions,\n    6 | };",
           "content_sha256": "b419059e91e6474372f4fc3227c6aff5fa80a6beab13b809d08628d36fa6314c",
           "source_sha256": "ffb7017d18da2ec4568114fab60eb82ac18544e5ebdc17cdbceaca3928a53b82",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.293487+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.003888+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/sinsemilla/chip.rs#L5"
         },
         {
@@ -1819,8 +1840,8 @@
           "content": "   38 | #[derive(Eq, PartialEq, Clone, Debug)]\n   39 | pub struct SinsemillaConfig<Hash, Commit, F, Lookup = PallasLookupRangeCheckConfig>\n   40 | where",
           "content_sha256": "76d32e781d39f14fedf833bd8677408480635d843cf59b53de8720cd674c0759",
           "source_sha256": "ffb7017d18da2ec4568114fab60eb82ac18544e5ebdc17cdbceaca3928a53b82",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.293492+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.003892+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/sinsemilla/chip.rs#L39"
         },
         {
@@ -1830,15 +1851,15 @@
           "content": "   75 | \n   76 | impl<Hash, Commit, F, Lookup> SinsemillaConfig<Hash, Commit, F, Lookup>\n   77 | where",
           "content_sha256": "b1107413b5bff30832ec37e0b00500bae36ef605c95fbbb9a3759062dd2fe6ab",
           "source_sha256": "ffb7017d18da2ec4568114fab60eb82ac18544e5ebdc17cdbceaca3928a53b82",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.293496+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.003895+00:00",
           "url": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/sinsemilla/chip.rs#L76"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования Sinsemilla в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите Sinsemilla (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -1853,7 +1874,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию Sinsemilla на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с Sinsemilla на хеш без структуры алгебраической группы (Poseidon, SHA-2, SHA-3, BLAKE2/3); срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -1863,17 +1884,17 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь Sinsemilla только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "c0a9012b-f758-4d55-b66e-11d3ce3d9178",
-      "public_id": "QSI-2026-47853",
+      "id": "a281a84f-e46f-4f33-8dc2-761f8cd10888",
+      "public_id": "QSI-2026-71886",
       "rule_id": "DEP-ADVISORY-UNRATED",
       "title": "rustix 1.1.4 затронут RUSTSEC-2026-0486 (без оценки серьёзности)",
-      "description": "OSV.dev сообщает RUSTSEC-2026-0486 для пакета crates.io rustix версии 1.1.4: xattr functions mark unwritten bytes as initialized when given a zero-length buffer. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Ни один исходный файл продукта не импортирует rustix: он приходит через другие зависимости, и как они его используют, не прослеживалось. Проверенный код не упоминает затронутые функции (rustix::fs::fgetxattr, rustix::fs::flistxattr, rustix::fs::getxattr, rustix::fs::lgetxattr, rustix::fs::listxattr, rustix::fs::llistxattr); rustix приходит через другие зависимости, которые могут их вызывать.",
+      "description": "OSV.dev сообщает RUSTSEC-2026-0486 для пакета crates.io rustix версии 1.1.4: xattr functions mark unwritten bytes as initialized when given a zero-length buffer. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Проверенный код не упоминает затронутые функции (rustix::fs::fgetxattr, rustix::fs::flistxattr, rustix::fs::getxattr, rustix::fs::lgetxattr, rustix::fs::listxattr, rustix::fs::llistxattr); rustix приходит через другие зависимости, которые могут их вызывать.",
       "impact": "Неизвестно без разбора: прочитайте бюллетень и проверьте, достижим ли затронутый код в вашей сборке.",
       "recommendation": "Разберите бюллетень; если он применим, обновите до исправленной версии (1.1.6).",
       "retest": "Повторите сканирование зависимостей после обновления.",
@@ -1890,8 +1911,8 @@
       "reachability": "not_referenced",
       "affected_asset": "dependency:crates.io/rustix@1.1.4",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:30:56.299575+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:11:59.013119+00:00",
       "risk_score": 20.3,
       "risk_breakdown": {
         "score": 20.3,
@@ -1946,8 +1967,8 @@
           "content": "{\"id\": \"RUSTSEC-2026-0486\", \"aliases\": [\"GHSA-jh2m-fhpj-3vr7\"], \"modified\": \"2026-11-11T08:45:02.466292839Z\", \"summary\": \"xattr functions mark unwritten bytes as initialized when given a zero-length buffer\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "3a9db0a5ea2efefb678d315af96712a5f277c0e348371bd9630df7afe1635fbe",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.306970+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.024853+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0486"
         }
       ],
@@ -1970,11 +1991,11 @@
       ]
     },
     {
-      "id": "bcfadcae-fed6-4f78-ab7a-021b63e3cdf0",
-      "public_id": "QSI-2026-47855",
+      "id": "d1f3f66c-e39b-4128-af48-32c506200f9c",
+      "public_id": "QSI-2026-71888",
       "rule_id": "DEP-ADVISORY-DEV",
-      "title": "3 бюллетеней в 2 пакет(ах) crates.io, нужных только для разработки или сборки",
-      "description": "OSV.dev сообщает 3 бюллетеней (2 с оценкой high или critical) для 2 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, gumdrop@0.8.1 [dev]: RUSTSEC-2026-0214; quick-xml@0.26.0 [dev]: RUSTSEC-2026-0194, RUSTSEC-2026-0195. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят.",
+      "title": "6 бюллетеней в 3 пакет(ах) crates.io, нужных только для разработки или сборки",
+      "description": "OSV.dev сообщает 6 бюллетеней (2 с оценкой high или critical) для 3 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, gumdrop@0.8.1 [dev]: RUSTSEC-2026-0214; quick-xml@0.26.0 [dev]: RUSTSEC-2026-0194, RUSTSEC-2026-0195; serde_json@1.0.151 [dev]: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят.",
       "impact": "Пользователей продукта они не затрагивают. Они могут влиять на машины разработчиков и CI (цепочка поставки): скомпрометированный или уязвимый инструмент способен изменить сборку.",
       "recommendation": "Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты.",
       "retest": "Повторите сканирование зависимостей после обновления.",
@@ -1990,8 +2011,8 @@
       "triage": null,
       "affected_asset": "dependencies:crates.io:non-runtime",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:30:56.312303+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:11:59.032277+00:00",
       "risk_score": 15.5,
       "risk_breakdown": {
         "score": 15.5,
@@ -2043,11 +2064,11 @@
           "kind": "tool_output",
           "source": "OSV.dev (crates.io)",
           "location": "Cargo.lock",
-          "content": "gumdrop@0.8.1 [dev]: RUSTSEC-2026-0214\nquick-xml@0.26.0 [dev]: RUSTSEC-2026-0194, RUSTSEC-2026-0195",
-          "content_sha256": "616397a43959bf6a4ed1107e089d8fabf0b48f7c38a24a6c6d33520152314344",
+          "content": "gumdrop@0.8.1 [dev]: RUSTSEC-2026-0214\nquick-xml@0.26.0 [dev]: RUSTSEC-2026-0194, RUSTSEC-2026-0195\nserde_json@1.0.151 [dev]: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659",
+          "content_sha256": "1f6deec39780d55b0067f0b266444180d4162301cdafff4627430cb4b53d3a2a",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.351179+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.086415+00:00",
           "url": "https://osv.dev/"
         }
       ],
@@ -2070,8 +2091,8 @@
       ]
     },
     {
-      "id": "af50c7cb-348c-40e0-b31c-acd48bca181d",
-      "public_id": "QSI-2026-47852",
+      "id": "2efc0655-63d0-4148-9613-a322f490aa35",
+      "public_id": "QSI-2026-71885",
       "rule_id": "DEP-NO-PQC-LIBRARY",
       "title": "Не обнаружено криптобиблиотек с поддержкой PQC",
       "description": "В 6 манифестах зависимостей QSI нашёл криптобиблиотеки (halo2_gadgets, halo2_poseidon, halo2_proofs, pasta_curves, sinsemilla), но ни одной из списка поддерживающих PQC.",
@@ -2090,8 +2111,8 @@
       "triage": null,
       "affected_asset": "dependencies",
       "data_source": "dependency manifests",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:30:56.291379+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:11:59.000159+00:00",
       "risk_score": 13.3,
       "risk_breakdown": {
         "score": 13.3,
@@ -2153,16 +2174,16 @@
           "content": "Crypto libraries: halo2_gadgets, halo2_poseidon, halo2_proofs, pasta_curves, sinsemilla",
           "content_sha256": "b02ff1018eb2187caba7a4af0b370e92bd445d5fb8c80c3537ac6d242b4f5033",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.302086+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.017070+00:00",
           "url": null
         }
       ],
       "remediation": []
     },
     {
-      "id": "05b3e09a-21be-4b89-a594-89299474eec5",
-      "public_id": "QSI-2026-47854",
+      "id": "73404e3c-1593-4d24-899a-39ec6a4e1613",
+      "public_id": "QSI-2026-71887",
       "rule_id": "DEP-ADVISORY-INFORMATIONAL",
       "title": "ttf-parser 0.20.0: информационный бюллетень RUSTSEC-2026-0192 (unmaintained)",
       "description": "OSV.dev отмечает RUSTSEC-2026-0192 для пакета crates.io ttf-parser версии 0.20.0 как информационный (unmaintained): `ttf-parser` is unmaintained. Уязвимости в нём нет; неподдерживаемый пакет не получит исправлений будущих уязвимостей.",
@@ -2182,8 +2203,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/ttf-parser@0.20.0",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:30:56.305144+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:11:59.021549+00:00",
       "risk_score": 11.8,
       "risk_breakdown": {
         "score": 11.8,
@@ -2238,8 +2259,8 @@
           "content": "{\"id\": \"RUSTSEC-2026-0192\", \"aliases\": [], \"modified\": \"2026-06-29T21:15:04.384453633Z\", \"summary\": \"`ttf-parser` is unmaintained\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "d3f7ce2105a490b5cc0802ff198a1ca809120d266ed32b6200a30a1ab6d06752",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:30:56.314821+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:11:59.036892+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0192"
         }
       ],
@@ -2283,20 +2304,20 @@
     },
     "assumptions": "Допущения планирования: x для обмена ключами, x для подписей, y — значения по умолчанию профиля риска «Криптобиржа, кастодиан или кошелёк», а не данные клиента; с фактическими сроками клиента вывод может измениться.",
     "pq_findings": [
-      "QSI-2026-47850",
-      "QSI-2026-47851"
+      "QSI-2026-71883",
+      "QSI-2026-71884"
     ],
     "roles": [
       {
         "role": "general",
         "label": "роль не определена",
-        "action": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости",
+        "action": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на систему доказательств на хешах, когда её поддержит протокол; введите уровень абстракции для криптогибкости",
         "criticality": 3,
         "severity": "medium",
         "algorithms": [
           {
             "algorithm": "Halo 2 (IPA)",
-            "files": 34
+            "files": 33
           },
           {
             "algorithm": "Sinsemilla",
@@ -2304,10 +2325,10 @@
           }
         ],
         "findings": [
-          "QSI-2026-47850",
-          "QSI-2026-47851"
+          "QSI-2026-71883",
+          "QSI-2026-71884"
         ],
-        "files": 43
+        "files": 42
       }
     ],
     "maturity": {
@@ -2348,7 +2369,7 @@
         "affected": [
           {
             "algorithm": "Halo 2 (IPA)",
-            "rows": 34
+            "rows": 33
           },
           {
             "algorithm": "PLONK (KZG)",
@@ -2420,6 +2441,186 @@
         ]
       }
     ],
+    "cnsa2": {
+      "verdict": "Пока не CNSA 2.0. Строки инвентаризации: вне набора — 13.",
+      "counts": {
+        "cnsa2": 0,
+        "conditional": 0,
+        "cnsa1": 0,
+        "outside": 13,
+        "parameter": 0
+      },
+      "groups": [
+        {
+          "key": "outside",
+          "label": "Не входит в CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "Sinsemilla",
+              "parameter": "",
+              "registry_id": "sinsemilla",
+              "rows": 9,
+              "expects": "SHA-384 или SHA-512",
+              "nsa": ""
+            },
+            {
+              "algorithm": "Poseidon",
+              "parameter": "",
+              "registry_id": "poseidon",
+              "rows": 4,
+              "expects": "SHA-384 или SHA-512",
+              "nsa": ""
+            }
+          ]
+        }
+      ],
+      "apart": "Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 35; строк библиотек — 14: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0.",
+      "not_assessed": 35,
+      "libraries": 14,
+      "unresolved": 0,
+      "advisory": {
+        "title": "Названо в рекомендации АНБ от 2 декабря 2026",
+        "rows": 0,
+        "lead": "В инвентаризации нет строк тех видов, что названы в рекомендации.",
+        "items": [],
+        "note": "Ни один алгоритм АНБ сломанным не называет. Специалисты читают перечень как предупреждение о 256-битных эллиптических кривых (P-256, Curve25519/Ed25519); временной мерой рекомендация оставляет RSA от 3072 бит и P-384 и разрешает гибриды по RFC 10024. Другие схемы на тех же кривых (Schnorr BIP-340, FROST, sr25519) не названы и здесь не считаются, хотя опираются на тот же дискретный логарифм.",
+        "sources": [
+          "NSA-CSA-PQC-2026",
+          "VALSORDA-NSA-2026"
+        ]
+      },
+      "note": "CNSA 2.0 обязателен для систем национальной безопасности США и, через NIAP, для продуктов, которые для них оцениваются; для остальных это самый строгий публичный профиль. Перечень закрыт: алгоритм, которого в наборе нет, в него не входит. Это взгляд на инвентаризацию, а не заключение о соответствии: отвечает ли конфигурация TLS или SSH профилям АНБ (только TLS 1.3, единственная группа ML-KEM-1024, ML-DSA-87, без early data; для SSH — mlkem1024-sha384 и ssh-mldsa-87) и прошли ли реализации валидацию, проверяется отдельно. FAQ АНБ добавляет: криптовалюты, как правило, не относятся к системам национальной безопасности — их сообщества сами оценивают риски и решают, следовать ли публичным рекомендациям АНБ.",
+      "timeline": [
+        {
+          "when": "2025",
+          "what": "Подпись ПО и прошивок; браузеры, серверы и облачные сервисы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "2026",
+          "what": "Сетевое оборудование (VPN, маршрутизаторы): поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "13 окт. 2026",
+          "what": "FAQ CNSA 2.0, версия 2.2: повторяет сроки CNSS Policy 15; хеш-подписи сужены до одноуровневых LMS и XMSS; SLH-DSA, HashML-DSA и SHA-3 общего назначения не допускаются; FN-DSA добавлять не будут.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2 дек. 2026",
+          "what": "Рекомендация «Immediate Actions to Push Toward Post-Quantum»: ускорить переход сейчас; отметить DSA, кривые кроме P-384/P-521, EdDSA, устаревшие группы DH и спаривания; гибрид по RFC 10024, где нужен; корни — RSA от 3072 бит или P-384; CNSA 1.0 как временная мера.",
+          "sources": [
+            "NSA-CSA-PQC-2026"
+          ]
+        },
+        {
+          "when": "1 янв. 2027",
+          "what": "Новые закупки для систем национальной безопасности — только с CNSA 2.0, если не оговорено иное; ни одного нового продукта с зашитым корнем доверия на квантово-уязвимом примитиве; NIAP принимает на оценку только продукты, соответствующие хотя бы CNSA 1.0.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ",
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2027",
+          "what": "Операционные системы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "конец 2027",
+          "what": "NIAP, по ожиданию АНБ, начнёт архивировать сертификаты частично квантово-стойких и квантово-уязвимых продуктов; продукты с архивными сертификатами для систем нацбезопасности больше не годятся.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "1 янв. 2028",
+          "what": "NIAP принимает на оценку только продукты, у которых CNSA 2.0 во всех криптографических функциях.",
+          "sources": [
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2030",
+          "what": "Подпись ПО и прошивок, сетевое оборудование: только CNSA 2.0; специализированное оборудование: поддерживать и предпочитать (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "31 дек. 2030",
+          "what": "Оборудование и сервисы систем нацбезопасности, не поддерживающие CNSA 2.0, выводятся из эксплуатации, если нет исключения; шифрование, по ожиданию АНБ, становится квантово-стойким по умолчанию. Указ 14412: постквантовое установление ключей в федеральных гражданских системах из перечня.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "31 дек. 2031",
+          "what": "CNSA 2.0 обязателен, если не оговорено иное: полная квантовая стойкость систем нацбезопасности. Указ 14412: полная квантовая стойкость, включая подписи, в федеральных гражданских системах из перечня.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2033",
+          "what": "Рекомендация 2022 г.: браузеры, серверы, облачные сервисы, ОС и специализированное оборудование — только CNSA 2.0; собственные приложения и унаследованное оборудование обновлены или заменены. CNSS Policy 15 теперь требует полного перехода к 31.12.2031.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2035",
+          "what": "Все системы национальной безопасности устойчивы к квантовым атакам (NSM-10); АНБ рассчитывает успеть заметно раньше.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        }
+      ],
+      "sources": [
+        "CNSA2",
+        "CNSA2-FAQ",
+        "CNSSP15",
+        "NSA-CNSA2-TLS",
+        "NSA-CNSA2-SSH",
+        "NSA-CNSA2-PKIX",
+        "NIAP-PL33",
+        "NSA-CSA-PQC-2026",
+        "NSA-PR-PQC-2026",
+        "VALSORDA-NSA-2026"
+      ]
+    },
+    "itsp40062": {
+      "title": "ITSP.40.062 Киберцентра Канады: настройки сетевых протоколов",
+      "verdict": "В исходных данных нет настроек TLS, SSH или IPsec, поэтому ITSP.40.062 не применялся.",
+      "counts": {
+        "recommended": 0,
+        "sufficient": 0,
+        "phase_out": 0,
+        "not_listed": 0,
+        "do_not_use": 0,
+        "deferred": 0
+      },
+      "total": 0,
+      "protocols": [],
+      "note": "ITSP.40.062 — руководство Киберцентра Канады по настройке TLS, IPsec и SSH для информации UNCLASSIFIED, PROTECTED A и PROTECTED B; его перечни называют настройки, соответствующие ITSP.40.111. Раздел 9 откладывает постквантовые настройки до готовности стандартов протоколов, поэтому постквантовые и гибридные настройки помечены «документ откладывает», а не «нет в перечне». Для TLS 1.3 такой стандарт уже есть: RFC 10024 (август 2026) описывает X25519MLKEM768, SecP256r1MLKEM768 и SecP384r1MLKEM1024. Строки шифров из ключевых слов OpenSSL (HIGH, ECDHE+AESGCM) раскрываются по-разному в разных версиях OpenSSL и не оцениваются; их перечисляют заметки о покрытии.",
+      "sources": [
+        "CCCS-ITSP-40-062",
+        "RFC10024"
+      ]
+    },
     "crqc_basis": {
       "likelihood": [
         {
@@ -2470,7 +2671,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование больше не сообщает RUSTSEC-2026-0486 или результат разбора записан.",
         "status": "todo",
-        "finding": "QSI-2026-47853",
+        "finding": "QSI-2026-71886",
         "finding_title": "rustix 1.1.4 затронут RUSTSEC-2026-0486 (без оценки серьёзности)",
         "severity": "low"
       }
@@ -2478,7 +2679,7 @@
     "90": [
       {
         "kind": "mitigation",
-        "action": "Внесите использования Halo 2 (IPA) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите Halo 2 (IPA) (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -2490,13 +2691,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-47850",
-        "finding_title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (34 файл(ов))",
+        "finding": "QSI-2026-71883",
+        "finding_title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (33 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Внесите использования Sinsemilla в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите Sinsemilla (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -2508,13 +2709,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-47851",
+        "finding": "QSI-2026-71884",
         "finding_title": "Квантово-уязвимый Sinsemilla: роль не определена (9 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию Halo 2 (IPA) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с Halo 2 (IPA) на систему доказательств на хешах, когда её поддержит протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -2524,15 +2725,15 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь Halo 2 (IPA) только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-47850",
-        "finding_title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (34 файл(ов))",
+        "finding": "QSI-2026-71883",
+        "finding_title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (33 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию Sinsemilla на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с Sinsemilla на хеш без структуры алгебраической группы (Poseidon, SHA-2, SHA-3, BLAKE2/3); срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -2542,9 +2743,9 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь Sinsemilla только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-47851",
+        "finding": "QSI-2026-71884",
         "finding_title": "Квантово-уязвимый Sinsemilla: роль не определена (9 файл(ов))",
         "severity": "medium"
       },
@@ -2562,8 +2763,8 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы.",
         "status": "todo",
-        "finding": "QSI-2026-47855",
-        "finding_title": "3 бюллетеней в 2 пакет(ах) crates.io, нужных только для разработки или сборки",
+        "finding": "QSI-2026-71888",
+        "finding_title": "6 бюллетеней в 3 пакет(ах) crates.io, нужных только для разработки или сборки",
         "severity": "info"
       },
       {
@@ -2580,7 +2781,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "ttf-parser заменён или решение зафиксировано.",
         "status": "todo",
-        "finding": "QSI-2026-47854",
+        "finding": "QSI-2026-71887",
         "finding_title": "ttf-parser 0.20.0: информационный бюллетень RUSTSEC-2026-0192 (unmaintained)",
         "severity": "info"
       }
@@ -2589,34 +2790,46 @@
   "tools": [
     {
       "name": "blockchain",
-      "version": "1.0.0"
+      "version": "1.0.1"
+    },
+    {
+      "name": "bn254",
+      "version": "1.0.2"
     },
     {
       "name": "certificates",
-      "version": "1.2.0"
-    },
-    {
-      "name": "chain_map",
-      "version": "1.0.0"
-    },
-    {
-      "name": "configs",
-      "version": "1.1.0"
-    },
-    {
-      "name": "crediting",
       "version": "1.4.0"
     },
     {
+      "name": "chain_map",
+      "version": "1.2.5"
+    },
+    {
+      "name": "configs",
+      "version": "1.3.0"
+    },
+    {
+      "name": "crediting",
+      "version": "1.5.2"
+    },
+    {
       "name": "dependencies",
-      "version": "1.6.0"
+      "version": "1.7.0"
+    },
+    {
+      "name": "ebics",
+      "version": "1.1.0"
     },
     {
       "name": "hndl",
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "inventory_document",
+      "version": "1.2.1"
+    },
+    {
+      "name": "jvm_crypto",
       "version": "1.1.0"
     },
     {
@@ -2628,36 +2841,60 @@
       "version": "1.0.0"
     },
     {
-      "name": "solidity",
-      "version": "1.8.1"
-    },
-    {
-      "name": "source_code",
-      "version": "1.11.0"
-    },
-    {
-      "name": "tls_code",
+      "name": "pq_diversity",
       "version": "1.1.0"
     },
     {
-      "name": "tls_live",
+      "name": "reserve_keys",
       "version": "1.0.0"
+    },
+    {
+      "name": "size_limits",
+      "version": "1.1.0"
+    },
+    {
+      "name": "solidity",
+      "version": "1.12.3"
+    },
+    {
+      "name": "source_code",
+      "version": "1.27.0"
+    },
+    {
+      "name": "tls_code",
+      "version": "1.2.0"
+    },
+    {
+      "name": "tls_live",
+      "version": "1.1.0"
+    },
+    {
+      "name": "token_control",
+      "version": "1.1.0"
     },
     {
       "name": "ton_contracts",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "name": "validator_keys",
-      "version": "1.2.0"
+      "version": "1.5.0"
     },
     {
       "name": "wallet_login",
       "version": "1.0.0"
     },
     {
+      "name": "withdrawal_contracts",
+      "version": "1.0.0"
+    },
+    {
+      "name": "zk_params",
+      "version": "1.0.0"
+    },
+    {
       "name": "qsi-engine",
-      "version": "1.20.0"
+      "version": "1.57.0"
     },
     {
       "name": "OSV.dev API",
@@ -2665,6 +2902,20 @@
     }
   ],
   "references": [
+    {
+      "key": "NSA-CNSA2-SSH",
+      "title": "A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication."
+    },
+    {
+      "key": "NSA-CNSA2-TLS",
+      "title": "A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+      "status": "Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant."
+    },
     {
       "key": "CNS2017",
       "title": "A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847)",
@@ -2694,6 +2945,13 @@
       "status": "peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space"
     },
     {
+      "key": "CNSSP15",
+      "title": "CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025)",
+      "publisher": "Committee on National Security Systems",
+      "url": "https://www.cnss.gov/CNSS/issuances/Policies.cfm",
+      "status": "national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI."
+    },
+    {
       "key": "CVSS31",
       "title": "Common Vulnerability Scoring System v3.1: Specification Document",
       "publisher": "FIRST",
@@ -2713,6 +2971,13 @@
       "publisher": "arXiv",
       "url": "https://arxiv.org/abs/2306.08585",
       "status": "preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions"
+    },
+    {
+      "key": "VALSORDA-NSA-2026",
+      "title": "F. Valsorda — What to Make of the NSA Advisory",
+      "publisher": "words.filippo.io",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "status": "expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms"
     },
     {
       "key": "FIPS203",
@@ -2778,6 +3043,13 @@
       "status": "preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes"
     },
     {
+      "key": "NSA-CNSA2-PKIX",
+      "title": "M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted."
+    },
+    {
       "key": "MOSCA2018",
       "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
       "publisher": "IEEE",
@@ -2792,6 +3064,13 @@
       "status": "peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates"
     },
     {
+      "key": "NIAP-PL33",
+      "title": "NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations",
+      "publisher": "National Information Assurance Partnership (NIAP)",
+      "url": "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf",
+      "status": "as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01)"
+    },
+    {
       "key": "NISTIR8547",
       "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
       "publisher": "NIST",
@@ -2804,6 +3083,34 @@
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)",
       "status": "security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96"
+    },
+    {
+      "key": "CNSA2",
+      "title": "NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+      "status": "cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.'"
+    },
+    {
+      "key": "NSA-CSA-PQC-2026",
+      "title": "NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "status": "cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused)."
+    },
+    {
+      "key": "NSA-PR-PQC-2026",
+      "title": "NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "NSA",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "status": "press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement"
+    },
+    {
+      "key": "CNSA2-FAQ",
+      "title": "NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+      "status": "October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'."
     },
     {
       "key": "RUSTSEC-2026-0192",
@@ -2933,7 +3240,7 @@
       "family": "library",
       "parameter": "0.2",
       "usage": "crates.io dependency",
-      "library": "halo2_poseidon (halo2 (Zcash))",
+      "library": "sinsemilla (sinsemilla)",
       "location": "Cargo.toml",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
@@ -2946,7 +3253,7 @@
       "family": "library",
       "parameter": "0.2",
       "usage": "crates.io dependency",
-      "library": "sinsemilla (sinsemilla)",
+      "library": "halo2_poseidon (halo2 (Zcash))",
       "location": "Cargo.toml",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
@@ -3011,6 +3318,19 @@
       "family": "library",
       "parameter": "workspace",
       "usage": "crates.io dependency",
+      "library": "halo2_poseidon (halo2 (Zcash))",
+      "location": "halo2_gadgets/Cargo.toml",
+      "quantum_status": "not_applicable",
+      "classical_status": "ok",
+      "confidence": "high",
+      "occurrences": 1,
+      "origin": "dependency"
+    },
+    {
+      "algorithm": "Crypto library",
+      "family": "library",
+      "parameter": "workspace",
+      "usage": "crates.io dependency",
       "library": "halo2_proofs (halo2 (Zcash))",
       "location": "halo2_gadgets/Cargo.toml",
       "quantum_status": "not_applicable",
@@ -3025,19 +3345,6 @@
       "parameter": "workspace",
       "usage": "crates.io dependency",
       "library": "pasta_curves (pasta_curves (Pallas/Vesta))",
-      "location": "halo2_gadgets/Cargo.toml",
-      "quantum_status": "not_applicable",
-      "classical_status": "ok",
-      "confidence": "high",
-      "occurrences": 1,
-      "origin": "dependency"
-    },
-    {
-      "algorithm": "Crypto library",
-      "family": "library",
-      "parameter": "workspace",
-      "usage": "crates.io dependency",
-      "library": "halo2_poseidon (halo2 (Zcash))",
       "location": "halo2_gadgets/Cargo.toml",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
@@ -3147,19 +3454,6 @@
       "classical_status": "ok",
       "confidence": "medium",
       "occurrences": 1,
-      "origin": "own"
-    },
-    {
-      "algorithm": "Halo 2 (IPA)",
-      "family": "zk_proof",
-      "parameter": "",
-      "usage": "source code (3 reference(s))",
-      "library": "",
-      "location": "halo2_gadgets/src/ecc/chip/layout_dump.rs:5",
-      "quantum_status": "vulnerable_shor",
-      "classical_status": "ok",
-      "confidence": "medium",
-      "occurrences": 3,
       "origin": "own"
     },
     {
@@ -3712,7 +4006,7 @@
     {
       "algorithm": "Crypto library",
       "parameter": "0.2",
-      "library": "halo2_poseidon (halo2 (Zcash))",
+      "library": "sinsemilla (sinsemilla)",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
       "count": 1,
@@ -3724,7 +4018,7 @@
     {
       "algorithm": "Crypto library",
       "parameter": "0.2",
-      "library": "sinsemilla (sinsemilla)",
+      "library": "halo2_poseidon (halo2 (Zcash))",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
       "count": 1,
@@ -3785,6 +4079,18 @@
     {
       "algorithm": "Crypto library",
       "parameter": "workspace",
+      "library": "halo2_poseidon (halo2 (Zcash))",
+      "quantum_status": "not_applicable",
+      "classical_status": "ok",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "halo2_gadgets/Cargo.toml"
+      ]
+    },
+    {
+      "algorithm": "Crypto library",
+      "parameter": "workspace",
       "library": "pasta_curves (pasta_curves (Pallas/Vesta))",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
@@ -3794,18 +4100,6 @@
         "halo2_gadgets/Cargo.toml",
         "halo2_poseidon/Cargo.toml",
         "halo2_proofs/Cargo.toml"
-      ]
-    },
-    {
-      "algorithm": "Crypto library",
-      "parameter": "workspace",
-      "library": "halo2_poseidon (halo2 (Zcash))",
-      "quantum_status": "not_applicable",
-      "classical_status": "ok",
-      "count": 1,
-      "rows": 1,
-      "examples": [
-        "halo2_gadgets/Cargo.toml"
       ]
     },
     {
@@ -3826,8 +4120,8 @@
       "library": "",
       "quantum_status": "vulnerable_shor",
       "classical_status": "ok",
-      "count": 34,
-      "rows": 34,
+      "count": 33,
+      "rows": 33,
       "examples": [
         "halo2_gadgets/src/ecc.rs:5",
         "halo2_gadgets/src/ecc/chip.rs:12",

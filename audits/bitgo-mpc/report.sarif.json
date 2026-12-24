@@ -8,13 +8,38 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
+            {
+              "id": "DEP-KNOWN-ADVISORY",
+              "name": "DepKnownAdvisory",
+              "shortDescription": {
+                "text": "axios 1.20.0 затронут GHSA-6746-99mh-37fc (CVE-2026-139876)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "dependencies",
+                  "known_vulnerable_component"
+                ],
+                "security-severity": "7.5"
+              },
+              "fullDescription": {
+                "text": "OSV.dev сообщает GHSA-6746-99mh-37fc (CVE-2026-139876) для пакета npm axios версии 1.20.0: axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (1.21.0). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
+              },
+              "help": {
+                "text": "OSV.dev сообщает GHSA-6746-99mh-37fc (CVE-2026-139876) для пакета npm axios версии 1.20.0: axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (1.21.0). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-6746-99mh-37fc"
+            },
             {
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
               "shortDescription": {
-                "text": "Квантово-уязвимый RSA: обёртка ключей и шифрование хранимых данных (1 файл(ов))"
+                "text": "Квантово-уязвимый RSA: обёртка ключей и шифрование данных (3 файл(ов))"
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -28,10 +53,35 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "2 упоминаний RSA в 1 файл(ах), например modules/sdk-core/src/bitgo/trading/network/encrypt-rsa-browser.ts:33. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование хранимых данных. Ключи или данные, зашифрованные на эти открытые ключи, хранятся: кто скопирует их сейчас, расшифрует, когда появится CRQC («собери сейчас — расшифруй потом»). Оборачивайте ключи ML-KEM или гибридным KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи; для данных, которые уже могли скопировать, нужна отдельная оценка. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
+                "text": "6 упоминаний RSA в 3 файл(ах), например modules/sdk-core/src/bitgo/trading/network/decrypt-rsa.ts:11. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование данных. Кто скопирует сейчас ключи или данные, зашифрованные на эти открытые ключи, — из хранилища или по пути, — расшифрует их, когда появится CRQC («собери сейчас — расшифруй потом»). Шифруйте на ML-KEM или гибридный KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи, если они есть; для данных, которые уже могли скопировать, нужна отдельная оценка. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
               },
               "help": {
-                "text": "2 упоминаний RSA в 1 файл(ах), например modules/sdk-core/src/bitgo/trading/network/encrypt-rsa-browser.ts:33. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование хранимых данных. Ключи или данные, зашифрованные на эти открытые ключи, хранятся: кто скопирует их сейчас, расшифрует, когда появится CRQC («собери сейчас — расшифруй потом»). Оборачивайте ключи ML-KEM или гибридным KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи; для данных, которые уже могли скопировать, нужна отдельная оценка. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
+                "text": "6 упоминаний RSA в 3 файл(ах), например modules/sdk-core/src/bitgo/trading/network/decrypt-rsa.ts:11. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование данных. Кто скопирует сейчас ключи или данные, зашифрованные на эти открытые ключи, — из хранилища или по пути, — расшифрует их, когда появится CRQC («собери сейчас — расшифруй потом»). Шифруйте на ML-KEM или гибридный KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи, если они есть; для данных, которые уже могли скопировать, нужна отдельная оценка. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
+              },
+              "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
+              "id": "PQ-HNDL-ENVELOPE",
+              "name": "PqHndlEnvelope",
+              "shortDescription": {
+                "text": "Конверт OpenPGP на классический открытый ключ (pgp.encrypt) в modules/sdk-core/src/bitgo/tss/ecdsa/ecdsa.ts"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "post_quantum",
+                  "pq_long_term_risk"
+                ],
+                "security-severity": "5.0"
+              },
+              "fullDescription": {
+                "text": "pgp.encrypt в строка 397 создаёт конверт OpenPGP: ключ, которым зашифровано содержимое, передаётся каждому получателю через RSA (key transport) или согласование ключей (EC)DH — оба ломаются алгоритмом Шора. Добавьте конвертам постквантового получателя: в CMS — KEMRecipientInfo (RFC 9629) с ML-KEM (RFC 9936), рядом с классическим получателем на время перехода читателей; в OpenPGP — составные ключи ML-KEM + ECC по RFC 9980. Перешифруйте хранимые конверты, содержимое которых должно оставаться тайным дольше квантового горизонта, и зафиксируйте, какие из них созданы до изменения. Вызов показывает формат конверта, но не его содержимое и не срок хранения. Типы ключей получателей не проверяются: конверт на сертификаты ML-KEM (RFC 9629, RFC 9936) не под угрозой. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
+              },
+              "help": {
+                "text": "pgp.encrypt в строка 397 создаёт конверт OpenPGP: ключ, которым зашифровано содержимое, передаётся каждому получателю через RSA (key transport) или согласование ключей (EC)DH — оба ломаются алгоритмом Шора. Добавьте конвертам постквантового получателя: в CMS — KEMRecipientInfo (RFC 9629) с ML-KEM (RFC 9936), рядом с классическим получателем на время перехода читателей; в OpenPGP — составные ключи ML-KEM + ECC по RFC 9980. Перешифруйте хранимые конверты, содержимое которых должно оставаться тайным дольше квантового горизонта, и зафиксируйте, какие из них созданы до изменения. Вызов показывает формат конверта, но не его содержимое и не срок хранения. Типы ключей получателей не проверяются: конверт на сертификаты ML-KEM (RFC 9629, RFC 9936) не под угрозой. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -65,17 +115,53 @@
       },
       "results": [
         {
-          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "axios 1.20.0 затронут GHSA-6746-99mh-37fc (CVE-2026-139876) (dependency: npm/axios@1.20.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "ab5c02f7d36cef22f5f3ba93d33a9433"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71840",
+            "severity": "high",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "Квантово-уязвимый RSA: обёртка ключей и шифрование хранимых данных (1 файл(ов))"
+            "text": "axios 1.20.0 затронут GHSA-26pv-57r2-4g6r (CVE-2026-144616) (dependency: npm/axios@1.20.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "20314ff7648215c3c8f33e81b387a159"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71839",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "5.9"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Квантово-уязвимый RSA: обёртка ключей и шифрование данных (3 файл(ов))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "63ed1a0fe276081a1c0530a2e556915d"
           },
           "properties": {
-            "qsiId": "QSI-2026-47694",
+            "qsiId": "QSI-2026-71830",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -84,7 +170,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый Ed25519: подпись транзакций и сообщений (2 файл(ов))"
@@ -93,7 +179,7 @@
             "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
           },
           "properties": {
-            "qsiId": "QSI-2026-47688",
+            "qsiId": "QSI-2026-71823",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -102,7 +188,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: подпись транзакций и сообщений (10 файл(ов))"
@@ -111,7 +197,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-47689",
+            "qsiId": "QSI-2026-71824",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -120,7 +206,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: пороговая подпись и протоколы MPC (10 файл(ов))"
@@ -129,7 +215,7 @@
             "qsiFindingKey/v1": "5cbcb5815d8848ab9b8496655468e460"
           },
           "properties": {
-            "qsiId": "QSI-2026-47690",
+            "qsiId": "QSI-2026-71825",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -138,7 +224,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый Paillier: пороговая подпись и протоколы MPC (14 файл(ов))"
@@ -147,7 +233,7 @@
             "qsiFindingKey/v1": "caadb0817a8af347815ab91cd52576b5"
           },
           "properties": {
-            "qsiId": "QSI-2026-47691",
+            "qsiId": "QSI-2026-71826",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -156,7 +242,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый Threshold ECDSA: пороговая подпись и протоколы MPC (16 файл(ов))"
@@ -165,7 +251,7 @@
             "qsiFindingKey/v1": "56ce4b42a955143d4d6555212784bad6"
           },
           "properties": {
-            "qsiId": "QSI-2026-47692",
+            "qsiId": "QSI-2026-71827",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -174,7 +260,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый Ed25519: пороговая подпись и протоколы MPC (3 файл(ов))"
@@ -183,7 +269,7 @@
             "qsiFindingKey/v1": "bec890f753512e16cda5732a4d1d9cd0"
           },
           "properties": {
-            "qsiId": "QSI-2026-47696",
+            "qsiId": "QSI-2026-71832",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -192,7 +278,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый X25519: пороговая подпись и протоколы MPC (2 файл(ов))"
@@ -201,7 +287,7 @@
             "qsiFindingKey/v1": "33f3fc35d2316c9f4d6a9d5b158eeb71"
           },
           "properties": {
-            "qsiId": "QSI-2026-47697",
+            "qsiId": "QSI-2026-71833",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -210,7 +296,25 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Квантово-уязвимый Ed25519: роль не определена (1 файл(ов))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71828",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: роль не определена (2 файл(ов))"
@@ -219,7 +323,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-47693",
+            "qsiId": "QSI-2026-71829",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -228,7 +332,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый RedDSA: пороговая подпись и протоколы MPC (2 файл(ов))"
@@ -237,7 +341,79 @@
             "qsiFindingKey/v1": "fa930b556df3f2ce8b025160c01a61ae"
           },
           "properties": {
-            "qsiId": "QSI-2026-47695",
+            "qsiId": "QSI-2026-71831",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "PQ-HNDL-ENVELOPE",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Конверт OpenPGP на классический открытый ключ (pgp.encrypt) в modules/sdk-core/src/bitgo/tss/ecdsa/ecdsa.ts"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "0d4023118b6a7a0788e2eaac61f10454"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71834",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "PQ-HNDL-ENVELOPE",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Конверт OpenPGP на классический открытый ключ (encrypt) в modules/sdk-core/src/bitgo/utils/opengpgUtils.ts"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "24e1076d69d4282548af3b14c2d72c23"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71835",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "PQ-HNDL-ENVELOPE",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Конверт OpenPGP на классический открытый ключ (openpgp.encrypt) в modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsa.ts"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "9ba3ba2958e5623adfabce3c52450a3d"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71836",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "PQ-HNDL-ENVELOPE",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Конверт OpenPGP на классический открытый ключ (pgp.encrypt) в modules/sdk-lib-mpc/src/tss/ecdsa-dkls/commsLayer.ts"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "48be7ba5e8ff7f4a04d50b2b96ee2705"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71837",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -246,7 +422,7 @@
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 1,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "Не обнаружено криптобиблиотек с поддержкой PQC"
@@ -255,7 +431,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-47698",
+            "qsiId": "QSI-2026-71838",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -264,13 +440,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/bitgo-mpc @ 3c892fd6a388/0305b4cf-6f71-4cd4-95b9-77ef4d59704a"
+        "id": "qsi/bitgo-mpc @ 3c892fd6a388/4a5717f7-1d4b-49e0-b548-73630c3143d1"
       },
       "properties": {
-        "qsiContentSha256": "4963de90a96a6571e7f4eacfa59f2dd2ba5f5f4ac2664dff933ebaaf0db70544",
+        "qsiContentSha256": "c2fee1139bafdd41091b4059cf16e00df9c7fa077006bad3d75e74246e230015",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T10:19:34.126587+00:00",
+        "qsiGeneratedAt": "2026-12-24T20:09:38.638488+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

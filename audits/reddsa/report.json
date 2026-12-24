@@ -1,8 +1,8 @@
 {
-  "content_sha256": "afa00dcc30d88e837f5d2bbcb1d3dbcd3dabba5b74f41535294e12d5e30dd581",
+  "content_sha256": "f550c49315ce6c83fcb6269bb0ac7651c9cd27afc5c2b31c87e45de524cc8a92",
   "schema": "qsi.report/1",
   "language": "ru",
-  "generated_at": "2026-11-24T11:05:29.936094+00:00",
+  "generated_at": "2026-12-24T19:20:39.175283+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -11,23 +11,26 @@
     "id": "37a9994d-685d-4a6d-a21f-2f910638da5c",
     "name": "reddsa @ 04e973bcf8d4",
     "client_name": "Zcash Foundation",
-    "description": "Static review of the source tree reddsa at 04e973bcf8d46819db055ebd0d44304c24a156a4. 15 files analysed; of 42 files, 9 are test, fuzzing, benchmark or example code and were left out, 18 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .github/dependabot.yml, .github/release-drafter.yml, .github/workflows/coverage.yaml, .github/workflows/main.yml, .github/workflows/release-drafter.yml. 45 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.",
+    "description": "Static review of the source tree reddsa at 04e973bcf8d46819db055ebd0d44304c24a156a4. 15 files analysed; of 42 files, 9 are test, fuzzing, benchmark or example code and were left out, 18 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .gitignore, .github/dependabot.yml, cloudbuild.yaml, .github/release-drafter.yml, Dockerfile. 45 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.",
     "is_demo": false
   },
   "audit": {
-    "id": "ffb93feb-1cc3-442d-b4e0-f4e356b4b02f",
+    "id": "4b9d46b7-91df-4493-89dd-1eed64caec65",
     "mode": "document",
     "title": "Document audit: reddsa",
     "status": "completed",
-    "engine_version": "1.20.0",
-    "started_at": "2026-11-24T11:05:27.653826+00:00",
-    "finished_at": "2026-11-24T11:05:29.862979+00:00",
+    "engine_version": "1.57.0",
+    "started_at": "2026-12-24T19:20:34.820544+00:00",
+    "finished_at": "2026-12-24T19:20:39.045423+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Криптобиржа, кастодиан или кошелёк",
     "parameters": {
       "ref": "04e973bcf8d46819db055ebd0d44304c24a156a4",
       "language": "ru",
       "repo_url": "https://github.com/ZcashFoundation/reddsa",
+      "withheld": [
+        "bn254"
+      ],
       "osv_lookup": true,
       "public_review": true,
       "mosca_defaults": [
@@ -147,72 +150,72 @@
     },
     {
       "area": "source_code",
-      "detail": "src/batch.rs: 278 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/batch.rs: 278 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants.rs: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/constants.rs: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/error.rs: 35 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/error.rs: 35 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/hash.rs: 61 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/hash.rs: 61 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/internal.rs: 14 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/internal.rs: 14 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/lib.rs: 154 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/lib.rs: 154 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/messages.rs: 277 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/messages.rs: 277 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/orchard.rs: 157 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/orchard.rs: 157 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/sapling.rs: 27 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/sapling.rs: 27 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scalar_mul.rs: 246 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scalar_mul.rs: 246 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/signature.rs: 55 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/signature.rs: 55 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/signing_key.rs: 227 lines scanned with 17 rule patterns and 340 registry patterns; 29 lines in #[cfg(test)] modules ignored",
+      "detail": "src/signing_key.rs: 227 lines scanned with 34 rule patterns and 547 registry patterns; 29 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/verification_key.rs: 207 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/verification_key.rs: 207 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "entropy",
-      "detail": "random-number generation: 13 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
+      "detail": "random-number generation: 13 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
       "status": "checked"
     },
     {
@@ -222,8 +225,13 @@
     },
     {
       "area": "osv_advisories",
-      "detail": "130 pinned packages queried at OSV.dev; 2 affected (2 of them only in development or build dependencies)",
+      "detail": "130 pinned packages queried at OSV.dev; 3 affected (3 of them only in development or build dependencies)",
       "status": "checked"
+    },
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
     }
   ],
   "coverage_grouped": [
@@ -243,9 +251,9 @@
       "count": 13,
       "rows": 13,
       "examples": [
-        "src/batch.rs: 278 lines scanned with 17 rule patterns and 340 registry patterns",
-        "src/constants.rs: 24 lines scanned with 17 rule patterns and 340 registry patterns",
-        "src/error.rs: 35 lines scanned with 17 rule patterns and 340 registry patterns"
+        "src/batch.rs: 278 lines scanned with 34 rule patterns and 547 registry patterns",
+        "src/constants.rs: 24 lines scanned with 34 rule patterns and 547 registry patterns",
+        "src/error.rs: 35 lines scanned with 34 rule patterns and 547 registry patterns"
       ]
     },
     {
@@ -254,7 +262,7 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "random-number generation: 13 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
+        "random-number generation: 13 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
       ]
     },
     {
@@ -272,18 +280,43 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "130 pinned packages queried at OSV.dev; 2 affected (2 of them only in development or build dependencies)"
+        "130 pinned packages queried at OSV.dev; 3 affected (3 of them only in development or build dependencies)"
+      ]
+    },
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
       ]
     }
   ],
-  "not_checked": [],
-  "not_checked_grouped": [],
+  "not_checked": [
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
+    }
+  ],
+  "not_checked_grouped": [
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
+    }
+  ],
   "compact_at": 30,
   "authorization": null,
   "assets": {
     "registered": [],
     "examined_inputs": [
-      "130 pinned packages queried at OSV.dev; 2 affected (2 of them only in development or build dependencies)",
+      "130 pinned packages queried at OSV.dev; 3 affected (3 of them only in development or build dependencies)",
       "Cargo.lock",
       "Cargo.toml",
       "key settings with a fallback in the code",
@@ -343,8 +376,8 @@
   },
   "findings": [
     {
-      "id": "be1e9805-2d9f-4af5-9d14-73c5c6e811cf",
-      "public_id": "QSI-2026-48790",
+      "id": "5142ffa9-0d15-4f2d-b8f3-1090cfde5b73",
+      "public_id": "QSI-2026-69914",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый FROST: пороговая подпись и протоколы MPC (1 файл(ов))",
       "description": "6 упоминаний FROST в 1 файл(ах), например src/messages.rs:39. Роль по путям, именам функций и соседнему коду: пороговая подпись и протоколы MPC. Paillier, обязательства Педерсена и доказательства на дискретном логарифме внутри пороговых ECDSA и EdDSA ломаются алгоритмом Шора; постквантовая пороговая схема — это смена протокола, а не параметра.",
@@ -363,8 +396,8 @@
       "triage": null,
       "affected_asset": "source-code:FROST:threshold_mpc",
       "data_source": "src/messages.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:05:29.835335+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T19:20:38.978045+00:00",
       "risk_score": 35.6,
       "risk_breakdown": {
         "mosca": {
@@ -460,8 +493,8 @@
           "content": "   38 | \n   39 | impl<S: SpendAuth> From<frost::Commitment<S>> for Commitment {\n   40 |     fn from(value: frost::Commitment<S>) -> Commitment {",
           "content_sha256": "3ad3ca50bbcc97f879d408d4ad39d2bdede892e7a9d850c58b48241992b2b359",
           "source_sha256": "c562ab55a1fd8475000bdc7149193a3a8f8651077e57de8074508fcdb835e787",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.852318+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:39.021090+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/messages.rs#L39"
         },
         {
@@ -471,8 +504,8 @@
           "content": "   39 | impl<S: SpendAuth> From<frost::Commitment<S>> for Commitment {\n   40 |     fn from(value: frost::Commitment<S>) -> Commitment {\n   41 |         // TODO(str4d): We need to either enforce somewhere that these messages are only",
           "content_sha256": "65d226a68df2d189afb1eaf7f3707c4560aa92f6c002f53abef1424875081306",
           "source_sha256": "c562ab55a1fd8475000bdc7149193a3a8f8651077e57de8074508fcdb835e787",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.852326+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:39.021110+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/messages.rs#L40"
         },
         {
@@ -482,15 +515,15 @@
           "content": "  227 | \n  228 | impl<S: SpendAuth> From<SigningPackage> for frost::SigningPackage<S> {\n  229 |     fn from(value: SigningPackage) -> frost::SigningPackage<S> {",
           "content_sha256": "62a5b176caa27cd457d4164701bc6e4f624d99ea5ddd17734ec6ee4d4af8ec5e",
           "source_sha256": "c562ab55a1fd8475000bdc7149193a3a8f8651077e57de8074508fcdb835e787",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.852333+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:39.021121+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/messages.rs#L228"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования FROST в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите FROST (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -505,7 +538,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию FROST на Как для обычной схемы, которую она порождает: ML-DSA или SLH-DSA там, где это допускает проверяющая сторона; пороговые постквантовые подписи пока в стадии исследований (NIST IR 8214C) (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с FROST на пороговую версию постквантовой подписи, которую примет проверяющая сторона (пока стадия исследований, NIST IR 8214C); срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -515,19 +548,19 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование Как для обычной схемы, которую она порождает: ML-DSA или SLH-DSA там, где это допускает проверяющая сторона; пороговые постквантовые подписи пока в стадии исследований (NIST IR 8214C) или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь FROST только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "0ee7b982-eec8-466f-a5e8-1ea43bd15c18",
-      "public_id": "QSI-2026-48789",
+      "id": "35dd315c-2471-4ec0-979a-cc0be847cbfa",
+      "public_id": "QSI-2026-69913",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый RedDSA: роль не определена (3 файл(ов))",
       "description": "8 упоминаний RedDSA в 3 файл(ах), например src/lib.rs:39. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
       "impact": "Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).",
-      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости.",
+      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовую схему подписи, которую примет сеть или протокол; введите уровень абстракции для криптогибкости.",
       "retest": "Повторите инвентаризацию после рефакторинга.",
       "limitations": "Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.",
       "method": "Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.",
@@ -541,8 +574,8 @@
       "triage": null,
       "affected_asset": "source-code:RedDSA:general",
       "data_source": "src/lib.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:05:29.827189+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T19:20:38.961955+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -638,8 +671,8 @@
           "content": "   38 | /// An element of the protocol's scalar field used for randomization of public and secret keys.\n   39 | pub type Randomizer<S> = <S as private::Sealed<S>>::Scalar;\n   40 | ",
           "content_sha256": "e05154e9a56cf4aa5879e5015ea625e4b0609d7031c391602b6a94430ecbbd7f",
           "source_sha256": "0e8171122eb4d548d709e8b1e86f56041d6ec618a72ca03b9df63d3f858bbf4d",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.839442+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:38.986051+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/lib.rs#L39"
         },
         {
@@ -649,8 +682,8 @@
           "content": "   65 | /// A trait corresponding to `SpendAuthSig` in Zcash protocols.\n   66 | pub trait SpendAuth: SigType {}\n   67 | ",
           "content_sha256": "aed9696d7fe2dfdf006f303ffe492cc9d23031cf01aa014b288d2d60e0796016",
           "source_sha256": "0e8171122eb4d548d709e8b1e86f56041d6ec618a72ca03b9df63d3f858bbf4d",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.839452+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:38.986067+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/lib.rs#L66"
         },
         {
@@ -660,8 +693,8 @@
           "content": "   38 | #[derive(Copy, Clone, PartialEq, Eq, Debug)]\n   39 | pub enum SpendAuth {}\n   40 | // This should not exist, but is necessary to use zeroize::DefaultIsZeroes.",
           "content_sha256": "2a63a6db8262d59550636d8be561a03c127d81e0df6bb4a50505772b9d8f5460",
           "source_sha256": "bbe653123789105467c177913fc8f84c1b1da6524eac8095d4c38b315b8f1c4a",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.839457+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:38.986077+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/orchard.rs#L39"
         },
         {
@@ -671,8 +704,8 @@
           "content": "   45 | }\n   46 | impl SigType for SpendAuth {}\n   47 | impl super::SpendAuth for SpendAuth {}",
           "content_sha256": "cd85b4b9b8ff5ecf99380306f0320d14b675282fc54a510bab492740bcdd948d",
           "source_sha256": "bbe653123789105467c177913fc8f84c1b1da6524eac8095d4c38b315b8f1c4a",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.839462+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:38.986087+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/orchard.rs#L46"
         },
         {
@@ -682,8 +715,8 @@
           "content": "   57 | }\n   58 | impl SigType for Binding {}\n   59 | impl super::Binding for Binding {}",
           "content_sha256": "7775dc8a2ccad06c7bc81924918e253589f66c95749a17f63a42a8745fb55e6d",
           "source_sha256": "bbe653123789105467c177913fc8f84c1b1da6524eac8095d4c38b315b8f1c4a",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.839467+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:38.986097+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/orchard.rs#L58"
         },
         {
@@ -693,8 +726,8 @@
           "content": "    6 | #[derive(Copy, Clone, PartialEq, Eq, Debug)]\n    7 | pub enum SpendAuth {}\n    8 | // This should not exist, but is necessary to use zeroize::DefaultIsZeroes.",
           "content_sha256": "8c20e0abac671beca5ba5446ada21d5ead436c57b5169019ad6ec95d3cbbb242",
           "source_sha256": "e1a79c4db2d7e3d7984a6bbdfdd3d915cbdec6509064b4b726f9b9b139e1cf51",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.839471+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:38.986105+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/sapling.rs#L7"
         },
         {
@@ -704,8 +737,8 @@
           "content": "   13 | }\n   14 | impl SigType for SpendAuth {}\n   15 | impl super::SpendAuth for SpendAuth {}",
           "content_sha256": "ce98bcc2f0a6961c8dc1f8f8e589fb75d44de794a392e2945b741a7ba0c434c7",
           "source_sha256": "e1a79c4db2d7e3d7984a6bbdfdd3d915cbdec6509064b4b726f9b9b139e1cf51",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.839476+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:38.986114+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/sapling.rs#L14"
         },
         {
@@ -715,15 +748,15 @@
           "content": "   25 | }\n   26 | impl SigType for Binding {}\n   27 | impl super::Binding for Binding {}",
           "content_sha256": "6145abb25ce349b55814a6a97fda93c14c32044d2cfb405e7df16a90b8a9b83b",
           "source_sha256": "e1a79c4db2d7e3d7984a6bbdfdd3d915cbdec6509064b4b726f9b9b139e1cf51",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.839480+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T19:20:38.986121+00:00",
           "url": "https://github.com/ZcashFoundation/reddsa/blob/04e973bcf8d46819db055ebd0d44304c24a156a4/src/sapling.rs#L26"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования RedDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите RedDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -738,7 +771,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию RedDSA на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с RedDSA на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -748,17 +781,17 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь RedDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "4a602a60-6319-4a20-9151-d5100a237764",
-      "public_id": "QSI-2026-48792",
+      "id": "60199b43-4277-40cb-9f14-1e65a7bee77f",
+      "public_id": "QSI-2026-69916",
       "rule_id": "DEP-ADVISORY-DEV",
-      "title": "2 бюллетеней в 2 пакет(ах) crates.io, нужных только для разработки или сборки",
-      "description": "OSV.dev сообщает 2 бюллетеней (0 с оценкой high или critical) для 2 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, bincode@1.3.3 [dev]: RUSTSEC-2025-0141; rustix@1.1.5 [dev]: RUSTSEC-2026-0486. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят.",
+      "title": "5 бюллетеней в 3 пакет(ах) crates.io, нужных только для разработки или сборки",
+      "description": "OSV.dev сообщает 5 бюллетеней (0 с оценкой high или critical) для 3 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, bincode@1.3.3 [dev]: RUSTSEC-2025-0141; rustix@1.1.5 [dev]: RUSTSEC-2026-0486; serde_json@1.0.151 [dev]: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят.",
       "impact": "Пользователей продукта они не затрагивают. Они могут влиять на машины разработчиков и CI (цепочка поставки): скомпрометированный или уязвимый инструмент способен изменить сборку.",
       "recommendation": "Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты.",
       "retest": "Повторите сканирование зависимостей после обновления.",
@@ -774,8 +807,8 @@
       "triage": null,
       "affected_asset": "dependencies:crates.io:non-runtime",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T11:05:29.857813+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T19:20:39.033518+00:00",
       "risk_score": 15.5,
       "risk_breakdown": {
         "score": 15.5,
@@ -827,11 +860,11 @@
           "kind": "tool_output",
           "source": "OSV.dev (crates.io)",
           "location": "Cargo.lock",
-          "content": "bincode@1.3.3 [dev]: RUSTSEC-2025-0141\nrustix@1.1.5 [dev]: RUSTSEC-2026-0486",
-          "content_sha256": "fcedfdbef80a205f2c8804eec2b2313ca66266589e19035cf9ec3517fd209aaa",
+          "content": "bincode@1.3.3 [dev]: RUSTSEC-2025-0141\nrustix@1.1.5 [dev]: RUSTSEC-2026-0486\nserde_json@1.0.151 [dev]: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659",
+          "content_sha256": "18f28adb9fee360993e46dedb25cf31546efc8b226c82abdcaae186332845f14",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.873128+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T19:20:39.072260+00:00",
           "url": "https://osv.dev/"
         }
       ],
@@ -854,8 +887,8 @@
       ]
     },
     {
-      "id": "53ba8d51-c480-4883-b08e-ba04fe80fe72",
-      "public_id": "QSI-2026-48791",
+      "id": "da801e70-6c7c-42b1-8480-e43c21f8d4ce",
+      "public_id": "QSI-2026-69915",
       "rule_id": "DEP-NO-PQC-LIBRARY",
       "title": "Не обнаружено криптобиблиотек с поддержкой PQC",
       "description": "В 2 манифестах зависимостей QSI нашёл криптобиблиотеки (bls12_381, jubjub, pasta_curves), но ни одной из списка поддерживающих PQC.",
@@ -874,8 +907,8 @@
       "triage": null,
       "affected_asset": "dependencies",
       "data_source": "dependency manifests",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T11:05:29.850328+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T19:20:39.016154+00:00",
       "risk_score": 13.3,
       "risk_breakdown": {
         "score": 13.3,
@@ -937,8 +970,8 @@
           "content": "Crypto libraries: bls12_381, jubjub, pasta_curves",
           "content_sha256": "075b070bd87081d3aa64ebb503bbde5e807966cd67ec60df515334137ed8c509",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T11:05:29.860544+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T19:20:39.039278+00:00",
           "url": null
         }
       ],
@@ -966,8 +999,8 @@
     },
     "assumptions": "Допущения планирования: x для обмена ключами, x для подписей, y — значения по умолчанию профиля риска «Криптобиржа, кастодиан или кошелёк», а не данные клиента; с фактическими сроками клиента вывод может измениться.",
     "pq_findings": [
-      "QSI-2026-48790",
-      "QSI-2026-48789"
+      "QSI-2026-69914",
+      "QSI-2026-69913"
     ],
     "roles": [
       {
@@ -983,14 +1016,14 @@
           }
         ],
         "findings": [
-          "QSI-2026-48790"
+          "QSI-2026-69914"
         ],
         "files": 1
       },
       {
         "role": "general",
         "label": "роль не определена",
-        "action": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости",
+        "action": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовую схему подписи, которую примет сеть или протокол; введите уровень абстракции для криптогибкости",
         "criticality": 3,
         "severity": "medium",
         "algorithms": [
@@ -1000,7 +1033,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-48789"
+          "QSI-2026-69913"
         ],
         "files": 3
       }
@@ -1043,6 +1076,186 @@
         ]
       }
     ],
+    "cnsa2": {
+      "verdict": "Пока не CNSA 2.0. Строки инвентаризации: вне набора — 4.",
+      "counts": {
+        "cnsa2": 0,
+        "conditional": 0,
+        "cnsa1": 0,
+        "outside": 4,
+        "parameter": 0
+      },
+      "groups": [
+        {
+          "key": "outside",
+          "label": "Не входит в CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "RedDSA",
+              "parameter": "",
+              "registry_id": "reddsa",
+              "rows": 3,
+              "expects": "ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS)",
+              "nsa": ""
+            },
+            {
+              "algorithm": "FROST",
+              "parameter": "",
+              "registry_id": "frost",
+              "rows": 1,
+              "expects": "ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS)",
+              "nsa": "Threshold signatures have 'no generally approved solutions' for National Security Systems, whose owners consult NSA before using cryptography CNSA does not specify (FAQ v2.2). The scheme also rests on an elliptic-curve discrete logarithm."
+            }
+          ]
+        }
+      ],
+      "apart": "Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 0; строк библиотек — 5: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0.",
+      "not_assessed": 0,
+      "libraries": 5,
+      "unresolved": 0,
+      "advisory": {
+        "title": "Названо в рекомендации АНБ от 2 декабря 2026",
+        "rows": 0,
+        "lead": "В инвентаризации нет строк тех видов, что названы в рекомендации.",
+        "items": [],
+        "note": "Ни один алгоритм АНБ сломанным не называет. Специалисты читают перечень как предупреждение о 256-битных эллиптических кривых (P-256, Curve25519/Ed25519); временной мерой рекомендация оставляет RSA от 3072 бит и P-384 и разрешает гибриды по RFC 10024. Другие схемы на тех же кривых (Schnorr BIP-340, FROST, sr25519) не названы и здесь не считаются, хотя опираются на тот же дискретный логарифм.",
+        "sources": [
+          "NSA-CSA-PQC-2026",
+          "VALSORDA-NSA-2026"
+        ]
+      },
+      "note": "CNSA 2.0 обязателен для систем национальной безопасности США и, через NIAP, для продуктов, которые для них оцениваются; для остальных это самый строгий публичный профиль. Перечень закрыт: алгоритм, которого в наборе нет, в него не входит. Это взгляд на инвентаризацию, а не заключение о соответствии: отвечает ли конфигурация TLS или SSH профилям АНБ (только TLS 1.3, единственная группа ML-KEM-1024, ML-DSA-87, без early data; для SSH — mlkem1024-sha384 и ssh-mldsa-87) и прошли ли реализации валидацию, проверяется отдельно. FAQ АНБ добавляет: криптовалюты, как правило, не относятся к системам национальной безопасности — их сообщества сами оценивают риски и решают, следовать ли публичным рекомендациям АНБ.",
+      "timeline": [
+        {
+          "when": "2025",
+          "what": "Подпись ПО и прошивок; браузеры, серверы и облачные сервисы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "2026",
+          "what": "Сетевое оборудование (VPN, маршрутизаторы): поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "13 окт. 2026",
+          "what": "FAQ CNSA 2.0, версия 2.2: повторяет сроки CNSS Policy 15; хеш-подписи сужены до одноуровневых LMS и XMSS; SLH-DSA, HashML-DSA и SHA-3 общего назначения не допускаются; FN-DSA добавлять не будут.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2 дек. 2026",
+          "what": "Рекомендация «Immediate Actions to Push Toward Post-Quantum»: ускорить переход сейчас; отметить DSA, кривые кроме P-384/P-521, EdDSA, устаревшие группы DH и спаривания; гибрид по RFC 10024, где нужен; корни — RSA от 3072 бит или P-384; CNSA 1.0 как временная мера.",
+          "sources": [
+            "NSA-CSA-PQC-2026"
+          ]
+        },
+        {
+          "when": "1 янв. 2027",
+          "what": "Новые закупки для систем национальной безопасности — только с CNSA 2.0, если не оговорено иное; ни одного нового продукта с зашитым корнем доверия на квантово-уязвимом примитиве; NIAP принимает на оценку только продукты, соответствующие хотя бы CNSA 1.0.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ",
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2027",
+          "what": "Операционные системы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "конец 2027",
+          "what": "NIAP, по ожиданию АНБ, начнёт архивировать сертификаты частично квантово-стойких и квантово-уязвимых продуктов; продукты с архивными сертификатами для систем нацбезопасности больше не годятся.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "1 янв. 2028",
+          "what": "NIAP принимает на оценку только продукты, у которых CNSA 2.0 во всех криптографических функциях.",
+          "sources": [
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2030",
+          "what": "Подпись ПО и прошивок, сетевое оборудование: только CNSA 2.0; специализированное оборудование: поддерживать и предпочитать (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "31 дек. 2030",
+          "what": "Оборудование и сервисы систем нацбезопасности, не поддерживающие CNSA 2.0, выводятся из эксплуатации, если нет исключения; шифрование, по ожиданию АНБ, становится квантово-стойким по умолчанию. Указ 14412: постквантовое установление ключей в федеральных гражданских системах из перечня.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "31 дек. 2031",
+          "what": "CNSA 2.0 обязателен, если не оговорено иное: полная квантовая стойкость систем нацбезопасности. Указ 14412: полная квантовая стойкость, включая подписи, в федеральных гражданских системах из перечня.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2033",
+          "what": "Рекомендация 2022 г.: браузеры, серверы, облачные сервисы, ОС и специализированное оборудование — только CNSA 2.0; собственные приложения и унаследованное оборудование обновлены или заменены. CNSS Policy 15 теперь требует полного перехода к 31.12.2031.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2035",
+          "what": "Все системы национальной безопасности устойчивы к квантовым атакам (NSM-10); АНБ рассчитывает успеть заметно раньше.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        }
+      ],
+      "sources": [
+        "CNSA2",
+        "CNSA2-FAQ",
+        "CNSSP15",
+        "NSA-CNSA2-TLS",
+        "NSA-CNSA2-SSH",
+        "NSA-CNSA2-PKIX",
+        "NIAP-PL33",
+        "NSA-CSA-PQC-2026",
+        "NSA-PR-PQC-2026",
+        "VALSORDA-NSA-2026"
+      ]
+    },
+    "itsp40062": {
+      "title": "ITSP.40.062 Киберцентра Канады: настройки сетевых протоколов",
+      "verdict": "В исходных данных нет настроек TLS, SSH или IPsec, поэтому ITSP.40.062 не применялся.",
+      "counts": {
+        "recommended": 0,
+        "sufficient": 0,
+        "phase_out": 0,
+        "not_listed": 0,
+        "do_not_use": 0,
+        "deferred": 0
+      },
+      "total": 0,
+      "protocols": [],
+      "note": "ITSP.40.062 — руководство Киберцентра Канады по настройке TLS, IPsec и SSH для информации UNCLASSIFIED, PROTECTED A и PROTECTED B; его перечни называют настройки, соответствующие ITSP.40.111. Раздел 9 откладывает постквантовые настройки до готовности стандартов протоколов, поэтому постквантовые и гибридные настройки помечены «документ откладывает», а не «нет в перечне». Для TLS 1.3 такой стандарт уже есть: RFC 10024 (август 2026) описывает X25519MLKEM768, SecP256r1MLKEM768 и SecP384r1MLKEM1024. Строки шифров из ключевых слов OpenSSL (HIGH, ECDHE+AESGCM) раскрываются по-разному в разных версиях OpenSSL и не оцениваются; их перечисляют заметки о покрытии.",
+      "sources": [
+        "CCCS-ITSP-40-062",
+        "RFC10024"
+      ]
+    },
     "crqc_basis": {
       "likelihood": [
         {
@@ -1082,7 +1295,7 @@
     "90": [
       {
         "kind": "mitigation",
-        "action": "Внесите использования FROST в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите FROST (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -1094,13 +1307,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-48790",
+        "finding": "QSI-2026-69914",
         "finding_title": "Квантово-уязвимый FROST: пороговая подпись и протоколы MPC (1 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Внесите использования RedDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите RedDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -1112,13 +1325,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-48789",
+        "finding": "QSI-2026-69913",
         "finding_title": "Квантово-уязвимый RedDSA: роль не определена (3 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию FROST на Как для обычной схемы, которую она порождает: ML-DSA или SLH-DSA там, где это допускает проверяющая сторона; пороговые постквантовые подписи пока в стадии исследований (NIST IR 8214C) (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с FROST на пороговую версию постквантовой подписи, которую примет проверяющая сторона (пока стадия исследований, NIST IR 8214C); срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -1128,15 +1341,15 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование Как для обычной схемы, которую она порождает: ML-DSA или SLH-DSA там, где это допускает проверяющая сторона; пороговые постквантовые подписи пока в стадии исследований (NIST IR 8214C) или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь FROST только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-48790",
+        "finding": "QSI-2026-69914",
         "finding_title": "Квантово-уязвимый FROST: пороговая подпись и протоколы MPC (1 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию RedDSA на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с RedDSA на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -1146,9 +1359,9 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь RedDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-48789",
+        "finding": "QSI-2026-69913",
         "finding_title": "Квантово-уязвимый RedDSA: роль не определена (3 файл(ов))",
         "severity": "medium"
       },
@@ -1166,8 +1379,8 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы.",
         "status": "todo",
-        "finding": "QSI-2026-48792",
-        "finding_title": "2 бюллетеней в 2 пакет(ах) crates.io, нужных только для разработки или сборки",
+        "finding": "QSI-2026-69916",
+        "finding_title": "5 бюллетеней в 3 пакет(ах) crates.io, нужных только для разработки или сборки",
         "severity": "info"
       }
     ]
@@ -1175,34 +1388,46 @@
   "tools": [
     {
       "name": "blockchain",
-      "version": "1.0.0"
+      "version": "1.0.1"
+    },
+    {
+      "name": "bn254",
+      "version": "1.0.2"
     },
     {
       "name": "certificates",
-      "version": "1.2.0"
-    },
-    {
-      "name": "chain_map",
-      "version": "1.0.0"
-    },
-    {
-      "name": "configs",
-      "version": "1.1.0"
-    },
-    {
-      "name": "crediting",
       "version": "1.4.0"
     },
     {
+      "name": "chain_map",
+      "version": "1.2.5"
+    },
+    {
+      "name": "configs",
+      "version": "1.3.0"
+    },
+    {
+      "name": "crediting",
+      "version": "1.5.2"
+    },
+    {
       "name": "dependencies",
-      "version": "1.6.0"
+      "version": "1.7.0"
+    },
+    {
+      "name": "ebics",
+      "version": "1.1.0"
     },
     {
       "name": "hndl",
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "inventory_document",
+      "version": "1.2.1"
+    },
+    {
+      "name": "jvm_crypto",
       "version": "1.1.0"
     },
     {
@@ -1214,36 +1439,60 @@
       "version": "1.0.0"
     },
     {
-      "name": "solidity",
-      "version": "1.8.1"
-    },
-    {
-      "name": "source_code",
-      "version": "1.11.0"
-    },
-    {
-      "name": "tls_code",
+      "name": "pq_diversity",
       "version": "1.1.0"
     },
     {
-      "name": "tls_live",
+      "name": "reserve_keys",
       "version": "1.0.0"
+    },
+    {
+      "name": "size_limits",
+      "version": "1.1.0"
+    },
+    {
+      "name": "solidity",
+      "version": "1.12.3"
+    },
+    {
+      "name": "source_code",
+      "version": "1.27.0"
+    },
+    {
+      "name": "tls_code",
+      "version": "1.2.0"
+    },
+    {
+      "name": "tls_live",
+      "version": "1.1.0"
+    },
+    {
+      "name": "token_control",
+      "version": "1.1.0"
     },
     {
       "name": "ton_contracts",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "name": "validator_keys",
-      "version": "1.2.0"
+      "version": "1.5.0"
     },
     {
       "name": "wallet_login",
       "version": "1.0.0"
     },
     {
+      "name": "withdrawal_contracts",
+      "version": "1.0.0"
+    },
+    {
+      "name": "zk_params",
+      "version": "1.0.0"
+    },
+    {
       "name": "qsi-engine",
-      "version": "1.20.0"
+      "version": "1.57.0"
     },
     {
       "name": "OSV.dev API",
@@ -1252,11 +1501,32 @@
   ],
   "references": [
     {
+      "key": "NSA-CNSA2-SSH",
+      "title": "A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication."
+    },
+    {
+      "key": "NSA-CNSA2-TLS",
+      "title": "A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+      "status": "Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant."
+    },
+    {
       "key": "CFS2026",
       "title": "C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280)",
       "publisher": "IACR ePrint",
       "url": "https://eprint.iacr.org/2026/280",
       "status": "revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates"
+    },
+    {
+      "key": "CNSSP15",
+      "title": "CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025)",
+      "publisher": "Committee on National Security Systems",
+      "url": "https://www.cnss.gov/CNSS/issuances/Policies.cfm",
+      "status": "national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI."
     },
     {
       "key": "CVSS31",
@@ -1271,6 +1541,13 @@
       "publisher": "arXiv",
       "url": "https://arxiv.org/abs/2306.08585",
       "status": "preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions"
+    },
+    {
+      "key": "VALSORDA-NSA-2026",
+      "title": "F. Valsorda — What to Make of the NSA Advisory",
+      "publisher": "words.filippo.io",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "status": "expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms"
     },
     {
       "key": "FIPS203",
@@ -1308,6 +1585,13 @@
       "status": "preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer"
     },
     {
+      "key": "NSA-CNSA2-PKIX",
+      "title": "M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted."
+    },
+    {
       "key": "MOSCA2018",
       "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
       "publisher": "IEEE",
@@ -1322,11 +1606,46 @@
       "status": "peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates"
     },
     {
+      "key": "NIAP-PL33",
+      "title": "NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations",
+      "publisher": "National Information Assurance Partnership (NIAP)",
+      "url": "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf",
+      "status": "as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01)"
+    },
+    {
       "key": "NISTIR8547",
       "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/pubs/ir/8547/final",
       "status": "final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems"
+    },
+    {
+      "key": "CNSA2",
+      "title": "NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+      "status": "cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.'"
+    },
+    {
+      "key": "NSA-CSA-PQC-2026",
+      "title": "NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "status": "cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused)."
+    },
+    {
+      "key": "NSA-PR-PQC-2026",
+      "title": "NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "NSA",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "status": "press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement"
+    },
+    {
+      "key": "CNSA2-FAQ",
+      "title": "NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+      "status": "October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'."
     },
     {
       "key": "OSV-DEV",

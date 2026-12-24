@@ -4,32 +4,34 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-11-24 11:49 UTC |
+| Report date | 2026-12-24 19:36 UTC |
 | Report version | 1 |
-| Audit run | 6d0a8daf-7b00-4cf8-9321-f61e8af349f1 (Document audit) |
-| Analyzer engine | qsi-engine 1.20.0 |
+| Audit run | 0dcbbded-f2ba-4294-9087-ecc7c278a150 (Document audit) |
+| Analyzer engine | qsi-engine 1.57.0 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `9adb562cc1a4687efcb07f6ad5ecae8dbcd070d3ec4d23beb3dcb72380e56550` |
-| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| Content SHA-256 | `3add155e8f8397fa12f9cc711d24303cab5e07de9feeb537001e9f90181c3001` |
+| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
 ## 1. Executive summary
 
 - Critical: **0**
 - High: **0**
-- Medium: **7**
+- Medium: **9**
 - Low: **0**
-- Info: **0**
+- Info: **1**
 
 - Confirmed technical vulnerability: 0
 - Known vulnerable component: 0
 - Confirmed configuration error: 0
-- Potential cryptographic risk: 0
-- Long-term post-quantum risk: 7
-- Improvement recommendation: 0
+- Potential cryptographic risk: 1
+- Long-term post-quantum risk: 8
+- Improvement recommendation: 1
 - Insufficient data: 0
 
 Mosca's inequality (x + y > z): x = 10, y = 5, z = 8 → migration would finish too late under this scenario. _z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today._
+
+Analyst review: 1 confirmed, 0 not applicable, 0 dismissed as false positives.
 
 **Post-quantum maturity: Level 0 of 4 — no post-quantum cryptography.** Next step: Inventory where classical public-key cryptography protects long-lived data and keys, and choose the first migration: usually a hybrid TLS key exchange and wrapped keys.
 
@@ -39,49 +41,88 @@ Mode: Document audit
 
 Repository: <https://github.com/besu-eth/besu> @ `1f1ebc2573e187a1339887fbc2a859f095029f21` — evidence links open the lines at this commit.
 
-2927 files, 14494630 bytes in total, 1 redaction(s); the per-file SHA-256 list is in appendix C.
+2792 files, 14045711 bytes in total, 1 redaction(s); the per-file SHA-256 list is in appendix C.
 
 ## 3. Methodology
 
 | Area | Status | Count | Examples |
 |---|---|---|---|
-| source_code | checked | 2927 | .github/scripts/verifyArtifacts.py: 55 lines scanned with 17 rule patterns and 340 registry patterns; app/build.gradle: 121 lines scanned with 17 rule patterns and 340 registry patterns; app/src/main/java/org/hyperledger/besu/Besu.java: 108 lines scanned with 17 rule patterns and 340 registry patterns |
+| source_code | checked | 2792 | .github/scripts/verifyArtifacts.py: 55 lines scanned with 34 rule patterns and 547 registry patterns; app/build.gradle: 121 lines scanned with 34 rule patterns and 547 registry patterns; app/src/main/java/org/hyperledger/besu/Besu.java: 108 lines scanned with 34 rule patterns and 547 registry patterns |
+| tls_code | checked | 1 | app/src/main/java/org/hyperledger/besu/cli/DefaultCommandValues.java: TLS key-exchange and version settings read |
 | secrets | checked | 1 | ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/DefaultAuthenticationService.java: 1 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name) |
-| keys | error (not checked) | 1 | ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java line 118: public key could not be parsed (ValueError) |
+| keys | checked | 1 | ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java line 118: BEGIN and END PUBLIC KEY markers with no key data between them (code that reads or writes PEM) |
 | certificates_and_keys | checked | 1 | ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java: certificates/keys parsed |
-| entropy | checked | 1 | random-number generation: 2867 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
-| hndl | checked | 1 | public-key encryption next to a persistence sink: 0 file(s) |
-| crediting | checked | 1 | payment crediting: 0 file(s) read incoming transfers on TON, the XRP Ledger (Xaman sign requests included), Tron or an EVM chain, 16 credit from a Tron or EVM node, 0 from fetched Solana transactions; 0 lead(s). A wait for confirmations or finality is recognised by its words, not traced; reorganisations and duplicate crediting are not checked |
+| chain_map | checked | 1 | ethereum/: the project's Ethereum and EVM chains package |
+| entropy | checked | 1 | random-number generation: 2733 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| hndl | checked | 2 | public-key encryption next to a persistence sink: 0 file(s); public-key envelopes (CMS, PKCS #7, OpenPGP): 0 file(s) |
+| crediting | checked | 1 | payment crediting: 0 file(s) read incoming transfers on TON, the XRP Ledger (Xaman sign requests included), Tron or an EVM chain, 6 credit from a Tron or EVM node, 0 from fetched Solana transactions; 0 lead(s). A wait for confirmations or finality is recognised by its words, not traced; reorganisations and duplicate crediting are not checked |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
+| Java and Kotlin cryptographic calls | checked | 1 | 2732 Java/Kotlin file(s), 30 with calls to Java's cryptography API: algorithms, IVs, salts, keys, passwords and seeds followed through variables, fields, constants and parameters |
+| size_limits | checked | 1 | 5 place(s) in 4 of 2721 file(s) fix the size of a signature or public key without naming its algorithm |
+| bn254 | not checked | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
 ## 4. Assets examined and not examined
 
-- keys — error (not checked): ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java line 118: public key could not be parsed (ValueError)
+- bn254 — not checked: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Architecture overview
 
-Static review of the source tree besu at 1f1ebc2573e187a1339887fbc2a859f095029f21. 2927 files analysed; of 58293 files, 55251 are test, fuzzing, benchmark or example code and were left out, 115 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .dockerignore, .gitattributes, .github/CODEOWNERS, .github/ISSUE_TEMPLATE/bug-report.md, .github/ISSUE_TEMPLATE/contributor-call.md. 100 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
+Static review of the source tree besu at 1f1ebc2573e187a1339887fbc2a859f095029f21. 2792 files analysed; of 58293 files, 55394 are test, fuzzing, benchmark or example code and were left out, 107 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: config/src/main/resources/profiles/staker.toml, wslsh.bat, config/src/main/resources/profiles/minimalist-staker.toml, config/src/main/resources/profiles/performance-rpc.toml, gradle/gradle-daemon-jvm.properties. 100 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
 
 ## 6. Overall security posture
 
-- Indicative posture index: **100** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
-- Quantum-vulnerable share of inventory: 54.5%
+- Indicative posture index: **95** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
+- Quantum-vulnerable share of inventory: 51.2%
 
 ## 7. Detailed findings
 
-### QSI-2026-49866 — Quantum-vulnerable ECDH: key wrapping and data encryption at rest (1 file(s))
+### QSI-2026-70199 — Transaction signing for 1 chain(s) relies on elliptic-curve signatures
+
+- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
+- Affected asset: `chain-map`
+- Data source: ethereum/build.gradle
+- Detection method: Message definitions (.proto) and per-chain code directories matched to QSI's table of chain signature schemes and to its review of the chains' post-quantum account signatures.
+- Analyzer: chain_map 1.57.0 · 2026-12-24 19:36 UTC
+- Priority score: 56.8 / 100
+- CVSS v3.1: not applicable
+
+The project's per-chain modules cover Ethereum and EVM chains. These chains authorize transactions with ECDSA, which Shor's algorithm breaks on a cryptographically relevant quantum computer. Neither a wallet nor a library can move a chain to post-quantum signatures on its own: the chain has to adopt a scheme first. Post-quantum account signatures of these chains (QSI review of 2026-12-23): Ethereum and EVM chains — planned: Ethereum's Hegotá upgrade, which has no activation date yet, schedules frame transactions (EIP-8141, a draft) with a protocol verifier for the hash-based leanSPHINCS signature (40-byte keys and 6,772-byte signatures in the draft of 22 December 2026); ML-DSA and Falcon verification precompiles (EIP-8051, EIP-8052) are drafts, and EIP-8355 was declined for Hegotá; other EVM chains decide on their own, and two let smart accounts verify post-quantum signatures in a precompile: Circle's Arc SLH-DSA-SHA2-128s on mainnet, BNB Smart Chain ML-DSA-65 and SLH-DSA-SHA2-128s on its test network from 21 December 2026 (BEP-736; mainnet targeted for mid to late January 2027); on Tempo an account can take an SLH-DSA-SHAKE-128s or ML-DSA-65 key at its present address from the upgrade T15, targeted for 12 January 2027.
+
+**Potential impact.** Once a CRQC exists, an attacker who sees an account's public key could derive the private key and move funds; how soon keys are exposed depends on each chain (address reuse, account model).
+
+**Reproduction steps.**
+
+```
+Open the .proto files and the per-chain directories named in the evidence.
+```
+
+**Evidence.**
+
+_file_excerpt · [ethereum/build.gradle](https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/build.gradle#L1) · line 1 · SHA-256 d446be1a98a0c06938d95d0d4c81d2dfbf313170e6ffe1a8f6d1c5a47d859a1e_
+
+```
+ethereum/ (1690 files)
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Chains are recognized from the names of the message definitions (.proto files and packages) and of per-chain code directories (one module per chain, such as packages/coin-bitcoin or rust/apps/ethereum). Not counted: copies of third-party code bundled in the tree, packages of a chain's own node or of a protocol, and the chains of a copied hardware-wallet protocol that the wallet's own code does not use. The schemes are the chains' documented account signatures, not an analysis of the wallet's signing code. The post-quantum status of each chain is QSI's reading of the chain's releases and published plans on the review date; plans and dates change.
+
+**Recommendation.** Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. Keep the signing layer crypto-agile per chain (algorithm identifiers in messages and storage, room for larger keys and signatures) and track each chain's post-quantum proposals, so that a new scheme can be added when a chain activates it.
+
+**Retest procedure.** Re-run when a chain activates a post-quantum signature scheme or the wallet adds one.
+
+### QSI-2026-70198 — Quantum-vulnerable ECDH: key wrapping and data encryption (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDH:key_wrapping`
 - Data source: ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:36 UTC
 - Priority score: 36.9 / 100
 - CVSS v3.1: not applicable
 
-3 reference(s) to ECDH across 1 file(s), e.g. ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java:174. Role, judged from paths, function names and nearby code: key wrapping and data encryption at rest. Keys or data encrypted to these public keys are stored: anyone who copies them now decrypts them once a CRQC exists (harvest now, decrypt later).
+3 reference(s) to ECDH across 1 file(s), e.g. ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java:174. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later).
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -119,17 +160,17 @@ _file_excerpt · [ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/r
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment.
+**Recommendation.** Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49863 — Quantum-vulnerable ECDSA: transaction and message signing (6 file(s))
+### QSI-2026-70195 — Quantum-vulnerable ECDSA: transaction and message signing (6 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:transaction_signing`
 - Data source: crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:36 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -231,13 +272,13 @@ _file_excerpt · [evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPre
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49864 — Quantum-vulnerable BLS12-381: transaction and message signing (11 file(s))
+### QSI-2026-70196 — Quantum-vulnerable BLS12-381: transaction and message signing (11 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:BLS12-381:transaction_signing`
 - Data source: datatypes/src/main/java/org/hyperledger/besu/datatypes/Address.java
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:36 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -339,13 +380,13 @@ _file_excerpt · [evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G2A
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49865 — Quantum-vulnerable RSA: transaction and message signing (1 file(s))
+### QSI-2026-70197 — Quantum-vulnerable RSA: transaction and message signing (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:RSA:transaction_signing`
 - Data source: ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:36 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -375,17 +416,17 @@ _file_excerpt · [ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/j
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49860 — Quantum-vulnerable ECDSA: role not determined (11 file(s))
+### QSI-2026-70192 — Quantum-vulnerable ECDSA: role not determined (9 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:general`
 - Data source: app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:36 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-35 reference(s) to ECDSA across 11 file(s), e.g. app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java:1546. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+28 reference(s) to ECDSA across 9 file(s), e.g. app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java:1546. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -483,13 +524,13 @@ _file_excerpt · [crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/Ab
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49861 — Quantum-vulnerable BN254 (alt_bn128): role not determined (1 file(s))
+### QSI-2026-70193 — Quantum-vulnerable BN254 (alt_bn128): role not determined (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:BN254 (alt_bn128):general`
 - Data source: app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:36 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -523,17 +564,17 @@ _file_excerpt · [app/src/main/java/org/hyperledger/besu/cli/config/NativeRequir
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to the post-quantum signature scheme that the network or protocol adopts; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49862 — Quantum-vulnerable ECDH: role not determined (4 file(s))
+### QSI-2026-70194 — Quantum-vulnerable ECDH: role not determined (4 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDH:general`
 - Data source: crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/AbstractSECP256.java
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:36 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -599,9 +640,114 @@ _file_excerpt · [crypto/services/src/main/java/org/hyperledger/besu/cryptoservi
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-70200 — Constant IV or nonce next to a stream or AEAD cipher in ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java
+
+- Severity: **Medium** · Classification: Potential cryptographic risk · Confidence: Low
+> **Analyst review (QSI review, 2026-12-24): confirmed by the analyst.** Read against the code at 1f1ebc2573e1 and the RLPx specification (ethereum/network-specs, transport/rlpx.md). The specification prescribes this: frames are encrypted with AES-256 in counter mode, with an all-zero IV, under aes-secret, a key made anew for every connection; each side keeps the cipher state across frames (lines 139-143). Both directions take the same aes-secret (Framer.java:108-109), so the two key streams are equal. The specification lists that among its known issues and calls the scheme broken (lines 307-312): someone on the network path who knows the plaintext of one direction can read the other. Besu cannot change it alone, because any client that speaks RLPx has to do the same. Medium rather than high: on a public network the frames carry blocks and transactions that become public anyway. On a private network RLPx should not be what keeps the traffic confidential; put TLS or a VPN between the nodes (QSI review, 2026-12-24). _automated severity: High._
+- Affected asset: `file:ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java`
+- Data source: ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java
+- Detection method: Regular-expression matching of language-specific API patterns.
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:36 UTC
+- Priority score: 29.7 / 100
+- CVSS v3.1: not applicable
+
+An IV/nonce is set to a fixed value at line 120 (1 occurrence(s)) in code that uses GCM, CTR or ChaCha20.
+
+**Potential impact.** If two messages are encrypted under the same key with this nonce, CTR and ChaCha20 leak the XOR of the plaintexts, and GCM additionally leaks its authentication key, after which ciphertexts can be forged. Safe only if the key is used exactly once.
+
+**Reproduction steps.**
+
+```
+Open line 120 in the supplied file ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java and inspect the quoted lines (see evidence).
+```
+
+**Evidence.**
+
+_file_excerpt · [ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java](https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java#L120) · line 120 · SHA-256 5a7dacc001eabccf2dcf574fbe191335242979179bc14ee89db164bbda39d831_
+
+```
+  118 |     try {
+  119 |       final Cipher cipher = Cipher.getInstance("AES/CTR/NoPadding");
+  120 |       cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key, "AES"), new IvParameterSpec(IV));
+  121 |       return cipher;
+  122 |     } catch (final GeneralSecurityException e) {
+```
+
+_file_excerpt · [ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java](https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java#L67) · line 67 · SHA-256 0fe5f726dde51cb4089f7067366db122cd5d29debb02a85de329509a242d1c17_
+
+```
+   66 | 
+   67 |   private static final byte[] IV = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+   68 |   private static final byte[] PROTOCOL_HEADER =
+```
+
+**Limitations of the check.** Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Draw a fresh random nonce per message (96 bits for GCM, or XChaCha20 with 192-bit nonces), or use a misuse-resistant mode (AES-GCM-SIV); confirm by hand whether the key is single-use.
+
+**Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
+
+### QSI-2026-70201 — Signature and key sizes fixed without naming the algorithm: 5 place(s)
+
+- Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium
+- Affected asset: `source code`
+- Data source: ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java
+- Detection method: A classical size next to the name of a signature or public key, in a comparison, a fixed array, a constant, a column, a schema or a (v, r, s) parameter list; a size that names its algorithm, hashes, HMAC and webhook signatures, tests, generated and third-party code are left out.
+- Analyzer: size_limits 1.57.0 · 2026-12-24 19:36 UTC
+- Priority score: 30.4 / 100
+- CVSS v3.1: not applicable
+
+5 place(s) in 4 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java:335.
+
+**Potential impact.** An ML-DSA-65 signature is 3,309 bytes and its public key 1,952 (FIPS 204); an SLH-DSA-128s signature is 7,856 bytes (FIPS 205). Each of these places refuses them, so the library underneath can be ready while the product is not. Contracts, databases and interfaces take longest: a deployed contract cannot learn a new length, and other systems depend on the others. This is work for the migration plan, not a weakness today.
+
+**Reproduction steps.**
+
+```
+Open ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java:335 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java](https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java#L335) · line 335 · SHA-256 e3166a0810444e3f4564e7ae96b67ee8fbaa94a4dde762c89dbad8bf003d9f38_
+
+```
+  335 |       if (remotePubKey.size() == 33) {
+```
+
+_file_excerpt · [ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/packet/PacketFactory.java](https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/packet/PacketFactory.java#L136) · line 136 · SHA-256 686a549290c757a508ee544db1d2e317d54ff72a5e085084b990ac69e51ad731_
+
+```
+  136 |         encodedSignature != null && encodedSignature.size() == 65,
+```
+
+_file_excerpt · [ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/encoding/DepositLogDecoder.java](https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/encoding/DepositLogDecoder.java#L65) · line 65 · SHA-256 0996f35854919ea1d5307e12ebc804ee0588acb0d12711be2253e46f373cca2a_
+
+```
+   65 |   private static final int PUB_KEY_LENGTH = 48;
+```
+
+_file_excerpt · [ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java](https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java#L57) · line 57 · SHA-256 3cde8a71333470ee223f3c87945dc460209c65288a3fe24a08fd48f40f05de87_
+
+```
+   57 |   static final int PUBKEY_LENGTH = 64;
+```
+
+_file_excerpt · [ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/encoding/DepositLogDecoder.java](https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/encoding/DepositLogDecoder.java#L68) · line 68 · SHA-256 e61ba7803d32c7d52972d771a85280b1dff8a40b18ff1a0cd296ac285a3626a8_
+
+```
+   68 |   private static final int SIGNATURE_LENGTH = 96;
+```
+
+**Limitations of the check.** A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project.
+
+**Recommendation.** In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme.
+
+**Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
 
 ## 8. Post-quantum assessment
@@ -627,7 +773,7 @@ _Planning assumptions: x for key establishment, x for signatures, y are the defa
 
 ### Post-quantum maturity: Level 0 of 4 — no post-quantum cryptography
 
-- Classical only — key wrapping and data encryption at rest: ECDH (1 file(s))
+- Classical only — key wrapping and data encryption: ECDH (1 file(s))
 
 **Next step:** Inventory where classical public-key cryptography protects long-lived data and keys, and choose the first migration: usually a hybrid TLS key exchange and wrapped keys.
 
@@ -637,9 +783,9 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **key wrapping and data encryption at rest** | ECDH (1) | QSI-2026-49866 | Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment |
-| **transaction and message signing** | BLS12-381 (11), ECDSA (6), RSA (1) | QSI-2026-49863, QSI-2026-49864, QSI-2026-49865 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
-| **role not determined** | ECDSA (11), ECDH (4), BN254 (alt_bn128) (1) | QSI-2026-49860, QSI-2026-49861, QSI-2026-49862 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
+| **key wrapping and data encryption** | ECDH (1) | QSI-2026-70198 | Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment |
+| **transaction and message signing** | BLS12-381 (11), ECDSA (7), RSA (1) | QSI-2026-70195, QSI-2026-70196, QSI-2026-70197, QSI-2026-70199 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **role not determined** | ECDSA (9), ECDH (4), BN254 (alt_bn128) (1) | QSI-2026-70192, QSI-2026-70193, QSI-2026-70194 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -650,18 +796,73 @@ No readiness questionnaire was completed for this project.
 |---|---|---|---|---|
 | Shor's algorithm — factoring | breaks | Q1 | RSA (2) | Breaks RSA at every key length: a longer modulus only raises the cost polynomially. Plan migration to ML-KEM (or a hybrid) for key establishment and ML-DSA / SLH-DSA for signatures; start with keys protecting data that must stay confidential for years (harvest now, decrypt later) and with long-lived signatures. |
 | Shor's algorithm — discrete logarithms in finite fields | breaks | Q1 | BLS12-381 (11), BN254 (alt_bn128) (1) | Breaks finite-field Diffie–Hellman and DSA at every size. Move key establishment to ML-KEM (hybrid with X25519 or ECDH during the transition) and signatures to ML-DSA or SLH-DSA. |
-| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | BLS12-381 (11), BN254 (alt_bn128) (1), ECDH (5), ECDSA (23) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
-| Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | HMAC (1), Keccak-256 (29), SHA-2 (3), bcrypt (1) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
-| Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | Keccak-256 (29), SHA-2 (3) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
+| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | BLS12-381 (11), BN254 (alt_bn128) (1), ECDH (5), ECDSA (22) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
+| Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | AES (size set by the key) (3), HMAC (1), Keccak-256 (28), SHA-2 (3), bcrypt (1) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
+| Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | Keccak-256 (28), SHA-2 (3) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
 
 _Effects: breaks — replace the algorithm; weakens — larger keys or outputs restore the margin; included in standard parameters — no action at standard parameter sets; only with superposition queries — not applicable to ordinary deployments._
+
+
+### NSA's CNSA 2.0 and this inventory
+
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 63; parameter set to check — 13.**
+
+| Algorithm (parameter set) | Rows | CNSA 2.0 expects |
+|---|---|---|
+| **Not in CNSA 2.0** | | |
+| Keccak-256 | 28 | SHA-384 or SHA-512 |
+| BLS12-381 | 11 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ECDSA (secp256k1) | 11 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ECDSA (P-256) | 8 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| SHA-2 (SHA-256) | 3 | SHA-384 or SHA-512 |
+| BN254 (alt_bn128) | 1 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| RSA (RSA-2048) | 1 | ML-DSA-87 where it signs (LMS or XMSS for software and firmware), ML-KEM-1024 where it encrypts |
+| **Depends on the parameter set** | | |
+| ECDH | 5 | P-384: CNSA 1.0 only; CNSA 2.0: ML-KEM-1024 |
+| AES (size set by the key) | 3 | AES-256 |
+| ECDSA | 3 | P-384: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| HMAC | 1 | HMAC over SHA-384 or SHA-512 |
+| RSA | 1 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 where it signs (LMS or XMSS for software and firmware), ML-KEM-1024 where it encrypts |
+
+_Not judged: 4 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 0 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry._
+
+**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 31.
+
+| Algorithm (parameter set) | Rows |
+|---|---|
+| ECDSA (secp256k1) — ECDH or ECDSA on a curve other than P-384 or P-521 | 11 |
+| ECDSA (P-256) — ECDH or ECDSA on a curve other than P-384 or P-521 | 8 |
+| BLS12-381 — Pairing-based cryptography | 11 |
+| BN254 (alt_bn128) — Pairing-based cryptography | 1 |
+
+_NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm._
+
+**NSA's timeline**
+
+| When | What | Sources |
+|---|---|---|
+| 2025 | Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 2026 | Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 13 Oct 2026 | CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added. | CNSA2-FAQ |
+| 2 Dec 2026 | Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim. | NSA-CSA-PQC-2026 |
+| 1 Jan 2027 | New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Operating systems: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| late 2027 | NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS. | CNSA2-FAQ |
+| 1 Jan 2028 | NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function. | NIAP-PL33 |
+| 2030 | Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory). | CNSA2 |
+| 31 Dec 2030 | NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 31 Dec 2031 | CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 2033 | 2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031. | CNSA2, CNSA2-FAQ |
+| 2035 | All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'._
 
 
 ## 9. Limitations and assumptions
 
 - This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
-- keys: ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java line 118: public key could not be parsed (ValueError)
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
 
@@ -673,90 +874,126 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
+| P2 | QSI-2026-70200 | Draw a fresh random nonce per message (96 bits for GCM, or XChaCha20 with 192-bit nonces), or use a misuse-resistant mode (AES-GCM-SIV); confirm by hand whether the key is single-use. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
 ### 90 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-49866 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49863 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49864 | Add BLS12-381 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49865 | Add RSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49860 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49861 | Add BN254 (alt_bn128) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49862 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P4 | QSI-2026-49866 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-49863 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49864 | Plan migration of BLS12-381 to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-49865 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49860 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49861 | Plan migration of BN254 (alt_bn128) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-49862 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
+| P3 | QSI-2026-70199 | Add ECDSA (the wallet's transaction signing) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70198 | Add ECDH (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70195 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70196 | Add BLS12-381 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70197 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70192 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70193 | Add BN254 (alt_bn128) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70194 | Add ECDH (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P4 | QSI-2026-70199 | Plan the move from ECDSA to the post-quantum signature scheme that each network adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70198 | Plan the move from ECDH to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDH here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70195 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70196 | Plan the move from BLS12-381 to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds BLS12-381 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70197 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70192 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70193 | Plan the move from BN254 (alt_bn128) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds BN254 (alt_bn128) here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70194 | Plan the move from ECDH to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDH here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70201 | In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
 
 ## 11. Tools used
 
-- blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.0
-- hndl 1.0.0
-- inventory_document 1.1.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
-- tls_code 1.1.0
-- tls_live 1.0.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- pq_diversity 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
+- tls_live 1.1.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.20.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
 
-1. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-2. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-3. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
-4. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
-5. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-6. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-7. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-8. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-9. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-10. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-11. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-12. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-13. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-14. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-15. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-16. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-17. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
-18. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-19. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-20. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-21. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-22. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-23. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-24. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+4. Arc documentation — Post-quantum security ("SLH-DSA-SHA2-128s signature verification is live on Arc mainnet") — Circle (docs.arc.io). <https://docs.arc.io/arc/concepts/post-quantum-security> (read 2026-12-23; post-quantum transaction signing is a future milestone that waits for EIP-8141)
+5. BEP-736 — Post-Quantum Signature Verification Precompiles (ML-DSA-65 at 0x71, SLH-DSA-SHA2-128s at 0x72) — BNB Chain. <https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md> (Draft; active on the Chapel test network since 21 December 2026 (upgrade Hooke), mainnet targeted for mid to late January 2027. A wrong signature or malformed input returns 0 and does not revert)
+6. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+7. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
+8. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
+9. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+10. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+11. CWE-323 — Reusing a Nonce, Key Pair in Encryption — MITRE. <https://cwe.mitre.org/data/definitions/323.html> (weakness catalogue entry: a nonce reused under one key breaks the confidentiality of stream and CTR modes and, for GCM, the integrity as well)
+12. Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers — Circle. <https://www.circle.com/blog/circles-post-quantum-readiness-targets> (published 2026-12-14; asks the ecosystem to aim for the same date)
+13. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+14. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+15. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+16. EIP-8051 — Precompile for ML-DSA signature verification — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8051> (Draft (created 2025-10-15; revised on 10 December 2026 to ML-DSA-65 and ML-DSA-87 only))
+17. EIP-8052 — Precompile for Falcon support — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8052> (Draft (created 2025-10-17))
+18. EIP-8081 — Hardfork Meta - Hegotá — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8081> (Draft; no activation epoch set for Sepolia, Hoodi or mainnet (read 2026-12-23))
+19. EIP-8141 — Frame Transaction (protocol verifiers for secp256k1, P-256 and the hash-based leanSPHINCS signature) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8141> (Draft; Scheduled for Inclusion in the Hegotá upgrade since 27 August 2026 (EIP-8081). In the draft of 22 December 2026 a leanSPHINCS public key takes 40 bytes and a signature 6,772)
+20. EIP-8355 — Precompiles for ML-DSA Verification (levels II, III and V) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8355> (Draft (created 2026-07-30); declined for inclusion in the Hegotá upgrade (EIP-8081))
+21. ERC-1271 — Standard Signature Validation Method for Contracts — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-1271> (Final)
+22. ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-7913> (Final)
+23. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+24. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+25. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+26. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+27. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+28. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+29. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+30. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+31. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+32. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
+33. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+34. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+35. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+36. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+37. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+38. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+39. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+40. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+41. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+42. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+43. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+44. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+45. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+46. Tempo — Network Upgrades: T15 adds post-quantum signature types (SLH-DSA-SHAKE-128s, ML-DSA-65) that let every account move to quantum-safe keys at its existing address — Tempo (tempo.com). <https://tempo.com/docs/protocol/upgrades/network-upgrades> (read 2026-12-23; final scope published on 14 December 2026; targets: test network 7 January 2027, mainnet 12 January 2027)
 
 ## Appendices: Cryptographic inventory
 
-By origin: dependency manifests 5 (5 Shor-breakable) · own code 72 (37 Shor-breakable).
+By origin: dependency manifests 5 (5 Shor-breakable) · own code 75 (36 Shor-breakable).
 
 | Algorithm | Parameter | Library | Quantum status | Classical status | Count | Locations | Examples |
 |---|---|---|---|---|---|---|---|
+| AES (size set by the key) |  |  | reduced margin (Grover), approved | acceptable | 3 | 3 | ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/transport/SharedDiscoveryDemuxHandler.java:81; ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java:111; ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java:75 |
 | HMAC |  |  | reduced margin (Grover), approved | acceptable | 1 | 1 | ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java:73 |
 | bcrypt |  |  | reduced margin (Grover), approved | acceptable | 1 | 1 | app/src/main/java/org/hyperledger/besu/cli/subcommands/PasswordSubCommand.java:95 |
-| Keccak-256 | Keccak-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 29 | 29 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/Hash.java:94; datatypes/src/main/java/org/hyperledger/besu/datatypes/Address.java:158; datatypes/src/main/java/org/hyperledger/besu/datatypes/Hash.java:80 |
-| SHA-2 |  |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 3 | 3 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java:118; ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/MainnetBlobsValidator.java:247; ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java:71 |
-| CTR mode |  |  | n/a | acceptable | 1 | 1 | ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java:75 |
+| Keccak-256 | Keccak-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 28 | 28 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/Hash.java:94; datatypes/src/main/java/org/hyperledger/besu/datatypes/Address.java:158; datatypes/src/main/java/org/hyperledger/besu/datatypes/Hash.java:80 |
+| SHA-2 | SHA-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 3 | 3 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java:118; ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/MainnetBlobsValidator.java:247; ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java:71 |
+| CTR mode |  |  | n/a | acceptable | 3 | 3 | ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/transport/SharedDiscoveryDemuxHandler.java:81; ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java:119; ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java:75 |
 | BLS12-381 |  |  | vulnerable (Shor) | acceptable | 11 | 11 | datatypes/src/main/java/org/hyperledger/besu/datatypes/Address.java:71; evm/src/main/java/org/hyperledger/besu/evm/gascalculator/OsakaGasCalculator.java:17; evm/src/main/java/org/hyperledger/besu/evm/gascalculator/PragueGasCalculator.java:17 |
-| BN254 (alt_bn128) |  |  | vulnerable (Shor) | acceptable | 1 | 1 | app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java:66 |
+| BN254 (alt_bn128) |  |  | vulnerable (Shor) | deprecated | 1 | 1 | app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java:66 |
 | ECDH |  |  | vulnerable (Shor) | acceptable | 5 | 5 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/AbstractSECP256.java:171; crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java:93; crypto/plugin-api/src/main/java/org/hyperledger/besu/plugin/services/securitymodule/SecurityModule.java:75 |
-| ECDSA | P-256 |  | vulnerable (Shor) | acceptable | 10 | 10 | app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java:1546; app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java:54; app/src/main/java/org/hyperledger/besu/cli/options/NativeLibraryOptions.java:63 |
-| ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 10 | 10 | app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java:45; app/src/main/java/org/hyperledger/besu/cli/options/P2PDiscoveryOptions.java:91; crypto/algorithms/build.gradle:55 |
+| ECDSA | P-256 |  | vulnerable (Shor) | acceptable | 8 | 8 | app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java:1546; app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java:54; app/src/main/java/org/hyperledger/besu/cli/options/NativeLibraryOptions.java:63 |
+| ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 11 | 11 | app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java:45; app/src/main/java/org/hyperledger/besu/cli/options/P2PDiscoveryOptions.java:91; crypto/algorithms/build.gradle:55 |
 | ECDSA |  |  | vulnerable (Shor) | acceptable | 3 | 3 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/AbstractSECP256.java:376; crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java:213; evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java:142 |
 | RSA |  |  | vulnerable (Shor) | acceptable | 1 | 1 | ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java:107 |
 | RSA | 2048-bit |  | vulnerable (Shor) | acceptable | 1 | 1 | ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java:107 |
@@ -1116,7 +1353,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | consensus/ibftlegacy/src/main/java/org/hyperledger/besu/consensus/ibftlegacy/headervalidationrules/IbftExtraDataValidationRule.java | 5772 | `5cae6604672cf4391f5373d0cd3f6144be9ce03eaa933cb6bf4a850b2e882b60` | 0 |
 | consensus/ibftlegacy/src/main/java/org/hyperledger/besu/consensus/ibftlegacy/headervalidationrules/VoteValidationRule.java | 1949 | `6f45b59226fe6c6fd61393791df8e442cd81988f43592f5c9036005bf76b15ed` | 0 |
 | consensus/merge/build.gradle | 3263 | `55b1754464a9fcf81a990cf1c5c22cf61a8489e28dd64af9ae7d9dc29cd7115e` | 0 |
-| consensus/merge/src/jmh/java/org/hyperledger/besu/consensus/merge/blockcreation/PayloadIdentifierBenchmark.java | 5252 | `0b6fe1b65123f62c90660e81b9a6e2ad4250560501bd6e630701c9996c4ff6c8` | 0 |
 | consensus/merge/src/main/java/org/hyperledger/besu/consensus/merge/MergeContext.java | 5159 | `8e207b8cf1480c8cbfaa8471bde0f5a933f843a94895f807c25f5a459dd54751` | 0 |
 | consensus/merge/src/main/java/org/hyperledger/besu/consensus/merge/MergeProtocolSchedule.java | 5839 | `a36d3045b5d2f66c13bbedd90acb94e0c7f1f2bc7b854b951875d5e493673ca7` | 0 |
 | consensus/merge/src/main/java/org/hyperledger/besu/consensus/merge/MergeValidationRulesetFactory.java | 3700 | `7c21a1c27b2a20d89ce853f083b0154a3bbfccd4dbdf5a541628230f18184670` | 0 |
@@ -1327,9 +1563,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | ethereum/api/plugin-api/src/main/java/org/hyperledger/besu/plugin/services/rpc/RpcMethodError.java | 1812 | `d06ad8f6a6d8f2e30ab72e11d66f6918c107af7a37d9adc966b5beb5ed887896` | 0 |
 | ethereum/api/plugin-api/src/main/java/org/hyperledger/besu/plugin/services/rpc/RpcResponse.java | 896 | `4ad10c3ac312bcdad0f79627b4fcd36315e796fd563c3958d4a936d6f91380ab` | 0 |
 | ethereum/api/plugin-api/src/main/java/org/hyperledger/besu/plugin/services/rpc/RpcResponseType.java | 944 | `a6617f02ff5a29692a35ee47b7fe268d210abec9ad34c821c490d7e5455658bf` | 0 |
-| ethereum/api/src/jmh/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/CompactHexBenchmark.java | 2951 | `d217687d7843d30fbedd78cfa9939fdc9746db9bf53b43f7e159214d3b703f92` | 0 |
-| ethereum/api/src/jmh/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/engine/EngineGetPayloadBodiesParallelBenchmark.java | 6116 | `117bb81b6db976354ffb2a06ecaa1a2c8f6ae8d2d5b358c91057448e030662f5` | 0 |
-| ethereum/api/src/jmh/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/results/QuantityLongToHexBenchmark.java | 4764 | `20ed0c270101e7974cf931cc5731c42fb8a7db1679d70a36cad7f9fd10384b57` | 0 |
 | ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/ApiConfiguration.java | 7190 | `a502d8e4683a3c2edd5c81e167f0531ab1d6fa57cffbf37d0b527190b11ad9c8` | 0 |
 | ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/graphql/GraphQLConfiguration.java | 10177 | `8a38057691a13232f7fd478fd681f9180e4fb14ffe5cd7a16590749101dd99ca` | 0 |
 | ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/graphql/GraphQLContextType.java | 1421 | `b3980ebd6beb58ca74abb1c72a6b26a00cc6d00e409c65d603744a0e97f7c15e` | 0 |
@@ -1899,122 +2132,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | ethereum/core/plugin-api-worldstate/src/main/java/org/hyperledger/besu/plugin/services/trielogs/TrieLogEvent.java | 1284 | `17ddd34ee870a675f85b39e9f8e909ae318a491615c50205836e899a62237946` | 0 |
 | ethereum/core/plugin-api-worldstate/src/main/java/org/hyperledger/besu/plugin/services/trielogs/TrieLogFactory.java | 1451 | `eec1a5086c61bb75a947bc4088e19dee0c0ae4de5e85e52e2d7e7a279de12dde` | 0 |
 | ethereum/core/plugin-api-worldstate/src/main/java/org/hyperledger/besu/plugin/services/trielogs/TrieLogProvider.java | 3041 | `cce44c2b632e176c8e9269ca4f0ee1cb14f7bec99dddce61681816cd3747c549` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/core/TransactionTypeBenchmark.java | 1923 | `d16c0681b8ff9b849d4dda6fa3dbee7da46a3a1bf04838129fae51f13cc1fbef` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/mainnet/block/access/list/BlockAccessListItemCountBenchmark.java | 4257 | `01299c8bc7fe5437e943086b7408b4593558195a6ccf1cf075fc0bd3ce6c3ed8` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/trie/TrieHashingBenchmark.java | 6976 | `0d27332c13817931d38317f5ee471886b1559f9b90b3a56a50524f0a995f335c` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/trie/pathbased/bonsai/EvictedCodeCallBenchmark.java | 8552 | `7c312471a23a780747265c84ef103609b72782806b206d55fb48d3dae647ab81` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/util/AddressStorageSlotKeyHashing.java | 3758 | `10360fac9600ad064a3cb132a72b2b3030fc7c67d942b1f3cd66ab0f81eef4db` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/util/Range.java | 3062 | `3fc519774571be9ce751c00ea4be2bfd6994d305a693777765d1719909d3299f` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/CodeJumpDestAnalysisBenchmark.java | 13077 | `f419ba712f34a567399aa5817659eb576e3637d040386272a7144ee0d7fdedfa` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/AbstractSarOperationBenchmark.java | 5112 | `e6da80b073c504cd7be0755e7174e826106cc39e3f426cfd02cc1599c236fcad` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/AbstractShiftOperationBenchmark.java | 3360 | `cc6f89cfd72b02db802f27c5d54a9fa2cb24f99dee944657efb10c969775ffc5` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/AddModOperationBenchmark.java | 2872 | `ee70fb4ed740ab32acfedc060b78058c5f2f1f8b72304770c4cd1017ec8f4d90` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/AddOperationBenchmark.java | 1614 | `4f89dc23a998f80b1fe2719d6519f1709f2f223516727c479aa1395392f796f5` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/AndOperationBenchmark.java | 1339 | `07100283a4768e752ff40fa24e98cb1f0e093cacd221f594a4213de1a76d4def` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/AndOperationOptimizedBenchmark.java | 1379 | `063c497fce0b9726a9113c13256102290dc937456f796ca0c06fd4d591fbd839` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/BenchmarkHelper.java | 10168 | `75bf6c4798ad598afe8ebec6abd3e3002cfd953b5283b32e08bf5f2c2ac1b91a` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/BinaryArithmeticOperationBenchmark.java | 5495 | `b6556c25e2fd196a7be510dd14c51de75fbab61896eed9dc1182c2b66f7c6789` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/BinaryOperationBaselineBenchmark.java | 1118 | `b3c38b5f54d051e1bd52eb85e2d9f94464a22d5f635af88888008d0e17715bb5` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/BinaryOperationBenchmark.java | 2349 | `e7f2557eac81865f3343a901f59684c023015af4daa6432fca70d1cb296d5e79` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/BinaryOperationNoPushBenchmark.java | 2362 | `87cf2efbb58c8671a894e40d165db017dee34a12fab7c65ce5999ddb98b4883a` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/BlockHashOperationBenchmark.java | 3439 | `ba379ac2c7f85c50e89cd1b432eb48ddfec06d2f6a1413cb0725489686a34d92` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/CallDataCopyOperationBenchmark.java | 3907 | `a2b94e68d338ee6211c223bf6e0db0433dcc0878098cea788389e4513a280b1e` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/CountLeadingZerosOperationBenchmark.java | 4209 | `768971694970b0f8fa6e02393b22deb814d75df09a2f447a3818a082b077d6e9` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/DivOperationBenchmark.java | 2077 | `7c29c93fbe11867a3da9a62370ce24356651a70d07cf6dfe777c639f0983fdb2` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/DupNOperationBenchmark.java | 1785 | `5164b4752c8cb3995caaca7e47165699e102c2d4239cab03cace5fc9d38f9529` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/DupOperationBenchmark.java | 2579 | `0494b50a33893a81772acb8ef5659cc8066f1a1daa00f0445bb82cfc1127bafa` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/EqOperationBenchmark.java | 7014 | `b972c57fd817692663aa9c086c1de68922929b50f3f5bf61e5a57f25c96751e9` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/ExchangeOperationBenchmark.java | 1905 | `6bf7d7d91b183c70ebdb525307d2dac032122c075a1a5f2aadb4ca7a8feb841c` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/ExpOperationBenchmark.java | 1295 | `d5c7d817662634e805f5c99164223fe07684b6f97beb7d901af57aaac7480877` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/GasCostBenchmark.java | 980 | `aa2fcfdf091d8dbc22ec5199553ec73d4ce0e4ab50e80c4b8b67917bed264cc0` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/GasFormulas.java | 1589 | `7c459e5f4ac04f405aeaad7c35f06f80aed0f0712cc73f57335b32406af22aae` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/GasProfiler.java | 7130 | `6c0ed71cb504b1a285573b0e8fb3d69634ca09c94fe5a62152002119959e2eca` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/GtOperationBenchmark.java | 1335 | `0129dc1e196b64329ad95b463c6a5d48a0f33fb88f6f51501a101e8851c9859d` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/ImmediateByteOperationBenchmark.java | 3706 | `66be7b9b3190640cfaadb5e4d5af076e06b69a58cdd8f06ed2f7579c721ac651` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/Keccak256Benchmark.java | 2548 | `d658512db4c8a1d19191a6b3a02a841e1dacc49c87fae453fa56ce60e0dd414a` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/LtOperationBenchmark.java | 1335 | `d8880ab3345f679ee7a7063ae82e4ec8aae83bd31ac728ea0eb7bbe1af1f8037` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/ModOperationBenchmark.java | 1934 | `550c57408d6386894379f4fdb82af0a71b93ed4111025521d40d59d75a3c2561` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/MulModOperationBenchmark.java | 2872 | `e1d6647cba2d99b7472b732b9ff8721f50596d8fb2e750bfc43e816619437d38` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/MulOperationBenchmark.java | 1587 | `c34e0645c3e40dbf274b3c3efbae89d0b29ac16807dc2f386f36d851e6088afe` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/MulOperationOptimizedBenchmark.java | 1623 | `9cc1d4f2ab5b3ec09daf7dc77c791c1030e6e06b720d8caab45983a4d72af91e` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/NotOperationBenchmark.java | 1338 | `1d2eef80f27d39cccd8e200dbb40597c61525d2537734434d73305a47707ffc1` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/NotOperationOptimizedBenchmark.java | 1378 | `c68c3b1376aad8eaba18590b57df69664f7ce516b7b0956d11f98ed3307d537b` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/OperandStackBenchmark.java | 2214 | `679117665970b621d335d6880c68556ac3ead63eb2a072f2e144d05dbaaf7cdb` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/OperationBenchmarkHelper.java | 5915 | `9657f63a5bb7c8729b300f94e08ea9ba8e910b1bb41e82dd0ee1afc9df4ae114` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/OrOperationBenchmark.java | 1335 | `ea162a2cb95d8eda43dc385d602ebf13c01170aa502cf9fcaf7e5a6f4f1cc73d` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/OrOperationOptimizedBenchmark.java | 1375 | `abf5e04169cdc2a56a424db01b9a427b3f327f379b03e0ba922b6872fbc792f2` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/PopOperationBenchmark.java | 2731 | `75f1da408c0127d546dce4501c2782fad8d5d3033ad4fea8f1b448ce92bed1fd` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/Push0OperationBenchmark.java | 1938 | `f21b5cb547f96a8e3acba8fd5f7417130c2fd3cfcc08f30082a0d479600936fb` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/PushOperationBenchmark.java | 2024 | `f820e7ae00f03bbfec410794ffcf1e5bdc3dfc64f094790978a657a02bbe6766` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/PushOperationBenchmarkBase.java | 4741 | `afdf8621a664d4c0171c530384374718323aaf90cd73032ba868fb7e4982ab0e` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SDivOperationBenchmark.java | 2001 | `d804169acbe0c34ffc07efa01b931a64e5d525c72feb872a98c11e4b7bd3ceca` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SHA256Benchmark.java | 2430 | `a00ead1a1e6d5d69f7c12628c25283689617ba4934584d2e4c1cc0d62ea2a77e` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SLtOperationBenchmark.java | 1339 | `d9b5375aa080d17248aa60ba5c75b193300c5abd10e6aac1c19763430fed8f39` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SModOperationBenchmark.java | 1981 | `27bbb12fdc4db1cff0c21eb7a0166ab76b3f3bcfbcec01515109403ac2dc90c2` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SarOperationBenchmark.java | 1426 | `132c2c855b7fc639e1b36da08af3803560ed0b7fe016c3202aa2a5da8c16a288` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SarOperationOptimizedBenchmark.java | 1463 | `678cc1c113be48adcdcb20000d9555c62fd6c79746294517b28e13b8340c2da1` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SelfBalanceOperationBenchmark.java | 3916 | `2536fd02f90c36df02577828bbad93feb52bde31852c58714acff7d9687e1905` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/ShlOperationBenchmark.java | 1416 | `2de999d1b6a09943f74d2849e2812ba4c5b7edb0b9e6fb5bd5927c5e7417a53a` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/ShlOperationOptimizedBenchmark.java | 1453 | `754b5c853c282227c0aa98245940634276a00b08f4cafd03e93bf0858064f911` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/ShrOperationBenchmark.java | 1425 | `44d78b92fa90f4dcd5e102b4127d4df92b6c1e856b4e5730fd0a97e1e55f1d61` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/ShrOperationOptimizedBenchmark.java | 1462 | `33a8869aa722bf4d629dcbbb6248cb63d98e5f7203c1c2bb6684d4e31ceecb90` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SignExtendOperationBenchmark.java | 1371 | `2584ca696acfd60e4580c7c4b64b1ebe507c6be3499be62372854691701b7fd6` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SignedBinaryArithmeticOperationBenchmark.java | 2400 | `b0551677748535b0094259a84064888ba170212a6d6c9e3dc8efdd6a8d79571e` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SubOperationBenchmark.java | 1587 | `78a85198bf6e2e65483a22279277709d84dce375e1b15556abe6ecd9fa2134f8` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SubOperationOptimizedBenchmark.java | 1623 | `02d0089a82e0f0a465f42909bfc380bdf6444c9cbb7a0972864e63a26cb924f7` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SwapNOperationBenchmark.java | 1796 | `648b764ee6660b31a330dd7d1bba6040e5cdf00396a5160ea3b3d4804b0adc1d` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/SwapOperationBenchmark.java | 2561 | `11144c4fb4d1f681d71068d04509c2171d35b8b845147d0caa125d320781bde7` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/TLoadOperationBenchmark.java | 4274 | `a4a615c5cbe65ba45d7ab89edff8d76c6b2ebd5eeb167390715b3933576b6326` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/TStoreOperationBenchmark.java | 5263 | `5bc31b9411558d0572bd39972b881cfbce1c5d06e0814557f3391c40f0d9b7de` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/TernaryArithmeticOperationBenchmark.java | 6025 | `f036afcd9b1f87edbc45eef68d8e95f5bad23bf557cb9594278ebd0191d277ef` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/TernaryOperationBaselineBenchmark.java | 1150 | `861164538d0a0300970ee7573b4e66589e2198acc27609b2b1b932ca1fb930ff` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/TernaryOperationBenchmark.java | 2489 | `b28b960d7632fdc73ada02578c745839797a5c577eb35beba0e6a6c2a8d725c4` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/ToFastHexBenchmark.java | 3710 | `d546ee4f6a92cb3460c3aac374ebe1a9ad0edcc89866fab8f2a7af29d8cc3547` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/UnaryOperationBenchmark.java | 2236 | `740e469f6469274add10eee0978176eb5c9c33adf3e6732def72221b9ea6f8bb` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/XorOperationBenchmark.java | 1339 | `a2d74c200130a34490d354a13598cecdca21f49af0d793f7dfa7051e1c2bb5cc` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/XorOperationOptimizedBenchmark.java | 1379 | `69d67948dc095bb3628c8e3fc4cc0c6ced08e05d54e1dc7d4c0f43489ba279c2` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/AbstractShiftOperationBenchmarkV2.java | 3541 | `54fc404b9d0f19fdcada417ae595366caf3ad16794069bf70b028bff648fc30b` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/AddModOperationBenchmarkV2.java | 2471 | `cff51f55539408281f2399e50a764ef02bb4865154625ec5492fa2f445b449be` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/AddOperationBenchmarkV2.java | 1314 | `c0b147fcfbf83cd4cba0f3d54f65a4c0faf37e53ae9dd6de949dd99c0f20ff12` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/AndOperationBenchmarkV2.java | 1069 | `90022dcc7e268d678403b4ebb26ce5a7dba9ef861fa69f67b860eed036193179` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/BenchmarkHelperV2.java | 6433 | `da8f5edcd1c343f3101e94604eb9ddfa459a8f3a667467a450e0bd01e599d342` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/BinaryArithmeticOperationBenchmarkV2.java | 5872 | `84ead7d7eb2356badb2bf9d7fd5831a0cc02ebcb61dff75f9ddaf53cd7dea6a4` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/BinaryOperationBenchmarkV2.java | 2437 | `67e9d89350d32c87ac996379fd49cd11a0447d7dc4f3daf388b6fa25dc585573` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/BlobHashOperationBenchmarkV1.java | 2696 | `977302f19deb60d16538557dda612914f597559da6d16cd1cd50abd820203d26` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/BlobHashOperationBenchmarkV2.java | 4396 | `0bd8eb6a99dc6fe04c26eda0ddac8ee4d673c03172f9684276bb0f83014eb4d7` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/BlockHashBenchmarkChain.java | 3316 | `4b7038828179243d796af24d4956b923b45d7a17ab77a99a95bd8a5551d28225` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/BlockHashOperationBenchmarkV1.java | 2521 | `5259aec0495d70c33df0013fcb85d5526c613b271bd2486e517980aac37d6f0b` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/BlockHashOperationBenchmarkV2.java | 3826 | `71c6b591b4982768a45b91d431e7dfe600e4c8478eaee429cd8a9eef30f0e322` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/DivOperationBenchmarkV2.java | 1749 | `333d5c9500e20490fe58af36ed6840a35b9fdb9822af2a34e3b71bbd5435d044` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/DupOperationBenchmarkV2.java | 2347 | `f1c8455efbf5f02fcb84fee0452d8a3e8d438fb7d4b0f4fd9357af5bb5099fc4` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/MemoryOperationBenchmarkV2.java | 5351 | `8ecb7fb40a7137e9112bd236484ad632860b60633e9e052f02c63045782cb7ae` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/ModOperationBenchmarkV2.java | 1634 | `a7162f1054c30c37105ca364720f89b1c840afe786d05b734a38f1475abd6dae` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/MulModOperationBenchmarkV2.java | 2466 | `378d26fb54728fa6f115c62383770b59f0c3701cd9cd96baa15b4a7a3638d067` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/MulOperationBenchmarkV2.java | 1314 | `d18a48af08eb7b5510e3008020d0a2b6efa2f8dbe314d93bfda829b427090804` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/NotOperationBenchmarkV2.java | 1068 | `29cdd3a769726d140a07ade14bc2dafe6a4b619154bbb07ed4add7cbca23863d` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/NumberOperationBenchmarkV1.java | 2842 | `9dcc69fd911a04dd918a1e164da310ca742cb18400e58a1898d9141e258c8f8b` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/NumberOperationBenchmarkV2.java | 2998 | `73cfed61490ec3a997d39621591987cd5d2b7fb9877671fe3bb56922dc438ff4` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/OrOperationBenchmarkV2.java | 1066 | `3d003d256df1ebbf8d196d0e6a920b16061ae380fd956754f56dc1deb034440a` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/PopOperationBenchmarkV2.java | 2513 | `32c7fe1667f2e39dfd8908caadbb46cc9f2467e7bf5406627cdb494a49e56f8c` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/PushOperationBenchmarkBaseV2.java | 4835 | `ced28fd998c73d25f4550569e8880386a68c6871dfefa5ac46cb4e1630936aff` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/PushOperationMultiLimbBenchmarkV2.java | 1983 | `66f1bf3f2d81d779049d45ae4a07037efc281f4702441920775b63f70a61d9c4` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/PushOperationSingleByteBenchmarkV2.java | 2172 | `d13528e6e248042d45c8bac08bb09cd8c65b537aa6d1daffbb8c30aa59522992` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/PushOperationSingleLimbBenchmarkV2.java | 1976 | `afabec739d4508be545b73a965d8d0dfb7f687fc13f2d4c0462ac8fe635ac2b9` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/SDivOperationBenchmarkV2.java | 1700 | `e00d2e773175574edfec57593ec0d224d2b43bc06825f34156a17fd7be5d9e9a` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/SModOperationBenchmarkV2.java | 1680 | `12becdde9f2f64c1783fe41a3aa3da46d9df9219da87fc79d181e7fa608dc251` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/SarOperationBenchmarkV2.java | 4775 | `275dd7fc29ad4e6951cf42286565f729b04e1a5b00c1eac4f71fe3efc2f5e8ad` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/SelfBalanceOperationBenchmarkV2.java | 3870 | `1824bf24b31ab8708b4f5cd550fcc42861b5c5e3f1233611b510ce398227fd57` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/ShlOperationBenchmarkV2.java | 1076 | `cb5fa10c88d7bffaf803b29ab2f83917b7b6dbd2e073281cab690ef483890af5` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/ShrOperationBenchmarkV2.java | 1076 | `00ff3edeb7052870fb3a31950483d9b87cb7ce78507599bf94bcf0a297b7d0aa` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/SignedBinaryArithmeticOperationBenchmarkV2.java | 2418 | `202f9a568b4d4b78ab1a929c747f10425fc1c9bbb647958a392c6f59086660a4` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/SubOperationBenchmarkV2.java | 1314 | `7a70e4c9335b85c2371cb3e63e3b0b8166a825e4c2d8bb9cd0e306618a049e19` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/SwapOperationBenchmarkV2.java | 2310 | `ea4b49a4d397b152b5f567c5eaa943f0f37e9319c97f62fd43791c93f0438e27` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/TernaryArithmeticBenchmarkV2.java | 6158 | `e5eee0868f44965111238c84547dd9ccb8fa93f394fd2bf056bbf77ed5d27a6a` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/TernaryOperationBenchmarkV2.java | 2607 | `ad93d5c94f7089509c497bb9ba93b3ee45b2a3c9f4fb0661e5526d69955ff66d` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/TimestampOperationBenchmarkV1.java | 2872 | `e7d6c80dadde6bb9d4a8eab91c9873dd1fb142a38e534f2778e5ca4c53e9a66b` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/TimestampOperationBenchmarkV2.java | 3046 | `38590dbdbbf36735c4727c7f16df11671d27111090258f93e7325cf7eacf1b56` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/UnaryOperationBenchmarkV2.java | 2267 | `a19adaf49674ee307466d4f2450bd3cedf05f7033ea02a7d8968a55aaf7e14c3` | 0 |
-| ethereum/core/src/jmh/java/org/hyperledger/besu/ethereum/vm/operations/v2/XorOperationBenchmarkV2.java | 1069 | `cf95abe78b4b1fd5acf304134e8105724c81f00964d824619cf442efb486b836` | 0 |
 | ethereum/core/src/main/java/org/hyperledger/besu/ethereum/BlockProcessingOutputs.java | 9343 | `27e2a8a6595601fd82fae4f512f41974fda5f2df73a7871fc20c7b9ab45ae160` | 0 |
 | ethereum/core/src/main/java/org/hyperledger/besu/ethereum/BlockProcessingResult.java | 8062 | `da97c0b70ed64961499b871b502bea022eb3148fd227bc6d44402e2df52a2ff6` | 0 |
 | ethereum/core/src/main/java/org/hyperledger/besu/ethereum/BlockValidationResult.java | 4953 | `32d9aa2acdd6e8b37e3cd1f2fbefe9175bcb5520f9a6aa8e5e9678ac0471ba97` | 0 |
@@ -3065,7 +3182,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | ethereum/referencetests/src/main/java/org/hyperledger/besu/ethereum/referencetests/StateTestVersionedTransaction.java | 12395 | `96bfb1e999d3ff331656fc3be6ad387328d2da821040a6af910c1d770d911168` | 0 |
 | ethereum/referencetests/src/main/java/org/hyperledger/besu/ethereum/referencetests/TransactionSequence.java | 927 | `7a4d656b3fdf27a50a261643d04519b56bdcca1fa46eacd3ed7a9946afc8efa6` | 0 |
 | ethereum/rlp/build.gradle | 2325 | `944505a3beaaaaa0fe3fe28a8755ee106848e32bd883f1dfc9c489f6f2778505` | 0 |
-| ethereum/rlp/src/jmh/java/org/hyperledger/besu/ethereum/rlp/RLPBench.java | 2271 | `5ce76c655d5a25ad4658bc4704cabba39ab77fbe1369ef090c1f5bf001039ad7` | 0 |
 | ethereum/rlp/src/main/java/org/hyperledger/besu/ethereum/rlp/BytesValueRLPInput.java | 21866 | `d1d62dc613e658cf89601d3bb8e764ff14115196575abbb997d0ad7db10e714e` | 0 |
 | ethereum/rlp/src/main/java/org/hyperledger/besu/ethereum/rlp/BytesValueRLPOutput.java | 8407 | `194df5da81ca9b2c26f03321b42511298adc235acc5248a1eee78f3eae4c650c` | 0 |
 | ethereum/rlp/src/main/java/org/hyperledger/besu/ethereum/rlp/CorruptedRLPInputException.java | 892 | `9e47151be7e85f1e146792ea9dac8165ef0390c052db84ae3eea3194837c329c` | 0 |
@@ -3639,20 +3755,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | services/tasks/src/main/java/org/hyperledger/besu/services/tasks/TaskCollection.java | 1796 | `a98e352504e99471b88928d0d257b881c0965b15920d3ab2f537433fea7aaf91` | 0 |
 | services/tasks/src/main/java/org/hyperledger/besu/services/tasks/TasksPriorityProvider.java | 937 | `dea56b4a3becd93c5aab8a15aac05d4bfd52aff410781a3eb171102f6b655929` | 0 |
 | settings.gradle | 2750 | `1196118fe1f500c212c84b9c0b4804c30b53b1bc894bb1ca1f061f5792b03dc0` | 0 |
-| testfuzz/build.gradle | 4612 | `dba0f69651eaba69845893f0a8fb6d587739f0d835b077065c0dff2e3326e4f3` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/BesuFuzz.java | 1295 | `02cc29370a2ff1f013c69dfd0430f9c650b892eaf35d771a74f6996e5e0b4e79` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/BesuFuzzCommand.java | 2424 | `437d7693796ba1a48b108a66eae4513cda76c4433fd01bcd041e5013eeb5290c` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/FuzzingClient.java | 771 | `37e9241dbbe6a291e7e2c52ee72ac5a97504d67898b8ee0e556011d8bbcdf4c8` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/InternalClient.java | 1529 | `7f33a8aa7a2fe07782b3523a23e6d106f8155c4f5e96853ff4e13ba3e4ec43c5` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/P256VerifyCorpusGenerator.java | 10775 | `4c60601fa145b119bba82dd37ca493e0b61afd1100ec10cbde9d26f7851837d0` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/P256VerifyFuzzTarget.java | 36050 | `ce4623a7ed165138861a3b8ec168ed5fb10994e4f962be52ee00e9e10240a704` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/P256VerifySubCommand.java | 6480 | `3e501bf0a07ba71a61bad69dc4f73f4d98dc37c88918212438b6abda1ac83728` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/SingleQueryClient.java | 2913 | `e873c4fc585e5dc6bb6436263840d0a1d3465bcbc2faa82c74b3aa73da4dd8e5` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/StreamingClient.java | 1675 | `160091b60b25d4efa35a80af690a8239dbf6e7563db346e6839365d87d04528d` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/VersionProvider.java | 1657 | `021ccb0fdd14ad2fbdcc5a354864faea36fd9911c07dd7e6b5d71dfcf633757c` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/javafuzz/Corpus.java | 13728 | `2bb1458c2c3809d4b6bba747ef43cf9c672951cabd214f640a7e6f91289808b2` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/javafuzz/FuzzTarget.java | 1028 | `8d953f25eb32c105dc2f4ca3ae13cada5e2bc9370626b573cf024d59e84661dd` | 0 |
-| testfuzz/src/main/java/org/hyperledger/besu/testfuzz/javafuzz/Fuzzer.java | 10058 | `4a84697b2487f2567532a9c05ae88a9add587a5fc25d473ebe1ee9ca3776b40f` | 0 |
 | util/build.gradle | 2717 | `d5d8c539e34da4fab9dc0954caff93aa0e3c1d2cb97fdbaa56c7a8ce5e9179ab` | 0 |
 | util/src/main/java/org/hyperledger/besu/util/BesuVersionUtils.java | 4638 | `04da9b1f6166c77e590add595008928cf0f4840ee1f78b92317a4547b275014a` | 0 |
 | util/src/main/java/org/hyperledger/besu/util/EndianUtils.java | 1545 | `629fd01cdf73c232be4c5681ef1e8706f0ca0559f2376b96717896beed631db0` | 0 |

@@ -4,29 +4,29 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-11-24 11:53 UTC |
+| Report date | 2026-12-24 19:45 UTC |
 | Report version | 1 |
-| Audit run | 60149455-d756-4fae-b005-0222417ff078 (Document audit) |
-| Analyzer engine | qsi-engine 1.20.0 |
+| Audit run | 5e5ea2fd-88c6-4e34-94d4-14557b83b0d5 (Document audit) |
+| Analyzer engine | qsi-engine 1.57.0 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `a3022d675db4507885eafda80ccb312cec929c7f1cb8fb6535eaf1a9e4579994` |
-| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| Content SHA-256 | `ec29b1bc12cb4dab3b6460b930b438d494d640d87edc90233a66d5db5cce7316` |
+| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
 ## 1. Executive summary
 
 - Critical: **0**
 - High: **0**
-- Medium: **9**
+- Medium: **10**
 - Low: **4**
-- Info: **4**
+- Info: **6**
 
 - Confirmed technical vulnerability: 2
 - Known vulnerable component: 0
 - Confirmed configuration error: 2
 - Potential cryptographic risk: 0
-- Long-term post-quantum risk: 11
-- Improvement recommendation: 2
+- Long-term post-quantum risk: 12
+- Improvement recommendation: 4
 - Insufficient data: 0
 
 Mosca's inequality (x + y > z): x = 10, y = 5, z = 8 → migration would finish too late under this scenario. _z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today._
@@ -41,48 +41,53 @@ Mode: Document audit
 
 Repository: <https://github.com/digital-asset/canton> @ `4eab7a047040bb61798b66abde794c8cb27f7746` — evidence links open the lines at this commit.
 
-3315 files, 26171527 bytes in total, 2 redaction(s); the per-file SHA-256 list is in appendix C.
+3310 files, 26077848 bytes in total, 2 redaction(s); the per-file SHA-256 list is in appendix C.
 
 ## 3. Methodology
 
 | Area | Status | Count | Examples |
 |---|---|---|---|
-| source_code | checked | 3154 | base/adjustable-clock/src/main/scala/com/daml/clock/AdjustableClock.scala: 37 lines scanned with 17 rule patterns and 340 registry patterns; base/contextualized-logging/src/main/scala/com/daml/logging/ContextualizedLogger.scala: 50 lines scanned with 17 rule patterns and 340 registry patterns; base/contextualized-logging/src/main/scala/com/daml/logging/JsonStringSerializer.scala: 42 lines scanned with 17 rule patterns and 340 registry patterns |
-| tls_code | checked | 1 | base/daml-tls/src/main/scala/com/daml/tls/TlsConfig.scala: TLS key-exchange settings read |
+| source_code | checked | 3080 | base/adjustable-clock/src/main/scala/com/daml/clock/AdjustableClock.scala: 37 lines scanned with 34 rule patterns and 547 registry patterns; base/contextualized-logging/src/main/scala/com/daml/logging/ContextualizedLogger.scala: 50 lines scanned with 34 rule patterns and 547 registry patterns; base/contextualized-logging/src/main/scala/com/daml/logging/JsonStringSerializer.scala: 42 lines scanned with 34 rule patterns and 547 registry patterns |
+| tls_code | checked | 2 | base/daml-tls/src/main/scala/com/daml/tls/TlsConfig.scala: TLS key-exchange and version settings read; base/daml-tls/src/main/scala/com/daml/tls/TlsVersion.scala: TLS key-exchange and version settings read |
 | certificates_and_keys | checked | 4 | performance/src/main/console/tls/participant.crt: certificates/keys parsed; performance/src/main/console/tls/participant.pem: certificates/keys parsed; performance/src/main/console/tls/synchronizer.crt: certificates/keys parsed |
 | dependencies | checked | 1 | scripts/pyproject.toml: 0 dependencies parsed (0 pinned) |
-| entropy | checked | 1 | random-number generation: 202 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| chain_map | checked | 1 | 40 package(s) whose namespace names Canton Network (com.digitalasset.canton, com.digitalasset.canton.admin, com.digitalasset.canton.admin.crypto.v30, com.digitalasset.canton.admin.health.v30, com.digitalasset.canton.admin.mediator.v30, …): the chain's own software or an organization's protocol, not wallet messages; not counted |
+| entropy | checked | 1 | random-number generation: 202 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (a KMS, HSM or vault service is used); author warnings: 0 |
+| Java and Kotlin cryptographic calls | checked | 1 | 171 Java/Kotlin file(s), 0 with calls to Java's cryptography API: algorithms, IVs, salts, keys, passwords and seeds followed through variables, fields, constants and parameters |
+| size_limits | checked | 1 | 1 place(s) in 1 of 3080 file(s) fix the size of a signature or public key without naming its algorithm |
 | osv_advisories | not checked | 1 | no exactly pinned versions to query |
+| bn254 | not checked | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
 ## 4. Assets examined and not examined
 
 - osv_advisories — not checked: no exactly pinned versions to query
+- bn254 — not checked: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Architecture overview
 
-Static review of the source tree canton at 4eab7a047040bb61798b66abde794c8cb27f7746. 3315 files analysed; of 8786 files, 4254 are test, fuzzing, benchmark or example code and were left out, 1217 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .ci/Dockerfile.canton-build, .ci/Dockerfile.query-stats-postgres, .ci/README.md, .ci/nix-exec, .ci/setup-docker-build-container.sh. 39 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
+Static review of the source tree canton at 4eab7a047040bb61798b66abde794c8cb27f7746. 3310 files analysed; of 8786 files, 4334 are test, fuzzing, benchmark or example code and were left out, 1142 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: docs-open/src/replication/.gitkeep, docs-open/styles/config/vocabularies/DA/reject.txt, release-notes/0.0.10.md, release-notes/0.0.11.md, release-notes/0.0.12.md. 39 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
 
 ## 6. Overall security posture
 
 - Indicative posture index: **100** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
-- Quantum-vulnerable share of inventory: 48.1%
+- Quantum-vulnerable share of inventory: 51.2%
 
 ## 7. Detailed findings
 
-### QSI-2026-49872 — Quantum-vulnerable ECDH: key wrapping and data encryption at rest (10 file(s))
+### QSI-2026-70828 — Quantum-vulnerable ECDH: key wrapping and data encryption (9 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDH:key_wrapping`
 - Data source: community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 36.9 / 100
 - CVSS v3.1: not applicable
 
-31 reference(s) to ECDH across 10 file(s), e.g. community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:57. Role, judged from paths, function names and nearby code: key wrapping and data encryption at rest. Keys or data encrypted to these public keys are stored: anyone who copies them now decrypts them once a CRQC exists (harvest now, decrypt later).
+29 reference(s) to ECDH across 9 file(s), e.g. community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:57. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later).
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -176,21 +181,57 @@ _file_excerpt · [community/base/src/main/scala/com/digitalasset/canton/crypto/k
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment.
+**Recommendation.** Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49868 — Quantum-vulnerable RSA: transaction and message signing (1 file(s))
+### QSI-2026-70830 — Quantum-vulnerable RSA: key wrapping and data encryption (1 file(s))
+
+- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
+- Affected asset: `source-code:RSA:key_wrapping`
+- Data source: community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
+- Priority score: 36.9 / 100
+- CVSS v3.1: not applicable
+
+1 reference(s) to RSA across 1 file(s), e.g. community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala:172. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later).
+
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
+
+**Reproduction steps.**
+
+```
+Open community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala:172 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala#L172) · line 172 · SHA-256 b4a3b8d6b0b03c035fa328e727a0f5b3dc66afc135381f7aadc3fe87695bfed3_
+
+```
+  171 |     // the internal jce designation for this scheme
+  172 |     val jceInternalName: String = "RSA/NONE/OAEPWithSHA256AndMGF1Padding"
+  173 |   }
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-70823 — Quantum-vulnerable RSA: transaction and message signing (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:RSA:transaction_signing`
 - Data source: base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
-1 reference(s) to RSA across 1 file(s), e.g. base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:59. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
+2 reference(s) to RSA across 1 file(s), e.g. base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:59. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -210,19 +251,27 @@ _file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala](htt
    60 |     def sign(jwt: DecodedJwt[String]): Either[Error, Jwt] =
 ```
 
+_file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala#L64) · line 64 · SHA-256 ce592731076973bc8ada69fc2dcc2c9359ffcf3cd14bb45221c0aa93ef052844_
+
+```
+   63 | 
+   64 |         algorithm <- executeUnsafe(Algorithm.RSA256(null, privateKey), Symbol("RSA256.sign"))
+   65 | 
+```
+
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
 **Recommendation.** Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49869 — Quantum-vulnerable ECDSA: transaction and message signing (1 file(s))
+### QSI-2026-70824 — Quantum-vulnerable ECDSA: transaction and message signing (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:transaction_signing`
 - Data source: base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -268,13 +317,13 @@ _file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala](htt
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49870 — Quantum-vulnerable Ed25519: transaction and message signing (1 file(s))
+### QSI-2026-70825 — Quantum-vulnerable Ed25519: transaction and message signing (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:transaction_signing`
 - Data source: base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -304,13 +353,13 @@ _file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala](htt
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49867 — Quantum-vulnerable ECDSA: role not determined (8 file(s))
+### QSI-2026-70822 — Quantum-vulnerable ECDSA: role not determined (8 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:general`
 - Data source: base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototype.scala
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -412,27 +461,51 @@ _file_excerpt · [community/base/src/main/scala/com/digitalasset/canton/crypto/p
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49871 — Quantum-vulnerable RSA: authentication and identity (certificates, tokens, device attestation) (2 file(s))
+### QSI-2026-70826 — Quantum-vulnerable RSA: authentication and identity (certificates, tokens, device attestation) (3 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:RSA:authentication`
-- Data source: base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala
+- Data source: base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-4 reference(s) to RSA across 2 file(s), e.g. base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala:78. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier.
+7 reference(s) to RSA across 3 file(s), e.g. base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala:151. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
 **Reproduction steps.**
 
 ```
-Open base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala:78 and inspect the quoted lines; the evidence lists further files.
+Open base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala:151 and inspect the quoted lines; the evidence lists further files.
 ```
 
 **Evidence.**
+
+_file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala#L151) · line 151 · SHA-256 c68c162f0ad23ede7c4054b9eb2ce35d843ec63eaddb32cbddc9d56f08c64b41_
+
+```
+  150 |       {
+  151 |         val algorithm = Algorithm.RSA256(publicKey, null)
+  152 |         val verifier = getVerifier(algorithm, jwtTimestampLeeway)
+```
+
+_file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala#L162) · line 162 · SHA-256 b3faf48beac7a6c8810f1f207c4f458aac2322e4ca02d59d1c07361b1bf29af9_
+
+```
+  161 | 
+  162 |         val algorithm = Algorithm.RSA256(keyProvider)
+  163 |         val verifier = getVerifier(algorithm)
+```
+
+_file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala#L177) · line 177 · SHA-256 aeb41e690220c9bfe48eb42f20b5064d4727ea72bb61fa4a1c04587045530744_
+
+```
+  176 | 
+  177 |         val algorithm = Algorithm.RSA256(keyProvider)
+  178 |         val verifier = getVerifier(algorithm, jwtTimestampLeeway)
+```
 
 _file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala#L78) · line 78 · SHA-256 e30d9c9e8e8f2ee3ea3d2bce2a3c762bca2ee6ed4b92ebcb5eded18f06120124_
 
@@ -472,17 +545,109 @@ _file_excerpt · [community/ledger/ledger-api-tools/src/main/scala/com/digitalas
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49873 — Quantum-vulnerable RSA: role not determined (2 file(s))
+### QSI-2026-70827 — Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (4 file(s))
+
+- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
+- Affected asset: `source-code:ECDSA:authentication`
+- Data source: base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
+- Priority score: 34.2 / 100
+- CVSS v3.1: not applicable
+
+8 reference(s) to ECDSA across 4 file(s), e.g. base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala:83. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier.
+
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
+
+**Reproduction steps.**
+
+```
+Open base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala:83 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala#L83) · line 83 · SHA-256 a18707e11b5c4a30e537acf7ccd8ca04bdf820ed7e2fe217d7c43b099e15b2b8_
+
+```
+   82 |       case ec: ECPublicKey if ec.getParams.getCurve.getField.getFieldSize == 256 =>
+   83 |         ECDSAVerifier(Algorithm.ECDSA256(ec, null), jwtTimestampLeeway, maxTokenLife)
+   84 |       case ec: ECPublicKey if ec.getParams.getCurve.getField.getFieldSize == 384 =>
+```
+
+_file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala#L85) · line 85 · SHA-256 6b7b5bd959e14d3315cf7ebb3b5ab26de5e7e0833604f8511eb88ffecf4b099d_
+
+```
+   84 |       case ec: ECPublicKey if ec.getParams.getCurve.getField.getFieldSize == 384 =>
+   85 |         ECDSAVerifier(Algorithm.ECDSA384(ec, null), jwtTimestampLeeway, maxTokenLife)
+   86 |       case ec: ECPublicKey if ec.getParams.getCurve.getField.getFieldSize == 521 =>
+```
+
+_file_excerpt · [base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala#L87) · line 87 · SHA-256 928c9171291cd38d35420fb24be91a42b62420fcebd322b55bb63cad52a31f80_
+
+```
+   86 |       case ec: ECPublicKey if ec.getParams.getCurve.getField.getFieldSize == 521 =>
+   87 |         ECDSAVerifier(Algorithm.ECDSA512(ec, null), jwtTimestampLeeway, maxTokenLife)
+   88 |       case key =>
+```
+
+_file_excerpt · [community/base/src/main/scala/com/digitalasset/canton/config/AuthServiceConfig.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/config/AuthServiceConfig.scala#L164) · line 164 · SHA-256 b0c8f3fc016a9c3355f3b1afa3fef51f91ba9d58821918c7d246e12f1dd825ca_
+
+```
+  163 |     ) = ECDSAVerifier
+  164 |       .fromCrtFile(certificate, Algorithm.ECDSA256(_, null), jwtTimestampLeeway, maxTokenLife)
+  165 |       .fold(
+```
+
+_file_excerpt · [community/base/src/main/scala/com/digitalasset/canton/config/AuthServiceConfig.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/config/AuthServiceConfig.scala#L210) · line 210 · SHA-256 384cd6ca6493766c320e7d286af4958eae24f294d63f97b2b00a3b15b438e140_
+
+```
+  209 |     ) = ECDSAVerifier
+  210 |       .fromCrtFile(certificate, Algorithm.ECDSA512(_, null), jwtTimestampLeeway, maxTokenLife)
+  211 |       .fold(
+```
+
+_file_excerpt · [community/daml-lf/interpreter/src/main/scala/com/digitalasset/daml/lf/speedy/SBuiltinFun.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/daml-lf/interpreter/src/main/scala/com/digitalasset/daml/lf/speedy/SBuiltinFun.scala#L820) · line 820 · SHA-256 964a4cd560bcac200b48f91d4d65b819553e02d9e31bdd068bb9f225758d5f6a_
+
+```
+  819 |       checkDerHeader(bytes)
+  820 |       KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(bytes))
+  821 |     }
+```
+
+_file_excerpt · [community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala#L228) · line 228 · SHA-256 b387db4013948b4bb78c6b29d21f09a5b16f6c9796d24fa9dbc9d44503314b28_
+
+```
+  227 |     private object ES256 extends Verifier {
+  228 |       def alg = "ES256"
+  229 | 
+```
+
+_file_excerpt · [community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala#L241) · line 241 · SHA-256 d700bd4aad607c06c10c3df752dbfcc1cdb06061a658580de6343b4a364919e3_
+
+```
+  240 |     private object ES384 extends Verifier {
+  241 |       def alg = "ES384"
+  242 | 
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-70829 — Quantum-vulnerable RSA: role not determined (2 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:RSA:general`
 - Data source: community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePrivateCrypto.scala
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-3 reference(s) to RSA across 2 file(s), e.g. community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePrivateCrypto.scala:249. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+4 reference(s) to RSA across 2 file(s), e.g. community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePrivateCrypto.scala:249. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -518,71 +683,27 @@ _file_excerpt · [scripts/ci/select_rota.py](https://github.com/digital-asset/ca
   185 |     claims = {
 ```
 
-**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
-
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
-
-**Retest procedure.** Re-run the inventory after refactoring.
-
-### QSI-2026-49874 — Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (2 file(s))
-
-- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
-- Affected asset: `source-code:ECDSA:authentication`
-- Data source: community/daml-lf/interpreter/src/main/scala/com/digitalasset/daml/lf/speedy/SBuiltinFun.scala
-- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:53 UTC
-- Priority score: 34.2 / 100
-- CVSS v3.1: not applicable
-
-3 reference(s) to ECDSA across 2 file(s), e.g. community/daml-lf/interpreter/src/main/scala/com/digitalasset/daml/lf/speedy/SBuiltinFun.scala:820. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier.
-
-**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
-
-**Reproduction steps.**
+_file_excerpt · [scripts/ci/select_rota.py](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/scripts/ci/select_rota.py#L194) · line 194 · SHA-256 e68111e4022868a8276564e13b86b3ea2da8b63eea0f1fa2ca9c49b97afad519_
 
 ```
-Open community/daml-lf/interpreter/src/main/scala/com/digitalasset/daml/lf/speedy/SBuiltinFun.scala:820 and inspect the quoted lines; the evidence lists further files.
-```
-
-**Evidence.**
-
-_file_excerpt · [community/daml-lf/interpreter/src/main/scala/com/digitalasset/daml/lf/speedy/SBuiltinFun.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/daml-lf/interpreter/src/main/scala/com/digitalasset/daml/lf/speedy/SBuiltinFun.scala#L820) · line 820 · SHA-256 964a4cd560bcac200b48f91d4d65b819553e02d9e31bdd068bb9f225758d5f6a_
-
-```
-  819 |       checkDerHeader(bytes)
-  820 |       KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(bytes))
-  821 |     }
-```
-
-_file_excerpt · [community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala#L228) · line 228 · SHA-256 b387db4013948b4bb78c6b29d21f09a5b16f6c9796d24fa9dbc9d44503314b28_
-
-```
-  227 |     private object ES256 extends Verifier {
-  228 |       def alg = "ES256"
-  229 | 
-```
-
-_file_excerpt · [community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala#L241) · line 241 · SHA-256 d700bd4aad607c06c10c3df752dbfcc1cdb06061a658580de6343b4a364919e3_
-
-```
-  240 |     private object ES384 extends Verifier {
-  241 |       def alg = "ES384"
-  242 | 
+  193 |     key = serialization.load_pem_private_key(sa["private_key"].encode(), password=None)
+  194 |     signature = key.sign(signing_input, padding.PKCS1v15(), hashes.SHA256())
+  195 |     assertion = (signing_input + b"." + _b64url(signature)).decode()
 ```
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49875 — Quantum-vulnerable Ed25519: authentication and identity (certificates, tokens, device attestation) (1 file(s))
+### QSI-2026-70831 — Quantum-vulnerable Ed25519: authentication and identity (certificates, tokens, device attestation) (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:authentication`
 - Data source: community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -612,13 +733,13 @@ _file_excerpt · [community/ledger/ledger-api-core/src/main/scala/com/digitalass
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49877 — Quantum-vulnerable RSA key in certificate (localhost)
+### QSI-2026-70833 — Quantum-vulnerable RSA key in certificate (localhost)
 
 - Severity: **Low** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `certificate:localhost`
 - Data source: performance/src/main/console/tls/participant.crt
 - Detection method: X.509 public key algorithm identification.
-- Analyzer: certificates 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 36.5 / 100
 - CVSS v3.1: not applicable
 
@@ -656,13 +777,13 @@ SHA-256 fingerprint: 6abfe817bea30b9d9e5f597b52a12bdebe56d3ec526cad6b1bbec06ef34
 
 **Retest procedure.** Re-audit once PQC or hybrid certificates are deployed.
 
-### QSI-2026-49881 — Quantum-vulnerable RSA key in certificate (localhost)
+### QSI-2026-70837 — Quantum-vulnerable RSA key in certificate (localhost)
 
 - Severity: **Low** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `certificate:localhost`
 - Data source: performance/src/main/console/tls/synchronizer.crt
 - Detection method: X.509 public key algorithm identification.
-- Analyzer: certificates 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 36.5 / 100
 - CVSS v3.1: not applicable
 
@@ -700,13 +821,13 @@ SHA-256 fingerprint: 3716da8a4d6794d5ddd37f9aad323658208ea4bea95ec7733f829a29532
 
 **Retest procedure.** Re-audit once PQC or hybrid certificates are deployed.
 
-### QSI-2026-49878 — Leaf certificate validity of 730 days (localhost)
+### QSI-2026-70834 — Leaf certificate validity of 730 days (localhost)
 
 - Severity: **Low** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `certificate:localhost`
 - Data source: performance/src/main/console/tls/participant.crt
 - Detection method: X.509 validity period computation.
-- Analyzer: certificates 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 30.9 / 100
 - CVSS v3.1: not applicable
 
@@ -744,13 +865,13 @@ SHA-256 fingerprint: 6abfe817bea30b9d9e5f597b52a12bdebe56d3ec526cad6b1bbec06ef34
 
 **Retest procedure.** Check notBefore/notAfter of the next issuance.
 
-### QSI-2026-49882 — Leaf certificate validity of 730 days (localhost)
+### QSI-2026-70838 — Leaf certificate validity of 730 days (localhost)
 
 - Severity: **Low** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `certificate:localhost`
 - Data source: performance/src/main/console/tls/synchronizer.crt
 - Detection method: X.509 validity period computation.
-- Analyzer: certificates 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 30.9 / 100
 - CVSS v3.1: not applicable
 
@@ -788,14 +909,14 @@ SHA-256 fingerprint: 3716da8a4d6794d5ddd37f9aad323658208ea4bea95ec7733f829a29532
 
 **Retest procedure.** Check notBefore/notAfter of the next issuance.
 
-### QSI-2026-49879 — Private key material present in performance/src/main/console/tls/participant.pem
+### QSI-2026-70835 — Private key material present in performance/src/main/console/tls/participant.pem
 
 - Severity: **Info** · Classification: Confirmed technical vulnerability · Confidence: High
 > **Analyst review (QSI review, 2026-11-24): not applicable to this code.** The TLS keys of the performance-test environment under performance/src/main/console/tls (their certificates say O=TESTING). They configure load tests of a local network, not a participant or a synchronizer in operation. _automated severity: High._
 - Affected asset: `file:performance/src/main/console/tls/participant.pem`
 - Data source: performance/src/main/console/tls/participant.pem
 - Detection method: PEM header detection.
-- Analyzer: certificates 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 58.0 / 100
 - CVSS v3.1: 8.1 (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N`)
 
@@ -823,14 +944,14 @@ Line 1: -----BEGIN PRIVATE KEY----- … [REDACTED BY QSI] … -----END …
 
 **Retest procedure.** Search the repository and its history for private key headers; confirm the old key is revoked.
 
-### QSI-2026-49883 — Private key material present in performance/src/main/console/tls/synchronizer.pem
+### QSI-2026-70839 — Private key material present in performance/src/main/console/tls/synchronizer.pem
 
 - Severity: **Info** · Classification: Confirmed technical vulnerability · Confidence: High
 > **Analyst review (QSI review, 2026-11-24): not applicable to this code.** The TLS keys of the performance-test environment under performance/src/main/console/tls (their certificates say O=TESTING). They configure load tests of a local network, not a participant or a synchronizer in operation. _automated severity: High._
 - Affected asset: `file:performance/src/main/console/tls/synchronizer.pem`
 - Data source: performance/src/main/console/tls/synchronizer.pem
 - Detection method: PEM header detection.
-- Analyzer: certificates 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 58.0 / 100
 - CVSS v3.1: 8.1 (`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N`)
 
@@ -858,18 +979,18 @@ Line 1: -----BEGIN PRIVATE KEY----- … [REDACTED BY QSI] … -----END …
 
 **Retest procedure.** Search the repository and its history for private key headers; confirm the old key is revoked.
 
-### QSI-2026-49876 — Certificate has expired (localhost)
+### QSI-2026-70832 — Certificate has expired (localhost)
 
 - Severity: **Info** · Classification: Confirmed configuration error · Confidence: High
 > **Analyst review (QSI review, 2026-11-24): not applicable to this code.** The localhost certificates of the same performance-test environment (performance/src/main/console/tls, participant.crt and synchronizer.crt); their expiry concerns that test set-up only. _automated severity: High._
 - Affected asset: `certificate:localhost`
 - Data source: performance/src/main/console/tls/participant.crt
 - Detection method: X.509 parsing (pyca/cryptography), comparison of notAfter with the analysis time (UTC).
-- Analyzer: certificates 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 42.6 / 100
 - CVSS v3.1: not applicable
 
-The X.509 certificate with subject localhost expired on 2024-01-11 (1047 days ago).
+The X.509 certificate with subject localhost expired on 2024-01-11 (1077 days ago).
 
 **Potential impact.** Clients that validate certificates will refuse connections; users may be trained to ignore warnings.
 
@@ -903,18 +1024,18 @@ SHA-256 fingerprint: 6abfe817bea30b9d9e5f597b52a12bdebe56d3ec526cad6b1bbec06ef34
 
 **Retest procedure.** Re-parse the deployed certificate and confirm notAfter is in the future.
 
-### QSI-2026-49880 — Certificate has expired (localhost)
+### QSI-2026-70836 — Certificate has expired (localhost)
 
 - Severity: **Info** · Classification: Confirmed configuration error · Confidence: High
 > **Analyst review (QSI review, 2026-11-24): not applicable to this code.** The localhost certificates of the same performance-test environment (performance/src/main/console/tls, participant.crt and synchronizer.crt); their expiry concerns that test set-up only. _automated severity: High._
 - Affected asset: `certificate:localhost`
 - Data source: performance/src/main/console/tls/synchronizer.crt
 - Detection method: X.509 parsing (pyca/cryptography), comparison of notAfter with the analysis time (UTC).
-- Analyzer: certificates 1.20.0 · 2026-11-24 11:53 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:45 UTC
 - Priority score: 42.6 / 100
 - CVSS v3.1: not applicable
 
-The X.509 certificate with subject localhost expired on 2024-01-11 (1047 days ago).
+The X.509 certificate with subject localhost expired on 2024-01-11 (1077 days ago).
 
 **Potential impact.** Clients that validate certificates will refuse connections; users may be trained to ignore warnings.
 
@@ -948,6 +1069,80 @@ SHA-256 fingerprint: 3716da8a4d6794d5ddd37f9aad323658208ea4bea95ec7733f829a29532
 
 **Retest procedure.** Re-parse the deployed certificate and confirm notAfter is in the future.
 
+### QSI-2026-70840 — Signature and key sizes fixed without naming the algorithm: 1 place(s)
+
+- Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium
+- Affected asset: `source code`
+- Data source: community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala
+- Detection method: A classical size next to the name of a signature or public key, in a comparison, a fixed array, a constant, a column, a schema or a (v, r, s) parameter list; a size that names its algorithm, hashes, HMAC and webhook signatures, tests, generated and third-party code are left out.
+- Analyzer: size_limits 1.57.0 · 2026-12-24 19:45 UTC
+- Priority score: 30.4 / 100
+- CVSS v3.1: not applicable
+
+1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala:279.
+
+**Potential impact.** An ML-DSA-65 signature is 3,309 bytes and its public key 1,952 (FIPS 204); an SLH-DSA-128s signature is 7,856 bytes (FIPS 205). Each of these places refuses them, so the library underneath can be ready while the product is not. Contracts, databases and interfaces take longest: a deployed contract cannot learn a new length, and other systems depend on the others. This is work for the migration plan, not a weakness today.
+
+**Reproduction steps.**
+
+```
+Open community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala:279 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala#L279) · line 279 · SHA-256 cd5e28a384bc44ebb80da261b9d63fdb7eb6aca7d82d8607c34a2dec78655c75_
+
+```
+  279 |           if (signature.size == 64) SignatureFormat.Concat else SignatureFormat.Der
+```
+
+**Limitations of the check.** A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project.
+
+**Recommendation.** In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme.
+
+**Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
+
+### QSI-2026-70841 — One post-quantum foundation for signatures: structured lattices only
+
+- Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium
+- Affected asset: `tree:pq-foundations:signatures`
+- Data source: community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala
+- Detection method: The algorithm registry gives each post-quantum algorithm in the inventory its function and its mathematical foundation; a hybrid counts by its post-quantum component.
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:45 UTC
+- Priority score: 24.8 / 100
+- CVSS v3.1: not applicable
+
+The post-quantum algorithms the code uses for signatures (ML-DSA-65; first at community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala:53, 2 file(s)) all rest on structured (module or NTRU) lattices. On 30 Nov 2026 CIRG assessed a new quantum algorithm for some module-lattice problems, found by Anthropic: far from practical against today's parameters, but expected to improve. CIRG recommends hybrids that combine schemes with different mathematical foundations, and systems in which a scheme can be replaced quickly.
+
+**Potential impact.** No attack on the deployed parameters is known. If structured lattices weaken, all post-quantum protection of signatures here weakens at once; a hybrid with X25519 or ECDH covers that only until a quantum computer exists.
+
+**Reproduction steps.**
+
+```
+Open community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala:53 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala#L53) · line 53 · SHA-256 b9937597963d1c46967edcac293caab0b02d94acfe3698671ccc147485f786a1_
+
+```
+   53 | override val name: String = "ML-DSA-65"
+```
+
+_file_excerpt · [community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala](https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala#L1020) · line 1020 · SHA-256 431fc7c059be65087024b2df4419769381b2e0e132b42006ec3f54aa7ce035a1_
+
+```
+ 1020 | override val name: String = "ML-DSA-65"
+```
+
+**Limitations of the check.** Key establishment and signatures are assessed separately: a second foundation in one does not cover the other. Read from the algorithms the source code uses, not from TLS or SSH group and key names (the standard hybrids there all rest on ML-KEM or ML-DSA), a toolchain's defaults or the code of a post-quantum library itself (a directory named after the algorithm, a vendored copy); a project's own module named after the algorithm counts. A scheme used only in a part of the system the audit did not see is not counted.
+
+**Recommendation.** Continue the migration. Where the application allows, add a hash-based signature (SLH-DSA, XMSS, LMS), first for long-lived keys and roots of trust. Choose the highest parameter set each use supports, and keep the algorithm choice in configuration so that a scheme can be replaced.
+
+**Retest procedure.** Re-audit after the change.
+
 
 ## 8. Post-quantum assessment
 
@@ -974,7 +1169,7 @@ _Planning assumptions: x for key establishment, x for signatures, y are the defa
 
 - In use: ML-DSA — community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala
 - In use: ML-DSA — community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala
-- Classical only — key wrapping and data encryption at rest: ECDH (10 file(s))
+- Classical only — key wrapping and data encryption: ECDH, RSA (9 file(s))
 
 **Next step:** Extend post-quantum protection to the critical roles that stay classical, starting with what can be recorded today (wrapped keys, channel key exchange).
 
@@ -984,10 +1179,10 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **key wrapping and data encryption at rest** | ECDH (10) | QSI-2026-49872 | Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment |
-| **transaction and message signing** | ECDSA (1), Ed25519 (1), RSA (1) | QSI-2026-49868, QSI-2026-49869, QSI-2026-49870 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
-| **authentication and identity (certificates, tokens, device attestation)** | ECDSA (2), RSA (2), Ed25519 (1) | QSI-2026-49871, QSI-2026-49874, QSI-2026-49875 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
-| **role not determined** | ECDSA (8), RSA (2) | QSI-2026-49867, QSI-2026-49873 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
+| **key wrapping and data encryption** | ECDH (9), RSA (1) | QSI-2026-70828, QSI-2026-70830 | Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment |
+| **transaction and message signing** | ECDSA (1), Ed25519 (1), RSA (1) | QSI-2026-70823, QSI-2026-70824, QSI-2026-70825 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **authentication and identity (certificates, tokens, device attestation)** | ECDSA (4), RSA (3), Ed25519 (1) | QSI-2026-70826, QSI-2026-70827, QSI-2026-70831 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
+| **role not determined** | ECDSA (8), RSA (2) | QSI-2026-70822, QSI-2026-70829 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -996,13 +1191,79 @@ No readiness questionnaire was completed for this project.
 
 | Quantum algorithm | Effect | Attack model | Inventoried algorithms (rows) | What it means for this audit |
 |---|---|---|---|---|
-| Shor's algorithm — factoring | breaks | Q1 | RSA (8) | Breaks RSA at every key length: a longer modulus only raises the cost polynomially. Plan migration to ML-KEM (or a hybrid) for key establishment and ML-DSA / SLH-DSA for signatures; start with keys protecting data that must stay confidential for years (harvest now, decrypt later) and with long-lived signatures. |
-| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | ECDH (10), ECDSA (17), Ed25519 (2) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
-| Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | AES-128 (8), BLAKE2 (1), BLAKE3 (1), HMAC (20), Keccak-256 (1), SHA-2 (7) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
+| Shor's algorithm — factoring | breaks | Q1 | RSA (12) | Breaks RSA at every key length: a longer modulus only raises the cost polynomially. Plan migration to ML-KEM (or a hybrid) for key establishment and ML-DSA / SLH-DSA for signatures; start with keys protecting data that must stay confidential for years (harvest now, decrypt later) and with long-lived signatures. |
+| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | ECDH (9), ECDSA (19), Ed25519 (2) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
+| Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | AES (size set by the key) (1), AES-128 (8), BLAKE2 (1), BLAKE3 (1), HMAC (18), Keccak-256 (1), SHA-2 (7) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
 | Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | BLAKE2 (1), BLAKE3 (1), Keccak-256 (1), SHA-2 (7) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
+| Simon's algorithm — superposition attacks on symmetric constructions | only with superposition queries | Q2 | GCM mode (1) | No action for ordinary deployments of AES-GCM or CBC-MAC — the attack model does not apply. Record it as a model assumption; see the offline variant for Even–Mansour-type designs. |
 | Quantum lattice sieving | included in standard parameters | Q1 | ML-DSA (2) | No change for ML-KEM or ML-DSA at the standard parameter sets. A 2024 claim of a polynomial-time quantum LWE algorithm was withdrawn after a bug was found (see claims). |
 
 _Effects: breaks — replace the algorithm; weakens — larger keys or outputs restore the margin; included in standard parameters — no action at standard parameter sets; only with superposition queries — not applicable to ordinary deployments._
+
+
+### NSA's CNSA 2.0 and this inventory
+
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 33; CNSA 1.0, due for replacement — 4; parameter set to check — 43.**
+
+| Algorithm (parameter set) | Rows | CNSA 2.0 expects |
+|---|---|---|
+| **In CNSA 2.0** | | |
+| SHA-2 (SHA-512) | 1 | in the suite |
+| **CNSA 1.0 only: to be replaced** | | |
+| ECDSA (P-384) | 2 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| RSA (RSA-4096) | 2 | ML-DSA-87 where it signs (LMS or XMSS for software and firmware), ML-KEM-1024 where it encrypts |
+| **Not in CNSA 2.0** | | |
+| AES-128 | 8 | AES-256 |
+| SHA-2 (SHA-256) | 6 | SHA-384 or SHA-512 |
+| ECDSA (P-256) | 4 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| HMAC (HMAC-SHA-256) | 4 | HMAC over SHA-384 or SHA-512 |
+| ECDSA (secp256k1) | 3 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| Ed25519 | 2 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ML-DSA (ML-DSA-65) | 2 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| BLAKE2 | 1 | SHA-384 or SHA-512 |
+| BLAKE3 | 1 | SHA-384 or SHA-512 |
+| ECDSA (P-521) | 1 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| Keccak-256 | 1 | SHA-384 or SHA-512 |
+| **Depends on the parameter set** | | |
+| HMAC | 14 | HMAC over SHA-384 or SHA-512 |
+| ECDH | 9 | P-384: CNSA 1.0 only; CNSA 2.0: ML-KEM-1024 |
+| ECDSA | 9 | P-384: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| RSA | 5 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 where it signs (LMS or XMSS for software and firmware), ML-KEM-1024 where it encrypts |
+| RSA | 4 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| AES (size set by the key) | 1 | AES-256 |
+| RSA | 1 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: CNSA 1.0 only; CNSA 2.0: ML-KEM-1024 |
+
+_Not judged: 1 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 0 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry._
+
+**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 9.
+
+| Algorithm (parameter set) | Rows |
+|---|---|
+| ECDSA (P-256) — ECDH or ECDSA on a curve other than P-384 or P-521 | 4 |
+| ECDSA (secp256k1) — ECDH or ECDSA on a curve other than P-384 or P-521 | 3 |
+| Ed25519 — EdDSA | 2 |
+
+_NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm._
+
+**NSA's timeline**
+
+| When | What | Sources |
+|---|---|---|
+| 2025 | Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 2026 | Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 13 Oct 2026 | CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added. | CNSA2-FAQ |
+| 2 Dec 2026 | Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim. | NSA-CSA-PQC-2026 |
+| 1 Jan 2027 | New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Operating systems: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| late 2027 | NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS. | CNSA2-FAQ |
+| 1 Jan 2028 | NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function. | NIAP-PL33 |
+| 2030 | Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory). | CNSA2 |
+| 31 Dec 2030 | NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 31 Dec 2031 | CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 2033 | 2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031. | CNSA2, CNSA2-FAQ |
+| 2035 | All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'._
 
 
 ## 9. Limitations and assumptions
@@ -1010,6 +1271,7 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 - This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
 - osv_advisories: no exactly pinned versions to query
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
 
@@ -1017,116 +1279,154 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P1 | QSI-2026-49879 | Revoke/rotate the key found in performance/src/main/console/tls/participant.pem immediately and restrict access to the file. | short-term risk reduction | Old key revoked, new key deployed. |
-| P1 | QSI-2026-49883 | Revoke/rotate the key found in performance/src/main/console/tls/synchronizer.pem immediately and restrict access to the file. | short-term risk reduction | Old key revoked, new key deployed. |
-| P1 | QSI-2026-49876 | Renew the certificate for localhost and enable automated renewal with alerting ≥ 30 days before expiry. | root-cause fix | The deployed certificate is valid and renewal is automated. |
-| P1 | QSI-2026-49880 | Renew the certificate for localhost and enable automated renewal with alerting ≥ 30 days before expiry. | root-cause fix | The deployed certificate is valid and renewal is automated. |
+| P1 | QSI-2026-70835 | Revoke/rotate the key found in performance/src/main/console/tls/participant.pem immediately and restrict access to the file. | short-term risk reduction | Old key revoked, new key deployed. |
+| P1 | QSI-2026-70839 | Revoke/rotate the key found in performance/src/main/console/tls/synchronizer.pem immediately and restrict access to the file. | short-term risk reduction | Old key revoked, new key deployed. |
+| P1 | QSI-2026-70832 | Renew the certificate for localhost and enable automated renewal with alerting ≥ 30 days before expiry. | root-cause fix | The deployed certificate is valid and renewal is automated. |
+| P1 | QSI-2026-70836 | Renew the certificate for localhost and enable automated renewal with alerting ≥ 30 days before expiry. | root-cause fix | The deployed certificate is valid and renewal is automated. |
 ### 60 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P1 | QSI-2026-49879 | Move key storage to a secrets manager or HSM; add secret scanning to CI and pre-commit; purge history. | root-cause fix | Secret scanning enforced in CI; no keys in history. |
-| P1 | QSI-2026-49883 | Move key storage to a secrets manager or HSM; add secret scanning to CI and pre-commit; purge history. | root-cause fix | Secret scanning enforced in CI; no keys in history. |
+| P1 | QSI-2026-70835 | Move key storage to a secrets manager or HSM; add secret scanning to CI and pre-commit; purge history. | root-cause fix | Secret scanning enforced in CI; no keys in history. |
+| P1 | QSI-2026-70839 | Move key storage to a secrets manager or HSM; add secret scanning to CI and pre-commit; purge history. | root-cause fix | Secret scanning enforced in CI; no keys in history. |
 ### 90 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-49872 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49868 | Add RSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49869 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49870 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49867 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49871 | Add RSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49873 | Add RSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49874 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49875 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49877 | Add RSA usages at certificate:localhost to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49881 | Add RSA usages at certificate:localhost to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49878 | Use shorter validity with automated renewal. | root-cause fix | Check notBefore/notAfter of the next issuance. |
-| P3 | QSI-2026-49882 | Use shorter validity with automated renewal. | root-cause fix | Check notBefore/notAfter of the next issuance. |
-| P4 | QSI-2026-49872 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-49868 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49869 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49870 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49867 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49871 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49873 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49874 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49875 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49877 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-49881 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P3 | QSI-2026-70828 | Add ECDH (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70830 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70823 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70824 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70825 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70822 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70826 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70827 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70829 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70831 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70833 | Add RSA (certificate:localhost) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70837 | Add RSA (certificate:localhost) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70834 | Use shorter validity with automated renewal. | root-cause fix | Check notBefore/notAfter of the next issuance. |
+| P3 | QSI-2026-70838 | Use shorter validity with automated renewal. | root-cause fix | Check notBefore/notAfter of the next issuance. |
+| P4 | QSI-2026-70828 | Plan the move from ECDH to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDH here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70830 | Plan the move from RSA to ML-KEM (FIPS 203), usually in a hybrid with X25519; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70823 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70824 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70825 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70822 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70826 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70827 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70829 | Plan the move from RSA to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70831 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70833 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70837 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70840 | In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+### 365 days
+
+| Priority | ID | Action | Type | Closure criteria |
+|---|---|---|---|---|
+| P4 | QSI-2026-70841 | Plan a second post-quantum foundation for signatures (the uses are listed in the evidence). | root-cause fix | The inventory shows post-quantum algorithms of at least two foundations for signatures, or the reason one is enough is recorded. |
 
 ## 11. Tools used
 
-- blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.0
-- hndl 1.0.0
-- inventory_document 1.1.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
-- tls_code 1.1.0
-- tls_live 1.0.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- pq_diversity 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
+- tls_live 1.1.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.20.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
 
-1. A. Becker, L. Ducas, N. Gama, T. Laarhoven — New directions in nearest neighbor searching with applications to lattice sieving (SODA 2016; IACR ePrint 2015/1128) — IACR ePrint. <https://eprint.iacr.org/2015/1128> (peer-reviewed article: classical sieving in 2^{0.292n + o(n)})
-2. A. Chailloux, J. Loyer — Lattice sieving via quantum random walks (ASIACRYPT 2021; IACR ePrint 2021/570) — IACR ePrint. <https://eprint.iacr.org/2021/570> (peer-reviewed article: 2^{0.2570d + o(d)}, previously 2^{0.2653d + o(d)} (Laarhoven))
-3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-4. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-5. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
-6. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
-7. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-8. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
-9. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-10. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-11. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-12. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-13. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-14. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-15. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-16. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-17. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-18. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-19. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-20. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-21. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-22. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-23. NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management — NIST. <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> (final (2020))
-24. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-25. OWASP Application Security Verification Standard — OWASP. <https://owasp.org/www-project-application-security-verification-standard/> (living standard — check the project page for the current version)
-26. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-27. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-28. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, L. Ducas, N. Gama, T. Laarhoven — New directions in nearest neighbor searching with applications to lattice sieving (SODA 2016; IACR ePrint 2015/1128) — IACR ePrint. <https://eprint.iacr.org/2015/1128> (peer-reviewed article: classical sieving in 2^{0.292n + o(n)})
+3. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+4. A. Chailloux, J. Loyer — Lattice sieving via quantum random walks (ASIACRYPT 2021; IACR ePrint 2021/570) — IACR ePrint. <https://eprint.iacr.org/2021/570> (peer-reviewed article: 2^{0.2570d + o(d)}, previously 2^{0.2653d + o(d)} (Laarhoven))
+5. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+6. Anthropic — Four papers on lattices: a Lean 4 formalization (formal-math/lattices) — Anthropic. <https://github.com/anthropics/formal-math/tree/main/lattices> (research artifact (2026-11-30, read 2026-12-01): quasi-polynomial quantum algorithms for integral and module lattices, including search Module-LWE for every fixed rank as the ring degree grows; stated as not practical for the ML-KEM and ML-DSA parameter sets)
+7. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+8. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
+9. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
+10. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+11. CIRG — Initial Assessment of Anthropic's Findings on Lattice Cryptography (statement 1) — Cryptography Incident Review Group. <https://cirg.org/statements/1/> (statement (2026-11-30, read 2026-12-01): a quantum quasi-polynomial-time attack on some module-lattice problems is asymptotic and far costlier than known attacks on ML-KEM and ML-DSA; no classical improvement and no quantum improvement on unstructured lattices; recommends continuing the migration, the highest security level each application supports, hybrids of different mathematical foundations, agility, and standardising more diverse public-key designs)
+12. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+13. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
+14. Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers — Circle. <https://www.circle.com/blog/circles-post-quantum-readiness-targets> (published 2026-12-14; asks the ecosystem to aim for the same date)
+15. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+16. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+17. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+18. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
+19. ERC-1271 — Standard Signature Validation Method for Contracts — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-1271> (Final)
+20. ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-7913> (Final)
+21. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+22. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+23. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+24. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+25. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+26. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
+27. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+28. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+29. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+30. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+31. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+32. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
+33. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+34. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+35. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+36. NIST IR 8545 — Status Report on the Fourth Round of the NIST PQC Standardization Process — NIST. <https://csrc.nist.gov/pubs/ir/8545/final> (final (March 2025): HQC selected; BIKE and Classic McEliece no longer under consideration in the current process)
+37. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+38. NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management — NIST. <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> (final (2020))
+39. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+40. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+41. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+42. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+43. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+44. OWASP Application Security Verification Standard — OWASP. <https://owasp.org/www-project-application-security-verification-standard/> (living standard — check the project page for the current version)
+45. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+46. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+47. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Appendices: Cryptographic inventory
 
-By origin: keys and certificates 4 (2 Shor-breakable) · own code 73 (35 Shor-breakable).
+By origin: keys and certificates 4 (2 Shor-breakable) · own code 78 (40 Shor-breakable).
 
 | Algorithm | Parameter | Library | Quantum status | Classical status | Count | Locations | Examples |
 |---|---|---|---|---|---|---|---|
-| HMAC | HMAC-SHA-256 |  | reduced margin (Grover), approved | acceptable | 4 | 4 | base/crypto/src/jmh/scala/com/daml/crypto/MacPrototypeBenchmark.scala:28; base/crypto/src/main/scala/com/daml/crypto/MacPrototype.scala:44; community/base/src/main/scala/com/digitalasset/canton/crypto/Hmac.scala:29 |
-| HMAC | HS256 |  | reduced margin (Grover), approved | acceptable | 2 | 2 | base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:38; community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/AuthorizationHelper.scala:40 |
+| AES (size set by the key) |  |  | reduced margin (Grover), approved | acceptable | 1 | 1 | community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala:138 |
+| HMAC | HMAC-SHA-256 |  | reduced margin (Grover), approved | acceptable | 3 | 3 | base/crypto/src/main/scala/com/daml/crypto/MacPrototype.scala:44; community/base/src/main/scala/com/digitalasset/canton/crypto/Hmac.scala:29; community/daml-lf/transaction/src/main/scala/com/digitalasset/daml/lf/crypto/Hash.scala:596 |
+| HMAC | HS256 |  | reduced margin (Grover), approved | acceptable | 1 | 1 | base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:38 |
 | HMAC |  |  | reduced margin (Grover), approved | acceptable | 14 | 14 | community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoApi.scala:175; community/base/src/main/scala/com/digitalasset/canton/crypto/Hmac.scala:18; community/base/src/main/scala/com/digitalasset/canton/crypto/Salt.scala:45 |
+| SHA-2 | SHA-512 |  | reduced margin (Grover), approved | acceptable | 1 | 1 | community/base/src/main/scala/com/digitalasset/canton/crypto/deterministic/encryption/SP800HashDRBGSecureRandom.scala:43 |
 | AES-128 | AES-128 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 8 | 8 | base/daml-tls/src/main/scala/com/daml/tls/TlsConfig.scala:30; community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:78; community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala:101 |
 | BLAKE2 |  |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 1 | 1 | community/lib/Blake2b/src/main/java/org/bouncycastle/crypto/digests/canton/Blake2bDigest.java:130 |
 | BLAKE3 |  |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 1 | 1 | community/common/src/main/scala/com/digitalasset/canton/crypto/LtHash16Blake3.scala:174 |
 | Keccak-256 | Keccak-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 1 | 1 | community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/error/groups/CommandExecutionErrors.scala:1035 |
-| SHA-2 |  |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 1 | 1 | community/base/src/main/scala/com/digitalasset/canton/crypto/deterministic/encryption/SP800HashDRBGSecureRandom.scala:43 |
 | SHA-2 | SHA-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 6 | 6 | community/base/src/main/scala/com/digitalasset/canton/crypto/deterministic/encryption/SP800HashDRBGSecureRandom.scala:90; performance/src/main/console/tls/participant.crt (line 1); performance/src/main/console/tls/synchronizer.crt (line 1) |
+| GCM mode |  |  | n/a | acceptable | 1 | 1 | community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala:138 |
 | ML-DSA | ML-DSA-65 |  | post-quantum | acceptable | 2 | 2 | community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala:53; community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala:1020 |
-| ECDH |  |  | vulnerable (Shor) | acceptable | 10 | 10 | community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:57; community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala:81; community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala:380 |
-| ECDSA |  |  | vulnerable (Shor) | acceptable | 7 | 7 | base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototype.scala:54; base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototypeUtil.scala:30; community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoKeyValidation.scala:196 |
+| ECDH |  |  | vulnerable (Shor) | acceptable | 9 | 9 | community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:57; community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala:81; community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala:380 |
+| ECDSA |  |  | vulnerable (Shor) | acceptable | 9 | 9 | base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototype.scala:54; base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototypeUtil.scala:30; base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala:83 |
 | ECDSA | ES256 |  | vulnerable (Shor) | acceptable | 2 | 2 | base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:100; community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala:228 |
 | ECDSA | ES384 |  | vulnerable (Shor) | acceptable | 2 | 2 | base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:106; community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala:241 |
 | ECDSA | ES512 |  | vulnerable (Shor) | acceptable | 1 | 1 | base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:112 |
@@ -1134,7 +1434,7 @@ By origin: keys and certificates 4 (2 Shor-breakable) · own code 73 (35 Shor-br
 | ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 3 | 3 | community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala:1010; community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JceJwks.scala:156; community/daml-lf/data/src/main/scala/com/digitalasset/daml/lf/data/support/crypto/MessageSignatureUtil.scala:32 |
 | Ed25519 | EdDSA |  | vulnerable (Shor) | acceptable | 2 | 2 | base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:116; community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala:215 |
 | RSA | RS256 |  | vulnerable (Shor) | acceptable | 4 | 4 | base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:59; base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala:110; community/ledger/ledger-api-tools/src/main/scala/com/digitalasset/canton/ledger/api/auth/Main.scala:123 |
-| RSA |  |  | vulnerable (Shor) | acceptable | 2 | 2 | base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala:78; community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePrivateCrypto.scala:249 |
+| RSA |  |  | vulnerable (Shor) | acceptable | 6 | 6 | base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:64; base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala:151; base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala:78 |
 | RSA | 4096-bit |  | vulnerable (Shor) | acceptable | 2 | 2 | performance/src/main/console/tls/participant.crt (line 1) — localhost; performance/src/main/console/tls/synchronizer.crt (line 1) — localhost |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
@@ -1152,8 +1452,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | base/contextualized-logging/src/main/scala/com/daml/logging/LoggingMarker.scala | 966 | `9e1a4e84c9334053bc69ca8303c085671953a0793f6cff4d6d4a021fed9c2223` | 0 |
 | base/contextualized-logging/src/main/scala/com/daml/logging/LoggingValueSerializer.scala | 1857 | `1b42f5501b44a523d11909c2a5daa081348db6bc08ae4275a79c0f0dd3731d1b` | 0 |
 | base/contextualized-logging/src/main/scala/com/daml/logging/package.scala | 252 | `fec1b349d68a9dd25374bda9f7982ac03512138f9583af7fda55fc7de990935c` | 0 |
-| base/crypto/src/jmh/scala/com/daml/crypto/MacPrototypeBenchmark.scala | 1122 | `14ab751822b56d8f5e5445c5452aaae1b8d6db48bacb23b14e78c56d7152fc4b` | 0 |
-| base/crypto/src/jmh/scala/com/daml/crypto/MessageDigestPrototypeBenchmark.scala | 1116 | `77514c1c87a3af01f3dca4eebf21980974049be2e9c5df164f822f884324a21e` | 0 |
 | base/crypto/src/main/scala/com/daml/crypto/MacPrototype.scala | 1157 | `cf1a87dabbf50349bfb05177b241ec8f82a16e98105b39e5157e9536a753db7e` | 0 |
 | base/crypto/src/main/scala/com/daml/crypto/MessageDigestPrototype.scala | 1444 | `8c82f051e8ce59599f47b2e31ea5d65261fcfc69dbe83d17ec20b38a17e793ac` | 0 |
 | base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototype.scala | 1678 | `5b14eadf00898fbce25c0afbc548acadb7d344c98e740e9e47e360fdab3afb3d` | 0 |
@@ -2367,6 +2665,16 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | community/bindings-java/src/main/java/com/daml/ledger/javaapi/data/codegen/json/JsonLfReader.java | 8047 | `84a348a43df5a116a0b5899e8f80b2e69bf52d436f6e096cf009060b24306a04` | 0 |
 | community/bindings-java/src/main/java/com/daml/ledger/javaapi/data/codegen/json/JsonLfWriter.java | 2197 | `a1347fdf2eb8b79c6932108c55d38cddfa0365df3662cd02b80ccaf8fc6d7652` | 0 |
 | community/bindings-java/src/main/java/com/daml/ledger/javaapi/data/codegen/json/PolicyBasedJsonDecodingFunction.java | 742 | `5617688539fec7a3192af884a1646c7980e6c4960bf81eb096aac1740537a7e9` | 0 |
+| community/common/src/main/daml/CantonExamples/CantonExamples.daml | 303 | `4af7d1c8df3db65af22c77d1c993cad2609abd04f41cfdc0876c20770a3baaab` | 0 |
+| community/common/src/main/daml/CantonExamples/Cycle.daml | 351 | `6510cd328a0f7ab22a72a367429c32da417fdd392dc1bda48483df8ca052c33f` | 0 |
+| community/common/src/main/daml/CantonExamples/Divulgence.daml | 1573 | `a6eeea454da5820a43f28498428c5b71ed94d40c3aea934726924b8976ec6181` | 0 |
+| community/common/src/main/daml/CantonExamples/Iou.daml | 2552 | `239304e3258d5bf618c3909222b72b7ba8e2fbbc1a178d5c9125596ac1fc409a` | 0 |
+| community/common/src/main/daml/CantonExamples/LockIou.daml | 938 | `972dbde46ab3f6d95e27cf2cd9089d17a0cba1b95faee6e9b41953d39cf93ed0` | 0 |
+| community/common/src/main/daml/CantonExamples/Paint.daml | 2668 | `a7e2c404b5d7472bef7fc565fdb193a558a0616c914e60933a43d9855691a62a` | 0 |
+| community/common/src/main/daml/CantonExamples/SafePaint.daml | 2892 | `81fc6f56d02989f650f4c3c221dfcf497cdc3f0c078f91f014a1d50eb6ee2f26` | 0 |
+| community/common/src/main/daml/CantonExamples/Swap.daml | 918 | `ec429ddef4351db691a062d0f0760b9463f47273027fc33fdb4aaebd2671c70e` | 0 |
+| community/common/src/main/daml/CantonExamples/TrailingNone.daml | 344 | `7baa4d25761921f94cece9c31fa44c5d419e3299bc11a61b02cc6ad8d9007175` | 0 |
+| community/common/src/main/resources/db/migration/canton/postgres/stable/V1_2__initial_views.sql | 22813 | `d1b79545d2111f323621b71e78b42492bb199c89fe9d598fbdf8115216647b77` | 0 |
 | community/common/src/main/resources/db/migration/canton/postgres/stable/V5_4__cantonbft_p2p_endpoint_sequencer_id.sql | 325 | `14e1672eb2c8bcb5093a659ca7cf25a87ef92400b4d5d4f6ed1ec366433665bc` | 0 |
 | community/common/src/main/scala/com/daml/lf/CantonOnly.scala | 878 | `88c3bf1cab4171469bcb661fe038daffc7bcf833ed514c75417da16dcf34615b` | 0 |
 | community/common/src/main/scala/com/digitalasset/canton/admin/grpc/GrpcPruningScheduler.scala | 4990 | `657855be7eb8c8d90c67a818eadf1876b3159ad1fc27af9a88cbcb0315b9271b` | 0 |
@@ -2735,71 +3043,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | community/kms-driver-api/src/main/scala/com/digitalasset/canton/crypto/kms/driver/api/v1/KmsDriverSpecs.scala | 2514 | `fc114b3468d4a4594e3f988c87ea9127c66e96049a9334c616d90e1112bdf998` | 0 |
 | community/kms-driver-api/src/main/scala/com/digitalasset/canton/driver/api/DriverFactory.scala | 533 | `210f5e3cdfcfab3d6fdf66919f9c24fbe629b972defb99d42a84b31593526ea2` | 0 |
 | community/kms-driver-api/src/main/scala/com/digitalasset/canton/driver/api/v1/DriverFactory.scala | 1956 | `191b9df80c1790c0a10225fa79a76a2fbedea73215a98690c7ee5224b8d691c8` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/AuthorizationHelper.scala | 1312 | `97922b05cbff36ae9ba4ee0ed12959ce2aa5e5d58d2434e361cdd9ee0a770a08` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/Benchmark.scala | 6537 | `cbc62750adae6551254df933477767a36208e8215f29b4e60bd8bcbe26eb0789` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/ConfigEnricher.scala | 4531 | `c5761cc114ddb26f1fc5de4c78519f16f98aca5d7f30074cd309aceb77747a14` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/LedgerApiBenchTool.scala | 17312 | `150be7ee35f5e37b73e9c27d2beeb65475d99bb72672964b36feff924cbf81cb` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/PostgresUtils.scala | 1624 | `243652f84796c5e52f0deb67546471cbc7cacab15ef801840aedf906596de05f` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/PruningBenchmark.scala | 4913 | `30f01a88c5a7f3054590a6e0065c2f76a8189fc62e0270f65e704e7a1445d470` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/SubmittedDataAnalyzing.scala | 1447 | `b8cedef83b67ebbbb49759822e60b694e81bdd2a89a1f43e0493d77e581e2175` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/config/Cli.scala | 19150 | `1642737c9dcf07d146ce2fe4f15cb1ac2f7b895e173d57dbe6bd2a4dd3e6f08d` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/config/Config.scala | 1655 | `45d8c42db9580aed147b5237b34967d378189c49e67ab3922d090126e3400de4` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/config/ConfigMaker.scala | 1575 | `b341fdb47047a35e129f516a7ffc6d49c77586e4f227c47bb81cc2e1995422c7` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/config/WorkflowConfig.scala | 7541 | `c6eb51a94ae5dd4f4a2523b09adb93ac33f34486764c7fe1188b77514a6d5c5c` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/config/WorkflowConfigParser.scala | 13955 | `857951ce4f6a4ecfe4186286a1aca8a8da217cbaef2823f3a7188e30aae65ea8` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/infrastructure/TestDars.scala | 1641 | `97cb67bfab16b1af40bf20ffcba03206f0d388507056f6f702f6a87a4a6a7d1f` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/BenchmarkResult.scala | 402 | `18416b8a2890138e9baa59fc93fb9c28f3cf1a245e6a4dc47889c9dfa0741354` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/ConsumptionSpeedMetric.scala | 3813 | `79f763cb7734b084c79c6b95ac8538c24c875b07f3c7f3ce3394638a446e5b39` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/CountRateMetric.scala | 3561 | `c013b17fe1e32d77d9ead4e3fdcc01638de980c33e28194b74e626a262ef13ce` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/DelayMetric.scala | 3723 | `d9081850639f4cc55111d991df3c742674ec8fbf70fe5a4c0f02891e7b65f1c9` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/ExposedMetrics.scala | 3604 | `83ff561dc5990fbd733263c92cc72c2f669f1871f34005194842b1c16b1c20f6` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/LatencyMetric.scala | 1817 | `2c93241f2cbb0299db3ce28f9836152d699e523f48920503ab71b1d73a13aa1b` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/MeteredStreamObserver.scala | 966 | `5eabc7d21e965e5699efd6680ba32e2907458a01f95bf941516d1aec74df7eba` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/Metric.scala | 1319 | `de0f30a9454d2f407771045c0eef974d2a6acdb83ef5a383e06dad130c92d5ff` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/MetricRegistryOwner.scala | 1329 | `208c368c1d7441bed670c71a852941f39a40dadf93b52b25bee3cc3c6864ea5e` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/MetricValue.scala | 219 | `032006c9ccdcaba092341a9de79f369b12e4049e8c3df16412910924ae579c18` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/MetricsCollector.scala | 3858 | `1a56e6f95807c272110d30cb4e4dc9f693d8f5e948f3c2b4e41542dec05bbc62` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/MetricsManager.scala | 3807 | `9cafbb86073596c6bcabfe8af6d621b8330a27b6ad3c190751742fc7cee56dde` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/MetricsSet.scala | 6717 | `6b6aecb3b54edaab1a0ec00ea91c41a4dde7c75033da5ebac05e5e74b500faa2` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/ServiceLevelObjective.scala | 323 | `33308110a7c47a7629cd68a380a20dce667408d824bbf28c9dcb83c0f09feae0` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/SizeMetric.scala | 1672 | `ae94983f220684c30295a6dde43d866b596032abb68c638ce781dca89bf3adbb` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/StreamMetrics.scala | 1186 | `7fdd0c82fe1300d400bc313563d56dd3ee9d867babe2e8c56f47d30353cdbb1b` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/TotalCountMetric.scala | 1065 | `1961ea855bb79968ffd334c3c43e27fa8e46caa8541bcf94744287b8e30e2b5c` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/metrics/metrics/TotalRuntimeMetric.scala | 2368 | `46ea523dadde10b6df878f0447a125cf2ba51dc6eba5e93bed49fb0cae90dbf8` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/CommandCompletionService.scala | 2003 | `71c6bbe24251c0eff6fae17b4472ab511896796df65281b3a7f3ee09e2d60961` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/CommandService.scala | 1267 | `ab29080c2a93e8602cfd8fa72588d67038acc7ef2758e4ae613d6c6d8f626c93` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/CommandSubmissionService.scala | 1294 | `e1ece407044ae8a4d7417688fc104e36a6840c052f419e8de78afcd4de4ba541` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/LedgerApiServices.scala | 2094 | `baf0aaab17eb47eb6a230f5d8d3db35847d952c14f3770d08f64901ac57f4afb` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/PackageManagementService.scala | 1231 | `2f6dae9bed6ea442880101c676ac926d9d7b58853040ae9f02ad8dec4adfb1d0` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/PackageService.scala | 936 | `2420b797b46b3fa03a7b7b30dc47aa0aed72e26a46ccd69a519debcb2c36d39b` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/PartyManagementService.scala | 2425 | `9d12073ea2b3a6702cc3bb3ee78e1548473e9c1e720b8f701887d3066c995940` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/PruningService.scala | 916 | `52e25c24024be50d4c0fdf2548998f68c2886d77ed08bf768a80281599792d0b` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/StateService.scala | 2210 | `227b6ae07aee1b48d118b4261e6300172ceb0d50c6a1e2aa9f2878eb9922715b` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/StreamFilters.scala | 3388 | `a33cdb4e55e04d87bb4f531232fbda2dc5175332b6f44fdd889ead77ec8dc8b6` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/UpdateService.scala | 3881 | `440be4da7d07642cd06e45ee69183ddb87cbfdf4ecfa47956b4f5da7cbce2b5a` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/services/UserManagementService.scala | 3217 | `93b39ee5f0c2b61516277c0ab853ceb24bb83294456ce1d4d3b31372f5a103c8` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/ActiveContractKeysPool.scala | 1874 | `94b9ccb9e01e82a599a26508b9f631711cf9f9d3ecf6dc506a228d03c7d3ae86` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/AllocatedParties.scala | 2101 | `2afe20f521f779a41d0bb954457e01cf3fd5813b5d9730cc718434ade543e2e7` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/AllocatedPartySet.scala | 633 | `6ad7c3982436b80bd10ca2bdbafc82ad940aed1f73a8a722efa27d5866c8c035` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/BenchtoolTestsPackageInfo.scala | 566 | `89dd8fc0d016b713fb5e96e588e389be349cbf7665bb0e2930847ea2ddd548d2` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/CommandGenerator.scala | 1292 | `43482e5c21d50013838dc21e6b55e15b826837e575cecb89c36282f014c761a1` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/CommandSubmitter.scala | 11118 | `e13964b338788a7a47b2be186cc00f6eb17742476217963bcfcc5f9a05a0de27` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/Distribution.scala | 1222 | `2c92f39472454cc7465b5fe31cb64156cbc94fea08cedccbc7d797eebc1d55e1` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/FibonacciCommandGenerator.scala | 2165 | `aae3f8b1fe62362d211aca1168872aaf7d5d3d84bc448d73cc44587b38bf6baa` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/FooCommandGenerator.scala | 12550 | `424fc2c2c923d1405dc0837ad7fd513083867e38f8525f7c23b53c1315217ef8` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/FooDivulgerCommandGenerator.scala | 3885 | `f8a77d9edc0890d5d6e71d57434f3f8038e57121e9cca931fbd4b8f48ef369e8` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/FooSubmission.scala | 2904 | `db2ffe218d740b6c293c3666dfd108fe34787831f7a0d762ac8ec6753f55bf17` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/FooTemplateDescriptor.scala | 2819 | `eecd6539eefa3d3d4194360fcf449401e0f15d33b984a31384ae63d525a67dfb` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/Names.scala | 3223 | `0dede032ae44960ea527133bd0c8ca9ff919e31c74a9baaf09aa53917fdc29dd` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/PartyAllocating.scala | 3698 | `c2560afb7d631c9419171e916f149e94eb4bbcbe54b16166f36865a5f2a50805` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/RandomnessProvider.scala | 1162 | `03d54bfe6e85eea958a9f974a9fbe6a12e8886075e27710ae831d29b3ef948b9` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/foo/PartiesSelection.scala | 344 | `2063a7ee7b64d112b01b553b1dc783d9f6ab7524c0073c26838097bcf4d598b3` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/submission/foo/RandomPartySelecting.scala | 2557 | `69cb9e490e569aee75e9672be1c1d900a6d0efecd6b617a34698333f141063f7` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/util/ObserverWithResult.scala | 2177 | `2e1ac14d0b76e0e94c524cd27437c5aeb909e39188221d76b64608b5381fe179` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/util/ReportFormatter.scala | 5622 | `ace1507add351d82fb5fe03b4041df9883793cfc731fbb0975342ae752831baf` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/util/SimpleFileReader.scala | 626 | `c034b72a961e6c0a64d20bf5161157aa99996b1b1859db7b3db1e79f8ccb7e38` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/util/TimeUtil.scala | 805 | `a069faffb33e0d34ed20b10184d132af089163042858e050ae1ffa908a440bec` | 0 |
-| community/ledger-api-bench-tool/src/main/scala/com/digitalasset/canton/ledger/api/benchtool/util/TypedActorSystemResourceOwner.scala | 1327 | `4e82bd6ef988a17e361b859d0ea4234042e0a1ce3aa3bf7b0f07b3320de977a2` | 0 |
 | community/ledger-api-proto/src/main/protobuf/com/daml/ledger/api/v2/admin/command_inspection_service.proto | 3879 | `9fd2fa5cabb9f70ba0929e2d71ab05073a73ccc6badb187490c883f92ea28704` | 0 |
 | community/ledger-api-proto/src/main/protobuf/com/daml/ledger/api/v2/admin/identity_provider_config_service.proto | 6649 | `41054314dc2c025220dd2d5b5324c9e57c3aee1bf674166667f578614c9a3738` | 0 |
 | community/ledger-api-proto/src/main/protobuf/com/daml/ledger/api/v2/admin/object_meta.proto | 3615 | `2bedbe155b924d5ff50513106f72f70ca969203c92e438e989c343e2ad46b101` | 0 |
@@ -3423,6 +3666,44 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | community/ledger/ledger-api-tools/src/main/scala/com/digitalasset/canton/ledger/indexerbenchmark/Config.scala | 5618 | `7dbea6bd16172110f0e2a6e24076a3c4e0e93e1f06628d85f8b3b89f170e12e9` | 0 |
 | community/ledger/ledger-api-tools/src/main/scala/com/digitalasset/canton/ledger/indexerbenchmark/IndexerBenchmark.scala | 7519 | `b69498e91a323d850eb4477d7b034cc81767a10ee179a538ca0ae7f5b18203f6` | 0 |
 | community/ledger/ledger-api-tools/src/main/scala/com/digitalasset/canton/ledger/indexerbenchmark/IndexerBenchmarkResult.scala | 5144 | `e661aaa3a608b700673ed78abd9cd9ebbe67cfb5ab707f5c15922ccfbb8dedb7` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/carbonv1/CarbonV1.daml | 232 | `8f474284bee64b4f64001208948179d11908345642bb099b65f3cc678fd56b6d` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/carbonv2/CarbonV2.daml | 310 | `c6f876cbf0184908e26e9be3fe358778fbbee7788161a1f932e12e36c592f36a` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/experimental/ExceptionRaceTests.daml | 2546 | `80f060e1c3933a0e7fac3ece2d8a0b15b8ed87efed3fe8a3ca5bde275aa2b166` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/experimental/Exceptions.daml | 10211 | `808a86e89a6bccd6bd8acc49ee53151d7f93fe72d816793da1d2c1a7273afaaa` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/keys/ContractIdTests.daml | 584 | `bb3251a8f27575347fd6419831a992216fb243a88b0090dc9b4cfe503df954d2` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/keys/DeeplyNestedValue.daml | 1250 | `5a17b9252844b00376ae002e6bfd08443badfa454e48bf723790aca9bf13ecbd` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/keys/RaceTests.daml | 1567 | `9b565c30ca0ddc8d6c56a12c18bb9f3d2f67b73ea41f543511b6f57ac9826370` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/keys/Test.daml | 6841 | `88cf05d84f75bdc8b69b4c77add69fa86086768d1978b779e6ce7532ccc905c0` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/model/Iou.daml | 3894 | `7ef87af58468ad21aba2cc150a13a3135dc599fe0e2ac706970170483584d82b` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/model/IouTrade.daml | 1482 | `f4656001c62f6d382d5b9e0974ec986e004c8df150f36728d14e4c9ab09c8b79` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/model/Test.daml | 10796 | `7d33bda887ceb8a310e2a8f85112593c192c1f1184dc02148511de4da3b999d4` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/model/TrailingNones.daml | 746 | `c4880b4bf33ab7d072d5771998f4e9d6604bc4ca33c731e8790e4d5850318ec1` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/model_iface/TrailingNonesIface.daml | 317 | `ce67d4705d938e4ae5a7e03d134cae6ad14d679ba1508b4b8673b38d4692503c` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/ongoing_stream_package_upload/OngoingStreamPackageUploadTest.daml | 466 | `b6c7397a743f8ce76b30237ec68ab58c86c668e4d310d3de81d9fe840818d0cc` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/package_management/PackageManagementTest.daml | 448 | `2c4c65b20bf63051e5b06a6c72928d2def19c54f975bc667a4be07c6a5d16990` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/ContractIdTests.daml | 487 | `278d2499c1d83dedf0337dd3f8bcbc615da06bb0f5ccfcd38280dba884ad3ae1` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/DamlValues.daml | 538 | `89303a8d1578d4be092c6999e34ac14d00c1d237f593989c0ef1b7f92b96f06c` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/DeeplyNestedValue.daml | 1319 | `28a6c881db4d64356fffbb8e842daf146c346e117a63fb355c8eb2def8bb604d` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/DivulgenceTests.daml | 2116 | `0aafc245c38c4f28e14dbff5579a783b6ff52d581fcb9d0e4255e17cd4becd3b` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/Interface.daml | 667 | `88198a81125330e557f068bbf33cd36d5de37c29e0f032d7b1cb826eb04a581e` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/Interface1.daml | 457 | `2a9fc79dbb51eff75084329b85ee040f01e90385b4cd1526bb581a836805e5cf` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/Interface2.daml | 457 | `680487adc7ab38a604080cdd759a49d1f8e1f702755d96466b2fa0ab50d743dd` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/InterfaceViews.daml | 2264 | `7888e6f8ba7707424d6f1f528c7c0f04d843e776c060924ca5bb0e3a709bca2b` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/Limits.daml | 1314 | `489c5026e09949cc23a5ea8c28159491bbca09a98b4e2d664faacabb96a44844` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/SemanticTests.daml | 5002 | `ec475013740be38ef79ff6a1a30c212a5ae901c1636aa92b8556f572ceb832e4` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/semantic/TimeTests.daml | 425 | `22aa0e52bda8110f2fed2ce52286d8c4c4151d1e7d8173529b94e6443dd4943d` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/upgrade/1.0.0/Upgrade.daml | 268 | `9208971faf2da81975757e849682a30ceb1c8181f596e47edee2824023487351` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/upgrade/2.0.0/Upgrade.daml | 557 | `c943f1e8828caf8285c2f75ad10f9a324441aafb84830bfed1b8b1defbdd0cd3` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/upgrade/3.0.0/Upgrade.daml | 642 | `738eb93611267a1255f2aa149d64e765c066bd197319d4695bf9e87c72b7114c` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/upgrade_fetch/1.0.0/UpgradeFetch.daml | 336 | `3d6e354f053f49c5ec4bb0ee51b3511ab3eb3333432924f7f5d00763e04b1719` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/upgrade_fetch/2.0.0/UpgradeFetch.daml | 375 | `eed5df794cdb5ebcbc64474af481756fdc79ee71e8f476e33568b4629e60c014` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/upgrade_iface/Iface.daml | 248 | `f718d0776b40762ffa27b9aef881e17393635800eaa2b4232dd768371f8dfbbf` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/vetting_alt/Alt.daml | 213 | `fb1f2c29d359deb1da3e6f8c1aa50702c6ff3fb41cad272223e824f0d1ded50d` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/vetting_dep/Dep.daml | 213 | `1f1b50ae71269996cd88b3620d19761abaafa3765c9758db565e6cc341b90db0` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/vetting_main/1.0.0/Main.daml | 312 | `20bf03a66adb44ca207121d72d81b6a22b0726c3a157f441f48698cd011cea2c` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/vetting_main/2.0.0/Main.daml | 312 | `20bf03a66adb44ca207121d72d81b6a22b0726c3a157f441f48698cd011cea2c` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/vetting_main/split-lineage-2.0.0/Main.daml | 257 | `d20aafaa252540fe8a569cb3f4bc102c72a80a1f1c9e28c74cb098c9e3e454ee` | 0 |
+| community/ledger/ledger-common-dars/src/main/daml/vetting_main/upgrade-incompatible-3.0.0/Main.daml | 314 | `3c7f23f150d830e463c145cf274d620cc363f30455d73b23c3ad08285cd451ab` | 0 |
 | community/ledger/ledger-common-dars/src/main/scala/com/daml/ledger/api/testtool/CompanionImplicits.scala | 5948 | `c861e1d980a2e9165ae3240885170d8920236fc7e158abd2c2fb24b6aec5c650` | 0 |
 | community/ledger/ledger-common-dars/src/main/scala/com/daml/ledger/api/testtool/ContractKeysCompanionImplicits.scala | 3399 | `e4ca49d7b21162f182a168b1bc08b2fd0d67851a2bbbb3f6bcd176aa17fc580c` | 0 |
 | community/ledger/ledger-common-dars/src/main/scala/com/daml/ledger/api/testtool/TestDars.scala | 3754 | `6b7f9f8761f1b7b54aca5bfe3449f577524b746f9b09c73be94fa32de2119fb7` | 0 |
@@ -3527,14 +3808,13 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | community/lib/wartremover/src/main/scala-3/com/digitalasset/canton/ScalaVersion.scala | 200 | `e399b492146e7b5cc8791d58086b2bb106d44e9d475c9e8f0ec7faaa23416c91` | 0 |
 | community/lib/wartremover/src/main/scala-3/com/digitalasset/canton/SynchronizedFuture.scala | 3861 | `16b361ecd6b85d95345c6b79c7b89bd57bff21440489e80b4f1b9c1b0a4626dc` | 0 |
 | community/lib/wartremover/src/main/scala-3/com/digitalasset/canton/TryFailed.scala | 1313 | `c2ae5d8791f0ed80d3f44aa981078ea84e846169647cb92a5619a5278efdce63` | 0 |
-| community/microbench/src/main/scala/com/digitalasset/canton/AcsCommitmentBenchmark.scala | 30047 | `7cfb6c9443dd5f2fdb0ba8dec5539822858dd521b1e5167998cdfd8d32dac6a2` | 0 |
-| community/microbench/src/main/scala/com/digitalasset/canton/AcsCommitmentBenchmarkCaching.scala | 2284 | `3910bac17a468e2e72c2e7c8b943d53084ba1d3e4f94b6116094bdb8d5209647` | 0 |
-| community/microbench/src/main/scala/com/digitalasset/canton/AcsCommitmentBenchmarkCatchupConfig.scala | 1976 | `18175cb68f1d735581ac90958f82e10dc537219b57678dab47c74016c5009e48` | 0 |
-| community/microbench/src/main/scala/com/digitalasset/canton/AcsCommitmentBenchmarkContractTypes.scala | 1808 | `6b4914c97aa1ad517374e04aa415bbfef41e56a2ff7fe5fab2eab829ff25d726` | 0 |
-| community/microbench/src/main/scala/com/digitalasset/canton/AcsCommitmentBenchmarkLoad.scala | 2022 | `9bba9d7f6229d948ccf97f0000a0d616051bda1b3182f8ec4ef53ac9752ec0f8` | 0 |
-| community/microbench/src/main/scala/com/digitalasset/canton/AsymmetricEncryptionBenchmark.scala | 3854 | `61536c155374e1fba59a59e69009026f29b0c405c3a04fa2c2ee8948fb7076b1` | 0 |
-| community/microbench/src/main/scala/com/digitalasset/canton/LtHash16Benchmark.scala | 1007 | `c52c8d23588ae7dd7d6db896c23e99c849b309de2996bfa1ad5393826c3a15a6` | 0 |
+| community/model-based-testing-drivers/src/main/daml/rollback-exception/RollbackException.daml | 99 | `e709ed67d41e49d430a815ddc4d3d2961a12a69f9d722308652d9ba9628d3c18` | 0 |
+| community/model-based-testing-drivers/src/main/daml/universal/Universal.daml | 7012 | `1d931b9dcc7aad7b791e9b391a92965aca55f6cb12fe15fb082c2b5e1ab09534` | 0 |
 | community/model-based-testing-drivers/src/main/scala/com/digitalasset/daml/lf/IdeLedgerBridge.scala | 3222 | `38a63d1af6fa114b34a9b80214fd22b99490be9fb697fa09c9c5ccae1dbabdbf` | 0 |
+| community/participant/src/main/daml/canton-builtin-admin-workflow-acs-replication-alpha/Canton/Internal/AcsReplication.daml | 2403 | `ad06507a37543ba18e7ab748fb83ba8a7ebcab81c72441d10bc130664e898966` | 0 |
+| community/participant/src/main/daml/canton-builtin-admin-workflow-ping/Canton/Internal/Bong.daml | 5977 | `4e668c43373c9c25291df4979dbcf199c35c573a8bb54d9c2b83d087a604a1b2` | 0 |
+| community/participant/src/main/daml/canton-builtin-admin-workflow-ping/Canton/Internal/Ping.daml | 512 | `067faf7eebfbc2b19cae76bea9cb314d2601d14e43b94937dd1934b87715e927` | 0 |
+| community/participant/src/main/daml/canton-builtin-admin-workflow-ping/CantonBuiltinAdminWorkflowPing.daml | 244 | `027783eafec52832770124969aa70c21da14a306887b536396f45d0bed79aaf1` | 0 |
 | community/participant/src/main/protobuf/com/digitalasset/canton/participant/protocol/v30/acs_commitments_storage.proto | 1503 | `1a52f5f8f05c02564cc814a7d04107b47a6e444855ec41256f0ccc6f7f1415a4` | 0 |
 | community/participant/src/main/protobuf/com/digitalasset/canton/participant/protocol/v30/acs_replication.proto | 10393 | `d6c9daee5ccaf4b55487199d0a011e2cecc02a103641c6f7fd3d428a22c5fc4e` | 0 |
 | community/participant/src/main/protobuf/com/digitalasset/canton/participant/protocol/v30/onboarding_clearance.proto | 796 | `9fa69113287a6ade5b46f591ac967aeb7ffba11cc8e9f299dc6cb74913296ff2` | 0 |
@@ -3922,6 +4202,19 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | community/participant/src/main/scala/com/digitalasset/canton/participant/util/StateChange.scala | 1683 | `d3272ff38044573aa828de1771e36e8b988ddd230395961cb1493ff93d289ddd` | 0 |
 | community/participant/src/main/scala/com/digitalasset/canton/participant/util/TimeOfChange.scala | 4562 | `f939e04162e948e9d203a3133a7cad90c88362dddbe7207a63843f72673c27b7` | 0 |
 | community/participant/src/main/scala/com/digitalasset/canton/participant/util/TimeOfRequest.scala | 1696 | `a4e0bb7e5412a70ccfd14b20de17dd5c510ca63d5b7d2220c3afb5fc32804b45` | 0 |
+| community/performance-driver/src/main/daml/main/Dvp/Asset.daml | 4998 | `0a62a479bbfc1b4b52d88ee4756ee358ffe5a3f08b8044a0ef602df63ea3ab2f` | 0 |
+| community/performance-driver/src/main/daml/main/Dvp/Trade.daml | 1234 | `1ea32b58390949600e10cadb090f6e10a70068e6f8f3b5af5ec8c31f9c81b49a` | 0 |
+| community/performance-driver/src/main/daml/main/Generator.daml | 1840 | `ce2f1e5886025704f182e5758c6f42bbacc4a624bf51e9cedfd0d4a004440b22` | 0 |
+| community/performance-driver/src/main/daml/main/Orchestration.daml | 7331 | `9d7ffea1d1f307cd9e1b3e34f33f712a3839dcf775890f87dec15415a4e1ee89` | 0 |
+| community/performance-driver/src/main/daml/main/PerformanceTest.daml | 197 | `ff7f8d7be93f44399fa80fddc9dfadb6d55d1e36f6e3252dbcd597d908c15542` | 0 |
+| community/performance-driver/src/main/daml/main/Triparty/Asset.daml | 5032 | `bb77d21862b5b32f6d474c1a50a2d1a2644b441d9b3c3f28cbe9323035e17640` | 0 |
+| community/performance-driver/src/main/daml/main/Triparty/Bootstrap.daml | 11380 | `67b9a369f94cc293d88455988b9bbc34cbb2dd4a7c5ece33f2f8aa32ddf632a3` | 0 |
+| community/performance-driver/src/main/daml/main/Triparty/Settle.daml | 4386 | `d639ff011ea22fa18ae11b63869e6633c7d67dabd229115bc5b406fd9c78e0d9` | 0 |
+| community/performance-driver/src/main/daml/main/Triparty/TriPartyAgreement.daml | 4997 | `cc80618039e443e071af535ee5f7d4005b3c3ddce7f239dd3a43c20d24ba3be6` | 0 |
+| community/performance-driver/src/main/daml/script/TestGenerator.daml | 775 | `04a9f80fe1cc056878cf0cfa978f9411b50646ce02a2c29a14d54a681ec9a87c` | 0 |
+| community/performance-driver/src/main/daml/script/TestOrchestration.daml | 576 | `604f390bcbc1fe5122d7750a8a776a4962f1e0ecc4dc1d81946e36ffae356bd5` | 0 |
+| community/performance-driver/src/main/daml/script/TestPerformanceTest.daml | 105 | `236098605c857ce3312889673c3dcb0adfb329be11869250dda042ab4f3ccd9d` | 0 |
+| community/performance-driver/src/main/daml/script/TestTriparty.daml | 4877 | `067b8d4cb7ba692c35ad16c7d22bd4802f9ea625a3a4f40089785ce5f1075b67` | 0 |
 | community/performance-driver/src/main/scala/com/digitalasset/canton/performance/PerformanceRunner.scala | 25178 | `71df4f05c798f5151c308fc094d0caf8fad22c4abccbc2b805ec8a271aa4da29` | 0 |
 | community/performance-driver/src/main/scala/com/digitalasset/canton/performance/acs/ContractObserver.scala | 2341 | `cc98d704b23e9bf7e59c72be15a6ff04dea29c1c6c66f34c21408ac188cafcdb` | 0 |
 | community/performance-driver/src/main/scala/com/digitalasset/canton/performance/acs/ContractStore.scala | 8671 | `e988e0128d0927075b870eb3f9d26ac1b34579f2f4d12132397573edc596dd64` | 0 |
@@ -4321,6 +4614,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | community/traffic-enforcement/api/protobuf/com/digitalasset/canton/tea/v1/submission_accounting_service.proto | 1405 | `32a7e1651a68de7a91c5a58fffd1ba8b332c3c6333b4d230dc4cf684ea89f6b1` | 0 |
 | community/traffic-enforcement/api/protobuf/com/digitalasset/canton/tea/v1/traffic_service.proto | 6128 | `8c76798645dac14805255afeb10dd85f4de3f648bc2cc248993d41ccf86328ed` | 0 |
 | community/traffic-enforcement/api/src/main/scala/com/digitalasset/canton/tea/TrafficEnforcementErrors.scala | 11264 | `63d08b6bd02536b97176a153e531c37556bff4e057e69a35e650c0acbd4acb8b` | 0 |
+| community/traffic-enforcement/component/src/main/daml/canton-api-traffic-credit-v1/Canton/Api/Traffic/CreditV1.daml | 3214 | `8283edaa96183d129c44b6cc7a450edf6fff3667ebc5d7e041c266b13a838c49` | 0 |
 | community/traffic-enforcement/component/src/main/scala/com/digitalasset/canton/tea/TeaSubmissionAccountingServiceGrpc.scala | 1716 | `7f3dd9a34934605296e49221a9216254f257e3019e368fe75e1456d7051f52c5` | 0 |
 | community/traffic-enforcement/component/src/main/scala/com/digitalasset/canton/tea/TrafficEnforcementApp.scala | 8200 | `a1d76f90221449149381f0499d925b9a6968cfdd5995f749e4ac3f24cdfdce4e` | 0 |
 | community/traffic-enforcement/component/src/main/scala/com/digitalasset/canton/tea/TrafficEnforcementService.scala | 11679 | `5d7b886325e15c8ec477f7e10a184cce2191675db3674cf8dfcad5e9a0707b30` | 0 |
@@ -4402,6 +4696,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | docs-open/src/sphinx/exts/ref.py | 508 | `2152661f07a91112d68336a9544c1e7e1769339a801011cde09af1c0487983c4` | 0 |
 | docs-open/src/sphinx/exts/wip.py | 632 | `3f82e2b185724e77f3b8678d44f5c45dcfb4c8f5738aa71c5da33357324ef6ba` | 0 |
 | docs-open/src/sphinx/participant/howtos/secure/apis/jwt.rst | 9890 | `f1b4267ef060d430cd93c09f7668c1171c8cf865db15a82ebf2c299754ddab97` | 0 |
+| docs-open/src/sphinx/sdk/explanations/json-api/daml/Iou.daml | 2707 | `03c1fc1b4c0a62cd49a17cfae0b190c841cff66941482377b308c9c431bee06f` | 0 |
 | performance/src/main/console/tls/participant.crt | 1996 | `4a787543ae5ca065b005dec9a4d7544cb4a3ad1e3025956a8b4387d52b924e05` | 0 |
 | performance/src/main/console/tls/participant.pem | 121 | `41b6c1b1fe89bcc37ba533f616975bac36dac730be25255b58b4a595e5255531` | 1 |
 | performance/src/main/console/tls/synchronizer.crt | 1988 | `dabbfea618c6fc1e021e61f40e4d7c5fa5b193ca8df03296af7f44c98c589998` | 0 |

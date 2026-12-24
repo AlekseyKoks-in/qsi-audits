@@ -8,8 +8,33 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.21.0",
+          "version": "1.57.0",
           "rules": [
+            {
+              "id": "DEP-KNOWN-ADVISORY",
+              "name": "DepKnownAdvisory",
+              "shortDescription": {
+                "text": "docutils 0.21.2 is affected by GHSA-c3cf-rq9c-2hg9 (CVE-2026-144963)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "dependencies",
+                  "known_vulnerable_component"
+                ],
+                "security-severity": "5.9"
+              },
+              "fullDescription": {
+                "text": "OSV.dev reports GHSA-c3cf-rq9c-2hg9 (CVE-2026-144963) for PyPI package docutils at version 0.21.2: Docutils has TeX injection in the LaTeX writer through image URIs. The advisory names no affected functions, so reachability was not determined. Upgrade to a fixed version (0.23.1). Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed."
+              },
+              "help": {
+                "text": "OSV.dev reports GHSA-c3cf-rq9c-2hg9 (CVE-2026-144963) for PyPI package docutils at version 0.21.2: Docutils has TeX injection in the LaTeX writer through image URIs. The advisory names no affected functions, so reachability was not determined. Upgrade to a fixed version (0.23.1). Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed."
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-c3cf-rq9c-2hg9"
+            },
             {
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
@@ -28,10 +53,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "2 reference(s) to ECDSA across 1 file(s), e.g. cmd/common/signer/signer.go:11. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "3 reference(s) to ECDSA across 1 file(s), e.g. cmd/common/signer/signer.go:11. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "help": {
-                "text": "2 reference(s) to ECDSA across 1 file(s), e.g. cmd/common/signer/signer.go:11. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "3 reference(s) to ECDSA across 1 file(s), e.g. cmd/common/signer/signer.go:11. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -103,18 +128,18 @@
                 "security-severity": "3.0"
               },
               "fullDescription": {
-                "text": "OSV.dev reports GO-2026-6603 (CVE-2026-78659) for Go package golang.org/x/net at version v0.55.0: HTTP/2 server memory exhaustion due to Trailer headers in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck traced a call from the product code to the affected code: module.main → … → golang.org/x/net/http2.SettingID.String. Triage the advisory; upgrade to a fixed version (0.60.0) if it applies. Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed."
+                "text": "OSV.dev reports GO-2026-6603 (CVE-2026-78659) for Go package golang.org/x/net at version v0.55.0: HTTP/2 server memory exhaustion due to Trailer headers in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck traced a call from the product code to the affected code: module.main → … → golang.org/x/net/http2.FrameType.String. Triage the advisory; upgrade to a fixed version (0.60.0) if it applies. Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed."
               },
               "help": {
-                "text": "OSV.dev reports GO-2026-6603 (CVE-2026-78659) for Go package golang.org/x/net at version v0.55.0: HTTP/2 server memory exhaustion due to Trailer headers in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck traced a call from the product code to the affected code: module.main → … → golang.org/x/net/http2.SettingID.String. Triage the advisory; upgrade to a fixed version (0.60.0) if it applies. Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed."
+                "text": "OSV.dev reports GO-2026-6603 (CVE-2026-78659) for Go package golang.org/x/net at version v0.55.0: HTTP/2 server memory exhaustion due to Trailer headers in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck traced a call from the product code to the affected code: module.main → … → golang.org/x/net/http2.FrameType.String. Triage the advisory; upgrade to a fixed version (0.60.0) if it applies. Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed."
               },
               "helpUri": "https://osv.dev/vulnerability/GO-2026-6603"
             },
             {
-              "id": "DEP-KNOWN-ADVISORY",
-              "name": "DepKnownAdvisory",
+              "id": "CERT-CA-P256",
+              "name": "CertCaP256",
               "shortDescription": {
-                "text": "google.golang.org/grpc v1.83.1 is affected by GHSA-2v4p-qf9q-27wj (CVE-2026-84445, GO-2026-6443)"
+                "text": "CA certificate with an ECDSA P-256 key: Chrome stops trusting such keys on 15 March 2027 (ca.org1.example.com)"
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -122,26 +147,62 @@
               "properties": {
                 "tags": [
                   "security",
-                  "dependencies",
-                  "known_vulnerable_component"
+                  "certificates",
+                  "potential_crypto_risk"
                 ],
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "OSV.dev reports GHSA-2v4p-qf9q-27wj (CVE-2026-84445, GO-2026-6443) for Go package google.golang.org/grpc at version v1.83.1: gRPC-Go xDS servers: Denial of Service (DoS) via crash due to missing `:authority` and `Host` headers. govulncheck followed the calls from the product's packages through every dependency: the affected package is imported, but no call reaches the affected functions, so the advisory does not apply to the shipped code. Upgrade to a fixed version (1.82.2, 1.83.2, 1.84.0-dev.0.20260825144003-d5a41119e0e3, 1.85.0-dev.0.20260825072537-93e31b48545e). Advisory data comes from OSV.dev at the recorded time. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed."
+                "text": "The CA certificate ca.org1.example.com (sampleconfig/msp/cacerts/cacert.pem, line 1) has an ECDSA P-256 (secp256r1) public key. Chrome intends to stop trusting CA keys using ECDSA P-256 as of 15 March 2027 and to show a full-page warning for certificates that chain to one. NSA's advisory of 2 December 2026 asks for RSA 3072 or P-384 as the base size for roots and flags elliptic curves other than P-384 or P-521. Before 15 March 2027, get the chain re-issued by a CA whose key is not P-256 — ideally CNSA 1.0 compliant (P-384, or RSA of 3072 bits or more). For a private PKI, plan an ML-DSA root (RSA 3072 or P-384 meanwhile), and move server keys off P-256 as well. Only CA certificates present in the inputs, or sent by the server in a live handshake, are checked; servers rarely send the root, so a P-256 root above an intermediate with another key is not seen. Chrome's date concerns its default trust; a private root installed by an organization may be handled differently. Whether NSA's conc…"
               },
               "help": {
-                "text": "OSV.dev reports GHSA-2v4p-qf9q-27wj (CVE-2026-84445, GO-2026-6443) for Go package google.golang.org/grpc at version v1.83.1: gRPC-Go xDS servers: Denial of Service (DoS) via crash due to missing `:authority` and `Host` headers. govulncheck followed the calls from the product's packages through every dependency: the affected package is imported, but no call reaches the affected functions, so the advisory does not apply to the shipped code. Upgrade to a fixed version (1.82.2, 1.83.2, 1.84.0-dev.0.20260825144003-d5a41119e0e3, 1.85.0-dev.0.20260825072537-93e31b48545e). Advisory data comes from OSV.dev at the recorded time. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed."
+                "text": "The CA certificate ca.org1.example.com (sampleconfig/msp/cacerts/cacert.pem, line 1) has an ECDSA P-256 (secp256r1) public key. Chrome intends to stop trusting CA keys using ECDSA P-256 as of 15 March 2027 and to show a full-page warning for certificates that chain to one. NSA's advisory of 2 December 2026 asks for RSA 3072 or P-384 as the base size for roots and flags elliptic curves other than P-384 or P-521. Before 15 March 2027, get the chain re-issued by a CA whose key is not P-256 — ideally CNSA 1.0 compliant (P-384, or RSA of 3072 bits or more). For a private PKI, plan an ML-DSA root (RSA 3072 or P-384 meanwhile), and move server keys off P-256 as well. Only CA certificates present in the inputs, or sent by the server in a live handshake, are checked; servers rarely send the root, so a P-256 root above an intermediate with another key is not seen. Chrome's date concerns its default trust; a private root installed by an organization may be handled differently. Whether NSA's concern covers P-256 is an interpretation: NSA named no algorithm."
               },
-              "helpUri": "https://osv.dev/vulnerability/GHSA-2v4p-qf9q-27wj"
+              "helpUri": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
             }
           ]
         }
       },
       "results": [
         {
-          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleId": "DEP-KNOWN-ADVISORY",
           "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "docutils 0.21.2 is affected by GHSA-c3cf-rq9c-2hg9 (CVE-2026-144963) (dependency: PyPI/docutils@0.21.2)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "f04256ef133c6f2d4b08cf2918f6e5af"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71147",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "5.9"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "docutils 0.21.2 is affected by GHSA-v94f-35v7-v735 (CVE-2026-144966) (dependency: PyPI/docutils@0.21.2)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "64dc0321fea876580456cac233f6e43a"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71148",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "6.1"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable ECDSA: transaction and message signing (1 file(s))"
@@ -150,7 +211,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-50980",
+            "qsiId": "QSI-2026-71126",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -159,7 +220,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable Ed25519: transaction and message signing (1 file(s))"
@@ -168,7 +229,7 @@
             "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
           },
           "properties": {
-            "qsiId": "QSI-2026-50981",
+            "qsiId": "QSI-2026-71127",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -177,7 +238,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (2 file(s))"
@@ -186,7 +247,7 @@
             "qsiFindingKey/v1": "a0ab6acfa522e5871a59de356f7555aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-50982",
+            "qsiId": "QSI-2026-71128",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -195,7 +256,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable ECDSA: role not determined (7 file(s))"
@@ -204,7 +265,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-50983",
+            "qsiId": "QSI-2026-71129",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -213,7 +274,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable ECDH: role not determined (2 file(s))"
@@ -222,7 +283,7 @@
             "qsiFindingKey/v1": "22e492588f5031e09c2045ab9138ee42"
           },
           "properties": {
-            "qsiId": "QSI-2026-50984",
+            "qsiId": "QSI-2026-71130",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -231,7 +292,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable Ed25519: role not determined (2 file(s))"
@@ -240,7 +301,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-50986",
+            "qsiId": "QSI-2026-71132",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -249,7 +310,7 @@
         },
         {
           "ruleId": "CODE-WEAK-HASH",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "MD5 used in common/deliverclient/orderers/connection.go"
@@ -258,7 +319,7 @@
             "qsiFindingKey/v1": "d95121b52ccb3f7b77cfa250bb11e788"
           },
           "properties": {
-            "qsiId": "QSI-2026-50985",
+            "qsiId": "QSI-2026-71131",
             "severity": "medium",
             "confidence": "medium",
             "classification": "potential_crypto_risk",
@@ -279,7 +340,7 @@
         },
         {
           "ruleId": "CERT-QV-KEY",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "Quantum-vulnerable ECDSA key in certificate (ca.org1.example.com)"
@@ -288,7 +349,7 @@
             "qsiFindingKey/v1": "9dce70ac7f89593c0cd5b991565a90e5"
           },
           "properties": {
-            "qsiId": "QSI-2026-50987",
+            "qsiId": "QSI-2026-71134",
             "severity": "low",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -309,7 +370,7 @@
         },
         {
           "ruleId": "CERT-QV-KEY",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "Quantum-vulnerable ECDSA key in certificate (Org2-child1)"
@@ -318,7 +379,7 @@
             "qsiFindingKey/v1": "51076becc1d70ebf5b8d44062892aa71"
           },
           "properties": {
-            "qsiId": "QSI-2026-50988",
+            "qsiId": "QSI-2026-71136",
             "severity": "low",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -327,7 +388,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.55.0 is affected by GO-2026-6603 (CVE-2026-78659) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
@@ -336,7 +397,7 @@
             "qsiFindingKey/v1": "e92c2006b8f38c88fe0e17c4bf998ebe"
           },
           "properties": {
-            "qsiId": "QSI-2026-51000",
+            "qsiId": "QSI-2026-71154",
             "severity": "low",
             "confidence": "high",
             "classification": "known_vulnerable_component",
@@ -345,7 +406,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.55.0 is affected by GO-2026-6611 (CVE-2026-78669) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
@@ -354,7 +415,7 @@
             "qsiFindingKey/v1": "e50bc6f4c748df1d9a65161f93ab44d8"
           },
           "properties": {
-            "qsiId": "QSI-2026-51002",
+            "qsiId": "QSI-2026-71156",
             "severity": "low",
             "confidence": "high",
             "classification": "known_vulnerable_component",
@@ -363,7 +424,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.55.0 is affected by GO-2026-6612 (CVE-2026-78663) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
@@ -372,7 +433,7 @@
             "qsiFindingKey/v1": "426676587ef145763e9d528050642a50"
           },
           "properties": {
-            "qsiId": "QSI-2026-51003",
+            "qsiId": "QSI-2026-71157",
             "severity": "low",
             "confidence": "high",
             "classification": "known_vulnerable_component",
@@ -381,7 +442,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.55.0 is affected by GO-2026-6617 (CVE-2026-97032) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
@@ -390,7 +451,7 @@
             "qsiFindingKey/v1": "5ec72a27883467515175682ca6f2a362"
           },
           "properties": {
-            "qsiId": "QSI-2026-51004",
+            "qsiId": "QSI-2026-71158",
             "severity": "low",
             "confidence": "high",
             "classification": "known_vulnerable_component",
@@ -399,7 +460,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/crypto v0.58.0 is affected by GO-2026-5932 (no severity rating) (dependency: Go/golang.org/x/crypto@v0.58.0)"
@@ -408,7 +469,7 @@
             "qsiFindingKey/v1": "4fdd1fd1877cd6452c3b3d542e967b84"
           },
           "properties": {
-            "qsiId": "QSI-2026-50997",
+            "qsiId": "QSI-2026-71149",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -416,8 +477,92 @@
           }
         },
         {
-          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleId": "DEP-ADVISORY-UNRATED",
           "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "golang.org/x/net v0.62.0 is affected by GO-2026-7051 (CVE-2026-97044) (no severity rating) (dependency: Go/golang.org/x/net@v0.62.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "3e193e8c3f2d68af15512817dfbb83ae"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71150",
+            "severity": "low",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "golang.org/x/net v0.62.0 is affected by GO-2026-7052 (CVE-2026-97047) (no severity rating) (dependency: Go/golang.org/x/net@v0.62.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "1f4b6e52d79b1c03809d5d647744d123"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71151",
+            "severity": "low",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "CERT-CA-P256",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "CA certificate with an ECDSA P-256 key: Chrome stops trusting such keys on 15 March 2027 (ca.org1.example.com)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "a3500cb61439ab289ca5e4469c773162"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71133",
+            "severity": "info",
+            "confidence": "high",
+            "classification": "potential_crypto_risk",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ca.org1.example.com"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CERT-CA-P256",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "CA certificate with an ECDSA P-256 key: Chrome stops trusting such keys on 15 March 2027 (Org2-child1)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "095ff5b12395abeb8258895fc4bffaa0"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71135",
+            "severity": "info",
+            "confidence": "high",
+            "classification": "potential_crypto_risk",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
           "level": "note",
           "message": {
             "text": "google.golang.org/grpc v1.83.1 is affected by GHSA-2v4p-qf9q-27wj (CVE-2026-84445, GO-2026-6443) (dependency: Go/google.golang.org/grpc@v1.83.1)"
@@ -426,7 +571,7 @@
             "qsiFindingKey/v1": "10c9911f8c1c5b9e7f9e712538641295"
           },
           "properties": {
-            "qsiId": "QSI-2026-51009",
+            "qsiId": "QSI-2026-71165",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -435,7 +580,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.57.0 is affected by GO-2026-6603 (CVE-2026-78659) (no severity rating) (dependency: Go/golang.org/x/net@v0.57.0)"
@@ -444,7 +589,7 @@
             "qsiFindingKey/v1": "e92c2006b8f38c88fe0e17c4bf998ebe"
           },
           "properties": {
-            "qsiId": "QSI-2026-50989",
+            "qsiId": "QSI-2026-71137",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -453,7 +598,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.57.0 is affected by GO-2026-6610 (CVE-2026-78660) (no severity rating) (dependency: Go/golang.org/x/net@v0.57.0)"
@@ -462,7 +607,7 @@
             "qsiFindingKey/v1": "899edf217f7cabc018c5b695d6b8af79"
           },
           "properties": {
-            "qsiId": "QSI-2026-50990",
+            "qsiId": "QSI-2026-71138",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -471,7 +616,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.57.0 is affected by GO-2026-6611 (CVE-2026-78669) (no severity rating) (dependency: Go/golang.org/x/net@v0.57.0)"
@@ -480,7 +625,7 @@
             "qsiFindingKey/v1": "e50bc6f4c748df1d9a65161f93ab44d8"
           },
           "properties": {
-            "qsiId": "QSI-2026-50991",
+            "qsiId": "QSI-2026-71139",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -489,7 +634,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.57.0 is affected by GO-2026-6612 (CVE-2026-78663) (no severity rating) (dependency: Go/golang.org/x/net@v0.57.0)"
@@ -498,7 +643,7 @@
             "qsiFindingKey/v1": "426676587ef145763e9d528050642a50"
           },
           "properties": {
-            "qsiId": "QSI-2026-50992",
+            "qsiId": "QSI-2026-71140",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -507,7 +652,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.57.0 is affected by GO-2026-6617 (CVE-2026-97032) (no severity rating) (dependency: Go/golang.org/x/net@v0.57.0)"
@@ -516,7 +661,7 @@
             "qsiFindingKey/v1": "5ec72a27883467515175682ca6f2a362"
           },
           "properties": {
-            "qsiId": "QSI-2026-50993",
+            "qsiId": "QSI-2026-71141",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -525,7 +670,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.57.0 is affected by GO-2026-6860 (CVE-2026-78661) (no severity rating) (dependency: Go/golang.org/x/net@v0.57.0)"
@@ -534,7 +679,7 @@
             "qsiFindingKey/v1": "1692b3c52039f5ca5ee88825ad9f7611"
           },
           "properties": {
-            "qsiId": "QSI-2026-50994",
+            "qsiId": "QSI-2026-71142",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -543,7 +688,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.57.0 is affected by GO-2026-6866 (CVE-2026-97045) (no severity rating) (dependency: Go/golang.org/x/net@v0.57.0)"
@@ -552,7 +697,7 @@
             "qsiFindingKey/v1": "45414f9faa7ad846da71ffcd30af2dfd"
           },
           "properties": {
-            "qsiId": "QSI-2026-50995",
+            "qsiId": "QSI-2026-71143",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -561,7 +706,43 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "golang.org/x/net v0.57.0 is affected by GO-2026-7051 (CVE-2026-97044) (no severity rating) (dependency: Go/golang.org/x/net@v0.57.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "3e193e8c3f2d68af15512817dfbb83ae"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71144",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "golang.org/x/net v0.57.0 is affected by GO-2026-7052 (CVE-2026-97047) (no severity rating) (dependency: Go/golang.org/x/net@v0.57.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "1f4b6e52d79b1c03809d5d647744d123"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71145",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/text v0.40.0 is affected by GO-2026-6629 (CVE-2026-56851) (no severity rating) (dependency: Go/golang.org/x/text@v0.40.0)"
@@ -570,7 +751,7 @@
             "qsiFindingKey/v1": "1f5d392cf2cbe83a831464c3efcc2392"
           },
           "properties": {
-            "qsiId": "QSI-2026-50996",
+            "qsiId": "QSI-2026-71146",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -579,7 +760,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.55.0 is affected by GO-2026-5026 (CVE-2026-39821) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
@@ -588,7 +769,7 @@
             "qsiFindingKey/v1": "50e04c8a66836787b884afa80c6d1621"
           },
           "properties": {
-            "qsiId": "QSI-2026-50998",
+            "qsiId": "QSI-2026-71152",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -597,7 +778,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.55.0 is affected by GO-2026-5942 (CVE-2026-46600) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
@@ -606,7 +787,7 @@
             "qsiFindingKey/v1": "a2b6d45297f7a1a20dce14a1a15539d6"
           },
           "properties": {
-            "qsiId": "QSI-2026-50999",
+            "qsiId": "QSI-2026-71153",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -615,7 +796,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.55.0 is affected by GO-2026-6610 (CVE-2026-78660) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
@@ -624,7 +805,7 @@
             "qsiFindingKey/v1": "899edf217f7cabc018c5b695d6b8af79"
           },
           "properties": {
-            "qsiId": "QSI-2026-51001",
+            "qsiId": "QSI-2026-71155",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -633,7 +814,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.55.0 is affected by GO-2026-6860 (CVE-2026-78661) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
@@ -642,7 +823,7 @@
             "qsiFindingKey/v1": "1692b3c52039f5ca5ee88825ad9f7611"
           },
           "properties": {
-            "qsiId": "QSI-2026-51005",
+            "qsiId": "QSI-2026-71159",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -651,7 +832,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/net v0.55.0 is affected by GO-2026-6866 (CVE-2026-97045) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
@@ -660,7 +841,7 @@
             "qsiFindingKey/v1": "45414f9faa7ad846da71ffcd30af2dfd"
           },
           "properties": {
-            "qsiId": "QSI-2026-51006",
+            "qsiId": "QSI-2026-71160",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -669,7 +850,43 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "golang.org/x/net v0.55.0 is affected by GO-2026-7051 (CVE-2026-97044) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "3e193e8c3f2d68af15512817dfbb83ae"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71161",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "golang.org/x/net v0.55.0 is affected by GO-2026-7052 (CVE-2026-97047) (no severity rating) (dependency: Go/golang.org/x/net@v0.55.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "1f4b6e52d79b1c03809d5d647744d123"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71162",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/text v0.37.0 is affected by GO-2026-5970 (CVE-2026-56852) (no severity rating) (dependency: Go/golang.org/x/text@v0.37.0)"
@@ -678,7 +895,7 @@
             "qsiFindingKey/v1": "3af8d59dfce04d9a4a7ff89a19689c5e"
           },
           "properties": {
-            "qsiId": "QSI-2026-51007",
+            "qsiId": "QSI-2026-71163",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -687,7 +904,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "golang.org/x/text v0.37.0 is affected by GO-2026-6629 (CVE-2026-56851) (no severity rating) (dependency: Go/golang.org/x/text@v0.37.0)"
@@ -696,7 +913,7 @@
             "qsiFindingKey/v1": "1f5d392cf2cbe83a831464c3efcc2392"
           },
           "properties": {
-            "qsiId": "QSI-2026-51008",
+            "qsiId": "QSI-2026-71164",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -705,13 +922,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/hyperledger-fabric @ 13ef9e5ee594/55abac1e-862e-45f6-bedc-6e2595c180d6"
+        "id": "qsi/hyperledger-fabric @ 13ef9e5ee594/cbd34df7-4aff-4f3a-b6ae-e8fa7f4b1b4c"
       },
       "properties": {
-        "qsiContentSha256": "57d4712c4ea496b59b47089d4e312745c731ae6bbb963a54636265041952a410",
+        "qsiContentSha256": "0ece0fe5fa43e6325555f196091b47dd914a7c99884fd6a35d2084bdbb3e1ca0",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T17:25:20.816683+00:00",
+        "qsiGeneratedAt": "2026-12-24T19:54:10.416656+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

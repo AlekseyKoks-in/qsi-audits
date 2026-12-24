@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "CODE-QV-ASYMMETRIC",
@@ -34,6 +34,56 @@
                 "text": "36 reference(s) to ECDSA across 5 file(s), e.g. include/xrpl/protocol/detail/secp256k1.h:3. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
+              "id": "TLSCODE-NO-TLS13",
+              "name": "TlscodeNoTls13",
+              "shortDescription": {
+                "text": "TLS 1.3 ruled out in code: Boost.Asio SSL context"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "post_quantum",
+                  "pq_long_term_risk"
+                ],
+                "security-severity": "3.0"
+              },
+              "fullDescription": {
+                "text": "The code at src/xrpld/app/misc/detail/WorkSSL.cpp:36 (Boost.Asio SSL context) allows TLS 1.2 and no TLS 1.3. The hybrid post-quantum groups of RFC 10024, such as X25519MLKEM768, exist only in TLS 1.3, so this connection can never use one. Use ssl::context::tls_client (or tls_server) and switch the old versions off with the options no_tlsv1 and no_tlsv1_1: tlsv12_client allows TLS 1.2 only. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Read from code only: on which platforms and in which branch the line runs, and whether the other side requires TLS 1.2, were not determined."
+              },
+              "help": {
+                "text": "The code at src/xrpld/app/misc/detail/WorkSSL.cpp:36 (Boost.Asio SSL context) allows TLS 1.2 and no TLS 1.3. The hybrid post-quantum groups of RFC 10024, such as X25519MLKEM768, exist only in TLS 1.3, so this connection can never use one. Use ssl::context::tls_client (or tls_server) and switch the old versions off with the options no_tlsv1 and no_tlsv1_1: tlsv12_client allows TLS 1.2 only. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Read from code only: on which platforms and in which branch the line runs, and whether the other side requires TLS 1.2, were not determined."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc10024"
+            },
+            {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 4 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "3.0"
+              },
+              "fullDescription": {
+                "text": "4 place(s) in 2 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: interfaces to others. The first is src/libxrpl/protocol/PublicKey.cpp:156. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "4 place(s) in 2 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: interfaces to others. The first is src/libxrpl/protocol/PublicKey.cpp:156. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
             }
           ]
         }
@@ -50,7 +100,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-50320",
+            "qsiId": "QSI-2026-71441",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -68,7 +118,7 @@
             "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
           },
           "properties": {
-            "qsiId": "QSI-2026-50322",
+            "qsiId": "QSI-2026-71443",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -86,7 +136,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-50317",
+            "qsiId": "QSI-2026-71438",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -104,7 +154,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-50318",
+            "qsiId": "QSI-2026-71439",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -122,11 +172,47 @@
             "qsiFindingKey/v1": "a0ab6acfa522e5871a59de356f7555aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-50323",
+            "qsiId": "QSI-2026-71444",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
             "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "TLSCODE-NO-TLS13",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "TLS 1.3 ruled out in code: Boost.Asio SSL context"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "39daff08a8eefab2e74b3a236e4f3351"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71445",
+            "severity": "low",
+            "confidence": "high",
+            "classification": "pq_long_term_risk",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Signature and key sizes fixed without naming the algorithm: 4 place(s)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71446",
+            "severity": "low",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "3.0"
           }
         },
         {
@@ -140,7 +226,7 @@
             "qsiFindingKey/v1": "fa34198662ed4654d505a0eac8a789b5"
           },
           "properties": {
-            "qsiId": "QSI-2026-50319",
+            "qsiId": "QSI-2026-71440",
             "severity": "low",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -158,7 +244,7 @@
             "qsiFindingKey/v1": "03839e83face834cc2d9cd1a759474aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-50321",
+            "qsiId": "QSI-2026-71442",
             "severity": "low",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -167,13 +253,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/xrpl-rippled @ 82217fbd0ac4/124d0641-3e54-4726-ad7c-ed3df8e8f1cc"
+        "id": "qsi/xrpl-rippled @ 82217fbd0ac4/7532d37e-434a-4080-8bf2-8ddc64e8c373"
       },
       "properties": {
-        "qsiContentSha256": "972c472877a17df448360aed5db7e566d4e4124a8f3edbb021595a6cb9a4687a",
+        "qsiContentSha256": "752492ac03422c7d2ac0059dd18d1350c31ebd96f7eb8d372b0c494dddca0bd5",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "web3",
-        "qsiGeneratedAt": "2026-11-24T12:28:44.892150+00:00",
+        "qsiGeneratedAt": "2026-12-24T20:01:01.672495+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

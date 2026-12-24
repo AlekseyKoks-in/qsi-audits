@@ -8,33 +8,8 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
-            {
-              "id": "TLSCONF-NO-PQ-HYBRID",
-              "name": "TlsconfNoPqHybrid",
-              "shortDescription": {
-                "text": "Не настроен гибридный постквантовый обмен ключами (book/src/zcash/server.md)"
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "security",
-                  "post_quantum",
-                  "pq_long_term_risk"
-                ],
-                "security-severity": "5.0"
-              },
-              "fullDescription": {
-                "text": "Группы обмена ключами в строка 91 (X25519, prime256v1, secp384r1) не включают гибридную группу ML-KEM, например X25519MLKEM768. При OpenSSL ≥ 3.5 (или BoringSSL/rustls с ML-KEM) добавьте X25519MLKEM768 перед X25519 в список групп после тестов совместимости. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Если директива групп отсутствует, действуют значения по умолчанию TLS-библиотеки, которые не определялись."
-              },
-              "help": {
-                "text": "Группы обмена ключами в строка 91 (X25519, prime256v1, secp384r1) не включают гибридную группу ML-KEM, например X25519MLKEM768. При OpenSSL ≥ 3.5 (или BoringSSL/rustls с ML-KEM) добавьте X25519MLKEM768 перед X25519 в список групп после тестов совместимости. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Если директива групп отсутствует, действуют значения по умолчанию TLS-библиотеки, которые не определялись."
-              },
-              "helpUri": "https://www.rfc-editor.org/rfc/rfc10024"
-            },
             {
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
@@ -115,38 +90,8 @@
       },
       "results": [
         {
-          "ruleId": "TLSCONF-NO-PQ-HYBRID",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "Не настроен гибридный постквантовый обмен ключами (book/src/zcash/server.md)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "066b5cdf537ab71da6d1570e6a41696a"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-47840",
-            "severity": "medium",
-            "confidence": "medium",
-            "classification": "pq_long_term_risk",
-            "security-severity": "5.0"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "book/src/zcash/server.md"
-                },
-                "region": {
-                  "startLine": 91
-                }
-              }
-            }
-          ]
-        },
-        {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 0,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый FROST: пороговая подпись и протоколы MPC (27 файл(ов))"
@@ -155,7 +100,7 @@
             "qsiFindingKey/v1": "dddc06ae3551b9ff5cf5afa8bf517a7f"
           },
           "properties": {
-            "qsiId": "QSI-2026-47841",
+            "qsiId": "QSI-2026-71969",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -164,7 +109,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 0,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: пороговая подпись и протоколы MPC (2 файл(ов))"
@@ -173,7 +118,7 @@
             "qsiFindingKey/v1": "5cbcb5815d8848ab9b8496655468e460"
           },
           "properties": {
-            "qsiId": "QSI-2026-47842",
+            "qsiId": "QSI-2026-71970",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -182,7 +127,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 0,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: роль не определена (1 файл(ов))"
@@ -191,7 +136,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-47843",
+            "qsiId": "QSI-2026-71971",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -200,7 +145,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 2,
+          "ruleIndex": 1,
           "level": "note",
           "message": {
             "text": "crossbeam-epoch 0.9.18 затронут RUSTSEC-2026-0204 (без оценки серьёзности) (dependency: crates.io/crossbeam-epoch@0.9.18)"
@@ -209,7 +154,7 @@
             "qsiFindingKey/v1": "448a6164ab26507814c597ba435e2257"
           },
           "properties": {
-            "qsiId": "QSI-2026-47845",
+            "qsiId": "QSI-2026-71973",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -227,7 +172,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 2,
+          "ruleIndex": 1,
           "level": "note",
           "message": {
             "text": "crypto-bigint 0.7.5 затронут RUSTSEC-2026-0387 (без оценки серьёзности) (dependency: crates.io/crypto-bigint@0.7.5)"
@@ -236,7 +181,7 @@
             "qsiFindingKey/v1": "5d5896bc38551d03bd526f5dd1436d20"
           },
           "properties": {
-            "qsiId": "QSI-2026-47846",
+            "qsiId": "QSI-2026-71974",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -254,7 +199,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 2,
+          "ruleIndex": 1,
           "level": "note",
           "message": {
             "text": "ctutils 0.4.2 затронут RUSTSEC-2026-0385 (без оценки серьёзности) (dependency: crates.io/ctutils@0.4.2)"
@@ -263,7 +208,7 @@
             "qsiFindingKey/v1": "749cd33e8ce297b13a1f623c6cbe216a"
           },
           "properties": {
-            "qsiId": "QSI-2026-47847",
+            "qsiId": "QSI-2026-71975",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -281,7 +226,34 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 2,
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "curve25519-dalek 5.0.0 затронут RUSTSEC-2026-0620 (без оценки серьёзности) (dependency: crates.io/curve25519-dalek@5.0.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "f282490ece94d59a79ff5c3c532eea4f"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71976",
+            "severity": "low",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "3.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 1,
           "level": "note",
           "message": {
             "text": "rustix 1.1.3 затронут RUSTSEC-2026-0486 (без оценки серьёзности) (dependency: crates.io/rustix@1.1.3)"
@@ -290,7 +262,7 @@
             "qsiFindingKey/v1": "a3bce719731ef49c5ca9f79fe8cada42"
           },
           "properties": {
-            "qsiId": "QSI-2026-47848",
+            "qsiId": "QSI-2026-71977",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -308,7 +280,88 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 2,
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "serde_json 1.0.150 затронут RUSTSEC-2026-0649 (без оценки серьёзности) (dependency: crates.io/serde_json@1.0.150)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "aaf75cff9937337f2f2b1ec64c3478ec"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71978",
+            "severity": "low",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "3.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "serde_json 1.0.150 затронут RUSTSEC-2026-0650 (без оценки серьёзности) (dependency: crates.io/serde_json@1.0.150)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "aa64e16edf3b1c649ccc5b08023b50ff"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71979",
+            "severity": "low",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "3.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "serde_json 1.0.150 затронут RUSTSEC-2026-0659 (без оценки серьёзности) (dependency: crates.io/serde_json@1.0.150)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "da97bed576c06da3f947952354765883"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71980",
+            "severity": "low",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "3.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 1,
           "level": "note",
           "message": {
             "text": "tokio 1.52.3 затронут RUSTSEC-2026-0386 (без оценки серьёзности) (dependency: crates.io/tokio@1.52.3)"
@@ -317,7 +370,7 @@
             "qsiFindingKey/v1": "0f94b12e7ce6cd766918bf059898ddff"
           },
           "properties": {
-            "qsiId": "QSI-2026-47849",
+            "qsiId": "QSI-2026-71981",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -335,7 +388,7 @@
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 3,
+          "ruleIndex": 2,
           "level": "note",
           "message": {
             "text": "Не обнаружено криптобиблиотек с поддержкой PQC"
@@ -344,7 +397,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-47844",
+            "qsiId": "QSI-2026-71972",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -353,13 +406,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/frost @ 0966bd1529aa/98dc8a09-d047-472a-894e-18d606c84e74"
+        "id": "qsi/frost @ 0966bd1529aa/22127743-8ae3-4982-a5de-9eb6768013a6"
       },
       "properties": {
-        "qsiContentSha256": "632f533597e642b2b36701c17dfc315b748e1f38b02eb40d67648c4fea880567",
+        "qsiContentSha256": "f6de215fa3e88f3d5556ac2d87b601a231818ccabd87d2c5222abbc44a917f59",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T10:30:17.051086+00:00",
+        "qsiGeneratedAt": "2026-12-24T20:15:07.246891+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

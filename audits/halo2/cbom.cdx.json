@@ -1,16 +1,16 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:c7667caa-ac3c-4075-af2f-9f94d98da67f",
+  "serialNumber": "urn:uuid:3ac49f0d-0617-491e-ab24-8ac2116b74b3",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T10:31:01Z",
+    "timestamp": "2026-12-24T20:12:07Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.57.0"
         }
       ]
     },
@@ -22,48 +22,7 @@
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "912c6116-15ea-4bd3-a934-67a9e6eb3e50",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "sinsemilla (sinsemilla)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "02d31786-6dc2-4c90-b144-d058334885a4",
+      "bom-ref": "cf748278-038f-4a0c-86bb-777507269b10",
       "name": "Crypto library",
       "properties": [
         {
@@ -104,7 +63,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d7cffc84-c22c-4c55-9de9-4862f56aa8c5",
+      "bom-ref": "8236bcff-41e6-4900-8420-11ab52ce0a23",
       "name": "Crypto library",
       "properties": [
         {
@@ -117,7 +76,7 @@
         },
         {
           "name": "qsi:location",
-          "value": "Cargo.toml"
+          "value": "Cargo.lock"
         },
         {
           "name": "qsi:usage",
@@ -133,7 +92,7 @@
         },
         {
           "name": "qsi:library",
-          "value": "halo2_proofs (halo2 (Zcash))"
+          "value": "sinsemilla (sinsemilla)"
         }
       ],
       "cryptoProperties": {
@@ -145,7 +104,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "67010de7-00c0-4a88-9d6d-ee42681c067e",
+      "bom-ref": "576001f3-c02b-4f8c-8500-1a292d829c67",
       "name": "Crypto library",
       "properties": [
         {
@@ -186,7 +145,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "28a733d7-c0df-4364-8401-06bc5c504c78",
+      "bom-ref": "05f2e36a-2550-4683-a384-a71f2e4a28a9",
       "name": "Crypto library",
       "properties": [
         {
@@ -227,7 +186,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1a4874c1-f994-4712-9ee8-657d3ee9d392",
+      "bom-ref": "042bfd55-937d-44cc-8d46-78309a50dc98",
       "name": "Crypto library",
       "properties": [
         {
@@ -268,7 +227,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "da67fb0d-1c39-4e62-8a60-b176b09504e9",
+      "bom-ref": "44d3cadc-66c8-4d13-9c7f-bbe2c39b20c2",
       "name": "Crypto library",
       "properties": [
         {
@@ -309,7 +268,48 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b161442f-6b6e-4a16-b9c0-bfb671268ed7",
+      "bom-ref": "841eee02-b56f-4407-aca8-f43aa7c05176",
+      "name": "Crypto library",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "Cargo.toml"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "crates.io dependency"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "halo2_proofs (halo2 (Zcash))"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "c7f66f5d-a2f7-4b5f-ba11-866041dc6988",
       "name": "Crypto library",
       "properties": [
         {
@@ -350,7 +350,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "226aa33b-4ed7-41b4-90df-43c0da6d9296",
+      "bom-ref": "c5414e55-cfd2-444b-b83d-ba7bc99e00fd",
       "name": "Crypto library",
       "properties": [
         {
@@ -379,7 +379,7 @@
         },
         {
           "name": "qsi:library",
-          "value": "halo2_proofs (halo2 (Zcash))"
+          "value": "pasta_curves (pasta_curves (Pallas/Vesta))"
         }
       ],
       "cryptoProperties": {
@@ -391,7 +391,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "91443c57-bcfd-4179-a647-9ca02c9cf567",
+      "bom-ref": "0f5fbb96-d028-4c4e-a274-e152fb733d18",
       "name": "Crypto library",
       "properties": [
         {
@@ -432,7 +432,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8147ff6c-f160-4153-b1a3-c69e505bf6fa",
+      "bom-ref": "70c2d406-a3ae-4088-b585-a710aef35c2c",
       "name": "Crypto library",
       "properties": [
         {
@@ -461,7 +461,7 @@
         },
         {
           "name": "qsi:library",
-          "value": "pasta_curves (pasta_curves (Pallas/Vesta))"
+          "value": "halo2_proofs (halo2 (Zcash))"
         }
       ],
       "cryptoProperties": {
@@ -473,7 +473,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "edc51073-5630-4eae-95d3-08f15d79fac5",
+      "bom-ref": "d06294f0-b98e-4ae4-8781-3bf2faa6f175",
       "name": "Crypto library",
       "properties": [
         {
@@ -514,7 +514,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c4ac0eee-c897-4417-ba20-92291cb36db5",
+      "bom-ref": "d3a02dba-42ef-4041-9e4d-02da2ad5158f",
       "name": "Crypto library",
       "properties": [
         {
@@ -555,7 +555,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "66d097ee-dc46-4db4-bd63-0b4d4ee91d08",
+      "bom-ref": "c5313850-e2ee-43e8-b9eb-f110d5e94d5f",
       "name": "Crypto library",
       "properties": [
         {
@@ -596,7 +596,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d5a67178-aca1-4804-886a-122bc6dbc361",
+      "bom-ref": "e8a871b9-6885-439c-a86e-1d8beb92f8c1",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -642,7 +642,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8967297f-9c79-4129-b15c-c349333880fa",
+      "bom-ref": "4f01e288-b11f-4a6d-85f1-f1cfc6ed1009",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -688,7 +688,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "451ea42d-b13e-4019-bb6c-b6d9aa556d0a",
+      "bom-ref": "bd48a001-4a4e-48f9-b753-7f5bf91f0ae7",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -734,7 +734,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6cd41e7f-7408-4fb4-9ee5-5b46bfa447b0",
+      "bom-ref": "3017ae92-c025-4fc9-a19a-29d40f7f8ee8",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -780,7 +780,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "0a1f203a-b77e-4c24-b534-4c00ba2a8117",
+      "bom-ref": "b225b9f8-3c52-4e18-ba60-1de645ce1894",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -826,53 +826,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a210e13b-35e5-4bf8-8a49-ce1e5a49d6b2",
-      "name": "Halo 2 (IPA)",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "halo2_gadgets/src/ecc/chip/layout_dump.rs:5"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/zcash/halo2/blob/3442dd33754ae0d44b8970e5a4eea79b0c3360bf/halo2_gadgets/src/ecc/chip/layout_dump.rs#L5"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "halo2-ipa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3e6127d3-0842-493b-b625-86f995b6a773",
+      "bom-ref": "7f6f4fcd-ac4b-4b3b-9c88-ba36e7b11ee9",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -918,7 +872,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4c2f4679-290d-46fd-afb5-f4e6aa15680c",
+      "bom-ref": "41592cd2-a4d8-4939-b410-3dd2b3b99c11",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -964,7 +918,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ab70226a-fd0b-4f5d-b7bc-e87fb1fadfa0",
+      "bom-ref": "ae8d93bf-be18-4c0f-b982-77ca9a77c06e",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1010,7 +964,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "725f139f-f068-4b69-b4cc-842d1345d1ef",
+      "bom-ref": "dcc191f7-12e1-4100-958e-889153f4edda",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1056,7 +1010,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7230de0b-7fc0-47b5-b7fd-9393a66ba879",
+      "bom-ref": "22677de7-18da-42e0-9188-8a0278ade5da",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1102,7 +1056,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e164ee97-7213-44b6-809c-4b6cefa99454",
+      "bom-ref": "7a8dc6ed-0903-48e5-a5f9-ebf20aa58b50",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1148,7 +1102,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b5d9f809-5f0c-4ff6-8c25-f28d1f970779",
+      "bom-ref": "35747eb8-72dd-4d25-a618-c97ba5374fb3",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1194,7 +1148,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1aa71a2d-2c51-4749-9fae-c663902c7cf2",
+      "bom-ref": "230debb8-c500-47ff-84ff-2c93c8457e94",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1240,7 +1194,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7d3831fa-be05-47f5-9710-db0e7da60ead",
+      "bom-ref": "7e28b1d0-8415-4934-81ad-cee27b56541b",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1286,7 +1240,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c44d302b-1426-4319-a266-048b5fcb91d2",
+      "bom-ref": "aff39451-a660-48fc-97cc-a1b4e80b25db",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1332,7 +1286,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a03e0d8b-1b9e-4096-b594-437a82533390",
+      "bom-ref": "15a65101-9924-4b2f-bca0-7d207024ffc3",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1378,7 +1332,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d681938b-f79f-4f01-8792-08324afeb9af",
+      "bom-ref": "bcbd243d-9492-4984-b8c2-051693b6494b",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1424,7 +1378,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4e4d453b-b218-4d93-b6e2-99f46986ac17",
+      "bom-ref": "6363bdc1-db5f-45ab-986d-2b1a0fe755fc",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1470,7 +1424,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c67d7c92-e116-4b0b-9fa9-3c15082f1638",
+      "bom-ref": "9d002307-34c9-4695-8554-28570a2924e1",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1516,7 +1470,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5f4a05b9-90e2-4c6d-af08-767c2f457ca2",
+      "bom-ref": "74677ad0-4d93-47e4-9052-804682095ad0",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1562,7 +1516,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c1e5db39-251e-42c5-9780-92c54c2dbaa6",
+      "bom-ref": "bf8df69b-8012-457b-bf56-bdd9a3063b24",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1608,7 +1562,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "211c1fb9-ff46-4a77-a637-b87a4dc8d04a",
+      "bom-ref": "2e1eafc8-839c-45b2-b8e5-2f77512081bb",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1654,7 +1608,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "28ceeac6-7beb-496d-867d-1f92e76f73ed",
+      "bom-ref": "6cdb12e7-0e20-49b9-9a77-877c5d53d895",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1700,7 +1654,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "dba3159e-0c58-4f6b-9a89-e32030753f94",
+      "bom-ref": "a1a67788-3469-4461-a331-1b7cfadcf581",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1746,7 +1700,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b1e01d43-b9ee-409e-ac6e-ae85d8bda9f7",
+      "bom-ref": "26de2489-3bc5-438e-8341-af7d11ae3e84",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1792,7 +1746,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4f69a56a-d456-41fb-81b6-20a9395001a0",
+      "bom-ref": "0fc4e570-4840-438d-8c69-59f82619c7b2",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1838,7 +1792,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d3cac4bd-c307-4bf7-8d40-03c6444086e1",
+      "bom-ref": "be05afca-5de0-46b2-a223-278023acc71d",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1884,7 +1838,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4092cbd8-d28b-49f6-8e81-f20c33d389b9",
+      "bom-ref": "98f9ceaf-43a6-4fb9-9a73-53cf7a79372f",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1930,7 +1884,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e72f6b44-9ce2-4dd0-967f-049987e88a5c",
+      "bom-ref": "68babc14-d85d-43ac-b5f5-e74f47bd6c9f",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -1976,7 +1930,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ee218844-b62b-4f9e-a56d-74615eeabbbc",
+      "bom-ref": "2e6298f4-e9d3-40cd-b853-3edec0702041",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -2022,7 +1976,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4e6dabcd-483c-48cf-b33d-009ee5ba5f7e",
+      "bom-ref": "cddf5d1d-1d3a-4c9a-bd5b-0df02f32328b",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -2068,7 +2022,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "fe974ec2-3de5-4462-9b46-8c04dfa90347",
+      "bom-ref": "6c2c1eea-8449-496b-8964-12888db970a8",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -2114,7 +2068,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4b8c0d26-fbef-4eaa-84e8-fd2289120506",
+      "bom-ref": "89c7d1b8-9979-4be6-ad55-103427123757",
       "name": "Halo 2 (IPA)",
       "properties": [
         {
@@ -2160,7 +2114,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ea00f11c-39c4-4281-8a49-19ec4e9c5e9f",
+      "bom-ref": "088eeddc-993f-4e20-aafd-e20bfb347ea5",
       "name": "PLONK (KZG)",
       "properties": [
         {
@@ -2202,7 +2156,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c9eb0b9f-2633-4fc9-a3c7-eb0e072c0e03",
+      "bom-ref": "61210d7b-2a72-4a17-add6-c28b8f7df61a",
       "name": "Pasta curves (Pallas/Vesta)",
       "properties": [
         {
@@ -2248,7 +2202,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "fd73549a-c823-4f80-9518-4ef6ce3cf053",
+      "bom-ref": "8059a22b-82ce-459b-aad9-f5f1e48eab16",
       "name": "Poseidon",
       "properties": [
         {
@@ -2282,6 +2236,10 @@
         {
           "name": "qsi:registry_id",
           "value": "poseidon"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2296,7 +2254,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "cd11fd57-0048-456d-ab26-cf15679d5aac",
+      "bom-ref": "aad91066-d8c1-4f28-88e0-ff18a7021413",
       "name": "Poseidon",
       "properties": [
         {
@@ -2330,6 +2288,10 @@
         {
           "name": "qsi:registry_id",
           "value": "poseidon"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2344,7 +2306,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5677ddb4-984d-4317-9591-67e182a28683",
+      "bom-ref": "bcd9c45c-151b-435e-9609-659de107a96e",
       "name": "Poseidon",
       "properties": [
         {
@@ -2378,6 +2340,10 @@
         {
           "name": "qsi:registry_id",
           "value": "poseidon"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2392,7 +2358,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b7d095a7-5dd4-4496-a822-1174f4352dba",
+      "bom-ref": "b14b0ac9-0c9f-41ef-a223-6a4dd9390fca",
       "name": "Poseidon",
       "properties": [
         {
@@ -2426,6 +2392,10 @@
         {
           "name": "qsi:registry_id",
           "value": "poseidon"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2440,7 +2410,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a462a8fd-c065-4a1a-ba53-1d9f0130abe7",
+      "bom-ref": "4458a7cb-73c1-4edb-99e7-558c24e60daf",
       "name": "Sinsemilla",
       "properties": [
         {
@@ -2474,6 +2444,10 @@
         {
           "name": "qsi:registry_id",
           "value": "sinsemilla"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2489,7 +2463,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "43c91383-e5b0-47d3-b61a-b5d072116183",
+      "bom-ref": "a46935b6-6efd-45ba-8f1c-090fe0712dc7",
       "name": "Sinsemilla",
       "properties": [
         {
@@ -2523,6 +2497,10 @@
         {
           "name": "qsi:registry_id",
           "value": "sinsemilla"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2538,7 +2516,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "111d7be0-58dc-4a2a-928d-4e26e489277f",
+      "bom-ref": "70c07d94-9ee7-414a-8e03-be5c6785397f",
       "name": "Sinsemilla",
       "properties": [
         {
@@ -2572,6 +2550,10 @@
         {
           "name": "qsi:registry_id",
           "value": "sinsemilla"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2587,7 +2569,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "dc5b4e9b-1d14-406d-aceb-7c9041a6a570",
+      "bom-ref": "e482b914-8240-4cf7-83a5-4c9913908d34",
       "name": "Sinsemilla",
       "properties": [
         {
@@ -2621,6 +2603,10 @@
         {
           "name": "qsi:registry_id",
           "value": "sinsemilla"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2636,7 +2622,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "2899ff88-89c5-42f3-a2a5-c547c09913d1",
+      "bom-ref": "b9211daa-0f41-4237-80ab-e4f514194970",
       "name": "Sinsemilla",
       "properties": [
         {
@@ -2670,6 +2656,10 @@
         {
           "name": "qsi:registry_id",
           "value": "sinsemilla"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2685,7 +2675,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4f9f7fed-5a69-4596-8e1a-01aaf9875c82",
+      "bom-ref": "771bdec2-13cf-49a2-8ed6-7deffa9cf577",
       "name": "Sinsemilla",
       "properties": [
         {
@@ -2719,6 +2709,10 @@
         {
           "name": "qsi:registry_id",
           "value": "sinsemilla"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2734,7 +2728,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "00686807-a323-4947-8cd6-5fa6066828aa",
+      "bom-ref": "79bddc31-350a-46ab-9a4a-d777837bb4c7",
       "name": "Sinsemilla",
       "properties": [
         {
@@ -2768,6 +2762,10 @@
         {
           "name": "qsi:registry_id",
           "value": "sinsemilla"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2783,7 +2781,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "18fe2b9f-0d83-45c8-a946-1a859722c8ae",
+      "bom-ref": "336910d8-b13f-4c19-811c-66a5c2be4098",
       "name": "Sinsemilla",
       "properties": [
         {
@@ -2817,6 +2815,10 @@
         {
           "name": "qsi:registry_id",
           "value": "sinsemilla"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2832,7 +2834,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4457a17a-94ad-4e75-8373-7f12fdb15aa8",
+      "bom-ref": "a47bf18b-2897-43a7-8fe4-77869a00fbff",
       "name": "Sinsemilla",
       "properties": [
         {
@@ -2866,6 +2868,10 @@
         {
           "name": "qsi:registry_id",
           "value": "sinsemilla"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {

@@ -1,8 +1,8 @@
 {
-  "content_sha256": "f4dc3e0b70ab65b8fe5c47e906dfac4613a025b492d02c58dcfa8542da6e62b3",
+  "content_sha256": "77216602b7d22e5ef8b8caa29cba9f0330987ee93a8b8e3df82ae86ae155d249",
   "schema": "qsi.report/1",
   "language": "en",
-  "generated_at": "2026-11-24T11:10:57.181769+00:00",
+  "generated_at": "2026-12-24T20:09:50.175044+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -11,17 +11,17 @@
     "id": "cecb1800-5eb1-45d2-a357-fca53b3b972d",
     "name": "rust-bitcoin @ f127ba2ae14e",
     "client_name": "rust-bitcoin",
-    "description": "Static review of the source tree rust-bitcoin at f127ba2ae14e0447606bfee5d5783e623c423809. 125 files analysed; of 250 files, 96 are test, fuzzing, benchmark or example code and were left out, 29 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. The review was restricted to 11 path(s) of the repository: Cargo.toml, addresses, base58, bip158, bitcoin, chacha20_poly1305 and 5 more; 368 files outside them were not read. Files no analyzer reads include: addresses/CHANGELOG.md, addresses/README.md, base58/CHANGELOG.md, base58/README.md, bip158/CHANGELOG.md. No requests were sent to the owner's systems.",
+    "description": "Static review of the source tree rust-bitcoin at f127ba2ae14e0447606bfee5d5783e623c423809. 125 files analysed; of 250 files, 96 are test, fuzzing, benchmark or example code and were left out, 29 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. The review was restricted to 11 path(s) of the repository: Cargo.toml, addresses, base58, bip158, bitcoin, chacha20_poly1305 and 5 more; 368 files outside them were not read. Files no analyzer reads include: bitcoin/embedded/scripts/install-deps, hashes/embedded/scripts/install-deps, crypto/README.md, addresses/README.md, hashes/embedded/memory.x. No requests were sent to the owner's systems.",
     "is_demo": false
   },
   "audit": {
-    "id": "2f9ae3ff-79a4-4fec-a853-7dcdf4fcdb1f",
+    "id": "70c97d95-ec8a-43ec-b52e-e708d1a44bd7",
     "mode": "document",
     "title": "Document audit: rust-bitcoin",
     "status": "completed",
-    "engine_version": "1.20.0",
-    "started_at": "2026-11-24T11:10:40.114591+00:00",
-    "finished_at": "2026-11-24T11:10:57.080998+00:00",
+    "engine_version": "1.57.0",
+    "started_at": "2026-12-24T20:09:28.148458+00:00",
+    "finished_at": "2026-12-24T20:09:50.079908+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Crypto exchange, custodian or wallet",
     "parameters": {
@@ -41,6 +41,9 @@
       ],
       "language": "en",
       "repo_url": "https://github.com/rust-bitcoin/rust-bitcoin",
+      "withheld": [
+        "bn254"
+      ],
       "osv_lookup": true,
       "public_review": true,
       "mosca_defaults": [
@@ -820,17 +823,17 @@
     },
     {
       "area": "source_code",
-      "detail": "addresses/src/error.rs: 314 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "addresses/src/error.rs: 314 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "addresses/src/lib.rs: 1608 lines scanned with 17 rule patterns and 340 registry patterns; 291 lines in #[cfg(test)] modules ignored",
+      "detail": "addresses/src/lib.rs: 1608 lines scanned with 34 rule patterns and 547 registry patterns; 291 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "addresses/src/witness_program.rs: 246 lines scanned with 17 rule patterns and 340 registry patterns; 48 lines in #[cfg(test)] modules ignored",
+      "detail": "addresses/src/witness_program.rs: 246 lines scanned with 34 rule patterns and 547 registry patterns; 48 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -840,17 +843,17 @@
     },
     {
       "area": "source_code",
-      "detail": "base58/src/error.rs: 353 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "base58/src/error.rs: 353 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "base58/src/ext_array_vec.rs: 98 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "base58/src/ext_array_vec.rs: 98 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "base58/src/lib.rs: 681 lines scanned with 17 rule patterns and 340 registry patterns; 162 lines in #[cfg(test)] modules ignored",
+      "detail": "base58/src/lib.rs: 681 lines scanned with 34 rule patterns and 547 registry patterns; 162 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -860,17 +863,17 @@
     },
     {
       "area": "source_code",
-      "detail": "bip158/src/filter.rs: 625 lines scanned with 17 rule patterns and 340 registry patterns; 77 lines in #[cfg(test)] modules ignored",
+      "detail": "bip158/src/filter.rs: 625 lines scanned with 34 rule patterns and 547 registry patterns; 77 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bip158/src/hash_types.rs: 142 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bip158/src/hash_types.rs: 142 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bip158/src/lib.rs: 70 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bip158/src/lib.rs: 70 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
@@ -890,12 +893,12 @@
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/embedded/src/main.rs: 54 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/embedded/src/main.rs: 54 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/address.rs: 422 lines scanned with 17 rule patterns and 340 registry patterns; 336 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/address.rs: 422 lines scanned with 34 rule patterns and 547 registry patterns; 336 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -905,162 +908,162 @@
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/bip158.rs: 694 lines scanned with 17 rule patterns and 340 registry patterns; 143 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/bip158.rs: 694 lines scanned with 34 rule patterns and 547 registry patterns; 143 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/block.rs: 596 lines scanned with 17 rule patterns and 340 registry patterns; 262 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/blockdata/block.rs: 596 lines scanned with 34 rule patterns and 547 registry patterns; 262 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/constants.rs: 442 lines scanned with 17 rule patterns and 340 registry patterns; 158 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/blockdata/constants.rs: 442 lines scanned with 34 rule patterns and 547 registry patterns; 158 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/mod.rs: 88 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/blockdata/mod.rs: 88 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/opcodes.rs: 881 lines scanned with 17 rule patterns and 340 registry patterns; 360 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/blockdata/opcodes.rs: 881 lines scanned with 34 rule patterns and 547 registry patterns; 360 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/script/borrowed.rs: 528 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/blockdata/script/borrowed.rs: 528 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/script/builder.rs: 154 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/blockdata/script/builder.rs: 154 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/script/instruction.rs: 262 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/blockdata/script/instruction.rs: 262 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/script/mod.rs: 276 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/blockdata/script/mod.rs: 276 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/script/owned.rs: 303 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/blockdata/script/owned.rs: 303 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/script/push_bytes.rs: 123 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/blockdata/script/push_bytes.rs: 123 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/script/script_code.rs: 55 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/blockdata/script/script_code.rs: 55 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/script/witness_version.rs: 82 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/blockdata/script/witness_version.rs: 82 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/transaction.rs: 1753 lines scanned with 17 rule patterns and 340 registry patterns; 612 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/blockdata/transaction.rs: 1753 lines scanned with 34 rule patterns and 547 registry patterns; 612 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/blockdata/witness.rs: 442 lines scanned with 17 rule patterns and 340 registry patterns; 213 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/blockdata/witness.rs: 442 lines scanned with 34 rule patterns and 547 registry patterns; 213 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/consensus_validation.rs: 277 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/consensus_validation.rs: 277 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/crypto/key.rs: 123 lines scanned with 17 rule patterns and 340 registry patterns; 55 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/crypto/key.rs: 123 lines scanned with 34 rule patterns and 547 registry patterns; 55 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/crypto/mod.rs: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/crypto/mod.rs: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/crypto/sighash.rs: 2118 lines scanned with 17 rule patterns and 340 registry patterns; 691 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/crypto/sighash.rs: 2118 lines scanned with 34 rule patterns and 547 registry patterns; 691 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/hash_types.rs: 96 lines scanned with 17 rule patterns and 340 registry patterns; 87 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/hash_types.rs: 96 lines scanned with 34 rule patterns and 547 registry patterns; 87 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/internal_macros.rs: 71 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/internal_macros.rs: 71 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/lib.rs: 292 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/lib.rs: 292 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/merkle_tree/mod.rs: 27 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/merkle_tree/mod.rs: 27 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/network/mod.rs: 123 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/network/mod.rs: 123 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/network/params.rs: 291 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/network/params.rs: 291 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/policy.rs: 63 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/policy.rs: 63 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/pow.rs: 846 lines scanned with 17 rule patterns and 340 registry patterns; 443 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/pow.rs: 846 lines scanned with 34 rule patterns and 547 registry patterns; 443 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/sign_message.rs: 357 lines scanned with 17 rule patterns and 340 registry patterns; 114 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/sign_message.rs: 357 lines scanned with 34 rule patterns and 547 registry patterns; 114 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/taproot/merkle_branch/borrowed.rs: 280 lines scanned with 17 rule patterns and 340 registry patterns; 15 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/taproot/merkle_branch/borrowed.rs: 280 lines scanned with 34 rule patterns and 547 registry patterns; 15 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/taproot/merkle_branch/buf.rs: 276 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/taproot/merkle_branch/buf.rs: 276 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/taproot/merkle_branch/mod.rs: 76 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "bitcoin/src/taproot/merkle_branch/mod.rs: 76 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "bitcoin/src/taproot/mod.rs: 1817 lines scanned with 17 rule patterns and 340 registry patterns; 329 lines in #[cfg(test)] modules ignored",
+      "detail": "bitcoin/src/taproot/mod.rs: 1817 lines scanned with 34 rule patterns and 547 registry patterns; 329 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1075,7 +1078,7 @@
     },
     {
       "area": "source_code",
-      "detail": "chacha20_poly1305/src/chacha20.rs: 624 lines scanned with 17 rule patterns and 340 registry patterns; 167 lines in #[cfg(test)] modules ignored",
+      "detail": "chacha20_poly1305/src/chacha20.rs: 624 lines scanned with 34 rule patterns and 547 registry patterns; 167 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1085,7 +1088,7 @@
     },
     {
       "area": "source_code",
-      "detail": "chacha20_poly1305/src/chacha20/avx2.rs: 347 lines scanned with 17 rule patterns and 340 registry patterns; 35 lines in #[cfg(test)] modules ignored",
+      "detail": "chacha20_poly1305/src/chacha20/avx2.rs: 347 lines scanned with 34 rule patterns and 547 registry patterns; 35 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1095,7 +1098,7 @@
     },
     {
       "area": "source_code",
-      "detail": "chacha20_poly1305/src/chacha20/neon.rs: 454 lines scanned with 17 rule patterns and 340 registry patterns; 54 lines in #[cfg(test)] modules ignored",
+      "detail": "chacha20_poly1305/src/chacha20/neon.rs: 454 lines scanned with 34 rule patterns and 547 registry patterns; 54 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1105,7 +1108,7 @@
     },
     {
       "area": "source_code",
-      "detail": "chacha20_poly1305/src/chacha20/sse2.rs: 309 lines scanned with 17 rule patterns and 340 registry patterns; 30 lines in #[cfg(test)] modules ignored",
+      "detail": "chacha20_poly1305/src/chacha20/sse2.rs: 309 lines scanned with 34 rule patterns and 547 registry patterns; 30 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1115,7 +1118,7 @@
     },
     {
       "area": "source_code",
-      "detail": "chacha20_poly1305/src/lib.rs: 251 lines scanned with 17 rule patterns and 340 registry patterns; 56 lines in #[cfg(test)] modules ignored",
+      "detail": "chacha20_poly1305/src/lib.rs: 251 lines scanned with 34 rule patterns and 547 registry patterns; 56 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1125,7 +1128,7 @@
     },
     {
       "area": "source_code",
-      "detail": "chacha20_poly1305/src/poly1305.rs: 264 lines scanned with 17 rule patterns and 340 registry patterns; 18 lines in #[cfg(test)] modules ignored",
+      "detail": "chacha20_poly1305/src/poly1305.rs: 264 lines scanned with 34 rule patterns and 547 registry patterns; 18 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1140,12 +1143,12 @@
     },
     {
       "area": "source_code",
-      "detail": "crypto/src/ecdsa.rs: 527 lines scanned with 17 rule patterns and 340 registry patterns; 63 lines in #[cfg(test)] modules ignored",
+      "detail": "crypto/src/ecdsa.rs: 527 lines scanned with 34 rule patterns and 547 registry patterns; 63 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "crypto/src/key.rs: 2605 lines scanned with 17 rule patterns and 340 registry patterns; 446 lines in #[cfg(test)] modules ignored",
+      "detail": "crypto/src/key.rs: 2605 lines scanned with 34 rule patterns and 547 registry patterns; 446 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1155,17 +1158,17 @@
     },
     {
       "area": "source_code",
-      "detail": "crypto/src/lib.rs: 73 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "crypto/src/lib.rs: 73 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "crypto/src/sighash.rs: 528 lines scanned with 17 rule patterns and 340 registry patterns; 114 lines in #[cfg(test)] modules ignored",
+      "detail": "crypto/src/sighash.rs: 528 lines scanned with 34 rule patterns and 547 registry patterns; 114 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "crypto/src/taproot.rs: 660 lines scanned with 17 rule patterns and 340 registry patterns; 97 lines in #[cfg(test)] modules ignored",
+      "detail": "crypto/src/taproot.rs: 660 lines scanned with 34 rule patterns and 547 registry patterns; 97 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1185,137 +1188,137 @@
     },
     {
       "area": "source_code",
-      "detail": "hashes/embedded/src/main.rs: 77 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/embedded/src/main.rs: 77 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/cmp.rs: 109 lines scanned with 17 rule patterns and 340 registry patterns; 42 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/cmp.rs: 109 lines scanned with 34 rule patterns and 547 registry patterns; 42 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/hash160/mod.rs: 132 lines scanned with 17 rule patterns and 340 registry patterns; 80 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/hash160/mod.rs: 132 lines scanned with 34 rule patterns and 547 registry patterns; 80 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/hkdf/mod.rs: 289 lines scanned with 17 rule patterns and 340 registry patterns; 118 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/hkdf/mod.rs: 289 lines scanned with 34 rule patterns and 547 registry patterns; 118 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/hmac/mod.rs: 342 lines scanned with 17 rule patterns and 340 registry patterns; 166 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/hmac/mod.rs: 342 lines scanned with 34 rule patterns and 547 registry patterns; 166 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/internal_macros.rs: 247 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/internal_macros.rs: 247 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/lib.rs: 386 lines scanned with 17 rule patterns and 340 registry patterns; 46 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/lib.rs: 386 lines scanned with 34 rule patterns and 547 registry patterns; 46 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/macros.rs: 714 lines scanned with 17 rule patterns and 340 registry patterns; 138 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/macros.rs: 714 lines scanned with 34 rule patterns and 547 registry patterns; 138 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/muhash/mod.rs: 41 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/muhash/mod.rs: 41 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/ripemd160/crypto.rs: 330 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/ripemd160/crypto.rs: 330 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/ripemd160/mod.rs: 99 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/ripemd160/mod.rs: 99 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha1/crypto.rs: 59 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha1/crypto.rs: 59 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha1/mod.rs: 92 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha1/mod.rs: 92 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha256/crypto/arm_sha2.rs: 953 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha256/crypto/arm_sha2.rs: 953 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha256/crypto/avx2.rs: 415 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha256/crypto/avx2.rs: 415 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha256/crypto/mod.rs: 848 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha256/crypto/mod.rs: 848 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha256/crypto/sse41.rs: 398 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha256/crypto/sse41.rs: 398 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha256/crypto/x86_shani.rs: 1118 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha256/crypto/x86_shani.rs: 1118 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha256/mod.rs: 373 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha256/mod.rs: 373 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha256d/mod.rs: 172 lines scanned with 17 rule patterns and 340 registry patterns; 116 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/sha256d/mod.rs: 172 lines scanned with 34 rule patterns and 547 registry patterns; 116 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha256t/mod.rs: 298 lines scanned with 17 rule patterns and 340 registry patterns; 106 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/sha256t/mod.rs: 298 lines scanned with 34 rule patterns and 547 registry patterns; 108 lines in #[cfg(test)] modules and doc attributes ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha384/mod.rs: 144 lines scanned with 17 rule patterns and 340 registry patterns; 100 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/sha384/mod.rs: 144 lines scanned with 34 rule patterns and 547 registry patterns; 100 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha3_256/mod.rs: 235 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha3_256/mod.rs: 235 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha512/crypto.rs: 196 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha512/crypto.rs: 196 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha512/mod.rs: 132 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "hashes/src/sha512/mod.rs: 132 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/sha512_256/mod.rs: 147 lines scanned with 17 rule patterns and 340 registry patterns; 90 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/sha512_256/mod.rs: 147 lines scanned with 34 rule patterns and 547 registry patterns; 90 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "hashes/src/siphash24/mod.rs: 359 lines scanned with 17 rule patterns and 340 registry patterns; 114 lines in #[cfg(test)] modules ignored",
+      "detail": "hashes/src/siphash24/mod.rs: 359 lines scanned with 34 rule patterns and 547 registry patterns; 114 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1325,12 +1328,12 @@
     },
     {
       "area": "source_code",
-      "detail": "key_expression/src/bip32.rs: 2458 lines scanned with 17 rule patterns and 340 registry patterns; 716 lines in #[cfg(test)] modules ignored",
+      "detail": "key_expression/src/bip32.rs: 2458 lines scanned with 34 rule patterns and 547 registry patterns; 716 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "key_expression/src/lib.rs: 38 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "key_expression/src/lib.rs: 38 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
@@ -1340,132 +1343,132 @@
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/block.rs: 2562 lines scanned with 17 rule patterns and 340 registry patterns; 1262 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/block.rs: 2562 lines scanned with 34 rule patterns and 547 registry patterns; 1262 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/block_hash.rs: 117 lines scanned with 17 rule patterns and 340 registry patterns; 29 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/hash_types/block_hash.rs: 117 lines scanned with 34 rule patterns and 547 registry patterns; 29 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/generic.rs: 74 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/hash_types/generic.rs: 74 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/mod.rs: 383 lines scanned with 17 rule patterns and 340 registry patterns; 185 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/hash_types/mod.rs: 383 lines scanned with 34 rule patterns and 547 registry patterns; 185 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/ntxid.rs: 36 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/hash_types/ntxid.rs: 36 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/script_hash.rs: 193 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/hash_types/script_hash.rs: 193 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/transaction_merkle_node.rs: 141 lines scanned with 17 rule patterns and 340 registry patterns; 29 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/hash_types/transaction_merkle_node.rs: 141 lines scanned with 34 rule patterns and 547 registry patterns; 29 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/txid.rs: 41 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/hash_types/txid.rs: 41 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/witness_commitment.rs: 23 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/hash_types/witness_commitment.rs: 23 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/witness_merkle_node.rs: 161 lines scanned with 17 rule patterns and 340 registry patterns; 49 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/hash_types/witness_merkle_node.rs: 161 lines scanned with 34 rule patterns and 547 registry patterns; 49 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/witness_script_hash.rs: 124 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/hash_types/witness_script_hash.rs: 124 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hash_types/wtxid.rs: 34 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/hash_types/wtxid.rs: 34 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/hex_codec.rs: 136 lines scanned with 17 rule patterns and 340 registry patterns; 29 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/hex_codec.rs: 136 lines scanned with 34 rule patterns and 547 registry patterns; 29 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/lib.rs: 178 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/lib.rs: 178 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/merkle_tree.rs: 426 lines scanned with 17 rule patterns and 340 registry patterns; 216 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/merkle_tree.rs: 426 lines scanned with 34 rule patterns and 547 registry patterns; 216 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/opcodes.rs: 323 lines scanned with 17 rule patterns and 340 registry patterns; 15 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/opcodes.rs: 323 lines scanned with 34 rule patterns and 547 registry patterns; 15 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/script/borrowed.rs: 389 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/script/borrowed.rs: 389 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/script/builder.rs: 212 lines scanned with 17 rule patterns and 340 registry patterns; 109 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/script/builder.rs: 212 lines scanned with 34 rule patterns and 547 registry patterns; 109 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/script/error.rs: 37 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/script/error.rs: 37 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/script/mod.rs: 642 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/script/mod.rs: 642 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/script/owned.rs: 488 lines scanned with 17 rule patterns and 340 registry patterns; 30 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/script/owned.rs: 488 lines scanned with 34 rule patterns and 547 registry patterns; 30 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/script/push_bytes.rs: 742 lines scanned with 17 rule patterns and 340 registry patterns; 181 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/script/push_bytes.rs: 742 lines scanned with 34 rule patterns and 547 registry patterns; 181 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/script/tag.rs: 55 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "primitives/src/script/tag.rs: 55 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/transaction.rs: 3550 lines scanned with 17 rule patterns and 340 registry patterns; 1823 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/transaction.rs: 3550 lines scanned with 34 rule patterns and 547 registry patterns; 1823 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/witness.rs: 2092 lines scanned with 17 rule patterns and 340 registry patterns; 965 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/witness.rs: 2092 lines scanned with 34 rule patterns and 547 registry patterns; 965 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "primitives/src/witness_version.rs: 422 lines scanned with 17 rule patterns and 340 registry patterns; 112 lines in #[cfg(test)] modules ignored",
+      "detail": "primitives/src/witness_version.rs: 422 lines scanned with 34 rule patterns and 547 registry patterns; 112 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
@@ -1475,12 +1478,17 @@
     },
     {
       "area": "source_code",
-      "detail": "taproot_primitives/src/lib.rs: 595 lines scanned with 17 rule patterns and 340 registry patterns; 58 lines in #[cfg(test)] modules ignored",
+      "detail": "taproot_primitives/src/lib.rs: 595 lines scanned with 34 rule patterns and 547 registry patterns; 58 lines in #[cfg(test)] modules ignored",
+      "status": "checked"
+    },
+    {
+      "area": "chain_map",
+      "detail": "bitcoin/: the project's Bitcoin package",
       "status": "checked"
     },
     {
       "area": "entropy",
-      "detail": "random-number generation: 110 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
+      "detail": "random-number generation: 110 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
       "status": "checked"
     },
     {
@@ -1492,6 +1500,11 @@
       "area": "osv_advisories",
       "detail": "39 pinned packages queried at OSV.dev; 1 affected",
       "status": "checked"
+    },
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
     }
   ],
   "coverage_grouped": [
@@ -1512,9 +1525,9 @@
       "count": 110,
       "rows": 110,
       "examples": [
-        "addresses/src/error.rs: 314 lines scanned with 17 rule patterns and 340 registry patterns",
-        "addresses/src/lib.rs: 1608 lines scanned with 17 rule patterns and 340 registry patterns; 291 lines in #[cfg(test)] modules ignored",
-        "addresses/src/witness_program.rs: 246 lines scanned with 17 rule patterns and 340 registry patterns; 48 lines in #[cfg(test)] modules ignored"
+        "addresses/src/error.rs: 314 lines scanned with 34 rule patterns and 547 registry patterns",
+        "addresses/src/lib.rs: 1608 lines scanned with 34 rule patterns and 547 registry patterns; 291 lines in #[cfg(test)] modules ignored",
+        "addresses/src/witness_program.rs: 246 lines scanned with 34 rule patterns and 547 registry patterns; 48 lines in #[cfg(test)] modules ignored"
       ]
     },
     {
@@ -1529,12 +1542,21 @@
       ]
     },
     {
+      "area": "chain_map",
+      "status": "checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "bitcoin/: the project's Bitcoin package"
+      ]
+    },
+    {
       "area": "entropy",
       "status": "checked",
       "count": 1,
       "rows": 1,
       "examples": [
-        "random-number generation: 110 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
+        "random-number generation: 110 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
       ]
     },
     {
@@ -1554,10 +1576,35 @@
       "examples": [
         "39 pinned packages queried at OSV.dev; 1 affected"
       ]
+    },
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
     }
   ],
-  "not_checked": [],
-  "not_checked_grouped": [],
+  "not_checked": [
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
+    }
+  ],
+  "not_checked_grouped": [
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
+    }
+  ],
   "compact_at": 30,
   "authorization": null,
   "assets": {
@@ -1577,6 +1624,7 @@
       "bip158/src/filter.rs",
       "bip158/src/hash_types.rs",
       "bip158/src/lib.rs",
+      "bitcoin/",
       "bitcoin/Cargo.toml",
       "bitcoin/embedded/Cargo.lock",
       "bitcoin/embedded/Cargo.toml",
@@ -1699,7 +1747,7 @@
     "by_severity": {
       "critical": 0,
       "high": 0,
-      "medium": 4,
+      "medium": 5,
       "low": 0,
       "info": 2
     },
@@ -1708,20 +1756,20 @@
       "known_vulnerable_component": 0,
       "confirmed_misconfiguration": 0,
       "potential_crypto_risk": 0,
-      "pq_long_term_risk": 4,
+      "pq_long_term_risk": 5,
       "improvement": 1,
       "insufficient_data": 1
     },
-    "total": 6,
+    "total": 7,
     "posture_index": 100,
-    "pq_vulnerable_share": 51.1,
-    "inventory_total": 47,
+    "pq_vulnerable_share": 53.1,
+    "inventory_total": 49,
     "inventory_by_quantum_status": {
       "classical_weakness": 2,
       "grover_margin": 11,
       "grover_reduced": 5,
       "not_applicable": 5,
-      "vulnerable_shor": 24
+      "vulnerable_shor": 26
     },
     "inventory_by_origin": {
       "dependency": {
@@ -1729,15 +1777,185 @@
         "vulnerable_shor": 0
       },
       "own": {
-        "total": 42,
-        "vulnerable_shor": 24
+        "total": 44,
+        "vulnerable_shor": 26
       }
     }
   },
   "findings": [
     {
-      "id": "9139e901-21c2-4473-b729-3abf7ff0eb53",
-      "public_id": "QSI-2026-49191",
+      "id": "099d22d0-b8f1-4d0e-b4c9-e3da2e4dce77",
+      "public_id": "QSI-2026-71845",
+      "rule_id": "CHAINMAP-QV",
+      "title": "Transaction signing for 1 chain(s) relies on elliptic-curve signatures",
+      "description": "The project's per-chain modules cover Bitcoin. These chains authorize transactions with ECDSA, Schnorr (BIP-340), which Shor's algorithm breaks on a cryptographically relevant quantum computer. Neither a wallet nor a library can move a chain to post-quantum signatures on its own: the chain has to adopt a scheme first. Post-quantum account signatures of these chains (QSI review of 2026-12-23): Bitcoin — planned: nine protocol developers stated on 3 December 2026 that they intend to draft, by the end of January 2027, a post-quantum signature scheme, its integration into Script and at least one new output type; the hash-based SHRINCS scheme was submitted as a draft BIP on 10 December, and BIP-360 (Pay-to-Merkle-Root) is a draft; none has an activation plan.",
+      "impact": "Once a CRQC exists, an attacker who sees an account's public key could derive the private key and move funds; how soon keys are exposed depends on each chain (address reuse, account model).",
+      "recommendation": "Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. Keep the signing layer crypto-agile per chain (algorithm identifiers in messages and storage, room for larger keys and signatures) and track each chain's post-quantum proposals, so that a new scheme can be added when a chain activates it.",
+      "retest": "Re-run when a chain activates a post-quantum signature scheme or the wallet adds one.",
+      "limitations": "This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Chains are recognized from the names of the message definitions (.proto files and packages) and of per-chain code directories (one module per chain, such as packages/coin-bitcoin or rust/apps/ethereum). Not counted: copies of third-party code bundled in the tree, packages of a chain's own node or of a protocol, and the chains of a copied hardware-wallet protocol that the wallet's own code does not use. The schemes are the chains' documented account signatures, not an analysis of the wallet's signing code. The post-quantum status of each chain is QSI's reading of the chain's releases and published plans on the review date; plans and dates change.",
+      "method": "Message definitions (.proto) and per-chain code directories matched to QSI's table of chain signature schemes and to its review of the chains' post-quantum account signatures.",
+      "repro": "Open the .proto files and the per-chain directories named in the evidence.",
+      "category": "blockchain",
+      "classification": "pq_long_term_risk",
+      "severity": "medium",
+      "confidence": "high",
+      "preliminary": false,
+      "status": "open",
+      "triage": null,
+      "affected_asset": "chain-map",
+      "data_source": "bitcoin/Cargo.toml",
+      "analyzer": "chain_map 1.57.0",
+      "detected_at": "2026-12-24T20:09:50.058369+00:00",
+      "risk_score": 56.8,
+      "risk_breakdown": {
+        "mosca": {
+          "x": 10.0,
+          "y": 5.0,
+          "z": 8.0,
+          "kind": "signature",
+          "note": "z is an assumed planning scenario, not a forecast",
+          "urgency": 1.0,
+          "verdict": "migration_late_under_scenario",
+          "scenario": "early",
+          "x_source": "project signature lifetime",
+          "margin_years": 7.0
+        },
+        "score": 56.8,
+        "factors": {
+          "ease": 0.3,
+          "asset": 0.8,
+          "impact": 0.54,
+          "urgency": 1.0,
+          "exposure": 0.9,
+          "severity": 0.5,
+          "exploitability": 0.1
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 56.8,
+        "references": [
+          {
+            "key": "CVSS31",
+            "url": "https://www.first.org/cvss/v3.1/specification-document",
+            "title": "Common Vulnerability Scoring System v3.1: Specification Document",
+            "status": "final",
+            "publisher": "FIRST"
+          },
+          {
+            "key": "MOSCA2018",
+            "url": "https://doi.org/10.1109/MSP.2018.3761723",
+            "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
+            "status": "peer-reviewed article; source of the x + y > z migration inequality",
+            "publisher": "IEEE"
+          }
+        ],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 8.0,
+          "impact": 10.8,
+          "urgency": 10.0,
+          "exposure": 13.5,
+          "severity": 12.5,
+          "exploitability": 2.0
+        },
+        "confidence_multiplier": 1.0
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "SHOR1997",
+          "url": "https://doi.org/10.1137/S0097539795293172",
+          "title": "P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997)",
+          "status": "peer-reviewed article",
+          "publisher": "SIAM"
+        },
+        {
+          "key": "NISTIR8547",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+          "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
+          "status": "final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems",
+          "publisher": "NIST"
+        },
+        {
+          "key": "BIP-SHRINCS",
+          "url": "https://github.com/bitcoin/bips/pull/2407",
+          "title": "BIP SHRINCS — a hash-based semi-stateful signature scheme (bitcoin/bips pull request 2407)",
+          "status": "submitted on 10 December 2026; an open pull request, not yet a numbered BIP",
+          "publisher": "Bitcoin Improvement Proposals"
+        },
+        {
+          "key": "BIP360",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+          "title": "BIP-360 — Pay-to-Merkle-Root (P2MR)",
+          "status": "Draft",
+          "publisher": "Bitcoin Improvement Proposals"
+        },
+        {
+          "key": "BITCOIN-PQ-STATEMENT",
+          "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+          "title": "Joint statement on post-quantum signature prioritization (3 December 2026): nine Bitcoin protocol developers intend to draft a post-quantum signature scheme, its integration into Bitcoin Script and at least one new output type by the end of January 2027",
+          "status": "statement of intent; no specification or activation plan yet",
+          "publisher": "Delving Bitcoin"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "file_excerpt",
+          "source": "bitcoin/Cargo.toml",
+          "location": "line 2",
+          "content": "bitcoin/ (37 files); Cargo.toml: name = \"bitcoin\"",
+          "content_sha256": "8c251f504e66c4d2892531087c59517ac474bad6fa98bd4155f07d2b1e13a4c8",
+          "source_sha256": null,
+          "collector": "chain_map 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.070363+00:00",
+          "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/Cargo.toml#L2"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "mitigation",
+          "action": "Add ECDSA, Schnorr (BIP-340) (the wallet's transaction signing) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
+          "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
+          "priority": "P3",
+          "horizon_days": 90,
+          "complexity": "medium",
+          "dependencies": "Access to system owners.",
+          "side_effects": "None (documentation and design work).",
+          "pre_tests": "Confirm the inventory entry matches the deployed configuration.",
+          "post_tests": "Inventory review signed off by the system owner.",
+          "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
+          "status": "todo"
+        },
+        {
+          "kind": "root_cause",
+          "action": "Plan the move from ECDSA, Schnorr (BIP-340) to the post-quantum signature scheme that each network adopts; the date depends on support in your libraries and protocols and at your counterparties.",
+          "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
+          "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
+          "priority": "P4",
+          "horizon_days": 90,
+          "complexity": "high",
+          "dependencies": "Library/protocol support (e.g. OpenSSL ≥ 3.5, HSM firmware), interoperability with peers.",
+          "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
+          "pre_tests": "Interoperability tests in a staging environment.",
+          "post_tests": "Verify the negotiated/used algorithm on the production asset.",
+          "closure_criteria": "A re-audit finds ECDSA, Schnorr (BIP-340) here only together with a post-quantum algorithm, or not at all.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "fe4dcf2a-8d99-4fdc-b375-73b09a5d5610",
+      "public_id": "QSI-2026-71841",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (7 file(s))",
       "description": "70 reference(s) to Schnorr (BIP-340) across 7 file(s), e.g. addresses/src/lib.rs:123. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.",
@@ -1756,8 +1974,8 @@
       "triage": null,
       "affected_asset": "source-code:Schnorr (BIP-340):transaction_signing",
       "data_source": "addresses/src/lib.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:10:57.018504+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:09:50.009418+00:00",
       "risk_score": 35.6,
       "risk_breakdown": {
         "mosca": {
@@ -1853,8 +2071,8 @@
           "content": "  122 |     FullPublicKey, LegacyPublicKey, PubkeyHash, TweakedPublicKey, UntweakedPublicKey,\n  123 |     XOnlyPublicKey,\n  124 | };",
           "content_sha256": "a62c1a720cf261e21ac1a7f790debb52b0916021246b022bc74e44169045b4c4",
           "source_sha256": "ece00974e73f9eb54b931fcbf26fa63fa348dbd560546cfa2871b2a7843e161a",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.032365+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.023355+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/addresses/src/lib.rs#L123"
         },
         {
@@ -1864,8 +2082,8 @@
           "content": " 1003 |         let payload = self.payload_as_bytes();\n 1004 |         let xonly_pubkey = XOnlyPublicKey::from(pubkey);\n 1005 | ",
           "content_sha256": "68f73523d9f7768c7fca900284aaf5ad49588cb1e7f457a1e4716378479f9ed7",
           "source_sha256": "ece00974e73f9eb54b931fcbf26fa63fa348dbd560546cfa2871b2a7843e161a",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.032399+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.023363+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/addresses/src/lib.rs#L1004"
         },
         {
@@ -1875,8 +2093,8 @@
           "content": " 1014 |     /// assumed to have already been tweaked.\n 1015 |     pub fn is_related_to_xonly_pubkey(&self, xonly_pubkey: XOnlyPublicKey) -> bool {\n 1016 |         xonly_pubkey.serialize().0 == *self.payload_as_bytes()",
           "content_sha256": "876440f5cad2a028e70c4ebfe7a651a4359c53478ca7fca746bb8f9fbe73307c",
           "source_sha256": "ece00974e73f9eb54b931fcbf26fa63fa348dbd560546cfa2871b2a7843e161a",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.032405+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.023366+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/addresses/src/lib.rs#L1015"
         },
         {
@@ -1886,8 +2104,8 @@
           "content": "    3 | use super::{opcode_to_verify, Error};\n    4 | use crate::key::{LegacyPublicKey, XOnlyPublicKey};\n    5 | use crate::locktime::absolute;",
           "content_sha256": "6b19a01bf2ae39d2c14347241bfdf5eed393a37b231cbd0b916f78b9594071a8",
           "source_sha256": "07e5a99622d45b1d598c69b68b20f061cce279e95156c742cb1852b57f0217d9",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.032411+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.023400+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/blockdata/script/builder.rs#L4"
         },
         {
@@ -1897,8 +2115,8 @@
           "content": "  100 |         /// Adds instructions to push an XOnly public key onto the stack.\n  101 |         fn push_x_only_key(self, x_only_key: XOnlyPublicKey) -> Self {\n  102 |             self.push_slice(x_only_key.serialize().0)",
           "content_sha256": "a77d24d3ceefd5bd00ea7f4f819009ee0569035d33b14dc022cc01dfd9f60b08",
           "source_sha256": "07e5a99622d45b1d598c69b68b20f061cce279e95156c742cb1852b57f0217d9",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.032416+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.023407+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/blockdata/script/builder.rs#L101"
         },
         {
@@ -1908,8 +2126,8 @@
           "content": "   24 |     SerializedXOnlyPublicKey, TweakedKeypair, TweakedPublicKey, UntweakedKeypair,\n   25 |     UntweakedPublicKey, WPubkeyHash, WifKey, XOnlyPublicKey,\n   26 | };",
           "content_sha256": "9b29aaa5edf6e67d448fc20542ef14d9ffe43528a53cb568a9223fb0a9c6d63f",
           "source_sha256": "2df23abc0dabfff5cbcb1676eb835acc4c1b63ac4bd5c70b626c0f4a6118bfd3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.032420+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.023412+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/crypto/key.rs#L25"
         },
         {
@@ -1919,8 +2137,8 @@
           "content": "  187 |     crypto::key::{\n  188 |         self, FullPublicKey, Keypair, LegacyPublicKey, PrivateKey, WifKey, XOnlyPublicKey,\n  189 |     },",
           "content_sha256": "ee9bdfebb3cce7d866f2387bc9bf123f38b960224e8243d4277a1bf598ae22e1",
           "source_sha256": "f3e202f3d9b18ced89e127f6868f1abf5d83c2011071ed894f989e9252520049",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.032426+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.023415+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/lib.rs#L188"
         },
         {
@@ -1930,8 +2148,8 @@
           "content": "   52 | #[doc(inline)]\n   53 | pub use crate::XOnlyPublicKey;\n   54 | ",
           "content_sha256": "d552af0f934eb5b2183e1192b5d537bed29099ae7e023db4ba5506ee91614b94",
           "source_sha256": "3f7348eb8976129c7bca923770d3738026d7892d021593ed394364cefa7540ea",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.032431+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.023418+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/taproot/mod.rs#L53"
         },
         {
@@ -1941,8 +2159,8 @@
           "content": "  498 |     /// See also [`TaprootBuilder::is_finalizable`]\n  499 |     pub fn finalize<K: Into<XOnlyPublicKey>>(\n  500 |         mut self,",
           "content_sha256": "1df598a45b339923eeba62cb70baac0769ee322b2315d2ea2a24bd8093b46b21",
           "source_sha256": "3f7348eb8976129c7bca923770d3738026d7892d021593ed394364cefa7540ea",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.032436+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.023421+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/taproot/mod.rs#L499"
         },
         {
@@ -1952,15 +2170,15 @@
           "content": " 1108 |         &self,\n 1109 |         output_key: XOnlyPublicKey,\n 1110 |         script: &TapScript,",
           "content_sha256": "388fbad98d219b448d192aaa35351052f357b8b9ada089a9cfee234b1921e072",
           "source_sha256": "3f7348eb8976129c7bca923770d3738026d7892d021593ed394364cefa7540ea",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.032440+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.023424+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/taproot/mod.rs#L1109"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add Schnorr (BIP-340) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -1975,7 +2193,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from Schnorr (BIP-340) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -1985,14 +2203,14 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows  or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds Schnorr (BIP-340) here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "6fac13a9-acc2-47c5-b3da-bd08b78e980d",
-      "public_id": "QSI-2026-49192",
+      "id": "81ca8ec8-125e-424d-b217-36cb952508f3",
+      "public_id": "QSI-2026-71842",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable ECDSA: transaction and message signing (8 file(s))",
       "description": "127 reference(s) to ECDSA across 8 file(s), e.g. bitcoin/src/blockdata/witness.rs:29. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.",
@@ -2011,8 +2229,8 @@
       "triage": null,
       "affected_asset": "source-code:ECDSA:transaction_signing",
       "data_source": "bitcoin/src/blockdata/witness.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:10:57.028566+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:09:50.019569+00:00",
       "risk_score": 35.6,
       "risk_breakdown": {
         "mosca": {
@@ -2108,8 +2326,8 @@
           "content": "   28 |         /// It is expected that `pubkey` is related to the secret key used to create `signature`.\n   29 |         fn p2wpkh(signature: ecdsa::Signature, pubkey: FullPublicKey) -> Self {\n   30 |             let mut witness = Witness::new();",
           "content_sha256": "5528dfeaf19f41ae8b442a836d01fb1af70f710b67c36685d78ec42ae43ee643",
           "source_sha256": "7516177bb6effefd27a72bb84659268863556982c8766d2455d8b54f39fa71f4",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.047125+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.038825+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/blockdata/witness.rs#L29"
         },
         {
@@ -2119,8 +2337,8 @@
           "content": "   69 |         /// Pushes the DER encoded signature + sighash_type, requires an allocation.\n   70 |         fn push_ecdsa_signature(&mut self, signature: ecdsa::Signature) {\n   71 |             self.push(signature.serialize())",
           "content_sha256": "1d7c0c34b509a0fd4a4fbb9afb78e3a30a70d8c71254c3249c64bfb849505d15",
           "source_sha256": "7516177bb6effefd27a72bb84659268863556982c8766d2455d8b54f39fa71f4",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.047134+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.038834+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/blockdata/witness.rs#L70"
         },
         {
@@ -2130,8 +2348,8 @@
           "content": "   11 | #[rustfmt::skip]                // Keep public re-exports separate.\n   12 | pub use secp256k1::{constants, Parity};\n   13 | #[cfg(feature = \"serde\")]",
           "content_sha256": "c93e86cfaeebca80fbf060ce376c25680c18aa75440b4253ffcd7a15a541f9d7",
           "source_sha256": "2df23abc0dabfff5cbcb1676eb835acc4c1b63ac4bd5c70b626c0f4a6118bfd3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.047139+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.038837+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/crypto/key.rs#L12"
         },
         {
@@ -2141,8 +2359,8 @@
           "content": "   55 |     ($ty:ident) => {\n   56 |         impl From<$ty> for secp256k1::Message {\n   57 |             fn from(hash: $ty) -> secp256k1::Message {",
           "content_sha256": "2822beecffec9cdaf16cd469a9b483c5f199eabb1a5112d154fb772fefc005fb",
           "source_sha256": "158eb7428c169de7f0617db2c82357e2a53afb669e2e06ceae5f008c3b9b168d",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.047144+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.038841+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/crypto/sighash.rs#L56"
         },
         {
@@ -2152,8 +2370,8 @@
           "content": "   56 |         impl From<$ty> for secp256k1::Message {\n   57 |             fn from(hash: $ty) -> secp256k1::Message {\n   58 |                 secp256k1::Message::from_digest(hash.to_byte_array())",
           "content_sha256": "a44e4b3f206b39e7373c5f48d480336f2629628dd7187b405314a5cc90da0c27",
           "source_sha256": "158eb7428c169de7f0617db2c82357e2a53afb669e2e06ceae5f008c3b9b168d",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.047149+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.038844+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/crypto/sighash.rs#L57"
         },
         {
@@ -2163,8 +2381,8 @@
           "content": "   57 |             fn from(hash: $ty) -> secp256k1::Message {\n   58 |                 secp256k1::Message::from_digest(hash.to_byte_array())\n   59 |             }",
           "content_sha256": "25b0f81a19b2e9754b744b8d912d6f6de45858b0c60259a7cd27242a84ba2c73",
           "source_sha256": "158eb7428c169de7f0617db2c82357e2a53afb669e2e06ceae5f008c3b9b168d",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.047153+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.038847+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/crypto/sighash.rs#L58"
         },
         {
@@ -2174,8 +2392,8 @@
           "content": "   74 | pub extern crate primitives;\n   75 | pub extern crate secp256k1;\n   76 | pub extern crate taproot_primitives;",
           "content_sha256": "ab3c659f323740e32e371c569c0f6ac7f7ff86e25ad6ec754da5d97e126b5819",
           "source_sha256": "f3e202f3d9b18ced89e127f6868f1abf5d83c2011071ed894f989e9252520049",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.047158+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.038851+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/lib.rs#L75"
         },
         {
@@ -2185,8 +2403,8 @@
           "content": "   27 |     use hashes::sha256d;\n   28 |     use secp256k1::ecdsa::{RecoverableSignature, RecoveryId};\n   29 | ",
           "content_sha256": "bf4fee8211e6567a4e0a3a3739c0f3c72177fc774e7f45999f64f4cdf35bd455",
           "source_sha256": "0490974e5abf48fc440341969267e3054cf9d211ea053a04796c84318ea8afa3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.047163+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.038853+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/sign_message.rs#L28"
         },
         {
@@ -2196,8 +2414,8 @@
           "content": "   62 |         /// Constructs a new `MessageSignature` from a fixed-length array.\n   63 |         pub fn from_byte_array(bytes: &[u8; 65]) -> Result<Self, secp256k1::Error> {\n   64 |             // We just check this here so we can safely subtract further.",
           "content_sha256": "e5103bd3d5618003bfda34ed283bcfa72b5be925a6f77e78e667ea6b0d7acdc4",
           "source_sha256": "0490974e5abf48fc440341969267e3054cf9d211ea053a04796c84318ea8afa3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.047167+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.038857+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/sign_message.rs#L63"
         },
         {
@@ -2207,15 +2425,15 @@
           "content": "   65 |             if bytes[0] < 27 {\n   66 |                 return Err(secp256k1::Error::InvalidRecoveryId);\n   67 |             };",
           "content_sha256": "daffb40573316105a3cbc121be9b542304e26171369749552d75f17aa3ad69ff",
           "source_sha256": "0490974e5abf48fc440341969267e3054cf9d211ea053a04796c84318ea8afa3",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.047172+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.038860+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/bitcoin/src/sign_message.rs#L66"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -2230,7 +2448,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -2240,14 +2458,14 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "d68fc8eb-09c3-4962-8820-b671841cd82d",
-      "public_id": "QSI-2026-49193",
+      "id": "4e419178-f518-4d43-b488-2563d31cab21",
+      "public_id": "QSI-2026-71843",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable ECDSA: role not determined (4 file(s))",
       "description": "16 reference(s) to ECDSA across 4 file(s), e.g. crypto/src/ecdsa.rs:47. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.",
@@ -2266,8 +2484,8 @@
       "triage": null,
       "affected_asset": "source-code:ECDSA:general",
       "data_source": "crypto/src/ecdsa.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:10:57.044672+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:09:50.036099+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -2363,8 +2581,8 @@
           "content": "   46 |     /// The underlying ECDSA Signature.\n   47 |     pub signature: secp256k1::ecdsa::Signature,\n   48 |     /// The corresponding hash type.",
           "content_sha256": "53c2d800e17a34a85eb1592b1e52421478bf84dc95d463f9736abce9ab62b6f5",
           "source_sha256": "15b5b705b602cfccdc101dc668c9f1e1dac3a98e9b0e5b02417b3b306f59b79b",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.057922+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.050141+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/ecdsa.rs#L47"
         },
         {
@@ -2374,8 +2592,8 @@
           "content": "   54 |     #[inline]\n   55 |     pub fn sighash_all(signature: secp256k1::ecdsa::Signature) -> Self {\n   56 |         Self { signature, sighash_type: EcdsaSighashType::All }",
           "content_sha256": "e94855bdb686f74e258a508f15131f1590dbac165bd7028d1cf0730771b56a61",
           "source_sha256": "15b5b705b602cfccdc101dc668c9f1e1dac3a98e9b0e5b02417b3b306f59b79b",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.057931+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.050155+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/ecdsa.rs#L55"
         },
         {
@@ -2385,8 +2603,8 @@
           "content": "   71 |         let sighash_type = EcdsaSighashType::from_consensus(u32::from(*sighash_type));\n   72 |         let signature = secp256k1::ecdsa::Signature::from_der(sig)\n   73 |             .map_err(|_| InvalidDerError)",
           "content_sha256": "2b73d6e3eb649b2a23602e482ce344e339f148dd5f49125fea88808d2268ee43",
           "source_sha256": "15b5b705b602cfccdc101dc668c9f1e1dac3a98e9b0e5b02417b3b306f59b79b",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.057936+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.050159+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/ecdsa.rs#L72"
         },
         {
@@ -2396,8 +2614,8 @@
           "content": "   24 | \n   25 | pub extern crate secp256k1;\n   26 | ",
           "content_sha256": "578776bfe3591a6c57fcfeb143276ee3d3b8df7a8a565dc7d054a3f0b1f368f8",
           "source_sha256": "63a929ca613ec617c03b443f48baa2eddfd00c66967ed0eee58ff13c3ac08510",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.057940+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.050162+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/lib.rs#L25"
         },
         {
@@ -2407,8 +2625,8 @@
           "content": "   40 |     /// The underlying schnorr signature.\n   41 |     pub signature: secp256k1::schnorr::Signature,\n   42 |     /// The corresponding hash type.",
           "content_sha256": "213d77204e7e7c822521a037fd89f4e9af3fd172cf63282da563512204b11de4",
           "source_sha256": "9d693dad362736086d00a7d8f8d36592f7629ba6560ffcd550f680929e6f9150",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.057945+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.050165+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/taproot.rs#L41"
         },
         {
@@ -2418,8 +2636,8 @@
           "content": "   56 |             // default type\n   57 |             let signature = secp256k1::schnorr::Signature::from_byte_array(signature);\n   58 |             Ok(Self { signature, sighash_type: TapSighashType::Default })",
           "content_sha256": "0cac400fbdf512ea35e6d74060c50a98fc42199dd184dee36f1f92376f161cf4",
           "source_sha256": "9d693dad362736086d00a7d8f8d36592f7629ba6560ffcd550f680929e6f9150",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.057950+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.050168+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/taproot.rs#L57"
         },
         {
@@ -2429,8 +2647,8 @@
           "content": "   67 |             }\n   68 |             let signature = secp256k1::schnorr::Signature::from_byte_array(*signature);\n   69 |             Ok(Self { signature, sighash_type })",
           "content_sha256": "28bd3991c242414afc776fa4fc386bf16462ff632f79400412ceebcf8f0a8f95",
           "source_sha256": "9d693dad362736086d00a7d8f8d36592f7629ba6560ffcd550f680929e6f9150",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.057954+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.050171+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/taproot.rs#L68"
         },
         {
@@ -2440,8 +2658,8 @@
           "content": "   25 | pub extern crate hashes;\n   26 | pub extern crate secp256k1;\n   27 | ",
           "content_sha256": "d6300f17aee73f0bd828c9fdcb6ce3ddae6425ddcdfa65f65c3681722964a7bc",
           "source_sha256": "0efe9ae04fe70035b6d6d9d56defe9de124c1e49f474c63c6d99e055341295ac",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.057959+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.050174+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/taproot_primitives/src/lib.rs#L26"
         },
         {
@@ -2451,8 +2669,8 @@
           "content": "   44 | use hashes::{hash_newtype, sha256, sha256t, HashEngine as _};\n   45 | use secp256k1::Scalar;\n   46 | ",
           "content_sha256": "0a8766074a73453f2b6314ff9afd59a6df105eda4b2c7153ec595c3107e68936",
           "source_sha256": "0efe9ae04fe70035b6d6d9d56defe9de124c1e49f474c63c6d99e055341295ac",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.057963+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.050182+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/taproot_primitives/src/lib.rs#L45"
         },
         {
@@ -2462,15 +2680,15 @@
           "content": "  427 | \n  428 |         let secp_sk = secp256k1::SecretKey::from_secret_bytes(self.to_secret_bytes())\n  429 |             .expect(\"secret key parsed from serialized secret key\");",
           "content_sha256": "0a6bcc9eaac7c6f524ec18cb59f4f7a67f61f2bcb70890f81c37a61fddefe56b",
           "source_sha256": "0efe9ae04fe70035b6d6d9d56defe9de124c1e49f474c63c6d99e055341295ac",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.057968+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.050186+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/taproot_primitives/src/lib.rs#L428"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -2485,7 +2703,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -2495,19 +2713,19 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "b916e934-c3ef-4b34-a2aa-77f70ca1909d",
-      "public_id": "QSI-2026-49194",
+      "id": "ea7bc62c-cf8d-4430-b2f4-4fe24d6d352e",
+      "public_id": "QSI-2026-71844",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable Schnorr (BIP-340): role not determined (3 file(s))",
       "description": "8 reference(s) to Schnorr (BIP-340) across 3 file(s), e.g. crypto/src/lib.rs:33. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.",
       "impact": "Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).",
-      "recommendation": "Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an abstraction layer for crypto-agility.",
+      "recommendation": "Classify each usage, record data lifetimes, and plan migration to the post-quantum signature scheme that the network or protocol adopts; introduce an abstraction layer for crypto-agility.",
       "retest": "Re-run the inventory after refactoring.",
       "limitations": "This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.",
       "method": "Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.",
@@ -2521,8 +2739,8 @@
       "triage": null,
       "affected_asset": "source-code:Schnorr (BIP-340):general",
       "data_source": "crypto/src/lib.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T11:10:57.055572+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:09:50.047386+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -2618,8 +2836,8 @@
           "content": "   32 | #[doc(inline)]\n   33 | pub use self::key::{FullPublicKey, Keypair, LegacyPublicKey, PrivateKey, XOnlyPublicKey};\n   34 | ",
           "content_sha256": "9415f48bf1c101229771f715c5938d47e0fd714ba4311f88b6fede66e0b5ccd6",
           "source_sha256": "63a929ca613ec617c03b443f48baa2eddfd00c66967ed0eee58ff13c3ac08510",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.067369+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.061334+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/lib.rs#L33"
         },
         {
@@ -2629,8 +2847,8 @@
           "content": "   40 |     /// The underlying schnorr signature.\n   41 |     pub signature: secp256k1::schnorr::Signature,\n   42 |     /// The corresponding hash type.",
           "content_sha256": "213d77204e7e7c822521a037fd89f4e9af3fd172cf63282da563512204b11de4",
           "source_sha256": "9d693dad362736086d00a7d8f8d36592f7629ba6560ffcd550f680929e6f9150",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.067378+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.061341+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/taproot.rs#L41"
         },
         {
@@ -2640,8 +2858,8 @@
           "content": "   56 |             // default type\n   57 |             let signature = secp256k1::schnorr::Signature::from_byte_array(signature);\n   58 |             Ok(Self { signature, sighash_type: TapSighashType::Default })",
           "content_sha256": "0cac400fbdf512ea35e6d74060c50a98fc42199dd184dee36f1f92376f161cf4",
           "source_sha256": "9d693dad362736086d00a7d8f8d36592f7629ba6560ffcd550f680929e6f9150",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.067383+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.061345+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/taproot.rs#L57"
         },
         {
@@ -2651,8 +2869,8 @@
           "content": "   67 |             }\n   68 |             let signature = secp256k1::schnorr::Signature::from_byte_array(*signature);\n   69 |             Ok(Self { signature, sighash_type })",
           "content_sha256": "28bd3991c242414afc776fa4fc386bf16462ff632f79400412ceebcf8f0a8f95",
           "source_sha256": "9d693dad362736086d00a7d8f8d36592f7629ba6560ffcd550f680929e6f9150",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.067388+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.061348+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/crypto/src/taproot.rs#L68"
         },
         {
@@ -2662,8 +2880,8 @@
           "content": "   41 | use crypto::key::{\n   42 |     TweakedKeypair, TweakedPublicKey, UntweakedKeypair, UntweakedPublicKey, XOnlyPublicKey,\n   43 | };",
           "content_sha256": "7bbdbc3b72b9163efc341a1a788fdea69b6bfd512150379b197fe7ac71a9d93f",
           "source_sha256": "0efe9ae04fe70035b6d6d9d56defe9de124c1e49f474c63c6d99e055341295ac",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.067392+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.061351+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/taproot_primitives/src/lib.rs#L42"
         },
         {
@@ -2673,8 +2891,8 @@
           "content": "  424 |     fn tap_tweak(&self, merkle_root: Option<TapNodeHash>) -> TweakedKeypair {\n  425 |         let pubkey = XOnlyPublicKey::from_keypair(self);\n  426 |         let tweak = TapTweakHash::from_key_and_merkle_root(pubkey, merkle_root).to_scalar();",
           "content_sha256": "73e61752c16ba7243668d77331629a9c2d91098e96035447a32b3717ed3c219b",
           "source_sha256": "0efe9ae04fe70035b6d6d9d56defe9de124c1e49f474c63c6d99e055341295ac",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.067397+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.061355+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/taproot_primitives/src/lib.rs#L425"
         },
         {
@@ -2684,15 +2902,15 @@
           "content": "  430 |         let (xonly, parity) = self.to_x_only_public_key().serialize();\n  431 |         let secp_pk = secp256k1::XOnlyPublicKey::from_byte_array(xonly)\n  432 |             .expect(\"x-only public key parsed from serialized point\");",
           "content_sha256": "98da70df00a22c65acf45d929606a3e768b6ec321491229888a44afd4b7971da",
           "source_sha256": "0efe9ae04fe70035b6d6d9d56defe9de124c1e49f474c63c6d99e055341295ac",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.067401+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.061357+00:00",
           "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/f127ba2ae14e0447606bfee5d5783e623c423809/taproot_primitives/src/lib.rs#L431"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+          "action": "Add Schnorr (BIP-340) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
           "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
           "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
           "priority": "P3",
@@ -2707,7 +2925,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+          "action": "Plan the move from Schnorr (BIP-340) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties.",
           "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
           "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
           "priority": "P4",
@@ -2717,14 +2935,14 @@
           "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
           "pre_tests": "Interoperability tests in a staging environment.",
           "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-          "closure_criteria": "Re-audit shows  or a hybrid scheme in use.",
+          "closure_criteria": "A re-audit finds Schnorr (BIP-340) here only together with a post-quantum algorithm, or not at all.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "e51f8e4c-7760-4e1a-8c6b-7af439772bbd",
-      "public_id": "QSI-2026-49195",
+      "id": "1f400aee-49f5-401f-ad01-cd842ed3e472",
+      "public_id": "QSI-2026-71846",
       "rule_id": "DEP-NO-PQC-LIBRARY",
       "title": "No post-quantum capable cryptographic library detected",
       "description": "Across 15 dependency manifests, QSI found crypto libraries (secp256k1) but none from its PQC-capable list.",
@@ -2743,8 +2961,8 @@
       "triage": null,
       "affected_asset": "dependencies",
       "data_source": "dependency manifests",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T11:10:57.065533+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:09:50.067711+00:00",
       "risk_score": 13.3,
       "risk_breakdown": {
         "score": 13.3,
@@ -2806,16 +3024,16 @@
           "content": "Crypto libraries: secp256k1",
           "content_sha256": "287cb2008737c0fe03b7729193c577d77a128b5d87065e91d8e4624b7d0f14ce",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.075761+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.075968+00:00",
           "url": null
         }
       ],
       "remediation": []
     },
     {
-      "id": "748883f6-caa0-48b8-bd4f-abe12d3c0269",
-      "public_id": "QSI-2026-49196",
+      "id": "cd4834c8-e681-4779-9589-70d09a4a2442",
+      "public_id": "QSI-2026-71847",
       "rule_id": "DEP-ADVISORY-INFORMATIONAL",
       "title": "bare-metal 0.2.5: informational advisory RUSTSEC-2026-0110 (unmaintained)",
       "description": "OSV.dev lists RUSTSEC-2026-0110 for crates.io package bare-metal at version 0.2.5 as informational (unmaintained): bare-metal is deprecated. It reports no vulnerability; an unmaintained package will not receive fixes for future ones.",
@@ -2835,8 +3053,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/bare-metal@0.2.5",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T11:10:57.072686+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:09:50.074339+00:00",
       "risk_score": 11.8,
       "risk_breakdown": {
         "score": 11.8,
@@ -2891,8 +3109,8 @@
           "content": "{\"id\": \"RUSTSEC-2026-0110\", \"aliases\": [], \"modified\": \"2026-04-24T09:45:08.136572Z\", \"summary\": \"bare-metal is deprecated\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "1377cbc63847011c54324d486e3a7bae12ccbda6c1c9a981451db3532783f3c2",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T11:10:57.110707+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:09:50.106670+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0110"
         }
       ],
@@ -2936,10 +3154,11 @@
     },
     "assumptions": "Planning assumptions: x for key establishment, x for signatures, y are the defaults of the risk profile “Crypto exchange, custodian or wallet”, not the client's figures; with the client's actual lifetimes the verdict can change.",
     "pq_findings": [
-      "QSI-2026-49191",
-      "QSI-2026-49192",
-      "QSI-2026-49193",
-      "QSI-2026-49194"
+      "QSI-2026-71845",
+      "QSI-2026-71841",
+      "QSI-2026-71842",
+      "QSI-2026-71843",
+      "QSI-2026-71844"
     ],
     "roles": [
       {
@@ -2951,18 +3170,19 @@
         "algorithms": [
           {
             "algorithm": "ECDSA",
-            "files": 8
+            "files": 9
           },
           {
             "algorithm": "Schnorr (BIP-340)",
-            "files": 7
+            "files": 8
           }
         ],
         "findings": [
-          "QSI-2026-49191",
-          "QSI-2026-49192"
+          "QSI-2026-71841",
+          "QSI-2026-71842",
+          "QSI-2026-71845"
         ],
-        "files": 15
+        "files": 16
       },
       {
         "role": "general",
@@ -2981,8 +3201,8 @@
           }
         ],
         "findings": [
-          "QSI-2026-49193",
-          "QSI-2026-49194"
+          "QSI-2026-71843",
+          "QSI-2026-71844"
         ],
         "files": 7
       }
@@ -3004,11 +3224,11 @@
         "affected": [
           {
             "algorithm": "ECDSA",
-            "rows": 14
+            "rows": 15
           },
           {
             "algorithm": "Schnorr (BIP-340)",
-            "rows": 10
+            "rows": 11
           }
         ],
         "audit": "Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime.",
@@ -3100,6 +3320,300 @@
         ]
       }
     ],
+    "cnsa2": {
+      "verdict": "Not CNSA 2.0 yet. Inventory rows: outside the suite — 34; parameter set to check — 7.",
+      "counts": {
+        "cnsa2": 1,
+        "conditional": 2,
+        "cnsa1": 0,
+        "outside": 34,
+        "parameter": 7
+      },
+      "groups": [
+        {
+          "key": "cnsa2",
+          "label": "In CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "SHA-2",
+              "parameter": "SHA-512",
+              "registry_id": "sha-2",
+              "rows": 1,
+              "expects": "in the suite",
+              "nsa": "CNSA 2.0 hash functions: SHA-384 or SHA-512 at all classification levels (SHA-384 preferred in NSA's certificate profile). SHA-224, SHA-256, SHA-512/224 and SHA-512/256 are not part of the suite."
+            }
+          ]
+        },
+        {
+          "key": "conditional",
+          "label": "Allowed under a condition",
+          "items": [
+            {
+              "algorithm": "HKDF",
+              "parameter": "",
+              "registry_id": "hkdf",
+              "rows": 1,
+              "expects": "only over SHA-384 or SHA-512",
+              "nsa": "Only over SHA-384 or SHA-512: NSA's TLS 1.3 profile requires HKDF with SHA-384, its S/MIME profile HKDF with SHA-384 or SHA-512."
+            },
+            {
+              "algorithm": "HMAC",
+              "parameter": "HMAC-SHA-512",
+              "registry_id": "hmac",
+              "rows": 1,
+              "expects": "only over SHA-384 or SHA-512",
+              "nsa": "CNSA 2.0 lists hash functions, not MACs; NSA's own profiles build HMAC and HKDF only on SHA-384 or SHA-512 (HKDF-SHA384 in TLS 1.3)."
+            }
+          ]
+        },
+        {
+          "key": "outside",
+          "label": "Not in CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "ECDSA",
+              "parameter": "secp256k1",
+              "registry_id": "ecdsa",
+              "rows": 12,
+              "expects": "ML-DSA-87 (LMS or XMSS for software and firmware signing)",
+              "nsa": "NSA's advisory of 02.12.2026 names elliptic curves other than P-384 or P-521 for ECDSA among the algorithms to flag in the inventory; not part of CNSA 1.0 or CNSA 2.0."
+            },
+            {
+              "algorithm": "Schnorr (BIP-340)",
+              "parameter": "",
+              "registry_id": "schnorr-bip340",
+              "rows": 11,
+              "expects": "ML-DSA-87 (LMS or XMSS for software and firmware signing)",
+              "nsa": ""
+            },
+            {
+              "algorithm": "SHA-2",
+              "parameter": "SHA-256",
+              "registry_id": "sha-2",
+              "rows": 5,
+              "expects": "SHA-384 or SHA-512",
+              "nsa": "CNSA 2.0 uses SHA-384 or SHA-512."
+            },
+            {
+              "algorithm": "ChaCha20-Poly1305",
+              "parameter": "ChaCha20-Poly1305",
+              "registry_id": "chacha20-poly1305",
+              "rows": 2,
+              "expects": "AES-256",
+              "nsa": "Not part of CNSA 2.0 (AES-256 only); NSA's TLS and SSH profiles allow AES-256-GCM alone."
+            },
+            {
+              "algorithm": "HMAC",
+              "parameter": "HMAC-SHA-256",
+              "registry_id": "hmac",
+              "rows": 1,
+              "expects": "HMAC over SHA-384 or SHA-512",
+              "nsa": "Built on a hash function outside CNSA 2.0 (SHA-384 or SHA-512 only)."
+            },
+            {
+              "algorithm": "Poly1305",
+              "parameter": "",
+              "registry_id": "poly1305",
+              "rows": 1,
+              "expects": "HMAC over SHA-384 or SHA-512",
+              "nsa": ""
+            },
+            {
+              "algorithm": "RIPEMD-160",
+              "parameter": "RIPEMD-160",
+              "registry_id": "ripemd-160",
+              "rows": 1,
+              "expects": "SHA-384 or SHA-512",
+              "nsa": ""
+            },
+            {
+              "algorithm": "SHA-1",
+              "parameter": "SHA-1",
+              "registry_id": "sha-1",
+              "rows": 1,
+              "expects": "SHA-384 or SHA-512",
+              "nsa": "Not part of CNSA 1.0 or CNSA 2.0."
+            }
+          ]
+        },
+        {
+          "key": "parameter",
+          "label": "Depends on the parameter set",
+          "items": [
+            {
+              "algorithm": "HMAC",
+              "parameter": "",
+              "registry_id": "hmac",
+              "rows": 4,
+              "expects": "HMAC over SHA-384 or SHA-512",
+              "nsa": "CNSA 2.0 lists hash functions, not MACs; NSA's own profiles build HMAC and HKDF only on SHA-384 or SHA-512 (HKDF-SHA384 in TLS 1.3)."
+            },
+            {
+              "algorithm": "ECDSA",
+              "parameter": "",
+              "registry_id": "ecdsa",
+              "rows": 3,
+              "expects": "P-384: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing)",
+              "nsa": "CNSA 1.0 only, and over P-384 only. CNSA 2.0 replaces it with ML-DSA-87."
+            }
+          ]
+        }
+      ],
+      "apart": "Not judged: 0 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 5 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry.",
+      "not_assessed": 0,
+      "libraries": 5,
+      "unresolved": 0,
+      "advisory": {
+        "title": "Named in NSA's advisory of 2 December 2026",
+        "rows": 12,
+        "lead": "The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 12.",
+        "items": [
+          {
+            "category": "ecc",
+            "label": "ECDH or ECDSA on a curve other than P-384 or P-521",
+            "algorithm": "ECDSA",
+            "parameter": "secp256k1",
+            "rows": 12
+          }
+        ],
+        "note": "NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm.",
+        "sources": [
+          "NSA-CSA-PQC-2026",
+          "VALSORDA-NSA-2026"
+        ]
+      },
+      "note": "CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'.",
+      "timeline": [
+        {
+          "when": "2025",
+          "what": "Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "2026",
+          "what": "Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "13 Oct 2026",
+          "what": "CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2 Dec 2026",
+          "what": "Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim.",
+          "sources": [
+            "NSA-CSA-PQC-2026"
+          ]
+        },
+        {
+          "when": "1 Jan 2027",
+          "what": "New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ",
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2027",
+          "what": "Operating systems: support and prefer CNSA 2.0 (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "late 2027",
+          "what": "NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "1 Jan 2028",
+          "what": "NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function.",
+          "sources": [
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2030",
+          "what": "Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "31 Dec 2030",
+          "what": "NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "31 Dec 2031",
+          "what": "CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2033",
+          "what": "2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2035",
+          "what": "All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        }
+      ],
+      "sources": [
+        "CNSA2",
+        "CNSA2-FAQ",
+        "CNSSP15",
+        "NSA-CNSA2-TLS",
+        "NSA-CNSA2-SSH",
+        "NSA-CNSA2-PKIX",
+        "NIAP-PL33",
+        "NSA-CSA-PQC-2026",
+        "NSA-PR-PQC-2026",
+        "VALSORDA-NSA-2026"
+      ]
+    },
+    "itsp40062": {
+      "title": "Cyber Centre ITSP.40.062: network protocol settings",
+      "verdict": "No TLS, SSH or IPsec setting was read from the inputs, so ITSP.40.062 was not applied.",
+      "counts": {
+        "recommended": 0,
+        "sufficient": 0,
+        "phase_out": 0,
+        "not_listed": 0,
+        "do_not_use": 0,
+        "deferred": 0
+      },
+      "total": 0,
+      "protocols": [],
+      "note": "ITSP.40.062 is the Cyber Centre's guidance for configuring TLS, IPsec and SSH for UNCLASSIFIED, PROTECTED A and PROTECTED B information; its lists name the settings that comply with ITSP.40.111. Section 9 defers post-quantum configuration until the protocol standards are final, so post-quantum and hybrid settings are marked \"deferred\", not \"not listed\". For TLS 1.3 that standard now exists: RFC 10024 (August 2026) defines X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. Cipher strings built from OpenSSL keywords (HIGH, ECDHE+AESGCM) expand differently by OpenSSL version and are not graded; the coverage notes name them.",
+      "sources": [
+        "CCCS-ITSP-40-062",
+        "RFC10024"
+      ]
+    },
     "crqc_basis": {
       "likelihood": [
         {
@@ -3139,7 +3653,7 @@
     "90": [
       {
         "kind": "mitigation",
-        "action": "Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add ECDSA, Schnorr (BIP-340) (the wallet's transaction signing) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3151,13 +3665,31 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-49191",
+        "finding": "QSI-2026-71845",
+        "finding_title": "Transaction signing for 1 chain(s) relies on elliptic-curve signatures",
+        "severity": "medium"
+      },
+      {
+        "kind": "mitigation",
+        "action": "Add Schnorr (BIP-340) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
+        "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
+        "priority": "P3",
+        "horizon_days": 90,
+        "complexity": "medium",
+        "dependencies": "Access to system owners.",
+        "side_effects": "None (documentation and design work).",
+        "pre_tests": "Confirm the inventory entry matches the deployed configuration.",
+        "post_tests": "Inventory review signed off by the system owner.",
+        "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
+        "status": "todo",
+        "finding": "QSI-2026-71841",
         "finding_title": "Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (7 file(s))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3169,13 +3701,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-49192",
+        "finding": "QSI-2026-71842",
         "finding_title": "Quantum-vulnerable ECDSA: transaction and message signing (8 file(s))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3187,13 +3719,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-49193",
+        "finding": "QSI-2026-71843",
         "finding_title": "Quantum-vulnerable ECDSA: role not determined (4 file(s))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
+        "action": "Add Schnorr (BIP-340) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers).",
         "rationale": "Migration cannot be planned without knowing where and why the algorithm is used.",
         "expected_outcome": "Every usage has an owner, a lifetime and a migration path.",
         "priority": "P3",
@@ -3205,13 +3737,13 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-49194",
+        "finding": "QSI-2026-71844",
         "finding_title": "Quantum-vulnerable Schnorr (BIP-340): role not determined (3 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from ECDSA, Schnorr (BIP-340) to the post-quantum signature scheme that each network adopts; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3221,15 +3753,33 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows  or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds ECDSA, Schnorr (BIP-340) here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-49191",
+        "finding": "QSI-2026-71845",
+        "finding_title": "Transaction signing for 1 chain(s) relies on elliptic-curve signatures",
+        "severity": "medium"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Plan the move from Schnorr (BIP-340) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties.",
+        "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
+        "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
+        "priority": "P4",
+        "horizon_days": 90,
+        "complexity": "high",
+        "dependencies": "Library/protocol support (e.g. OpenSSL ≥ 3.5, HSM firmware), interoperability with peers.",
+        "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
+        "pre_tests": "Interoperability tests in a staging environment.",
+        "post_tests": "Verify the negotiated/used algorithm on the production asset.",
+        "closure_criteria": "A re-audit finds Schnorr (BIP-340) here only together with a post-quantum algorithm, or not at all.",
+        "status": "todo",
+        "finding": "QSI-2026-71841",
         "finding_title": "Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (7 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3239,15 +3789,15 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-49192",
+        "finding": "QSI-2026-71842",
         "finding_title": "Quantum-vulnerable ECDSA: transaction and message signing (8 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3257,15 +3807,15 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-49193",
+        "finding": "QSI-2026-71843",
         "finding_title": "Quantum-vulnerable ECDSA: role not determined (4 file(s))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties.",
+        "action": "Plan the move from Schnorr (BIP-340) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties.",
         "rationale": "Removes dependence on a quantum-vulnerable public-key primitive.",
         "expected_outcome": "The asset uses a NIST-standardized post-quantum or hybrid algorithm.",
         "priority": "P4",
@@ -3275,9 +3825,9 @@
         "side_effects": "Larger keys/signatures, possible performance and compatibility impact.",
         "pre_tests": "Interoperability tests in a staging environment.",
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
-        "closure_criteria": "Re-audit shows  or a hybrid scheme in use.",
+        "closure_criteria": "A re-audit finds Schnorr (BIP-340) here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-49194",
+        "finding": "QSI-2026-71844",
         "finding_title": "Quantum-vulnerable Schnorr (BIP-340): role not determined (3 file(s))",
         "severity": "medium"
       },
@@ -3295,7 +3845,7 @@
         "post_tests": "Re-run the retest procedure from the finding.",
         "closure_criteria": "bare-metal replaced, or the decision recorded.",
         "status": "todo",
-        "finding": "QSI-2026-49196",
+        "finding": "QSI-2026-71847",
         "finding_title": "bare-metal 0.2.5: informational advisory RUSTSEC-2026-0110 (unmaintained)",
         "severity": "info"
       }
@@ -3304,34 +3854,46 @@
   "tools": [
     {
       "name": "blockchain",
-      "version": "1.0.0"
+      "version": "1.0.1"
+    },
+    {
+      "name": "bn254",
+      "version": "1.0.2"
     },
     {
       "name": "certificates",
-      "version": "1.2.0"
-    },
-    {
-      "name": "chain_map",
-      "version": "1.0.0"
-    },
-    {
-      "name": "configs",
-      "version": "1.1.0"
-    },
-    {
-      "name": "crediting",
       "version": "1.4.0"
     },
     {
+      "name": "chain_map",
+      "version": "1.2.5"
+    },
+    {
+      "name": "configs",
+      "version": "1.3.0"
+    },
+    {
+      "name": "crediting",
+      "version": "1.5.2"
+    },
+    {
       "name": "dependencies",
-      "version": "1.6.0"
+      "version": "1.7.0"
+    },
+    {
+      "name": "ebics",
+      "version": "1.1.0"
     },
     {
       "name": "hndl",
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "inventory_document",
+      "version": "1.2.1"
+    },
+    {
+      "name": "jvm_crypto",
       "version": "1.1.0"
     },
     {
@@ -3343,36 +3905,60 @@
       "version": "1.0.0"
     },
     {
-      "name": "solidity",
-      "version": "1.8.1"
-    },
-    {
-      "name": "source_code",
-      "version": "1.11.0"
-    },
-    {
-      "name": "tls_code",
+      "name": "pq_diversity",
       "version": "1.1.0"
     },
     {
-      "name": "tls_live",
+      "name": "reserve_keys",
       "version": "1.0.0"
+    },
+    {
+      "name": "size_limits",
+      "version": "1.1.0"
+    },
+    {
+      "name": "solidity",
+      "version": "1.12.3"
+    },
+    {
+      "name": "source_code",
+      "version": "1.27.0"
+    },
+    {
+      "name": "tls_code",
+      "version": "1.2.0"
+    },
+    {
+      "name": "tls_live",
+      "version": "1.1.0"
+    },
+    {
+      "name": "token_control",
+      "version": "1.1.0"
     },
     {
       "name": "ton_contracts",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "name": "validator_keys",
-      "version": "1.2.0"
+      "version": "1.5.0"
     },
     {
       "name": "wallet_login",
       "version": "1.0.0"
     },
     {
+      "name": "withdrawal_contracts",
+      "version": "1.0.0"
+    },
+    {
+      "name": "zk_params",
+      "version": "1.0.0"
+    },
+    {
       "name": "qsi-engine",
-      "version": "1.20.0"
+      "version": "1.57.0"
     },
     {
       "name": "OSV.dev API",
@@ -3381,11 +3967,39 @@
   ],
   "references": [
     {
+      "key": "NSA-CNSA2-SSH",
+      "title": "A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication."
+    },
+    {
+      "key": "NSA-CNSA2-TLS",
+      "title": "A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+      "status": "Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant."
+    },
+    {
       "key": "CNS2017",
       "title": "A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847)",
       "publisher": "IACR ePrint",
       "url": "https://eprint.iacr.org/2017/847",
       "status": "peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory"
+    },
+    {
+      "key": "BIP-SHRINCS",
+      "url": "https://github.com/bitcoin/bips/pull/2407",
+      "title": "BIP SHRINCS — a hash-based semi-stateful signature scheme (bitcoin/bips pull request 2407)",
+      "status": "submitted on 10 December 2026; an open pull request, not yet a numbered BIP",
+      "publisher": "Bitcoin Improvement Proposals"
+    },
+    {
+      "key": "BIP360",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+      "title": "BIP-360 — Pay-to-Merkle-Root (P2MR)",
+      "status": "Draft",
+      "publisher": "Bitcoin Improvement Proposals"
     },
     {
       "key": "CFS2026",
@@ -3400,6 +4014,13 @@
       "publisher": "APS",
       "url": "https://doi.org/10.1103/PhysRevA.60.2746",
       "status": "peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space"
+    },
+    {
+      "key": "CNSSP15",
+      "title": "CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025)",
+      "publisher": "Committee on National Security Systems",
+      "url": "https://www.cnss.gov/CNSS/issuances/Policies.cfm",
+      "status": "national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI."
     },
     {
       "key": "CVSS31",
@@ -3421,6 +4042,13 @@
       "publisher": "arXiv",
       "url": "https://arxiv.org/abs/2306.08585",
       "status": "preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions"
+    },
+    {
+      "key": "VALSORDA-NSA-2026",
+      "title": "F. Valsorda — What to Make of the NSA Advisory",
+      "publisher": "words.filippo.io",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "status": "expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms"
     },
     {
       "key": "FIPS203",
@@ -3458,6 +4086,13 @@
       "status": "peer-reviewed article"
     },
     {
+      "key": "BITCOIN-PQ-STATEMENT",
+      "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+      "title": "Joint statement on post-quantum signature prioritization (3 December 2026): nine Bitcoin protocol developers intend to draft a post-quantum signature scheme, its integration into Bitcoin Script and at least one new output type by the end of January 2027",
+      "status": "statement of intent; no specification or activation plan yet",
+      "publisher": "Delving Bitcoin"
+    },
+    {
       "key": "GROVER1996",
       "title": "L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996)",
       "publisher": "ACM",
@@ -3479,6 +4114,13 @@
       "status": "preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer"
     },
     {
+      "key": "NSA-CNSA2-PKIX",
+      "title": "M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted."
+    },
+    {
       "key": "MOSCA2018",
       "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
       "publisher": "IEEE",
@@ -3493,6 +4135,13 @@
       "status": "peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates"
     },
     {
+      "key": "NIAP-PL33",
+      "title": "NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations",
+      "publisher": "National Information Assurance Partnership (NIAP)",
+      "url": "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf",
+      "status": "as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01)"
+    },
+    {
       "key": "NISTIR8547",
       "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
       "publisher": "NIST",
@@ -3505,6 +4154,34 @@
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)",
       "status": "security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96"
+    },
+    {
+      "key": "CNSA2",
+      "title": "NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+      "status": "cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.'"
+    },
+    {
+      "key": "NSA-CSA-PQC-2026",
+      "title": "NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "status": "cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused)."
+    },
+    {
+      "key": "NSA-PR-PQC-2026",
+      "title": "NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "NSA",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "status": "press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement"
+    },
+    {
+      "key": "CNSA2-FAQ",
+      "title": "NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+      "status": "October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'."
     },
     {
       "key": "RUSTSEC-2026-0110",
@@ -3839,6 +4516,19 @@
     {
       "algorithm": "ECDSA",
       "family": "signature",
+      "parameter": "secp256k1",
+      "usage": "Bitcoin transaction signatures (per-chain code)",
+      "library": "",
+      "location": "bitcoin/Cargo.toml:2",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 1,
+      "origin": "own"
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "signature",
       "parameter": "",
       "usage": "source code (2 reference(s))",
       "library": "",
@@ -4029,6 +4719,19 @@
       "classical_status": "ok",
       "confidence": "medium",
       "occurrences": 3,
+      "origin": "own"
+    },
+    {
+      "algorithm": "Schnorr (BIP-340)",
+      "family": "signature",
+      "parameter": "secp256k1, Taproot",
+      "usage": "Bitcoin transaction signatures (per-chain code)",
+      "library": "",
+      "location": "bitcoin/Cargo.toml:2",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 1,
       "origin": "own"
     },
     {
@@ -4302,6 +5005,20 @@
     },
     {
       "algorithm": "ECDSA",
+      "parameter": "secp256k1",
+      "library": "",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "count": 12,
+      "rows": 12,
+      "examples": [
+        "bitcoin/Cargo.toml:2",
+        "bitcoin/src/crypto/key.rs:12",
+        "bitcoin/src/crypto/sighash.rs:56"
+      ]
+    },
+    {
+      "algorithm": "ECDSA",
       "parameter": "",
       "library": "",
       "quantum_status": "vulnerable_shor",
@@ -4312,20 +5029,6 @@
         "bitcoin/src/blockdata/witness.rs:29",
         "bitcoin/src/crypto/sighash.rs:91",
         "crypto/src/key.rs:820"
-      ]
-    },
-    {
-      "algorithm": "ECDSA",
-      "parameter": "secp256k1",
-      "library": "",
-      "quantum_status": "vulnerable_shor",
-      "classical_status": "ok",
-      "count": 11,
-      "rows": 11,
-      "examples": [
-        "bitcoin/src/crypto/key.rs:12",
-        "bitcoin/src/crypto/sighash.rs:56",
-        "bitcoin/src/lib.rs:75"
       ]
     },
     {
@@ -4340,6 +5043,18 @@
         "addresses/src/lib.rs:123",
         "bitcoin/src/blockdata/script/builder.rs:4",
         "bitcoin/src/crypto/key.rs:25"
+      ]
+    },
+    {
+      "algorithm": "Schnorr (BIP-340)",
+      "parameter": "secp256k1, Taproot",
+      "library": "",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "bitcoin/Cargo.toml:2"
       ]
     }
   ]

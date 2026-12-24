@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "CODE-QV-ASYMMETRIC",
@@ -103,12 +103,37 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "The X.509 certificate with subject Corda Node Root CA expired on 2026-07-17 (130 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
+                "text": "The X.509 certificate with subject Corda Node Root CA expired on 2026-07-17 (160 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
               },
               "help": {
-                "text": "The X.509 certificate with subject Corda Node Root CA expired on 2026-07-17 (130 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
+                "text": "The X.509 certificate with subject Corda Node Root CA expired on 2026-07-17 (160 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
               },
               "helpUri": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+            },
+            {
+              "id": "CODE-HARDCODED-KEYSTORE-PASSWORD",
+              "name": "CodeHardcodedKeystorePassword",
+              "shortDescription": {
+                "text": "Key store password written in the code in node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/KeyStoreUtilities.kt"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "potential_crypto_risk"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "At line 80 (1 call site(s)) KeyStore.load receives a password written in the code. The value itself is masked in this report. Read the password at run time from the environment, a secrets manager or the platform's key store (Android Keystore, a PKCS#11 token), and change the password of every store it protected. Data flow without branches: the last assignment written before a use is taken as the value, and a parameter takes the values that some caller in the tree passes. Values built at run time from settings, files or the network are not followed. Confirm on the evidence that the value reaches this call in production code."
+              },
+              "help": {
+                "text": "At line 80 (1 call site(s)) KeyStore.load receives a password written in the code. The value itself is masked in this report. Read the password at run time from the environment, a secrets manager or the platform's key store (Android Keystore, a PKCS#11 token), and change the password of every store it protected. Data flow without branches: the last assignment written before a use is taken as the value, and a parameter takes the values that some caller in the tree passes. Values built at run time from settings, files or the network are not followed. Confirm on the evidence that the value reaches this call in production code."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/259.html"
             }
           ]
         }
@@ -125,7 +150,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-50415",
+            "qsiId": "QSI-2026-71464",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -143,7 +168,7 @@
             "qsiFindingKey/v1": "fdf2163c8cefe5816cf75f22cef90e1c"
           },
           "properties": {
-            "qsiId": "QSI-2026-50418",
+            "qsiId": "QSI-2026-71467",
             "severity": "medium",
             "confidence": "low",
             "classification": "potential_crypto_risk",
@@ -161,7 +186,7 @@
             "qsiFindingKey/v1": "03839e83face834cc2d9cd1a759474aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-50412",
+            "qsiId": "QSI-2026-71461",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -179,7 +204,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-50413",
+            "qsiId": "QSI-2026-71462",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -197,7 +222,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-50414",
+            "qsiId": "QSI-2026-71463",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -215,7 +240,7 @@
             "qsiFindingKey/v1": "a0ab6acfa522e5871a59de356f7555aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-50416",
+            "qsiId": "QSI-2026-71465",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -233,7 +258,7 @@
             "qsiFindingKey/v1": "0aba2e2bcd7b95bfa30682b0b2fddff5"
           },
           "properties": {
-            "qsiId": "QSI-2026-50417",
+            "qsiId": "QSI-2026-71466",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -251,7 +276,7 @@
             "qsiFindingKey/v1": "156ecb21588418d24e6f0660642a9f3b"
           },
           "properties": {
-            "qsiId": "QSI-2026-50411",
+            "qsiId": "QSI-2026-71460",
             "severity": "low",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -269,22 +294,82 @@
             "qsiFindingKey/v1": "69cbd90d48fdbb9d869d36da450478c5"
           },
           "properties": {
-            "qsiId": "QSI-2026-50410",
+            "qsiId": "QSI-2026-71459",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_misconfiguration",
             "security-severity": "1.0"
           }
+        },
+        {
+          "ruleId": "CODE-HARDCODED-KEYSTORE-PASSWORD",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "Key store password written in the code in node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/KeyStoreUtilities.kt"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "fb1508be3e66c5f71ecbfb46f6873517"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71468",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "potential_crypto_risk",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/KeyStoreUtilities.kt"
+                },
+                "region": {
+                  "startLine": 80
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CODE-HARDCODED-KEYSTORE-PASSWORD",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "Key store password written in the code in node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509KeyStore.kt"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "6434059a3b56fe2c5cf7ec9ba3204b47"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71469",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "potential_crypto_risk",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509KeyStore.kt"
+                },
+                "region": {
+                  "startLine": 72
+                }
+              }
+            }
+          ]
         }
       ],
       "automationDetails": {
-        "id": "qsi/corda @ 80033580ecfd/26b85af7-1179-4a20-b574-921ddeccb09e"
+        "id": "qsi/corda @ 80033580ecfd/691c7139-010f-4658-88e3-e823111be0e6"
       },
       "properties": {
-        "qsiContentSha256": "a3970b566692c303952af8c0e1119edb968a2f09d380d4b54145e37dd7a78488",
+        "qsiContentSha256": "6ccc2ab378762c1f61d17e9e51e6f12972a7597cd66a596168e49e3c52346e8e",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T12:37:45.908540+00:00",
+        "qsiGeneratedAt": "2026-12-24T20:01:29.038784+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "CODE-QV-ASYMMETRIC",
@@ -53,18 +53,43 @@
                 "security-severity": "3.0"
               },
               "fullDescription": {
-                "text": "A RSA 4096-bit public key was found (line 28). Inventory and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it.. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability."
+                "text": "A RSA 4096-bit public key was found (line 28). Inventory and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability."
               },
               "help": {
-                "text": "A RSA 4096-bit public key was found (line 28). Inventory and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it.. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability."
+                "text": "A RSA 4096-bit public key was found (line 28). Inventory and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 1 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is packages/mpt-crypto/src/constants.ts:8. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is packages/mpt-crypto/src/constants.ts:8. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
             },
             {
               "id": "DEP-ADVISORY-DEV",
               "name": "DepAdvisoryDev",
               "shortDescription": {
-                "text": "23 advisories in 6 development or build-only npm package(s)"
+                "text": "65 advisories in 18 development or build-only npm package(s)"
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -78,10 +103,10 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "OSV.dev lists 23 advisories (6 rated high or critical) for 6 npm package(s) that only development or build tooling pulls in (package-lock.json): e.g. glob@10.5.0 [dev]: GHSA-3g3m-2fjr-6pw4; glob@13.0.7 [dev]: GHSA-3g3m-2fjr-6pw4; minimatch@10.2.5 [dev]: GHSA-g3hv-75wg-m249; minimatch@10.2.6 [dev]: GHSA-g3hv-75wg-m249; minimatch@9.0.9 [dev]: GHSA-g3hv-75wg-m249. The manifests mark them as such (devDependencies, \"dev\": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or that produce release artefacts. Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be lar…"
+                "text": "OSV.dev lists 65 advisories (38 rated high or critical) for 18 npm package(s) that only development or build tooling pulls in (package-lock.json): e.g. cross-spawn@6.0.6 [dev]: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f; cross-spawn@7.0.6 [dev]: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f; engine.io@6.6.10 [dev]: GHSA-c8pq-854x-25q2, GHSA-v775-f652-7rv6; glob@10.5.0 [dev]: GHSA-3g3m-2fjr-6pw4; glob@13.0.7 [dev]: GHSA-qxr8-q827-836c. The evidence lists 62 of them: a report lists at most 20 advisories per package, and OSV.dev has 23 for tar@7.5.22. The manifests mark them as such (devDependencies, \"dev\": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or…"
               },
               "help": {
-                "text": "OSV.dev lists 23 advisories (6 rated high or critical) for 6 npm package(s) that only development or build tooling pulls in (package-lock.json): e.g. glob@10.5.0 [dev]: GHSA-3g3m-2fjr-6pw4; glob@13.0.7 [dev]: GHSA-3g3m-2fjr-6pw4; minimatch@10.2.5 [dev]: GHSA-g3hv-75wg-m249; minimatch@10.2.6 [dev]: GHSA-g3hv-75wg-m249; minimatch@9.0.9 [dev]: GHSA-g3hv-75wg-m249. The manifests mark them as such (devDependencies, \"dev\": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or that produce release artefacts. Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality, never smaller."
+                "text": "OSV.dev lists 65 advisories (38 rated high or critical) for 18 npm package(s) that only development or build tooling pulls in (package-lock.json): e.g. cross-spawn@6.0.6 [dev]: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f; cross-spawn@7.0.6 [dev]: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f; engine.io@6.6.10 [dev]: GHSA-c8pq-854x-25q2, GHSA-v775-f652-7rv6; glob@10.5.0 [dev]: GHSA-3g3m-2fjr-6pw4; glob@13.0.7 [dev]: GHSA-qxr8-q827-836c. The evidence lists 62 of them: a report lists at most 20 advisories per package, and OSV.dev has 23 for tar@7.5.22. The manifests mark them as such (devDependencies, \"dev\": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or that produce release artefacts. Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality, never smaller."
               },
               "helpUri": "https://osv.dev/"
             },
@@ -125,7 +150,7 @@
             "qsiFindingKey/v1": "4401bcd6c35be444dde0ac6ac85e5fc3"
           },
           "properties": {
-            "qsiId": "QSI-2026-50291",
+            "qsiId": "QSI-2026-71641",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -137,13 +162,13 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable ECDSA: transaction and message signing (8 file(s))"
+            "text": "Quantum-vulnerable ECDSA: transaction and message signing (12 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-50293",
+            "qsiId": "QSI-2026-71643",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -155,13 +180,13 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable Ed25519: transaction and message signing (1 file(s))"
+            "text": "Quantum-vulnerable Ed25519: transaction and message signing (7 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
           },
           "properties": {
-            "qsiId": "QSI-2026-50295",
+            "qsiId": "QSI-2026-71645",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -173,13 +198,31 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable ECDSA: role not determined (4 file(s))"
+            "text": "Quantum-vulnerable ECDSA: role not determined (8 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-50289",
+            "qsiId": "QSI-2026-71639",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable Ed25519: role not determined (4 file(s))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71646",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -197,7 +240,7 @@
             "qsiFindingKey/v1": "53a0de5a3a0aa42a7457a86427178be9"
           },
           "properties": {
-            "qsiId": "QSI-2026-50294",
+            "qsiId": "QSI-2026-71644",
             "severity": "low",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -209,13 +252,13 @@
           "ruleIndex": 0,
           "level": "note",
           "message": {
-            "text": "Quantum-vulnerable EC-ElGamal: key wrapping and data encryption at rest (1 file(s))"
+            "text": "Quantum-vulnerable EC-ElGamal: key wrapping and data encryption (1 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "efdc4d587b2d71d3dce86b3cee0780ad"
           },
           "properties": {
-            "qsiId": "QSI-2026-50292",
+            "qsiId": "QSI-2026-71642",
             "severity": "low",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -233,7 +276,7 @@
             "qsiFindingKey/v1": "fa34198662ed4654d505a0eac8a789b5"
           },
           "properties": {
-            "qsiId": "QSI-2026-50290",
+            "qsiId": "QSI-2026-71640",
             "severity": "low",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -241,17 +284,35 @@
           }
         },
         {
-          "ruleId": "DEP-ADVISORY-DEV",
+          "ruleId": "PQ-SIZE-LIMITS",
           "ruleIndex": 2,
           "level": "note",
           "message": {
-            "text": "23 advisories in 6 development or build-only npm package(s) (dependencies: npm:non-runtime)"
+            "text": "Signature and key sizes fixed without naming the algorithm: 1 place(s)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71647",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-ADVISORY-DEV",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "65 advisories in 18 development or build-only npm package(s) (dependencies: npm:non-runtime)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "aad33e0cc70425cfe168680acf66e760"
           },
           "properties": {
-            "qsiId": "QSI-2026-50297",
+            "qsiId": "QSI-2026-71649",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -269,7 +330,7 @@
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "No post-quantum capable cryptographic library detected"
@@ -278,7 +339,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-50296",
+            "qsiId": "QSI-2026-71648",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -287,13 +348,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/xrpl-js @ 126168271b8c/22ad9cdd-66c7-4162-a9e8-c1b53206b328"
+        "id": "qsi/xrpl-js @ 126168271b8c/b7bab526-bd1c-4b25-bf13-85d6dbcf9365"
       },
       "properties": {
-        "qsiContentSha256": "2dee7faa79d4a251b5d562c2e1b4e650bb907ea86372d81825e28752ee2db94d",
+        "qsiContentSha256": "50258079fe66fb1385190b02b908bb1caff543559bd98db34472012a659d7058",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "web3",
-        "qsiGeneratedAt": "2026-11-24T12:24:25.343773+00:00",
+        "qsiGeneratedAt": "2026-12-24T20:04:48.558695+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

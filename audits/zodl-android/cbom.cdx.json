@@ -1,16 +1,16 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:be49d258-0bc1-4926-b91e-58dfccdfe3e0",
+  "serialNumber": "urn:uuid:a64e9284-d8d0-4a09-b336-dadeb8f7636b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T11:45:03Z",
+    "timestamp": "2026-12-24T19:53:04Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.57.0"
         }
       ]
     },
@@ -22,7 +22,7 @@
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1fe81c07-5b92-469a-9689-55715bf9c8ef",
+      "bom-ref": "ac08dff0-a820-47e6-96fb-be949bd9ce0e",
       "name": "ChaCha20-Poly1305",
       "properties": [
         {
@@ -56,6 +56,14 @@
         {
           "name": "qsi:registry_id",
           "value": "chacha20-poly1305"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -74,7 +82,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e6758947-c00f-477b-9266-d1a1565f434f",
+      "bom-ref": "284666dc-ea58-4b9e-ab76-a5c90e1692e8",
       "name": "ChaCha20-Poly1305",
       "properties": [
         {
@@ -108,6 +116,14 @@
         {
           "name": "qsi:registry_id",
           "value": "chacha20-poly1305"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -126,7 +142,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8b8b695d-9835-4dd0-8788-d52c25722a24",
+      "bom-ref": "3d780c49-53f6-4704-9ccb-daf2c33ddba8",
       "name": "Crypto library",
       "properties": [
         {
@@ -147,7 +163,7 @@
         },
         {
           "name": "qsi:usage",
-          "value": "Maven dependency; PQC: Recent releases include PQC algorithms; verify the version in use. bcprov-jdk15on is the legacy artifact."
+          "value": "Maven dependency; PQC algorithms: in this version (since 1.79)"
         },
         {
           "name": "qsi:confidence",
@@ -171,7 +187,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e504dd1e-8c40-4c48-b127-c073d4efcf13",
+      "bom-ref": "e6444480-dc81-4d5d-8a9f-8684b4c6dde5",
       "name": "Crypto library",
       "properties": [
         {
@@ -192,7 +208,7 @@
         },
         {
           "name": "qsi:usage",
-          "value": "Maven dependency; PQC: Recent releases include PQC algorithms; verify the version in use. bcprov-jdk15on is the legacy artifact."
+          "value": "Maven dependency; PQC algorithms: in this version (since 1.79)"
         },
         {
           "name": "qsi:confidence",
@@ -216,7 +232,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7309856b-5657-4dbc-8db9-768c76ef7c33",
+      "bom-ref": "1a67c40d-e320-4279-9eb4-c46c96882b4a",
       "name": "RedDSA",
       "properties": [
         {
@@ -250,6 +266,10 @@
         {
           "name": "qsi:registry_id",
           "value": "reddsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -266,7 +286,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "87cfdc3b-a119-4662-bca1-7480fa0fda25",
+      "bom-ref": "568db6e3-cac0-4d2e-af95-32c2986d0858",
       "name": "RedDSA",
       "properties": [
         {
@@ -300,6 +320,10 @@
         {
           "name": "qsi:registry_id",
           "value": "reddsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -316,7 +340,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7aae834e-8c1f-4953-b5b6-16a603666469",
+      "bom-ref": "f01eab55-9cd6-46f8-9d4f-b224cd118959",
       "name": "RedDSA",
       "properties": [
         {
@@ -350,6 +374,10 @@
         {
           "name": "qsi:registry_id",
           "value": "reddsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -366,7 +394,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ca17153a-3fc3-4494-91ad-acfd95242a6d",
+      "bom-ref": "b51ec2df-339c-4d93-ab31-55a9333b3e9f",
       "name": "SHA-2",
       "properties": [
         {
@@ -400,6 +428,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {

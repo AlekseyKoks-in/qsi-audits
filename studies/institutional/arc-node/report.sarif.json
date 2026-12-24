@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.44.4",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "DEP-KNOWN-ADVISORY",
@@ -39,7 +39,7 @@
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
               "shortDescription": {
-                "text": "Quantum-vulnerable ECDSA: transaction and message signing (35 file(s))"
+                "text": "Quantum-vulnerable ECDSA: transaction and message signing (38 file(s))"
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -53,10 +53,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "41 reference(s) to ECDSA across 35 file(s), e.g. crates/quake/src/rpc/valset_manager.rs:25. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "56 reference(s) to ECDSA across 38 file(s), e.g. crates/quake/src/rpc/valset_manager.rs:19. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "help": {
-                "text": "41 reference(s) to ECDSA across 35 file(s), e.g. crates/quake/src/rpc/valset_manager.rs:25. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "56 reference(s) to ECDSA across 38 file(s), e.g. crates/quake/src/rpc/valset_manager.rs:19. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -186,6 +186,31 @@
               "helpUri": "https://owasp.org/www-project-application-security-verification-standard/"
             },
             {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 4 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "4 place(s) in 3 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is crates/remote-signer/src/provider.rs:48. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "4 place(s) in 3 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is crates/remote-signer/src/provider.rs:48. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
+            },
+            {
               "id": "DEP-ADVISORY-INFORMATIONAL",
               "name": "DepAdvisoryInformational",
               "shortDescription": {
@@ -250,7 +275,7 @@
             "qsiFindingKey/v1": "33c9904ae32ebc10b0b90da3c061fd42"
           },
           "properties": {
-            "qsiId": "QSI-2026-62557",
+            "qsiId": "QSI-2026-70737",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -277,7 +302,7 @@
             "qsiFindingKey/v1": "07dca20236d01874844ce3e7e9a05564"
           },
           "properties": {
-            "qsiId": "QSI-2026-62559",
+            "qsiId": "QSI-2026-70739",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -304,7 +329,7 @@
             "qsiFindingKey/v1": "9ffe114562276776ff080d53d17fa024"
           },
           "properties": {
-            "qsiId": "QSI-2026-62510",
+            "qsiId": "QSI-2026-70690",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -331,7 +356,7 @@
             "qsiFindingKey/v1": "74c79bb63191c3124fb5e82050a763af"
           },
           "properties": {
-            "qsiId": "QSI-2026-62517",
+            "qsiId": "QSI-2026-70697",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -358,7 +383,7 @@
             "qsiFindingKey/v1": "41ff3c56a29f16b4cb348d0782e97e2d"
           },
           "properties": {
-            "qsiId": "QSI-2026-62526",
+            "qsiId": "QSI-2026-70706",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -385,7 +410,7 @@
             "qsiFindingKey/v1": "1e3d86ba73d10da99d6fcce7d4ecced8"
           },
           "properties": {
-            "qsiId": "QSI-2026-62533",
+            "qsiId": "QSI-2026-70713",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -412,7 +437,7 @@
             "qsiFindingKey/v1": "2ed65c778f0c0a1523657d6d874be13d"
           },
           "properties": {
-            "qsiId": "QSI-2026-62550",
+            "qsiId": "QSI-2026-70730",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -439,7 +464,7 @@
             "qsiFindingKey/v1": "43f00660c70e2f072efb71f9b0041e21"
           },
           "properties": {
-            "qsiId": "QSI-2026-62551",
+            "qsiId": "QSI-2026-70731",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -466,7 +491,7 @@
             "qsiFindingKey/v1": "fd894a112cb1b11c5815cbfa0622cc80"
           },
           "properties": {
-            "qsiId": "QSI-2026-62579",
+            "qsiId": "QSI-2026-70759",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -493,7 +518,7 @@
             "qsiFindingKey/v1": "875bcb61e62f8316d5fc64a016dd4675"
           },
           "properties": {
-            "qsiId": "QSI-2026-62580",
+            "qsiId": "QSI-2026-70760",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -520,7 +545,7 @@
             "qsiFindingKey/v1": "fd894a112cb1b11c5815cbfa0622cc80"
           },
           "properties": {
-            "qsiId": "QSI-2026-62581",
+            "qsiId": "QSI-2026-70761",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -547,7 +572,7 @@
             "qsiFindingKey/v1": "03a6f0a6cee994007876d30d23ac7ee2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62536",
+            "qsiId": "QSI-2026-70716",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -574,7 +599,7 @@
             "qsiFindingKey/v1": "0933c38dbc506192441b5e32db4caefe"
           },
           "properties": {
-            "qsiId": "QSI-2026-62537",
+            "qsiId": "QSI-2026-70717",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -601,7 +626,7 @@
             "qsiFindingKey/v1": "420f79409eb5af40269803a25708bd3a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62538",
+            "qsiId": "QSI-2026-70718",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -628,7 +653,7 @@
             "qsiFindingKey/v1": "137148b4c898a24cd968b7d3f677caed"
           },
           "properties": {
-            "qsiId": "QSI-2026-62540",
+            "qsiId": "QSI-2026-70720",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -655,7 +680,7 @@
             "qsiFindingKey/v1": "755363ff9b962e864cbfb3fd9b3ce15e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62542",
+            "qsiId": "QSI-2026-70722",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -682,7 +707,7 @@
             "qsiFindingKey/v1": "7e224d1c63a6a5ebbf76b94e741e0e22"
           },
           "properties": {
-            "qsiId": "QSI-2026-62530",
+            "qsiId": "QSI-2026-70710",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -709,7 +734,7 @@
             "qsiFindingKey/v1": "b1788cacfbfbb73f3c724e1bbb7975d7"
           },
           "properties": {
-            "qsiId": "QSI-2026-62558",
+            "qsiId": "QSI-2026-70738",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -736,7 +761,7 @@
             "qsiFindingKey/v1": "2189d656f2f4af17c46b2162df9e087f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62560",
+            "qsiId": "QSI-2026-70740",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -763,7 +788,7 @@
             "qsiFindingKey/v1": "4448fa0d72c9a8efd7bb44d077c36b91"
           },
           "properties": {
-            "qsiId": "QSI-2026-62561",
+            "qsiId": "QSI-2026-70741",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -790,7 +815,7 @@
             "qsiFindingKey/v1": "e1f38e8ffdcdb1df8ded424fe0032ad2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62572",
+            "qsiId": "QSI-2026-70752",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -817,7 +842,7 @@
             "qsiFindingKey/v1": "e670838caa3c6871cbba6c50a36ebda3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62574",
+            "qsiId": "QSI-2026-70754",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -838,13 +863,13 @@
           "ruleIndex": 1,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable ECDSA: transaction and message signing (35 file(s))"
+            "text": "Quantum-vulnerable ECDSA: transaction and message signing (38 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62441",
+            "qsiId": "QSI-2026-70619",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -862,7 +887,7 @@
             "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
           },
           "properties": {
-            "qsiId": "QSI-2026-62442",
+            "qsiId": "QSI-2026-70620",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -880,7 +905,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62430",
+            "qsiId": "QSI-2026-70608",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -898,7 +923,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-62440",
+            "qsiId": "QSI-2026-70618",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -916,7 +941,7 @@
             "qsiFindingKey/v1": "7f595a69e66862ad9f2f4afeee11a5e8"
           },
           "properties": {
-            "qsiId": "QSI-2026-62499",
+            "qsiId": "QSI-2026-70678",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -943,7 +968,7 @@
             "qsiFindingKey/v1": "7d38026e1304bdceecb5f2c55aff6973"
           },
           "properties": {
-            "qsiId": "QSI-2026-62501",
+            "qsiId": "QSI-2026-70680",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -970,7 +995,7 @@
             "qsiFindingKey/v1": "7add4ce5bace9984e4fa9126622305de"
           },
           "properties": {
-            "qsiId": "QSI-2026-62511",
+            "qsiId": "QSI-2026-70691",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -997,7 +1022,7 @@
             "qsiFindingKey/v1": "380d2061837cbf664e1d7873670cef1b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62519",
+            "qsiId": "QSI-2026-70699",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1024,7 +1049,7 @@
             "qsiFindingKey/v1": "72762616b0a2f00326e98c3e8c66d7da"
           },
           "properties": {
-            "qsiId": "QSI-2026-62521",
+            "qsiId": "QSI-2026-70701",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1051,7 +1076,7 @@
             "qsiFindingKey/v1": "236aacbe0ce8036f351f8f6fb3cb5a90"
           },
           "properties": {
-            "qsiId": "QSI-2026-62527",
+            "qsiId": "QSI-2026-70707",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1078,7 +1103,7 @@
             "qsiFindingKey/v1": "ffbbd8dc8e63311151df5aa3dad0af14"
           },
           "properties": {
-            "qsiId": "QSI-2026-62544",
+            "qsiId": "QSI-2026-70724",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1105,7 +1130,7 @@
             "qsiFindingKey/v1": "ce4c6575359cf9d153f43bb6f325a231"
           },
           "properties": {
-            "qsiId": "QSI-2026-62563",
+            "qsiId": "QSI-2026-70743",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1132,7 +1157,7 @@
             "qsiFindingKey/v1": "c2c7f55f264ba1c2b08a407506bcb98f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62564",
+            "qsiId": "QSI-2026-70744",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1159,7 +1184,7 @@
             "qsiFindingKey/v1": "ef5e0136a36d939fa0c71b3edf2f0360"
           },
           "properties": {
-            "qsiId": "QSI-2026-62573",
+            "qsiId": "QSI-2026-70753",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1186,7 +1211,7 @@
             "qsiFindingKey/v1": "ebe3fea6258d403ad92ebc5496b5fe3b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62539",
+            "qsiId": "QSI-2026-70719",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1213,7 +1238,7 @@
             "qsiFindingKey/v1": "3096cda12577b6c6e8c68fb518737710"
           },
           "properties": {
-            "qsiId": "QSI-2026-62543",
+            "qsiId": "QSI-2026-70723",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1240,7 +1265,7 @@
             "qsiFindingKey/v1": "de9d6880ad9a2af6ca3b69562ca270b4"
           },
           "properties": {
-            "qsiId": "QSI-2026-62556",
+            "qsiId": "QSI-2026-70736",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1267,7 +1292,7 @@
             "qsiFindingKey/v1": "0bfdcb20d878189ffbdfbcd8249420c3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62431",
+            "qsiId": "QSI-2026-70609",
             "severity": "low",
             "confidence": "high",
             "classification": "improvement",
@@ -1285,7 +1310,7 @@
             "qsiFindingKey/v1": "43eeea5cb851368e9dc81a2f2fc1edbd"
           },
           "properties": {
-            "qsiId": "QSI-2026-62541",
+            "qsiId": "QSI-2026-70721",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1312,7 +1337,7 @@
             "qsiFindingKey/v1": "0c214321e3e7ce2b7c0a2531f71801b7"
           },
           "properties": {
-            "qsiId": "QSI-2026-62566",
+            "qsiId": "QSI-2026-70746",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1339,7 +1364,7 @@
             "qsiFindingKey/v1": "d4c7cf2a81d03919d11f20e7dc08e38b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62565",
+            "qsiId": "QSI-2026-70745",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1366,7 +1391,7 @@
             "qsiFindingKey/v1": "1f27145871005f6327f1f0fb577d459e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62495",
+            "qsiId": "QSI-2026-70674",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1393,7 +1418,7 @@
             "qsiFindingKey/v1": "3185a02e448e74da6653bf7316dd240a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62497",
+            "qsiId": "QSI-2026-70676",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1420,7 +1445,7 @@
             "qsiFindingKey/v1": "5d5896bc38551d03bd526f5dd1436d20"
           },
           "properties": {
-            "qsiId": "QSI-2026-62503",
+            "qsiId": "QSI-2026-70682",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1447,7 +1472,7 @@
             "qsiFindingKey/v1": "749cd33e8ce297b13a1f623c6cbe216a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62504",
+            "qsiId": "QSI-2026-70683",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1474,7 +1499,7 @@
             "qsiFindingKey/v1": "f282490ece94d59a79ff5c3c532eea4f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62505",
+            "qsiId": "QSI-2026-70684",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1501,7 +1526,7 @@
             "qsiFindingKey/v1": "f179e31043c775ec7d3bc61eae1ee9e2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62507",
+            "qsiId": "QSI-2026-70686",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1528,7 +1553,7 @@
             "qsiFindingKey/v1": "4372919ad75ea6b36e82875954842120"
           },
           "properties": {
-            "qsiId": "QSI-2026-62508",
+            "qsiId": "QSI-2026-70687",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1555,7 +1580,34 @@
             "qsiFindingKey/v1": "94a1884d76a8e4e1f3cdeb6bd0c0e5c5"
           },
           "properties": {
-            "qsiId": "QSI-2026-62509",
+            "qsiId": "QSI-2026-70688",
+            "severity": "low",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "3.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "git2 0.20.4 is affected by RUSTSEC-2026-0706 (no severity rating) (dependency: crates.io/git2@0.20.4)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "c053236ee22c515dfdc5fb4b1e1760da"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-70689",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1582,7 +1634,7 @@
             "qsiFindingKey/v1": "867f1e0bc74a031851fb40c87a1f1e32"
           },
           "properties": {
-            "qsiId": "QSI-2026-62512",
+            "qsiId": "QSI-2026-70692",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1609,7 +1661,7 @@
             "qsiFindingKey/v1": "2342536494f48a115391bf01cc3aae68"
           },
           "properties": {
-            "qsiId": "QSI-2026-62513",
+            "qsiId": "QSI-2026-70693",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1636,7 +1688,7 @@
             "qsiFindingKey/v1": "175014a7cd1694778344b7d781850d0c"
           },
           "properties": {
-            "qsiId": "QSI-2026-62514",
+            "qsiId": "QSI-2026-70694",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1663,7 +1715,7 @@
             "qsiFindingKey/v1": "c2dee598af8f444f4cc562cbb2470f48"
           },
           "properties": {
-            "qsiId": "QSI-2026-62515",
+            "qsiId": "QSI-2026-70695",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1690,7 +1742,7 @@
             "qsiFindingKey/v1": "6ced42a1292a3fb67e1b6d8d599d228d"
           },
           "properties": {
-            "qsiId": "QSI-2026-62516",
+            "qsiId": "QSI-2026-70696",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1717,7 +1769,7 @@
             "qsiFindingKey/v1": "11a8b9caed2cde551de73d320386763a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62518",
+            "qsiId": "QSI-2026-70698",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1744,7 +1796,7 @@
             "qsiFindingKey/v1": "894603421be51fe99df83338e4c066ec"
           },
           "properties": {
-            "qsiId": "QSI-2026-62520",
+            "qsiId": "QSI-2026-70700",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1771,7 +1823,7 @@
             "qsiFindingKey/v1": "8506b335dc8356b635fe1cf04e976c78"
           },
           "properties": {
-            "qsiId": "QSI-2026-62522",
+            "qsiId": "QSI-2026-70702",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1798,7 +1850,7 @@
             "qsiFindingKey/v1": "23df7a5e951e3c14219881b571e5bfdf"
           },
           "properties": {
-            "qsiId": "QSI-2026-62523",
+            "qsiId": "QSI-2026-70703",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1825,7 +1877,7 @@
             "qsiFindingKey/v1": "7dec733b8fdd2d924b52bec3097f33dc"
           },
           "properties": {
-            "qsiId": "QSI-2026-62524",
+            "qsiId": "QSI-2026-70704",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1852,7 +1904,7 @@
             "qsiFindingKey/v1": "b94eb8d9ca6cace657e856dea5371541"
           },
           "properties": {
-            "qsiId": "QSI-2026-62525",
+            "qsiId": "QSI-2026-70705",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1879,7 +1931,7 @@
             "qsiFindingKey/v1": "41ae157d62a7dc5bd2c77178800c1137"
           },
           "properties": {
-            "qsiId": "QSI-2026-62529",
+            "qsiId": "QSI-2026-70709",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1906,7 +1958,7 @@
             "qsiFindingKey/v1": "80b770119bce9f5de42088a6c6d57227"
           },
           "properties": {
-            "qsiId": "QSI-2026-62531",
+            "qsiId": "QSI-2026-70711",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1933,7 +1985,7 @@
             "qsiFindingKey/v1": "338cd51e54b254b9e3e737da64a2e756"
           },
           "properties": {
-            "qsiId": "QSI-2026-62532",
+            "qsiId": "QSI-2026-70712",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1960,7 +2012,7 @@
             "qsiFindingKey/v1": "131155ea58c3e2fbe4aa192d418e1a3b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62534",
+            "qsiId": "QSI-2026-70714",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1987,7 +2039,7 @@
             "qsiFindingKey/v1": "a99cb340246a5baec640a7f8aa0fb8b1"
           },
           "properties": {
-            "qsiId": "QSI-2026-62535",
+            "qsiId": "QSI-2026-70715",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2014,7 +2066,7 @@
             "qsiFindingKey/v1": "d3ca7fccd21f67bd5f8f9561c7543a2c"
           },
           "properties": {
-            "qsiId": "QSI-2026-62548",
+            "qsiId": "QSI-2026-70728",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2041,7 +2093,7 @@
             "qsiFindingKey/v1": "654eafedce8c5c17c2ce41da18ded4ea"
           },
           "properties": {
-            "qsiId": "QSI-2026-62549",
+            "qsiId": "QSI-2026-70729",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2068,7 +2120,7 @@
             "qsiFindingKey/v1": "39f30a2a3ec7f5404ef71baf0e11c67a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62552",
+            "qsiId": "QSI-2026-70732",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2095,7 +2147,7 @@
             "qsiFindingKey/v1": "4a88c738ea3cc0326cde845240bc56a3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62553",
+            "qsiId": "QSI-2026-70733",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2122,7 +2174,7 @@
             "qsiFindingKey/v1": "bd4071eb4e54632e5580a12640c6470f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62554",
+            "qsiId": "QSI-2026-70734",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2149,7 +2201,7 @@
             "qsiFindingKey/v1": "db6b275072f2fd1b7bec0bbdaad82232"
           },
           "properties": {
-            "qsiId": "QSI-2026-62555",
+            "qsiId": "QSI-2026-70735",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2176,7 +2228,7 @@
             "qsiFindingKey/v1": "a3bce719731ef49c5ca9f79fe8cada42"
           },
           "properties": {
-            "qsiId": "QSI-2026-62562",
+            "qsiId": "QSI-2026-70742",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2203,7 +2255,7 @@
             "qsiFindingKey/v1": "ba8434a29ae02f313b720c0655582a47"
           },
           "properties": {
-            "qsiId": "QSI-2026-62568",
+            "qsiId": "QSI-2026-70748",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2230,7 +2282,7 @@
             "qsiFindingKey/v1": "aaf75cff9937337f2f2b1ec64c3478ec"
           },
           "properties": {
-            "qsiId": "QSI-2026-62569",
+            "qsiId": "QSI-2026-70749",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2257,7 +2309,7 @@
             "qsiFindingKey/v1": "aa64e16edf3b1c649ccc5b08023b50ff"
           },
           "properties": {
-            "qsiId": "QSI-2026-62570",
+            "qsiId": "QSI-2026-70750",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2284,7 +2336,7 @@
             "qsiFindingKey/v1": "da97bed576c06da3f947952354765883"
           },
           "properties": {
-            "qsiId": "QSI-2026-62571",
+            "qsiId": "QSI-2026-70751",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2311,7 +2363,7 @@
             "qsiFindingKey/v1": "e0b513f89662ae90e9b5a3a3b124563f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62576",
+            "qsiId": "QSI-2026-70756",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2338,7 +2390,7 @@
             "qsiFindingKey/v1": "3286653610c53d670e72eca21c86ab95"
           },
           "properties": {
-            "qsiId": "QSI-2026-62577",
+            "qsiId": "QSI-2026-70757",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2365,7 +2417,7 @@
             "qsiFindingKey/v1": "75ea72e743b02165442bef2814615a03"
           },
           "properties": {
-            "qsiId": "QSI-2026-62578",
+            "qsiId": "QSI-2026-70758",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2392,7 +2444,7 @@
             "qsiFindingKey/v1": "67973567a2d3929f8a65f995e1e7aa91"
           },
           "properties": {
-            "qsiId": "QSI-2026-62582",
+            "qsiId": "QSI-2026-70762",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2419,7 +2471,7 @@
             "qsiFindingKey/v1": "64c1fd5f38431b58ce6bc40e7e4e227e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62583",
+            "qsiId": "QSI-2026-70763",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2446,7 +2498,7 @@
             "qsiFindingKey/v1": "ddd2290dd11a4be2cd0d1df793f0d2ed"
           },
           "properties": {
-            "qsiId": "QSI-2026-62584",
+            "qsiId": "QSI-2026-70764",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2473,7 +2525,7 @@
             "qsiFindingKey/v1": "d382b3b77376d5f430467a2dda781ead"
           },
           "properties": {
-            "qsiId": "QSI-2026-62585",
+            "qsiId": "QSI-2026-70765",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2500,7 +2552,7 @@
             "qsiFindingKey/v1": "4dc3d97a34bcaae0c74ae12fdc154561"
           },
           "properties": {
-            "qsiId": "QSI-2026-62586",
+            "qsiId": "QSI-2026-70766",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2527,7 +2579,7 @@
             "qsiFindingKey/v1": "af7099f6a028cb26db55b7dda7ed86ea"
           },
           "properties": {
-            "qsiId": "QSI-2026-62587",
+            "qsiId": "QSI-2026-70767",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2554,7 +2606,7 @@
             "qsiFindingKey/v1": "f9c8da51df1c7bb095d219042d1c82ee"
           },
           "properties": {
-            "qsiId": "QSI-2026-62588",
+            "qsiId": "QSI-2026-70768",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2581,7 +2633,7 @@
             "qsiFindingKey/v1": "d6ac7e8d63f0f129f6fc20b7d503cca8"
           },
           "properties": {
-            "qsiId": "QSI-2026-62589",
+            "qsiId": "QSI-2026-70769",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2608,7 +2660,7 @@
             "qsiFindingKey/v1": "6f7f35cf9b55ea6dc2311fe171f62a01"
           },
           "properties": {
-            "qsiId": "QSI-2026-62590",
+            "qsiId": "QSI-2026-70770",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2635,7 +2687,7 @@
             "qsiFindingKey/v1": "29aeb0f151232cc86bd2fd6047e19579"
           },
           "properties": {
-            "qsiId": "QSI-2026-62591",
+            "qsiId": "QSI-2026-70771",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2662,7 +2714,7 @@
             "qsiFindingKey/v1": "93aaa6f71615d11ec32093f39cfdd5ed"
           },
           "properties": {
-            "qsiId": "QSI-2026-62592",
+            "qsiId": "QSI-2026-70772",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2689,7 +2741,7 @@
             "qsiFindingKey/v1": "0769c594012687558b7f6995d6b1f215"
           },
           "properties": {
-            "qsiId": "QSI-2026-62593",
+            "qsiId": "QSI-2026-70773",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2716,7 +2768,7 @@
             "qsiFindingKey/v1": "71976817d2bf587b4a2e06fc1dbdab81"
           },
           "properties": {
-            "qsiId": "QSI-2026-62594",
+            "qsiId": "QSI-2026-70774",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2743,7 +2795,7 @@
             "qsiFindingKey/v1": "8d11754f30834ec723fd49617ffb55ca"
           },
           "properties": {
-            "qsiId": "QSI-2026-62595",
+            "qsiId": "QSI-2026-70775",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -2770,7 +2822,7 @@
             "qsiFindingKey/v1": "dcffad3620e3ae68145cd69678bad314"
           },
           "properties": {
-            "qsiId": "QSI-2026-62432",
+            "qsiId": "QSI-2026-70610",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -2797,7 +2849,7 @@
             "qsiFindingKey/v1": "dce79eee6f8b4e275c2f96a4a7172fe3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62433",
+            "qsiId": "QSI-2026-70611",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -2824,7 +2876,7 @@
             "qsiFindingKey/v1": "9303dd1ed17372bffa9b7087876947c4"
           },
           "properties": {
-            "qsiId": "QSI-2026-62434",
+            "qsiId": "QSI-2026-70612",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -2851,7 +2903,7 @@
             "qsiFindingKey/v1": "f700e4378920646c301f880806be23ae"
           },
           "properties": {
-            "qsiId": "QSI-2026-62435",
+            "qsiId": "QSI-2026-70613",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -2878,7 +2930,7 @@
             "qsiFindingKey/v1": "e841690e3d3a457c1e74a55d65858e13"
           },
           "properties": {
-            "qsiId": "QSI-2026-62436",
+            "qsiId": "QSI-2026-70614",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -2905,7 +2957,7 @@
             "qsiFindingKey/v1": "b9f2e60aff63a580edaee6a89ef9d395"
           },
           "properties": {
-            "qsiId": "QSI-2026-62437",
+            "qsiId": "QSI-2026-70615",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -2932,7 +2984,7 @@
             "qsiFindingKey/v1": "bdd0428e861c327966ce92d70f1e2a6d"
           },
           "properties": {
-            "qsiId": "QSI-2026-62438",
+            "qsiId": "QSI-2026-70616",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -2959,7 +3011,7 @@
             "qsiFindingKey/v1": "20977c5637abd289e2ba67ac2525a261"
           },
           "properties": {
-            "qsiId": "QSI-2026-62439",
+            "qsiId": "QSI-2026-70617",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -2986,7 +3038,7 @@
             "qsiFindingKey/v1": "ccfa14f93a4db5635ccc7a4b409a0951"
           },
           "properties": {
-            "qsiId": "QSI-2026-62444",
+            "qsiId": "QSI-2026-70622",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3013,7 +3065,7 @@
             "qsiFindingKey/v1": "2ff82d3f6dc6cf34fc0ec55b7694eff2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62445",
+            "qsiId": "QSI-2026-70623",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3040,7 +3092,7 @@
             "qsiFindingKey/v1": "980633dc7ac7cf12aed1e1a43addd30a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62448",
+            "qsiId": "QSI-2026-70626",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3067,7 +3119,7 @@
             "qsiFindingKey/v1": "c9ed5951b2f72c379d14caaa972eee6c"
           },
           "properties": {
-            "qsiId": "QSI-2026-62449",
+            "qsiId": "QSI-2026-70627",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3094,7 +3146,7 @@
             "qsiFindingKey/v1": "7c6939bfca410c9b208df5303827c0d5"
           },
           "properties": {
-            "qsiId": "QSI-2026-62450",
+            "qsiId": "QSI-2026-70628",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3121,7 +3173,7 @@
             "qsiFindingKey/v1": "1369dd25aa0e10a7d48a7a67853ed990"
           },
           "properties": {
-            "qsiId": "QSI-2026-62451",
+            "qsiId": "QSI-2026-70629",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3148,7 +3200,7 @@
             "qsiFindingKey/v1": "0baff6ff30769c74a3e39212def681a3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62452",
+            "qsiId": "QSI-2026-70630",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3175,7 +3227,7 @@
             "qsiFindingKey/v1": "a0a10f2d56415c634e4eddad781ea533"
           },
           "properties": {
-            "qsiId": "QSI-2026-62453",
+            "qsiId": "QSI-2026-70631",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3202,7 +3254,7 @@
             "qsiFindingKey/v1": "87a0ef55a62051b1d91f889565c2850b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62454",
+            "qsiId": "QSI-2026-70632",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3229,7 +3281,7 @@
             "qsiFindingKey/v1": "5c02f1a71993a7cbb49de2c3c6fb0f31"
           },
           "properties": {
-            "qsiId": "QSI-2026-62455",
+            "qsiId": "QSI-2026-70633",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3256,7 +3308,7 @@
             "qsiFindingKey/v1": "45cb149fcf004dd921da9d5885d4a13a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62456",
+            "qsiId": "QSI-2026-70634",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3283,7 +3335,7 @@
             "qsiFindingKey/v1": "9f0c45903786838f72fcba933c72fe9e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62461",
+            "qsiId": "QSI-2026-70639",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3310,7 +3362,7 @@
             "qsiFindingKey/v1": "c027e913f910d58a99a70c844cfff11b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62462",
+            "qsiId": "QSI-2026-70640",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3337,7 +3389,7 @@
             "qsiFindingKey/v1": "794a515aa00a229083e21bcd331084f7"
           },
           "properties": {
-            "qsiId": "QSI-2026-62464",
+            "qsiId": "QSI-2026-70642",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3364,7 +3416,7 @@
             "qsiFindingKey/v1": "cf154d999dcd058bf042cf08248b2b4f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62465",
+            "qsiId": "QSI-2026-70643",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3391,7 +3443,7 @@
             "qsiFindingKey/v1": "77a6851702ce8f524017a9df776b3c76"
           },
           "properties": {
-            "qsiId": "QSI-2026-62466",
+            "qsiId": "QSI-2026-70644",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3418,7 +3470,7 @@
             "qsiFindingKey/v1": "0cd232baf52b5b65be7263b5c5aa6e7e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62467",
+            "qsiId": "QSI-2026-70645",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3445,7 +3497,7 @@
             "qsiFindingKey/v1": "0546650664dd252b5782821fca1f58a3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62468",
+            "qsiId": "QSI-2026-70646",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3472,7 +3524,7 @@
             "qsiFindingKey/v1": "0f2f5d5719740c98a0e6695bfd8a9007"
           },
           "properties": {
-            "qsiId": "QSI-2026-62469",
+            "qsiId": "QSI-2026-70647",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3499,7 +3551,7 @@
             "qsiFindingKey/v1": "fdc99088f8fa25018286d6decf703bc2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62470",
+            "qsiId": "QSI-2026-70648",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3526,7 +3578,7 @@
             "qsiFindingKey/v1": "6f90f99a6994dad7b14f92a2f0b3bbc8"
           },
           "properties": {
-            "qsiId": "QSI-2026-62471",
+            "qsiId": "QSI-2026-70649",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3553,7 +3605,7 @@
             "qsiFindingKey/v1": "48bb28408ea046060a15159de458248f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62472",
+            "qsiId": "QSI-2026-70650",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3580,7 +3632,7 @@
             "qsiFindingKey/v1": "a511339bcd940406446dcfa50d315ed5"
           },
           "properties": {
-            "qsiId": "QSI-2026-62477",
+            "qsiId": "QSI-2026-70655",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3607,7 +3659,7 @@
             "qsiFindingKey/v1": "51e575ad203791c6bd2a38e08c4565de"
           },
           "properties": {
-            "qsiId": "QSI-2026-62478",
+            "qsiId": "QSI-2026-70656",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3634,7 +3686,7 @@
             "qsiFindingKey/v1": "5ec0ff8b04a564814a68b541401f56d5"
           },
           "properties": {
-            "qsiId": "QSI-2026-62481",
+            "qsiId": "QSI-2026-70659",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3661,7 +3713,7 @@
             "qsiFindingKey/v1": "739b6770de0ea17c49a13d92d89a8feb"
           },
           "properties": {
-            "qsiId": "QSI-2026-62482",
+            "qsiId": "QSI-2026-70660",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3688,7 +3740,7 @@
             "qsiFindingKey/v1": "270c92185b00c6c00db658de44801d68"
           },
           "properties": {
-            "qsiId": "QSI-2026-62483",
+            "qsiId": "QSI-2026-70661",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3715,7 +3767,7 @@
             "qsiFindingKey/v1": "70ddbba4f5660ffad5f799e5ebb450d2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62484",
+            "qsiId": "QSI-2026-70662",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3742,7 +3794,7 @@
             "qsiFindingKey/v1": "b6988a3180e5a804b3ba3f7dcf9cda46"
           },
           "properties": {
-            "qsiId": "QSI-2026-62485",
+            "qsiId": "QSI-2026-70663",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3769,7 +3821,7 @@
             "qsiFindingKey/v1": "6885c1bc541aab70846256134ecf416d"
           },
           "properties": {
-            "qsiId": "QSI-2026-62486",
+            "qsiId": "QSI-2026-70664",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3796,7 +3848,7 @@
             "qsiFindingKey/v1": "ed0cb3e33a88571705ad2bc8667b3274"
           },
           "properties": {
-            "qsiId": "QSI-2026-62487",
+            "qsiId": "QSI-2026-70665",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3823,7 +3875,7 @@
             "qsiFindingKey/v1": "9198a625b78e9f28b2290b7240507cc7"
           },
           "properties": {
-            "qsiId": "QSI-2026-62488",
+            "qsiId": "QSI-2026-70666",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3850,7 +3902,7 @@
             "qsiFindingKey/v1": "69d5a412120b430c5319acad67459176"
           },
           "properties": {
-            "qsiId": "QSI-2026-62489",
+            "qsiId": "QSI-2026-70667",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3877,7 +3929,7 @@
             "qsiFindingKey/v1": "c18a8a6b761ab487f606db71c7ea74c2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62490",
+            "qsiId": "QSI-2026-70668",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3904,7 +3956,7 @@
             "qsiFindingKey/v1": "7f5acf8be15a2c739a30fdf4457776de"
           },
           "properties": {
-            "qsiId": "QSI-2026-62491",
+            "qsiId": "QSI-2026-70669",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3931,7 +3983,7 @@
             "qsiFindingKey/v1": "6d55eed61a6302a666dc4b5e362783ca"
           },
           "properties": {
-            "qsiId": "QSI-2026-62492",
+            "qsiId": "QSI-2026-70670",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3958,7 +4010,7 @@
             "qsiFindingKey/v1": "3f9e60a283ef93821bc97892b0a07809"
           },
           "properties": {
-            "qsiId": "QSI-2026-62493",
+            "qsiId": "QSI-2026-70671",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -3985,7 +4037,7 @@
             "qsiFindingKey/v1": "d4cd0bd42e1034a52cb9f702dbe4e7a1"
           },
           "properties": {
-            "qsiId": "QSI-2026-62479",
+            "qsiId": "QSI-2026-70657",
             "severity": "info",
             "confidence": "medium",
             "classification": "potential_crypto_risk",
@@ -4015,7 +4067,7 @@
             "qsiFindingKey/v1": "c6206fc4c8d3e496f2d46458fc198bb5"
           },
           "properties": {
-            "qsiId": "QSI-2026-62494",
+            "qsiId": "QSI-2026-70672",
             "severity": "info",
             "confidence": "medium",
             "classification": "potential_crypto_risk",
@@ -4045,7 +4097,7 @@
             "qsiFindingKey/v1": "711ba6782d6d6ee5a726452aaddd467f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62458",
+            "qsiId": "QSI-2026-70636",
             "severity": "info",
             "confidence": "medium",
             "classification": "confirmed_misconfiguration",
@@ -4065,6 +4117,24 @@
           ]
         },
         {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 7,
+          "level": "note",
+          "message": {
+            "text": "Signature and key sizes fixed without naming the algorithm: 4 place(s)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-70673",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
+        },
+        {
           "ruleId": "SOL-FLOATING-PRAGMA",
           "ruleIndex": 2,
           "level": "note",
@@ -4075,7 +4145,7 @@
             "qsiFindingKey/v1": "b5106ab77ad2ab496f2b2c3a7c47b8a3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62443",
+            "qsiId": "QSI-2026-70621",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4093,7 +4163,7 @@
             "qsiFindingKey/v1": "cc94a3bbc2bdbe29ceb90e29eddead98"
           },
           "properties": {
-            "qsiId": "QSI-2026-62446",
+            "qsiId": "QSI-2026-70624",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4111,7 +4181,7 @@
             "qsiFindingKey/v1": "ad4c91f080f8598ca456c14e76fe5ad3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62447",
+            "qsiId": "QSI-2026-70625",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4129,7 +4199,7 @@
             "qsiFindingKey/v1": "e0defcfd7d918e64bce05dffca382b42"
           },
           "properties": {
-            "qsiId": "QSI-2026-62457",
+            "qsiId": "QSI-2026-70635",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4147,7 +4217,7 @@
             "qsiFindingKey/v1": "693c145cd88da837e8808f4dc9d2384e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62460",
+            "qsiId": "QSI-2026-70638",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4165,7 +4235,7 @@
             "qsiFindingKey/v1": "128f2a1c6cc8a667eb679c7821f98323"
           },
           "properties": {
-            "qsiId": "QSI-2026-62463",
+            "qsiId": "QSI-2026-70641",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4183,7 +4253,7 @@
             "qsiFindingKey/v1": "96f0840f5dba383b5f2c1b8739749ec2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62473",
+            "qsiId": "QSI-2026-70651",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4201,7 +4271,7 @@
             "qsiFindingKey/v1": "8d830756f0a91a611fb00dc1fd662727"
           },
           "properties": {
-            "qsiId": "QSI-2026-62474",
+            "qsiId": "QSI-2026-70652",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4219,7 +4289,7 @@
             "qsiFindingKey/v1": "ec4b561717a1e86d91f18e1a58231c95"
           },
           "properties": {
-            "qsiId": "QSI-2026-62475",
+            "qsiId": "QSI-2026-70653",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4237,7 +4307,7 @@
             "qsiFindingKey/v1": "f8f4be5a45d673b7271ad308142e1c7b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62476",
+            "qsiId": "QSI-2026-70654",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4255,7 +4325,7 @@
             "qsiFindingKey/v1": "5fa1ee8b8e65f424462f633c031061ec"
           },
           "properties": {
-            "qsiId": "QSI-2026-62480",
+            "qsiId": "QSI-2026-70658",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4273,7 +4343,7 @@
             "qsiFindingKey/v1": "b302032650de6c165e0e74b7d843d367"
           },
           "properties": {
-            "qsiId": "QSI-2026-62459",
+            "qsiId": "QSI-2026-70637",
             "severity": "info",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -4282,7 +4352,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 7,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "chrono 0.4.44: informational advisory RUSTSEC-2026-0543 (unmaintained) (dependency: crates.io/chrono@0.4.44)"
@@ -4291,7 +4361,7 @@
             "qsiFindingKey/v1": "7439bae337a673be840331b9becf8856"
           },
           "properties": {
-            "qsiId": "QSI-2026-62500",
+            "qsiId": "QSI-2026-70679",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4309,7 +4379,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 7,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "humantime 2.3.0: informational advisory RUSTSEC-2026-0542 (unmaintained) (dependency: crates.io/humantime@2.3.0)"
@@ -4318,7 +4388,7 @@
             "qsiFindingKey/v1": "c651e612202a9aa743853aa6459b7ac9"
           },
           "properties": {
-            "qsiId": "QSI-2026-62528",
+            "qsiId": "QSI-2026-70708",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -4345,7 +4415,7 @@
             "qsiFindingKey/v1": "0f94b12e7ce6cd766918bf059898ddff"
           },
           "properties": {
-            "qsiId": "QSI-2026-62575",
+            "qsiId": "QSI-2026-70755",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -4363,7 +4433,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-DEV",
-          "ruleIndex": 8,
+          "ruleIndex": 9,
           "level": "note",
           "message": {
             "text": "1 advisories in 1 development or build-only crates.io package(s) (dependencies: crates.io:non-runtime)"
@@ -4372,7 +4442,7 @@
             "qsiFindingKey/v1": "443a93f5a20512baf1e11567f110ca12"
           },
           "properties": {
-            "qsiId": "QSI-2026-62596",
+            "qsiId": "QSI-2026-70776",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -4390,16 +4460,16 @@
         },
         {
           "ruleId": "DEP-ADVISORY-DEV",
-          "ruleIndex": 8,
+          "ruleIndex": 9,
           "level": "note",
           "message": {
-            "text": "279 advisories in 68 development or build-only npm package(s) (dependencies: npm:non-runtime)"
+            "text": "283 advisories in 68 development or build-only npm package(s) (dependencies: npm:non-runtime)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "aad33e0cc70425cfe168680acf66e760"
           },
           "properties": {
-            "qsiId": "QSI-2026-62597",
+            "qsiId": "QSI-2026-70777",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -4417,7 +4487,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 7,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "bincode 1.3.3: informational advisory RUSTSEC-2025-0141 (unmaintained) (dependency: crates.io/bincode@1.3.3)"
@@ -4426,7 +4496,7 @@
             "qsiFindingKey/v1": "505630866b8a7ee1ff7ea2c4485a05b3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62496",
+            "qsiId": "QSI-2026-70675",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -4444,7 +4514,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 7,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "bitmaps 3.2.1: informational advisory RUSTSEC-2026-0247 (unmaintained) (dependency: crates.io/bitmaps@3.2.1)"
@@ -4453,7 +4523,7 @@
             "qsiFindingKey/v1": "cd678ee5ed2549029e338d1037efc634"
           },
           "properties": {
-            "qsiId": "QSI-2026-62498",
+            "qsiId": "QSI-2026-70677",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -4471,7 +4541,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 7,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "core2 0.4.0: informational advisory RUSTSEC-2026-0105 (unmaintained) (dependency: crates.io/core2@0.4.0)"
@@ -4480,7 +4550,7 @@
             "qsiFindingKey/v1": "c39206121833cacff3e0ad23bb8b2a4e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62502",
+            "qsiId": "QSI-2026-70681",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -4498,7 +4568,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 7,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "derivative 2.2.0: informational advisory RUSTSEC-2024-0388 (unmaintained) (dependency: crates.io/derivative@2.2.0)"
@@ -4507,7 +4577,7 @@
             "qsiFindingKey/v1": "cf55849eb6570f0ec212f967e6196feb"
           },
           "properties": {
-            "qsiId": "QSI-2026-62506",
+            "qsiId": "QSI-2026-70685",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -4525,7 +4595,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 7,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "paste 1.0.15: informational advisory RUSTSEC-2024-0436 (unmaintained) (dependency: crates.io/paste@1.0.15)"
@@ -4534,7 +4604,7 @@
             "qsiFindingKey/v1": "ef7e5c6ed55e34efc3667ce97b8a1309"
           },
           "properties": {
-            "qsiId": "QSI-2026-62545",
+            "qsiId": "QSI-2026-70725",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -4552,7 +4622,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 7,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "pin-utils 0.1.0: informational advisory RUSTSEC-2026-0441 (unmaintained) (dependency: crates.io/pin-utils@0.1.0)"
@@ -4561,7 +4631,7 @@
             "qsiFindingKey/v1": "0f6b97d0b6d3267281e6db41b755fba8"
           },
           "properties": {
-            "qsiId": "QSI-2026-62546",
+            "qsiId": "QSI-2026-70726",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -4579,7 +4649,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 7,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "proc-macro-error2 2.0.1: informational advisory RUSTSEC-2026-0173 (unmaintained) (dependency: crates.io/proc-macro-error2@2.0.1)"
@@ -4588,7 +4658,7 @@
             "qsiFindingKey/v1": "8412cde0bf828d754dd3b306bfe8c506"
           },
           "properties": {
-            "qsiId": "QSI-2026-62547",
+            "qsiId": "QSI-2026-70727",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -4606,7 +4676,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 7,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "rustls-pemfile 2.2.0: informational advisory RUSTSEC-2025-0134 (unmaintained) (dependency: crates.io/rustls-pemfile@2.2.0)"
@@ -4615,7 +4685,7 @@
             "qsiFindingKey/v1": "8e847c69df82b32bee45f465b3270533"
           },
           "properties": {
-            "qsiId": "QSI-2026-62567",
+            "qsiId": "QSI-2026-70747",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -4633,13 +4703,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/arc-node @ 6e764023ee65/bc5327d0-99b2-49c8-8bc4-78753b98f493"
+        "id": "qsi/arc-node @ 6e764023ee65/ae5a63a0-2c21-49d2-9cc7-3007c77c35b5"
       },
       "properties": {
-        "qsiContentSha256": "c6fe330b2b07a61922d91dc90e6a4f6100881f4ccda0915b41d428ac905e6321",
+        "qsiContentSha256": "a37287bf4933003f03cc2a03ab5208f2a425ab3a142f4678491cefecd139d9ce",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-12-22T09:27:29.690606+00:00",
+        "qsiGeneratedAt": "2026-12-24T19:42:27.816064+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

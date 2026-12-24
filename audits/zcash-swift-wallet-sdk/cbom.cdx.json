@@ -1,16 +1,16 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:8599fe76-4993-41eb-9199-91d4cc5a0c83",
+  "serialNumber": "urn:uuid:7dfeb017-ef92-4809-acf1-fc56f0f7a518",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T11:39:49Z",
+    "timestamp": "2026-12-24T20:05:01Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.57.0"
         }
       ]
     },
@@ -22,7 +22,7 @@
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c9b4c2f9-7eb5-40bf-b5f2-839655637120",
+      "bom-ref": "d2055176-b94b-4715-903c-f2148afd867f",
       "name": "Crypto library",
       "properties": [
         {
@@ -63,48 +63,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "cfcfc71e-a249-47d3-9904-524d588ecdbc",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "bellman (bellman)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b6d10138-7969-42d6-aa7d-f4a1f1c1f45f",
+      "bom-ref": "c86a23bd-e68d-45de-a28e-63e666ff716e",
       "name": "Crypto library",
       "properties": [
         {
@@ -145,7 +104,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "2901e8c5-6f77-460a-a1f5-a9a7851d11b7",
+      "bom-ref": "5d3ed7b8-ee76-4d85-9fa0-9423b8b62a38",
       "name": "Crypto library",
       "properties": [
         {
@@ -186,7 +145,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a6a8e12d-3639-4d04-9809-76964e018956",
+      "bom-ref": "eac4e8bc-6360-42af-9f78-3e3bac770f92",
       "name": "Crypto library",
       "properties": [
         {
@@ -215,7 +174,7 @@
         },
         {
           "name": "qsi:library",
-          "value": "ecdsa (python-ecdsa)"
+          "value": "ecdsa (RustCrypto ecdsa)"
         }
       ],
       "cryptoProperties": {
@@ -227,7 +186,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "bacf0509-fd46-4b48-8236-45d911641cff",
+      "bom-ref": "ac3bcb65-7861-4799-b24c-c963613770ae",
       "name": "Crypto library",
       "properties": [
         {
@@ -268,7 +227,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "761f852d-df63-4d9a-808e-f671478621e1",
+      "bom-ref": "e7034e94-e7f5-4277-986d-41427cf0efdf",
       "name": "Crypto library",
       "properties": [
         {
@@ -309,7 +268,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6527d3be-f50c-43d0-98e9-0fef50e15f96",
+      "bom-ref": "c95347eb-6666-441d-b737-aa49ebe8c52e",
       "name": "Crypto library",
       "properties": [
         {
@@ -350,7 +309,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4f07d252-86d2-4080-912a-2bb1ef6e7cbd",
+      "bom-ref": "8752acb7-1870-4df8-bb2e-768ac96605e4",
       "name": "Crypto library",
       "properties": [
         {
@@ -391,48 +350,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "874e2a35-6efb-48a6-a742-94ff47004c42",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "orchard (Zcash protocol crates)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a16f1ba1-17de-4011-bdec-ed3dd58fcc50",
+      "bom-ref": "a8e0d7f8-8595-487b-8609-b34e856a32f1",
       "name": "Crypto library",
       "properties": [
         {
@@ -473,7 +391,89 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "663b48df-4b2b-4e7a-90a5-218dc01018cc",
+      "bom-ref": "0e4e342f-eafb-461f-ba6b-92383f3994cb",
+      "name": "Crypto library",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "Cargo.lock"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "crates.io dependency"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "orchard (Zcash protocol crates)"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "d57214ae-bf37-494e-817e-223ff4c7ce52",
+      "name": "Crypto library",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "Cargo.lock"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "crates.io dependency"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "bellman (bellman)"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "02277819-f0cf-4fdf-a93c-93fe5850cde4",
       "name": "Crypto library",
       "properties": [
         {
@@ -514,7 +514,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c2e3fa27-2390-4483-bd10-f759e868316a",
+      "bom-ref": "86ca5795-6928-4bbe-afe1-258ea17dafd3",
       "name": "Crypto library",
       "properties": [
         {
@@ -555,7 +555,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "046069a2-75b9-4774-9fc0-1c994a58e537",
+      "bom-ref": "c7ab94c0-af26-421c-b285-6798511e8bc6",
       "name": "Crypto library",
       "properties": [
         {
@@ -596,7 +596,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "50577949-9434-4bf6-8e64-0493213771a8",
+      "bom-ref": "90939fc5-8d8c-4523-b261-7073b20f308f",
       "name": "Crypto library",
       "properties": [
         {
@@ -637,7 +637,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "3c681079-f0f4-4623-87fe-0bb80882b55c",
+      "bom-ref": "05895755-2361-409f-95b7-3e707318be77",
       "name": "Crypto library",
       "properties": [
         {
@@ -678,7 +678,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e07ad0b2-9aba-40e4-8898-fdfe40e9bf83",
+      "bom-ref": "adfe62e3-54f5-4286-b307-1a1ddba60f00",
       "name": "Crypto library",
       "properties": [
         {
@@ -719,7 +719,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "2570c52a-0452-4641-8890-90efb8d8f5b4",
+      "bom-ref": "cbf58ea0-904e-437b-8809-614396c3842c",
       "name": "Crypto library",
       "properties": [
         {
@@ -760,7 +760,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "da6b23c2-83f9-45bc-947a-793b37866e3e",
+      "bom-ref": "429ce8eb-a08a-49b3-bd65-768ab6cfa547",
       "name": "Crypto library",
       "properties": [
         {
@@ -801,7 +801,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "250582dc-90c9-404e-bbf7-d2c8aac64eaf",
+      "bom-ref": "7af26a3d-5a56-440e-837f-efe9497e3f54",
       "name": "Crypto library",
       "properties": [
         {
@@ -842,7 +842,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6c2a8733-a23a-4c65-90ba-6c518217bd99",
+      "bom-ref": "48f166fa-db35-45e0-8884-957300b87449",
       "name": "Crypto library",
       "properties": [
         {
@@ -883,7 +883,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "bd2f51cb-2175-4e87-b248-3cfa8673fde3",
+      "bom-ref": "fb4274bb-df39-4170-8096-2456c5df2e3f",
       "name": "Crypto library",
       "properties": [
         {
@@ -924,7 +924,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b220a711-6edd-4a6a-ae82-80f9c364abb4",
+      "bom-ref": "83568017-6b97-4c46-922e-b645b3639cc5",
       "name": "Crypto library",
       "properties": [
         {
@@ -965,7 +965,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "901bba37-feb2-4a5a-9a73-dc60c04b03cb",
+      "bom-ref": "5569152d-4dff-42ba-a66f-a485d2dbefb1",
       "name": "Crypto library",
       "properties": [
         {
@@ -1006,7 +1006,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e3e09786-5ce9-439a-b67b-9e2f2cbe8171",
+      "bom-ref": "625c9e57-cadb-4f86-86a2-886b94fc7498",
       "name": "Crypto library",
       "properties": [
         {
@@ -1047,7 +1047,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "aac5dd67-8203-430c-a540-801b6a6e6c44",
+      "bom-ref": "e04430be-93e2-4ce2-ae71-126105f08515",
       "name": "Crypto library",
       "properties": [
         {
@@ -1088,7 +1088,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c897d04d-9d51-4624-9c0d-cf537759ab9e",
+      "bom-ref": "ff48f911-bf26-482a-a22f-8b09be483e9c",
       "name": "Crypto library",
       "properties": [
         {
@@ -1129,7 +1129,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "2a4194fb-03b9-4fa8-9dfd-4f23d4281521",
+      "bom-ref": "d1041ba3-6c1c-4b66-8c45-678076f11eb4",
       "name": "Crypto library",
       "properties": [
         {
@@ -1170,7 +1170,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "aff42556-e492-4d2c-826a-f871a7613970",
+      "bom-ref": "d0ee2dc9-fc39-4932-8e1e-d57de05ac8c1",
       "name": "Crypto library",
       "properties": [
         {
@@ -1211,7 +1211,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a9a18bb6-e751-4edc-af78-fd8ac82b2044",
+      "bom-ref": "087d8f7d-dcec-40d2-84d1-89c7096dc415",
       "name": "Crypto library",
       "properties": [
         {
@@ -1252,7 +1252,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "af731709-5a8d-4cf1-9a5d-df661fbbd216",
+      "bom-ref": "6fd0deca-98a0-4252-9463-6d28d3b6c640",
       "name": "Crypto library",
       "properties": [
         {
@@ -1293,7 +1293,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "04d69e71-a077-461d-95c9-f94f8460f2cc",
+      "bom-ref": "060b27c8-2e2d-4506-aeb4-aed3f3b07834",
       "name": "Crypto library",
       "properties": [
         {
@@ -1334,7 +1334,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "668d7d3b-0c42-4d63-8f41-e3d7dc9e47bb",
+      "bom-ref": "1ac99a80-fe41-431f-8f22-f8863b2c934e",
       "name": "Crypto library",
       "properties": [
         {
@@ -1375,7 +1375,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c91b271c-2265-469e-9c2d-d16467da6871",
+      "bom-ref": "719387a7-7065-40a7-8881-72d690c176bd",
       "name": "Crypto library",
       "properties": [
         {
@@ -1416,7 +1416,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7ba62da0-6d7c-4b7c-8ecc-5ee70ae3175b",
+      "bom-ref": "a0916970-bfb9-4d16-85dd-acf8afaf4a4e",
       "name": "Crypto library",
       "properties": [
         {
@@ -1457,7 +1457,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7a8ada6f-579f-4440-a774-3834b088cf7b",
+      "bom-ref": "c35f0a19-dbfb-4da3-85ed-9b9256e33e74",
       "name": "Crypto library",
       "properties": [
         {
@@ -1498,7 +1498,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "393928bd-41fd-494b-a67d-329dbd23f202",
+      "bom-ref": "d73fff06-7a34-4546-847d-84a3f60ae678",
       "name": "Crypto library",
       "properties": [
         {
@@ -1539,7 +1539,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "406239c0-d014-4cf3-acac-f691f4460de1",
+      "bom-ref": "04dcb526-37bb-42d6-b5c2-75903167a208",
       "name": "Crypto library",
       "properties": [
         {
@@ -1580,7 +1580,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8d6d8abe-4442-49c1-b9e0-d25332673d7c",
+      "bom-ref": "7c3b1f6d-8f42-49f9-87a4-dd7c22acf2e2",
       "name": "Crypto library",
       "properties": [
         {
@@ -1621,7 +1621,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a1a67059-dc90-4565-b2a1-36c6249a0a06",
+      "bom-ref": "0fbf293d-82c3-4016-b437-e9f16328f89a",
       "name": "Crypto library",
       "properties": [
         {
@@ -1662,7 +1662,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "04630c61-a9b2-4bdd-979b-f1d9e6b5c03f",
+      "bom-ref": "353d274a-3925-4dad-bc17-1eddc7660873",
       "name": "RSA",
       "properties": [
         {
@@ -1692,6 +1692,14 @@
         {
           "name": "qsi:registry_id",
           "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -1703,6 +1711,7 @@
             "sign",
             "verify"
           ],
+          "classicalSecurityLevel": 112,
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
@@ -1710,7 +1719,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "dc479c39-6bc8-41db-87b3-e17ce57f592c",
+      "bom-ref": "0c256352-f984-4a0c-85b9-7007a7748cc8",
       "name": "RSA",
       "properties": [
         {
@@ -1740,6 +1749,14 @@
         {
           "name": "qsi:registry_id",
           "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -1751,6 +1768,7 @@
             "sign",
             "verify"
           ],
+          "classicalSecurityLevel": 112,
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
@@ -1758,7 +1776,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b421ce6e-8c03-48de-86d3-88744562ff93",
+      "bom-ref": "7f27b06c-e927-42d4-8cbb-fce273fc55f6",
       "name": "RedDSA",
       "properties": [
         {
@@ -1792,6 +1810,10 @@
         {
           "name": "qsi:registry_id",
           "value": "reddsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -1804,6 +1826,66 @@
           ],
           "nistQuantumSecurityLevel": 0
         }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "aea17825-1627-4212-8ce7-7d803f5ea429",
+      "name": "SHA-1",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "classical_weakness"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "deprecated"
+        },
+        {
+          "name": "qsi:location",
+          "value": "Sources/ZcashLightClientKit/Utils/SaplingParameterDownloader.swift:116"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/zcash/zcash-swift-wallet-sdk/blob/4895ee058da99971057cceb80f36b8909656a8a9/Sources/ZcashLightClientKit/Utils/SaplingParameterDownloader.swift#L116"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (2 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "sha-1"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "deprecated"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-1",
+          "parameterSetIdentifier": "SHA-1",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 80
+        },
+        "oid": "1.3.14.3.2.26"
       }
     }
   ]

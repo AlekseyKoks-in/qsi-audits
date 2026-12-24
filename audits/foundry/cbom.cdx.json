@@ -1,16 +1,16 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:3695f79c-b70e-468e-8771-e5ed40d6eca9",
+  "serialNumber": "urn:uuid:02c18e54-3c19-4edf-a8e9-dccdb3f7274b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T17:16:57Z",
+    "timestamp": "2026-12-24T19:47:30Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.21.0"
+          "version": "1.57.0"
         }
       ]
     },
@@ -22,7 +22,7 @@
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "dd8d2e65-dca7-46cc-b809-2e29595540fa",
+      "bom-ref": "e98a6fe9-a31f-4df2-8168-2c9811dde825",
       "name": "AES-256",
       "properties": [
         {
@@ -56,6 +56,14 @@
         {
           "name": "qsi:registry_id",
           "value": "aes-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "cnsa2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -76,7 +84,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a4a0ce18-0b40-4af6-a256-a7496f7a9032",
+      "bom-ref": "7016ecf0-5a8f-4edf-83d9-43cf93210160",
       "name": "BLS12-381",
       "properties": [
         {
@@ -110,6 +118,10 @@
         {
           "name": "qsi:registry_id",
           "value": "bls12-381"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -124,7 +136,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b483fbad-03d8-408e-8909-409f7b14610b",
+      "bom-ref": "10316106-3fae-4696-a045-34ff5a6d6109",
       "name": "BLS12-381",
       "properties": [
         {
@@ -158,6 +170,10 @@
         {
           "name": "qsi:registry_id",
           "value": "bls12-381"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -172,7 +188,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b933fabb-8474-4957-8b35-6eb078b98478",
+      "bom-ref": "5c737346-3ba8-4573-84be-7dc964622e27",
       "name": "BLS12-381",
       "properties": [
         {
@@ -206,6 +222,10 @@
         {
           "name": "qsi:registry_id",
           "value": "bls12-381"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -220,7 +240,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "372291ed-e7a2-4bea-bace-58dc04046d24",
+      "bom-ref": "fdd33c8b-24b7-45fc-8388-255e3ca96ec6",
       "name": "BLS12-381",
       "properties": [
         {
@@ -254,6 +274,10 @@
         {
           "name": "qsi:registry_id",
           "value": "bls12-381"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -268,7 +292,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8a89d4db-660c-4028-9c7d-ef39b0508075",
+      "bom-ref": "86085352-1ccc-48be-ad05-1a3320dd6ac4",
       "name": "Crypto library",
       "properties": [
         {
@@ -309,48 +333,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c56dc5b3-e639-449a-95fd-9c954758e6ed",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "p256 (RustCrypto elliptic curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0d0d9651-f365-4461-9b1b-db1a9e152e3a",
+      "bom-ref": "c5fbb7f5-7638-4106-9182-fe4a07ba308e",
       "name": "Crypto library",
       "properties": [
         {
@@ -391,7 +374,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "62b61106-204a-4672-8ff6-b8c000c45330",
+      "bom-ref": "d1c083a2-ddf3-4efe-9f1a-3e748beb9ee9",
       "name": "Crypto library",
       "properties": [
         {
@@ -432,7 +415,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "49fcbbad-403d-45d0-8b57-42961f83d32b",
+      "bom-ref": "ed12996d-4769-4347-b5c2-2550c52fd0f3",
       "name": "Crypto library",
       "properties": [
         {
@@ -473,7 +456,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "18a43bdf-384c-4cef-b54f-9eaa9009c650",
+      "bom-ref": "c35ad060-b024-4440-9e50-2b9a43e4d31b",
       "name": "Crypto library",
       "properties": [
         {
@@ -514,7 +497,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "59ccecf2-eb61-44a3-a4e3-f7120ccf357a",
+      "bom-ref": "e0f4729e-a737-4e17-aa33-b9290a66eb39",
       "name": "Crypto library",
       "properties": [
         {
@@ -555,130 +538,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e9e1a122-4fd8-4727-9ebb-b48fc167b761",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ecdsa (python-ecdsa)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c2724e43-c7f7-4107-8174-8e2c5fc87e24",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ecdsa (python-ecdsa)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "031971c9-6404-4835-9e01-adfe0378fb0b",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "jsonwebtoken (jsonwebtoken (Node))"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "dc9235af-8c71-478c-acd7-2eeaacfb7f60",
+      "bom-ref": "fec141be-01ed-46d2-aaff-4357de79ebd3",
       "name": "Crypto library",
       "properties": [
         {
@@ -719,7 +579,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a85cb7b6-58da-438c-b097-adfda718008a",
+      "bom-ref": "75e1bf17-8027-43ca-a0a8-6bb0e39be9d0",
       "name": "Crypto library",
       "properties": [
         {
@@ -760,7 +620,130 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "93df7470-6377-4ed0-af7a-0b01773006f5",
+      "bom-ref": "d1610a15-abd9-4a66-b469-5972ed8dbc96",
+      "name": "Crypto library",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "Cargo.lock"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "crates.io dependency"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "p256 (RustCrypto elliptic curves)"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "c8c0d8c6-620a-43b9-9d40-086a108427b3",
+      "name": "Crypto library",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "Cargo.lock"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "crates.io dependency"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "ecdsa (RustCrypto ecdsa)"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "8621d624-8d3d-48fb-8133-c6c3e90bd883",
+      "name": "Crypto library",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "Cargo.lock"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "crates.io dependency"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "ecdsa (RustCrypto ecdsa)"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "21b51f13-dc86-47b7-9a3a-9e5975c966ba",
       "name": "Crypto library",
       "properties": [
         {
@@ -801,7 +784,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "80be8abe-2534-4a27-b2f8-30e3ba081bce",
+      "bom-ref": "17a05162-5fa2-45f1-8d9f-d34a3edf9064",
       "name": "Crypto library",
       "properties": [
         {
@@ -842,7 +825,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ff9c8851-1baf-49ba-a6f5-e0e497866dd1",
+      "bom-ref": "bb5e4ce7-13b6-4603-a519-826aafbd9080",
       "name": "Crypto library",
       "properties": [
         {
@@ -883,7 +866,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "24a4dd7c-ea9a-4751-8c56-acdab8a84c1c",
+      "bom-ref": "5d6a0740-59cd-444b-b05f-8e51e8dc23e9",
       "name": "Crypto library",
       "properties": [
         {
@@ -912,7 +895,7 @@
         },
         {
           "name": "qsi:library",
-          "value": "ecdsa (python-ecdsa)"
+          "value": "ecdsa (RustCrypto ecdsa)"
         }
       ],
       "cryptoProperties": {
@@ -924,7 +907,48 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "83849da5-98bf-4918-ab71-96d8f0ed35ac",
+      "bom-ref": "23e70f17-d6c8-487d-9a5f-9283cd87c146",
+      "name": "Crypto library",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cheatcodes/Cargo.toml"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "crates.io dependency"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "k256 (RustCrypto elliptic curves)"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "5d492e43-90b9-43a2-ab2a-c98cf9ea1463",
       "name": "Crypto library",
       "properties": [
         {
@@ -965,48 +989,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "529282cd-8843-4272-9d89-5d0e1e1c1656",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cheatcodes/Cargo.toml"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "k256 (RustCrypto elliptic curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9d19634b-3180-4028-ade3-51677295aebe",
+      "bom-ref": "b8cf4290-3c5e-434c-86a8-0dba070ae150",
       "name": "Crypto library",
       "properties": [
         {
@@ -1047,7 +1030,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "50d27e2b-9295-45b7-bca5-b3a2fe740008",
+      "bom-ref": "6e76ad13-5b5e-41fc-80d1-caeec2d1d514",
       "name": "Crypto library",
       "properties": [
         {
@@ -1088,7 +1071,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8027a3b8-8901-4cf9-bd2d-27a5b022ae67",
+      "bom-ref": "5754c2dd-33b5-42c7-9444-beb9a043bc92",
       "name": "Crypto library",
       "properties": [
         {
@@ -1129,7 +1112,135 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a34e0aa7-f69b-425b-a545-2fdcfb204b8d",
+      "bom-ref": "f0fd70e5-846c-4700-bfc5-1c09fdd8ab77",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/anvil/src/cmd.rs:12"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/anvil/src/cmd.rs#L12"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "65449e67-0784-4caa-91e3-3503527f9b7a",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/anvil/src/config.rs:30"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/anvil/src/config.rs#L30"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (8 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "367cc9fd-dc15-4fc0-abf9-a9b69484fdd3",
       "name": "ECDSA",
       "properties": [
         {
@@ -1163,6 +1274,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1185,7 +1304,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "cb2b7c06-3ceb-4089-8a09-028d2bb8cd8e",
+      "bom-ref": "5f8b914f-068b-4306-9301-951b6d10308a",
       "name": "ECDSA",
       "properties": [
         {
@@ -1219,6 +1338,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1241,7 +1368,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8554b4cb-102f-40b8-a2c2-83a405130935",
+      "bom-ref": "578b0093-9dbe-4de0-a0ed-056d4a859211",
       "name": "ECDSA",
       "properties": [
         {
@@ -1254,15 +1381,15 @@
         },
         {
           "name": "qsi:location",
-          "value": "crates/cast/src/cmd/keychain.rs:153"
+          "value": "crates/anvil/src/eth/sign.rs:6"
         },
         {
           "name": "qsi:url",
-          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/keychain.rs#L153"
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/anvil/src/eth/sign.rs#L6"
         },
         {
           "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
+          "value": "source code (4 reference(s))"
         },
         {
           "name": "qsi:confidence",
@@ -1275,6 +1402,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1297,7 +1432,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ce747104-c8cc-4e19-b1e4-3d29af38027b",
+      "bom-ref": "1930ba43-2f61-40bf-b80d-a6242de6d081",
       "name": "ECDSA",
       "properties": [
         {
@@ -1310,11 +1445,75 @@
         },
         {
           "name": "qsi:location",
-          "value": "crates/cast/src/cmd/tempo/zone/mod.rs:221"
+          "value": "crates/anvil/src/lib.rs:24"
         },
         {
           "name": "qsi:url",
-          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/tempo/zone/mod.rs#L221"
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/anvil/src/lib.rs#L24"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (3 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "228b6334-aefa-454a-97f4-e48f77d63d87",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/erc20/permit.rs:14"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/erc20/permit.rs#L14"
         },
         {
           "name": "qsi:usage",
@@ -1331,6 +1530,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1353,7 +1560,1095 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b0f9f91a-beeb-466a-9498-1629379c8deb",
+      "bom-ref": "2a160fc6-8cb7-41c0-88fe-dae9ee16ce75",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/keychain.rs:17"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/keychain.rs#L17"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (7 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "aa55065f-d19f-478f-ab48-210b98ccf1ba",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/mktx.rs:12"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/mktx.rs#L12"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "b1c72842-5dae-4b6e-88a4-8e33f96dff4e",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/safe/delegates.rs:7"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/safe/delegates.rs#L7"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "2022229a-6730-47b3-92a1-00684764ed32",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/safe/proposal.rs:9"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/safe/proposal.rs#L9"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "2abd5f8c-9485-4429-a5fa-20bd4d23f671",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/safe/signing.rs:3"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/safe/signing.rs#L3"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "220e8ff4-0f88-46c5-8f0b-4cfce970cfe3",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/safe/transaction.rs:10"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/safe/transaction.rs#L10"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "14419b38-0844-41cb-8fc3-99b1c500db29",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/send.rs:15"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/send.rs#L15"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "48ddf87e-6c98-45a6-a769-25a772e1a11e",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/tempo.rs:2"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/tempo.rs#L2"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (3 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "1e1f0d9f-ae49-4639-9283-10e7d6d943db",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/tempo/zone/auth.rs:6"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/tempo/zone/auth.rs#L6"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "967cec52-75b8-465b-9f9f-9ec643f718e7",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/tempo/zone/mod.rs:8"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/tempo/zone/mod.rs#L8"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (2 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "d9f2120f-0f6b-434f-b0c6-b748ef7d5af4",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/tip20/mine.rs:8"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/tip20/mine.rs#L8"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "2fcceb7b-90ea-4eb0-af0f-52f3b47d287a",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/tip20/role.rs:9"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/tip20/role.rs#L9"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "c886de77-5ab9-4efc-a4ac-3ca54e2a976d",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/wallet/mod.rs:7"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/wallet/mod.rs#L7"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (10 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "de82e200-5c41-4a8f-9b5a-50bfaee1bfa4",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/wallet/session.rs:3"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/wallet/session.rs#L3"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "c62c63dd-04da-4a22-a83b-98343d6a4400",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/wallet/touch_id.rs:15"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/wallet/touch_id.rs#L15"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (2 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "c3d77e7e-20de-4695-b0a1-d906f8721a8a",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/cmd/wallet/vanity.rs:2"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/cmd/wallet/vanity.rs#L2"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (6 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "b3e0ad57-8dfc-4ff4-8604-220df135490b",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cast/src/tx.rs:10"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cast/src/tx.rs#L10"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "249af156-2eb3-4afb-9592-a1bc82225289",
       "name": "ECDSA",
       "properties": [
         {
@@ -1387,6 +2682,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -1409,7 +2712,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "cc81bb55-e2da-46f1-a722-5f4325f98802",
+      "bom-ref": "6dc747f5-d78e-498a-9e29-01eac528c7e3",
       "name": "ECDSA",
       "properties": [
         {
@@ -1422,15 +2725,15 @@
         },
         {
           "name": "qsi:location",
-          "value": "crates/cheatcodes/src/crypto.rs:526"
+          "value": "crates/cheatcodes/src/crypto.rs:5"
         },
         {
           "name": "qsi:url",
-          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cheatcodes/src/crypto.rs#L526"
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cheatcodes/src/crypto.rs#L5"
         },
         {
           "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
+          "value": "source code (13 reference(s))"
         },
         {
           "name": "qsi:confidence",
@@ -1443,6 +2746,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1465,7 +2776,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a714a620-ee43-4aa8-adbb-9ca6501fa1c5",
+      "bom-ref": "2fbde08f-17b4-45a5-b0ed-e9d13c3c2c39",
       "name": "ECDSA",
       "properties": [
         {
@@ -1478,67 +2789,11 @@
         },
         {
           "name": "qsi:location",
-          "value": "crates/cheatcodes/src/error.rs:10"
+          "value": "crates/cheatcodes/src/error.rs:4"
         },
         {
           "name": "qsi:url",
-          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cheatcodes/src/error.rs#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b046f830-4c3b-447f-aea6-f1305d5b87e7",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/common/src/tempo/auth.rs:115"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/common/src/tempo/auth.rs#L115"
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cheatcodes/src/error.rs#L4"
         },
         {
           "name": "qsi:usage",
@@ -1555,6 +2810,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1577,7 +2840,327 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "41499f0a-5a69-413c-9331-22762cb80d44",
+      "bom-ref": "69212ea1-a69d-4044-9bf5-21dce461b950",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cheatcodes/src/script.rs:7"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cheatcodes/src/script.rs#L7"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (4 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "bb162506-d3b3-44d6-b893-0457a929aebe",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cheatcodes/src/state.rs:13"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cheatcodes/src/state.rs#L13"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (2 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "43060c68-b5e2-460a-9389-4616860f6651",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/cli/src/opts/tempo.rs:3"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/cli/src/opts/tempo.rs#L3"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "43896060-45aa-490e-88d7-dd039c1cf9c9",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/common/src/tempo/auth.rs:11"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/common/src/tempo/auth.rs#L11"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (4 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "51ae165c-d11e-4b5e-a9d1-6e377ce82dd0",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/common/src/tempo/mod.rs:9"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/common/src/tempo/mod.rs#L9"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "377b220f-9c8e-44e8-9fe4-130ff640e7a5",
       "name": "ECDSA",
       "properties": [
         {
@@ -1611,6 +3194,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1633,7 +3224,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "661f7817-4361-48ae-9312-ca8f540ebf6d",
+      "bom-ref": "8a4b7eee-afdd-48c8-968d-9d8125ecf10d",
       "name": "ECDSA",
       "properties": [
         {
@@ -1646,15 +3237,15 @@
         },
         {
           "name": "qsi:location",
-          "value": "crates/common/src/tempo/session_policy.rs:114"
+          "value": "crates/common/src/tempo/session_policy.rs:9"
         },
         {
           "name": "qsi:url",
-          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/common/src/tempo/session_policy.rs#L114"
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/common/src/tempo/session_policy.rs#L9"
         },
         {
           "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "value": "source code (5 reference(s))"
         },
         {
           "name": "qsi:confidence",
@@ -1667,6 +3258,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1689,7 +3288,71 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a39ca5d5-102f-4896-865d-9307bf417850",
+      "bom-ref": "d2c34931-bd1f-4bf8-93fe-79125e4f8949",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/common/src/wallet.rs:2"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/common/src/wallet.rs#L2"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (4 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "07c793fa-aa75-448e-957f-8efe37c05b92",
       "name": "ECDSA",
       "properties": [
         {
@@ -1723,6 +3386,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -1745,7 +3416,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "78e2ec47-c1bf-4dbc-b825-eb4ffffd4c60",
+      "bom-ref": "a8d21371-2f80-49b0-b639-d5704572246b",
       "name": "ECDSA",
       "properties": [
         {
@@ -1758,15 +3429,15 @@
         },
         {
           "name": "qsi:location",
-          "value": "crates/evm/symbolic/src/lib.rs:28"
+          "value": "crates/evm/symbolic/src/lib.rs:11"
         },
         {
           "name": "qsi:url",
-          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/evm/symbolic/src/lib.rs#L28"
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/evm/symbolic/src/lib.rs#L11"
         },
         {
           "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "value": "source code (4 reference(s))"
         },
         {
           "name": "qsi:confidence",
@@ -1779,6 +3450,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1801,7 +3480,71 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c19ff9e5-eae1-42d1-aba6-056b9ec5808e",
+      "bom-ref": "79080bea-1b74-4531-9e45-2a3124965a41",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/evm/symbolic/src/runtime/cheatcodes.rs:900"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/evm/symbolic/src/runtime/cheatcodes.rs#L900"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "7b439137-017b-42e7-8e35-2ebc1d528699",
       "name": "ECDSA",
       "properties": [
         {
@@ -1835,6 +3578,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1857,7 +3608,199 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "666bc6fa-d7f8-4e0f-80a4-2668d4060ab9",
+      "bom-ref": "3fef89fa-f93b-4e39-b482-691beadbe4db",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/forge/src/cmd/create.rs:8"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/forge/src/cmd/create.rs#L8"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "8afa63d8-7352-4bdd-ade3-1207c5ca91cf",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/script/src/broadcast.rs:36"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/script/src/broadcast.rs#L36"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ac21f527-cebc-4d36-a844-8f09ccdccd10",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "crates/script/src/lib.rs:22"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/foundry-rs/foundry/blob/7f0a409a5c2016f16cb2e8618a750cc04e13977c/crates/script/src/lib.rs#L22"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "57bc5aef-6247-4a0e-a71c-8f6351d3029d",
       "name": "Ed25519",
       "properties": [
         {
@@ -1891,6 +3834,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -1913,7 +3864,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4923ec5c-ca76-4c9a-a09c-fced95a6cddb",
+      "bom-ref": "7a08a806-1e8c-43ff-8e80-ec25efe29d62",
       "name": "HKDF",
       "properties": [
         {
@@ -1947,6 +3898,14 @@
         {
           "name": "qsi:registry_id",
           "value": "hkdf"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "conditional"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -1962,7 +3921,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "06480d7b-284e-46c0-8dea-f9fb2cac560d",
+      "bom-ref": "28ed3fbc-8a68-4940-b09d-9db3e7c143d1",
       "name": "Keccak-256",
       "properties": [
         {
@@ -1996,6 +3955,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2012,7 +3975,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "91175dca-74ba-47d4-bb9b-23b0e8bf52f5",
+      "bom-ref": "88ad0643-2834-448a-8a34-841767137b92",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2046,6 +4009,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2062,7 +4029,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1c10893f-a21f-4f04-9d58-cb609c917234",
+      "bom-ref": "d62eeaa8-d78c-45a0-a7f9-cce23522f191",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2096,6 +4063,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2112,7 +4083,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1170d1c9-7248-46a0-8e75-963f580d8313",
+      "bom-ref": "25d5fa10-5fea-49dc-9319-9cd367d1e40d",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2146,6 +4117,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2162,7 +4137,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "eb8bace7-7295-4938-9fbd-3a97f1fe6454",
+      "bom-ref": "218fce32-08a1-4662-aebf-c4d9b9f0dec8",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2196,6 +4171,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2212,7 +4191,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "34c58c41-ef99-4753-9b7e-951aa7681b77",
+      "bom-ref": "56c9abf7-55e2-4817-bad1-13c536e38bfb",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2246,6 +4225,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2262,7 +4245,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "da8450a4-0e61-4bbe-a936-903f6da99858",
+      "bom-ref": "cc59ce6e-5506-4065-bf02-77981ad35c20",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2296,6 +4279,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2312,7 +4299,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c648e665-2f22-4240-83a1-36a1af7798fe",
+      "bom-ref": "98f951e1-07ec-4e75-a7c6-8d035a262d44",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2346,6 +4333,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2362,7 +4353,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ff1dee67-fb0c-43a5-94ac-92b4e115e60b",
+      "bom-ref": "3d892763-ecfb-4e2f-9eee-3bce63ef2c95",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2396,6 +4387,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2412,7 +4407,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "84e843cf-5d78-46f6-aa66-22bc47d2c7b0",
+      "bom-ref": "bd4c5598-08ea-455a-a3f6-8f43f12d0638",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2446,6 +4441,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2462,7 +4461,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b6b29aa2-6e62-4779-8364-b5952c062b39",
+      "bom-ref": "09864981-8bbf-4bcf-9716-4c9bb3f6dfd1",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2496,6 +4495,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2512,7 +4515,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "bfa5ffb1-b212-4f79-893d-3a6de15f1b74",
+      "bom-ref": "c8d88226-3326-4bf9-b6b5-8946f92c05cf",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2546,6 +4549,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2562,7 +4569,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d6570250-dc4e-4539-8f96-c5cf59b719d3",
+      "bom-ref": "6231d82d-fd10-4422-b89a-9a6545cb82cc",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2596,6 +4603,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2612,7 +4623,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "98802780-31b7-45f4-89eb-b3be92e32814",
+      "bom-ref": "af4766b8-753d-43c4-9849-4b73fb3c0a80",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2646,6 +4657,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2662,7 +4677,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "08d1a336-dfad-46b4-a91e-f1b39a68531e",
+      "bom-ref": "cc573b22-363b-42b3-941e-b082a795751a",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2696,6 +4711,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2712,7 +4731,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "746f89bb-5b4d-4c78-aa7a-74b5ac901e29",
+      "bom-ref": "972184b5-d651-445d-8e68-7f13d26d8c59",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2746,6 +4765,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2762,7 +4785,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ad95f7a6-0330-4350-86f5-9deda9b75757",
+      "bom-ref": "69ad2722-96d2-4a11-9afc-e9bfbf495acc",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2796,6 +4819,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2812,7 +4839,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d2a379ec-0543-4790-a0ac-b68a961e8bc0",
+      "bom-ref": "ed15eefd-8fca-4953-90ae-13006c15582d",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2846,6 +4873,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2862,7 +4893,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "69724416-61c0-4f1f-9b72-db1a23ddfbd0",
+      "bom-ref": "3e6e1550-59ba-4293-b917-65bc9d69df72",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2896,6 +4927,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2912,7 +4947,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7bfcc27c-99d3-4c01-80d4-1173e4df5537",
+      "bom-ref": "33dae1f9-258c-46a5-8a00-e19802cce625",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2946,6 +4981,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -2962,7 +5001,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "39e18d7b-6300-465a-8180-a70136822101",
+      "bom-ref": "0972562f-b51f-46eb-9c50-65becf70af95",
       "name": "Keccak-256",
       "properties": [
         {
@@ -2996,6 +5035,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3012,7 +5055,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "35345a2c-483a-45e6-bdfa-bbfad9b2b4dc",
+      "bom-ref": "1c161df9-44d6-48b4-8291-5ee5b02adcba",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3046,6 +5089,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3062,7 +5109,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "65208fcb-8236-425d-973b-ca3bcd0a6ae5",
+      "bom-ref": "540367d3-69a3-4621-8a4a-7ad532363573",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3096,6 +5143,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3112,7 +5163,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b88149bb-b97b-4727-b0d7-7979bdc293ba",
+      "bom-ref": "46aec3a1-db2a-4545-b884-6d1e93a8e940",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3146,6 +5197,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3162,7 +5217,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "570c6b07-b7c6-425f-b309-991f584818e7",
+      "bom-ref": "4ec13ae0-937d-4da7-833e-52e86f1cf963",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3196,6 +5251,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3212,7 +5271,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "933a3999-2ae9-4803-82c0-afbff7f79cd1",
+      "bom-ref": "65a4d7a0-cf73-4d1f-8fc4-83fa32e1976c",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3246,6 +5305,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3262,7 +5325,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c750f75b-07fd-4a59-9a75-65514e285f08",
+      "bom-ref": "67556279-d111-475a-bcab-8df370767e1b",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3296,6 +5359,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3312,7 +5379,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "51003b7d-6910-4139-9285-15a43d788160",
+      "bom-ref": "d40dc6bd-61ce-43c8-8e31-7e386273ae04",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3346,6 +5413,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3362,7 +5433,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "abe0d087-b8e5-4885-a97f-835eec487157",
+      "bom-ref": "c274484f-09fd-452c-936a-e253eb03dba0",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3396,6 +5467,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3412,7 +5487,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "51ab1a9c-947e-4dba-a057-d9ae1462de8c",
+      "bom-ref": "f950332c-5dac-41ca-a6db-77f6f272201e",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3446,6 +5521,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3462,7 +5541,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "affb5ab4-8046-487e-9df4-d7829ea78553",
+      "bom-ref": "674a4ec7-6966-402d-bffc-24de6b8faa57",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3496,6 +5575,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3512,7 +5595,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "acbab79e-1744-4fc0-8a2c-893a005081b5",
+      "bom-ref": "db6c88ef-95a5-47a4-b849-38b3f282a111",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3546,6 +5629,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3562,7 +5649,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ed1df0b6-df26-4738-9a80-708b86c7bb84",
+      "bom-ref": "2c3cf7fb-f5ef-4d4f-9dd9-100e8b13befe",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3596,6 +5683,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3612,7 +5703,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a6966e53-4f16-4598-a7fd-9c4467da5cc9",
+      "bom-ref": "29c95819-f4b1-4707-a75d-b0807df118fd",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3646,6 +5737,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3662,7 +5757,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "e1290e49-1337-4e30-8084-c94bb4ddbda7",
+      "bom-ref": "73ff18ff-f8ac-4bb0-81b0-b9b12b3b2922",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3696,6 +5791,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3712,7 +5811,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b61e7d3b-e759-446f-9fb7-a668a24f699e",
+      "bom-ref": "b09fe251-5ff9-4d5e-b553-e98b13077427",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3746,6 +5845,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3762,7 +5865,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "59b32c5e-a2fd-4a24-b596-c4b2c08c9949",
+      "bom-ref": "f9761676-a026-4c89-8675-9981e3d06375",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3796,6 +5899,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3812,7 +5919,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "48197587-5304-4dbc-a69e-9005794a9c5a",
+      "bom-ref": "24ec92e9-239d-4762-a448-877e23b6c219",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3846,6 +5953,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3862,7 +5973,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "83ef4f70-8c5e-4105-a3bf-ca1a7fecfa3d",
+      "bom-ref": "d6031f91-62e3-4846-bdb2-3722bb082be5",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3896,6 +6007,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3912,7 +6027,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "91a419a6-20d4-42b7-b276-6ec68d7c7499",
+      "bom-ref": "f52b69a4-9c75-453e-9b05-d996d056fb67",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3946,6 +6061,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -3962,7 +6081,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "22f2c5cd-3908-41f5-9510-7e53f673a04a",
+      "bom-ref": "57d595de-1df0-4de7-9a27-eaf0b706c2e5",
       "name": "Keccak-256",
       "properties": [
         {
@@ -3996,6 +6115,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4012,7 +6135,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "99963f91-c53f-4f3d-9413-1c8ef328309c",
+      "bom-ref": "88d5a61e-aeb8-499f-8680-0fb8f80154a1",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4046,6 +6169,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4062,7 +6189,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5b4f3701-24dd-4c32-a831-54b8c7b436c7",
+      "bom-ref": "1dcd16d2-30bf-410f-9f4f-5a067b88783f",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4096,6 +6223,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4112,7 +6243,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "269b08e5-297d-41f0-9ebe-90351bc9ad43",
+      "bom-ref": "30e78d74-9cb9-473e-a4d4-aeb77ceb1d02",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4146,6 +6277,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4162,7 +6297,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "838ec3f4-a965-4abb-93c3-dff12b9d1187",
+      "bom-ref": "c5d2ab35-576c-49d2-86b3-2fa4b0b125e8",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4196,6 +6331,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4212,7 +6351,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b4bbb072-e909-4cb7-aae2-101a9afc7f63",
+      "bom-ref": "831f62f9-9fe1-406e-8977-4e2394b5cea1",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4246,6 +6385,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4262,7 +6405,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a2457fde-c0c1-4666-b0a5-db4bd5153c58",
+      "bom-ref": "239bb5af-9acb-4863-bc62-6c727c3f108c",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4296,6 +6439,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4312,7 +6459,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "314d3c14-3eba-4705-86ad-9d6bc63ae66a",
+      "bom-ref": "826e40a6-923a-4c4c-97d6-0723d39a24f4",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4346,6 +6493,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4362,7 +6513,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "cc78f97a-1d21-436f-8d6a-10e0848a404f",
+      "bom-ref": "add72fee-8095-417a-8b9a-41a264169b8c",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4396,6 +6547,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4412,7 +6567,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "882c4136-8bd1-4dbd-8304-caa86e28cd94",
+      "bom-ref": "0bee5cbf-5094-4a03-8dce-179fc683babe",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4446,6 +6601,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4462,7 +6621,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "69a1553a-096a-477a-a359-078b085fddbe",
+      "bom-ref": "e0337b1c-c964-4833-8fbb-d24dc3b817ef",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4496,6 +6655,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4512,7 +6675,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "dd5d6cef-9a80-4620-a2d8-95fb1dbe4e9f",
+      "bom-ref": "9eb17292-c240-469e-a93d-d7d974411da5",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4546,6 +6709,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4562,7 +6729,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "198d6113-fbf6-42ba-be8e-def0ac5d7d59",
+      "bom-ref": "c18b0b17-ed87-4fe2-a823-a0d3455fd48e",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4596,6 +6763,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4612,7 +6783,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "21238b3a-fdd5-4c50-94eb-20108eef1a71",
+      "bom-ref": "894dc861-4cde-4b52-a3c2-03cd120778cd",
       "name": "Keccak-256",
       "properties": [
         {
@@ -4646,6 +6817,10 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4662,7 +6837,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b3cc426e-615f-4e4c-b61d-0ffe84d52d50",
+      "bom-ref": "2a444c18-8154-44d5-b431-a69bc2a28714",
       "name": "RIPEMD-160",
       "properties": [
         {
@@ -4696,6 +6871,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ripemd-160"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -4713,7 +6892,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a9757430-f3b2-43da-9b56-231cfdebba50",
+      "bom-ref": "b6edd7d3-8ed6-4774-9d4e-b3a89edcbb7c",
       "name": "SHA-2",
       "properties": [
         {
@@ -4747,6 +6926,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -4766,7 +6953,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "3d31075c-16fb-48fe-bec5-631adf180e05",
+      "bom-ref": "4a124b1d-b146-445c-8034-1801b1420cb0",
       "name": "SHA-2",
       "properties": [
         {
@@ -4800,6 +6987,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -4819,7 +7014,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "fb317979-7e6e-4f9e-a45b-4b19339bb0af",
+      "bom-ref": "c4f576b5-796a-4fe7-8a99-3722ddb9d5ea",
       "name": "SHA-2",
       "properties": [
         {
@@ -4853,6 +7048,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -4872,7 +7075,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b31ddcb0-b9a1-4427-a2a2-d7c7704e8586",
+      "bom-ref": "183b0b19-c265-4df3-a3e9-f8300261f2b6",
       "name": "X25519MLKEM768",
       "properties": [
         {
@@ -4906,6 +7109,18 @@
         {
           "name": "qsi:registry_id",
           "value": "x25519mlkem768"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "conditional"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "unconfirmed"
+        },
+        {
+          "name": "qsi:itsp40062",
+          "value": "tls_group:deferred"
         }
       ],
       "cryptoProperties": {

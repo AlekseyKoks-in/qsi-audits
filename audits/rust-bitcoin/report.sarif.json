@@ -8,8 +8,33 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
+            {
+              "id": "CHAINMAP-QV",
+              "name": "ChainmapQv",
+              "shortDescription": {
+                "text": "Transaction signing for 1 chain(s) relies on elliptic-curve signatures"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "blockchain",
+                  "pq_long_term_risk"
+                ],
+                "security-severity": "5.0"
+              },
+              "fullDescription": {
+                "text": "The project's per-chain modules cover Bitcoin. These chains authorize transactions with ECDSA, Schnorr (BIP-340), which Shor's algorithm breaks on a cryptographically relevant quantum computer. Neither a wallet nor a library can move a chain to post-quantum signatures on its own: the chain has to adopt a scheme first. Post-quantum account signatures of these chains (QSI review of 2026-12-23): Bitcoin — planned: nine protocol developers stated on 3 December 2026 that they intend to draft, by the end of January 2027, a post-quantum signature scheme, its integration into Script and at least one new output type; the hash-based SHRINCS scheme was submitted as a draft BIP on 10 December, and BIP-360 (Pay-to-Merkle-Root) is a draft; none has an activation plan. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. Keep the signing layer crypto-agile per chain (algorithm identifiers in messages and…"
+              },
+              "help": {
+                "text": "The project's per-chain modules cover Bitcoin. These chains authorize transactions with ECDSA, Schnorr (BIP-340), which Shor's algorithm breaks on a cryptographically relevant quantum computer. Neither a wallet nor a library can move a chain to post-quantum signatures on its own: the chain has to adopt a scheme first. Post-quantum account signatures of these chains (QSI review of 2026-12-23): Bitcoin — planned: nine protocol developers stated on 3 December 2026 that they intend to draft, by the end of January 2027, a post-quantum signature scheme, its integration into Script and at least one new output type; the hash-based SHRINCS scheme was submitted as a draft BIP on 10 December, and BIP-360 (Pay-to-Merkle-Root) is a draft; none has an activation plan. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. Keep the signing layer crypto-agile per chain (algorithm identifiers in messages and storage, room for larger keys and signatures) and track each chain's post-quantum proposals, so that a new scheme can be added when a chain activates it. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Chains are recognized from the names of the message definitions (.proto files and packages) and of per-chain code directories (one module per chain, such as packages/coin-bitcoin or rust/apps/ethereum). Not counted: copies of third-party code bundled in the tree, packages of a chain's own node or of a protocol, and the chains of a copied hardware-wallet protocol that the wallet's own code does not use. The schemes are the chains' documented account signatures, not an analysis of the wallet's signing code. The post-quantum status of each chain is QSI's reading of the chain's releases and published plans on the review date; plans and dates change."
+              },
+              "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
             {
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
@@ -90,8 +115,26 @@
       },
       "results": [
         {
-          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleId": "CHAINMAP-QV",
           "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Transaction signing for 1 chain(s) relies on elliptic-curve signatures"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "0f1866f57949bcc0f570965f128a101d"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71845",
+            "severity": "medium",
+            "confidence": "high",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (7 file(s))"
@@ -100,7 +143,7 @@
             "qsiFindingKey/v1": "e4a7477d9ffc12eb0bd0186a2fe1f3a0"
           },
           "properties": {
-            "qsiId": "QSI-2026-49191",
+            "qsiId": "QSI-2026-71841",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -109,7 +152,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable ECDSA: transaction and message signing (8 file(s))"
@@ -118,7 +161,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-49192",
+            "qsiId": "QSI-2026-71842",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -127,7 +170,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable ECDSA: role not determined (4 file(s))"
@@ -136,7 +179,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-49193",
+            "qsiId": "QSI-2026-71843",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -145,7 +188,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable Schnorr (BIP-340): role not determined (3 file(s))"
@@ -154,7 +197,7 @@
             "qsiFindingKey/v1": "606525f239b63ec48e5f0094cfd33a41"
           },
           "properties": {
-            "qsiId": "QSI-2026-49194",
+            "qsiId": "QSI-2026-71844",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -163,7 +206,7 @@
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "note",
           "message": {
             "text": "No post-quantum capable cryptographic library detected"
@@ -172,7 +215,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-49195",
+            "qsiId": "QSI-2026-71846",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -181,7 +224,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "bare-metal 0.2.5: informational advisory RUSTSEC-2026-0110 (unmaintained) (dependency: crates.io/bare-metal@0.2.5)"
@@ -190,7 +233,7 @@
             "qsiFindingKey/v1": "7442b1c54fc03c4c83f5aba63caf750d"
           },
           "properties": {
-            "qsiId": "QSI-2026-49196",
+            "qsiId": "QSI-2026-71847",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -199,13 +242,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/rust-bitcoin @ f127ba2ae14e/2f9ae3ff-79a4-4fec-a853-7dcdf4fcdb1f"
+        "id": "qsi/rust-bitcoin @ f127ba2ae14e/70c97d95-ec8a-43ec-b52e-e708d1a44bd7"
       },
       "properties": {
-        "qsiContentSha256": "f4dc3e0b70ab65b8fe5c47e906dfac4613a025b492d02c58dcfa8542da6e62b3",
+        "qsiContentSha256": "77216602b7d22e5ef8b8caa29cba9f0330987ee93a8b8e3df82ae86ae155d249",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T11:10:57.181769+00:00",
+        "qsiGeneratedAt": "2026-12-24T20:09:50.175044+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

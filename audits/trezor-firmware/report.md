@@ -4,12 +4,12 @@
 | | |
 |---|---|
 | Организация | QSI |
-| Дата отчёта | 2026-12-09 21:27 UTC |
+| Дата отчёта | 2026-12-24 20:08 UTC |
 | Версия отчёта | 1 |
-| Запуск аудита | cf68a783-4e57-4e97-8b5b-de38bcb53cd2 (Документальный аудит) |
-| Версия анализатора | qsi-engine 1.39.0 |
+| Запуск аудита | 00c923cf-a11f-4b89-9409-1a885bcf138c (Документальный аудит) |
+| Версия анализатора | qsi-engine 1.57.0 |
 | Профиль риска | Криптобиржа, кастодиан или кошелёк |
-| SHA-256 содержимого | `4aa314d84345655ec95f888196ad646396f79f3d476cbae79ff912514fa6b7cd` |
+| SHA-256 содержимого | `264df19a13e1e0e5e5925bd29ad1aba485b168ab6175b6cca9624749a191003a` |
 | Ключ подписи (отпечаток SHA-256 ключа Ed25519, затем ML-DSA-65, если он подписывает вместе с ним; подпись — отдельный файл report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > Отчёт содержит результаты автоматизированного и документального анализа в указанных границах. Он не является юридическим заключением, сертификацией или подтверждением соответствия какому-либо стандарту.
 
@@ -19,14 +19,14 @@
 - Высокая: **0**
 - Средняя: **11**
 - Низкая: **0**
-- Информационная: **0**
+- Информационная: **1**
 
 - Подтверждённая техническая уязвимость: 0
 - Известная уязвимая версия компонента: 0
 - Подтверждённая ошибка конфигурации: 0
 - Потенциальный криптографический риск: 0
 - Долгосрочный постквантовый риск: 11
-- Рекомендация по улучшению: 0
+- Рекомендация по улучшению: 1
 - Недостаточность данных: 0
 
 Неравенство Моски (x + y > z): x = 10, y = 5, z = 8 → при этом сценарии миграция завершится слишком поздно. _z — плановое допущение профиля риска, а не прогноз. Публично известного криптографически значимого квантового компьютера сегодня не существует._
@@ -41,21 +41,23 @@
 
 Репозиторий: <https://github.com/trezor/trezor-firmware> @ `72489948b3c44a37598de9da658be28e4fabb4ae` — ссылки в доказательствах открывают строки на этом коммите.
 
-411 файлов, всего 2378051 байт, редактирований: 0; список SHA-256 по файлам — в приложении C.
+413 файлов, всего 2385086 байт, редактирований: 0; список SHA-256 по файлам — в приложении C.
 
 ## 3. Методология
 
 | Область | Статус | Количество | Примеры |
 |---|---|---|---|
-| source_code | проверено | 374 | common/protob/check.py: 49 lines scanned with 23 rule patterns and 360 registry patterns; common/protob/graph.py: 76 lines scanned with 23 rule patterns and 360 registry patterns; core/embed/projects/bootloader/bootui.c: 139 lines scanned with 23 rule patterns and 360 registry patterns |
+| source_code | проверено | 374 | common/protob/check.py: 49 lines scanned with 34 rule patterns and 547 registry patterns; common/protob/graph.py: 76 lines scanned with 34 rule patterns and 547 registry patterns; core/embed/projects/bootloader/bootui.c: 139 lines scanned with 34 rule patterns and 547 registry patterns |
 | dependencies | проверено | 2 | core/embed/projects/bootloader/Cargo.toml: 9 dependencies parsed (0 pinned); core/embed/sec/Cargo.toml: 6 dependencies parsed (0 pinned) |
 | certificates | ошибка (не проверено) | 4 | core/embed/sec/optiga/unix/certs/T2B1.der: not a PEM file and not a DER certificate either; it could not be parsed (ValueError); core/embed/sec/optiga/unix/certs/T3B1.der: not a PEM file and not a DER certificate either; it could not be parsed (ValueError); core/embed/sec/optiga/unix/certs/T3T1.der: not a PEM file and not a DER certificate either; it could not be parsed (ValueError) |
 | certificates_and_keys | проверено | 5 | core/embed/sec/optiga/unix/certs/T2B1.der: certificates/keys parsed; core/embed/sec/optiga/unix/certs/T3B1.der: certificates/keys parsed; core/embed/sec/optiga/unix/certs/T3T1.der: certificates/keys parsed |
-| chain_map | проверено | 13 | common/protob/messages-benchmark.proto: Bitcoin; common/protob/messages-bitcoin.proto: Bitcoin; common/protob/messages-cardano.proto: Cardano |
-| entropy | проверено | 1 | random-number generation: 373 code files read with 722 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| chain_map | проверено | 12 | common/protob/messages-bitcoin.proto: Bitcoin; common/protob/messages-cardano.proto: Cardano; common/protob/messages-eos.proto: EOS |
+| entropy | проверено | 1 | random-number generation: 373 code files read with 735 macro definitions from the tree and 3 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | key_storage | проверено | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
+| size_limits | проверено | 1 | 13 place(s) in 5 of 296 file(s) fix the size of a signature or public key without naming its algorithm |
 | govulncheck | проверено | 1 | govulncheck: none of the 1 Go module(s) holds a product package, so there was no call graph to build; crypto/tests/wycheproof (no product packages in this module) |
 | osv_advisories | не проверено | 1 | no exactly pinned versions to query |
+| bn254 | не проверено | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Длинные списки здесь сгруппированы; полный список по файлам — в JSON-версии отчёта, подписанной тем же ключом._
 
@@ -66,30 +68,31 @@ _Длинные списки здесь сгруппированы; полный
 - certificates — ошибка (не проверено): core/embed/sec/optiga/unix/certs/T3T1.der: not a PEM file and not a DER certificate either; it could not be parsed (ValueError)
 - certificates — ошибка (не проверено): core/embed/sec/optiga/unix/certs/T3W1.der: not a PEM file and not a DER certificate either; it could not be parsed (ValueError)
 - osv_advisories — не проверено: no exactly pinned versions to query
+- bn254 — не проверено: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Краткое описание архитектуры
 
-Static review of the source tree trezor-firmware at 72489948b3c44a37598de9da658be28e4fabb4ae. 411 files analysed; of 887 files, 441 are test, fuzzing, benchmark or example code and were left out, 35 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. The review was restricted to 4 path(s) of the repository: common/protob, core/embed/projects/bootloader, core/embed/sec, crypto; 5037 files outside them were not read. Files no analyzer reads include: common/protob/.gitignore, common/protob/Makefile, common/protob/pb2py, common/protob/protocol.md, core/embed/projects/bootloader/.changelog.d/.gitignore. No requests were sent to the owner's systems.
+Static review of the source tree trezor-firmware at 72489948b3c44a37598de9da658be28e4fabb4ae. 413 files analysed; of 887 files, 442 are test, fuzzing, benchmark or example code and were left out, 32 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. The review was restricted to 4 path(s) of the repository: common/protob, core/embed/projects/bootloader, core/embed/sec, crypto; 5037 files outside them were not read. Files no analyzer reads include: core/embed/projects/bootloader/protob/pb/messages-debug.options, core/embed/projects/bootloader/protob/pb/.gitignore, core/embed/projects/bootloader/.changelog.d/.gitignore, common/protob/.gitignore, crypto/tools/.gitignore. No requests were sent to the owner's systems.
 
 ## 6. Общая оценка состояния безопасности
 
 - Ориентировочный индекс состояния: **100** / 100 — _Рассчитан по находкам в области проверки (подтверждённые и потенциальные проблемы, взвешенные по серьёзности). Ориентировочный; не сравним между аудитами с разной областью._
-- Доля квантово-уязвимых элементов инвентаризации: 65.5%
+- Доля квантово-уязвимых элементов инвентаризации: 59.0%
 
 ## 7. Подробное описание находок
 
-### QSI-2026-58672 — Подпись транзакций для сетей (11) основана на подписях на эллиптических кривых
+### QSI-2026-71760 — Подпись транзакций для сетей (11) основана на подписях на эллиптических кривых
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** True by construction and the most important row in the report for planning. The protobuf message definitions in common/protob cover 11 chains whose signature schemes are fixed by consensus, not by the wallet: Bitcoin, Cardano, EOS, Ethereum and EVM, Monero, NEM, Solana, Stellar, Tezos, Tron, XRP. The wallet cannot migrate any of them unilaterally, so the deliverable here is a readiness map, not a code change — which is exactly why this belongs in an inventory rather than a vulnerability list.
 - Затронутый актив: `chain-map`
-- Источник данных: common/protob/messages-benchmark.proto
+- Источник данных: common/protob/messages-bitcoin.proto
 - Метод обнаружения: Определения сообщений (.proto) и каталоги кода по сетям сопоставлены с таблицей схем подписи сетей QSI и с её проверкой постквантовых подписей аккаунтов в этих сетях.
-- Анализатор: chain_map 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: chain_map 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 56.8 / 100
 - CVSS v3.1: неприменимо
 
-Определения сообщений кошелька охватывают сети: Bitcoin, Cardano, EOS, Ethereum and EVM chains, Monero, NEM, Solana, Stellar, Tezos, Tron, XRP Ledger. Эти сети авторизуют транзакции подписями ECDSA, Ed25519, Schnorr (BIP-340), которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Постквантовые подписи аккаунтов в этих сетях (проверка QSI от 09.12.2026): Tron — только тестовая сеть: аккаунты FN-DSA-512 и ML-DSA-44 в тестовой сети Nile с июня 2026 г.; в основной сети (java-tron 4.8.2.4) постквантовых подписей нет, срок не объявлен; Bitcoin — в планах: BIP-360 (Pay-to-Merkle-Root) — черновик, плана активации нет; Ethereum and EVM chains — в планах: в Ethereum прекомпиляции для проверки подписей ML-DSA (EIP-8051, EIP-8355) и Falcon (EIP-8052) — черновики, ни в одно обновление не включены; другие сети EVM решают сами; Solana — в планах: нативная программа для заранее зарегистрированных постквантовых ключей восстановления (Falcon-512, ML-DSA-44, SLH-DSA-128s) запланирована на I квартал 2027 г., цель — 31 марта 2027 г.; кошелькам предлагают поддержать регистрацию резервных ключей и доказательства Ed25519-PoKoS; Stellar — в планах: по плану квантовой готовности SDF проверка подписей ML-DSA появится в Soroban для контрактных аккаунтов в 2026 г., а постквантовые подписанты обычных аккаунтов — через Core Advancement Proposal в 2027 г.; адреса сохраняются; XRP Ledger — в планах: дорожная карта Ripple (апрель 2026 г.) — полный переход на постквантовые подписи через новую поправку (amendment) не позднее 2028 г.
+Определения сообщений кошелька охватывают сети: Bitcoin, Cardano, EOS, Ethereum and EVM chains, Monero, NEM, Solana, Stellar, Tezos, Tron, XRP Ledger. Эти сети авторизуют транзакции подписями ECDSA, Ed25519, Schnorr (BIP-340), которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Ни кошелёк, ни библиотека не могут сами перевести сеть на постквантовые подписи: сначала схему должна принять сеть. Постквантовые подписи аккаунтов в этих сетях (проверка QSI от 23.12.2026): Stellar — доступно в основной сети: Soroban проверяет подписи ML-DSA-44, ML-DSA-65 и ML-DSA-87 с протокола 30 (CAP-0087, в основной сети с 23 ноября 2026 г.), так что контрактные аккаунты могут подписывать ML-DSA; постквантовые подписанты обычных аккаунтов с сохранением адресов запланированы через Core Advancement Proposal в 2027 г.; Tron — только тестовая сеть: аккаунты FN-DSA-512 и ML-DSA-44 в тестовой сети Nile с июня 2026 г. (TIP-899, черновик); 8 декабря 2026 г. java-tron принял этот код в ветку release_post_quantum, но основная сеть (java-tron 4.8.3 от 21 декабря 2026 г.) поддерживает только ECDSA, срок не объявлен; Bitcoin — в планах: девять разработчиков протокола 3 декабря 2026 г. заявили, что к концу января 2027 г. подготовят черновики: постквантовую схему подписи, её встраивание в Script и хотя бы один новый тип выходов; хеш-подпись SHRINCS 10 декабря подана черновиком BIP, BIP-360 (Pay-to-Merkle-Root) — черновик; плана активации нет ни у одного; Ethereum and EVM chains — в планах: в обновление Ethereum Hegotá (дата активации не назначена) включены фрейм-транзакции (EIP-8141, черновик) с проверкой хеш-подписи leanSPHINCS на уровне протокола (в черновике от 22 декабря 2026 г. ключ 40 байт, подпись 6772 байта); прекомпиляции для проверки ML-DSA и Falcon (EIP-8051, EIP-8052) — черновики, а EIP-8355 для Hegotá отклонён; другие сети EVM решают сами, и две уже дают смарт-аккаунтам проверять постквантовые подписи прекомпиляцией: Arc от Circle — SLH-DSA-SHA2-128s в основной сети, BNB Smart Chain — ML-DSA-65 и SLH-DSA-SHA2-128s в тестовой сети с 21 декабря 2026 г. (BEP-736; в основной — ориентировочно во второй половине января 2027 г.); в Tempo с обновлением T15, намеченным на 12 января 2027 г., аккаунт сможет перейти на ключ SLH-DSA-SHAKE-128s или ML-DSA-65, сохранив адрес; Solana — в планах: по плану Solana Foundation от 17 декабря 2026 г. постквантовые подписи транзакций, первой ML-DSA-44, появятся в основной сети в феврале 2027 г. вслед за увеличением размера транзакции (8 кБ в январе, 12 кБ в феврале); к ним прилагается программа для заранее зарегистрированных ключей восстановления (Falcon-512, ML-DSA-44, SLH-DSA-128s); XRP Ledger — в планах: запрос на слияние в rippled (открыт с 3 декабря 2026 г.) добавляет ключи ML-DSA-44 за новой поправкой Quantum, а в сети AlphaNet фонд XRPL отрепетировал смену ключей валидаторов с четырьмя алгоритмами; дорожная карта Ripple (апрель 2026 г.) — полный переход на постквантовые подписи через новую поправку (amendment) не позднее 2028 г.
 
 **Возможные последствия.** Когда появится CRQC, атакующий, увидевший открытый ключ аккаунта, сможет вычислить закрытый ключ и вывести средства; когда ключи раскрываются, зависит от сети (повторное использование адресов, модель аккаунтов).
 
@@ -100,12 +103,6 @@ Static review of the source tree trezor-firmware at 72489948b3c44a37598de9da658b
 ```
 
 **Подтверждающие доказательства.**
-
-_file_excerpt · [common/protob/messages-benchmark.proto](https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-benchmark.proto#L2) · line 2 · SHA-256 d58a0f922546e5589a782c4c431b203a948e0ba3367b16acc48b083757337b57_
-
-```
-package hw.trezor.messages.bitcoin;
-```
 
 _file_excerpt · [common/protob/messages-bitcoin.proto](https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/common/protob/messages-bitcoin.proto#L2) · line 2 · SHA-256 d58a0f922546e5589a782c4c431b203a948e0ba3367b16acc48b083757337b57_
 
@@ -181,18 +178,18 @@ package hw.trezor.messages.tron;
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Сети распознаются по именам определений сообщений (файлы .proto и пакеты) и каталогов кода по сетям (модуль на каждую сеть, например packages/coin-bitcoin или rust/apps/ethereum). Не учитываются копии стороннего кода в дереве, пакеты собственного узла сети или протокола и сети скопированного протокола аппаратного кошелька, которые собственный код кошелька не использует. Схемы — документированные подписи аккаунтов сетей, а не анализ кода подписи кошелька. Постквантовое состояние каждой сети — прочтение QSI её выпусков и опубликованных планов на дату проверки; планы и сроки меняются.
 
-**Рекомендация.** Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Сохраняйте криптогибкость слоя подписи по каждой сети (идентификаторы алгоритмов в сообщениях и хранилище, место под более длинные ключи и подписи) и отслеживайте постквантовые предложения сетей, чтобы добавить новую схему, когда сеть её активирует.
+**Рекомендация.** Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Stellar уже принимает постквантовые подписи аккаунтов: предложите их пользователям сейчас, как позволяет каждая сеть. Сохраняйте криптогибкость слоя подписи по каждой сети (идентификаторы алгоритмов в сообщениях и хранилище, место под более длинные ключи и подписи) и отслеживайте постквантовые предложения сетей, чтобы добавить новую схему, когда сеть её активирует.
 
 **Повторная проверка.** Повторить, когда сеть активирует постквантовую схему подписи или кошелёк добавит её поддержку.
 
-### QSI-2026-58662 — Квантово-уязвимый Ed25519: проверка прошивки и загрузки (корень доверия) (2 файл(ов))
+### QSI-2026-71750 — Квантово-уязвимый Ed25519: проверка прошивки и загрузки (корень доверия) (2 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry a role the engine determined and review agrees with, each checked against the cited file. Ed25519 at core/embed/sec/image/boot_header.c:81 and image.c is firmware and boot verification, with the public keys fixed in the bootloader. **It must not be called unmigrated, because this vendor has already started**: SLH-DSA appears in that same boot_header.c at line 30, there is a whole ML-DSA-44 module at core/embed/sec/mldsa44/, MCU attestation uses ML-DSA (core/embed/sec/mcu_attestation/), and the tree ships an X.509 certificate with an ML-DSA-44 public key (core/embed/sec/secret/unix/certs/T3W1.der). The inventory carries those seven rows as post-quantum. So the correct reading of this repository is a root of trust **mid-transition**, carrying both schemes, and the Ed25519 rows are what remains of the classical half rather than evidence that nothing has been done. Trezor is the most advanced repository in this portfolio on post-quantum readiness, and any report that presents it otherwise is wrong on a point its own engineers would see immediately. X25519 at core/embed/sec/tropic/tropic.c:383 plus crypto/noise_kk1.c and noise_xxpsk3.c is channel key exchange with the Tropic01 secure element over Noise — recordable now, decryptable later, and the standard answer is a hybrid exchange. ECDSA at crypto/bip32.c:40, crypto/secp256k1.c and crypto/zkp_bip340.c, and Schnorr (BIP-340) at crypto/zkp_bip340.c:139, are transaction signing. Ed25519 at crypto/bip32.c:477, crypto/nem.c and nem.h is transaction signing on the NEM path.
 - Затронутый актив: `source-code:Ed25519:root_of_trust`
 - Источник данных: core/embed/sec/image/boot_header.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 43.4 / 100
 - CVSS v3.1: неприменимо
 
@@ -246,14 +243,14 @@ _file_excerpt · [core/embed/sec/image/image.c](https://github.com/trezor/trezor
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58664 — Квантово-уязвимый X25519: обмен ключами в канале (TLS, Noise, рукопожатия) (3 файл(ов))
+### QSI-2026-71752 — Квантово-уязвимый X25519: обмен ключами в канале (TLS, Noise, рукопожатия) (3 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry a role the engine determined and review agrees with, each checked against the cited file. Ed25519 at core/embed/sec/image/boot_header.c:81 and image.c is firmware and boot verification, with the public keys fixed in the bootloader. **It must not be called unmigrated, because this vendor has already started**: SLH-DSA appears in that same boot_header.c at line 30, there is a whole ML-DSA-44 module at core/embed/sec/mldsa44/, MCU attestation uses ML-DSA (core/embed/sec/mcu_attestation/), and the tree ships an X.509 certificate with an ML-DSA-44 public key (core/embed/sec/secret/unix/certs/T3W1.der). The inventory carries those seven rows as post-quantum. So the correct reading of this repository is a root of trust **mid-transition**, carrying both schemes, and the Ed25519 rows are what remains of the classical half rather than evidence that nothing has been done. Trezor is the most advanced repository in this portfolio on post-quantum readiness, and any report that presents it otherwise is wrong on a point its own engineers would see immediately. X25519 at core/embed/sec/tropic/tropic.c:383 plus crypto/noise_kk1.c and noise_xxpsk3.c is channel key exchange with the Tropic01 secure element over Noise — recordable now, decryptable later, and the standard answer is a hybrid exchange. ECDSA at crypto/bip32.c:40, crypto/secp256k1.c and crypto/zkp_bip340.c, and Schnorr (BIP-340) at crypto/zkp_bip340.c:139, are transaction signing. Ed25519 at crypto/bip32.c:477, crypto/nem.c and nem.h is transaction signing on the NEM path.
 - Затронутый актив: `source-code:X25519:channel`
 - Источник данных: core/embed/sec/tropic/tropic.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -323,14 +320,14 @@ _file_excerpt · [crypto/noise_xxpsk3.c](https://github.com/trezor/trezor-firmwa
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58665 — Квантово-уязвимый ECDSA: подпись транзакций и сообщений (4 файл(ов))
+### QSI-2026-71753 — Квантово-уязвимый ECDSA: подпись транзакций и сообщений (4 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry a role the engine determined and review agrees with, each checked against the cited file. Ed25519 at core/embed/sec/image/boot_header.c:81 and image.c is firmware and boot verification, with the public keys fixed in the bootloader. **It must not be called unmigrated, because this vendor has already started**: SLH-DSA appears in that same boot_header.c at line 30, there is a whole ML-DSA-44 module at core/embed/sec/mldsa44/, MCU attestation uses ML-DSA (core/embed/sec/mcu_attestation/), and the tree ships an X.509 certificate with an ML-DSA-44 public key (core/embed/sec/secret/unix/certs/T3W1.der). The inventory carries those seven rows as post-quantum. So the correct reading of this repository is a root of trust **mid-transition**, carrying both schemes, and the Ed25519 rows are what remains of the classical half rather than evidence that nothing has been done. Trezor is the most advanced repository in this portfolio on post-quantum readiness, and any report that presents it otherwise is wrong on a point its own engineers would see immediately. X25519 at core/embed/sec/tropic/tropic.c:383 plus crypto/noise_kk1.c and noise_xxpsk3.c is channel key exchange with the Tropic01 secure element over Noise — recordable now, decryptable later, and the standard answer is a hybrid exchange. ECDSA at crypto/bip32.c:40, crypto/secp256k1.c and crypto/zkp_bip340.c, and Schnorr (BIP-340) at crypto/zkp_bip340.c:139, are transaction signing. Ed25519 at crypto/bip32.c:477, crypto/nem.c and nem.h is transaction signing on the NEM path.
 - Затронутый актив: `source-code:ECDSA:transaction_signing`
 - Источник данных: crypto/bip32.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -424,14 +421,14 @@ _file_excerpt · [crypto/zkp_bip340.c](https://github.com/trezor/trezor-firmware
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58668 — Квантово-уязвимый Ed25519: подпись транзакций и сообщений (3 файл(ов))
+### QSI-2026-71756 — Квантово-уязвимый Ed25519: подпись транзакций и сообщений (3 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry a role the engine determined and review agrees with, each checked against the cited file. Ed25519 at core/embed/sec/image/boot_header.c:81 and image.c is firmware and boot verification, with the public keys fixed in the bootloader. **It must not be called unmigrated, because this vendor has already started**: SLH-DSA appears in that same boot_header.c at line 30, there is a whole ML-DSA-44 module at core/embed/sec/mldsa44/, MCU attestation uses ML-DSA (core/embed/sec/mcu_attestation/), and the tree ships an X.509 certificate with an ML-DSA-44 public key (core/embed/sec/secret/unix/certs/T3W1.der). The inventory carries those seven rows as post-quantum. So the correct reading of this repository is a root of trust **mid-transition**, carrying both schemes, and the Ed25519 rows are what remains of the classical half rather than evidence that nothing has been done. Trezor is the most advanced repository in this portfolio on post-quantum readiness, and any report that presents it otherwise is wrong on a point its own engineers would see immediately. X25519 at core/embed/sec/tropic/tropic.c:383 plus crypto/noise_kk1.c and noise_xxpsk3.c is channel key exchange with the Tropic01 secure element over Noise — recordable now, decryptable later, and the standard answer is a hybrid exchange. ECDSA at crypto/bip32.c:40, crypto/secp256k1.c and crypto/zkp_bip340.c, and Schnorr (BIP-340) at crypto/zkp_bip340.c:139, are transaction signing. Ed25519 at crypto/bip32.c:477, crypto/nem.c and nem.h is transaction signing on the NEM path.
 - Затронутый актив: `source-code:Ed25519:transaction_signing`
 - Источник данных: crypto/bip32.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -501,14 +498,14 @@ _file_excerpt · [crypto/nem.h](https://github.com/trezor/trezor-firmware/blob/7
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58671 — Квантово-уязвимый Schnorr (BIP-340): подпись транзакций и сообщений (1 файл(ов))
+### QSI-2026-71759 — Квантово-уязвимый Schnorr (BIP-340): подпись транзакций и сообщений (1 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** The remaining rows carry a role the engine determined and review agrees with, each checked against the cited file. Ed25519 at core/embed/sec/image/boot_header.c:81 and image.c is firmware and boot verification, with the public keys fixed in the bootloader. **It must not be called unmigrated, because this vendor has already started**: SLH-DSA appears in that same boot_header.c at line 30, there is a whole ML-DSA-44 module at core/embed/sec/mldsa44/, MCU attestation uses ML-DSA (core/embed/sec/mcu_attestation/), and the tree ships an X.509 certificate with an ML-DSA-44 public key (core/embed/sec/secret/unix/certs/T3W1.der). The inventory carries those seven rows as post-quantum. So the correct reading of this repository is a root of trust **mid-transition**, carrying both schemes, and the Ed25519 rows are what remains of the classical half rather than evidence that nothing has been done. Trezor is the most advanced repository in this portfolio on post-quantum readiness, and any report that presents it otherwise is wrong on a point its own engineers would see immediately. X25519 at core/embed/sec/tropic/tropic.c:383 plus crypto/noise_kk1.c and noise_xxpsk3.c is channel key exchange with the Tropic01 secure element over Noise — recordable now, decryptable later, and the standard answer is a hybrid exchange. ECDSA at crypto/bip32.c:40, crypto/secp256k1.c and crypto/zkp_bip340.c, and Schnorr (BIP-340) at crypto/zkp_bip340.c:139, are transaction signing. Ed25519 at crypto/bip32.c:477, crypto/nem.c and nem.h is transaction signing on the NEM path.
 - Затронутый актив: `source-code:Schnorr (BIP-340):transaction_signing`
 - Источник данных: crypto/zkp_bip340.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 41.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -546,14 +543,14 @@ _file_excerpt · [crypto/zkp_bip340.c](https://github.com/trezor/trezor-firmware
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58663 — Квантово-уязвимый ECDSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (2 файл(ов))
+### QSI-2026-71751 — Квантово-уязвимый ECDSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (2 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Correct and worth separating from transaction signing. The anchors are core/embed/sec/optiga/ optiga_commands.c:1055 and optiga/unix/optiga.c — the Infineon OPTIGA secure element, which the device uses for device attestation and pairing rather than for spending. Short-lived authentication survives until a CRQC exists; a device identity that outlives the hardware does not, so this is a replace-at-next-hardware- revision item, not a firmware-update item.
 - Затронутый актив: `source-code:ECDSA:authentication`
 - Источник данных: core/embed/sec/optiga/optiga_commands.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -591,14 +588,14 @@ _file_excerpt · [core/embed/sec/optiga/unix/optiga.c](https://github.com/trezor
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58666 — Квантово-уязвимый ECDH: роль не определена (2 файл(ов))
+### QSI-2026-71754 — Квантово-уязвимый ECDH: роль не определена (2 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Role resolved. crypto/bip32.c:702 is inside hdnode_get_shared_key: it calls curve25519_scalarmult(session_key + 1, node->private_key, peer_public_key + 1) and returns "ECDH is not supported" for any other curve. So this is ECDH between a BIP-32 node's private key and a peer public key, producing a session key for the identity and encryption features (SLIP-0017 style), not for spending. Harvest-now-decrypt-later applies to anything wrapped under such a session key, and because the node keys are derived from the device seed, a CRQC that recovers one node's private key recovers every session that node ever established. Priority: below transaction signing, above attestation.
 - Затронутый актив: `source-code:ECDH:general`
 - Источник данных: crypto/bip32.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -640,18 +637,18 @@ _file_excerpt · [crypto/zkp_ecdsa.c](https://github.com/trezor/trezor-firmware/
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58667 — Квантово-уязвимый X25519: роль не определена (3 файл(ов))
+### QSI-2026-71755 — Квантово-уязвимый X25519: роль не определена (3 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Role resolved. crypto/bip32.c:485 is inside hdnode_fill_public_key, which dispatches per curve: ed25519_publickey, ed25519_publickey_sha3, ed25519_publickey_keccak, curve25519_scalarmult_basepoint and the Cardano variant. The remaining anchors are crypto/ed25519-donna/ed25519.{c,h}, the vendored implementation. So these rows are the public-key derivation layer feeding the signing and ECDH paths that are inventoried separately, not an independent use. They belong in the inventory because the derivation itself has to change in a post-quantum scheme, but a reader should not count them as extra exposure on top of the signing rows.
 - Затронутый актив: `source-code:X25519:general`
 - Источник данных: crypto/bip32.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -717,18 +714,18 @@ _file_excerpt · [crypto/ed25519-donna/ed25519.h](https://github.com/trezor/trez
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58669 — Квантово-уязвимый ECDSA: роль не определена (8 файл(ов))
+### QSI-2026-71757 — Квантово-уязвимый ECDSA: роль не определена (8 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Role resolved, and the anchor set is mixed, which matters for scoping. crypto/curves.c, crypto/ecdsa.c and crypto/ecdsa.h are the ECDSA implementation the device signs with — the correct and highest-priority inventory rows. But two of the eight files are not firmware: crypto/setup.py is the build script for the Python bindings, and crypto/tools/bip39bruteforce.c is a standalone demonstration utility. Neither ships on the device, so a migration plan should carry the three implementation files and drop those two. Flagging this rather than dismissing the whole finding: the rule is right, its file list is broader than the deployed surface.
 - Затронутый актив: `source-code:ECDSA:general`
 - Источник данных: crypto/curves.c
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -830,14 +827,14 @@ _file_excerpt · [crypto/tools/bip39bruteforce.c](https://github.com/trezor/trez
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58670 — Квантово-уязвимый Ed25519: роль не определена (4 файл(ов))
+### QSI-2026-71758 — Квантово-уязвимый Ed25519: роль не определена (4 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя
 > **Проверка аналитика (QSI review, 2026-10-28): подтверждено аналитиком.** Role resolved. All four anchors are the vendored ed25519-donna implementation, including its keccak and sha3 variants (crypto/ed25519-donna/ed25519-keccak.h, ed25519-sha3.h, ed25519.c, ed25519.h), which the NEM and Monero paths select through hdnode_fill_public_key. This is the Ed25519 implementation itself: the thing a migration replaces, reached by the transaction-signing rows already counted.
 - Затронутый актив: `source-code:Ed25519:general`
 - Источник данных: crypto/ed25519-donna/ed25519-keccak.h
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:27 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:08 UTC
 - Балл приоритета: 40.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -939,6 +936,58 @@ _file_excerpt · [crypto/ed25519-donna/ed25519.h](https://github.com/trezor/trez
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
+### QSI-2026-71761 — Размеры подписей и ключей заданы без названия алгоритма: мест — 13
+
+- Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Средняя
+- Затронутый актив: `source code`
+- Источник данных: core/embed/sec/image/inc/sec/image.h
+- Метод обнаружения: Классический размер рядом с именем подписи или открытого ключа: в сравнении, массиве, константе, столбце, схеме или списке параметров (v, r, s); размеры, при которых назван алгоритм, хеши, подписи HMAC и вебхуков, тесты, сгенерированный и сторонний код не учтены.
+- Анализатор: size_limits 1.57.0 · 2026-12-24 20:08 UTC
+- Балл приоритета: 30.4 / 100
+- CVSS v3.1: неприменимо
+
+Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 13, файлов: 5. Уровни: код. Первое место — core/embed/sec/image/inc/sec/image.h:56.
+
+**Возможные последствия.** Подпись ML-DSA-65 занимает 3 309 байт, её открытый ключ — 1 952 (FIPS 204), подпись SLH-DSA-128s — 7 856 байт (FIPS 205). Каждое из этих мест их отклонит, поэтому библиотека под ними может быть готова, а продукт — нет. Дольше всего меняются контракты, базы данных и интерфейсы: развёрнутый контракт новой длине не научить, а от остального зависят другие системы. Это работа для плана перехода, а не слабость сегодня.
+
+**Шаги воспроизведения.**
+
+```
+Откройте core/embed/sec/image/inc/sec/image.h:56 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [core/embed/sec/image/inc/sec/image.h](https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/core/embed/sec/image/inc/sec/image.h#L56) · line 56 · SHA-256 f45ccd750c1b87c2bd9778720267946be7a8fd90cced6720fb5b78234f6eb893_
+
+```
+   56 |   uint8_t sig[64];
+```
+
+_file_excerpt · [crypto/bip32.c](https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/bip32.c#L108) · line 108 · SHA-256 ef70b8a9ee42c0224161defe8ff081503ade411d2aa15df6a3deb0d72b9553b5_
+
+```
+  108 |                                 const uint8_t public_key[33]) {
+```
+
+_file_excerpt · [crypto/hash_to_curve.c](https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/crypto/hash_to_curve.c#L398) · line 398 · SHA-256 65da04ceae00d84b32b82c4d3bbcacca4ad0337c76fd93e8cbccc056847b6938_
+
+```
+  398 | bool hash_to_curve_optiga(const uint8_t input[32], uint8_t public_key[65]) {
+```
+
+_file_excerpt · [core/embed/sec/image/inc/sec/image.h](https://github.com/trezor/trezor-firmware/blob/72489948b3c44a37598de9da658be28e4fabb4ae/core/embed/sec/image/inc/sec/image.h#L33) · line 33 · SHA-256 0ce103ba66b290d81465b7c3e51a71fb82edbd4f7df88ce9ddb11ba65b1c72b5_
+
+```
+   33 | #define IMAGE_SIG_SIZE 65
+```
+
+**Ограничения проверки.** Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта.
+
+**Рекомендация.** В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
 
 ## 8. Постквантовая оценка
 
@@ -981,11 +1030,11 @@ _Уровни: 0 — нет; 1 — есть, но не подключено; 2 �
 
 | Роль | Алгоритмы (файлы) | ID | Первый шаг |
 |---|---|---|---|
-| **проверка прошивки и загрузки (корень доверия)** | Ed25519 (2) | QSI-2026-58662 | Запланируйте гибридную подпись прошивки (классическая плюс ML-DSA или SLH-DSA, обе обязательны) и способ доставить новые ключи обновлением загрузчика |
-| **обмен ключами в канале (TLS, Noise, рукопожатия)** | X25519 (3) | QSI-2026-58664 | Переведите рукопожатие на гибридный обмен ключами (X25519MLKEM768 в TLS 1.3; гибридный KEM в протоколах на основе Noise) |
-| **подпись транзакций и сообщений** | ECDSA (17), Ed25519 (16), Schnorr (BIP-340) (14) | QSI-2026-58665, QSI-2026-58668, QSI-2026-58671, QSI-2026-58672 | Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями |
-| **аутентификация и идентификация (сертификаты, токены, аттестация устройств)** | ECDSA (2) | QSI-2026-58663 | Делайте учётные данные краткоживущими и планируйте сертификаты, токены и ключи ML-DSA по мере поддержки в экосистеме |
-| **роль не определена** | ECDSA (8), Ed25519 (4), X25519 (3), ECDH (2) | QSI-2026-58666, QSI-2026-58667, QSI-2026-58669, QSI-2026-58670 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости |
+| **проверка прошивки и загрузки (корень доверия)** | Ed25519 (2) | QSI-2026-71750 | Запланируйте гибридную подпись прошивки (классическая плюс ML-DSA или SLH-DSA, обе обязательны) и способ доставить новые ключи обновлением загрузчика |
+| **обмен ключами в канале (TLS, Noise, рукопожатия)** | X25519 (3) | QSI-2026-71752 | Переведите рукопожатие на гибридный обмен ключами (X25519MLKEM768 в TLS 1.3; гибридный KEM в протоколах на основе Noise) |
+| **подпись транзакций и сообщений** | ECDSA (16), Ed25519 (15), Schnorr (BIP-340) (13) | QSI-2026-71753, QSI-2026-71756, QSI-2026-71759, QSI-2026-71760 | Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями |
+| **аутентификация и идентификация (сертификаты, токены, аттестация устройств)** | ECDSA (2) | QSI-2026-71751 | Делайте учётные данные краткоживущими и планируйте сертификаты, токены и ключи ML-DSA по мере поддержки в экосистеме |
+| **роль не определена** | ECDSA (8), Ed25519 (4), X25519 (3), ECDH (2) | QSI-2026-71754, QSI-2026-71755, QSI-2026-71757, QSI-2026-71758 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости |
 
 _Роль определяется по путям файлов, именам функций и коду вокруг совпадений; проверка её подтверждает. Сначала — ключи корня доверия и обёрнутые ключи: их трудно заменить или можно записать уже сегодня._
 Анкета готовности для проекта не заполнялась.
@@ -994,37 +1043,38 @@ _Роль определяется по путям файлов, именам ф
 
 | Квантовый алгоритм | Действие | Модель атаки | Алгоритмы из инвентаризации (строк) | Что это значит для аудита |
 |---|---|---|---|---|
-| Алгоритм Шора — дискретный логарифм на эллиптических кривых | взламывает | Q1 | ECDH (2), ECDSA (27), Ed25519 (29), Schnorr (BIP-340) (4), X25519 (12) | Ключи на эллиптических кривых, по оценкам, падут раньше ключей RSA сопоставимой классической стойкости. В блокчейнах первыми под угрозой монеты, чей открытый ключ уже опубликован (повторно используемые адреса, выходы pay-to-public-key и Taproot); планируйте переход на постквантовые подписи и до этого избегайте повторного использования ключей. |
-| Алгоритм Гровера — поиск ключа и прообразов | ослабляет (более длинные ключи восстанавливают запас) | Q1 | BLAKE2 (5), ChaCha20-Poly1305 (2), HMAC (4), Keccak-256 (4), PBKDF2 (2), Poly1305 (3), RC4 (2), RIPEMD-160 (2), SHA-1 (1), SHA-2 (2), SHA-3 (5), SLH-DSA (1) | Не взлом. Ключи 256 бит (AES-256, ChaCha20) сохраняют хороший запас; AES-128 соответствует категории 1 NIST, но некоторые регуляторы требуют 256-битных ключей в квантово-устойчивых системах (см. запись AES-128). Для долгоживущих данных предпочитайте 256-битные ключи; 256-битные хеши для стойкости к прообразам менять не нужно. |
+| Алгоритм Шора — дискретный логарифм на эллиптических кривых | взламывает | Q1 | ECDH (2), ECDSA (26), Ed25519 (29), Schnorr (BIP-340) (3), X25519 (12) | Ключи на эллиптических кривых, по оценкам, падут раньше ключей RSA сопоставимой классической стойкости. В блокчейнах первыми под угрозой монеты, чей открытый ключ уже опубликован (повторно используемые адреса, выходы pay-to-public-key и Taproot); планируйте переход на постквантовые подписи и до этого избегайте повторного использования ключей. |
+| Алгоритм Гровера — поиск ключа и прообразов | ослабляет (более длинные ключи восстанавливают запас) | Q1 | AES (size set by the key) (9), BLAKE2 (5), ChaCha20-Poly1305 (2), HMAC (4), Keccak-256 (4), PBKDF2 (2), Poly1305 (3), RC4 (2), RIPEMD-160 (2), SHA-1 (1), SHA-2 (2), SHA-3 (5), SLH-DSA (1) | Не взлом. Ключи 256 бит (AES-256, ChaCha20) сохраняют хороший запас; AES-128 соответствует категории 1 NIST, но некоторые регуляторы требуют 256-битных ключей в квантово-устойчивых системах (см. запись AES-128). Для долгоживущих данных предпочитайте 256-битные ключи; 256-битные хеши для стойкости к прообразам менять не нужно. |
 | Брассар–Хойер–Тапп — поиск коллизий | ослабляет (более длинные ключи восстанавливают запас) | Q1 | BLAKE2 (5), Keccak-256 (4), RIPEMD-160 (2), SHA-1 (1), SHA-2 (2), SHA-3 (5) | 256-битные хеши (SHA-256, SHA3-256) остаются достаточными по стойкости к коллизиям; 160-битные хеши слабы уже классически (коллизии SHA-1 практичны). Где нужны категории NIST 4–5, используйте хеши на 384/512 бит. |
-| Квантовое решетчатое просеивание | учтено в стандартных параметрах | Q1 | ML-DSA (6) | Для ML-KEM и ML-DSA в стандартных наборах параметров ничего менять не нужно. Заявление 2024 года о полиномиальном квантовом алгоритме для LWE отозвано после обнаружения ошибки (см. заявления). |
+| Квантовое решетчатое просеивание | учтено в стандартных параметрах | Q1 | ML-DSA (8) | Для ML-KEM и ML-DSA в стандартных наборах параметров ничего менять не нужно. Заявление 2024 года о полиномиальном квантовом алгоритме для LWE отозвано после обнаружения ошибки (см. заявления). |
 
 _Действие: взламывает — алгоритм нужно заменить; ослабляет — более длинные ключи или выходы восстанавливают запас; учтено в стандартных параметрах — при стандартных наборах действий не требуется; только при суперпозиционных запросах — к обычному применению неприменимо._
 
 
 ### CNSA 2.0 АНБ и эта инвентаризация
 
-**Пока не CNSA 2.0. Строки инвентаризации: вне набора — 84; нужно проверить набор параметров — 27.**
+**Пока не CNSA 2.0. Строки инвентаризации: вне набора — 84; нужно проверить набор параметров — 36.**
 
 | Алгоритм (набор параметров) | Строк | Что требует CNSA 2.0 |
 |---|---|---|
 | **Не входит в CNSA 2.0** | | |
 | Ed25519 | 29 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
-| ECDSA (secp256k1) | 17 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| ECDSA (secp256k1) | 16 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | X25519 | 12 | ML-KEM-1024 |
 | BLAKE2 | 5 | SHA-384 или SHA-512 |
 | Keccak-256 | 4 | SHA-384 или SHA-512 |
-| Schnorr (BIP-340) | 4 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| ML-DSA (ML-DSA-44) | 3 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | Poly1305 | 3 | HMAC на SHA-384 или SHA-512 |
+| Schnorr (BIP-340) | 3 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | ChaCha20-Poly1305 | 2 | AES-256 |
 | RC4 | 2 | AES-256 |
 | RIPEMD-160 | 2 | SHA-384 или SHA-512 |
-| ML-DSA (ML-DSA-44) | 1 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | SHA-1 | 1 | SHA-384 или SHA-512 |
 | SHA-2 (SHA-256) | 1 | SHA-384 или SHA-512 |
 | SLH-DSA | 1 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
 | **Зависит от набора параметров** | | |
 | ECDSA | 10 | P-384: только CNSA 1.0; CNSA 2.0: ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| AES (size set by the key) | 9 | AES-256 |
 | ML-DSA | 5 | в CNSA 2.0: ML-DSA-87 |
 | SHA-3 | 5 | SHA3-384, SHA3-512: только для проверок целостности внутри аппаратуры производителя, например при безопасной загрузке; в остальных случаях SHA-384 или SHA-512 |
 | HMAC | 4 | HMAC на SHA-384 или SHA-512 |
@@ -1033,11 +1083,11 @@ _Действие: взламывает — алгоритм нужно заме
 
 _Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 2; строк библиотек — 0: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0._
 
-**Названо в рекомендации АНБ от 2 декабря 2026.** Рекомендация просит отметить в инвентаризации, в частности, DSA, эллиптические кривые, кроме P-384 и P-521, для ECDH и ECDSA, EdDSA, устаревшие группы Диффи — Хеллмана и криптографию на спариваниях. Строк инвентаризации этих видов: 58.
+**Названо в рекомендации АНБ от 2 декабря 2026.** Рекомендация просит отметить в инвентаризации, в частности, DSA, эллиптические кривые, кроме P-384 и P-521, для ECDH и ECDSA, EdDSA, устаревшие группы Диффи — Хеллмана и криптографию на спариваниях. Строк инвентаризации этих видов: 57.
 
 | Алгоритм (набор параметров) | Строк |
 |---|---|
-| ECDSA (secp256k1) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 17 |
+| ECDSA (secp256k1) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 16 |
 | X25519 — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 12 |
 | Ed25519 — EdDSA | 29 |
 
@@ -1073,6 +1123,7 @@ _CNSA 2.0 обязателен для систем национальной бе
 - certificates: core/embed/sec/optiga/unix/certs/T3T1.der: not a PEM file and not a DER certificate either; it could not be parsed (ValueError)
 - certificates: core/embed/sec/optiga/unix/certs/T3W1.der: not a PEM file and not a DER certificate either; it could not be parsed (ValueError)
 - osv_advisories: no exactly pinned versions to query
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. План устранения проблем / Приоритеты на 30, 60 и 90 дней
 
@@ -1088,51 +1139,59 @@ _CNSA 2.0 обязателен для систем национальной бе
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P3 | QSI-2026-58672 | Внесите использования ECDSA, Ed25519, Schnorr (BIP-340) в the wallet's transaction signing в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58662 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58664 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58665 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58668 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58671 | Внесите использования Schnorr (BIP-340) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58663 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58666 | Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58667 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58669 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58670 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P4 | QSI-2026-58672 | Запланируйте миграцию ECDSA, Ed25519, Schnorr (BIP-340) на ? (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ? или гибридной схемы. |
-| P4 | QSI-2026-58662 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58664 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58665 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58668 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58671 | Запланируйте миграцию Schnorr (BIP-340) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-58663 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58666 | Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58667 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58669 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58670 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
+| P3 | QSI-2026-71760 | Внесите ECDSA, Ed25519, Schnorr (BIP-340) (подпись транзакций в кошельке) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71750 | Внесите Ed25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71752 | Внесите X25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71753 | Внесите ECDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71756 | Внесите Ed25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71759 | Внесите Schnorr (BIP-340) (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71751 | Внесите ECDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71754 | Внесите ECDH (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71755 | Внесите X25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71757 | Внесите ECDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71758 | Внесите Ed25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P4 | QSI-2026-71760 | Запланируйте переход с ECDSA, Ed25519, Schnorr (BIP-340) на постквантовую схему подписи, которую примет каждая сеть; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь ECDSA, Ed25519, Schnorr (BIP-340) только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71750 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71752 | Запланируйте переход с X25519 на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь X25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71753 | Запланируйте переход с ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь ECDSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71756 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71759 | Запланируйте переход с Schnorr (BIP-340) на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Schnorr (BIP-340) только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71751 | Запланируйте переход с ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь ECDSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71754 | Запланируйте переход с ECDH на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь ECDH только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71755 | Запланируйте переход с X25519 на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь X25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71757 | Запланируйте переход с ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь ECDSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71758 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71761 | В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
 
 ## 11. Использованные инструменты
 
-- blockchain 1.0.0
-- certificates 1.3.1
-- chain_map 1.2.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
 - configs 1.3.0
 - crediting 1.5.2
-- dependencies 1.6.3
-- hndl 1.0.0
-- inventory_document 1.1.0
-- jvm_crypto 1.0.0
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
 - pq_diversity 1.1.0
-- solidity 1.11.0
-- source_code 1.17.0
-- tls_code 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
 - tls_live 1.1.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.39.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Источники и нормативные документы
@@ -1142,53 +1201,71 @@ _CNSA 2.0 обязателен для систем национальной бе
 3. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
 4. A. Chailloux, J. Loyer — Lattice sieving via quantum random walks (ASIACRYPT 2021; IACR ePrint 2021/570) — IACR ePrint. <https://eprint.iacr.org/2021/570> (peer-reviewed article: 2^{0.2570d + o(d)}, previously 2^{0.2653d + o(d)} (Laarhoven))
 5. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-6. BIP-360 — Pay-to-Merkle-Root (P2MR) — Bitcoin Improvement Proposals. <https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki> (Draft)
-7. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-8. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-9. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
-10. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
-11. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-12. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-13. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-14. EIP-8051 — Precompile for ML-DSA signature verification — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8051> (Draft (created 2025-10-15))
-15. EIP-8052 — Precompile for Falcon support — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8052> (Draft (created 2025-10-17))
-16. EIP-8355 — Precompiles for ML-DSA Verification (levels II, III and V) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8355> (Draft (created 2026-07-30))
-17. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
-18. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-19. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-20. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-21. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-22. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-23. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-24. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-25. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-26. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
-27. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-28. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-29. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
-30. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-31. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-32. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
-33. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
-34. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
-35. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
-36. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-37. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-38. Ripple — Post-Quantum Readiness on the XRP Ledger (20 April 2026) — Ripple. <https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/> (roadmap: a new amendment for native post-quantum signatures, full transition no later than 2028)
-39. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
-40. Solana Foundation — Solana Is Going Post-Quantum: Lands on Mainnet by March 2027 (3 December 2026) — Solana Foundation. <https://solana.com/news/solana-is-going-post-quantum> (plan: recovery-key native program in Q1 2027 (target 31 March 2027); post-quantum consensus (Quantumglow) by the end of 2027)
-41. Stellar Development Foundation — Introducing the Quantum Preparedness Plan — Stellar Development Foundation. <https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan> (plan: ML-DSA verification in Soroban for contract accounts (2026), quantum-safe signers on classic accounts through a Core Advancement Proposal (2027))
-42. TRON Nile test network release GreatVoyage-Nile-v4.8.3-PQ1-build1 (keeps the FN-DSA-512 and ML-DSA-44 signatures added in the PQ1 build of June 2026, each activated by committee proposal) — TRON (tron-nile-testnet). <https://github.com/tron-nile-testnet/nile-testnet/releases/tag/GreatVoyage-Nile-v4.8.3-PQ1-build1> (test network only; the main-network release java-tron GreatVoyage-v4.8.2.4 (22 October 2026) has no post-quantum signatures)
+6. Arc documentation — Post-quantum security ("SLH-DSA-SHA2-128s signature verification is live on Arc mainnet") — Circle (docs.arc.io). <https://docs.arc.io/arc/concepts/post-quantum-security> (read 2026-12-23; post-quantum transaction signing is a future milestone that waits for EIP-8141)
+7. BEP-736 — Post-Quantum Signature Verification Precompiles (ML-DSA-65 at 0x71, SLH-DSA-SHA2-128s at 0x72) — BNB Chain. <https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md> (Draft; active on the Chapel test network since 21 December 2026 (upgrade Hooke), mainnet targeted for mid to late January 2027. A wrong signature or malformed input returns 0 and does not revert)
+8. BIP SHRINCS — a hash-based semi-stateful signature scheme (bitcoin/bips pull request 2407) — Bitcoin Improvement Proposals. <https://github.com/bitcoin/bips/pull/2407> (submitted on 10 December 2026; an open pull request, not yet a numbered BIP)
+9. BIP-360 — Pay-to-Merkle-Root (P2MR) — Bitcoin Improvement Proposals. <https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki> (Draft)
+10. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+11. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+12. CAP-0087 — Host functions for ML-DSA signature verification (ML-DSA-44, ML-DSA-65 and ML-DSA-87, FIPS 204, with a context string; for custom account contracts) — Stellar Protocol (stellar/stellar-protocol). <https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md> (Implemented; protocol version 30)
+13. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+14. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
+15. Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers — Circle. <https://www.circle.com/blog/circles-post-quantum-readiness-targets> (published 2026-12-14; asks the ecosystem to aim for the same date)
+16. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+17. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+18. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+19. EIP-8051 — Precompile for ML-DSA signature verification — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8051> (Draft (created 2025-10-15; revised on 10 December 2026 to ML-DSA-65 and ML-DSA-87 only))
+20. EIP-8052 — Precompile for Falcon support — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8052> (Draft (created 2025-10-17))
+21. EIP-8081 — Hardfork Meta - Hegotá — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8081> (Draft; no activation epoch set for Sepolia, Hoodi or mainnet (read 2026-12-23))
+22. EIP-8141 — Frame Transaction (protocol verifiers for secp256k1, P-256 and the hash-based leanSPHINCS signature) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8141> (Draft; Scheduled for Inclusion in the Hegotá upgrade since 27 August 2026 (EIP-8081). In the draft of 22 December 2026 a leanSPHINCS public key takes 40 bytes and a signature 6,772)
+23. EIP-8355 — Precompiles for ML-DSA Verification (levels II, III and V) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8355> (Draft (created 2026-07-30); declined for inclusion in the Hegotá upgrade (EIP-8081))
+24. ERC-1271 — Standard Signature Validation Method for Contracts — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-1271> (Final)
+25. ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-7913> (Final)
+26. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+27. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+28. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+29. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+30. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+31. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+32. Joint statement on post-quantum signature prioritization (3 December 2026): nine Bitcoin protocol developers intend to draft a post-quantum signature scheme, its integration into Bitcoin Script and at least one new output type by the end of January 2027 — Delving Bitcoin. <https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166> (statement of intent; no specification or activation plan yet)
+33. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+34. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+35. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+36. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+37. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+38. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+39. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+40. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+41. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+42. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+43. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+44. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+45. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+46. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+47. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+48. Ripple — Post-Quantum Readiness on the XRP Ledger (20 April 2026) — Ripple. <https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/> (roadmap: a new amendment for native post-quantum signatures, full transition no later than 2028)
+49. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+50. Solana Foundation — Solana Accelerates Post-Quantum to February, Including Consensus (17 December 2026) — Solana Foundation. <https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus> (plan: ML-DSA-44 transaction signatures on mainnet in February 2027, with a post-quantum safety layer for consensus (SIMD-0772))
+51. Solana Foundation — Solana Is Going Post-Quantum: Lands on Mainnet by March 2027 (3 December 2026) — Solana Foundation. <https://solana.com/news/solana-is-going-post-quantum> (plan: recovery-key native program in Q1 2027 (target 31 March 2027); post-quantum consensus (Quantumglow) by the end of 2027)
+52. Stellar Development Foundation — Introducing the Quantum Preparedness Plan — Stellar Development Foundation. <https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan> (plan: ML-DSA verification in Soroban for contract accounts (delivered in protocol 30, mainnet 23 November 2026), quantum-safe signers on classic accounts through a Core Advancement Proposal (2027))
+53. Stellar developer documentation — Software versions: Protocol 30 (Mainnet, November 23, 2026; Testnet, November 3, 2026), with CAP-0087 — Stellar Development Foundation. <https://developers.stellar.org/docs/networks/software-versions> (protocol 30 live on mainnet since 23 November 2026 (read 2026-12-14))
+54. TIP-899 — Post-Quantum Signature Support (Falcon-512 and ML-DSA-44, each enabled by its own governance proposal) — TRON (tronprotocol/tips). <https://github.com/tronprotocol/tips/issues/899> (Draft; java-tron merged the code into its release_post_quantum branch on 8 December 2026 (pull request 7149), with no main-network release)
+55. TIP-935 — Harden ECDSA Signature Validation (java-tron 4.8.3 "supports ECDSA (ECKey) only") — TRON Improvement Proposals. <https://github.com/tronprotocol/tips/blob/master/tip-935.md> (Final; in the mandatory release GreatVoyage-v4.8.3 of 21 December 2026)
+56. TRON Nile test network release GreatVoyage-Nile-v4.8.3-PQ1-build1 (keeps the FN-DSA-512 and ML-DSA-44 signatures added in the PQ1 build of June 2026, each activated by committee proposal) — TRON (tron-nile-testnet). <https://github.com/tron-nile-testnet/nile-testnet/releases/tag/GreatVoyage-Nile-v4.8.3-PQ1-build1> (test network only; the main-network release java-tron GreatVoyage-v4.8.3 (21 December 2026) has no post-quantum signatures)
+57. Tempo — Network Upgrades: T15 adds post-quantum signature types (SLH-DSA-SHAKE-128s, ML-DSA-65) that let every account move to quantum-safe keys at its existing address — Tempo (tempo.com). <https://tempo.com/docs/protocol/upgrades/network-upgrades> (read 2026-12-23; final scope published on 14 December 2026; targets: test network 7 January 2027, mainnet 12 January 2027)
+58. XRPL Foundation — AlphaNet's quantum-safe signature migration drills (ML-DSA-44, UOV, Falcon-512, SHRINCS) — XRPL Foundation. <https://pages.xrpl.foundation/quantum-migration/> (test network, December 2026; no mainnet amendment)
+59. rippled pull request 8815 — Dilithium (ML-DSA-44) signatures behind the Quantum amendment — XRPL Foundation (rippled). <https://github.com/XRPLF/rippled/pull/8815> (open since 3 December 2026 against a feature branch; not merged, no amendment vote)
 
 ## Приложения: Криптографическая инвентаризация
 
-По происхождению: ключи и сертификаты 1 (0 уязвимы для алгоритма Шора) · собственный код 84 (49 уязвимы для алгоритма Шора) · сторонний код в дереве 28 (25 уязвимы для алгоритма Шора).
+По происхождению: ключи и сертификаты 1 (0 уязвимы для алгоритма Шора) · собственный код 93 (47 уязвимы для алгоритма Шора) · сторонний код в дереве 28 (25 уязвимы для алгоритма Шора).
 
 | Алгоритм | Параметр | Библиотека | Квантовый статус | Классический статус | Количество | Мест | Примеры |
 |---|---|---|---|---|---|---|---|
 | RC4 |  |  | слаб классически | взломан | 2 | 2 | crypto/rc4.c; crypto/rc4.h |
 | RIPEMD-160 | RIPEMD-160 |  | слаб классически | устаревающий | 2 | 2 | crypto/ripemd160.c; crypto/ripemd160.h |
 | SHA-1 | SHA-1 |  | слаб классически | устаревший | 1 | 1 | crypto/sha2.c:174 |
+| AES (size set by the key) |  |  | сниженный запас (Гровер), одобрен | допустимо | 9 | 9 | core/embed/sec/secure_aes/inc/sec/secure_aes.h; core/embed/sec/secure_aes/inc/secure_aes.h; core/embed/sec/secure_aes/stm32u5/secure_aes.c |
 | ChaCha20-Poly1305 | ChaCha20-Poly1305 |  | сниженный запас (Гровер), одобрен | допустимо | 2 | 2 | crypto/chacha20poly1305/chacha20poly1305.c:13; crypto/chacha20poly1305/chacha20poly1305.h:13 |
 | HMAC |  |  | сниженный запас (Гровер), одобрен | допустимо | 4 | 4 | crypto/hmac.c; crypto/hmac.h; crypto/hmac_drbg.c |
 | PBKDF2 |  |  | сниженный запас (Гровер), одобрен | допустимо | 2 | 2 | crypto/pbkdf2.c; crypto/pbkdf2.h |
@@ -1199,10 +1276,10 @@ _CNSA 2.0 обязателен для систем национальной бе
 | SHA-2 |  |  | Гровер: допустимо по NIST, ниже рекомендаций ECCG/ANSSI | допустимо | 1 | 1 | crypto/sha2.h |
 | SHA-3 |  |  | Гровер: допустимо по NIST, ниже рекомендаций ECCG/ANSSI | допустимо | 5 | 5 | crypto/ed25519-donna/ed25519-hash-custom-sha3.h; crypto/ed25519-donna/ed25519-sha3.c; crypto/ed25519-donna/ed25519-sha3.h |
 | ML-DSA |  |  | постквантовый | допустимо | 5 | 5 | core/embed/sec/mcu_attestation/inc/sec/mcu_attestation.h:24; core/embed/sec/mcu_attestation/mcu_attestation.c:31; core/embed/sec/mldsa44/inc/sec/mldsa44.h:25 |
-| ML-DSA | ML-DSA-44 |  | постквантовый | допустимо | 1 | 1 | core/embed/sec/secret/unix/certs/T3W1.der (DER) — T3W1 Trezor Safe 7 |
+| ML-DSA | ML-DSA-44 |  | постквантовый | допустимо | 3 | 3 | core/embed/sec/mldsa44/inc/sec/mldsa44.h; core/embed/sec/mldsa44/mldsa44.c; core/embed/sec/secret/unix/certs/T3W1.der (DER) — T3W1 Trezor Safe 7 |
 | SLH-DSA |  |  | постквантовый | допустимо | 1 | 1 | core/embed/sec/image/boot_header.c:30 |
 | ECDH |  |  | уязвим (Шор) | допустимо | 2 | 2 | crypto/bip32.c:702; crypto/zkp_ecdsa.c:33 |
-| ECDSA | secp256k1 |  | уязвим (Шор) | допустимо | 17 | 17 | common/protob/messages-benchmark.proto:2; common/protob/messages-bitcoin.proto:2; common/protob/messages-ethereum-eip712.proto:2 |
+| ECDSA | secp256k1 |  | уязвим (Шор) | допустимо | 16 | 16 | common/protob/messages-bitcoin.proto:2; common/protob/messages-ethereum-eip712.proto:2; common/protob/messages-ethereum.proto:2 |
 | ECDSA | secp256k1, P-256 |  | уязвим (Шор) | допустимо | 2 | 2 | common/protob/messages-eos.proto:2; common/protob/messages-tezos.proto:2 |
 | ECDSA |  |  | уязвим (Шор) | допустимо | 8 | 8 | core/embed/sec/optiga/optiga_commands.c:1055; core/embed/sec/optiga/unix/optiga.c:58; crypto/bip32.c:670 |
 | Ed25519 | BIP32-Ed25519 |  | уязвим (Шор) | допустимо | 1 | 1 | common/protob/messages-cardano.proto:2 |
@@ -1210,7 +1287,7 @@ _CNSA 2.0 обязателен для систем национальной бе
 | Ed25519 | Keccak-512 variant |  | уязвим (Шор) | допустимо | 1 | 1 | common/protob/messages-nem.proto:2 |
 | Ed25519 |  |  | уязвим (Шор) | допустимо | 4 | 4 | common/protob/messages-ripple.proto:2; common/protob/messages-solana.proto:2; common/protob/messages-stellar.proto:2 |
 | Ed25519 | Ed25519 |  | уязвим (Шор) | допустимо | 22 | 22 | core/embed/sec/image/boot_header.c:81; core/embed/sec/image/image.c:190; crypto/bip32.c:477 |
-| Schnorr (BIP-340) | secp256k1, Taproot |  | уязвим (Шор) | допустимо | 2 | 2 | common/protob/messages-benchmark.proto:2; common/protob/messages-bitcoin.proto:2 |
+| Schnorr (BIP-340) | secp256k1, Taproot |  | уязвим (Шор) | допустимо | 1 | 1 | common/protob/messages-bitcoin.proto:2 |
 | Schnorr (BIP-340) |  |  | уязвим (Шор) | допустимо | 2 | 2 | crypto/zkp_bip340.c:139; crypto/zkp_bip340.h |
 | X25519 | X25519 |  | уязвим (Шор) | допустимо | 6 | 6 | core/embed/sec/tropic/tropic.c:383; crypto/bip32.c:485; crypto/ed25519-donna/ed25519.c:274 |
 | X25519 |  |  | уязвим (Шор) | допустимо | 6 | 6 | crypto/ed25519-donna/curve25519-donna-32bit.c; crypto/ed25519-donna/curve25519-donna-32bit.h; crypto/ed25519-donna/curve25519-donna-helpers.c |
@@ -1221,9 +1298,9 @@ _Длинные списки здесь сгруппированы; полный
 
 | Файл | Размер | SHA-256 | Маскирования |
 |---|---|---|---|
+| common/protob/Makefile | 807 | `b98d1360c30e0ab74c013cfa75c42fe84a0015a4d5eb6b6847412fcd708ed07e` | 0 |
 | common/protob/check.py | 1462 | `a1ffbf48b6690b8f01cbcfec154342846af9462ae5d47b23a3b2a2fbcd22a077` | 0 |
 | common/protob/graph.py | 2082 | `1a60fccc6ea36a1339669ddb296f1b456b1bbe31419dc3b820e19e22d74cde28` | 0 |
-| common/protob/messages-benchmark.proto | 923 | `8f6a6137c4158b2df1caf34b8d4fae8cf4acdb9968a37e5481bb657fae21b4c2` | 0 |
 | common/protob/messages-bitcoin.proto | 28370 | `58e11f34625d55b9f62328a9b15b51843e02d34dd5da5d276c392c9d6db68b7f` | 0 |
 | common/protob/messages-ble.proto | 741 | `67831e5b157e206dd1d3c2fc70b51b42160e8fd0b5f602a252dc2cd168c5dd0a` | 0 |
 | common/protob/messages-bootloader.proto | 1116 | `9b0da32e12699c8f6ed114761f6a10cd06dfbc18cb649a50a238ac19962b2ed8` | 0 |
@@ -1261,6 +1338,7 @@ _Длинные списки здесь сгруппированы; полный
 | core/embed/projects/bootloader/fw_check.h | 4973 | `26f0183f8f4b2529d63c243b346ff5f92ef9d13c8711dfc7ceaef42d8d2c37ca` | 0 |
 | core/embed/projects/bootloader/header_pq.c | 2590 | `72968e66a51497fd923272028f7f5440cf2358871b4f3d48742b9a958a15b313` | 0 |
 | core/embed/projects/bootloader/main.c | 16005 | `91d266698a86858f4bd4acac9b6902ad11c0bb8923673506f22e2b2c96a7085c` | 0 |
+| core/embed/projects/bootloader/protob/pb/Makefile | 228 | `c085bd142395c3d178073dbb285cac9fcb146f82ea63727098121bffe2de9c0c` | 0 |
 | core/embed/projects/bootloader/protob/pb/messages-debug.pb.c | 579 | `30166dca7cf97a98e327c23aa185687e88a59d58f8eab6781268f45c2b6d8a25` | 0 |
 | core/embed/projects/bootloader/protob/pb/messages-debug.pb.h | 13006 | `ef12062b1ff5e318aa88beeabc403c52cc3c9f95ec25cad709482288956841f8` | 0 |
 | core/embed/projects/bootloader/protob/pb/messages-debug.proto | 4004 | `7bff5f5a52d9487be34df297354b9bebb0c5c5626f29b510388d94df7fd55fd9` | 0 |
@@ -1462,6 +1540,7 @@ _Длинные списки здесь сгруппированы; полный
 | core/embed/sec/unit_properties/inc/sec/unit_properties.h | 4035 | `79a6188c32d7195f2f8476a684d9994e48341d838c8ddfd497b0c03f1c3a92b7` | 0 |
 | core/embed/sec/unit_properties/stm32/unit_properties.c | 7224 | `eb93cf0996c2f07b66383b995a39c341d1ac95cffec4fd97bad17697ccda4dc0` | 0 |
 | core/embed/sec/unit_properties/unix/unit_properties.c | 2596 | `7116803c69f0cccc1184262691d08f1ba4c4c488dc991b9627f5a3df472a79bc` | 0 |
+| crypto/Makefile | 6923 | `e5aed8836c694b04b7ac27658ffeb99cb0ad82567e94aa314b74f85cddb48b57` | 0 |
 | crypto/address.c | 3437 | `a114dd3fed92c28efc9ac86bb114359c64326075dd533e7cb7108873f6119462` | 0 |
 | crypto/address.h | 1644 | `612ef87eff552dc85aa5e85dee2ecb43ff164b1867baacd09919eed665e8e914` | 0 |
 | crypto/aes/aes.h | 8027 | `268e51fc6678770e88bb4a42e3047818d4d35239a49ba7c0c2a3d25edcda6677` | 0 |

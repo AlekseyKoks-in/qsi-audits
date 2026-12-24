@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "CODE-QV-ASYMMETRIC",
@@ -34,6 +34,106 @@
                 "text": "34 reference(s) to ECDSA across 5 file(s), e.g. include/xrpl/protocol/detail/secp256k1.h:3. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
+              "id": "TLSCODE-NO-TLS13",
+              "name": "TlscodeNoTls13",
+              "shortDescription": {
+                "text": "TLS 1.3 ruled out in code: Boost.Asio SSL context"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "post_quantum",
+                  "pq_long_term_risk"
+                ],
+                "security-severity": "3.0"
+              },
+              "fullDescription": {
+                "text": "The code at src/xrpld/app/misc/detail/WorkSSL.cpp:36 (Boost.Asio SSL context) allows TLS 1.2 and no TLS 1.3. The hybrid post-quantum groups of RFC 10024, such as X25519MLKEM768, exist only in TLS 1.3, so this connection can never use one. Use ssl::context::tls_client (or tls_server) and switch the old versions off with the options no_tlsv1 and no_tlsv1_1: tlsv12_client allows TLS 1.2 only. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Read from code only: on which platforms and in which branch the line runs, and whether the other side requires TLS 1.2, were not determined."
+              },
+              "help": {
+                "text": "The code at src/xrpld/app/misc/detail/WorkSSL.cpp:36 (Boost.Asio SSL context) allows TLS 1.2 and no TLS 1.3. The hybrid post-quantum groups of RFC 10024, such as X25519MLKEM768, exist only in TLS 1.3, so this connection can never use one. Use ssl::context::tls_client (or tls_server) and switch the old versions off with the options no_tlsv1 and no_tlsv1_1: tlsv12_client allows TLS 1.2 only. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Read from code only: on which platforms and in which branch the line runs, and whether the other side requires TLS 1.2, were not determined."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc10024"
+            },
+            {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 4 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "3.0"
+              },
+              "fullDescription": {
+                "text": "4 place(s) in 2 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: interfaces to others. The first is src/libxrpl/protocol/PublicKey.cpp:169. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "4 place(s) in 2 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: interfaces to others. The first is src/libxrpl/protocol/PublicKey.cpp:169. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
+            },
+            {
+              "id": "PQC-LOW-CATEGORY",
+              "name": "PqcLowCategory",
+              "shortDescription": {
+                "text": "Post-quantum parameter set below the recommended category: ML-DSA-44 (src/libxrpl/protocol/PublicKey.cpp)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "post_quantum",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "ML-DSA-44 at line 36 is the smallest parameter set of its scheme (NIST security category 1 or 2). NIST approves it, but BSI TR-02102-1, ECCG ACM v2.0 and ANSSI recommend category 3 or 5, and CIRG, assessing a new asymptotic quantum attack on module lattices (30 Nov 2026), recommends the highest level each application can support. Prefer ML-KEM-768 or ML-KEM-1024, and ML-DSA-65 or ML-DSA-87, where the protocol and the sizes allow it. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
+              },
+              "help": {
+                "text": "ML-DSA-44 at line 36 is the smallest parameter set of its scheme (NIST security category 1 or 2). NIST approves it, but BSI TR-02102-1, ECCG ACM v2.0 and ANSSI recommend category 3 or 5, and CIRG, assessing a new asymptotic quantum attack on module lattices (30 Nov 2026), recommends the highest level each application can support. Prefer ML-KEM-768 or ML-KEM-1024, and ML-DSA-65 or ML-DSA-87, where the protocol and the sizes allow it. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
+              },
+              "helpUri": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf"
+            },
+            {
+              "id": "PQC-SINGLE-FOUNDATION",
+              "name": "PqcSingleFoundation",
+              "shortDescription": {
+                "text": "One post-quantum foundation for signatures: structured lattices only"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "post_quantum",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "The post-quantum algorithms the code uses for signatures (ML-DSA, ML-DSA-44; first at include/xrpl/protocol/KeyType.h:24, 11 file(s)) all rest on structured (module or NTRU) lattices. On 30 Nov 2026 CIRG assessed a new quantum algorithm for some module-lattice problems, found by Anthropic: far from practical against today's parameters, but expected to improve. CIRG recommends hybrids that combine schemes with different mathematical foundations, and systems in which a scheme can be replaced quickly. Continue the migration. Where the application allows, add a hash-based signature (SLH-DSA, XMSS, LMS), first for long-lived keys and roots of trust. Choose the highest parameter set each use supports, and keep the algorithm choice in configuration so that a scheme can be replaced. Key establishment and signatures are assessed separately: a second foundation in one does not cover the other. Read from the algorithms the source code uses, not from TLS or SSH group and key names (the standard h…"
+              },
+              "help": {
+                "text": "The post-quantum algorithms the code uses for signatures (ML-DSA, ML-DSA-44; first at include/xrpl/protocol/KeyType.h:24, 11 file(s)) all rest on structured (module or NTRU) lattices. On 30 Nov 2026 CIRG assessed a new quantum algorithm for some module-lattice problems, found by Anthropic: far from practical against today's parameters, but expected to improve. CIRG recommends hybrids that combine schemes with different mathematical foundations, and systems in which a scheme can be replaced quickly. Continue the migration. Where the application allows, add a hash-based signature (SLH-DSA, XMSS, LMS), first for long-lived keys and roots of trust. Choose the highest parameter set each use supports, and keep the algorithm choice in configuration so that a scheme can be replaced. Key establishment and signatures are assessed separately: a second foundation in one does not cover the other. Read from the algorithms the source code uses, not from TLS or SSH group and key names (the standard hybrids there all rest on ML-KEM or ML-DSA), a toolchain's defaults or the code of a post-quantum library itself (a directory named after the algorithm, a vendored copy); a project's own module named after the algorithm counts. A scheme used only in a part of the system the audit did not see is not counted."
+              },
+              "helpUri": "https://cirg.org/statements/1/"
             }
           ]
         }
@@ -50,7 +150,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-50313",
+            "qsiId": "QSI-2026-71419",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -68,7 +168,7 @@
             "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
           },
           "properties": {
-            "qsiId": "QSI-2026-50315",
+            "qsiId": "QSI-2026-71422",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -86,7 +186,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-50310",
+            "qsiId": "QSI-2026-71416",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -104,7 +204,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-50311",
+            "qsiId": "QSI-2026-71417",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -122,11 +222,47 @@
             "qsiFindingKey/v1": "a0ab6acfa522e5871a59de356f7555aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-50316",
+            "qsiId": "QSI-2026-71424",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
             "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "TLSCODE-NO-TLS13",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "TLS 1.3 ruled out in code: Boost.Asio SSL context"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "39daff08a8eefab2e74b3a236e4f3351"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71425",
+            "severity": "low",
+            "confidence": "high",
+            "classification": "pq_long_term_risk",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Signature and key sizes fixed without naming the algorithm: 4 place(s)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71426",
+            "severity": "low",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "3.0"
           }
         },
         {
@@ -140,7 +276,7 @@
             "qsiFindingKey/v1": "fa34198662ed4654d505a0eac8a789b5"
           },
           "properties": {
-            "qsiId": "QSI-2026-50312",
+            "qsiId": "QSI-2026-71418",
             "severity": "low",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -158,22 +294,100 @@
             "qsiFindingKey/v1": "03839e83face834cc2d9cd1a759474aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-50314",
+            "qsiId": "QSI-2026-71420",
             "severity": "low",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
             "security-severity": "3.0"
           }
+        },
+        {
+          "ruleId": "PQC-LOW-CATEGORY",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Post-quantum parameter set below the recommended category: ML-DSA-44 (src/libxrpl/protocol/PublicKey.cpp)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "f36001d9aa49647b7367da637f4b9da7"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71421",
+            "severity": "info",
+            "confidence": "high",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/libxrpl/protocol/PublicKey.cpp"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-LOW-CATEGORY",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Post-quantum parameter set below the recommended category: ML-DSA-44 (src/libxrpl/protocol/SecretKey.cpp)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "fd7a7455cd5d636c1d27dc2902a6dacc"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71423",
+            "severity": "info",
+            "confidence": "high",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/libxrpl/protocol/SecretKey.cpp"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-SINGLE-FOUNDATION",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "One post-quantum foundation for signatures: structured lattices only"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "621cf6cbecc88fa9b486a1f9a460410f"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71427",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
         }
       ],
       "automationDetails": {
-        "id": "qsi/xrpl-rippled-quantum @ 816e5b65bd95/834b0fa2-dc8c-45a3-b4af-f6e7062343dc"
+        "id": "qsi/xrpl-rippled-quantum @ 816e5b65bd95/e839de32-a0d1-48c6-b498-ca6ded26ad6a"
       },
       "properties": {
-        "qsiContentSha256": "3b6cc10dd29a9c7d4b49e0a13d1470c777cea07a62512d4646cb464299720913",
+        "qsiContentSha256": "98efd26376e6121fdc755a27e4787ffbe91e5a49235d6b688b9a859409dbf7f5",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "web3",
-        "qsiGeneratedAt": "2026-11-24T12:27:07.509952+00:00",
+        "qsiGeneratedAt": "2026-12-24T19:59:16.818286+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

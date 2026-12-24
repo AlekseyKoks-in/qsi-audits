@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.1",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "KEY-QV-PUBLIC",
@@ -28,10 +28,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "A RSA 2048-bit public key was found (line 1). Inventory and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it.. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability."
+                "text": "A RSA 2048-bit public key was found (line 1). Inventory and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability."
               },
               "help": {
-                "text": "A RSA 2048-bit public key was found (line 1). Inventory and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it.. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability."
+                "text": "A RSA 2048-bit public key was found (line 1). Inventory and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -53,10 +53,10 @@
                 "security-severity": "5.3"
               },
               "fullDescription": {
-                "text": "OSV.dev reports GHSA-246p-cpwv-v3jq (CVE-2026-118653, GO-2026-6872) for Go package github.com/labstack/echo/v4 at version v4.16.1: Echo has Rate Limiter Bypass via Spoofed X-Forwarded-For Header in Default Configuration. The advisory names no affected functions, so reachability was not determined. Upgrade to a fixed version (none published yet; see the advisory for mitigations). Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed. A Go function counts only in a file that also names its package (a method: its type); unexported fun…"
+                "text": "OSV.dev reports GHSA-246p-cpwv-v3jq (CVE-2026-118653, GO-2026-6872) for Go package github.com/labstack/echo/v4 at version v4.16.1: Echo has Rate Limiter Bypass via Spoofed X-Forwarded-For Header in Default Configuration. The advisory lists only unexported functions (github.com/labstack/echo/v4.context.RealIP), which code outside the package cannot call by name, so reachability was not determined. Upgrade to a fixed version (4.16.3). Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed. A Go function counts only in a file that also…"
               },
               "help": {
-                "text": "OSV.dev reports GHSA-246p-cpwv-v3jq (CVE-2026-118653, GO-2026-6872) for Go package github.com/labstack/echo/v4 at version v4.16.1: Echo has Rate Limiter Bypass via Spoofed X-Forwarded-For Header in Default Configuration. The advisory names no affected functions, so reachability was not determined. Upgrade to a fixed version (none published yet; see the advisory for mitigations). Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed. A Go function counts only in a file that also names its package (a method: its type); unexported functions only through the exported ones."
+                "text": "OSV.dev reports GHSA-246p-cpwv-v3jq (CVE-2026-118653, GO-2026-6872) for Go package github.com/labstack/echo/v4 at version v4.16.1: Echo has Rate Limiter Bypass via Spoofed X-Forwarded-For Header in Default Configuration. The advisory lists only unexported functions (github.com/labstack/echo/v4.context.RealIP), which code outside the package cannot call by name, so reachability was not determined. Upgrade to a fixed version (4.16.3). Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed. A Go function counts only in a file that also names its package (a method: its type); unexported functions only through the exported ones."
               },
               "helpUri": "https://osv.dev/vulnerability/GHSA-246p-cpwv-v3jq"
             },
@@ -64,7 +64,7 @@
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
               "shortDescription": {
-                "text": "Quantum-vulnerable X25519: key wrapping and data encryption at rest (1 file(s))"
+                "text": "Quantum-vulnerable X25519: key wrapping and data encryption (3 file(s))"
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -78,10 +78,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "1 reference(s) to X25519 across 1 file(s), e.g. crypto/libsodium-fork/src/libsodium/crypto_box/crypto_box_seal.c:32. Role, judged from paths, function names and nearby code: key wrapping and data encryption at rest. Keys or data encrypted to these public keys are stored: anyone who copies them now decrypts them once a CRQC exists (harvest now, decrypt later). Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "38 reference(s) to X25519 across 3 file(s), e.g. crypto/include/sodium/crypto_box.h:57. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later). Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "help": {
-                "text": "1 reference(s) to X25519 across 1 file(s), e.g. crypto/libsodium-fork/src/libsodium/crypto_box/crypto_box_seal.c:32. Role, judged from paths, function names and nearby code: key wrapping and data encryption at rest. Keys or data encrypted to these public keys are stored: anyone who copies them now decrypts them once a CRQC exists (harvest now, decrypt later). Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "38 reference(s) to X25519 across 3 file(s), e.g. crypto/include/sodium/crypto_box.h:57. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later). Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -134,6 +134,56 @@
                 "text": "1 secret-like value(s) of type generic_assignment (first at line 35). Values were redacted by QSI. Move secrets to a secrets manager/environment; rotate the exposed values. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "helpUri": "https://owasp.org/www-project-application-security-verification-standard/"
+            },
+            {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 1 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is crypto/vrf.go:74. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is crypto/vrf.go:74. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
+            },
+            {
+              "id": "PQC-SINGLE-FOUNDATION",
+              "name": "PqcSingleFoundation",
+              "shortDescription": {
+                "text": "One post-quantum foundation for signatures: structured lattices only"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "post_quantum",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "The post-quantum algorithms the code uses for signatures (FN-DSA, Falcon-512; first at cmd/algokey/salted_scheme.go:189, 5 file(s)) all rest on structured (module or NTRU) lattices. On 30 Nov 2026 CIRG assessed a new quantum algorithm for some module-lattice problems, found by Anthropic: far from practical against today's parameters, but expected to improve. CIRG recommends hybrids that combine schemes with different mathematical foundations, and systems in which a scheme can be replaced quickly. Continue the migration. Where the application allows, add a hash-based signature (SLH-DSA, XMSS, LMS), first for long-lived keys and roots of trust. Choose the highest parameter set each use supports, and keep the algorithm choice in configuration so that a scheme can be replaced. Key establishment and signatures are assessed separately: a second foundation in one does not cover the other. Read from the algorithms the source code uses, not from TLS or SSH group and key names (the standard hyb…"
+              },
+              "help": {
+                "text": "The post-quantum algorithms the code uses for signatures (FN-DSA, Falcon-512; first at cmd/algokey/salted_scheme.go:189, 5 file(s)) all rest on structured (module or NTRU) lattices. On 30 Nov 2026 CIRG assessed a new quantum algorithm for some module-lattice problems, found by Anthropic: far from practical against today's parameters, but expected to improve. CIRG recommends hybrids that combine schemes with different mathematical foundations, and systems in which a scheme can be replaced quickly. Continue the migration. Where the application allows, add a hash-based signature (SLH-DSA, XMSS, LMS), first for long-lived keys and roots of trust. Choose the highest parameter set each use supports, and keep the algorithm choice in configuration so that a scheme can be replaced. Key establishment and signatures are assessed separately: a second foundation in one does not cover the other. Read from the algorithms the source code uses, not from TLS or SSH group and key names (the standard hybrids there all rest on ML-KEM or ML-DSA), a toolchain's defaults or the code of a post-quantum library itself (a directory named after the algorithm, a vendored copy); a project's own module named after the algorithm counts. A scheme used only in a part of the system the audit did not see is not counted."
+              },
+              "helpUri": "https://cirg.org/statements/1/"
             }
           ]
         }
@@ -150,7 +200,7 @@
             "qsiFindingKey/v1": "9f4e031cd304b4a440420e8202fbf8ef"
           },
           "properties": {
-            "qsiId": "QSI-2026-50606",
+            "qsiId": "QSI-2026-71021",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -168,25 +218,7 @@
             "qsiFindingKey/v1": "8aab00a4d6301868ae805400126e6632"
           },
           "properties": {
-            "qsiId": "QSI-2026-50611",
-            "severity": "medium",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 1,
-          "level": "warning",
-          "message": {
-            "text": "github.com/labstack/echo/v4 v4.16.1 is affected by GHSA-99jh-6h7p-pp36 (CVE-2026-118651, GO-2026-6875) (dependency: Go/github.com/labstack/echo/v4@v4.16.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "b49a94c35bcbe43fd41fb72a40f4e87a"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-50612",
+            "qsiId": "QSI-2026-71027",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -198,13 +230,13 @@
           "ruleIndex": 2,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable X25519: key wrapping and data encryption at rest (1 file(s))"
+            "text": "Quantum-vulnerable X25519: key wrapping and data encryption (3 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "eea411a740e8c8ff6e16a6953594accc"
           },
           "properties": {
-            "qsiId": "QSI-2026-50603",
+            "qsiId": "QSI-2026-71017",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -222,7 +254,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-50604",
+            "qsiId": "QSI-2026-71019",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -240,7 +272,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-50601",
+            "qsiId": "QSI-2026-71015",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -252,13 +284,13 @@
           "ruleIndex": 2,
           "level": "warning",
           "message": {
-            "text": "Quantum-vulnerable X25519: role not determined (12 file(s))"
+            "text": "Quantum-vulnerable X25519: role not determined (9 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "7d2be8335c70b9674380348f82c9f4c0"
           },
           "properties": {
-            "qsiId": "QSI-2026-50602",
+            "qsiId": "QSI-2026-71016",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -276,7 +308,7 @@
             "qsiFindingKey/v1": "22e492588f5031e09c2045ab9138ee42"
           },
           "properties": {
-            "qsiId": "QSI-2026-50605",
+            "qsiId": "QSI-2026-71020",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -294,29 +326,11 @@
             "qsiFindingKey/v1": "03839e83face834cc2d9cd1a759474aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-50608",
+            "qsiId": "QSI-2026-71023",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
             "security-severity": "5.0"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 1,
-          "level": "warning",
-          "message": {
-            "text": "github.com/pion/dtls/v2 v2.2.12 is affected by GHSA-9f3f-wv7r-qc8r (CVE-2026-26014, GO-2026-4479) (dependency: Go/github.com/pion/dtls/v2@v2.2.12)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "6b97af46e9dfb940f4dcba29cbd855b0"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-50620",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
           }
         },
         {
@@ -330,7 +344,7 @@
             "qsiFindingKey/v1": "0d798710c9f30ef6f46ec8500783fbed"
           },
           "properties": {
-            "qsiId": "QSI-2026-50621",
+            "qsiId": "QSI-2026-71048",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -348,7 +362,7 @@
             "qsiFindingKey/v1": "b747e9cdae7ca027997acdeb339c122f"
           },
           "properties": {
-            "qsiId": "QSI-2026-50622",
+            "qsiId": "QSI-2026-71049",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -366,7 +380,7 @@
             "qsiFindingKey/v1": "235e995a945cc0c4eecc5defd5d8bd7b"
           },
           "properties": {
-            "qsiId": "QSI-2026-50623",
+            "qsiId": "QSI-2026-71050",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -384,7 +398,7 @@
             "qsiFindingKey/v1": "eda331de59575f3420c159c17c3ec84d"
           },
           "properties": {
-            "qsiId": "QSI-2026-50617",
+            "qsiId": "QSI-2026-71032",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -402,7 +416,7 @@
             "qsiFindingKey/v1": "c9988db10c97bde42631c70f392809be"
           },
           "properties": {
-            "qsiId": "QSI-2026-50613",
+            "qsiId": "QSI-2026-71029",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -420,25 +434,7 @@
             "qsiFindingKey/v1": "4fdd1fd1877cd6452c3b3d542e967b84"
           },
           "properties": {
-            "qsiId": "QSI-2026-50615",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
-          }
-        },
-        {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
-          "level": "note",
-          "message": {
-            "text": "github.com/gorilla/websocket v1.5.3 is affected by GO-2026-6278 (no severity rating) (dependency: Go/github.com/gorilla/websocket@v1.5.3)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "2fb782e656929b4310e5ca4cee28e71f"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-50616",
+            "qsiId": "QSI-2026-71031",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -456,7 +452,7 @@
             "qsiFindingKey/v1": "1692b3c52039f5ca5ee88825ad9f7611"
           },
           "properties": {
-            "qsiId": "QSI-2026-50624",
+            "qsiId": "QSI-2026-71051",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -474,7 +470,43 @@
             "qsiFindingKey/v1": "45414f9faa7ad846da71ffcd30af2dfd"
           },
           "properties": {
-            "qsiId": "QSI-2026-50625",
+            "qsiId": "QSI-2026-71052",
+            "severity": "low",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "golang.org/x/net v0.60.0 is affected by GO-2026-7051 (CVE-2026-97044) (no severity rating) (dependency: Go/golang.org/x/net@v0.60.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "3e193e8c3f2d68af15512817dfbb83ae"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71053",
+            "severity": "low",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "golang.org/x/net v0.60.0 is affected by GO-2026-7052 (CVE-2026-97047) (no severity rating) (dependency: Go/golang.org/x/net@v0.60.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "1f4b6e52d79b1c03809d5d647744d123"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71054",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -492,7 +524,7 @@
             "qsiFindingKey/v1": "02d82a50fd85bb82d948e005344d2189"
           },
           "properties": {
-            "qsiId": "QSI-2026-50607",
+            "qsiId": "QSI-2026-71022",
             "severity": "info",
             "confidence": "medium",
             "classification": "confirmed_misconfiguration",
@@ -512,6 +544,42 @@
           ]
         },
         {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Signature and key sizes fixed without naming the algorithm: 1 place(s)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71024",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/labstack/echo/v4 v4.16.1 is affected by GHSA-99jh-6h7p-pp36 (CVE-2026-118651, GO-2026-6875) (dependency: Go/github.com/labstack/echo/v4@v4.16.1)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "b49a94c35bcbe43fd41fb72a40f4e87a"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71028",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "5.3"
+          }
+        },
+        {
           "ruleId": "DEP-KNOWN-ADVISORY",
           "ruleIndex": 1,
           "level": "note",
@@ -522,11 +590,317 @@
             "qsiFindingKey/v1": "3587ca8eaa1c6d12870402df133c6824"
           },
           "properties": {
-            "qsiId": "QSI-2026-50618",
+            "qsiId": "QSI-2026-71033",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
             "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/klauspost/compress v1.18.0 is affected by GHSA-fpmh-frq8-7rj8 (CVE-2026-116591, GO-2026-6865) (dependency: Go/github.com/klauspost/compress@v1.18.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "cb61d304e1e59713cf6934ef414b2abe"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71034",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/klauspost/compress v1.18.7 is affected by GHSA-fpmh-frq8-7rj8 (CVE-2026-116591, GO-2026-6865) (dependency: Go/github.com/klauspost/compress@v1.18.7)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "cb61d304e1e59713cf6934ef414b2abe"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71055",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "In bundled third-party code: Quantum-vulnerable X25519: channel key exchange (TLS, Noise, handshakes) (2 file(s))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "58db0e9b2f8fdc1d344f6ae0bf00c8c6"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71018",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v2 v2.2.12 is affected by GHSA-7c2r-jhm9-43vf (CVE-2026-135388, GO-2026-7040) (dependency: Go/github.com/pion/dtls/v2@v2.2.12)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "5e0893f57a0eb31be4893bb85b326817"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71035",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "9.1"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v2 v2.2.12 is affected by GHSA-9f3f-wv7r-qc8r (CVE-2026-26014, GO-2026-4479) (dependency: Go/github.com/pion/dtls/v2@v2.2.12)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "6b97af46e9dfb940f4dcba29cbd855b0"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71036",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "5.9"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v2 v2.2.12 is affected by GHSA-cqhp-ggp7-58qj (CVE-2026-135390, GO-2026-7068) (dependency: Go/github.com/pion/dtls/v2@v2.2.12)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "33714cad45129623cc49cdd98e639a4d"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71037",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.4"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v2 v2.2.12 is affected by GHSA-hhpj-h56m-9f2p (CVE-2026-135389, GO-2026-7069) (dependency: Go/github.com/pion/dtls/v2@v2.2.12)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "871b3d3f8a3e536ad11b08365cf4372c"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71038",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "9.1"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v2 v2.2.12 is affected by GHSA-jm57-r6vj-mwg9 (CVE-2026-135392, GO-2026-7056) (dependency: Go/github.com/pion/dtls/v2@v2.2.12)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "8fba07f5529e99b43e15aa48029e15a5"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71039",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v2 v2.2.12 is affected by GHSA-jp25-wc3w-p9xp (CVE-2026-135391, GO-2026-7057) (dependency: Go/github.com/pion/dtls/v2@v2.2.12)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "c655498bae10b999e68df03f908285ca"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71040",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v2 v2.2.12 is affected by GHSA-qpgj-64qg-5m4r (CVE-2026-135393, GO-2026-7066) (dependency: Go/github.com/pion/dtls/v2@v2.2.12)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "d008074175b08246042739691ea32a5d"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71041",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v3 v3.1.4 is affected by GHSA-7c2r-jhm9-43vf (CVE-2026-135388, GO-2026-7040) (dependency: Go/github.com/pion/dtls/v3@v3.1.4)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "ef3bb6b2538c4be0a096fd86abed8a35"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71042",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "9.1"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v3 v3.1.4 is affected by GHSA-cqhp-ggp7-58qj (CVE-2026-135390, GO-2026-7068) (dependency: Go/github.com/pion/dtls/v3@v3.1.4)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "204d861544a5b31e7f05d4d4fa7ec276"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71043",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.4"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v3 v3.1.4 is affected by GHSA-hhpj-h56m-9f2p (CVE-2026-135389, GO-2026-7069) (dependency: Go/github.com/pion/dtls/v3@v3.1.4)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "0f67aee5284d58784d8def3d07566113"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71044",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "9.1"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v3 v3.1.4 is affected by GHSA-jm57-r6vj-mwg9 (CVE-2026-135392, GO-2026-7056) (dependency: Go/github.com/pion/dtls/v3@v3.1.4)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "04807f588dca8cd5f0daf78f6665e2a3"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71045",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v3 v3.1.4 is affected by GHSA-jp25-wc3w-p9xp (CVE-2026-135391, GO-2026-7057) (dependency: Go/github.com/pion/dtls/v3@v3.1.4)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "efaf13f1028fa67b5a039c8fdde7fc16"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71046",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "github.com/pion/dtls/v3 v3.1.4 is affected by GHSA-qpgj-64qg-5m4r (CVE-2026-135393, GO-2026-7066) (dependency: Go/github.com/pion/dtls/v3@v3.1.4)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "111604d4861d145c6e26c9c4516d6bd7"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71047",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "PQC-SINGLE-FOUNDATION",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "One post-quantum foundation for signatures: structured lattices only"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "621cf6cbecc88fa9b486a1f9a460410f"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71056",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
           }
         },
         {
@@ -540,7 +914,7 @@
             "qsiFindingKey/v1": "fa77ac321411fac629c4709b44629c53"
           },
           "properties": {
-            "qsiId": "QSI-2026-50609",
+            "qsiId": "QSI-2026-71025",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -558,7 +932,7 @@
             "qsiFindingKey/v1": "03894d121d7ee391f33a9a91f62b02e9"
           },
           "properties": {
-            "qsiId": "QSI-2026-50610",
+            "qsiId": "QSI-2026-71026",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -576,43 +950,7 @@
             "qsiFindingKey/v1": "76072d7a15a29987e5af9a8914e25058"
           },
           "properties": {
-            "qsiId": "QSI-2026-50614",
-            "severity": "info",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "1.0"
-          }
-        },
-        {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
-          "level": "note",
-          "message": {
-            "text": "github.com/klauspost/compress v1.18.0 is affected by GO-2026-6865 (CVE-2026-116591) (no severity rating) (dependency: Go/github.com/klauspost/compress@v1.18.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "ad62ad24aaaa5709c92451ae65228b85"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-50619",
-            "severity": "info",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "1.0"
-          }
-        },
-        {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
-          "level": "note",
-          "message": {
-            "text": "github.com/klauspost/compress v1.18.7 is affected by GO-2026-6865 (CVE-2026-116591) (no severity rating) (dependency: Go/github.com/klauspost/compress@v1.18.7)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "ad62ad24aaaa5709c92451ae65228b85"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-50626",
+            "qsiId": "QSI-2026-71030",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -621,13 +959,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/go-algorand @ e46aea5466a1/1f7bb26a-0689-4a6c-b8a6-a1414b958343"
+        "id": "qsi/go-algorand @ e46aea5466a1/0f51df0b-aacf-4df4-9a2f-09213da2a7aa"
       },
       "properties": {
-        "qsiContentSha256": "d6000f8d5203628d7c2766a04432f99e6fab06d942a138bc72f8b4db40b49ac0",
+        "qsiContentSha256": "c09ff394fd96cea73f4fdc35af190255ef65a07b016a7bb09291b90ba5568d01",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T13:06:55.768394+00:00",
+        "qsiGeneratedAt": "2026-12-24T19:50:20.198393+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

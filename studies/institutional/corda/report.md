@@ -4,13 +4,13 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-11-24 12:37 UTC |
+| Report date | 2026-12-24 20:01 UTC |
 | Report version | 1 |
-| Audit run | 26b85af7-1179-4a20-b574-921ddeccb09e (Document audit) |
-| Analyzer engine | qsi-engine 1.20.0 |
+| Audit run | 691c7139-010f-4658-88e3-e823111be0e6 (Document audit) |
+| Analyzer engine | qsi-engine 1.57.0 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `a3970b566692c303952af8c0e1119edb968a2f09d380d4b54145e37dd7a78488` |
-| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| Content SHA-256 | `6ccc2ab378762c1f61d17e9e51e6f12972a7597cd66a596168e49e3c52346e8e` |
+| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
 ## 1. Executive summary
@@ -19,19 +19,19 @@
 - High: **0**
 - Medium: **7**
 - Low: **1**
-- Info: **1**
+- Info: **3**
 
 - Confirmed technical vulnerability: 0
 - Known vulnerable component: 0
 - Confirmed configuration error: 1
-- Potential cryptographic risk: 1
+- Potential cryptographic risk: 3
 - Long-term post-quantum risk: 7
 - Improvement recommendation: 0
 - Insufficient data: 0
 
 Mosca's inequality (x + y > z): x = 10, y = 5, z = 8 → migration would finish too late under this scenario. _z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today._
 
-Analyst review: 1 confirmed, 1 not applicable, 0 dismissed as false positives.
+Analyst review: 1 confirmed, 3 not applicable, 0 dismissed as false positives.
 
 **Post-quantum maturity: Level 0 of 4 — no post-quantum cryptography.** Next step: Inventory where classical public-key cryptography protects long-lived data and keys, and choose the first migration: usually a hybrid TLS key exchange and wrapped keys.
 
@@ -41,43 +41,46 @@ Mode: Document audit
 
 Repository: <https://github.com/corda/corda> @ `80033580ecfd66a22ab5e9cf5a1319d1111ade92` — evidence links open the lines at this commit.
 
-1117 files, 5785712 bytes in total, 3 redaction(s); the per-file SHA-256 list is in appendix C.
+1157 files, 5896296 bytes in total, 3 redaction(s); the per-file SHA-256 list is in appendix C.
 
 ## 3. Methodology
 
 | Area | Status | Count | Examples |
 |---|---|---|---|
-| source_code | checked | 1116 | build.gradle: 776 lines scanned with 17 rule patterns and 340 registry patterns; buildCacheSettings.gradle: 16 lines scanned with 17 rule patterns and 340 registry patterns; buildSrc/build.gradle: 56 lines scanned with 17 rule patterns and 340 registry patterns |
+| source_code | checked | 1110 | build.gradle: 776 lines scanned with 34 rule patterns and 547 registry patterns; buildCacheSettings.gradle: 16 lines scanned with 34 rule patterns and 547 registry patterns; buildSrc/build.gradle: 56 lines scanned with 34 rule patterns and 547 registry patterns |
 | certificates_and_keys | checked | 1 | config/dev/corda_dev_ca.cer: certificates/keys parsed |
 | secrets | checked | 3 | core/src/main/kotlin/net/corda/core/CordaOID.kt: 1 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name); node/src/main/kotlin/net/corda/node/utilities/registration/HTTPNetworkRegistrationService.kt: 1 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name); node/src/main/kotlin/net/corda/node/utilities/registration/NetworkRegistrationHelper.kt: 1 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name) |
+| tls_code | checked | 2 | node-api/src/main/kotlin/net/corda/nodeapi/internal/ArtemisTcpTransport.kt: TLS key-exchange and version settings read; node/src/main/kotlin/net/corda/notary/experimental/raft/RaftUniquenessProvider.kt: TLS key-exchange and version settings read |
 | tls_configuration | checked | 1 | node-api/src/main/kotlin/net/corda/nodeapi/internal/protonwrapper/netty/SSLHelper.kt: apache TLS directives parsed |
-| entropy | checked | 1 | random-number generation: 1064 code files read with 2 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| entropy | checked | 1 | random-number generation: 1105 code files read with 2 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 2 (no KMS, HSM or vault service found); author warnings: 0 |
+| Java and Kotlin cryptographic calls | checked | 1 | 1000 Java/Kotlin file(s), 59 with calls to Java's cryptography API: algorithms, IVs, salts, keys, passwords and seeds followed through variables, fields, constants and parameters |
+| bn254 | not checked | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
 ## 4. Assets examined and not examined
 
-- None
+- bn254 — not checked: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Architecture overview
 
-Static review of the source tree corda at 80033580ecfd66a22ab5e9cf5a1319d1111ade92. 1117 files analysed; of 3034 files, 1293 are test, fuzzing, benchmark or example code and were left out, 624 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .ci/Dockerfile, .ci/JenkinsfileStaticAnalysis, .ci/README.md, .ci/api-current.txt, .ci/check-api-changes.sh. 33 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
+Static review of the source tree corda at 80033580ecfd66a22ab5e9cf5a1319d1111ade92. 1157 files analysed; of 3034 files, 1300 are test, fuzzing, benchmark or example code and were left out, 577 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: experimental/cpp-serializer/bin/.gitignore, docs/.gitignore, experimental/cpp-serializer/src/.gitignore, experimental/cpp-serializer/bin/schema-dumper/.gitignore, experimental/cpp-serializer/bin/blob-inspector/.gitignore. 33 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
 
 ## 6. Overall security posture
 
 - Indicative posture index: **95** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
-- Quantum-vulnerable share of inventory: 66.7%
+- Quantum-vulnerable share of inventory: 64.3%
 
 ## 7. Detailed findings
 
-### QSI-2026-50415 — Quantum-vulnerable ECDSA: transaction and message signing (1 file(s))
+### QSI-2026-71464 — Quantum-vulnerable ECDSA: transaction and message signing (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:transaction_signing`
 - Data source: core/src/main/kotlin/net/corda/core/crypto/internal/Secp256k1SupportProvider.kt
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:37 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:01 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -123,14 +126,14 @@ _file_excerpt · [core/src/main/kotlin/net/corda/core/crypto/internal/Secp256k1S
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50418 — Key material stored in the application's database with no KMS or HSM (2 file(s))
+### QSI-2026-71467 — Key material stored in the application's database with no KMS or HSM (2 file(s))
 
 - Severity: **Medium** · Classification: Potential cryptographic risk · Confidence: Low
 > **Analyst review (QSI review, 2026-11-24): confirmed by the analyst.** Read against the code at 80033580ecfd. BasicHSMKeyManagementService signs with the node's initial keys through its CryptoService (a keystore file in the open-source node), but keeps the fresh keys of confidential identities in the node database table node_our_key_pairs as privateKey.encoded, PKCS#8 bytes without encryption, and reads them back to sign (getSigningKeyPair). The key_material column of AesDbEncryptionService (node_aes_encryption_keys) holds AES keys wrapped with a key that SHA-256 derives from the node's X.500 name and the key id, both readable; its own comment calls this obfuscation, "not a security measure", and limits the service to data the same database also stores unencrypted. The finding's line on encryption before storing refers to that service, not to the private keys. Whoever reads the node database can sign as any of the node's confidential identities (QSI review, 2026-11-24).
 - Affected asset: `tree:key-columns`
 - Data source: node/src/main/kotlin/net/corda/node/services/keys/BasicHSMKeyManagementService.kt
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: key_storage 1.20.0 · 2026-11-24 12:37 UTC
+- Analyzer: key_storage 1.57.0 · 2026-12-24 20:01 UTC
 - Priority score: 35.0 / 100
 - CVSS v3.1: not applicable
 
@@ -176,27 +179,43 @@ _file_excerpt · [node/src/main/kotlin/net/corda/node/services/persistence/AesDb
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-50412 — Quantum-vulnerable RSA: role not determined (2 file(s))
+### QSI-2026-71461 — Quantum-vulnerable RSA: role not determined (2 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:RSA:general`
 - Data source: core/src/main/kotlin/net/corda/core/crypto/Crypto.kt
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:37 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:01 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-3 reference(s) to RSA across 2 file(s), e.g. core/src/main/kotlin/net/corda/core/crypto/Crypto.kt:92. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+5 reference(s) to RSA across 2 file(s), e.g. core/src/main/kotlin/net/corda/core/crypto/Crypto.kt:88. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
 **Reproduction steps.**
 
 ```
-Open core/src/main/kotlin/net/corda/core/crypto/Crypto.kt:92 and inspect the quoted lines; the evidence lists further files.
+Open core/src/main/kotlin/net/corda/core/crypto/Crypto.kt:88 and inspect the quoted lines; the evidence lists further files.
 ```
 
 **Evidence.**
+
+_file_excerpt · [core/src/main/kotlin/net/corda/core/crypto/Crypto.kt](https://github.com/corda/corda/blob/80033580ecfd66a22ab5e9cf5a1319d1111ade92/core/src/main/kotlin/net/corda/core/crypto/Crypto.kt#L88) · line 88 · SHA-256 6ca136cc32d2c5378638f69709f40847fe764dcd3f230729c393074fd425cc7b_
+
+```
+   87 |             "RSA_SHA256",
+   88 |             AlgorithmIdentifier(PKCSObjectIdentifiers.sha256WithRSAEncryption, null),
+   89 |             listOf(AlgorithmIdentifier(PKCSObjectIdentifiers.rsaEncryption, null)),
+```
+
+_file_excerpt · [core/src/main/kotlin/net/corda/core/crypto/Crypto.kt](https://github.com/corda/corda/blob/80033580ecfd66a22ab5e9cf5a1319d1111ade92/core/src/main/kotlin/net/corda/core/crypto/Crypto.kt#L89) · line 89 · SHA-256 8e67115ea01b6a3983324d1cf39e3d2e1fa473522543ada6ef4422de8e52be6c_
+
+```
+   88 |             AlgorithmIdentifier(PKCSObjectIdentifiers.sha256WithRSAEncryption, null),
+   89 |             listOf(AlgorithmIdentifier(PKCSObjectIdentifiers.rsaEncryption, null)),
+   90 |             cordaBouncyCastleProvider.name,
+```
 
 _file_excerpt · [core/src/main/kotlin/net/corda/core/crypto/Crypto.kt](https://github.com/corda/corda/blob/80033580ecfd66a22ab5e9cf5a1319d1111ade92/core/src/main/kotlin/net/corda/core/crypto/Crypto.kt#L92) · line 92 · SHA-256 fedad570e631922d0d8aeddf511a64b7db1f895249129dac52bdebbb1c283fe7_
 
@@ -224,17 +243,17 @@ _file_excerpt · [node-api/src/main/kotlin/net/corda/nodeapi/internal/cryptoserv
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50413 — Quantum-vulnerable ECDSA: role not determined (4 file(s))
+### QSI-2026-71462 — Quantum-vulnerable ECDSA: role not determined (4 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:general`
 - Data source: core/src/main/kotlin/net/corda/core/crypto/Crypto.kt
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:37 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:01 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -320,13 +339,13 @@ _file_excerpt · [node-api/src/main/kotlin/net/corda/nodeapi/internal/cryptoserv
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50414 — Quantum-vulnerable Ed25519: role not determined (1 file(s))
+### QSI-2026-71463 — Quantum-vulnerable Ed25519: role not determined (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:general`
 - Data source: core/src/main/kotlin/net/corda/core/crypto/Crypto.kt
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:37 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:01 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -372,13 +391,13 @@ _file_excerpt · [core/src/main/kotlin/net/corda/core/crypto/Crypto.kt](https://
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50416 — Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (1 file(s))
+### QSI-2026-71465 — Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:authentication`
 - Data source: node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509Utilities.kt
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:37 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:01 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -408,13 +427,13 @@ _file_excerpt · [node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X50
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50417 — Quantum-vulnerable Ed25519: authentication and identity (certificates, tokens, device attestation) (1 file(s))
+### QSI-2026-71466 — Quantum-vulnerable Ed25519: authentication and identity (certificates, tokens, device attestation) (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:authentication`
 - Data source: node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509Utilities.kt
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:37 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:01 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -444,13 +463,13 @@ _file_excerpt · [node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X50
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50411 — Quantum-vulnerable ECDSA key in certificate (Corda Node Root CA)
+### QSI-2026-71460 — Quantum-vulnerable ECDSA key in certificate (Corda Node Root CA)
 
 - Severity: **Low** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `certificate:Corda Node Root CA`
 - Data source: config/dev/corda_dev_ca.cer
 - Detection method: X.509 public key algorithm identification.
-- Analyzer: certificates 1.20.0 · 2026-11-24 12:37 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 20:01 UTC
 - Priority score: 36.5 / 100
 - CVSS v3.1: not applicable
 
@@ -488,18 +507,18 @@ SHA-256 fingerprint: 46266a82eebee45e1497a0a53ea80b4d6d382c505bd9ada0c134340f88e
 
 **Retest procedure.** Re-audit once PQC or hybrid certificates are deployed.
 
-### QSI-2026-50410 — Certificate has expired (Corda Node Root CA)
+### QSI-2026-71459 — Certificate has expired (Corda Node Root CA)
 
 - Severity: **Info** · Classification: Confirmed configuration error · Confidence: High
 > **Analyst review (QSI review, 2026-11-24): not applicable to this code.** config/dev/corda_dev_ca.cer is the root of Corda's development mode, the CA that dev-mode nodes trust on a local network; production networks use their own roots. It expired on 2026-07-17, which may break dev mode until it is renewed, but no deployed network depends on it. _automated severity: High._
 - Affected asset: `certificate:Corda Node Root CA`
 - Data source: config/dev/corda_dev_ca.cer
 - Detection method: X.509 parsing (pyca/cryptography), comparison of notAfter with the analysis time (UTC).
-- Analyzer: certificates 1.20.0 · 2026-11-24 12:37 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 20:01 UTC
 - Priority score: 42.6 / 100
 - CVSS v3.1: not applicable
 
-The X.509 certificate with subject Corda Node Root CA expired on 2026-07-17 (130 days ago).
+The X.509 certificate with subject Corda Node Root CA expired on 2026-07-17 (160 days ago).
 
 **Potential impact.** Clients that validate certificates will refuse connections; users may be trained to ignore warnings.
 
@@ -532,6 +551,100 @@ SHA-256 fingerprint: 46266a82eebee45e1497a0a53ea80b4d6d382c505bd9ada0c134340f88e
 **Recommendation.** Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring.
 
 **Retest procedure.** Re-parse the deployed certificate and confirm notAfter is in the future.
+
+### QSI-2026-71468 — Key store password written in the code in node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/KeyStoreUtilities.kt
+
+- Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium
+> **Analyst review (QSI review, 2026-11-24): not applicable to this code.** The constant that reaches KeyStore.load is DEV_CA_KEY_STORE_PASS (KeyStoreConfigHelpers.kt:123), the published password of the certificate authority of Corda's development mode. Its users are DevIdentityGenerator, which makes identities for development networks, the loaders of the development CA (KeyStoreConfigHelpers.kt:143) and configureDevKeyAndTrustStores (ConfigUtilities.kt:213-218), which KeyStoreHandler.kt:55 calls in devMode. A production node opens its key stores with the passwords of its own configuration (QSI review, 2026-12-24). _automated severity: Medium._
+- Affected asset: `file:node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/KeyStoreUtilities.kt`
+- Data source: node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/KeyStoreUtilities.kt
+- Detection method: Constant values followed through variables, fields, class constants and method parameters of the Java and Kotlin files to the cryptographic call.
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:01 UTC
+- Priority score: 30.6 / 100
+- CVSS v3.1: not applicable
+
+At line 80 (1 call site(s)) KeyStore.load receives a password written in the code. The value itself is masked in this report.
+
+**Potential impact.** Whoever obtains the key store file opens it with the password from the code and takes the private keys and secrets inside. For a trust store that holds only public certificates the password guards its integrity alone; the JDK trust store's public default password is not reported.
+
+**Reproduction steps.**
+
+```
+Open line 80 in the supplied file node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/KeyStoreUtilities.kt and inspect the quoted lines (see evidence).
+```
+
+**Evidence.**
+
+_file_excerpt · [node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/KeyStoreUtilities.kt](https://github.com/corda/corda/blob/80033580ecfd66a22ab5e9cf5a1319d1111ade92/node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/KeyStoreUtilities.kt#L80) · line 80 · SHA-256 dd902d79be51495148925e28e3ead073d6ccf8c0d496cc984730926cdc3110ed_
+
+```
+   78 |     val keyStore = KeyStore.getInstance(KEYSTORE_TYPE)
+   79 |     input.use {
+   80 |         keyStore.load(input, pass)
+   81 |     }
+   82 |     return keyStore
+```
+
+_file_excerpt · [node-api/src/main/kotlin/net/corda/nodeapi/internal/KeyStoreConfigHelpers.kt](https://github.com/corda/corda/blob/80033580ecfd66a22ab5e9cf5a1319d1111ade92/node-api/src/main/kotlin/net/corda/nodeapi/internal/KeyStoreConfigHelpers.kt#L123) · line 123 · SHA-256 eb1999ebea35ce667dc46900148d2e0acf72a18acbcff375bc45388522801754_
+
+```
+  122 | const val DEV_CA_KEY_STORE_FILE: String = "[REDACTED]"
+  123 | const val DEV_CA_KEY_STORE_PASS: String = "[REDACTED]"
+  124 | const val DEV_CA_TRUST_STORE_FILE: String = "[REDACTED]"
+```
+
+**Limitations of the check.** Data flow without branches: the last assignment written before a use is taken as the value, and a parameter takes the values that some caller in the tree passes. Values built at run time from settings, files or the network are not followed. Confirm on the evidence that the value reaches this call in production code.
+
+**Recommendation.** Read the password at run time from the environment, a secrets manager or the platform's key store (Android Keystore, a PKCS#11 token), and change the password of every store it protected.
+
+**Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
+
+### QSI-2026-71469 — Key store password written in the code in node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509KeyStore.kt
+
+- Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium
+> **Analyst review (QSI review, 2026-11-24): not applicable to this code.** The constant that reaches KeyStore.setKeyEntry is the same DEV_CA_KEY_STORE_PASS (KeyStoreConfigHelpers.kt:123), given by DevIdentityGenerator.kt:89-96 when it writes the key store of a development notary. Production code passes the entry password of the node's configuration (QSI review, 2026-12-24). _automated severity: Medium._
+- Affected asset: `file:node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509KeyStore.kt`
+- Data source: node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509KeyStore.kt
+- Detection method: Constant values followed through variables, fields, class constants and method parameters of the Java and Kotlin files to the cryptographic call.
+- Analyzer: source_code 1.57.0 · 2026-12-24 20:01 UTC
+- Priority score: 30.6 / 100
+- CVSS v3.1: not applicable
+
+At line 72 (1 call site(s)) KeyStore.setKeyEntry receives a password written in the code. The value itself is masked in this report.
+
+**Potential impact.** Whoever obtains the key store file opens it with the password from the code and takes the private keys and secrets inside. For a trust store that holds only public certificates the password guards its integrity alone; the JDK trust store's public default password is not reported.
+
+**Reproduction steps.**
+
+```
+Open line 72 in the supplied file node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509KeyStore.kt and inspect the quoted lines (see evidence).
+```
+
+**Evidence.**
+
+_file_excerpt · [node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509KeyStore.kt](https://github.com/corda/corda/blob/80033580ecfd66a22ab5e9cf5a1319d1111ade92/node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509KeyStore.kt#L72) · line 72 · SHA-256 c3082178e889424b2abe03f692b8f8a5790247747ce7b11e77751df563717e76_
+
+```
+   70 | 
+   71 |     fun setPrivateKey(alias: String, key: PrivateKey, certificates: List<X509Certificate>, keyPassword: String) {
+   72 |         internal.setKeyEntry(alias, key, keyPassword.toCharArray(), certificates.toTypedArray())
+   73 |         save()
+   74 |     }
+```
+
+_file_excerpt · [node-api/src/main/kotlin/net/corda/nodeapi/internal/KeyStoreConfigHelpers.kt](https://github.com/corda/corda/blob/80033580ecfd66a22ab5e9cf5a1319d1111ade92/node-api/src/main/kotlin/net/corda/nodeapi/internal/KeyStoreConfigHelpers.kt#L123) · line 123 · SHA-256 eb1999ebea35ce667dc46900148d2e0acf72a18acbcff375bc45388522801754_
+
+```
+  122 | const val DEV_CA_KEY_STORE_FILE: String = "[REDACTED]"
+  123 | const val DEV_CA_KEY_STORE_PASS: String = "[REDACTED]"
+  124 | const val DEV_CA_TRUST_STORE_FILE: String = "[REDACTED]"
+```
+
+**Limitations of the check.** Data flow without branches: the last assignment written before a use is taken as the value, and a parameter takes the values that some caller in the tree passes. Values built at run time from settings, files or the network are not followed. Confirm on the evidence that the value reaches this call in production code.
+
+**Recommendation.** Read the password at run time from the environment, a secrets manager or the platform's key store (Android Keystore, a PKCS#11 token), and change the password of every store it protected.
+
+**Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
 
 ## 8. Post-quantum assessment
@@ -566,9 +679,9 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **transaction and message signing** | ECDSA (1) | QSI-2026-50415 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
-| **authentication and identity (certificates, tokens, device attestation)** | ECDSA (1), Ed25519 (1) | QSI-2026-50416, QSI-2026-50417 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
-| **role not determined** | ECDSA (4), RSA (2), Ed25519 (1) | QSI-2026-50412, QSI-2026-50413, QSI-2026-50414 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
+| **transaction and message signing** | ECDSA (1) | QSI-2026-71464 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **authentication and identity (certificates, tokens, device attestation)** | ECDSA (1), Ed25519 (1) | QSI-2026-71465, QSI-2026-71466 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
+| **role not determined** | ECDSA (4), RSA (2), Ed25519 (1) | QSI-2026-71461, QSI-2026-71462, QSI-2026-71463 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -577,19 +690,75 @@ No readiness questionnaire was completed for this project.
 
 | Quantum algorithm | Effect | Attack model | Inventoried algorithms (rows) | What it means for this audit |
 |---|---|---|---|---|
-| Shor's algorithm — factoring | breaks | Q1 | RSA (2) | Breaks RSA at every key length: a longer modulus only raises the cost polynomially. Plan migration to ML-KEM (or a hybrid) for key establishment and ML-DSA / SLH-DSA for signatures; start with keys protecting data that must stay confidential for years (harvest now, decrypt later) and with long-lived signatures. |
+| Shor's algorithm — factoring | breaks | Q1 | RSA (4) | Breaks RSA at every key length: a longer modulus only raises the cost polynomially. Plan migration to ML-KEM (or a hybrid) for key establishment and ML-DSA / SLH-DSA for signatures; start with keys protecting data that must stay confidential for years (harvest now, decrypt later) and with long-lived signatures. |
 | Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | ECDSA (11), Ed25519 (2), X25519 (1) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
-| Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | AES-128 (2), HMAC (1), SHA-2 (4) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
+| Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | AES (size set by the key) (3), AES-128 (1), HMAC (1), SHA-2 (4) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
 | Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | SHA-2 (4) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
 | Simon's algorithm — superposition attacks on symmetric constructions | only with superposition queries | Q2 | GCM mode (1) | No action for ordinary deployments of AES-GCM or CBC-MAC — the attack model does not apply. Record it as a model assumption; see the offline variant for Even–Mansour-type designs. |
 
 _Effects: breaks — replace the algorithm; weakens — larger keys or outputs restore the margin; included in standard parameters — no action at standard parameter sets; only with superposition queries — not applicable to ordinary deployments._
 
 
+### NSA's CNSA 2.0 and this inventory
+
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 17; parameter set to check — 9.**
+
+| Algorithm (parameter set) | Rows | CNSA 2.0 expects |
+|---|---|---|
+| **Allowed under a condition** | | |
+| HMAC (HMAC-SHA-512) | 1 | only over SHA-384 or SHA-512 |
+| **Not in CNSA 2.0** | | |
+| ECDSA (P-256) | 5 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ECDSA (secp256k1) | 4 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| SHA-2 (SHA-256) | 4 | SHA-384 or SHA-512 |
+| Ed25519 | 2 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| AES-128 | 1 | AES-256 |
+| X25519 | 1 | ML-KEM-1024 |
+| **Depends on the parameter set** | | |
+| AES (size set by the key) | 3 | AES-256 |
+| ECDSA | 2 | P-384: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| RSA | 2 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| RSA | 2 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 where it signs (LMS or XMSS for software and firmware), ML-KEM-1024 where it encrypts |
+
+_Not judged: 1 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 0 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry._
+
+**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 12.
+
+| Algorithm (parameter set) | Rows |
+|---|---|
+| ECDSA (P-256) — ECDH or ECDSA on a curve other than P-384 or P-521 | 5 |
+| ECDSA (secp256k1) — ECDH or ECDSA on a curve other than P-384 or P-521 | 4 |
+| X25519 — ECDH or ECDSA on a curve other than P-384 or P-521 | 1 |
+| Ed25519 — EdDSA | 2 |
+
+_NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm._
+
+**NSA's timeline**
+
+| When | What | Sources |
+|---|---|---|
+| 2025 | Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 2026 | Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 13 Oct 2026 | CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added. | CNSA2-FAQ |
+| 2 Dec 2026 | Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim. | NSA-CSA-PQC-2026 |
+| 1 Jan 2027 | New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Operating systems: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| late 2027 | NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS. | CNSA2-FAQ |
+| 1 Jan 2028 | NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function. | NIAP-PL33 |
+| 2030 | Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory). | CNSA2 |
+| 31 Dec 2030 | NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 31 Dec 2031 | CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 2033 | 2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031. | CNSA2, CNSA2-FAQ |
+| 2035 | All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'._
+
+
 ## 9. Limitations and assumptions
 
 - This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
 
@@ -597,93 +766,117 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P1 | QSI-2026-50410 | Renew the certificate for Corda Node Root CA and enable automated renewal with alerting ≥ 30 days before expiry. | root-cause fix | The deployed certificate is valid and renewal is automated. |
+| P1 | QSI-2026-71459 | Renew the certificate for Corda Node Root CA and enable automated renewal with alerting ≥ 30 days before expiry. | root-cause fix | The deployed certificate is valid and renewal is automated. |
 ### 60 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P2 | QSI-2026-50418 | Keep signing keys in an HSM or a KMS that signs (or in an MPC or custody service) so they never leave it; if keys must be stored, use envelope encryption — a data key per record, wrapped by a KMS key whose use is logged and rate-limited. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P2 | QSI-2026-71467 | Keep signing keys in an HSM or a KMS that signs (or in an MPC or custody service) so they never leave it; if keys must be stored, use envelope encryption — a data key per record, wrapped by a KMS key whose use is logged and rate-limited. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P2 | QSI-2026-71468 | Read the key store password used at line 80 from a secrets store. | root-cause fix | No key store call in node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/KeyStoreUtilities.kt receives a password written in the code. |
+| P2 | QSI-2026-71469 | Read the key store password used at line 72 from a secrets store. | root-cause fix | No key store call in node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509KeyStore.kt receives a password written in the code. |
 ### 90 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-50415 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50412 | Add RSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50413 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50414 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50416 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50417 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50411 | Add ECDSA usages at certificate:Corda Node Root CA to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P4 | QSI-2026-50415 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50412 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50413 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50414 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50416 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50417 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50411 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P3 | QSI-2026-71464 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71461 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71462 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71463 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71465 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71466 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71460 | Add ECDSA (certificate:Corda Node Root CA) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P4 | QSI-2026-71464 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71461 | Plan the move from RSA to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71462 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71463 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71465 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71466 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71460 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
 
 ## 11. Tools used
 
-- blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.0
-- hndl 1.0.0
-- inventory_document 1.1.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
-- tls_code 1.1.0
-- tls_live 1.0.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- pq_diversity 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
+- tls_live 1.1.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.20.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
 
-1. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-2. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-3. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
-4. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
-5. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-6. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-7. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-8. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-9. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
-10. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-11. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-12. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-13. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-14. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
-15. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-16. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-17. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-18. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-19. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
-20. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-21. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-22. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-23. NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management — NIST. <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> (final (2020))
-24. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-25. OWASP Cheat Sheet Series — Key Management Cheat Sheet — OWASP. <https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html> (living guidance (read 2026-11-24): keys are never committed to source code or embedded in configuration files; they live in a key vault or an HSM, and stored data keys are wrapped by a key-encryption key (envelope encryption))
-26. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-27. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-28. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+4. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+5. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
+6. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
+7. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+8. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+9. CWE-259 — Use of Hard-coded Password — MITRE. <https://cwe.mitre.org/data/definitions/259.html> (weakness catalogue entry: a password written in the code is known to everyone who can read the code)
+10. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+11. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+12. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+13. D. R. Simon — On the Power of Quantum Computation (SIAM J. Comput. 26, 1997) — SIAM. <https://doi.org/10.1137/S0097539796298637> (peer-reviewed article)
+14. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+15. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+16. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+17. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+18. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+19. H. Kuwakado, M. Morii — Quantum distinguisher between the 3-round Feistel cipher and the random permutation (IEEE ISIT 2010) — IEEE. <https://ieeexplore.ieee.org/document/5513654> (peer-reviewed conference paper)
+20. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+21. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+22. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+23. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+24. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+25. M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia — Breaking Symmetric Cryptosystems using Quantum Period Finding (CRYPTO 2016; arXiv:1602.05973) — Springer / arXiv. <https://arxiv.org/abs/1602.05973> (peer-reviewed article: superposition-query forgeries on CBC-MAC, PMAC, GMAC, GCM, OCB)
+26. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+27. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+28. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+29. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+30. NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management — NIST. <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> (final (2020))
+31. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+32. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+33. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+34. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+35. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+36. OWASP Cheat Sheet Series — Key Management Cheat Sheet — OWASP. <https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html> (living guidance (read 2026-11-24): keys are never committed to source code or embedded in configuration files; they live in a key vault or an HSM, and stored data keys are wrapped by a key-encryption key (envelope encryption))
+37. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+38. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+39. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Appendices: Cryptographic inventory
 
-By origin: keys and certificates 2 (1 Shor-breakable) · own code 22 (15 Shor-breakable).
+By origin: keys and certificates 2 (1 Shor-breakable) · own code 26 (17 Shor-breakable).
 
 | Algorithm | Parameter | Library | Location | Quantum status | Classical status |
 |---|---|---|---|---|---|
+| AES (size set by the key) |  |  | node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/AesEncryption.kt:20 | reduced margin (Grover), approved | acceptable |
+| AES (size set by the key) |  |  | node-api/src/main/kotlin/net/corda/nodeapi/internal/cryptoservice/DefaultCryptoService.kt:160 | reduced margin (Grover), approved | acceptable |
+| AES (size set by the key) |  |  | node/src/main/kotlin/net/corda/node/services/persistence/AesDbEncryptionService.kt:132 | reduced margin (Grover), approved | acceptable |
 | HMAC | HMAC-SHA-512 |  | core/src/main/kotlin/net/corda/core/crypto/Crypto.kt:910 | reduced margin (Grover), approved | acceptable |
 | AES-128 | AES-128 |  | node-api/src/main/kotlin/net/corda/nodeapi/internal/ArtemisTcpTransport.kt:22 | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable |
-| AES-128 | AES-128 |  | tools/loadtest/src/main/kotlin/net/corda/loadtest/Disruption.kt:71 | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable |
 | SHA-2 | SHA-256 |  | config/dev/corda_dev_ca.cer (line 1) | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable |
 | SHA-2 | SHA-256 |  | core/src/main/kotlin/net/corda/core/internal/InternalUtils.kt:192 | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable |
 | SHA-2 | SHA-256 |  | node/src/main/kotlin/net/corda/node/services/messaging/InterceptingActiveMQJAASSecurityManager.kt:186 | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable |
@@ -702,6 +895,8 @@ By origin: keys and certificates 2 (1 Shor-breakable) · own code 22 (15 Shor-br
 | ECDSA | secp256k1 |  | node-api/src/main/kotlin/net/corda/nodeapi/internal/cryptoservice/DefaultCryptoService.kt:223 | vulnerable (Shor) | acceptable |
 | Ed25519 | Ed25519 |  | core/src/main/kotlin/net/corda/core/crypto/Crypto.kt:4 | vulnerable (Shor) | acceptable |
 | Ed25519 | Ed25519 |  | node-api/src/main/kotlin/net/corda/nodeapi/internal/crypto/X509Utilities.kt:74 | vulnerable (Shor) | acceptable |
+| RSA |  |  | core/src/main/kotlin/net/corda/core/crypto/Crypto.kt:88 | vulnerable (Shor) | acceptable |
+| RSA |  |  | core/src/main/kotlin/net/corda/core/crypto/Crypto.kt:89 | vulnerable (Shor) | acceptable |
 | RSA |  |  | core/src/main/kotlin/net/corda/core/crypto/Crypto.kt:92 | vulnerable (Shor) | acceptable |
 | RSA |  |  | node-api/src/main/kotlin/net/corda/nodeapi/internal/cryptoservice/DefaultCryptoService.kt:224 | vulnerable (Shor) | acceptable |
 | X25519 |  |  | core/src/main/kotlin/net/corda/core/crypto/internal/Curve25519.kt | vulnerable (Shor) | acceptable |
@@ -1084,8 +1279,12 @@ By origin: keys and certificates 2 (1 Shor-breakable) · own code 22 (15 Shor-br
 | experimental/corda-utils/build.gradle | 1086 | `bfda8d1b897bfad618b97a2704a4fe328835d44b01bede8bf538912cef3f00e5` | 0 |
 | experimental/corda-utils/src/main/kotlin/io/cryptoblk/core/StatusTransitions.kt | 4956 | `66026ff77fc858403a9ff4655fe53e3d1170f3341ca8e27716bde62130677a53` | 0 |
 | experimental/corda-utils/src/main/kotlin/io/cryptoblk/core/Utils.kt | 2781 | `4b1f1bb278a0c74fae2d517357cec4a41ad073ac501d7669394a75dafdafe870` | 0 |
+| experimental/cpp-serializer/bin/blob-inspector/BlobInspector.cxx | 2208 | `ca1c895aa69581494aa373ed9280037646e9b21c45e314740369cf959037f735` | 0 |
 | experimental/cpp-serializer/bin/blob-inspector/BlobInspector.h | 471 | `13b577526de5943ad5cb337c1437dfb3684201af029671bed562e39f96e7d9d6` | 0 |
+| experimental/cpp-serializer/bin/blob-inspector/CordaBytes.cxx | 967 | `979763c1a44955506ee374932a90337303f90d64b77886cd39947821934e2bfb` | 0 |
 | experimental/cpp-serializer/bin/blob-inspector/CordaBytes.h | 723 | `2485f7b4e0427849ac01ea0511cabe8b492f778344f250fd99e862ac408c1b7c` | 0 |
+| experimental/cpp-serializer/bin/blob-inspector/main.cxx | 1208 | `aa9c8cc206b9168d0a7b572568b501ba247778596164f74a1144cfad35a0ac03` | 0 |
+| experimental/cpp-serializer/bin/schema-dumper/main.cxx | 2200 | `fbe6e0e44bf5dc5fa8140e02451ae402a9c16271d5cea72f28bd28d85e0653bd` | 0 |
 | experimental/cpp-serializer/include/amqp/AMQPDescribed.h | 291 | `a002839929da397b1fb6f3e4db6eec2e3a476aba93c8c138844285d1d07ce859` | 0 |
 | experimental/cpp-serializer/include/amqp/AMQPHeader.h | 482 | `a14189768bff2dfee83b8baf8b1cde30a0155fb4c913622bbafe7ed824c23a98` | 0 |
 | experimental/cpp-serializer/include/amqp/AMQPSectionId.h | 400 | `60aa70c6a24296c69baf1da897d1c8eaf7cdd7e3cfeb72cf383faede9e3b40f6` | 0 |
@@ -1098,47 +1297,89 @@ By origin: keys and certificates 2 (1 Shor-breakable) · own code 22 (15 Shor-br
 | experimental/cpp-serializer/include/debug.h | 430 | `7c078c37064434b143b320dfc8a852802749fcf2ccf2646df0653c54d49f6d41` | 0 |
 | experimental/cpp-serializer/include/serialiser/Serialiser.h | 238 | `88103a8e7f3f920f547e6a324aecef739eaa9465a2792995d05184fca03e74dc` | 0 |
 | experimental/cpp-serializer/include/types.h | 685 | `083f99a9355b2af24603c1d80cc1d75eb97c2bc1c1cd2cd2e9f3afc77faa405b` | 0 |
+| experimental/cpp-serializer/src/amqp/CompositeFactory.cxx | 9879 | `7f1cc7ff69538997b0fcef7f8832448c385a1f44ff9c3ac33baad8d37a755168` | 0 |
 | experimental/cpp-serializer/src/amqp/CompositeFactory.h | 2362 | `1c6ff4b9b2902611d6da185b8e133c59abe465ccbd5c5f794a2301376ad692bb` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/CompositeReader.cxx | 4180 | `c3b49f919add0fd90e1e1321c5187a4c9009ddd4cd171847c582a28a03c41bca` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/CompositeReader.h | 1522 | `546388766f5d7e9c2115092a3d89aedb30f5d06fe6ef1caf499876d2116651e4` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/PropertyReader.cxx | 2548 | `f68d3735acf5be5e0dd06f17b2916b8620949a2509c6e1196026e5a263ad5b34` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/PropertyReader.h | 1554 | `ead07478db52bbdea702b81ec1f7e6c49fd80abc521e540f23fb8df12392adef` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/Reader.cxx | 4333 | `01bfdf8e95dab278572689adb38715437a13e27526822be8f9d43728f2f91987` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/Reader.h | 7281 | `7b3428f4ee9ae51644556d5b4aac3f80ef3b8ff7ec2b8e00461836a833a6db30` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/RestrictedReader.cxx | 1376 | `16dd167e9c0eacbfbaff9d8aed17e67ff9b14f8e9b7c47016167031b9a1e398a` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/RestrictedReader.h | 1201 | `2495983239e69e2295e911bf848b90443f2153c1fe959d0da7c74301106ace15` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/property-readers/BoolPropertyReader.cxx | 2352 | `32c4eab27e765fe6b5e9814b47ed442ce72523bd71e36118a996f0bd60932990` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/property-readers/BoolPropertyReader.h | 1066 | `67e567348e8f1492c04dd5dfcce5052e005dc801d24d5260ca004527ec34acfc` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/property-readers/DoublePropertyReader.cxx | 2286 | `5b9d45914d245406a1aa51053b83b22c6279cec33662adb69b160829a83e1769` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/property-readers/DoublePropertyReader.h | 1069 | `effbbac0c194522683f7481a61fa47ef744994488cc601058544818b36a49a42` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/property-readers/IntPropertyReader.cxx | 2403 | `23ba554af02bbe67f24f066eae5511c6a99fda8fecf2a6b606e677231c4e518e` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/property-readers/IntPropertyReader.h | 1065 | `2457c6f1e4e76f15a03d11bd9740089adbb7f2db727e7f70213b66c53a25ef91` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/property-readers/LongPropertyReader.cxx | 2334 | `0b82a9b59ea7482a93790672e30cc0db9493c64f610ba6ba1f5455cb2eb32467` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/property-readers/LongPropertyReader.h | 1066 | `2f03d080bf7e41583e159cdcf7530be052f940b6199ae555674718243b45581b` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/property-readers/StringPropertyReader.cxx | 2406 | `6e386b048075d5dc3220bc8e74ea7d865dc60caf4ef240f92a3fd8f92459e81f` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/property-readers/StringPropertyReader.h | 1069 | `687a79cace1a00a518dfdba676e289ee70ca5bf558343170771c0251b92e2f13` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/restricted-readers/ArrayReader.cxx | 2285 | `f9745acc9a18b0e2b08a1b2340766039ff6a9125ca9f47acda623f180f892704` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/restricted-readers/ArrayReader.h | 1275 | `9c3883d94761248aa5f3830622be9e3bf33b287dae6208bc9b855c6edba97230` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/restricted-readers/EnumReader.cxx | 2853 | `2c948a3eb09c6f205dfa9ba6e91eb436793934003f68964abbcd376f0c2bf84d` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/restricted-readers/EnumReader.h | 764 | `b18b4da7307077d98e39346fcad43f7ffeb635feaf856d7c0bc8372c77bcb662` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/restricted-readers/ListReader.cxx | 1975 | `677ccd4cd67b2c821ea97f4f68d415da73f630c607fff73303a6410dbabed608` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/restricted-readers/ListReader.h | 1302 | `e5e42653d1d4e442815c0ff5e1290e18746f1a6f9bb54bce51a3e9ecc42dba95` | 0 |
+| experimental/cpp-serializer/src/amqp/reader/restricted-readers/MapReader.cxx | 2384 | `254365bc381bd8777620d24425de8c89c2216b203e6fa827480cdae3e242d396` | 0 |
 | experimental/cpp-serializer/src/amqp/reader/restricted-readers/MapReader.h | 1472 | `4edb4aec65ca425a0635d75c6f95b82968479d47b75145c7853be9375dfeb54e` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/AMQPTypeNotation.cxx | 1694 | `f6eb4f4647d0466830a733843bc131f57818e51cc205fade24f553bb10e2d07a` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/AMQPTypeNotation.h | 1723 | `051e285a0908a3d154b53964e7fdca632b9320dc546d69f29d6531b5e318a565` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/Descriptors.cxx | 706 | `5c56261342b86c695bb89609b6f8f034f663652d03f953bde025930f169702ca` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/OrderedTypeNotations.h | 5903 | `e62dccbe40265dbf4a725c09931b17ea83f21b335485af92285b72b434209acd` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/described-types/Choice.cxx | 740 | `8f990d091a09e00b824c8fde89957055aba1bcd55c3519e00662450d2bad9734` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/described-types/Choice.h | 616 | `88b0c4d22798aba4bdb016d7afb24830e62acf65906f687d5b872fbb8dc22a24` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/described-types/Composite.cxx | 4506 | `13887a9aa1b77a607965a91ff1a3cd53a4219617a461c58d92fa99de1968646b` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/described-types/Composite.h | 2632 | `120ee2140dddbed7c0f761ad39fef3e801b30224ecc899de8127ed834790fd9d` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/described-types/Descriptor.cxx | 858 | `c0bb872eede013e141d83cdb083239d1560170a15af639717d19d338a089e2f8` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/described-types/Descriptor.h | 686 | `a2c536f864d05b275e671a9e5ca3455db99b82a72b8757488b7e116355285965` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/described-types/Envelope.cxx | 1277 | `80590cc560e7015d4c4013aae279b4011f3f32cc4ee5c359846c2c3ef88ce6b5` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/described-types/Envelope.h | 924 | `e29ff98938596b5fc288afef93b675ed2ab481c8ae79fe566646d376d770fc35` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/described-types/Schema.cxx | 2280 | `91807bc69fdb19e206127e8e0290e589c2182b4247369815955e6fcf3a7dd38e` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/described-types/Schema.h | 1751 | `2aa444eab520abd4b446307193ce7827804b70812f3e236ea12936723f63997c` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/descriptors/AMQPDescriptor.cxx | 3138 | `666a19b1e1de5b50e06e8874772a7065bada0bf9a84d2c7a3f64252f278f9083` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/descriptors/AMQPDescriptor.h | 2253 | `eb4d91a79586811b84ac42d9334ef169980482d10db917d23a84e63f2a6bfc14` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/descriptors/AMQPDescriptorRegistory.cxx | 5711 | `ca24b421d8d49af7afb1572533a6a9fa29eb6d886c77c8a8dead2d6b90e196bb` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/descriptors/AMQPDescriptorRegistory.h | 1222 | `c9edafe8147bd58a4dbf61e8f03d1257cd4f36205557747eb68e0243f7d13ad6` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/descriptors/AMQPDescriptors.cxx | 2758 | `69e18b241569b1760a01b0912634c192b73012c1fc070aefb5368154c6ba1552` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/descriptors/AMQPDescriptors.h | 3622 | `ccf78c3d9f0f199cad51aad16539d20cf8eb620b07bca639e3116ab0eec8d0f1` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/ChoiceDescriptor.cxx | 838 | `beca0dce0ff90e8d05a3d9887983a566ff7e5e25a689b4a6cf44e799ddc4a1ff` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/ChoiceDescriptor.h | 696 | `fea9430081f400e10681bace4ac283a841b0a7da4d5fda5f7fb68777335da630` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/CompositeDescriptor.cxx | 4166 | `e194a4c486f8c40abb05994da78e0b0a38fbfc775a507f3fe2f17efd10faf8a4` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/CompositeDescriptor.h | 735 | `4e0e6cd3daa517be3643c75ab5756d0d2f7371e145cf2dfe876ede796b03b35a` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/EnvelopeDescriptor.cxx | 3013 | `1b5b393087af62c2fd1efee87432db96ae21a5ef3821823444902a854e71024b` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/EnvelopeDescriptor.h | 1087 | `81cbd87f7458d0fa4feded0639862360a5320e5d0478beb989163eb097459b38` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/FieldDescriptor.cxx | 3688 | `5fb38e34f6820b95ce4b237eb7aba110c1d14d1ed3467d993558867bcccc2cd8` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/FieldDescriptor.h | 859 | `79973512d4547a4d0fec2565bb33bc1e155b790885fc9ff43c9540bddce749f7` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/ObjectDescriptor.cxx | 1717 | `24f1c822fd61ac4ea0d98b8aeb9e0753806c3c5642ba7ba9026eb3cff8990071` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/ObjectDescriptor.h | 883 | `0b7e57e0c121b26d0a81d2fe328e1acf8b9a1724a869a963739d61ec2acd273d` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/RestrictedDescriptor.cxx | 5619 | `24cdf15b47b7bbda81f7ae59e9c7f4f45c360c236442362ab7d7158273f78794` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/RestrictedDescriptor.h | 1125 | `6b019d00173f53513a98f88cca16a1160d8698884e760b4ba734ab9525af5a85` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/SchemaDescriptor.cxx | 2795 | `acab7854a63f524ec1df757bc034a8b77bd9ed3819d705535f236e1d4c3ab9a8` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/descriptors/corda-descriptors/SchemaDescriptor.h | 799 | `f84ab5ba47be7d25dd77bf8b04359c1d5941289938b3aca407145eef6f5649fa` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/field-types/ArrayField.cxx | 1296 | `1626ce35533ee24ca9934ceb8766852f5f769756fb4637afd45f41ccf18b5f56` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/field-types/ArrayField.h | 658 | `0414d12d0cf5dbae469fa2898a1503c5b5ac909a7ab5f649afd751b17f6d9b0c` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/field-types/CompositeField.cxx | 1519 | `99f36af609b468082dfd6d34ef5b57c9da2b371873ab14bb30c663c659f5356f` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/field-types/CompositeField.h | 691 | `1aced4bee775f9fc7b14666bf9c616f6fe73c20654dd16d698a75b3e3fb809c6` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/field-types/Field.cxx | 4059 | `95864999f486fac117724a4c6a8aea66bc3a49f1e4cd2faed3fdee663b3801e3` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/field-types/Field.h | 1966 | `1f28464e98ee673f92ad24c1c8b79055f229b418d0347317630f6e383dfa7770` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/field-types/PrimitiveField.cxx | 1276 | `47229e6daec1c53187be6a035b8b5e50d1ae8e7bca8bc2847c6d91258d39a376` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/field-types/PrimitiveField.h | 667 | `fc0186be77c87866c2bbaeeaedde4d21f2189cdbcd2d6ef465ca0ecc54e8b773` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/field-types/RestrictedField.cxx | 1364 | `e135844767d31910df85162b07c2251b58bb6db1cb5de836959667b08685d661` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/field-types/RestrictedField.h | 693 | `94d7cd0626ebf912afeda45718a3898aeab62884ea0feadda3dd03c36d0ad95c` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/restricted-types/Array.cxx | 4317 | `f487b52470caa01603167bc1a2ec1ed5049cc36d38ccb3937d1cf2a49e1a4bbd` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/restricted-types/Array.h | 1256 | `7ff4e7e3df52313b823e2089ef40d308a7b722390a509ac9b3bf3d646a24ac22` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/restricted-types/Enum.cxx | 3291 | `c213ccaeadc15a287e380d6c822c28354c1ce4620a68270378a8211d43233b09` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/restricted-types/Enum.h | 1224 | `f44aec4338f2b0c12fc7ca9470380e77c8a501f6c8349b50df556796e6f9d349` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/restricted-types/List.cxx | 3831 | `c3c654acc65c4469399a5dcf0e2c2bf60ce34c0481794fa7cf1bbc1b001613a9` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/restricted-types/List.h | 1237 | `b1282cd43e41c2560fba2e0f33ab988ec787aac59e2cdd682755624b780c3fe2` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/restricted-types/Map.cxx | 4565 | `d269d732c0b31a367057ce73a317557837d3a01c59fa65458ef0b7a13f96fa11` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/restricted-types/Map.h | 1346 | `443b00d67c69378e95921168ecc80c10050818e2d17823a0e5f9199d4390da56` | 0 |
+| experimental/cpp-serializer/src/amqp/schema/restricted-types/Restricted.cxx | 8277 | `c5cc2c63b4bdf41a780589e11d5b5dc1b6f770d7894a55410194a262f3420e1e` | 0 |
 | experimental/cpp-serializer/src/amqp/schema/restricted-types/Restricted.h | 3902 | `12cabe155131406fd298fe864f06a9e33fba6d0c6bca926e6510354b42ffece0` | 0 |
+| experimental/cpp-serializer/src/proton/proton_wrapper.cxx | 9164 | `d4b298336731b3d3082b76e9925d70d9a351d4bcb1271556075ea534c89f6f18` | 0 |
 | experimental/cpp-serializer/src/proton/proton_wrapper.h | 2523 | `c44e829557f6da6dc212ea3ea4fa3b0ac9771d9f14b01f0294e21c7830535ce5` | 0 |
 | experimental/kryo-hook/src/main/kotlin/net/corda/kryohook/KryoHook.kt | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 |
 | experimental/netparams/build.gradle | 1220 | `c011fe3d6bf68349eb70cf835e49e6417f234370b87e25a95cc2c4b43426e9b9` | 0 |
@@ -1774,12 +2015,6 @@ By origin: keys and certificates 2 (1 Shor-breakable) · own code 22 (15 Shor-br
 | tools/explorer/src/main/kotlin/net/corda/explorer/views/cordapps/cash/CashViewer.kt | 16959 | `9e913b67f3c1a2f3733ae189d3d6e3632371328743d41aa543031bbb410c8b38` | 0 |
 | tools/explorer/src/main/kotlin/net/corda/explorer/views/cordapps/cash/NewTransaction.kt | 13014 | `14c41f989d7c94cc337fc0935806a2d7ff9fe3c4099eb67df9c5012801a89693` | 0 |
 | tools/graphs/build.gradle | 2827 | `5f9d08c75e488975e5578d34fe8bc5a829d7464085e6b5e5e5b3556d20a101ff` | 0 |
-| tools/loadtest/build.gradle | 1926 | `8b63dcce116c01ed0b44db5666c827981a46c69b0bfe4f688ad4656e90a4dc97` | 0 |
-| tools/loadtest/src/main/kotlin/net/corda/loadtest/ConnectionManager.kt | 4577 | `8b9fa42086b269e6801b94981f18fb0d51809bbd608025fa427e89a2b6be6171` | 0 |
-| tools/loadtest/src/main/kotlin/net/corda/loadtest/Disruption.kt | 4026 | `1147650af34cbdb88ecc525d98db96af84abada94069297e82c4cd5f56c71a20` | 0 |
-| tools/loadtest/src/main/kotlin/net/corda/loadtest/LoadTestConfiguration.kt | 2242 | `9ff6500515c3ebfd0c84830e5229edf66df30e0813e0bd149909d5e5b22c76c4` | 0 |
-| tools/loadtest/src/main/kotlin/net/corda/loadtest/Main.kt | 8484 | `04e731567c954c6b9d40aad806996daccae95554fbec2843a94b1c3decdc0d2c` | 0 |
-| tools/loadtest/src/main/kotlin/net/corda/loadtest/NodeConnection.kt | 6801 | `77ccdaf1e82d5f353c808a579eb84fd47fcc27f4d65542da2348a46182f5bc07` | 0 |
 | tools/network-builder/build.gradle | 2927 | `f2de20da5009d06e2862fd60ca5f4fa3324fd1adc0d801064eb36d183a54e8ab` | 0 |
 | tools/network-builder/src/main/java/net/corda/networkbuilder/GuiUtils.java | 2146 | `53982b64ba329e99b953c8cb18d0c07c250fee2d1c2c486d56ff86749073d9a2` | 0 |
 | tools/network-builder/src/main/kotlin/net/corda/networkbuilder/Constants.kt | 2100 | `bc176d0dbf78c9e69898c1aa47266b673b6932cd2a296e428c1cf70b0e0965c2` | 0 |

@@ -1,16 +1,16 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:f3f1b020-044f-4559-85c0-a64694a720d4",
+  "serialNumber": "urn:uuid:2b4e96d6-d0e3-42d3-9cc1-6bd4f15007d4",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T11:05:34Z",
+    "timestamp": "2026-12-24T19:20:46Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.57.0"
         }
       ]
     },
@@ -22,7 +22,7 @@
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7d773156-9120-4f22-b458-460cf42c12a4",
+      "bom-ref": "24542eaf-c202-4e8e-82b5-b8607cdeb480",
       "name": "Crypto library",
       "properties": [
         {
@@ -63,7 +63,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ec548e6a-9824-4ac7-8f97-577001fcff1e",
+      "bom-ref": "75937968-d8f2-45eb-89df-d540309ceefc",
       "name": "Crypto library",
       "properties": [
         {
@@ -104,7 +104,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ce7a8221-e0dc-4630-857b-0fbdaab179f6",
+      "bom-ref": "0359125c-9157-4886-85dc-b6bd656bca87",
       "name": "Crypto library",
       "properties": [
         {
@@ -145,7 +145,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a442c3cd-f488-43f7-ae28-1994e1fa4f57",
+      "bom-ref": "54a86a65-4f2f-4158-b2e6-045204f5ae5a",
       "name": "Crypto library",
       "properties": [
         {
@@ -186,7 +186,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d2d76e98-2c86-40ae-a41a-aafff1181a07",
+      "bom-ref": "4932350c-7860-4ead-a792-d360b669d978",
       "name": "Crypto library",
       "properties": [
         {
@@ -227,7 +227,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "da86f1d7-9423-4283-ae7b-c5e0213244bd",
+      "bom-ref": "86de5a47-aaa8-41be-9053-eb83746185dc",
       "name": "FROST",
       "properties": [
         {
@@ -261,6 +261,10 @@
         {
           "name": "qsi:registry_id",
           "value": "frost"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -277,7 +281,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c0463094-1834-48e3-9237-5eacd268b761",
+      "bom-ref": "c6129190-456c-4926-bd72-0ea9115ad79c",
       "name": "RedDSA",
       "properties": [
         {
@@ -311,6 +315,10 @@
         {
           "name": "qsi:registry_id",
           "value": "reddsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -327,7 +335,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "52cda508-6ba2-4013-a60d-d4d97863f96c",
+      "bom-ref": "78ced03d-f06d-4d36-97bf-7a034d26808f",
       "name": "RedDSA",
       "properties": [
         {
@@ -361,6 +369,10 @@
         {
           "name": "qsi:registry_id",
           "value": "reddsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -377,7 +389,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "db277386-ae82-47f0-80c0-ebfae8b0d049",
+      "bom-ref": "3ab60e62-dcf0-4632-a17f-d3e4edbef0e7",
       "name": "RedDSA",
       "properties": [
         {
@@ -411,6 +423,10 @@
         {
           "name": "qsi:registry_id",
           "value": "reddsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {

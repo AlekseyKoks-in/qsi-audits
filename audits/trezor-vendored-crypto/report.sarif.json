@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "CODE-QV-ASYMMETRIC",
@@ -50,7 +50,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-49623",
+            "qsiId": "QSI-2026-71383",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -68,7 +68,7 @@
             "qsiFindingKey/v1": "e4a7477d9ffc12eb0bd0186a2fe1f3a0"
           },
           "properties": {
-            "qsiId": "QSI-2026-49625",
+            "qsiId": "QSI-2026-71385",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -86,7 +86,7 @@
             "qsiFindingKey/v1": "22e492588f5031e09c2045ab9138ee42"
           },
           "properties": {
-            "qsiId": "QSI-2026-49624",
+            "qsiId": "QSI-2026-71384",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -95,13 +95,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/trezor-vendored-crypto @ 72489948b3c4/b6998e49-e0de-422c-82c3-e7e1e71a1ff7"
+        "id": "qsi/trezor-vendored-crypto @ 72489948b3c4/cacbeb3c-565b-4b1a-bc07-64605ec0ff35"
       },
       "properties": {
-        "qsiContentSha256": "a8a4a4ee3674869449b4e7825689e0dedcad75a74eaf6b1995352b8b76855802",
+        "qsiContentSha256": "043920f164e9220e9c665cc19edd13261abe992c8e224fcbfcb326d53e97987f",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T11:34:27.195848+00:00",
+        "qsiGeneratedAt": "2026-12-24T19:57:27.308105+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

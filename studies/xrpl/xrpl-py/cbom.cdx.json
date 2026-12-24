@@ -1,16 +1,16 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:0707d44b-57c7-4c6e-ab3f-f5a392244d9e",
+  "serialNumber": "urn:uuid:2dba4f1e-effd-404b-8e53-68d64ae89f98",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T12:25:44Z",
+    "timestamp": "2026-12-24T20:15:07Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.57.0"
         }
       ]
     },
@@ -22,7 +22,7 @@
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5c77e1bf-d870-44d0-b3e4-c5afb040c81f",
+      "bom-ref": "6f27af87-c695-485d-bedd-c62c1f5284c7",
       "name": "Crypto library",
       "properties": [
         {
@@ -63,7 +63,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ad73e7ad-d6ca-4edd-b69d-b507d4896b4e",
+      "bom-ref": "7c948ebc-ca33-4eb3-95d5-fcf00ef86e22",
       "name": "Crypto library",
       "properties": [
         {
@@ -104,7 +104,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "bfb4d721-12bf-46a9-b4be-11000f739645",
+      "bom-ref": "bb5fdcb2-d5e0-4f15-a6a6-dbf5131f80a2",
       "name": "Crypto library",
       "properties": [
         {
@@ -145,7 +145,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "862b60cd-fb9e-4945-bc90-aa2c6871283c",
+      "bom-ref": "1d2e4cc3-05a9-4a17-915e-ea9fe6d95bae",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -179,6 +179,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -195,7 +199,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6e4a26c0-b752-4ba3-8980-b432c610127a",
+      "bom-ref": "082d08c8-8dc3-4938-8f72-21c3a60745eb",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -229,6 +233,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -245,7 +253,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7c8ad4da-b297-4dc0-b95a-412b3d48ce03",
+      "bom-ref": "a5807096-11af-45a5-a820-8ad9f0062039",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -279,6 +287,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -295,7 +307,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "fa52d2e1-deeb-4cb7-b527-d04d0adaf8fd",
+      "bom-ref": "e10b9811-eb61-4534-a73b-03d8430f86ef",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -329,6 +341,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -345,7 +361,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ab3dbc3f-8cbb-4802-af13-77ecaf394916",
+      "bom-ref": "5e4380f6-63ce-409d-852e-3e96775f0492",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -379,6 +395,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -395,7 +415,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "41971d5d-278e-4949-826c-76acdb29084c",
+      "bom-ref": "6b294af2-d9ca-44f1-80c7-4d1844a5b3c7",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -429,6 +449,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -445,7 +469,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4c0ebb38-fdfb-4704-8ac2-da181ca1620f",
+      "bom-ref": "801b0c47-b05a-451d-994f-f45e475c6831",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -479,6 +503,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -495,7 +523,277 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ffa33142-0229-443b-b504-59dddd363664",
+      "bom-ref": "1a2341d5-16b9-4399-a894-4373f7ce99c3",
+      "name": "EC-ElGamal",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "xrpl/ext/confidential/main.py:85"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/ext/confidential/main.py#L85"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (5 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "6596189e-3dbf-44e8-92f4-daaee20123ed",
+      "name": "EC-ElGamal",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "xrpl/ext/confidential/transaction_builders.py:240"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/ext/confidential/transaction_builders.py#L240"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (4 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "65875296-4dab-48ca-9e54-f343194f7cda",
+      "name": "EC-ElGamal",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "xrpl/models/base_model.py:41"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/models/base_model.py#L41"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "e041b8d1-71ef-475d-a492-79c6da71c664",
+      "name": "EC-ElGamal",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "xrpl/models/transactions/confidential_mpt_clawback.py:28"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/models/transactions/confidential_mpt_clawback.py#L28"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "a3eba84d-6539-4a98-9980-4a370caa1763",
+      "name": "EC-ElGamal",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "xrpl/models/transactions/confidential_mpt_convert.py:76"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/models/transactions/confidential_mpt_convert.py#L76"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (5 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "720a0d82-0988-4531-a14f-7d7ce864fbb5",
       "name": "EC-ElGamal",
       "properties": [
         {
@@ -529,6 +827,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ec-elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -545,7 +847,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1e78db47-6ff4-49e6-98c8-29c5d09acb57",
+      "bom-ref": "8f3adb95-afe8-4b31-bdee-b51f8decfd14",
       "name": "ECDSA",
       "properties": [
         {
@@ -579,6 +881,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -601,7 +911,71 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9f6dee6b-04a7-44aa-8bd6-6076f9afd2be",
+      "bom-ref": "df07d1ac-f656-4305-af51-b0e99945a6bc",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "xrpl/core/addresscodec/codec.py:32"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/core/addresscodec/codec.py#L32"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "4b76b03b-7ce0-4457-a416-676049f4b0ea",
       "name": "ECDSA",
       "properties": [
         {
@@ -622,7 +996,7 @@
         },
         {
           "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "value": "source code (2 reference(s))"
         },
         {
           "name": "qsi:confidence",
@@ -635,6 +1009,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -657,7 +1039,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5e829ef4-8fc5-4255-839f-1a38302e1230",
+      "bom-ref": "21c06af5-3b35-41d6-ad50-bb88352efc5b",
       "name": "ECDSA",
       "properties": [
         {
@@ -691,6 +1073,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -713,7 +1103,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4a6a16c9-aef2-44a3-a613-d385e6542a39",
+      "bom-ref": "8b411ebe-a1e2-402a-aba2-077eb2b9efdd",
       "name": "ECDSA",
       "properties": [
         {
@@ -747,6 +1137,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -769,7 +1167,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5e220a2d-0e7d-4e6f-94be-eb3712629f05",
+      "bom-ref": "b11e6f89-a54e-4b19-9cbc-9b14e87aabbc",
       "name": "ECDSA",
       "properties": [
         {
@@ -803,6 +1201,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -825,7 +1231,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ac4aef0b-7019-40e7-add8-15f5fabb9c39",
+      "bom-ref": "3aa882a0-ae1d-4ab8-b953-3c492860feda",
       "name": "ECDSA",
       "properties": [
         {
@@ -859,6 +1265,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -881,7 +1295,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "524e8858-6c94-47fa-94d3-72c66a7e56d4",
+      "bom-ref": "f1ee0dbd-f410-42ee-91a3-51b8ee4f3053",
       "name": "ECDSA",
       "properties": [
         {
@@ -915,6 +1329,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         }
       ],
       "cryptoProperties": {
@@ -933,7 +1355,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "fdeff886-04d8-4b7b-939e-b45eb02bdcce",
+      "bom-ref": "9b0df6ba-2df4-4806-8369-ab22b8a75311",
       "name": "ECDSA",
       "properties": [
         {
@@ -967,6 +1389,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -989,7 +1419,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "18e7dd86-9b9d-4e79-b4ff-13573ecb9280",
+      "bom-ref": "65fe3fbb-cdb8-487a-9d64-fc5feb66d2b7",
       "name": "ECDSA",
       "properties": [
         {
@@ -1023,6 +1453,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1045,7 +1483,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5495bc84-e4c0-4689-8aec-11944b9bd268",
+      "bom-ref": "268dc3ef-a52d-41ae-b295-b5c003e6e1fd",
       "name": "ECDSA",
       "properties": [
         {
@@ -1079,6 +1517,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1101,7 +1547,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "fc07fcce-e0f8-49da-b012-a1cc0afffa69",
+      "bom-ref": "8d7a0f0c-d4a7-42f0-8b55-e1d2896cfae1",
       "name": "ECDSA",
       "properties": [
         {
@@ -1135,6 +1581,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1157,7 +1611,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9853edfc-dc1d-43f0-8a42-51e8bcc74457",
+      "bom-ref": "927df5f0-917a-426e-9254-139e5d5078b9",
       "name": "ECDSA",
       "properties": [
         {
@@ -1191,6 +1645,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         }
       ],
       "cryptoProperties": {
@@ -1213,7 +1675,199 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4481ec56-387c-4e80-9834-4005e60d721e",
+      "bom-ref": "4e90c860-f3bc-4b37-a895-25a8bfdf7e8d",
+      "name": "ECDSA",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "xrpl/wallet/main.py:68"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/wallet/main.py#L68"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ecc21b63-8253-4b3e-a690-e71cec9f8778",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "xrpl/asyncio/wallet/wallet_generation.py:76"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/asyncio/wallet/wallet_generation.py#L76"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "db9d97d8-6e1e-4ef6-8c2d-9d638ae9aae3",
+      "name": "Ed25519",
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:location",
+          "value": "xrpl/core/addresscodec/codec.py:31"
+        },
+        {
+          "name": "qsi:url",
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/core/addresscodec/codec.py#L31"
+        },
+        {
+          "name": "qsi:usage",
+          "value": "source code (1 reference(s))"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "9f17c305-ae89-4bb9-97bf-76e12f45ba01",
       "name": "Ed25519",
       "properties": [
         {
@@ -1243,6 +1897,14 @@
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -1265,8 +1927,8 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a1002436-00ae-49da-9c15-2a81d24929dc",
-      "name": "ElGamal",
+      "bom-ref": "d669dfa3-6b5f-4b39-9f5a-6b5a6cb3cf27",
+      "name": "Ed25519",
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1274,19 +1936,19 @@
         },
         {
           "name": "qsi:classical_status",
-          "value": "deprecated"
+          "value": "ok"
         },
         {
           "name": "qsi:location",
-          "value": "xrpl/ext/confidential/main.py:85"
+          "value": "xrpl/core/keypairs/main.py:20"
         },
         {
           "name": "qsi:url",
-          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/ext/confidential/main.py#L85"
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/core/keypairs/main.py#L20"
         },
         {
           "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
+          "value": "source code (3 reference(s))"
         },
         {
           "name": "qsi:confidence",
@@ -1298,26 +1960,39 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "elgamal"
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "pke",
-          "algorithmFamily": "ElGamal",
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
           "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
+            "sign",
+            "verify"
           ],
+          "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 0
-        }
+        },
+        "oid": "1.3.101.112"
       }
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8e1284bd-0605-4c3c-ae52-b2ccdf89a97c",
-      "name": "ElGamal",
+      "bom-ref": "36d7a218-b098-4510-93e2-ac75c01f0432",
+      "name": "Ed25519",
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1325,15 +2000,15 @@
         },
         {
           "name": "qsi:classical_status",
-          "value": "deprecated"
+          "value": "ok"
         },
         {
           "name": "qsi:location",
-          "value": "xrpl/ext/confidential/transaction_builders.py:240"
+          "value": "xrpl/wallet/main.py:66"
         },
         {
           "name": "qsi:url",
-          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/ext/confidential/transaction_builders.py#L240"
+          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/wallet/main.py#L66"
         },
         {
           "name": "qsi:usage",
@@ -1349,178 +2024,38 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "elgamal"
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "pke",
-          "algorithmFamily": "ElGamal",
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
           "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
+            "sign",
+            "verify"
           ],
+          "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 0
-        }
+        },
+        "oid": "1.3.101.112"
       }
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "62daf5ca-26e5-4a41-bec4-00d46ed3d498",
-      "name": "ElGamal",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "xrpl/models/base_model.py:41"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/models/base_model.py#L41"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "elgamal"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "algorithmFamily": "ElGamal",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "32d45ee1-42f5-4a10-847f-f72e18fc2d7c",
-      "name": "ElGamal",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "xrpl/models/transactions/confidential_mpt_clawback.py:28"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/models/transactions/confidential_mpt_clawback.py#L28"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "elgamal"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "algorithmFamily": "ElGamal",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e981d514-41de-4bf1-bb1e-abbf7d2e4f17",
-      "name": "ElGamal",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "xrpl/models/transactions/confidential_mpt_convert.py:76"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/XRPLF/xrpl-py/blob/d15d5a0f42b2c57a800dc8ad2c802ec3a899450f/xrpl/models/transactions/confidential_mpt_convert.py#L76"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "elgamal"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "algorithmFamily": "ElGamal",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "abfa301a-ef69-4e19-9935-0734ec7635b5",
+      "bom-ref": "11139715-45a5-41e8-8fda-abdb158d5e54",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1566,7 +2101,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a8f65577-7aa4-4b33-86b0-c0f5b4b9b77e",
+      "bom-ref": "77353d41-c3ee-4be0-b232-b65e6c671bbe",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1612,7 +2147,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c635d97e-cf4a-424f-8479-8913e89f046a",
+      "bom-ref": "314e2f2e-574a-48d3-a57d-478fb67d0b39",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1658,7 +2193,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c8a09bf4-5f1e-43a0-9f31-8d31302ad7dc",
+      "bom-ref": "7a665277-1100-4ca2-9ce0-2d2266af06dd",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1704,7 +2239,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6d6dc0e7-ca0d-499f-9903-78beae6e5b2e",
+      "bom-ref": "ff53fccf-e009-4081-8a77-bc1a045b5879",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1750,7 +2285,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "bbda0f77-9784-4e37-946c-9fcec2d9dce3",
+      "bom-ref": "296dfcab-8650-4d8d-b110-2d3f018b390f",
       "name": "Pedersen commitment",
       "properties": [
         {
@@ -1796,7 +2331,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9f4c88e8-02df-417f-bdb1-683dac349755",
+      "bom-ref": "5585ba6d-88ae-4134-b7ba-51c489e46a40",
       "name": "RIPEMD-160",
       "properties": [
         {
@@ -1830,6 +2365,10 @@
         {
           "name": "qsi:registry_id",
           "value": "ripemd-160"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
         }
       ],
       "cryptoProperties": {
@@ -1847,7 +2386,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "42e2e504-7fd9-4e3d-9b63-0bba321815f0",
+      "bom-ref": "fab85e2d-1a9e-4cc1-b452-2c02e2f05a2c",
       "name": "SHA-2",
       "properties": [
         {
@@ -1881,6 +2420,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "cnsa2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {
@@ -1900,7 +2447,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8c6be46b-5b7d-42bb-a2ee-01b95a09d608",
+      "bom-ref": "c757f2e9-2212-4598-a06e-d0be786a96f6",
       "name": "SHA-2",
       "properties": [
         {
@@ -1934,6 +2481,14 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         }
       ],
       "cryptoProperties": {

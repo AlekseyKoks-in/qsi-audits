@@ -4,12 +4,12 @@
 | | |
 |---|---|
 | Организация | QSI |
-| Дата отчёта | 2026-12-09 21:26 UTC |
+| Дата отчёта | 2026-12-24 19:42 UTC |
 | Версия отчёта | 1 |
-| Запуск аудита | cd37e644-5d9a-43e5-a4ae-606cb67d2732 (Документальный аудит) |
-| Версия анализатора | qsi-engine 1.39.0 |
+| Запуск аудита | 852d42f6-9a60-4a56-b169-2ee30e0655cb (Документальный аудит) |
+| Версия анализатора | qsi-engine 1.57.0 |
 | Профиль риска | Криптобиржа, кастодиан или кошелёк |
-| SHA-256 содержимого | `4b3642148af6516eb6888d6b54f9194642a99e9e406272b44fac09ac45f1d4bf` |
+| SHA-256 содержимого | `3a1399eaa1620e6eb3455a939f3b2aa2b6fb28013185eee5166ad758b241e7ec` |
 | Ключ подписи (отпечаток SHA-256 ключа Ed25519, затем ML-DSA-65, если он подписывает вместе с ним; подпись — отдельный файл report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > Отчёт содержит результаты автоматизированного и документального анализа в указанных границах. Он не является юридическим заключением, сертификацией или подтверждением соответствия какому-либо стандарту.
 
@@ -18,7 +18,7 @@
 - Критическая: **0**
 - Высокая: **0**
 - Средняя: **39**
-- Низкая: **2**
+- Низкая: **3**
 - Информационная: **2**
 
 - Подтверждённая техническая уязвимость: 0
@@ -26,7 +26,7 @@
 - Подтверждённая ошибка конфигурации: 0
 - Потенциальный криптографический риск: 0
 - Долгосрочный постквантовый риск: 40
-- Рекомендация по улучшению: 0
+- Рекомендация по улучшению: 1
 - Недостаточность данных: 1
 
 Неравенство Моски (x + y > z): x = 10, y = 5, z = 8 → при этом сценарии миграция завершится слишком поздно. _z — плановое допущение профиля риска, а не прогноз. Публично известного криптографически значимого квантового компьютера сегодня не существует._
@@ -39,23 +39,26 @@
 
 Репозиторий: <https://github.com/monero-project/monero> @ `3fd0f88c20f559839cafb20911cb13cb45eba7bd` — ссылки в доказательствах открывают строки на этом коммите.
 
-1117 файлов, всего 18170629 байт, редактирований: 2; список SHA-256 по файлам — в приложении C.
+1169 файлов, всего 18338104 байт, редактирований: 2; список SHA-256 по файлам — в приложении C.
 
 ## 3. Методология
 
 | Область | Статус | Количество | Примеры |
 |---|---|---|---|
-| source_code | проверено | 1075 | cmake/CheckLinkerFlag.c: 14 lines scanned with 23 rule patterns and 360 registry patterns; contrib/epee/include/byte_slice.h: 177 lines scanned with 23 rule patterns and 360 registry patterns; contrib/epee/include/byte_stream.h: 217 lines scanned with 23 rule patterns and 360 registry patterns |
+| source_code | проверено | 1075 | cmake/CheckLinkerFlag.c: 14 lines scanned with 34 rule patterns and 547 registry patterns; contrib/epee/include/byte_slice.h: 177 lines scanned with 34 rule patterns and 547 registry patterns; contrib/epee/include/byte_stream.h: 217 lines scanned with 34 rule patterns and 547 registry patterns |
+| tls_code | проверено | 3 | contrib/epee/include/net/connection_basic.hpp: TLS key-exchange and version settings read; contrib/epee/include/net/net_helper.h: TLS key-exchange and version settings read; contrib/epee/src/net_ssl.cpp: TLS key-exchange and version settings read |
 | certificates | ошибка (не проверено) | 1 | src/common/dns_utils.cpp line 79: certificate could not be parsed (ValueError) |
 | certificates_and_keys | проверено | 34 | src/common/dns_utils.cpp: certificates/keys parsed; utils/gpg_keys/0xfffc0000.asc: certificates/keys parsed; utils/gpg_keys/SNeedlewoods.asc: certificates/keys parsed |
 | dependencies | проверено | 3 | src/fcmp_pp/fcmp_pp_rust/Cargo.lock: 79 dependencies parsed (79 pinned); src/fcmp_pp/fcmp_pp_rust/Cargo.toml: 7 dependencies parsed (0 pinned); external/rapidjson/package.json: 0 dependencies parsed (0 pinned) |
 | keys | Недостаточность данных | 4 | utils/gpg_keys/0xfffc0000.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry; utils/gpg_keys/anon.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry; utils/gpg_keys/jpk68.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry |
 | secrets | проверено | 1 | utils/python-rpc/framework/wallet.py: 2 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name) |
 | chain_map | проверено | 1 | src/device_trezor/trezor/protob/messages-monero.proto: Monero |
-| entropy | проверено | 1 | random-number generation: 1075 code files read with 1516 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| entropy | проверено | 1 | random-number generation: 1075 code files read with 1534 macro definitions from the tree and 50 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | key_storage | проверено | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (a KMS, HSM or vault service is used); author warnings: 0 |
+| size_limits | проверено | 1 | 5 place(s) in 3 of 982 file(s) fix the size of a signature or public key without naming its algorithm |
 | osv_advisories | не проверено | 1 | 12 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: crypto-bigint, ec-divisors, full-chain-membership-proofs, generalized-bulletproofs, generalized-bulletproofs-circuit-abstraction, generalized-bulletproofs-ec-gadgets, helioselene, monero-ed25519, monero-fcmp-plus-plus, monero-fcmp-plus-plus-generators, monero-io, monero-primitives |
 | osv_advisories | проверено | 1 | 67 pinned packages queried at OSV.dev; 2 affected |
+| bn254 | не проверено | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Длинные списки здесь сгруппированы; полный список по файлам — в JSON-версии отчёта, подписанной тем же ключом._
 
@@ -67,29 +70,30 @@ _Длинные списки здесь сгруппированы; полный
 - keys — Недостаточность данных: utils/gpg_keys/jpk68.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry
 - keys — Недостаточность данных: external/randomx/doc/tevador.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry
 - osv_advisories — не проверено: 12 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: crypto-bigint, ec-divisors, full-chain-membership-proofs, generalized-bulletproofs, generalized-bulletproofs-circuit-abstraction, generalized-bulletproofs-ec-gadgets, helioselene, monero-ed25519, monero-fcmp-plus-plus, monero-fcmp-plus-plus-generators, monero-io, monero-primitives
+- bn254 — не проверено: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Краткое описание архитектуры
 
-Static review of the source tree monero at 3fd0f88c20f559839cafb20911cb13cb45eba7bd. 1117 files analysed; of 2668 files, 842 are test, fuzzing, benchmark or example code and were left out, 709 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .gitattributes, .github/FUNDING.yml, .github/actions/set-make-job-count/action.yml, .github/workflows/build.yml, .github/workflows/depends.yml. 418 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. 367 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: external/supercop (84), external/rapidjson/thirdparty/gtest (79), external/randomx (68), external/gtest (57). No requests were sent to the owner's systems.
+Static review of the source tree monero at 3fd0f88c20f559839cafb20911cb13cb45eba7bd. 1169 files analysed; of 2668 files, 842 are test, fuzzing, benchmark or example code and were left out, 657 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: src/blocks/stagenet_blocks.dat, src/blocks/testnet_blocks.dat, utils/.gitignore, src/device_trezor/trezor/.gitignore, src/device_trezor/trezor/messages/.gitignore. 418 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. 378 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: external/supercop (86), external/rapidjson/thirdparty/gtest (82), external/randomx (68), external/gtest (58). No requests were sent to the owner's systems.
 
 ## 6. Общая оценка состояния безопасности
 
 - Ориентировочный индекс состояния: **98** / 100 — _Рассчитан по находкам в области проверки (подтверждённые и потенциальные проблемы, взвешенные по серьёзности). Ориентировочный; не сравним между аудитами с разной областью._
-- Доля квантово-уязвимых элементов инвентаризации: 72.3%
+- Доля квантово-уязвимых элементов инвентаризации: 69.2%
 
 ## 7. Подробное описание находок
 
-### QSI-2026-58658 — Подпись транзакций для сетей (1) основана на подписях на эллиптических кривых
+### QSI-2026-70817 — Подпись транзакций для сетей (1) основана на подписях на эллиптических кривых
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `chain-map`
 - Источник данных: src/device_trezor/trezor/protob/messages-monero.proto
 - Метод обнаружения: Определения сообщений (.proto) и каталоги кода по сетям сопоставлены с таблицей схем подписи сетей QSI и с её проверкой постквантовых подписей аккаунтов в этих сетях.
-- Анализатор: chain_map 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: chain_map 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 56.8 / 100
 - CVSS v3.1: неприменимо
 
-Определения сообщений кошелька охватывают сети: Monero. Эти сети авторизуют транзакции подписями Ed25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Кошелёк не может сам перевести сеть на постквантовые подписи: сначала схему должна принять сеть.
+Определения сообщений кошелька охватывают сети: Monero. Эти сети авторизуют транзакции подписями Ed25519, которые алгоритм Шора взламывает на криптографически значимом квантовом компьютере. Ни кошелёк, ни библиотека не могут сами перевести сеть на постквантовые подписи: сначала схему должна принять сеть.
 
 **Возможные последствия.** Когда появится CRQC, атакующий, увидевший открытый ключ аккаунта, сможет вычислить закрытый ключ и вывести средства; когда ключи раскрываются, зависит от сети (повторное использование адресов, модель аккаунтов).
 
@@ -113,13 +117,13 @@ package hw.trezor.messages.monero;
 
 **Повторная проверка.** Повторить, когда сеть активирует постквантовую схему подписи или кошелёк добавит её поддержку.
 
-### QSI-2026-58623 — Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/0xfffc0000.asc
+### QSI-2026-70782 — Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/0xfffc0000.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/0xfffc0000.asc#line 1`
 - Источник данных: utils/gpg_keys/0xfffc0000.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -143,17 +147,17 @@ OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58624 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/SNeedlewoods.asc
+### QSI-2026-70783 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/SNeedlewoods.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/SNeedlewoods.asc#line 1`
 - Источник данных: utils/gpg_keys/SNeedlewoods.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -183,17 +187,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58625 — Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/anon.asc
+### QSI-2026-70784 — Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/anon.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/anon.asc#line 1`
 - Источник данных: utils/gpg_keys/anon.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -217,17 +221,17 @@ OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58626 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/anonimal.asc
+### QSI-2026-70785 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/anonimal.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/anonimal.asc#line 1`
 - Источник данных: utils/gpg_keys/anonimal.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -257,17 +261,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58627 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/binaryfate.asc
+### QSI-2026-70786 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/binaryfate.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/binaryfate.asc#line 1`
 - Источник данных: utils/gpg_keys/binaryfate.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -297,17 +301,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58628 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/erciccione.asc
+### QSI-2026-70787 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/erciccione.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/erciccione.asc#line 1`
 - Источник данных: utils/gpg_keys/erciccione.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -337,17 +341,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58629 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/fluffypony.asc
+### QSI-2026-70788 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/fluffypony.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/fluffypony.asc#line 1`
 - Источник данных: utils/gpg_keys/fluffypony.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -377,17 +381,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58630 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/guzzi.asc
+### QSI-2026-70789 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/guzzi.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/guzzi.asc#line 1`
 - Источник данных: utils/gpg_keys/guzzi.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -417,17 +421,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58631 — Квантово-уязвимый ключ DSA (DSA) в utils/gpg_keys/hyc.asc
+### QSI-2026-70790 — Квантово-уязвимый ключ DSA (DSA) в utils/gpg_keys/hyc.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/hyc.asc#line 1`
 - Источник данных: utils/gpg_keys/hyc.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -451,17 +455,17 @@ OpenPGP primary key: algorithm ID 17 (DSA) DSA
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58632 — Квантово-уязвимый ключ ElGamal (ElGamal) в utils/gpg_keys/hyc.asc
+### QSI-2026-70791 — Квантово-уязвимый ключ ElGamal (ElGamal) в utils/gpg_keys/hyc.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/hyc.asc#line 1`
 - Источник данных: utils/gpg_keys/hyc.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -491,17 +495,17 @@ OpenPGP subkey: algorithm ID 16 (ElGamal) ElGamal
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58633 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/iDunk.asc
+### QSI-2026-70792 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/iDunk.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/iDunk.asc#line 1`
 - Источник данных: utils/gpg_keys/iDunk.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -531,17 +535,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58634 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/jaquee.asc
+### QSI-2026-70793 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/jaquee.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/jaquee.asc#line 1`
 - Источник данных: utils/gpg_keys/jaquee.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -571,17 +575,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58635 — Квантово-уязвимый ключ RSA (3072-bit) в utils/gpg_keys/jeffro256.asc
+### QSI-2026-70794 — Квантово-уязвимый ключ RSA (3072-bit) в utils/gpg_keys/jeffro256.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/jeffro256.asc#line 1`
 - Источник данных: utils/gpg_keys/jeffro256.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -611,17 +615,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 3072-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58636 — Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/jpk68.asc
+### QSI-2026-70795 — Квантово-уязвимый ключ Ed25519 (Ed25519) в utils/gpg_keys/jpk68.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/jpk68.asc#line 1`
 - Источник данных: utils/gpg_keys/jpk68.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -645,17 +649,17 @@ OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58637 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/kenshi84.asc
+### QSI-2026-70796 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/kenshi84.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/kenshi84.asc#line 1`
 - Источник данных: utils/gpg_keys/kenshi84.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -685,17 +689,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58638 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/luigi1111.asc
+### QSI-2026-70797 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/luigi1111.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/luigi1111.asc#line 1`
 - Источник данных: utils/gpg_keys/luigi1111.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -725,17 +729,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58639 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/mikezackles.asc
+### QSI-2026-70798 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/mikezackles.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/mikezackles.asc#line 1`
 - Источник данных: utils/gpg_keys/mikezackles.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -765,17 +769,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58640 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/mishi_choudhary.asc
+### QSI-2026-70799 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/mishi_choudhary.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/mishi_choudhary.asc#line 1`
 - Источник данных: utils/gpg_keys/mishi_choudhary.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -805,17 +809,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58641 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/mishi_choudhary.asc
+### QSI-2026-70800 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/mishi_choudhary.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/mishi_choudhary.asc#line 1`
 - Источник данных: utils/gpg_keys/mishi_choudhary.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -839,17 +843,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58642 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/mj-xmr.asc
+### QSI-2026-70801 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/mj-xmr.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/mj-xmr.asc#line 1`
 - Источник данных: utils/gpg_keys/mj-xmr.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -879,17 +883,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58643 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/moneromooo.asc
+### QSI-2026-70802 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/moneromooo.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/moneromooo.asc#line 1`
 - Источник данных: utils/gpg_keys/moneromooo.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -919,17 +923,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58644 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/nanoakron.asc
+### QSI-2026-70803 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/nanoakron.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/nanoakron.asc#line 1`
 - Источник данных: utils/gpg_keys/nanoakron.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -959,17 +963,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58645 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/oranjuice.asc
+### QSI-2026-70804 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/oranjuice.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/oranjuice.asc#line 1`
 - Источник данных: utils/gpg_keys/oranjuice.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -999,17 +1003,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58646 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/rbrunner7.asc
+### QSI-2026-70805 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/rbrunner7.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/rbrunner7.asc#line 1`
 - Источник данных: utils/gpg_keys/rbrunner7.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1039,17 +1043,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58647 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/sarang.asc
+### QSI-2026-70806 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/sarang.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/sarang.asc#line 1`
 - Источник данных: utils/gpg_keys/sarang.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1079,17 +1083,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58648 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/selsta.asc
+### QSI-2026-70807 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/selsta.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/selsta.asc#line 1`
 - Источник данных: utils/gpg_keys/selsta.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1119,17 +1123,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58649 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/snipa.asc
+### QSI-2026-70808 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/snipa.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/snipa.asc#line 1`
 - Источник данных: utils/gpg_keys/snipa.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1159,17 +1163,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58650 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/stoffu.asc
+### QSI-2026-70809 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/stoffu.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/stoffu.asc#line 1`
 - Источник данных: utils/gpg_keys/stoffu.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1199,17 +1203,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58651 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/tewinget.asc
+### QSI-2026-70810 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/tewinget.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/tewinget.asc#line 1`
 - Источник данных: utils/gpg_keys/tewinget.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1233,17 +1237,17 @@ OpenPGP primary key: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58652 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/thecharlatan.asc
+### QSI-2026-70811 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/thecharlatan.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/thecharlatan.asc#line 1`
 - Источник данных: utils/gpg_keys/thecharlatan.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1285,17 +1289,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58653 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/tobtoht.asc
+### QSI-2026-70812 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/tobtoht.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/tobtoht.asc#line 1`
 - Источник данных: utils/gpg_keys/tobtoht.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1325,17 +1329,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58654 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/tomerkon.asc
+### QSI-2026-70813 — Квантово-уязвимый ключ RSA (2048-bit) в utils/gpg_keys/tomerkon.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/tomerkon.asc#line 1`
 - Источник данных: utils/gpg_keys/tomerkon.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1365,17 +1369,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 2048-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58655 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/warptangent.asc
+### QSI-2026-70814 — Квантово-уязвимый ключ RSA (4096-bit) в utils/gpg_keys/warptangent.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/warptangent.asc#line 1`
 - Источник данных: utils/gpg_keys/warptangent.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1405,17 +1409,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 4096-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58656 — Квантово-уязвимый ключ RSA (3072-bit) в utils/gpg_keys/xiphon.asc
+### QSI-2026-70815 — Квантово-уязвимый ключ RSA (3072-bit) в utils/gpg_keys/xiphon.asc
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:utils/gpg_keys/xiphon.asc#line 1`
 - Источник данных: utils/gpg_keys/xiphon.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1445,17 +1449,17 @@ OpenPGP subkey: algorithm ID 1 (RSA) 3072-bit
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58619 — Квантово-уязвимый RSA: обмен ключами в канале (TLS, Noise, рукопожатия) (1 файл(ов))
+### QSI-2026-70778 — Квантово-уязвимый RSA: обмен ключами в канале (TLS, Noise, рукопожатия) (1 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:RSA:channel`
 - Источник данных: contrib/epee/src/net_ssl.cpp
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 35.6 / 100
 - CVSS v3.1: неприменимо
 
@@ -1493,13 +1497,13 @@ _file_excerpt · [contrib/epee/src/net_ssl.cpp](https://github.com/monero-projec
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58620 — Квантово-уязвимый Ed25519: роль не определена (26 файл(ов))
+### QSI-2026-70779 — Квантово-уязвимый Ed25519: роль не определена (26 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:Ed25519:general`
 - Источник данных: src/crypto/crypto_ops_builder/crypto_sign.h
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -1521,14 +1525,6 @@ _file_excerpt · [src/crypto/crypto_ops_builder/crypto_sign.h](https://github.co
     9 | extern int crypto_sign_open(unsigned char *,unsigned long long *,const unsigned char *,unsigned long long,const unsigned char *);
    10 | extern int crypto_sign_keypair(unsigned char *,unsigned char *);
    11 | extern int crypto_sign_publickey(unsigned char *pk, unsigned char *sk, unsigned char *seed);
-```
-
-_file_excerpt · [src/crypto/crypto_ops_builder/include/sodium.h](https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/include/sodium.h#L32) · line 32 · SHA-256 e44ffcfd2c36c50a32623005fa4fc3a6955d56c815105774ac58780b1b801d0f_
-
-```
-   31 | #include "sodium/crypto_sign.h"
-   32 | #include "sodium/crypto_sign_ed25519.h"
-   33 | #include "sodium/crypto_stream.h"
 ```
 
 _file_excerpt · [src/crypto/crypto_ops_builder/ref10/fe.h](https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/ref10/fe.h#L16) · line 16 · SHA-256 26e7de53d9330d8b3068a57428b7da468d90ac67b75998f60c1d25d69e5154da_
@@ -1595,19 +1591,27 @@ _file_excerpt · [src/crypto/crypto_ops_builder/ref10/sc.h](https://github.com/m
    10 | #define sc_muladd crypto_sign_ed25519_ref10_sc_muladd
 ```
 
+_file_excerpt · [src/crypto/crypto_ops_builder/ref10/sc.h](https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/ref10/sc.h#L10) · line 10 · SHA-256 fe233913979714a8395c1dcddca0d55d99926bdd1db61d4262b9f2305090ca24_
+
+```
+    9 | #define sc_reduce crypto_sign_ed25519_ref10_sc_reduce
+   10 | #define sc_muladd crypto_sign_ed25519_ref10_sc_muladd
+   11 | 
+```
+
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
 **Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58621 — Квантово-уязвимый X25519: роль не определена (2 файл(ов))
+### QSI-2026-70780 — Квантово-уязвимый X25519: роль не определена (2 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:X25519:general`
 - Источник данных: src/crypto/crypto_ops_builder/include/sodium.h
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -1623,14 +1627,6 @@ _file_excerpt · [src/crypto/crypto_ops_builder/ref10/sc.h](https://github.com/m
 
 **Подтверждающие доказательства.**
 
-_file_excerpt · [src/crypto/crypto_ops_builder/include/sodium.h](https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/include/sodium.h#L25) · line 25 · SHA-256 e2d333bff28206bff3400c47b5c6881b1ec65e0ebd19b05659e42ceb45f51547_
-
-```
-   24 | #include "sodium/crypto_pwhash_scryptsalsa208sha256.h"
-   25 | #include "sodium/crypto_scalarmult.h"
-   26 | #include "sodium/crypto_scalarmult_curve25519.h"
-```
-
 _file_excerpt · [src/crypto/x25519.cpp](https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/x25519.cpp#L30) · line 30 · SHA-256 bce348264cf8220651dfc34ba2a085d131c4931555ecc9701059e13aff64c093_
 
 ```
@@ -1639,19 +1635,27 @@ _file_excerpt · [src/crypto/x25519.cpp](https://github.com/monero-project/moner
    31 | 
 ```
 
+_file_excerpt · [src/crypto/crypto_ops_builder/include/sodium.h](https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto_ops_builder/include/sodium.h#L25) · line 25 · SHA-256 e2d333bff28206bff3400c47b5c6881b1ec65e0ebd19b05659e42ceb45f51547_
+
+```
+   24 | #include "sodium/crypto_pwhash_scryptsalsa208sha256.h"
+   25 | #include "sodium/crypto_scalarmult.h"
+   26 | #include "sodium/crypto_scalarmult_curve25519.h"
+```
+
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58622 — Квантово-уязвимый ECDH: роль не определена (2 файл(ов))
+### QSI-2026-70781 — Квантово-уязвимый ECDH: роль не определена (2 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:ECDH:general`
 - Источник данных: src/device_trezor/trezor/protocol.cpp
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -1693,17 +1697,69 @@ _file_excerpt · [src/ringct/rctSigs.cpp](https://github.com/monero-project/mone
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-58661 — keccak 0.1.5 затронут GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
+### QSI-2026-70818 — Размеры подписей и ключей заданы без названия алгоритма: мест — 5
+
+- Серьёзность: **Низкая** · Классификация: Рекомендация по улучшению · Уверенность: Средняя
+- Затронутый актив: `source code`
+- Источник данных: src/device_trezor/trezor/protocol.cpp
+- Метод обнаружения: Классический размер рядом с именем подписи или открытого ключа: в сравнении, массиве, константе, столбце, схеме или списке параметров (v, r, s); размеры, при которых назван алгоритм, хеши, подписи HMAC и вебхуков, тесты, сгенерированный и сторонний код не учтены.
+- Анализатор: size_limits 1.57.0 · 2026-12-24 19:42 UTC
+- Балл приоритета: 34.4 / 100
+- CVSS v3.1: неприменимо
+
+Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 5, файлов: 3. Уровни: интерфейсы для других систем, код. Первое место — src/device_trezor/trezor/protocol.cpp:175.
+
+**Возможные последствия.** Подпись ML-DSA-65 занимает 3 309 байт, её открытый ключ — 1 952 (FIPS 204), подпись SLH-DSA-128s — 7 856 байт (FIPS 205). Каждое из этих мест их отклонит, поэтому библиотека под ними может быть готова, а продукт — нет. Дольше всего меняются контракты, базы данных и интерфейсы: развёрнутый контракт новой длине не научить, а от остального зависят другие системы. Это работа для плана перехода, а не слабость сегодня.
+
+**Шаги воспроизведения.**
+
+```
+Откройте src/device_trezor/trezor/protocol.cpp:175 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [src/device_trezor/trezor/protocol.cpp](https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/device_trezor/trezor/protocol.cpp#L175) · line 175 · SHA-256 2aadd35b2b90f298ba77e69ce3939aadc4bc3c5016fe00b5b482fb553ba63d2b_
+
+```
+  175 |     CHECK_AND_ASSERT_THROW_MES(rr.tx_pub_key().size() == 32, "Invalid tx_pub_key size");
+```
+
+_file_excerpt · [src/wallet/api/wallet.cpp](https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/wallet/api/wallet.cpp#L2002) · line 2002 · SHA-256 679467470862be9fdd30504e7ae9142a69e90ccb6ea02f6056cf8f6f870aaec0_
+
+```
+ 2002 |     const size_t pubkey_size = 33;
+```
+
+_file_excerpt · [src/crypto/crypto.h](https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto.h#L97) · line 97 · SHA-256 d2e9e16c524c1577bbd5476be618069e052d3adecb761b3b71957f4640fefe9e_
+
+```
+   97 |     sizeof(public_key) == 32 && sizeof(public_key_memsafe) == 32 && sizeof(secret_key) == 32 &&
+```
+
+_file_excerpt · [src/crypto/crypto.h](https://github.com/monero-project/monero/blob/3fd0f88c20f559839cafb20911cb13cb45eba7bd/src/crypto/crypto.h#L99) · line 99 · SHA-256 62d2528c9b97304cf8adb25c2dc871b3a52ca2db6926d1e4e2f5ae4cb64f9efa_
+
+```
+   99 |     sizeof(signature) == 64 && sizeof(view_tag) == 1, "Invalid structure size");
+```
+
+**Ограничения проверки.** Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта.
+
+**Рекомендация.** В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-70821 — keccak 0.1.5 затронут GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/keccak@0.1.5`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 25.0 / 100
 - CVSS v3.1: неприменимо
 
@@ -1731,13 +1787,13 @@ _tool_output · [OSV.dev GHSA-3288-p39f-rqpv](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58660 — curve25519-dalek 4.1.3 затронут RUSTSEC-2026-0620 (без оценки серьёзности)
+### QSI-2026-70820 — curve25519-dalek 4.1.3 затронут RUSTSEC-2026-0620 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/curve25519-dalek@4.1.3`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1765,13 +1821,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0620](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-58657 — В стороннем коде в дереве: Квантово-уязвимый ключ Ed25519 (Ed25519) в external/randomx/doc/tevador.asc
+### QSI-2026-70816 — В стороннем коде в дереве: Квантово-уязвимый ключ Ed25519 (Ed25519) в external/randomx/doc/tevador.asc
 
 - Серьёзность: **Информационная** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:external/randomx/doc/tevador.asc#line 1`
 - Источник данных: external/randomx/doc/tevador.asc
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 39.0 / 100
 - CVSS v3.1: неприменимо
 
@@ -1795,17 +1851,17 @@ OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-58659 — Не обнаружено криптобиблиотек с поддержкой PQC
+### QSI-2026-70819 — Не обнаружено криптобиблиотек с поддержкой PQC
 
 - Серьёзность: **Информационная** · Классификация: Недостаточность данных · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependencies`
 - Источник данных: dependency manifests
 - Метод обнаружения: Сопоставление названий зависимостей.
-- Анализатор: dependencies 1.39.0 · 2026-12-09 21:26 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 19:42 UTC
 - Балл приоритета: 13.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1867,9 +1923,9 @@ _Уровни: 0 — нет; 1 — есть, но не подключено; 2 �
 
 | Роль | Алгоритмы (файлы) | ID | Первый шаг |
 |---|---|---|---|
-| **обмен ключами в канале (TLS, Noise, рукопожатия)** | RSA (1) | QSI-2026-58619 | Переведите рукопожатие на гибридный обмен ключами (X25519MLKEM768 в TLS 1.3; гибридный KEM в протоколах на основе Noise) |
-| **подпись транзакций и сообщений** | Ed25519 (1) | QSI-2026-58658 | Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями |
-| **роль не определена** | Ed25519 (26), ECDH (2), X25519 (2) | QSI-2026-58620, QSI-2026-58621, QSI-2026-58622 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; введите уровень абстракции для криптогибкости |
+| **обмен ключами в канале (TLS, Noise, рукопожатия)** | RSA (1) | QSI-2026-70778 | Переведите рукопожатие на гибридный обмен ключами (X25519MLKEM768 в TLS 1.3; гибридный KEM в протоколах на основе Noise) |
+| **подпись транзакций и сообщений** | Ed25519 (1) | QSI-2026-70817 | Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями |
+| **роль не определена** | Ed25519 (26), ECDH (2), X25519 (2) | QSI-2026-70779, QSI-2026-70780, QSI-2026-70781 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; введите уровень абстракции для криптогибкости |
 
 _Роль определяется по путям файлов, именам функций и коду вокруг совпадений; проверка её подтверждает. Сначала — ключи корня доверия и обёрнутые ключи: их трудно заменить или можно записать уже сегодня._
 Анкета готовности для проекта не заполнялась.
@@ -1881,7 +1937,7 @@ _Роль определяется по путям файлов, именам ф
 | Алгоритм Шора — факторизация | взламывает | Q1 | RSA (57) | Взламывает RSA при любой длине ключа: более длинный модуль лишь полиномиально повышает стоимость. Планируйте переход на ML-KEM (или гибрид) для установления ключей и ML-DSA / SLH-DSA для подписей; начинайте с ключей, защищающих данные, которые должны оставаться конфиденциальными годами («собери сейчас — расшифруй потом»), и с долгоживущих подписей. |
 | Алгоритм Шора — дискретный логарифм в конечных полях | взламывает | Q1 | DSA (1), ElGamal (1) | Взламывает Диффи–Хеллмана в конечных полях и DSA при любом размере. Переводите установление ключей на ML-KEM (на переходный период — гибрид с X25519 или ECDH), подписи — на ML-DSA или SLH-DSA. |
 | Алгоритм Шора — дискретный логарифм на эллиптических кривых | взламывает | Q1 | Bulletproofs (4), ECDH (2), Ed25519 (31), X25519 (3) | Ключи на эллиптических кривых, по оценкам, падут раньше ключей RSA сопоставимой классической стойкости. В блокчейнах первыми под угрозой монеты, чей открытый ключ уже опубликован (повторно используемые адреса, выходы pay-to-public-key и Taproot); планируйте переход на постквантовые подписи и до этого избегайте повторного использования ключей. |
-| Алгоритм Гровера — поиск ключа и прообразов | ослабляет (более длинные ключи восстанавливают запас) | Q1 | AES-128 (1), Argon2 (6), BLAKE2 (8), ChaCha20-Poly1305 (3), HMAC (2), MD5 (1), PBKDF2 (2), Poly1305 (1), SHA-2 (7), SHA-3 (1), XSalsa20-Poly1305 (1) | Не взлом. Ключи 256 бит (AES-256, ChaCha20) сохраняют хороший запас; AES-128 соответствует категории 1 NIST, но некоторые регуляторы требуют 256-битных ключей в квантово-устойчивых системах (см. запись AES-128). Для долгоживущих данных предпочитайте 256-битные ключи; 256-битные хеши для стойкости к прообразам менять не нужно. |
+| Алгоритм Гровера — поиск ключа и прообразов | ослабляет (более длинные ключи восстанавливают запас) | Q1 | AES (size set by the key) (6), AES-128 (1), Argon2 (6), BLAKE2 (8), ChaCha20-Poly1305 (3), HMAC (2), MD5 (1), PBKDF2 (2), Poly1305 (1), SHA-2 (7), SHA-3 (1), XSalsa20-Poly1305 (1) | Не взлом. Ключи 256 бит (AES-256, ChaCha20) сохраняют хороший запас; AES-128 соответствует категории 1 NIST, но некоторые регуляторы требуют 256-битных ключей в квантово-устойчивых системах (см. запись AES-128). Для долгоживущих данных предпочитайте 256-битные ключи; 256-битные хеши для стойкости к прообразам менять не нужно. |
 | Брассар–Хойер–Тапп — поиск коллизий | ослабляет (более длинные ключи восстанавливают запас) | Q1 | BLAKE2 (8), MD5 (1), SHA-2 (7), SHA-3 (1) | 256-битные хеши (SHA-256, SHA3-256) остаются достаточными по стойкости к коллизиям; 160-битные хеши слабы уже классически (коллизии SHA-1 практичны). Где нужны категории NIST 4–5, используйте хеши на 384/512 бит. |
 
 _Действие: взламывает — алгоритм нужно заменить; ослабляет — более длинные ключи или выходы восстанавливают запас; учтено в стандартных параметрах — при стандартных наборах действий не требуется; только при суперпозиционных запросах — к обычному применению неприменимо._
@@ -1889,18 +1945,18 @@ _Действие: взламывает — алгоритм нужно заме
 
 ### CNSA 2.0 АНБ и эта инвентаризация
 
-**Пока не CNSA 2.0. Строки инвентаризации: вне набора — 75; CNSA 1.0, подлежат замене — 32; нужно проверить набор параметров — 10.**
+**Пока не CNSA 2.0. Строки инвентаризации: вне набора — 75; CNSA 1.0, подлежат замене — 32; нужно проверить набор параметров — 16.**
 
 | Алгоритм (набор параметров) | Строк | Что требует CNSA 2.0 |
 |---|---|---|
 | **Входит в CNSA 2.0** | | |
 | SHA-2 (SHA-512) | 3 | входит в набор |
 | **Только CNSA 1.0: подлежит замене** | | |
-| RSA (RSA-4096) | 28 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
-| RSA (RSA-3072) | 4 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| RSA (RSA-4096) | 28 | ML-DSA-87 там, где это подпись (для ПО и прошивок — LMS или XMSS), ML-KEM-1024 там, где это шифрование |
+| RSA (RSA-3072) | 4 | ML-DSA-87 там, где это подпись (для ПО и прошивок — LMS или XMSS), ML-KEM-1024 там, где это шифрование |
 | **Не входит в CNSA 2.0** | | |
 | Ed25519 | 31 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
-| RSA (RSA-2048) | 24 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| RSA (RSA-2048) | 24 | ML-DSA-87 там, где это подпись (для ПО и прошивок — LMS или XMSS), ML-KEM-1024 там, где это шифрование |
 | BLAKE2 | 8 | SHA-384 или SHA-512 |
 | ChaCha20-Poly1305 | 3 | AES-256 |
 | X25519 | 3 | ML-KEM-1024 |
@@ -1911,10 +1967,11 @@ _Действие: взламывает — алгоритм нужно заме
 | Poly1305 | 1 | HMAC на SHA-384 или SHA-512 |
 | XSalsa20-Poly1305 | 1 | AES-256 |
 | **Зависит от набора параметров** | | |
+| AES (size set by the key) | 6 | AES-256 |
 | SHA-2 | 4 | в CNSA 2.0: SHA-384, SHA-512 |
 | ECDH | 2 | P-384: только CNSA 1.0; CNSA 2.0: ML-KEM-1024 |
 | HMAC | 2 | HMAC на SHA-384 или SHA-512 |
-| RSA | 1 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: только CNSA 1.0; CNSA 2.0: ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| RSA | 1 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: только CNSA 1.0; CNSA 2.0: ML-DSA-87 там, где это подпись (для ПО и прошивок — LMS или XMSS), ML-KEM-1024 там, где это шифрование |
 | SHA-3 | 1 | SHA3-384, SHA3-512: только для проверок целостности внутри аппаратуры производителя, например при безопасной загрузке; в остальных случаях SHA-384 или SHA-512 |
 
 _Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 13; строк библиотек — 4: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0._
@@ -1950,6 +2007,39 @@ _Ни один алгоритм АНБ сломанным не называет.
 _CNSA 2.0 обязателен для систем национальной безопасности США и, через NIAP, для продуктов, которые для них оцениваются; для остальных это самый строгий публичный профиль. Перечень закрыт: алгоритм, которого в наборе нет, в него не входит. Это взгляд на инвентаризацию, а не заключение о соответствии: отвечает ли конфигурация TLS или SSH профилям АНБ (только TLS 1.3, единственная группа ML-KEM-1024, ML-DSA-87, без early data; для SSH — mlkem1024-sha384 и ssh-mldsa-87) и прошли ли реализации валидацию, проверяется отдельно. FAQ АНБ добавляет: криптовалюты, как правило, не относятся к системам национальной безопасности — их сообщества сами оценивают риски и решают, следовать ли публичным рекомендациям АНБ._
 
 
+### Что рассчитано на размер классической подписи
+
+Мест, где подпись или открытый ключ имеют классический размер, а алгоритм не назван: 5, файлов: 3 (интерфейсы для других систем, код). Постквантовая подпись занимает от 666 до 7 856 байт.
+
+Подпись ECDSA или Ed25519 занимает 64 или 65 байт, открытый ключ — от 32 до 65. В таблице — места, где такой размер задан числом, а алгоритм не назван: каждое из них отклонит постквантовую подпись или ключ, что бы ни умела библиотека под ними. Контракты, хранимые данные и интерфейсы идут первыми: от них зависят другие, и меняются они дольше всего.
+
+| Уровень | Чем задан размер | Что | Байт | Мест | Первое место |
+|---|---|---|---|---|---|
+| интерфейсы для других систем | проверка длины | открытый ключ | 32 | 1 | src/device_trezor/trezor/protocol.cpp:175 |
+| интерфейсы для других систем | константа длины без названия алгоритма | открытый ключ | 33 | 1 | src/wallet/api/wallet.cpp:2002 |
+| код | проверка длины | открытый ключ | 32 | 2 | src/crypto/crypto.h:97 |
+| код | проверка длины | подпись | 64 | 1 | src/crypto/crypto.h:99 |
+
+**Что должно поместиться**
+
+| Алгоритм | Открытый ключ, байт | Подпись, байт | Где используется или предложен |
+|---|---|---|---|
+| ML-DSA-44 | 1 312 | 2 420 | контракты Stellar; тестовая сеть Tron; план Solana на февраль 2027 г.; предложение XRP Ledger |
+| ML-DSA-65 | 1 952 | 3 309 | Sui, NEAR, Canton, Cosmos SDK, контракты Stellar; тестовая сеть BNB Smart Chain |
+| FN-DSA-512 (Falcon-512) | 897 | 666 | тестовая сеть Tron; план Solana |
+| Falcon-1024 | 1 793 | 1 280 | Algorand |
+| SLH-DSA-SHA2-128s | 32 | 7 856 | Aptos, Arc; тестовая сеть BNB Smart Chain |
+| leanSPHINCS | 40 | 6 772 | EIP-8141 для Ethereum, черновик |
+
+**Порядок работы**
+
+1. Контракты: принимайте подпись одним значением bytes и отдавайте её проверку счёту или зарегистрированному проверяющему контракту (ERC-1271 для счетов-контрактов, ERC-7913 для ключей без адреса). Развёрнутый контракт, который берёт (v, r, s) или сравнивает длину с 65, потом этому не научить: заложите изменение в следующую версию или в обновление.
+2. Хранимые данные и интерфейсы: храните рядом с каждой подписью и каждым ключом название алгоритма и задайте для них предел длины под самую большую схему, которую готовы принять (около 8 КБ для подписи, 2 КБ для ключа), а не размер одной кривой. Сам предел оставьте: ввод без ограничения длины — отдельный риск.
+3. Код: берите длину по идентификатору алгоритма, а не из числа. Размеры, которые задаёт протокол самой сети (скрипт Bitcoin, 32-байтный адрес Solana), изменятся вместе с протоколом: отметьте их и следите за сетью.
+
+_Прочитан код: размеры, при которых назван алгоритм (класс Ed25519, модуль ECDSA), хеши, подписи HMAC и вебхуков, тесты, сгенерированный и сторонний код не учтены. Размер, который вычисляется во время работы или хранится в настройках, не виден._
+
+
 ## 9. Ограничения и допущения
 
 - Отчёт содержит результаты автоматизированного и документального анализа в указанных границах. Он не является юридическим заключением, сертификацией или подтверждением соответствия какому-либо стандарту.
@@ -1960,6 +2050,7 @@ _CNSA 2.0 обязателен для систем национальной бе
 - keys: utils/gpg_keys/jpk68.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry
 - keys: external/randomx/doc/tevador.asc line 1: OpenPGP algorithm ID 18 is not in the algorithm registry
 - osv_advisories: 12 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: crypto-bigint, ec-divisors, full-chain-membership-proofs, generalized-bulletproofs, generalized-bulletproofs-circuit-abstraction, generalized-bulletproofs-ec-gadgets, helioselene, monero-ed25519, monero-fcmp-plus-plus, monero-fcmp-plus-plus-generators, monero-io, monero-primitives
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. План устранения проблем / Приоритеты на 30, 60 и 90 дней
 
@@ -1967,119 +2058,127 @@ _CNSA 2.0 обязателен для систем национальной бе
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P2 | QSI-2026-58661 | Обновите keccak до исправленной версии (0.1.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
+| P2 | QSI-2026-70821 | Обновите keccak до исправленной версии (0.1.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
 ### 60 дн.
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P3 | QSI-2026-58660 | Разберите RUSTSEC-2026-0620; при необходимости обновите curve25519-dalek до исправленной версии (5.1.0). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0620 или результат разбора записан. |
+| P3 | QSI-2026-70820 | Разберите RUSTSEC-2026-0620; при необходимости обновите curve25519-dalek до исправленной версии (5.1.0). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0620 или результат разбора записан. |
 ### 90 дн.
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P3 | QSI-2026-58658 | Внесите использования Ed25519 в the wallet's transaction signing в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58623 | Внесите использования Ed25519 в file:utils/gpg_keys/0xfffc0000.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58624 | Внесите использования RSA в file:utils/gpg_keys/SNeedlewoods.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58625 | Внесите использования Ed25519 в file:utils/gpg_keys/anon.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58626 | Внесите использования RSA в file:utils/gpg_keys/anonimal.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58627 | Внесите использования RSA в file:utils/gpg_keys/binaryfate.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58628 | Внесите использования RSA в file:utils/gpg_keys/erciccione.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58629 | Внесите использования RSA в file:utils/gpg_keys/fluffypony.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58630 | Внесите использования RSA в file:utils/gpg_keys/guzzi.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58631 | Внесите использования DSA в file:utils/gpg_keys/hyc.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58632 | Внесите использования ElGamal в file:utils/gpg_keys/hyc.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58633 | Внесите использования RSA в file:utils/gpg_keys/iDunk.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58634 | Внесите использования RSA в file:utils/gpg_keys/jaquee.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58635 | Внесите использования RSA в file:utils/gpg_keys/jeffro256.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58636 | Внесите использования Ed25519 в file:utils/gpg_keys/jpk68.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58637 | Внесите использования RSA в file:utils/gpg_keys/kenshi84.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58638 | Внесите использования RSA в file:utils/gpg_keys/luigi1111.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58639 | Внесите использования RSA в file:utils/gpg_keys/mikezackles.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58640 | Внесите использования RSA в file:utils/gpg_keys/mishi_choudhary.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58641 | Внесите использования RSA в file:utils/gpg_keys/mishi_choudhary.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58642 | Внесите использования RSA в file:utils/gpg_keys/mj-xmr.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58643 | Внесите использования RSA в file:utils/gpg_keys/moneromooo.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58644 | Внесите использования RSA в file:utils/gpg_keys/nanoakron.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58645 | Внесите использования RSA в file:utils/gpg_keys/oranjuice.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58646 | Внесите использования RSA в file:utils/gpg_keys/rbrunner7.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58647 | Внесите использования RSA в file:utils/gpg_keys/sarang.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58648 | Внесите использования RSA в file:utils/gpg_keys/selsta.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58649 | Внесите использования RSA в file:utils/gpg_keys/snipa.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58650 | Внесите использования RSA в file:utils/gpg_keys/stoffu.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58651 | Внесите использования RSA в file:utils/gpg_keys/tewinget.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58652 | Внесите использования RSA в file:utils/gpg_keys/thecharlatan.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58653 | Внесите использования RSA в file:utils/gpg_keys/tobtoht.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58654 | Внесите использования RSA в file:utils/gpg_keys/tomerkon.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58655 | Внесите использования RSA в file:utils/gpg_keys/warptangent.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58656 | Внесите использования RSA в file:utils/gpg_keys/xiphon.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58619 | Внесите использования RSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58620 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58621 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58622 | Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-58657 | Внесите использования Ed25519 в file:external/randomx/doc/tevador.asc в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P4 | QSI-2026-58658 | Запланируйте миграцию Ed25519 на ? (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ? или гибридной схемы. |
-| P4 | QSI-2026-58623 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58624 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58625 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58626 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58627 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58628 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58629 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58630 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58631 | Запланируйте миграцию DSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58632 | Запланируйте миграцию ElGamal на Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH. или гибридной схемы. |
-| P4 | QSI-2026-58633 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58634 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58635 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58636 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58637 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58638 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58639 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58640 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58641 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58642 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58643 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58644 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58645 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58646 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58647 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58648 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58649 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58650 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58651 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58652 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58653 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58654 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58655 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58656 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-58619 | Запланируйте миграцию RSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58620 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-58621 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58622 | Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-58657 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
+| P3 | QSI-2026-70817 | Внесите Ed25519 (подпись транзакций в кошельке) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70782 | Внесите Ed25519 (file:utils/gpg_keys/0xfffc0000.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70783 | Внесите RSA (file:utils/gpg_keys/SNeedlewoods.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70784 | Внесите Ed25519 (file:utils/gpg_keys/anon.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70785 | Внесите RSA (file:utils/gpg_keys/anonimal.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70786 | Внесите RSA (file:utils/gpg_keys/binaryfate.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70787 | Внесите RSA (file:utils/gpg_keys/erciccione.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70788 | Внесите RSA (file:utils/gpg_keys/fluffypony.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70789 | Внесите RSA (file:utils/gpg_keys/guzzi.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70790 | Внесите DSA (file:utils/gpg_keys/hyc.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70791 | Внесите ElGamal (file:utils/gpg_keys/hyc.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70792 | Внесите RSA (file:utils/gpg_keys/iDunk.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70793 | Внесите RSA (file:utils/gpg_keys/jaquee.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70794 | Внесите RSA (file:utils/gpg_keys/jeffro256.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70795 | Внесите Ed25519 (file:utils/gpg_keys/jpk68.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70796 | Внесите RSA (file:utils/gpg_keys/kenshi84.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70797 | Внесите RSA (file:utils/gpg_keys/luigi1111.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70798 | Внесите RSA (file:utils/gpg_keys/mikezackles.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70799 | Внесите RSA (file:utils/gpg_keys/mishi_choudhary.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70800 | Внесите RSA (file:utils/gpg_keys/mishi_choudhary.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70801 | Внесите RSA (file:utils/gpg_keys/mj-xmr.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70802 | Внесите RSA (file:utils/gpg_keys/moneromooo.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70803 | Внесите RSA (file:utils/gpg_keys/nanoakron.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70804 | Внесите RSA (file:utils/gpg_keys/oranjuice.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70805 | Внесите RSA (file:utils/gpg_keys/rbrunner7.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70806 | Внесите RSA (file:utils/gpg_keys/sarang.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70807 | Внесите RSA (file:utils/gpg_keys/selsta.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70808 | Внесите RSA (file:utils/gpg_keys/snipa.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70809 | Внесите RSA (file:utils/gpg_keys/stoffu.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70810 | Внесите RSA (file:utils/gpg_keys/tewinget.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70811 | Внесите RSA (file:utils/gpg_keys/thecharlatan.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70812 | Внесите RSA (file:utils/gpg_keys/tobtoht.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70813 | Внесите RSA (file:utils/gpg_keys/tomerkon.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70814 | Внесите RSA (file:utils/gpg_keys/warptangent.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70815 | Внесите RSA (file:utils/gpg_keys/xiphon.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70778 | Внесите RSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70779 | Внесите Ed25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70780 | Внесите X25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70781 | Внесите ECDH (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-70818 | В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P3 | QSI-2026-70816 | Внесите Ed25519 (file:external/randomx/doc/tevador.asc) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P4 | QSI-2026-70817 | Запланируйте переход с Ed25519 на постквантовую схему подписи, которую примет каждая сеть; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70782 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70783 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70784 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70785 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70786 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70787 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70788 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70789 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70790 | Запланируйте переход с DSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь DSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70791 | Запланируйте переход с ElGamal на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь ElGamal только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70792 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70793 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70794 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70795 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70796 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70797 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70798 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70799 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70800 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70801 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70802 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70803 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70804 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70805 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70806 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70807 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70808 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70809 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70810 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70811 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70812 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70813 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70814 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70815 | Запланируйте переход с RSA на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70778 | Запланируйте переход с RSA на ML-KEM (FIPS 203), обычно в гибриде с X25519; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70779 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70780 | Запланируйте переход с X25519 на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь X25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70781 | Запланируйте переход с ECDH на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь ECDH только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-70816 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
 
 ## 11. Использованные инструменты
 
-- blockchain 1.0.0
-- certificates 1.3.1
-- chain_map 1.2.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
 - configs 1.3.0
 - crediting 1.5.2
-- dependencies 1.6.3
-- hndl 1.0.0
-- inventory_document 1.1.0
-- jvm_crypto 1.0.0
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
 - pq_diversity 1.1.0
-- solidity 1.11.0
-- source_code 1.17.0
-- tls_code 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
 - tls_live 1.1.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.39.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Источники и нормативные документы
@@ -2092,42 +2191,48 @@ _CNSA 2.0 обязателен для систем национальной бе
 6. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
 7. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
 8. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
-9. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-10. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-11. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-12. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
-13. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-14. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-15. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-16. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-17. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-18. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-19. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-20. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-21. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
-22. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
-23. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-24. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-25. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
-26. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-27. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-28. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
-29. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
-30. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
-31. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
-32. OSV advisory GHSA-3288-p39f-rqpv — OSV.dev. <https://osv.dev/vulnerability/GHSA-3288-p39f-rqpv> (modified 2026-09-10T03:50:59.332505686Z)
-33. OSV advisory RUSTSEC-2026-0620 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0620> (modified 2026-11-29T16:45:02.223195995Z)
-34. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-35. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-36. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+9. Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers — Circle. <https://www.circle.com/blog/circles-post-quantum-readiness-targets> (published 2026-12-14; asks the ecosystem to aim for the same date)
+10. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+11. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+12. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+13. EIP-8141 — Frame Transaction (protocol verifiers for secp256k1, P-256 and the hash-based leanSPHINCS signature) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8141> (Draft; Scheduled for Inclusion in the Hegotá upgrade since 27 August 2026 (EIP-8081). In the draft of 22 December 2026 a leanSPHINCS public key takes 40 bytes and a signature 6,772)
+14. ERC-1271 — Standard Signature Validation Method for Contracts — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-1271> (Final)
+15. ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-7913> (Final)
+16. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+17. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+18. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+19. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+20. Falcon — Fast-Fourier Lattice-based Compact Signatures over NTRU (submission site) — Falcon team. <https://falcon-sign.info/> (algorithm specification site; FN-DSA (FIPS 206) parameters may differ)
+21. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+22. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+23. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+24. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+25. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+26. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
+27. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+28. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+29. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+30. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+31. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+32. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+33. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+34. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+35. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+36. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+37. OSV advisory GHSA-3288-p39f-rqpv — OSV.dev. <https://osv.dev/vulnerability/GHSA-3288-p39f-rqpv> (modified 2026-09-10T03:50:59.332505686Z)
+38. OSV advisory RUSTSEC-2026-0620 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0620> (modified 2026-11-29T16:45:02.223195995Z)
+39. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+40. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+41. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Приложения: Криптографическая инвентаризация
 
-По происхождению: манифесты зависимостей 4 (0 уязвимы для алгоритма Шора) · ключи и сертификаты 62 (62 уязвимы для алгоритма Шора) · собственный код 39 (20 уязвимы для алгоритма Шора) · сторонний код в дереве 32 (17 уязвимы для алгоритма Шора).
+По происхождению: манифесты зависимостей 4 (0 уязвимы для алгоритма Шора) · ключи и сертификаты 62 (62 уязвимы для алгоритма Шора) · собственный код 35 (18 уязвимы для алгоритма Шора) · сторонний код в дереве 42 (19 уязвимы для алгоритма Шора).
 
 | Алгоритм | Параметр | Библиотека | Квантовый статус | Классический статус | Количество | Мест | Примеры |
 |---|---|---|---|---|---|---|---|
 | MD5 |  |  | слаб классически | взломан | 1 | 1 | contrib/epee/src/http_auth.cpp:166 |
+| AES (size set by the key) |  |  | сниженный запас (Гровер), одобрен | допустимо | 6 | 6 | external/randomx/src/aes_hash.cpp; external/randomx/src/aes_hash.hpp; external/randomx/src/soft_aes.cpp:32 |
 | Argon2 |  |  | сниженный запас (Гровер), одобрен | допустимо | 6 | 6 | external/randomx/src/argon2.h; external/randomx/src/argon2_avx2.c; external/randomx/src/argon2_core.c |
 | ChaCha20-Poly1305 | ChaCha20-Poly1305 |  | сниженный запас (Гровер), одобрен | допустимо | 3 | 3 | src/crypto/crypto_ops_builder/include/sodium.h:6; src/device_trezor/trezor/protocol.cpp:45; src/device_trezor/trezor/protocol.hpp:95 |
 | HMAC |  |  | сниженный запас (Гровер), одобрен | допустимо | 2 | 2 | src/crypto/hmac-keccak.c; src/crypto/hmac-keccak.h |
@@ -2142,7 +2247,7 @@ _CNSA 2.0 обязателен для систем национальной бе
 | CFB mode |  |  | н/п | допустимо | 1 | 1 | src/gen_ssl_cert/gen_ssl_cert.cpp:191 |
 | Crypto library | 0.13.2 | p256 (RustCrypto elliptic curves) | н/п | допустимо | 1 | 1 | src/fcmp_pp/fcmp_pp_rust/Cargo.lock |
 | Crypto library | 0.13.4 | k256 (RustCrypto elliptic curves) | н/п | допустимо | 1 | 1 | src/fcmp_pp/fcmp_pp_rust/Cargo.lock |
-| Crypto library | 0.16.9 | ecdsa (python-ecdsa) | н/п | допустимо | 1 | 1 | src/fcmp_pp/fcmp_pp_rust/Cargo.lock |
+| Crypto library | 0.16.9 | ecdsa (RustCrypto ecdsa) | н/п | допустимо | 1 | 1 | src/fcmp_pp/fcmp_pp_rust/Cargo.lock |
 | Crypto library | 4.1.3 | curve25519-dalek (ed25519-dalek) | н/п | допустимо | 1 | 1 | src/fcmp_pp/fcmp_pp_rust/Cargo.lock |
 | Bulletproofs |  |  | уязвим (Шор) | допустимо | 4 | 4 | src/ringct/bulletproofs.cc; src/ringct/bulletproofs.h; src/ringct/bulletproofs_plus.cc |
 | DSA | DSA |  | уязвим (Шор) | устаревший | 1 | 1 | utils/gpg_keys/hyc.asc (line 1) |
@@ -2162,7 +2267,43 @@ _Длинные списки здесь сгруппированы; полный
 
 | Файл | Размер | SHA-256 | Маскирования |
 |---|---|---|---|
+| Makefile | 5247 | `3fab8ef500b10c7c9269a1619d1a3a25a13a7393c8fcf770f4e8ce35836e5b06` | 0 |
 | cmake/CheckLinkerFlag.c | 158 | `e42985c8e613e6917bd7db99f9d02484caf38dbb18f5555de922d6612d46f010` | 0 |
+| cmake/CheckLinkerFlag.cmake | 1619 | `15e627676df9b8c4fd33198a8fe9e2dca0cc256c5c2c55b83081093553c11a33` | 0 |
+| cmake/CheckTrezor.cmake | 7725 | `d73caf8c1045b0956a449ea17eeab613aeaca0d9bacece513b8489e0aadcc80a` | 0 |
+| cmake/FindBacktrace.cmake | 3544 | `d6525e491e42576ca43d7f078ebebed8f90b4befd62cce1a2b832f3d82e8bbed` | 0 |
+| cmake/FindHIDAPI.cmake | 2278 | `fa0e5cd237889c274a61863decf68ff407031efbd163aab12b0f597d77302649` | 0 |
+| cmake/FindLibUSB.cmake | 4600 | `009f0ef23f990804b0a903c2067c742dd42c0843a8e60ffa37ee65c9ac3c7744` | 0 |
+| cmake/FindLibunwind.cmake | 1639 | `80d86c45a3d33fe30850e5a0e664bb27778f14fd24d0cc9083e474fee27fc431` | 0 |
+| cmake/FindSodium.cmake | 7446 | `02bc5b6ddfb3549b40fc7ff87287ea4416c69b4f5bf86ff6a793cc480f5be86b` | 0 |
+| cmake/FindUnbound.cmake | 2236 | `18ef53c8445a32d93c79d287aac7b1bd51d945c40f552cf937f730118fb410b3` | 0 |
+| cmake/GitVersion.cmake | 3721 | `633a6902561a3268477c0a4f53875498bec6df060c1535258264dcdc99dc4378` | 0 |
+| cmake/SetClangTidy.cmake | 3302 | `6fa49f6b2bd53190e42d94fee100266e9a3ec6b45c828912de87f8b61e51408c` | 0 |
+| cmake/Version.cmake | 2357 | `e6275da2065e6d155fe0077b4a919ed1dbc2695e36800b601c91c225a68b307c` | 0 |
+| contrib/depends/Makefile | 7465 | `87c989c6feeb430b39059157acc7c5b77a0e0ec8c258966e83fab68a5875e687` | 0 |
+| contrib/depends/builders/darwin.mk | 1084 | `87356b0161bb7e7e107fb9bc2596bb61a3681a21cf83f7bfb355b82ff69113ba` | 0 |
+| contrib/depends/builders/default.mk | 787 | `884976d97b7a386c4c0c4aeb3e0ffe40848481d0fd5f379044815ca1e24f5622` | 0 |
+| contrib/depends/builders/linux.mk | 157 | `897adbccc9b4bd22585dde1c443a119eaa5e01641b43b3d5960f7137197b3b54` | 0 |
+| contrib/depends/funcs.mk | 14492 | `3d66b03bacb89d12bcca30db0e384de7c6726d819662a30c9d307d64e5542152` | 0 |
+| contrib/depends/hosts/android.mk | 1175 | `fbb66d2f388ffae05005aa752a17c4a72dbaee5bd0b95bb6ec0609db8283d0b1` | 0 |
+| contrib/depends/hosts/darwin.mk | 2202 | `dd50f90cdcbfb35e0cfdfd011d010ff618def2648c8e88f4e60cfff9ba7b30e3` | 0 |
+| contrib/depends/hosts/default.mk | 1116 | `0ddb4c9faeb4443251af83ef8924cc2579c225d8e3cc7a1b65fc206e22b0b4f2` | 0 |
+| contrib/depends/hosts/freebsd.mk | 936 | `08e002f39c9375df10aab492a62d01d86ecc376a49bf34180d6b099aa9248e84` | 0 |
+| contrib/depends/hosts/linux.mk | 846 | `43271efa588551446a1a586a12ca7df22d4056a97be55885f73b4cfc747246e0` | 0 |
+| contrib/depends/hosts/mingw32.mk | 352 | `8e902a13046639f4e4424b98fcec92e9cbd494578a46a454e602677a2930982e` | 0 |
+| contrib/depends/packages/android_ndk.mk | 648 | `cae3f01f1ad3efbfc0ba7a52efe130db6f9cc6910a0df67eb9d3eaa87a2084bb` | 0 |
+| contrib/depends/packages/boost.mk | 4062 | `fe6b57564c038aa044edb916074d36e5fa52ac7015354ffb29866b7099d15341` | 0 |
+| contrib/depends/packages/darwin_sdk.mk | 413 | `e1a56c4c1e6f6e68f864c27c6c97b8cb2ca8a037fee5ea13ea3c82c12110dc9c` | 0 |
+| contrib/depends/packages/freebsd_base.mk | 846 | `12190e598b22dc8a28ff21e3d2a37f6868e67a674f7f2e4dc674f0e03cff285b` | 0 |
+| contrib/depends/packages/hidapi.mk | 1024 | `f6213124999d9b70ea9f6180aafa601ded0059490f6db4581607c28e32b0fda8` | 0 |
+| contrib/depends/packages/libusb.mk | 776 | `361881addc2bf8113491dd1b3c1a51005e885248f0a04f8bae4930e1475592e0` | 0 |
+| contrib/depends/packages/native_protobuf.mk | 849 | `9b63226fb9cb6f26fa36278c3769dda8c843ca97075161d1e8a9c02e667288af` | 0 |
+| contrib/depends/packages/openssl.mk | 2956 | `519f5c8070566a962d736f121f05355704b5376e971a6cafd45adaad8ae274bb` | 0 |
+| contrib/depends/packages/packages.mk | 545 | `e4f5fc3c4023a226a302e4d4f25cc36cce85b2426c099919b8bb2aec107c826f` | 0 |
+| contrib/depends/packages/protobuf.mk | 1075 | `96a3e66fbed681b0b3dde9c162a2a37bdb8ee302f5e8f340581ab52ae163b22f` | 0 |
+| contrib/depends/packages/sodium.mk | 827 | `11ae81dc602e4f4b7a2c0b6257214f7ef5a06971d1f63c5d583d855d7646893f` | 0 |
+| contrib/depends/packages/unbound.mk | 1512 | `6eaeb7cd4f128e683dc895ed679189c7444b1a9e43b71215df89bcb69e0f7c42` | 0 |
+| contrib/depends/packages/zeromq.mk | 943 | `9903f96d13be682904d330a08232854e663f1a42126148bb8ee73dc4f9dd7ebb` | 0 |
 | contrib/epee/include/byte_slice.h | 7217 | `ef133287573f72f38602190d1ba88cee170996158ae72259d0420158f892c05d` | 0 |
 | contrib/epee/include/byte_stream.h | 7767 | `3b05b8344d53a18dc4c264884d68e63590f12b595572b0b8ff0ec996a9192b3f` | 0 |
 | contrib/epee/include/console_handler.h | 20523 | `f80f2158f895051236f298b57e2aa32b879b1b3dd8bf437fa6873fe3c83dc968` | 0 |
@@ -2268,9 +2409,12 @@ _Длинные списки здесь сгруппированы; полный
 | contrib/epee/src/wire/error.cpp | 3779 | `9f149100a5bc22ec75c9b6f11685b6324db3304a42ae7e33ad17cdcd44bb6559` | 0 |
 | contrib/epee/src/wire/json/write.cpp | 5080 | `bd26593d3d68663f4020235c6e92d6bdf53651283cdfb7855f18984cf6174972` | 0 |
 | contrib/epee/src/wire/write.cpp | 1653 | `50ea906cf7cef9da6a7277e93ad0e405dcb5768c35249f01a4b9343e3e7cc41b` | 0 |
+| docs/schema/pub_chain_full.json | 6268 | `b4d0b4c0079619255e4ee0a580495fc8bef6f79b3445c6d68837e7cc1536a2f9` | 0 |
+| docs/schema/pub_txpool_full.json | 13319 | `f30d2cbacb19eeaa0a5152536aed0b05f2837de55aaee0e33ce39ace16215bae` | 0 |
 | external/boost/archive/portable_binary_archive.hpp | 1666 | `9a0ae7275bbfd1c00d10b36ab607c556b26e580b7dbd6ddbe4238804764e4af1` | 0 |
 | external/boost/archive/portable_binary_iarchive.hpp | 12233 | `2f7ee709e64bf3b1a4260f23858a200de17af073713ef0008d22ae36f28753c6` | 0 |
 | external/boost/archive/portable_binary_oarchive.hpp | 9738 | `7c880c21bbc5ae2a5fe3c657be4bcaf8c48819c3aa0978f7d089648e0cf1c137` | 0 |
+| external/db_drivers/liblmdb/Makefile | 3422 | `7a6f80f7de48d4105d9b171dd3fd21a58c15dd6e5fa061464b4c7875c59476a4` | 0 |
 | external/db_drivers/liblmdb/lmdb.h | 75906 | `e4ea920cdb46a4d829f24de014556fea8fa1230eb38a4a53dde5a19c61d0418f` | 0 |
 | external/db_drivers/liblmdb/mdb.c | 319543 | `b037f2632476d1ecd86a2ecb62902056f34735c1f0971877ae13c162da8de24e` | 0 |
 | external/db_drivers/liblmdb/mdb_copy.c | 2041 | `273a93b55e9805fe8e7b94cf6592add11ea4e3ced7346db5845283ca8f508570` | 0 |
@@ -2384,6 +2528,7 @@ _Длинные списки здесь сгруппированы; полный
 | src/crypto/crypto-ops.h | 8021 | `9b2d2e0bbfd9c8061607ca596f21e4d2ddb0b25d0225fd88590feb07eaeab5e9` | 0 |
 | src/crypto/crypto.cpp | 28177 | `4262aaf44304788f07660abc7c75df0d0042aa280ba064d0244c5f075b0c5859` | 0 |
 | src/crypto/crypto.h | 17990 | `875e5755a556cb4d6a1ae4d03850985a9d558f9951633a51519fb2f78b332faf` | 0 |
+| src/crypto/crypto_ops_builder/Makefile | 184 | `7a55b157eaf6759b97dfa2743fa3b8cf00e856b19958f961b85114d9b39933e7` | 0 |
 | src/crypto/crypto_ops_builder/api.h | 54 | `964817f8bb5b69762a52352a9a37d4e1ef4edf06f40c8c063891ffe83762bc72` | 0 |
 | src/crypto/crypto_ops_builder/crypto-ops-data.c | 88295 | `d3d062b58f7f217a2ff3bb2e0c40c4592d7ecb771069bf1aa1154e6a4423efff` | 0 |
 | src/crypto/crypto_ops_builder/crypto-ops-old.c | 88461 | `e81ec67482514e89f91885fa1d6458b809db932f98d66a9bb4b6a27ca21703f3` | 0 |
@@ -2402,6 +2547,7 @@ _Длинные списки здесь сгруппированы; полный
 | src/crypto/crypto_ops_builder/include/sodium/crypto_verify_32.h | 344 | `c0027cf769c1f6a01c2df6a58cac045157f5da304974efdcecd8f000d72f422b` | 0 |
 | src/crypto/crypto_ops_builder/include/sodium/randombytes.h | 1362 | `e17ffd7744c59d66844cf0db1fdc3eb271a92b6eca82e219b3ae6e81fdf5f922` | 0 |
 | src/crypto/crypto_ops_builder/randombytes.c | 1011 | `2f91ccc384c1f86077f1e5cea9152b23458cd4304433a8097e49c92e9af2f23c` | 0 |
+| src/crypto/crypto_ops_builder/ref10/Makefile | 774 | `61de9612a6f4ace1b45ce6fb24f539d88e55e7650c2c8e7483218bf9e4d40f8f` | 0 |
 | src/crypto/crypto_ops_builder/ref10/api.h | 121 | `9d7cfd2c451dcf8ca38837dd602c8915ec246ed461a355c218a2bf9edd48ea6c` | 0 |
 | src/crypto/crypto_ops_builder/ref10/base.h | 76457 | `dac873e5965b34e29a14b56bc63f9434fbba16b3513daf53c7b0b2d07b614ac0` | 0 |
 | src/crypto/crypto_ops_builder/ref10/base.py | 1343 | `83148d97984e2812d79eddfb06942217db284a7ab6077d05e309e6fff66314af` | 0 |
@@ -2934,6 +3080,7 @@ _Длинные списки здесь сгруппированы; полный
 | external/gtest/googlemock/src/gmock-spec-builders.cc | 29387 | `9e1b89162d6d84b4d16c39e51479004272482243392641ea6d60978dd4d7ace7` | 0 |
 | external/gtest/googlemock/src/gmock.cc | 8547 | `1376daf6387eac94b5afaf2dfbf2e3aac098b5f97985f3f5660ab3f7d4948452` | 0 |
 | external/gtest/googlemock/src/gmock_main.cc | 3092 | `6c6f3fe5baaf769d384503793c3f44a59e1796bafe58f1eb37012944eb75bc18` | 0 |
+| external/gtest/googletest/cmake/internal_utils.cmake | 13911 | `da4565ad1bac90ad91d034855afc69437f658652008744f1007f40a1ba622114` | 0 |
 | external/gtest/googletest/include/gtest/gtest-assertion-result.h | 8703 | `26e1b24865009327384eb87a3839bd89e73fd85e2dbb72d108361283b2710bc4` | 0 |
 | external/gtest/googletest/include/gtest/gtest-death-test.h | 14917 | `ed31824987ec67ecd85a40a1be3b26293b22e888c9b73833e4e371cfc6add0f0` | 0 |
 | external/gtest/googletest/include/gtest/gtest-matchers.h | 33085 | `608fbec1aedc6aa43a09796c5e088677d38592446625a861a668520c5248ade4` | 0 |
@@ -3073,6 +3220,8 @@ _Длинные списки здесь сгруппированы; полный
 | external/randomx/src/vm_interpreted.hpp | 3117 | `4a69a48c264515c6febfdd11a8b919b091beade35abe0231a2ad8a90d3921bab` | 0 |
 | external/randomx/src/vm_interpreted_light.cpp | 2377 | `bdc605edd7c20612ede85a2f2fc75748a435b3342dd49bc4946ba443dde43c01` | 0 |
 | external/randomx/src/vm_interpreted_light.hpp | 2712 | `c9e17fc8e2ca933d82506fca33cf099e4e2d2396e1da62b561438e1665dc4bab` | 0 |
+| external/rapidjson/CMakeModules/FindGTestSrc.cmake | 828 | `3ae4c863b93ce145efa5845a9a1fb87e006219c2b0bf6d3971726d950ffc2e2d` | 0 |
+| external/rapidjson/doc/diagram/makefile | 176 | `d7afa71dc4888cf2a44ffee886126f0c2b245856914ed86afde0bea651b3efb0` | 0 |
 | external/rapidjson/include/rapidjson/allocators.h | 22604 | `ee030597b2a6bff53f1a6b7d449e093aa5db8bed510f38ea2d943f63dbeb5aca` | 0 |
 | external/rapidjson/include/rapidjson/cursorstreamwrapper.h | 2260 | `9e619d9a57c2fdf51e89e422668d6fe3065cf227a66261ac2519f1870398fe39` | 0 |
 | external/rapidjson/include/rapidjson/document.h | 133832 | `a91f6362f11813709bf7a9810ec4886c75b7e3415c732052f79a8e656606dc52` | 0 |
@@ -3130,6 +3279,7 @@ _Длинные списки здесь сгруппированы; полный
 | external/rapidjson/thirdparty/gtest/googlemock/include/gmock/internal/gmock-generated-internal-utils.h | 11633 | `83684a27efb2e25e273abf87fa1e893f65d174ccc546605742a85b98fb03a340` | 0 |
 | external/rapidjson/thirdparty/gtest/googlemock/include/gmock/internal/gmock-internal-utils.h | 22618 | `45a8570e50b311e60ff0e817f06b4ebaae70a67b7401dbd3e3024504d22dfd61` | 0 |
 | external/rapidjson/thirdparty/gtest/googlemock/include/gmock/internal/gmock-port.h | 3867 | `ccf181c29c7f40ed9c3a8a6f93b539b34e4da7434de95cac575b89d1e98933fd` | 0 |
+| external/rapidjson/thirdparty/gtest/googlemock/make/Makefile | 3681 | `844e76ed943a16c8da9b5fa0f9884f4a33ac92ab6e030ee0dc5043f7e045ee1a` | 0 |
 | external/rapidjson/thirdparty/gtest/googlemock/scripts/fuse_gmock_files.py | 8658 | `9e5db5600c0c42f7cfbc0da67634c4f5592c21c562d1d333c62c2c8ee1d3b041` | 0 |
 | external/rapidjson/thirdparty/gtest/googlemock/scripts/generator/cpp/__init__.py | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 |
 | external/rapidjson/thirdparty/gtest/googlemock/scripts/generator/cpp/ast.py | 62772 | `7db44b9b126da111abac03904964246a8d4bf46ed789a695d0970de427cc9305` | 0 |
@@ -3148,6 +3298,7 @@ _Длинные списки здесь сгруппированы; полный
 | external/rapidjson/thirdparty/gtest/googlemock/src/gmock-spec-builders.cc | 32771 | `fde7fe8faa47f470d75b0776a39b7e81377cd370e323291b339423f1b89f7aef` | 0 |
 | external/rapidjson/thirdparty/gtest/googlemock/src/gmock.cc | 7930 | `5bce5ab4a63f236363890f656777bd9a9132f3e5e64af0f40def41f306f12b76` | 0 |
 | external/rapidjson/thirdparty/gtest/googlemock/src/gmock_main.cc | 2593 | `219c3c2ce28cf79e7fd09f3e8cf08b77b4ea2cf60a4f795e20f8249c8444017e` | 0 |
+| external/rapidjson/thirdparty/gtest/googletest/cmake/internal_utils.cmake | 12013 | `f25dd90e0c9129108d13be4d1401934ef10d7603ee9d0794d163c4974d0c32b0` | 0 |
 | external/rapidjson/thirdparty/gtest/googletest/codegear/gtest_all.cc | 1903 | `c8750dc2b7b3612edb60e8d23fc2f60ae264451916c4b15f81cbf60ea30eb75d` | 0 |
 | external/rapidjson/thirdparty/gtest/googletest/codegear/gtest_link.cc | 2033 | `e5e47c086f932471e0ca748a62b3b1597e5e731f4d34fb8cb8b2ca2db7ba3ed0` | 0 |
 | external/rapidjson/thirdparty/gtest/googletest/include/gtest/gtest-death-test.h | 14349 | `0164838ef367407400e598e709f22ed792405d84f9512222a5c81e8783ded328` | 0 |
@@ -3174,6 +3325,7 @@ _Длинные списки здесь сгруппированы; полный
 | external/rapidjson/thirdparty/gtest/googletest/include/gtest/internal/gtest-string.h | 6907 | `e22050b9e734fced09f388313433766f0a81885efaea8a9ff3a12d79770f8e26` | 0 |
 | external/rapidjson/thirdparty/gtest/googletest/include/gtest/internal/gtest-tuple.h | 28617 | `b56258ebffa678cc3f0cefbfc8b44aece06e099c3e99f6994011f3bcc2d614ec` | 0 |
 | external/rapidjson/thirdparty/gtest/googletest/include/gtest/internal/gtest-type-util.h | 186354 | `bdccf111c2064bb55b27773e7ebced73bfae69d72020bf754a0ffeaffd504ea7` | 0 |
+| external/rapidjson/thirdparty/gtest/googletest/make/Makefile | 2753 | `527253b995886296ff043aefb188605ed7d188fc8a7e1282c8e0a067b2cee057` | 0 |
 | external/rapidjson/thirdparty/gtest/googletest/scripts/common.py | 2919 | `076e2a3f5b3c59a6c63fcbbd7cbf2d35abfe2e61e3365f01678fb606f05e239d` | 0 |
 | external/rapidjson/thirdparty/gtest/googletest/scripts/fuse_gtest_files.py | 8896 | `871231f5961ad527890a41af3192d08d052ac82d4422771795c4b0a011da2839` | 0 |
 | external/rapidjson/thirdparty/gtest/googletest/scripts/gen_gtest_pred_impl.py | 21850 | `e50064fe7ec699e6a9c3e56a234745a463785d6dfd43016b85684bfe354fc463` | 0 |
@@ -3272,10 +3424,15 @@ _Длинные списки здесь сгруппированы; полный
 | external/supercop/crypto_sign/ed25519/amd64-64-24k/sc25519_to32bytes.c | 182 | `ad84061c02cfb664ab06d15f350e255eb1979aa62bf8531f394295248240b82e` | 0 |
 | external/supercop/crypto_sign/ed25519/amd64-64-24k/sc25519_window4.c | 532 | `d3ffff42bdf8344b2a2edfb6a51ddc83b345df1a63b2e11c1446fbc67025102d` | 0 |
 | external/supercop/crypto_sign/ed25519/amd64-64-24k/sign.c | 1361 | `2a6a144ac02362c3d344f26c3205c973d5325ef04e4153b742fd68eb6577b75a` | 0 |
+| external/supercop/functions.cmake | 4361 | `7d31a999f5912a3e2a7ec327f4cfb8a5170fcc367f7c0b1f76e116400e36fc41` | 0 |
 | external/supercop/include/monero/crypto/amd64-51-30k.h | 2099 | `95bdb0cc656105110bce4a302489bdb8e2fff9b2a7c62c68fd228339ed79d5a4` | 0 |
 | external/supercop/include/monero/crypto/amd64-64-24k.h | 2099 | `49da19263f70d6b4fb54aa73b50c1568f00c711ddac370ddde88269aeb723ba4` | 0 |
+| external/supercop/intree.cmake | 2229 | `d05d82d8842f78dbcf3645e14fa91fcb63555f80ae0c781c17a01cc4848e8acf` | 0 |
 | external/supercop/src/amd64/amd64-51-30k.c | 2872 | `c6b009905ba8138676a153898163f0ae5f1f1a3249cde51e8e8a50b2b02e0c9e` | 0 |
 | external/supercop/src/amd64/amd64-64-24k.c | 3251 | `a0212b9a8269c45b13f0c53883cb1469b3479b93231d6910c39e595b5e39f9e5` | 0 |
+| external/utf8proc/Makefile | 7615 | `9d208b10cbae5ae13883805ee92e5bac0930406ce8710585504250ec51eae7b4` | 0 |
+| external/utf8proc/data/Makefile | 2523 | `ef4f960f5fcf0b9fad3d6ab44f12f599805ed0e04c7eb52ac34202eae9b745fc` | 0 |
 | external/utf8proc/utf8proc.c | 33193 | `55e96117706203bdeb038933c28e712f487c240687e062f73cdf1fe2d829adb5` | 0 |
 | external/utf8proc/utf8proc.h | 34910 | `b6b63fa108af08b2d042bfb13ed5ddbe9b46a0798f0e464e40c81fca72c35260` | 0 |
 | external/utf8proc/utf8proc_data.c | 2360214 | `950e549dbfc853c4304425f3af1875e72fa9fc9697c273c763400c2da4e380a7` | 0 |
+| external/utf8proc/utils.cmake | 616 | `0704a84a2f74587b90a0d83a33ad6952be3ef95dad4dd0226cca7ebbaa1ce95c` | 0 |

@@ -4,34 +4,34 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-11-24 12:00 UTC |
+| Report date | 2026-12-24 19:51 UTC |
 | Report version | 1 |
-| Audit run | 5ab997b7-c15d-4480-8384-981f120a981e (Document audit) |
-| Analyzer engine | qsi-engine 1.20.0 |
+| Audit run | 9345c69c-5c04-4002-a944-26132e592b05 (Document audit) |
+| Analyzer engine | qsi-engine 1.57.0 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `e5a7852ac0bd2a437c9b86ce887fe8f140790ffa617ff73ab1a470aa832d1c60` |
-| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| Content SHA-256 | `aba1acba71d096aea1ad9fa574f4fcf47749d3a0ce809197daaedf97eb96d9bb` |
+| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
 ## 1. Executive summary
 
 - Critical: **0**
-- High: **8**
-- Medium: **12**
-- Low: **5**
+- High: **9**
+- Medium: **13**
+- Low: **6**
 - Info: **7**
 
 - Confirmed technical vulnerability: 0
-- Known vulnerable component: 19
+- Known vulnerable component: 20
 - Confirmed configuration error: 4
 - Potential cryptographic risk: 0
-- Long-term post-quantum risk: 4
-- Improvement recommendation: 4
+- Long-term post-quantum risk: 5
+- Improvement recommendation: 5
 - Insufficient data: 1
 
 Mosca's inequality (x + y > z): x = 10, y = 5, z = 8 → migration would finish too late under this scenario. _z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today._
 
-Analyst review: 0 confirmed, 4 not applicable, 7 dismissed as false positives.
+Analyst review: 0 confirmed, 4 not applicable, 6 dismissed as false positives.
 
 **Post-quantum maturity: Level 0 of 4 — no post-quantum cryptography.** Next step: Inventory where classical public-key cryptography protects long-lived data and keys, and choose the first migration: usually a hybrid TLS key exchange and wrapped keys.
 
@@ -41,65 +41,53 @@ Mode: Document audit
 
 Repository: <https://github.com/OpenBankProject/OBP-API> @ `6a4a13ef079fa33707f4ee3dba1e600570ed34b4` — evidence links open the lines at this commit.
 
-1190 files, 17649437 bytes in total, 111 redaction(s); the per-file SHA-256 list is in appendix C.
+1191 files, 18754587 bytes in total, 88 redaction(s); the per-file SHA-256 list is in appendix C.
 
 ## 3. Methodology
 
 | Area | Status | Count | Examples |
 |---|---|---|---|
-| source_code | checked | 1172 | .github/scripts/check_test_isolation.py: 231 lines scanned with 17 rule patterns and 340 registry patterns; obp-api/src/main/scala/bootstrap/http4s/Http4sMtls.scala: 236 lines scanned with 17 rule patterns and 340 registry patterns; obp-api/src/main/scala/bootstrap/http4s/Http4sServer.scala: 80 lines scanned with 17 rule patterns and 340 registry patterns |
-| tls_configuration | checked | 4 | dev/mtls-nginx/nginx.conf: nginx TLS directives parsed; obp-api/src/main/resources/docs/introductory_system_documentation.md: nginx TLS directives parsed; obp-api/src/main/scala/code/api/v6_0_0/Http4s600.scala: openssl TLS directives parsed |
-| certificates | error (not checked) | 14 | docs/MTLS.md line 403: certificate could not be parsed (ValueError); obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala line 2968: certificate could not be parsed (ValueError); obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala line 3067: certificate could not be parsed (ValueError) |
+| source_code | checked | 1172 | .github/scripts/check_test_isolation.py: 231 lines scanned with 34 rule patterns and 547 registry patterns; 23 lines in docstrings ignored; obp-api/src/main/scala/bootstrap/http4s/Http4sMtls.scala: 236 lines scanned with 34 rule patterns and 547 registry patterns; obp-api/src/main/scala/bootstrap/http4s/Http4sServer.scala: 80 lines scanned with 34 rule patterns and 547 registry patterns |
+| tls_configuration | checked | 1 | dev/mtls-nginx/nginx.conf: nginx TLS directives parsed |
+| certificates | checked | 13 | docs/MTLS.md line 403: BEGIN and END CERTIFICATE markers with no certificate data between them (code that reads or writes PEM); obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala line 3067: BEGIN and END CERTIFICATE markers with no certificate data between them (code that reads or writes PEM); obp-api/src/main/scala/code/api/constant/constant.scala line 1035: BEGIN and END CERTIFICATE markers with no certificate data between them (code that reads or writes PEM) |
 | certificates_and_keys | checked | 10 | docs/MTLS.md: certificates/keys parsed; obp-api/src/main/resources/props/sample.props.template: certificates/keys parsed; obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala: certificates/keys parsed |
 | dependencies | checked | 3 | obp-api/pom.xml: 89 dependencies parsed (68 pinned); obp-commons/pom.xml: 10 dependencies parsed (3 pinned); pom.xml: 15 dependencies parsed (13 pinned) |
-| tls_key_exchange_groups | Insufficient data | 4 | obp-api/src/main/resources/docs/introductory_system_documentation.md: no key-exchange group directive; TLS library defaults apply and were not determined; obp-api/src/main/scala/code/api/v6_0_0/Http4s600.scala line 14214: not in the algorithm registry, not assessed: List(; obp-api/src/main/scala/code/api/v7_0_0/Http4s700Groups.scala line 304: not in the algorithm registry, not assessed: found.collect |
-| secrets | checked | 27 | obp-api/src/main/resources/docs/introductory_system_documentation.md: 25 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name); obp-api/src/main/resources/props/sample.props.template: 11 secret-like value(s) in a configuration template are the values it tells the operator to replace; obp-api/src/main/scala/code/api/OAuth2.scala: JWT(s) at line(s) 395, 422, 522 expired (exp claim 2019-01-17 to 2019-01-17); an expired token authenticates nothing, so it is not reported as a secret |
-| tls_code | checked | 1 | obp-api/src/main/scala/code/api/util/migration/MigrationOfDynamicEntityRoleNames.scala: TLS key-exchange settings read |
-| entropy | checked | 1 | random-number generation: 10 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| secrets | checked | 27 | obp-api/src/main/resources/props/sample.props.template: 11 secret-like value(s) in a configuration template are the values it tells the operator to replace; obp-api/src/main/scala/code/api/OAuth2.scala: JWT(s) at line(s) 395, 422, 522 expired (exp claim 2019-01-17 to 2019-01-17); an expired token authenticates nothing, so it is not reported as a secret; obp-api/src/main/scala/code/api/OAuth2.scala: 3 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name) |
+| certificates | error (not checked) | 1 | obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala line 2968: certificate could not be parsed (ValueError) |
+| tls_code | checked | 4 | obp-api/src/main/scala/code/api/util/CommonsEmailWrapper.scala: TLS key-exchange and version settings read; obp-api/src/main/scala/code/api/util/migration/MigrationOfDynamicEntityRoleNames.scala: TLS key-exchange and version settings read; obp-api/src/main/scala/code/bankconnectors/opencorridor/OpenCorridorPublisher.scala: TLS key-exchange and version settings read |
+| chain_map | checked | 1 | obp-api/src/main/scala/code/bankconnectors/: per-chain directories — cardano (Cardano), ethereum (Ethereum and EVM chains); not matched to a chain: akka, generator, grpc, opencorridor, rabbitmq, rest, storedprocedure |
+| entropy | checked | 1 | random-number generation: 10 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
+| Java and Kotlin cryptographic calls | checked | 1 | 1 Java/Kotlin file(s), 0 with calls to Java's cryptography API: algorithms, IVs, salts, keys, passwords and seeds followed through variables, fields, constants and parameters |
+| size_limits | checked | 1 | 1 place(s) in 1 of 1135 file(s) fix the size of a signature or public key without naming its algorithm |
 | osv_advisories | checked | 1 | 82 pinned packages queried at OSV.dev; 7 affected |
+| bn254 | not checked | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
 ## 4. Assets examined and not examined
 
-- certificates — error (not checked): docs/MTLS.md line 403: certificate could not be parsed (ValueError)
-- tls_key_exchange_groups — Insufficient data: obp-api/src/main/resources/docs/introductory_system_documentation.md: no key-exchange group directive; TLS library defaults apply and were not determined
 - certificates — error (not checked): obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala line 2968: certificate could not be parsed (ValueError)
-- certificates — error (not checked): obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala line 3067: certificate could not be parsed (ValueError)
-- certificates — error (not checked): obp-api/src/main/scala/code/api/constant/constant.scala line 1035: certificate could not be parsed (ValueError)
-- certificates — error (not checked): obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala line 129: certificate could not be parsed (ValueError)
-- certificates — error (not checked): obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala line 283: certificate could not be parsed (ValueError)
-- certificates — error (not checked): obp-api/src/main/scala/code/api/util/CertificateVerifier.scala line 138: certificate could not be parsed (ValueError)
-- certificates — error (not checked): obp-api/src/main/scala/code/api/util/CertificateVerifier.scala line 146: certificate could not be parsed (ValueError)
-- certificates — error (not checked): obp-api/src/main/scala/code/api/v2_2_0/Http4s220.scala line 884: certificate could not be parsed (ValueError)
-- certificates — error (not checked): obp-api/src/main/scala/code/api/v2_2_0/Http4s220.scala line 897: certificate could not be parsed (ValueError)
-- certificates — error (not checked): obp-api/src/main/scala/code/api/v4_0_0/Http4s400.scala line 11069: certificate could not be parsed (ValueError)
-- tls_key_exchange_groups — Insufficient data: obp-api/src/main/scala/code/api/v6_0_0/Http4s600.scala line 14214: not in the algorithm registry, not assessed: List(
-- tls_key_exchange_groups — Insufficient data: obp-api/src/main/scala/code/api/v7_0_0/Http4s700Groups.scala line 304: not in the algorithm registry, not assessed: found.collect
-- tls_key_exchange_groups — Insufficient data: obp-api/src/main/scala/code/api/v7_0_0/Http4s700Groups.scala line 362: not in the algorithm registry, not assessed: List(
-- certificates — error (not checked): scripts/resource_doc_baseline/lift_resource_docs_v2_2_0.json line 214: certificate could not be parsed (ValueError)
-- certificates — error (not checked): scripts/resource_doc_baseline/lift_resource_docs_v2_2_0.json line 215: certificate could not be parsed (ValueError)
-- certificates — error (not checked): scripts/resource_doc_baseline/lift_resource_docs_v4_0_0.json line 1107: certificate could not be parsed (ValueError)
+- bn254 — not checked: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Architecture overview
 
-Static review of the source tree obp-api at 6a4a13ef079fa33707f4ee3dba1e600570ed34b4. 1190 files analysed; of 1917 files, 572 are test, fuzzing, benchmark or example code and were left out, 155 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .dockerignore, .github/Dockerfile_PreBuild, .github/actions/setup-test-database/action.yml, .github/dependabot.yml, .github/workflows/build_container.yml. 33 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
+Static review of the source tree obp-api at 6a4a13ef079fa33707f4ee3dba1e600570ed34b4. 1191 files analysed; of 1917 files, 572 are test, fuzzing, benchmark or example code and were left out, 154 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .sdkmanrc, development/docker/docker-compose.override.yml, .github/dependabot.yml, jitpack.yml, obp-api/src/main/scripts/sql/OIDC/give_admin_access_to_consumers.sql. 33 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
 
 ## 6. Overall security posture
 
 - Indicative posture index: **0** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
-- Quantum-vulnerable share of inventory: 30.3%
+- Quantum-vulnerable share of inventory: 38.2%
 
 ## 7. Detailed findings
 
-### QSI-2026-49955 — org.postgresql:postgresql 42.7.11 is affected by GHSA-j92g-9f8w-j867 (CVE-2026-54291)
+### QSI-2026-71078 — org.postgresql:postgresql 42.7.11 is affected by GHSA-j92g-9f8w-j867 (CVE-2026-54291)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/org.postgresql:postgresql@42.7.11`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: not applicable
 
@@ -127,13 +115,13 @@ _tool_output · [OSV.dev GHSA-j92g-9f8w-j867](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49956 — org.xerial.snappy:snappy-java 1.1.10.4 is affected by GHSA-gwq9-9ffj-mvrv (CVE-2026-93451)
+### QSI-2026-71079 — org.xerial.snappy:snappy-java 1.1.10.4 is affected by GHSA-gwq9-9ffj-mvrv (CVE-2026-93451)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/org.xerial.snappy:snappy-java@1.1.10.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -161,13 +149,47 @@ _tool_output · [OSV.dev GHSA-gwq9-9ffj-mvrv](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49957 — org.xerial.snappy:snappy-java 1.1.10.4 is affected by GHSA-q233-g92q-qxp6 (CVE-2026-108106)
+### QSI-2026-71080 — org.xerial.snappy:snappy-java 1.1.10.4 is affected by GHSA-pm27-vjq7-f5fv (CVE-2026-93452)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/org.xerial.snappy:snappy-java@1.1.10.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
+- Priority score: 50.2 / 100
+- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
+
+OSV.dev reports GHSA-pm27-vjq7-f5fv (CVE-2026-93452) for Maven package org.xerial.snappy:snappy-java at version 1.1.10.4: snappy-java Snappy.compress can write beyond the destination buffer. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-pm27-vjq7-f5fv
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-pm27-vjq7-f5fv](https://osv.dev/vulnerability/GHSA-pm27-vjq7-f5fv) · manifest · SHA-256 3e88f2cdd6c03f309a76373b2fe071411a827bbedacadf6f6235b8c726c94064_
+
+```
+{"id": "GHSA-pm27-vjq7-f5fv", "aliases": ["CVE-2026-93452"], "modified": "2026-12-23T22:00:04.352642220Z", "summary": "snappy-java Snappy.compress can write beyond the destination buffer", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (1.1.10.9).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-71081 — org.xerial.snappy:snappy-java 1.1.10.4 is affected by GHSA-q233-g92q-qxp6 (CVE-2026-108106)
+
+- Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
+- Affected asset: `dependency:Maven/org.xerial.snappy:snappy-java@1.1.10.4`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -195,13 +217,13 @@ _tool_output · [OSV.dev GHSA-q233-g92q-qxp6](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49960 — org.jsoup:jsoup 1.18.3 is affected by GHSA-65r4-943x-97jj (CVE-2026-75140)
+### QSI-2026-71084 — org.jsoup:jsoup 1.18.3 is affected by GHSA-65r4-943x-97jj (CVE-2026-75140)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/org.jsoup:jsoup@1.18.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -229,13 +251,13 @@ _tool_output · [OSV.dev GHSA-65r4-943x-97jj](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49964 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-68mj-5wr7-6fgg (CVE-2026-69219)
+### QSI-2026-71088 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-68mj-5wr7-6fgg (CVE-2026-69219)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.rabbitmq:amqp-client@5.22.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: not applicable
 
@@ -263,13 +285,13 @@ _tool_output · [OSV.dev GHSA-68mj-5wr7-6fgg](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49965 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-6g32-pxv4-2wfj (CVE-2026-63337)
+### QSI-2026-71089 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-6g32-pxv4-2wfj (CVE-2026-63337)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.rabbitmq:amqp-client@5.22.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: not applicable
 
@@ -297,13 +319,13 @@ _tool_output · [OSV.dev GHSA-6g32-pxv4-2wfj](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49967 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-93j5-89vc-pph4 (CVE-2026-69220)
+### QSI-2026-71091 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-93j5-89vc-pph4 (CVE-2026-69220)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.rabbitmq:amqp-client@5.22.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: not applicable
 
@@ -331,13 +353,13 @@ _tool_output · [OSV.dev GHSA-93j5-89vc-pph4](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49970 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-jh4v-gfqj-7rhx (CVE-2026-75516)
+### QSI-2026-71094 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-jh4v-gfqj-7rhx (CVE-2026-75516)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.rabbitmq:amqp-client@5.22.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 50.2 / 100
 - CVSS v3.1: not applicable
 
@@ -365,13 +387,53 @@ _tool_output · [OSV.dev GHSA-jh4v-gfqj-7rhx](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49958 — org.xerial.snappy:snappy-java 1.1.10.4 is affected by GHSA-xqrx-qh46-34m7 (CVE-2026-116590)
+### QSI-2026-71075 — Transaction signing for 2 chain(s) relies on elliptic-curve signatures
+
+- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: High
+- Affected asset: `chain-map`
+- Data source: obp-api/src/main/scala/code/bankconnectors/cardano/CardanoConnector_vJun2025.scala
+- Detection method: Message definitions (.proto) and per-chain code directories matched to QSI's table of chain signature schemes and to its review of the chains' post-quantum account signatures.
+- Analyzer: chain_map 1.57.0 · 2026-12-24 19:51 UTC
+- Priority score: 56.8 / 100
+- CVSS v3.1: not applicable
+
+The project's per-chain modules cover Cardano, Ethereum and EVM chains. These chains authorize transactions with ECDSA, Ed25519, which Shor's algorithm breaks on a cryptographically relevant quantum computer. Neither a wallet nor a library can move a chain to post-quantum signatures on its own: the chain has to adopt a scheme first. Post-quantum account signatures of these chains (QSI review of 2026-12-23): Ethereum and EVM chains — planned: Ethereum's Hegotá upgrade, which has no activation date yet, schedules frame transactions (EIP-8141, a draft) with a protocol verifier for the hash-based leanSPHINCS signature (40-byte keys and 6,772-byte signatures in the draft of 22 December 2026); ML-DSA and Falcon verification precompiles (EIP-8051, EIP-8052) are drafts, and EIP-8355 was declined for Hegotá; other EVM chains decide on their own, and two let smart accounts verify post-quantum signatures in a precompile: Circle's Arc SLH-DSA-SHA2-128s on mainnet, BNB Smart Chain ML-DSA-65 and SLH-DSA-SHA2-128s on its test network from 21 December 2026 (BEP-736; mainnet targeted for mid to late January 2027); on Tempo an account can take an SLH-DSA-SHAKE-128s or ML-DSA-65 key at its present address from the upgrade T15, targeted for 12 January 2027.
+
+**Potential impact.** Once a CRQC exists, an attacker who sees an account's public key could derive the private key and move funds; how soon keys are exposed depends on each chain (address reuse, account model).
+
+**Reproduction steps.**
+
+```
+Open the .proto files and the per-chain directories named in the evidence.
+```
+
+**Evidence.**
+
+_file_excerpt · [obp-api/src/main/scala/code/bankconnectors/cardano/CardanoConnector_vJun2025.scala](https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/bankconnectors/cardano/CardanoConnector_vJun2025.scala#L1) · line 1 · SHA-256 1b9ea9d860d9acbf39922042f6f59179016435c50510a6cfa9be5161af81057b_
+
+```
+obp-api/src/main/scala/code/bankconnectors/cardano/ (1 files)
+```
+
+_file_excerpt · [obp-api/src/main/scala/code/bankconnectors/ethereum/DecodeRawTx.scala](https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/bankconnectors/ethereum/DecodeRawTx.scala#L1) · line 1 · SHA-256 2b303ad076fd9ac6c5e5593c0e15c1e8b4b1ba8888d0827a2cc092107ea01d1d_
+
+```
+obp-api/src/main/scala/code/bankconnectors/ethereum/ (2 files)
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Chains are recognized from the names of the message definitions (.proto files and packages) and of per-chain code directories (one module per chain, such as packages/coin-bitcoin or rust/apps/ethereum). Not counted: copies of third-party code bundled in the tree, packages of a chain's own node or of a protocol, and the chains of a copied hardware-wallet protocol that the wallet's own code does not use. The schemes are the chains' documented account signatures, not an analysis of the wallet's signing code. The post-quantum status of each chain is QSI's reading of the chain's releases and published plans on the review date; plans and dates change.
+
+**Recommendation.** Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. Keep the signing layer crypto-agile per chain (algorithm identifiers in messages and storage, room for larger keys and signatures) and track each chain's post-quantum proposals, so that a new scheme can be added when a chain activates it.
+
+**Retest procedure.** Re-run when a chain activates a post-quantum signature scheme or the wallet adds one.
+
+### QSI-2026-71082 — org.xerial.snappy:snappy-java 1.1.10.4 is affected by GHSA-xqrx-qh46-34m7 (CVE-2026-116590)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/org.xerial.snappy:snappy-java@1.1.10.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -399,13 +461,13 @@ _tool_output · [OSV.dev GHSA-xqrx-qh46-34m7](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49959 — org.apache.logging.log4j:log4j-api 2.26.0 is affected by GHSA-qv9r-c865-cp47 (CVE-2026-49844)
+### QSI-2026-71083 — org.apache.logging.log4j:log4j-api 2.26.0 is affected by GHSA-qv9r-c865-cp47 (CVE-2026-49844)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/org.apache.logging.log4j:log4j-api@2.26.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: not applicable
 
@@ -433,13 +495,13 @@ _tool_output · [OSV.dev GHSA-qv9r-c865-cp47](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49961 — org.jsoup:jsoup 1.18.3 is affected by GHSA-pmhh-3w7g-xqp8 (CVE-2026-71497)
+### QSI-2026-71085 — org.jsoup:jsoup 1.18.3 is affected by GHSA-pmhh-3w7g-xqp8 (CVE-2026-71497)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/org.jsoup:jsoup@1.18.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 4.7 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N`)
 
@@ -467,13 +529,13 @@ _tool_output · [OSV.dev GHSA-pmhh-3w7g-xqp8](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49962 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-5m9f-rphj-c435 (CVE-2026-63336)
+### QSI-2026-71086 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-5m9f-rphj-c435 (CVE-2026-63336)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.rabbitmq:amqp-client@5.22.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: not applicable
 
@@ -501,13 +563,13 @@ _tool_output · [OSV.dev GHSA-5m9f-rphj-c435](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49966 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-7822-rcf6-97fx (CVE-2026-106122)
+### QSI-2026-71090 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-7822-rcf6-97fx (CVE-2026-106122)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.rabbitmq:amqp-client@5.22.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: not applicable
 
@@ -535,13 +597,13 @@ _tool_output · [OSV.dev GHSA-7822-rcf6-97fx](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49968 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-cqgh-8p3p-mx4m (CVE-2026-106121)
+### QSI-2026-71092 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-cqgh-8p3p-mx4m (CVE-2026-106121)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.rabbitmq:amqp-client@5.22.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 4.9 (`CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -569,13 +631,13 @@ _tool_output · [OSV.dev GHSA-cqgh-8p3p-mx4m](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49969 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-h6w7-qmcm-q6xr (CVE-2026-106123)
+### QSI-2026-71093 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-h6w7-qmcm-q6xr (CVE-2026-106123)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.rabbitmq:amqp-client@5.22.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.5 (`CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N`)
 
@@ -603,13 +665,13 @@ _tool_output · [OSV.dev GHSA-h6w7-qmcm-q6xr](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49971 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-qx7j-jv8m-fppr (CVE-2026-63335)
+### QSI-2026-71095 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-qx7j-jv8m-fppr (CVE-2026-63335)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.rabbitmq:amqp-client@5.22.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: not applicable
 
@@ -637,13 +699,13 @@ _tool_output · [OSV.dev GHSA-qx7j-jv8m-fppr](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49972 — com.google.guava:guava 32.0.0-jre is affected by GHSA-xxph-c9ww-hj94 (CVE-2026-102554)
+### QSI-2026-71096 — com.google.guava:guava 32.0.0-jre is affected by GHSA-xxph-c9ww-hj94 (CVE-2026-102554)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.google.guava:guava@32.0.0-jre`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -659,25 +721,25 @@ curl -s https://api.osv.dev/v1/vulns/GHSA-xxph-c9ww-hj94
 
 **Evidence.**
 
-_tool_output · [OSV.dev GHSA-xxph-c9ww-hj94](https://osv.dev/vulnerability/GHSA-xxph-c9ww-hj94) · manifest · SHA-256 644d94f8abc6f1230e34b98eb21f280b407b1fcb664ce8a6706ad92b592855ef_
+_tool_output · [OSV.dev GHSA-xxph-c9ww-hj94](https://osv.dev/vulnerability/GHSA-xxph-c9ww-hj94) · manifest · SHA-256 44b0dc8fe803f955e0c6eace92d00577c89fa2ed289eb2f46121fb25c9556f81_
 
 ```
-{"id": "GHSA-xxph-c9ww-hj94", "aliases": ["CVE-2026-102554"], "modified": "2026-10-27T14:45:04.803511466Z", "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": true}
+{"id": "GHSA-xxph-c9ww-hj94", "aliases": ["CVE-2026-102554"], "modified": "2026-12-01T16:30:34.141113764Z", "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": true}
 ```
 
 **Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
 
-**Recommendation.** Upgrade to a fixed version (33.7.2).
+**Recommendation.** Upgrade to a fixed version (33.7.2-android).
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49973 — org.json:json 20250107 is affected by GHSA-ghc9-756g-vrcv (CVE-2026-59171)
+### QSI-2026-71097 — org.json:json 20250107 is affected by GHSA-ghc9-756g-vrcv (CVE-2026-59171)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/org.json:json@20250107`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -705,17 +767,17 @@ _tool_output · [OSV.dev GHSA-ghc9-756g-vrcv](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49945 — Quantum-vulnerable RSA: authentication and identity (certificates, tokens, device attestation) (5 file(s))
+### QSI-2026-71066 — Quantum-vulnerable RSA: authentication and identity (certificates, tokens, device attestation) (5 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:RSA:authentication`
 - Data source: obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-8 reference(s) to RSA across 5 file(s), e.g. obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala:95. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier.
+9 reference(s) to RSA across 5 file(s), e.g. obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala:95. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -791,23 +853,31 @@ _file_excerpt · [obp-api/src/main/scala/code/api/util/SelfSignedCertificateUtil
    69 |     keyPairGenerator.initialize(2048) // Define 2048 as the size of the key
 ```
 
+_file_excerpt · [obp-api/src/main/scala/code/api/util/SelfSignedCertificateUtil.scala](https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/SelfSignedCertificateUtil.scala#L73) · line 73 · SHA-256 c918904716d95fef74259b4f494f6f3475a2ff7ae6383840a46648c3b8166614_
+
+```
+   72 |     val certSerialNumber = BigInteger.valueOf(System.currentTimeMillis)
+   73 |     val signatureAlgorithm = "SHA256WithRSA"
+   74 |     val contentSigner = new JcaContentSignerBuilder(signatureAlgorithm).build(keyPair.getPrivate)
+```
+
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
 **Recommendation.** Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49947 — Quantum-vulnerable RSA: role not determined (3 file(s))
+### QSI-2026-71068 — Quantum-vulnerable RSA: role not determined (3 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:RSA:general`
 - Data source: obp-api/src/main/scala/code/api/util/Glossary.scala
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-3 reference(s) to RSA across 3 file(s), e.g. obp-api/src/main/scala/code/api/util/Glossary.scala:3097. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+5 reference(s) to RSA across 3 file(s), e.g. obp-api/src/main/scala/code/api/util/Glossary.scala:3097. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -827,12 +897,28 @@ _file_excerpt · [obp-api/src/main/scala/code/api/util/Glossary.scala](https://g
  3098 | |  "typ": "JWT"
 ```
 
+_file_excerpt · [obp-api/src/main/scala/code/api/util/RSAUtil.scala](https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/RSAUtil.scala#L44) · line 44 · SHA-256 21d6af33dd803c0575a6a0f03aa10b8e498157c424ea388e2c72c58b75ff9f7d_
+
+```
+   43 | 
+   44 |   val cryptoSystem = "RSA/ECB/OAEPWithSHA-256AndMGF1Padding"
+   45 | 
+```
+
 _file_excerpt · [obp-api/src/main/scala/code/api/util/RSAUtil.scala](https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/RSAUtil.scala#L70) · line 70 · SHA-256 c8ba344a7fe82866d202b75a7f13828c6d772bb6d53e057c88b81e7dd3494c4e_
 
 ```
    69 |     val jwsObject = new JWSObject(
    70 |       new JWSHeader.Builder(JWSAlgorithm.RS256).build, 
    71 |       new Payload(payload)
+```
+
+_file_excerpt · [obp-api/src/main/scala/code/api/util/RSAUtil.scala](https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/RSAUtil.scala#L93) · line 93 · SHA-256 357844a70f5ceb22d4fc83fa1c818e28e3ff2f499b982c278a72e2e152253feb_
+
+```
+   92 |     val data = input.getBytes("UTF8")
+   93 |     val sig = Signature.getInstance("SHA256WithRSA")
+   94 |     sig.initSign(jwk.toRSAKey.toPrivateKey)
 ```
 
 _file_excerpt · [obp-api/src/main/scala/code/messageoutbox/WebhookOutbox.scala](https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/messageoutbox/WebhookOutbox.scala#L111) · line 111 · SHA-256 3737a23ccaa6d6e514bc504d1e58976ceb1c1e97c8235496bc7397c44cea7b0b_
@@ -845,17 +931,17 @@ _file_excerpt · [obp-api/src/main/scala/code/messageoutbox/WebhookOutbox.scala]
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49963 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-5xwg-cfvj-gff5 (CVE-2026-61634)
+### QSI-2026-71087 — com.rabbitmq:amqp-client 5.22.0 is affected by GHSA-5xwg-cfvj-gff5 (CVE-2026-61634)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Maven/com.rabbitmq:amqp-client@5.22.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: not applicable
 
@@ -883,13 +969,13 @@ _tool_output · [OSV.dev GHSA-5xwg-cfvj-gff5](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-49937 — Quantum-vulnerable RSA key in certificate (app.example.com)
+### QSI-2026-71058 — Quantum-vulnerable RSA key in certificate (app.example.com)
 
 - Severity: **Low** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `certificate:app.example.com`
 - Data source: obp-api/src/main/resources/props/sample.props.template
 - Detection method: X.509 public key algorithm identification.
-- Analyzer: certificates 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 36.5 / 100
 - CVSS v3.1: not applicable
 
@@ -927,13 +1013,13 @@ SHA-256 fingerprint: 25d91ac53796ca8c5598ee6d180ff0efb3919b4592b4ecef1c68fad35b2
 
 **Retest procedure.** Re-audit once PQC or hybrid certificates are deployed.
 
-### QSI-2026-49941 — Quantum-vulnerable RSA key in certificate (app.example.com)
+### QSI-2026-71062 — Quantum-vulnerable RSA key in certificate (app.example.com)
 
 - Severity: **Low** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `certificate:app.example.com`
 - Data source: obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala
 - Detection method: X.509 public key algorithm identification.
-- Analyzer: certificates 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 36.5 / 100
 - CVSS v3.1: not applicable
 
@@ -971,13 +1057,47 @@ SHA-256 fingerprint: 25d91ac53796ca8c5598ee6d180ff0efb3919b4592b4ecef1c68fad35b2
 
 **Retest procedure.** Re-audit once PQC or hybrid certificates are deployed.
 
-### QSI-2026-49938 — Leaf certificate validity of 730 days (app.example.com)
+### QSI-2026-71076 — Signature and key sizes fixed without naming the algorithm: 1 place(s)
+
+- Severity: **Low** · Classification: Improvement recommendation · Confidence: Medium
+- Affected asset: `source code`
+- Data source: obp-api/src/main/scala/code/api/siwe.scala
+- Detection method: A classical size next to the name of a signature or public key, in a comparison, a fixed array, a constant, a column, a schema or a (v, r, s) parameter list; a size that names its algorithm, hashes, HMAC and webhook signatures, tests, generated and third-party code are left out.
+- Analyzer: size_limits 1.57.0 · 2026-12-24 19:51 UTC
+- Priority score: 34.4 / 100
+- CVSS v3.1: not applicable
+
+1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: interfaces to others. The first is obp-api/src/main/scala/code/api/siwe.scala:241.
+
+**Potential impact.** An ML-DSA-65 signature is 3,309 bytes and its public key 1,952 (FIPS 204); an SLH-DSA-128s signature is 7,856 bytes (FIPS 205). Each of these places refuses them, so the library underneath can be ready while the product is not. Contracts, databases and interfaces take longest: a deployed contract cannot learn a new length, and other systems depend on the others. This is work for the migration plan, not a weakness today.
+
+**Reproduction steps.**
+
+```
+Open obp-api/src/main/scala/code/api/siwe.scala:241 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [obp-api/src/main/scala/code/api/siwe.scala](https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/siwe.scala#L241) · line 241 · SHA-256 9aa6c8331dc6e10aafb34d348f2a309ec7a800eeed78ca98ce2deefa2c5df358_
+
+```
+  241 |     if (sig.length != 65) throw new RuntimeException("signature must be 65 bytes")
+```
+
+**Limitations of the check.** A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project.
+
+**Recommendation.** In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme.
+
+**Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
+
+### QSI-2026-71059 — Leaf certificate validity of 730 days (app.example.com)
 
 - Severity: **Low** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `certificate:app.example.com`
 - Data source: obp-api/src/main/resources/props/sample.props.template
 - Detection method: X.509 validity period computation.
-- Analyzer: certificates 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 30.9 / 100
 - CVSS v3.1: not applicable
 
@@ -1015,13 +1135,13 @@ SHA-256 fingerprint: 25d91ac53796ca8c5598ee6d180ff0efb3919b4592b4ecef1c68fad35b2
 
 **Retest procedure.** Check notBefore/notAfter of the next issuance.
 
-### QSI-2026-49942 — Leaf certificate validity of 730 days (app.example.com)
+### QSI-2026-71063 — Leaf certificate validity of 730 days (app.example.com)
 
 - Severity: **Low** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `certificate:app.example.com`
 - Data source: obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala
 - Detection method: X.509 validity period computation.
-- Analyzer: certificates 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 30.9 / 100
 - CVSS v3.1: not applicable
 
@@ -1059,18 +1179,18 @@ SHA-256 fingerprint: 25d91ac53796ca8c5598ee6d180ff0efb3919b4592b4ecef1c68fad35b2
 
 **Retest procedure.** Check notBefore/notAfter of the next issuance.
 
-### QSI-2026-49936 — Certificate has expired (app.example.com)
+### QSI-2026-71057 — Certificate has expired (app.example.com)
 
 - Severity: **Info** · Classification: Confirmed configuration error · Confidence: High
 > **Analyst review (QSI review, 2026-11-24): not applicable to this code.** An example certificate for app.example.com, in the settings template (props/sample.props.template) and in the Swagger examples (SwaggerDefinitionsJSON.scala). Nothing in a deployment trusts it. _automated severity: High._
 - Affected asset: `certificate:app.example.com`
 - Data source: obp-api/src/main/resources/props/sample.props.template
 - Detection method: X.509 parsing (pyca/cryptography), comparison of notAfter with the analysis time (UTC).
-- Analyzer: certificates 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 42.6 / 100
 - CVSS v3.1: not applicable
 
-The X.509 certificate with subject app.example.com expired on 2025-11-26 (362 days ago).
+The X.509 certificate with subject app.example.com expired on 2025-11-26 (393 days ago).
 
 **Potential impact.** Clients that validate certificates will refuse connections; users may be trained to ignore warnings.
 
@@ -1104,18 +1224,18 @@ SHA-256 fingerprint: 25d91ac53796ca8c5598ee6d180ff0efb3919b4592b4ecef1c68fad35b2
 
 **Retest procedure.** Re-parse the deployed certificate and confirm notAfter is in the future.
 
-### QSI-2026-49940 — Certificate has expired (app.example.com)
+### QSI-2026-71061 — Certificate has expired (app.example.com)
 
 - Severity: **Info** · Classification: Confirmed configuration error · Confidence: High
 > **Analyst review (QSI review, 2026-11-24): not applicable to this code.** An example certificate for app.example.com, in the settings template (props/sample.props.template) and in the Swagger examples (SwaggerDefinitionsJSON.scala). Nothing in a deployment trusts it. _automated severity: High._
 - Affected asset: `certificate:app.example.com`
 - Data source: obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala
 - Detection method: X.509 parsing (pyca/cryptography), comparison of notAfter with the analysis time (UTC).
-- Analyzer: certificates 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 42.6 / 100
 - CVSS v3.1: not applicable
 
-The X.509 certificate with subject app.example.com expired on 2025-11-26 (362 days ago).
+The X.509 certificate with subject app.example.com expired on 2025-11-26 (393 days ago).
 
 **Potential impact.** Clients that validate certificates will refuse connections; users may be trained to ignore warnings.
 
@@ -1149,14 +1269,14 @@ SHA-256 fingerprint: 25d91ac53796ca8c5598ee6d180ff0efb3919b4592b4ecef1c68fad35b2
 
 **Retest procedure.** Re-parse the deployed certificate and confirm notAfter is in the future.
 
-### QSI-2026-49951 — Possible hard-coded secret in obp-api/src/main/scala/code/paymetngateway/StripeExample.scala
+### QSI-2026-71072 — Possible hard-coded secret in obp-api/src/main/scala/code/paymetngateway/StripeExample.scala
 
 - Severity: **Info** · Classification: Confirmed configuration error · Confidence: Medium
 > **Analyst review (QSI review, 2026-11-24): not applicable to this code.** A Stripe test-mode key (the sk_test_ kind) in an example integration; test keys move no money. _automated severity: High._
 - Affected asset: `file:obp-api/src/main/scala/code/paymetngateway/StripeExample.scala`
 - Data source: obp-api/src/main/scala/code/paymetngateway/StripeExample.scala
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 40.4 / 100
 - CVSS v3.1: not applicable
 
@@ -1184,14 +1304,14 @@ _file_excerpt · [obp-api/src/main/scala/code/paymetngateway/StripeExample.scala
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-49952 — Possible hard-coded secret in obp-api/src/main/scala/code/sandbox/OBPDataImport.scala
+### QSI-2026-71073 — Possible hard-coded secret in obp-api/src/main/scala/code/sandbox/OBPDataImport.scala
 
 - Severity: **Info** · Classification: Confirmed configuration error · Confidence: Medium
 > **Analyst review (QSI review, 2026-11-24): not applicable to this code.** The demo users of the sandbox data import (code/sandbox), sample accounts for trying the API; the values are not quoted here. _automated severity: High._
 - Affected asset: `file:obp-api/src/main/scala/code/sandbox/OBPDataImport.scala`
 - Data source: obp-api/src/main/scala/code/sandbox/OBPDataImport.scala
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 40.4 / 100
 - CVSS v3.1: not applicable
 
@@ -1225,13 +1345,13 @@ _file_excerpt · [obp-api/src/main/scala/code/sandbox/OBPDataImport.scala](https
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-49939 — Self-signed end-entity certificate (app.example.com)
+### QSI-2026-71060 — Self-signed end-entity certificate (app.example.com)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `certificate:app.example.com`
 - Data source: obp-api/src/main/resources/props/sample.props.template
 - Detection method: X.509 issuer/subject comparison, BasicConstraints.
-- Analyzer: certificates 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 32.0 / 100
 - CVSS v3.1: not applicable
 
@@ -1269,13 +1389,13 @@ SHA-256 fingerprint: 25d91ac53796ca8c5598ee6d180ff0efb3919b4592b4ecef1c68fad35b2
 
 **Retest procedure.** Check issuer of the deployed certificate.
 
-### QSI-2026-49943 — Self-signed end-entity certificate (app.example.com)
+### QSI-2026-71064 — Self-signed end-entity certificate (app.example.com)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `certificate:app.example.com`
 - Data source: obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala
 - Detection method: X.509 issuer/subject comparison, BasicConstraints.
-- Analyzer: certificates 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 32.0 / 100
 - CVSS v3.1: not applicable
 
@@ -1313,13 +1433,13 @@ SHA-256 fingerprint: 25d91ac53796ca8c5598ee6d180ff0efb3919b4592b4ecef1c68fad35b2
 
 **Retest procedure.** Check issuer of the deployed certificate.
 
-### QSI-2026-49954 — No post-quantum capable cryptographic library detected
+### QSI-2026-71077 — No post-quantum capable cryptographic library detected
 
 - Severity: **Info** · Classification: Insufficient data · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `dependencies`
 - Data source: dependency manifests
 - Detection method: Dependency name matching.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:00 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:51 UTC
 - Priority score: 13.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1353,13 +1473,12 @@ _The analyst dismissed these findings as false positives; they are not counted i
 
 | ID | Detailed findings | Analyst review |
 |---|---|---|
-| QSI-2026-49935 | Possible hard-coded secret in obp-api/src/main/resources/docs/introductory_system_documentation.md | Example DirectLogin and DAuth headers in the introductory documentation, placeholders for developers to copy. |
-| QSI-2026-49944 | Possible hard-coded secret in obp-api/src/main/scala/code/api/util/APIUtil.scala | Example DirectLogin tokens in comments that explain the header format. |
-| QSI-2026-49946 | Possible hard-coded secret in obp-api/src/main/scala/code/api/util/DBUtil.scala | Code, not a value: DBUtil tests a string with startsWith("password=") and goes on with code; the scanner read the literal and the code after it as an assignment. |
-| QSI-2026-49948 | Possible hard-coded secret in obp-api/src/main/scala/code/api/util/Glossary.scala | Example DAuth and DirectLogin headers in the glossary entries that the API serves as documentation. |
-| QSI-2026-49949 | Possible hard-coded secret in obp-api/src/main/scala/code/api/v5_1_0/Http4s510.scala | Example request bodies in the resource descriptions of the http4s endpoints (v5.1.0 and v6.0.0). |
-| QSI-2026-49950 | Possible hard-coded secret in obp-api/src/main/scala/code/api/v6_0_0/Http4s600.scala | Example request bodies in the resource descriptions of the http4s endpoints (v5.1.0 and v6.0.0). |
-| QSI-2026-49953 | Possible hard-coded secret in scripts/resource_doc_baseline/lift_resource_docs_v4_0_0.json | A saved copy of the generated resource documentation, holding the same example headers and request bodies. |
+| QSI-2026-71065 | Possible hard-coded secret in obp-api/src/main/scala/code/api/util/APIUtil.scala | Example DirectLogin tokens in comments that explain the header format. |
+| QSI-2026-71067 | Possible hard-coded secret in obp-api/src/main/scala/code/api/util/DBUtil.scala | Code, not a value: DBUtil tests a string with startsWith("password=") and goes on with code; the scanner read the literal and the code after it as an assignment. |
+| QSI-2026-71069 | Possible hard-coded secret in obp-api/src/main/scala/code/api/util/Glossary.scala | Example DAuth and DirectLogin headers in the glossary entries that the API serves as documentation. |
+| QSI-2026-71070 | Possible hard-coded secret in obp-api/src/main/scala/code/api/v5_1_0/Http4s510.scala | Example request bodies in the resource descriptions of the http4s endpoints (v5.1.0 and v6.0.0). |
+| QSI-2026-71071 | Possible hard-coded secret in obp-api/src/main/scala/code/api/v6_0_0/Http4s600.scala | Example request bodies in the resource descriptions of the http4s endpoints (v5.1.0 and v6.0.0). |
+| QSI-2026-71074 | Possible hard-coded secret in scripts/resource_doc_baseline/lift_resource_docs_v4_0_0.json | A saved copy of the generated resource documentation, holding the same example headers and request bodies. |
 
 ## 8. Post-quantum assessment
 
@@ -1393,8 +1512,9 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **authentication and identity (certificates, tokens, device attestation)** | RSA (5) | QSI-2026-49945 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
-| **role not determined** | RSA (3) | QSI-2026-49947 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
+| **transaction and message signing** | ECDSA (2), Ed25519 (2) | QSI-2026-71075 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **authentication and identity (certificates, tokens, device attestation)** | RSA (5) | QSI-2026-71066 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
+| **role not determined** | RSA (3) | QSI-2026-71068 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -1403,35 +1523,99 @@ No readiness questionnaire was completed for this project.
 
 | Quantum algorithm | Effect | Attack model | Inventoried algorithms (rows) | What it means for this audit |
 |---|---|---|---|---|
-| Shor's algorithm — factoring | breaks | Q1 | RSA (10) | Breaks RSA at every key length: a longer modulus only raises the cost polynomially. Plan migration to ML-KEM (or a hybrid) for key establishment and ML-DSA / SLH-DSA for signatures; start with keys protecting data that must stay confidential for years (harvest now, decrypt later) and with long-lived signatures. |
+| Shor's algorithm — factoring | breaks | Q1 | RSA (11) | Breaks RSA at every key length: a longer modulus only raises the cost polynomially. Plan migration to ML-KEM (or a hybrid) for key establishment and ML-DSA / SLH-DSA for signatures; start with keys protecting data that must stay confidential for years (harvest now, decrypt later) and with long-lived signatures. |
+| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | ECDSA (1), Ed25519 (1) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
 | Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | HMAC (4), SHA-2 (13), bcrypt (3) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
 | Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | SHA-2 (13) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
 
 _Effects: breaks — replace the algorithm; weakens — larger keys or outputs restore the margin; included in standard parameters — no action at standard parameter sets; only with superposition queries — not applicable to ordinary deployments._
 
 
+### NSA's CNSA 2.0 and this inventory
+
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 19; parameter set to check — 11.**
+
+| Algorithm (parameter set) | Rows | CNSA 2.0 expects |
+|---|---|---|
+| **Not in CNSA 2.0** | | |
+| SHA-2 (SHA-256) | 13 | SHA-384 or SHA-512 |
+| HMAC (HMAC-SHA-256) | 2 | HMAC over SHA-384 or SHA-512 |
+| RSA (RSA-2048) | 2 | ML-DSA-87 where it signs (LMS or XMSS for software and firmware), ML-KEM-1024 where it encrypts |
+| ECDSA (secp256k1) | 1 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| Ed25519 | 1 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| **Depends on the parameter set** | | |
+| RSA | 7 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| HMAC | 2 | HMAC over SHA-384 or SHA-512 |
+| RSA | 2 | RSA-3072, RSA-4096, RSA-7680, RSA-15360: CNSA 1.0 only; CNSA 2.0: ML-KEM-1024 |
+
+_Not judged: 3 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 1 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry._
+
+**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 2.
+
+| Algorithm (parameter set) | Rows |
+|---|---|
+| ECDSA (secp256k1) — ECDH or ECDSA on a curve other than P-384 or P-521 | 1 |
+| Ed25519 — EdDSA | 1 |
+
+_NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm._
+
+**NSA's timeline**
+
+| When | What | Sources |
+|---|---|---|
+| 2025 | Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 2026 | Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 13 Oct 2026 | CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added. | CNSA2-FAQ |
+| 2 Dec 2026 | Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim. | NSA-CSA-PQC-2026 |
+| 1 Jan 2027 | New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Operating systems: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| late 2027 | NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS. | CNSA2-FAQ |
+| 1 Jan 2028 | NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function. | NIAP-PL33 |
+| 2030 | Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory). | CNSA2 |
+| 31 Dec 2030 | NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 31 Dec 2031 | CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 2033 | 2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031. | CNSA2, CNSA2-FAQ |
+| 2035 | All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'._
+
+
+### What is sized for a classical signature
+
+Places that hold a signature or public key of a classical size and name no algorithm: 1 in 1 file(s) (interfaces to others). A post-quantum signature takes 666 to 7,856 bytes.
+
+An ECDSA or Ed25519 signature is 64 or 65 bytes and a public key 32 to 65. The table lists the places that fix such a size without naming an algorithm: each of them refuses a post-quantum signature or key whatever the library underneath can do. Contracts, stored data and interfaces come first, because others depend on them and they take longest to change.
+
+| Layer | How the size is fixed | What | Bytes | Places | First place |
+|---|---|---|---|---|---|
+| interfaces to others | a length check | signature | 65 | 1 | obp-api/src/main/scala/code/api/siwe.scala:241 |
+
+**What has to fit**
+
+| Algorithm | Public key, bytes | Signature, bytes | Where it is used or proposed |
+|---|---|---|---|
+| ML-DSA-44 | 1,312 | 2,420 | Stellar contracts; Tron's test network; Solana's plan for February 2027; a proposal of the XRP Ledger |
+| ML-DSA-65 | 1,952 | 3,309 | Sui, NEAR, Canton, Cosmos SDK, Stellar contracts; BNB Smart Chain's test network |
+| FN-DSA-512 (Falcon-512) | 897 | 666 | Tron's test network; Solana's plan |
+| Falcon-1024 | 1,793 | 1,280 | Algorand |
+| SLH-DSA-SHA2-128s | 32 | 7,856 | Aptos, Arc; BNB Smart Chain's test network |
+| leanSPHINCS | 40 | 6,772 | Ethereum's EIP-8141, a draft |
+
+**Order of work**
+
+1. Contracts: take the signature as one bytes value and let the account or a registered verifier judge it (ERC-1271 for contract accounts, ERC-7913 for keys without an address). A deployed contract that takes (v, r, s) or compares the length with 65 cannot learn this later: put it into the next version or behind an upgrade.
+2. Stored data and interfaces: keep the name of the algorithm next to every signature and key, and give both a length limit that fits the largest scheme you may accept (about 8 KB for a signature, 2 KB for a key) instead of the size of one curve. The limit itself stays: unlimited input is a risk of its own.
+3. Code: take the length from the algorithm's identifier, not from a number. Sizes that a network's own protocol fixes (a Bitcoin script, a 32-byte Solana address) change with that protocol, so note them and follow the network.
+
+_Read from the code: a size that names its algorithm (an Ed25519 class, an ECDSA module), hashes, HMAC and webhook signatures, tests, generated and third-party code are left out. A size computed at run time or kept in a configuration is not seen._
+
+
 ## 9. Limitations and assumptions
 
 - This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
-- certificates: docs/MTLS.md line 403: certificate could not be parsed (ValueError)
-- tls_key_exchange_groups: obp-api/src/main/resources/docs/introductory_system_documentation.md: no key-exchange group directive; TLS library defaults apply and were not determined
 - certificates: obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala line 2968: certificate could not be parsed (ValueError)
-- certificates: obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala line 3067: certificate could not be parsed (ValueError)
-- certificates: obp-api/src/main/scala/code/api/constant/constant.scala line 1035: certificate could not be parsed (ValueError)
-- certificates: obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala line 129: certificate could not be parsed (ValueError)
-- certificates: obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala line 283: certificate could not be parsed (ValueError)
-- certificates: obp-api/src/main/scala/code/api/util/CertificateVerifier.scala line 138: certificate could not be parsed (ValueError)
-- certificates: obp-api/src/main/scala/code/api/util/CertificateVerifier.scala line 146: certificate could not be parsed (ValueError)
-- certificates: obp-api/src/main/scala/code/api/v2_2_0/Http4s220.scala line 884: certificate could not be parsed (ValueError)
-- certificates: obp-api/src/main/scala/code/api/v2_2_0/Http4s220.scala line 897: certificate could not be parsed (ValueError)
-- certificates: obp-api/src/main/scala/code/api/v4_0_0/Http4s400.scala line 11069: certificate could not be parsed (ValueError)
-- tls_key_exchange_groups: obp-api/src/main/scala/code/api/v6_0_0/Http4s600.scala line 14214: not in the algorithm registry, not assessed: List(
-- tls_key_exchange_groups: obp-api/src/main/scala/code/api/v7_0_0/Http4s700Groups.scala line 304: not in the algorithm registry, not assessed: found.collect
-- tls_key_exchange_groups: obp-api/src/main/scala/code/api/v7_0_0/Http4s700Groups.scala line 362: not in the algorithm registry, not assessed: List(
-- certificates: scripts/resource_doc_baseline/lift_resource_docs_v2_2_0.json line 214: certificate could not be parsed (ValueError)
-- certificates: scripts/resource_doc_baseline/lift_resource_docs_v2_2_0.json line 215: certificate could not be parsed (ValueError)
-- certificates: scripts/resource_doc_baseline/lift_resource_docs_v4_0_0.json line 1107: certificate could not be parsed (ValueError)
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
 
@@ -1439,29 +1623,30 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P1 | QSI-2026-49936 | Renew the certificate for app.example.com and enable automated renewal with alerting ≥ 30 days before expiry. | root-cause fix | The deployed certificate is valid and renewal is automated. |
-| P1 | QSI-2026-49940 | Renew the certificate for app.example.com and enable automated renewal with alerting ≥ 30 days before expiry. | root-cause fix | The deployed certificate is valid and renewal is automated. |
-| P1 | QSI-2026-49951 | Rotate and remove secrets found in obp-api/src/main/scala/code/paymetngateway/StripeExample.scala. | root-cause fix | Secret scanner reports no secrets; old values revoked. |
-| P1 | QSI-2026-49952 | Rotate and remove secrets found in obp-api/src/main/scala/code/sandbox/OBPDataImport.scala. | root-cause fix | Secret scanner reports no secrets; old values revoked. |
-| P2 | QSI-2026-49955 | Upgrade org.postgresql:postgresql to a fixed version (42.7.12). | root-cause fix | Dependency scan no longer reports GHSA-j92g-9f8w-j867 (CVE-2026-54291). |
-| P2 | QSI-2026-49956 | Upgrade org.xerial.snappy:snappy-java to a fixed version (1.1.10.9). | root-cause fix | Dependency scan no longer reports GHSA-gwq9-9ffj-mvrv (CVE-2026-93451). |
-| P2 | QSI-2026-49957 | Upgrade org.xerial.snappy:snappy-java to a fixed version (1.1.10.9). | root-cause fix | Dependency scan no longer reports GHSA-q233-g92q-qxp6 (CVE-2026-108106). |
-| P2 | QSI-2026-49960 | Upgrade org.jsoup:jsoup to a fixed version (1.23.2). | root-cause fix | Dependency scan no longer reports GHSA-65r4-943x-97jj (CVE-2026-75140). |
-| P2 | QSI-2026-49964 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.33.1). | root-cause fix | Dependency scan no longer reports GHSA-68mj-5wr7-6fgg (CVE-2026-69219). |
-| P2 | QSI-2026-49965 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.33.0). | root-cause fix | Dependency scan no longer reports GHSA-6g32-pxv4-2wfj (CVE-2026-63337). |
-| P2 | QSI-2026-49967 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.33.1). | root-cause fix | Dependency scan no longer reports GHSA-93j5-89vc-pph4 (CVE-2026-69220). |
-| P2 | QSI-2026-49970 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.34.0). | root-cause fix | Dependency scan no longer reports GHSA-jh4v-gfqj-7rhx (CVE-2026-75516). |
-| P2 | QSI-2026-49958 | Upgrade org.xerial.snappy:snappy-java to a fixed version (1.1.10.9). | root-cause fix | Dependency scan no longer reports GHSA-xqrx-qh46-34m7 (CVE-2026-116590). |
-| P2 | QSI-2026-49959 | Upgrade org.apache.logging.log4j:log4j-api to a fixed version (2.25.5, 2.26.1). | root-cause fix | Dependency scan no longer reports GHSA-qv9r-c865-cp47 (CVE-2026-49844). |
-| P2 | QSI-2026-49961 | Upgrade org.jsoup:jsoup to a fixed version (1.23.1). | root-cause fix | Dependency scan no longer reports GHSA-pmhh-3w7g-xqp8 (CVE-2026-71497). |
-| P2 | QSI-2026-49962 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.33.0). | root-cause fix | Dependency scan no longer reports GHSA-5m9f-rphj-c435 (CVE-2026-63336). |
-| P2 | QSI-2026-49966 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.36.0). | root-cause fix | Dependency scan no longer reports GHSA-7822-rcf6-97fx (CVE-2026-106122). |
-| P2 | QSI-2026-49968 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.36.1). | root-cause fix | Dependency scan no longer reports GHSA-cqgh-8p3p-mx4m (CVE-2026-106121). |
-| P2 | QSI-2026-49969 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.35.0). | root-cause fix | Dependency scan no longer reports GHSA-h6w7-qmcm-q6xr (CVE-2026-106123). |
-| P2 | QSI-2026-49971 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.31.0). | root-cause fix | Dependency scan no longer reports GHSA-qx7j-jv8m-fppr (CVE-2026-63335). |
-| P2 | QSI-2026-49972 | Upgrade com.google.guava:guava to a fixed version (33.7.2). | root-cause fix | Dependency scan no longer reports GHSA-xxph-c9ww-hj94 (CVE-2026-102554). |
-| P2 | QSI-2026-49973 | Upgrade org.json:json to a fixed version (20260719). | root-cause fix | Dependency scan no longer reports GHSA-ghc9-756g-vrcv (CVE-2026-59171). |
-| P2 | QSI-2026-49963 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.33.0). | root-cause fix | Dependency scan no longer reports GHSA-5xwg-cfvj-gff5 (CVE-2026-61634). |
+| P1 | QSI-2026-71057 | Renew the certificate for app.example.com and enable automated renewal with alerting ≥ 30 days before expiry. | root-cause fix | The deployed certificate is valid and renewal is automated. |
+| P1 | QSI-2026-71061 | Renew the certificate for app.example.com and enable automated renewal with alerting ≥ 30 days before expiry. | root-cause fix | The deployed certificate is valid and renewal is automated. |
+| P1 | QSI-2026-71072 | Rotate and remove secrets found in obp-api/src/main/scala/code/paymetngateway/StripeExample.scala. | root-cause fix | Secret scanner reports no secrets; old values revoked. |
+| P1 | QSI-2026-71073 | Rotate and remove secrets found in obp-api/src/main/scala/code/sandbox/OBPDataImport.scala. | root-cause fix | Secret scanner reports no secrets; old values revoked. |
+| P2 | QSI-2026-71078 | Upgrade org.postgresql:postgresql to a fixed version (42.7.12). | root-cause fix | Dependency scan no longer reports GHSA-j92g-9f8w-j867 (CVE-2026-54291). |
+| P2 | QSI-2026-71079 | Upgrade org.xerial.snappy:snappy-java to a fixed version (1.1.10.9). | root-cause fix | Dependency scan no longer reports GHSA-gwq9-9ffj-mvrv (CVE-2026-93451). |
+| P2 | QSI-2026-71080 | Upgrade org.xerial.snappy:snappy-java to a fixed version (1.1.10.9). | root-cause fix | Dependency scan no longer reports GHSA-pm27-vjq7-f5fv (CVE-2026-93452). |
+| P2 | QSI-2026-71081 | Upgrade org.xerial.snappy:snappy-java to a fixed version (1.1.10.9). | root-cause fix | Dependency scan no longer reports GHSA-q233-g92q-qxp6 (CVE-2026-108106). |
+| P2 | QSI-2026-71084 | Upgrade org.jsoup:jsoup to a fixed version (1.23.2). | root-cause fix | Dependency scan no longer reports GHSA-65r4-943x-97jj (CVE-2026-75140). |
+| P2 | QSI-2026-71088 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.33.1). | root-cause fix | Dependency scan no longer reports GHSA-68mj-5wr7-6fgg (CVE-2026-69219). |
+| P2 | QSI-2026-71089 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.33.0). | root-cause fix | Dependency scan no longer reports GHSA-6g32-pxv4-2wfj (CVE-2026-63337). |
+| P2 | QSI-2026-71091 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.33.1). | root-cause fix | Dependency scan no longer reports GHSA-93j5-89vc-pph4 (CVE-2026-69220). |
+| P2 | QSI-2026-71094 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.34.0). | root-cause fix | Dependency scan no longer reports GHSA-jh4v-gfqj-7rhx (CVE-2026-75516). |
+| P2 | QSI-2026-71082 | Upgrade org.xerial.snappy:snappy-java to a fixed version (1.1.10.9). | root-cause fix | Dependency scan no longer reports GHSA-xqrx-qh46-34m7 (CVE-2026-116590). |
+| P2 | QSI-2026-71083 | Upgrade org.apache.logging.log4j:log4j-api to a fixed version (2.25.5, 2.26.1). | root-cause fix | Dependency scan no longer reports GHSA-qv9r-c865-cp47 (CVE-2026-49844). |
+| P2 | QSI-2026-71085 | Upgrade org.jsoup:jsoup to a fixed version (1.23.1). | root-cause fix | Dependency scan no longer reports GHSA-pmhh-3w7g-xqp8 (CVE-2026-71497). |
+| P2 | QSI-2026-71086 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.33.0). | root-cause fix | Dependency scan no longer reports GHSA-5m9f-rphj-c435 (CVE-2026-63336). |
+| P2 | QSI-2026-71090 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.36.0). | root-cause fix | Dependency scan no longer reports GHSA-7822-rcf6-97fx (CVE-2026-106122). |
+| P2 | QSI-2026-71092 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.36.1). | root-cause fix | Dependency scan no longer reports GHSA-cqgh-8p3p-mx4m (CVE-2026-106121). |
+| P2 | QSI-2026-71093 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.35.0). | root-cause fix | Dependency scan no longer reports GHSA-h6w7-qmcm-q6xr (CVE-2026-106123). |
+| P2 | QSI-2026-71095 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.31.0). | root-cause fix | Dependency scan no longer reports GHSA-qx7j-jv8m-fppr (CVE-2026-63335). |
+| P2 | QSI-2026-71096 | Upgrade com.google.guava:guava to a fixed version (33.7.2-android). | root-cause fix | Dependency scan no longer reports GHSA-xxph-c9ww-hj94 (CVE-2026-102554). |
+| P2 | QSI-2026-71097 | Upgrade org.json:json to a fixed version (20260719). | root-cause fix | Dependency scan no longer reports GHSA-ghc9-756g-vrcv (CVE-2026-59171). |
+| P2 | QSI-2026-71087 | Upgrade com.rabbitmq:amqp-client to a fixed version (5.33.0). | root-cause fix | Dependency scan no longer reports GHSA-5xwg-cfvj-gff5 (CVE-2026-61634). |
 ### 60 days
 
 | Priority | ID | Action | Type | Closure criteria |
@@ -1470,87 +1655,127 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-49945 | Add RSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49947 | Add RSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49937 | Add RSA usages at certificate:app.example.com to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49941 | Add RSA usages at certificate:app.example.com to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49938 | Use shorter validity with automated renewal. | root-cause fix | Check notBefore/notAfter of the next issuance. |
-| P3 | QSI-2026-49942 | Use shorter validity with automated renewal. | root-cause fix | Check notBefore/notAfter of the next issuance. |
-| P4 | QSI-2026-49945 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49947 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49937 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-49941 | Plan migration of RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-49939 | Use a certificate from a public or internal CA, or pin explicitly. | root-cause fix | Check issuer of the deployed certificate. |
-| P4 | QSI-2026-49943 | Use a certificate from a public or internal CA, or pin explicitly. | root-cause fix | Check issuer of the deployed certificate. |
+| P3 | QSI-2026-71075 | Add ECDSA, Ed25519 (the wallet's transaction signing) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71066 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71068 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71058 | Add RSA (certificate:app.example.com) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71062 | Add RSA (certificate:app.example.com) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71076 | In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P3 | QSI-2026-71059 | Use shorter validity with automated renewal. | root-cause fix | Check notBefore/notAfter of the next issuance. |
+| P3 | QSI-2026-71063 | Use shorter validity with automated renewal. | root-cause fix | Check notBefore/notAfter of the next issuance. |
+| P4 | QSI-2026-71075 | Plan the move from ECDSA, Ed25519 to the post-quantum signature scheme that each network adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA, Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71066 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71068 | Plan the move from RSA to ML-DSA (FIPS 204) where it signs or ML-KEM (FIPS 203) where it encrypts, in a hybrid form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71058 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71062 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71060 | Use a certificate from a public or internal CA, or pin explicitly. | root-cause fix | Check issuer of the deployed certificate. |
+| P4 | QSI-2026-71064 | Use a certificate from a public or internal CA, or pin explicitly. | root-cause fix | Check issuer of the deployed certificate. |
 
 ## 11. Tools used
 
-- blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.0
-- hndl 1.0.0
-- inventory_document 1.1.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
-- tls_code 1.1.0
-- tls_live 1.0.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- pq_diversity 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
+- tls_live 1.1.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.20.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
 
-1. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-2. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
-3. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
-4. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-5. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-6. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-7. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-8. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-9. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-10. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-11. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-12. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-13. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-14. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-15. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-16. NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management — NIST. <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> (final (2020))
-17. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-18. OSV advisory GHSA-5m9f-rphj-c435 — OSV.dev. <https://osv.dev/vulnerability/GHSA-5m9f-rphj-c435> (modified 2026-09-10T03:51:13.150501327Z)
-19. OSV advisory GHSA-5xwg-cfvj-gff5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-5xwg-cfvj-gff5> (modified 2026-09-10T03:51:13.134044568Z)
-20. OSV advisory GHSA-65r4-943x-97jj — OSV.dev. <https://osv.dev/vulnerability/GHSA-65r4-943x-97jj> (modified 2026-10-05T22:45:05.710363586Z)
-21. OSV advisory GHSA-68mj-5wr7-6fgg — OSV.dev. <https://osv.dev/vulnerability/GHSA-68mj-5wr7-6fgg> (modified 2026-09-10T03:51:13.151154373Z)
-22. OSV advisory GHSA-6g32-pxv4-2wfj — OSV.dev. <https://osv.dev/vulnerability/GHSA-6g32-pxv4-2wfj> (modified 2026-09-10T03:51:13.214436792Z)
-23. OSV advisory GHSA-7822-rcf6-97fx — OSV.dev. <https://osv.dev/vulnerability/GHSA-7822-rcf6-97fx> (modified 2026-10-07T20:30:07.156315722Z)
-24. OSV advisory GHSA-93j5-89vc-pph4 — OSV.dev. <https://osv.dev/vulnerability/GHSA-93j5-89vc-pph4> (modified 2026-09-10T03:51:13.771990072Z)
-25. OSV advisory GHSA-cqgh-8p3p-mx4m — OSV.dev. <https://osv.dev/vulnerability/GHSA-cqgh-8p3p-mx4m> (modified 2026-10-07T21:00:04.481305005Z)
-26. OSV advisory GHSA-ghc9-756g-vrcv — OSV.dev. <https://osv.dev/vulnerability/GHSA-ghc9-756g-vrcv> (modified 2026-11-09T21:30:07.800246808Z)
-27. OSV advisory GHSA-gwq9-9ffj-mvrv — OSV.dev. <https://osv.dev/vulnerability/GHSA-gwq9-9ffj-mvrv> (modified 2026-10-27T15:47:24.498155855Z)
-28. OSV advisory GHSA-h6w7-qmcm-q6xr — OSV.dev. <https://osv.dev/vulnerability/GHSA-h6w7-qmcm-q6xr> (modified 2026-10-19T19:45:04.498976139Z)
-29. OSV advisory GHSA-j92g-9f8w-j867 — OSV.dev. <https://osv.dev/vulnerability/GHSA-j92g-9f8w-j867> (modified 2026-09-10T03:50:12.377062079Z)
-30. OSV advisory GHSA-jh4v-gfqj-7rhx — OSV.dev. <https://osv.dev/vulnerability/GHSA-jh4v-gfqj-7rhx> (modified 2026-09-17T15:00:06.805894716Z)
-31. OSV advisory GHSA-pmhh-3w7g-xqp8 — OSV.dev. <https://osv.dev/vulnerability/GHSA-pmhh-3w7g-xqp8> (modified 2026-09-10T03:50:53.809983880Z)
-32. OSV advisory GHSA-q233-g92q-qxp6 — OSV.dev. <https://osv.dev/vulnerability/GHSA-q233-g92q-qxp6> (modified 2026-10-27T15:47:24.815707184Z)
-33. OSV advisory GHSA-qv9r-c865-cp47 — OSV.dev. <https://osv.dev/vulnerability/GHSA-qv9r-c865-cp47> (modified 2026-09-10T03:50:52.972700022Z)
-34. OSV advisory GHSA-qx7j-jv8m-fppr — OSV.dev. <https://osv.dev/vulnerability/GHSA-qx7j-jv8m-fppr> (modified 2026-09-10T03:50:54.002021426Z)
-35. OSV advisory GHSA-xqrx-qh46-34m7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xqrx-qh46-34m7> (modified 2026-10-27T15:47:25.122359555Z)
-36. OSV advisory GHSA-xxph-c9ww-hj94 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xxph-c9ww-hj94> (modified 2026-10-27T14:45:04.803511466Z)
-37. OWASP Application Security Verification Standard — OWASP. <https://owasp.org/www-project-application-security-verification-standard/> (living standard — check the project page for the current version)
-38. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-39. RFC 5280 — Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile — IETF. <https://www.rfc-editor.org/rfc/rfc5280> (proposed standard: path validation requires a trust anchor, so a self-signed certificate is trusted only where it has been installed as one — a deployment fact, not a defect in itself)
-40. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+4. Arc documentation — Post-quantum security ("SLH-DSA-SHA2-128s signature verification is live on Arc mainnet") — Circle (docs.arc.io). <https://docs.arc.io/arc/concepts/post-quantum-security> (read 2026-12-23; post-quantum transaction signing is a future milestone that waits for EIP-8141)
+5. BEP-736 — Post-Quantum Signature Verification Precompiles (ML-DSA-65 at 0x71, SLH-DSA-SHA2-128s at 0x72) — BNB Chain. <https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md> (Draft; active on the Chapel test network since 21 December 2026 (upgrade Hooke), mainnet targeted for mid to late January 2027. A wrong signature or malformed input returns 0 and does not revert)
+6. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+7. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
+8. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
+9. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+10. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+11. Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers — Circle. <https://www.circle.com/blog/circles-post-quantum-readiness-targets> (published 2026-12-14; asks the ecosystem to aim for the same date)
+12. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+13. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+14. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+15. EIP-8051 — Precompile for ML-DSA signature verification — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8051> (Draft (created 2025-10-15; revised on 10 December 2026 to ML-DSA-65 and ML-DSA-87 only))
+16. EIP-8052 — Precompile for Falcon support — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8052> (Draft (created 2025-10-17))
+17. EIP-8081 — Hardfork Meta - Hegotá — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8081> (Draft; no activation epoch set for Sepolia, Hoodi or mainnet (read 2026-12-23))
+18. EIP-8141 — Frame Transaction (protocol verifiers for secp256k1, P-256 and the hash-based leanSPHINCS signature) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8141> (Draft; Scheduled for Inclusion in the Hegotá upgrade since 27 August 2026 (EIP-8081). In the draft of 22 December 2026 a leanSPHINCS public key takes 40 bytes and a signature 6,772)
+19. EIP-8355 — Precompiles for ML-DSA Verification (levels II, III and V) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8355> (Draft (created 2026-07-30); declined for inclusion in the Hegotá upgrade (EIP-8081))
+20. ERC-1271 — Standard Signature Validation Method for Contracts — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-1271> (Final)
+21. ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-7913> (Final)
+22. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+23. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+24. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+25. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+26. Falcon — Fast-Fourier Lattice-based Compact Signatures over NTRU (submission site) — Falcon team. <https://falcon-sign.info/> (algorithm specification site; FN-DSA (FIPS 206) parameters may differ)
+27. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+28. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+29. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+30. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+31. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+32. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+33. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+34. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+35. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+36. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+37. NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management — NIST. <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> (final (2020))
+38. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+39. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+40. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+41. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+42. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+43. OSV advisory GHSA-5m9f-rphj-c435 — OSV.dev. <https://osv.dev/vulnerability/GHSA-5m9f-rphj-c435> (modified 2026-09-10T03:51:13.150501327Z)
+44. OSV advisory GHSA-5xwg-cfvj-gff5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-5xwg-cfvj-gff5> (modified 2026-09-10T03:51:13.134044568Z)
+45. OSV advisory GHSA-65r4-943x-97jj — OSV.dev. <https://osv.dev/vulnerability/GHSA-65r4-943x-97jj> (modified 2026-10-05T22:45:05.710363586Z)
+46. OSV advisory GHSA-68mj-5wr7-6fgg — OSV.dev. <https://osv.dev/vulnerability/GHSA-68mj-5wr7-6fgg> (modified 2026-09-10T03:51:13.151154373Z)
+47. OSV advisory GHSA-6g32-pxv4-2wfj — OSV.dev. <https://osv.dev/vulnerability/GHSA-6g32-pxv4-2wfj> (modified 2026-09-10T03:51:13.214436792Z)
+48. OSV advisory GHSA-7822-rcf6-97fx — OSV.dev. <https://osv.dev/vulnerability/GHSA-7822-rcf6-97fx> (modified 2026-10-07T20:30:07.156315722Z)
+49. OSV advisory GHSA-93j5-89vc-pph4 — OSV.dev. <https://osv.dev/vulnerability/GHSA-93j5-89vc-pph4> (modified 2026-09-10T03:51:13.771990072Z)
+50. OSV advisory GHSA-cqgh-8p3p-mx4m — OSV.dev. <https://osv.dev/vulnerability/GHSA-cqgh-8p3p-mx4m> (modified 2026-10-07T21:00:04.481305005Z)
+51. OSV advisory GHSA-ghc9-756g-vrcv — OSV.dev. <https://osv.dev/vulnerability/GHSA-ghc9-756g-vrcv> (modified 2026-11-09T21:30:07.800246808Z)
+52. OSV advisory GHSA-gwq9-9ffj-mvrv — OSV.dev. <https://osv.dev/vulnerability/GHSA-gwq9-9ffj-mvrv> (modified 2026-10-27T15:47:24.498155855Z)
+53. OSV advisory GHSA-h6w7-qmcm-q6xr — OSV.dev. <https://osv.dev/vulnerability/GHSA-h6w7-qmcm-q6xr> (modified 2026-10-19T19:45:04.498976139Z)
+54. OSV advisory GHSA-j92g-9f8w-j867 — OSV.dev. <https://osv.dev/vulnerability/GHSA-j92g-9f8w-j867> (modified 2026-09-10T03:50:12.377062079Z)
+55. OSV advisory GHSA-jh4v-gfqj-7rhx — OSV.dev. <https://osv.dev/vulnerability/GHSA-jh4v-gfqj-7rhx> (modified 2026-09-17T15:00:06.805894716Z)
+56. OSV advisory GHSA-pm27-vjq7-f5fv — OSV.dev. <https://osv.dev/vulnerability/GHSA-pm27-vjq7-f5fv> (modified 2026-12-23T22:00:04.352642220Z)
+57. OSV advisory GHSA-pmhh-3w7g-xqp8 — OSV.dev. <https://osv.dev/vulnerability/GHSA-pmhh-3w7g-xqp8> (modified 2026-09-10T03:50:53.809983880Z)
+58. OSV advisory GHSA-q233-g92q-qxp6 — OSV.dev. <https://osv.dev/vulnerability/GHSA-q233-g92q-qxp6> (modified 2026-10-27T15:47:24.815707184Z)
+59. OSV advisory GHSA-qv9r-c865-cp47 — OSV.dev. <https://osv.dev/vulnerability/GHSA-qv9r-c865-cp47> (modified 2026-09-10T03:50:52.972700022Z)
+60. OSV advisory GHSA-qx7j-jv8m-fppr — OSV.dev. <https://osv.dev/vulnerability/GHSA-qx7j-jv8m-fppr> (modified 2026-09-10T03:50:54.002021426Z)
+61. OSV advisory GHSA-xqrx-qh46-34m7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xqrx-qh46-34m7> (modified 2026-10-27T15:47:25.122359555Z)
+62. OSV advisory GHSA-xxph-c9ww-hj94 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xxph-c9ww-hj94> (modified 2026-12-01T16:30:34.141113764Z)
+63. OWASP Application Security Verification Standard — OWASP. <https://owasp.org/www-project-application-security-verification-standard/> (living standard — check the project page for the current version)
+64. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+65. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+66. RFC 5280 — Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile — IETF. <https://www.rfc-editor.org/rfc/rfc5280> (proposed standard: path validation requires a trust anchor, so a self-signed certificate is trusted only where it has been installed as one — a deployment fact, not a defect in itself)
+67. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+68. Tempo — Network Upgrades: T15 adds post-quantum signature types (SLH-DSA-SHAKE-128s, ML-DSA-65) that let every account move to quantum-safe keys at its existing address — Tempo (tempo.com). <https://tempo.com/docs/protocol/upgrades/network-upgrades> (read 2026-12-23; final scope published on 14 December 2026; targets: test network 7 January 2027, mainnet 12 January 2027)
 
 ## Appendices: Cryptographic inventory
 
-By origin: dependency manifests 1 (0 Shor-breakable) · own code 32 (10 Shor-breakable).
+By origin: dependency manifests 1 (0 Shor-breakable) · own code 33 (13 Shor-breakable).
 
 | Algorithm | Parameter | Library | Quantum status | Classical status | Count | Locations | Examples |
 |---|---|---|---|---|---|---|---|
@@ -1559,10 +1784,10 @@ By origin: dependency manifests 1 (0 Shor-breakable) · own code 32 (10 Shor-bre
 | bcrypt |  |  | reduced margin (Grover), approved | acceptable | 3 | 3 | obp-api/src/main/scala/code/bankconnectors/LocalMappedConnector.scala:414; obp-api/src/main/scala/code/consent/MappedConsent.scala:229; obp-api/src/main/scala/code/transactionChallenge/MappedChallengeProvider.scala:128 |
 | SHA-2 | SHA-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 13 | 13 | obp-api/src/main/resources/props/sample.props.template (line 2027); obp-api/src/main/scala/bootstrap/http4s/Http4sMtls.scala:118; obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala (line 3040) |
 | Crypto library | 10.5 | com.nimbusds:nimbus-jose-jwt (Nimbus JOSE+JWT) | n/a | acceptable | 1 | 1 | obp-api/pom.xml |
-| TLS 1.2 |  |  | n/a | acceptable | 1 | 1 | obp-api/src/main/resources/docs/introductory_system_documentation.md (line 1768) |
-| TLS 1.3 |  |  | n/a | acceptable | 1 | 1 | obp-api/src/main/resources/docs/introductory_system_documentation.md (line 1768) |
+| ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 1 | 1 | obp-api/src/main/scala/code/bankconnectors/ethereum/DecodeRawTx.scala:1 |
+| Ed25519 | BIP32-Ed25519 |  | vulnerable (Shor) | acceptable | 1 | 1 | obp-api/src/main/scala/code/bankconnectors/cardano/CardanoConnector_vJun2025.scala:1 |
 | RSA | 2048-bit |  | vulnerable (Shor) | acceptable | 2 | 2 | obp-api/src/main/resources/props/sample.props.template (line 2027) — app.example.com; obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala (line 3040) — app.example.com |
-| RSA |  |  | vulnerable (Shor) | acceptable | 2 | 2 | obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala:95; obp-api/src/main/scala/code/api/util/SelfSignedCertificateUtil.scala:68 |
+| RSA |  |  | vulnerable (Shor) | acceptable | 3 | 3 | obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala:95; obp-api/src/main/scala/code/api/util/RSAUtil.scala:44; obp-api/src/main/scala/code/api/util/SelfSignedCertificateUtil.scala:68 |
 | RSA | RSA-OAEP-256 |  | vulnerable (Shor) | acceptable | 1 | 1 | obp-api/src/main/scala/code/api/util/CertificateUtil.scala:232 |
 | RSA | RS256 |  | vulnerable (Shor) | acceptable | 5 | 5 | obp-api/src/main/scala/code/api/util/Glossary.scala:3097; obp-api/src/main/scala/code/api/util/JwsUtil.scala:255; obp-api/src/main/scala/code/api/util/JwtUtil.scala:259 |
 
@@ -1584,7 +1809,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | obp-api/src/main/protobuf/log_cache.proto | 1288 | `6dac771f191c60ea5b63195c543272b576f22fec7a86f9f1d807a32adbd56522` | 0 |
 | obp-api/src/main/protobuf/metrics_stream.proto | 3907 | `f3ee2eafd78defad33a001f70502f2a04adb8c1860867ea47409e861ec7c5139` | 0 |
 | obp-api/src/main/protobuf/signal.proto | 3035 | `2b6d0ae876baa5dc072768f05f7ff8c4214b17f67172f1f088e13a8f72e4624b` | 0 |
-| obp-api/src/main/resources/docs/introductory_system_documentation.md | 193763 | `706e9805de38ccda0bda34ab6cff7aa2bdc0e9975d0cf25418c52d088bb4f10e` | 26 |
 | obp-api/src/main/resources/props/sample.props.template | 120119 | `52cb94e0a128cd3bf8f2a545ab506cbc158ea50fb384d2ca4ed864c4f6d079cb` | 11 |
 | obp-api/src/main/scala/bootstrap/http4s/Http4sMtls.scala | 12055 | `39ab3ac211bc76b762759e870d0b21b1c8f59f7007b6b6c0c50bbcfedb0fb19f` | 0 |
 | obp-api/src/main/scala/bootstrap/http4s/Http4sServer.scala | 3338 | `5f52500a49fec860267c9381ccddc6db34d1e5b03e2d6649b6e96268da4fea0d` | 0 |
@@ -2323,6 +2547,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | obp-api/src/main/scala/code/bankconnectors/rabbitmq/RabbitMQUtils.scala | 11982 | `0e76a8b612c3cdcbe55f70a7d322157b039f05ad134290a1e34293cc7a059788` | 0 |
 | obp-api/src/main/scala/code/bankconnectors/rest/RestConnectorBuilder.scala | 1271 | `4f49c40af545216b1796b7011d252b1f2d57b9060d0ea6b40831d9264e4ecf97` | 0 |
 | obp-api/src/main/scala/code/bankconnectors/rest/RestConnector_vMar2019.scala | 412695 | `9227dfe13d0e8bb55a3d8c28dce35015336c45d7625591e360b7aaa400ea5831` | 1 |
+| obp-api/src/main/scala/code/bankconnectors/storedprocedure/MSsqlStoredProcedure.sql | 908561 | `30b1defd71c3015db5d96b7154a862b5f7e4f25725aeac4f9ce978c657c77b67` | 0 |
 | obp-api/src/main/scala/code/bankconnectors/storedprocedure/MSsqlStoredProcedureBuilder.scala | 4445 | `e430f39b574ed2b0098e8871ec89c737191cf2381c8c558ddd985b0a6036e78d` | 0 |
 | obp-api/src/main/scala/code/bankconnectors/storedprocedure/StoredProcedureConnectorBuilder.scala | 1344 | `95c9ee6d04449a7e69d648cadd69cc75abf52af342b9dbc5aa878aa5ab83e7e8` | 0 |
 | obp-api/src/main/scala/code/bankconnectors/storedprocedure/StoredProcedureConnector_vDec2019.scala | 417683 | `30989e5ff10ef368edda6b4934861606b87281e19aa8bf533168c2e79a3a134f` | 1 |
@@ -2760,5 +2985,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | scripts/resource_doc_baseline/export_and_verify.py | 15027 | `5063062c2436e36239a5d9e85c906aa5fdec6c7d87f9a3f3e833daa6c8e7f5e4` | 0 |
 | scripts/resource_doc_baseline/lift_resource_docs_v2_2_0.json | 24374 | `fa5622e08229887642b95c1e70f10e5303669d0ee56e5c1b55723d19cd17b712` | 0 |
 | scripts/resource_doc_baseline/lift_resource_docs_v4_0_0.json | 247232 | `2ff65ec9486cd8778a82f9b4f42fcba3ab943dd875c1693976e8510c29b195cc` | 3 |
+| scripts/resource_doc_baseline/lift_resource_docs_v6_0_0.json | 390352 | `b3c6f65b8cbafe5f2f622e75a1cdd759f87daf88a3556bd0c2a150e2199b8160` | 3 |
 | scripts/restore_resource_doc_bodies.py | 17815 | `d75962443a8742985a4767e0d64ebaf6aa4b637de0a69e8b55ba031a848c8359` | 0 |
 | security_check.sh | 4926 | `605501f6d16910303ce446829202366ad79fc8aad7b95c757fb3f78c5b80b128` | 0 |

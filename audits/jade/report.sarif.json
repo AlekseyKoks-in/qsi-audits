@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "KEY-QV-PUBLIC",
@@ -28,10 +28,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "Найден открытый ключ RSA 4096-bit (строка 52). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it.. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
+                "text": "Найден открытый ключ RSA 4096-bit (строка 52). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
               },
               "help": {
-                "text": "Найден открытый ключ RSA 4096-bit (строка 52). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it.. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
+                "text": "Найден открытый ключ RSA 4096-bit (строка 52). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -86,10 +86,35 @@
               "helpUri": "https://owasp.org/www-project-application-security-verification-standard/"
             },
             {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Размеры подписей и ключей заданы без названия алгоритма: мест — 4"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 4, файлов: 3. Уровни: код. Первое место — main/ui/update_pinserver.c:105. В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы. Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта."
+              },
+              "help": {
+                "text": "Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 4, файлов: 3. Уровни: код. Первое место — main/ui/update_pinserver.c:105. В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы. Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
+            },
+            {
               "id": "DEP-ADVISORY-DEV",
               "name": "DepAdvisoryDev",
               "shortDescription": {
-                "text": "15 бюллетеней в 5 пакет(ах) npm, нужных только для разработки или сборки"
+                "text": "18 бюллетеней в 6 пакет(ах) npm, нужных только для разработки или сборки"
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -103,10 +128,10 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "OSV.dev сообщает 15 бюллетеней (8 с оценкой high или critical) для 5 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (components/libwally-core/upstream/src/wasm_package/package-lock.json): например, ajv@8.17.1 [dev]: GHSA-2g4f-4pwh-qvx6; baseline-browser-mapping@2.9.19 [dev]: GHSA-w5vr-8v7q-w6rv; browserslist@4.28.1 [dev]: GHSA-73wf-gq98-2v4g, GHSA-c83g-rgw3-j3cx; cross-spawn@7.0.3 [dev]: GHSA-3xgq-45jj-v275; fast-uri@3.1.5 [dev]: GHSA-333x-w4r6-6crp, GHSA-5jgf-p345-68v8, GHSA-f65p-4m7j-42xc, GHSA-fph4-wmhf-6fwf, GHSA-hrr3-gc8f-f4qj, GHSA-jqff-g426-hqxp, GHSA-qw65-cvwx-89v3, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные ар…"
+                "text": "OSV.dev сообщает 18 бюллетеней (10 с оценкой high или critical) для 6 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (components/libwally-core/upstream/src/wasm_package/package-lock.json): например, ajv@8.17.1 [dev]: GHSA-2g4f-4pwh-qvx6; baseline-browser-mapping@2.9.19 [dev]: GHSA-w5vr-8v7q-w6rv; browserslist@4.28.1 [dev]: GHSA-73wf-gq98-2v4g, GHSA-c83g-rgw3-j3cx; cross-spawn@7.0.3 [dev]: GHSA-3xgq-45jj-v275, GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f; fast-uri@3.1.5 [dev]: GHSA-333x-w4r6-6crp, GHSA-5jgf-p345-68v8, GHSA-f65p-4m7j-42xc, GHSA-fph4-wmhf-6fwf, GHSA-hrr3-gc8f-f4qj, GHSA-jqff-g426-hqxp, GHSA-qw65-cvwx-89v3, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняют…"
               },
               "help": {
-                "text": "OSV.dev сообщает 15 бюллетеней (8 с оценкой high или critical) для 5 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (components/libwally-core/upstream/src/wasm_package/package-lock.json): например, ajv@8.17.1 [dev]: GHSA-2g4f-4pwh-qvx6; baseline-browser-mapping@2.9.19 [dev]: GHSA-w5vr-8v7q-w6rv; browserslist@4.28.1 [dev]: GHSA-73wf-gq98-2v4g, GHSA-c83g-rgw3-j3cx; cross-spawn@7.0.3 [dev]: GHSA-3xgq-45jj-v275; fast-uri@3.1.5 [dev]: GHSA-333x-w4r6-6crp, GHSA-5jgf-p345-68v8, GHSA-f65p-4m7j-42xc, GHSA-fph4-wmhf-6fwf, GHSA-hrr3-gc8f-f4qj, GHSA-jqff-g426-hqxp, GHSA-qw65-cvwx-89v3, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
+                "text": "OSV.dev сообщает 18 бюллетеней (10 с оценкой high или critical) для 6 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (components/libwally-core/upstream/src/wasm_package/package-lock.json): например, ajv@8.17.1 [dev]: GHSA-2g4f-4pwh-qvx6; baseline-browser-mapping@2.9.19 [dev]: GHSA-w5vr-8v7q-w6rv; browserslist@4.28.1 [dev]: GHSA-73wf-gq98-2v4g, GHSA-c83g-rgw3-j3cx; cross-spawn@7.0.3 [dev]: GHSA-3xgq-45jj-v275, GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f; fast-uri@3.1.5 [dev]: GHSA-333x-w4r6-6crp, GHSA-5jgf-p345-68v8, GHSA-f65p-4m7j-42xc, GHSA-fph4-wmhf-6fwf, GHSA-hrr3-gc8f-f4qj, GHSA-jqff-g426-hqxp, GHSA-qw65-cvwx-89v3, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
               },
               "helpUri": "https://osv.dev/"
             },
@@ -150,7 +175,7 @@
             "qsiFindingKey/v1": "2d44bf907c8f8deae06fb74e8260bfca"
           },
           "properties": {
-            "qsiId": "QSI-2026-47908",
+            "qsiId": "QSI-2026-71100",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -168,7 +193,7 @@
             "qsiFindingKey/v1": "44f022f9d8c7a2019532e85022c0544a"
           },
           "properties": {
-            "qsiId": "QSI-2026-47917",
+            "qsiId": "QSI-2026-71111",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -186,7 +211,7 @@
             "qsiFindingKey/v1": "0634ef92374c448ea28ff13b1f26aa98"
           },
           "properties": {
-            "qsiId": "QSI-2026-47918",
+            "qsiId": "QSI-2026-71112",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -204,7 +229,7 @@
             "qsiFindingKey/v1": "673a3d470585a2d1b3603011e0d345c7"
           },
           "properties": {
-            "qsiId": "QSI-2026-47919",
+            "qsiId": "QSI-2026-71113",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -222,7 +247,7 @@
             "qsiFindingKey/v1": "6d0cbcc52eed3d6d1d2e013c246c36d7"
           },
           "properties": {
-            "qsiId": "QSI-2026-47920",
+            "qsiId": "QSI-2026-71114",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -240,7 +265,7 @@
             "qsiFindingKey/v1": "1db9354e38d72ef657d8ad0ad832be27"
           },
           "properties": {
-            "qsiId": "QSI-2026-47921",
+            "qsiId": "QSI-2026-71115",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -258,7 +283,7 @@
             "qsiFindingKey/v1": "38cac7ac78496d60c427087a942d7a62"
           },
           "properties": {
-            "qsiId": "QSI-2026-47922",
+            "qsiId": "QSI-2026-71116",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -276,7 +301,7 @@
             "qsiFindingKey/v1": "ebd7c67fcaa93d7e59721be8a97f7c23"
           },
           "properties": {
-            "qsiId": "QSI-2026-47923",
+            "qsiId": "QSI-2026-71117",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -294,7 +319,7 @@
             "qsiFindingKey/v1": "a40c69f2e897406891adf400d5d59cf8"
           },
           "properties": {
-            "qsiId": "QSI-2026-47909",
+            "qsiId": "QSI-2026-71101",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -306,13 +331,31 @@
           "ruleIndex": 1,
           "level": "warning",
           "message": {
-            "text": "Квантово-уязвимый ECDH: обёртка ключей и шифрование хранимых данных (3 файл(ов))"
+            "text": "Квантово-уязвимый RSA: проверка прошивки и загрузки (корень доверия) (1 файл(ов))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "d6bb22fa22789988ae1d9d8914e25a82"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71102",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Квантово-уязвимый ECDH: обёртка ключей и шифрование данных (3 файл(ов))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "1fa9c922eb483a5ac90d8375c9759995"
           },
           "properties": {
-            "qsiId": "QSI-2026-47914",
+            "qsiId": "QSI-2026-71107",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -330,7 +373,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-47915",
+            "qsiId": "QSI-2026-71109",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -348,7 +391,7 @@
             "qsiFindingKey/v1": "e4a7477d9ffc12eb0bd0186a2fe1f3a0"
           },
           "properties": {
-            "qsiId": "QSI-2026-47916",
+            "qsiId": "QSI-2026-71110",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -360,13 +403,13 @@
           "ruleIndex": 1,
           "level": "warning",
           "message": {
-            "text": "Квантово-уязвимый RSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (1 файл(ов))"
+            "text": "Квантово-уязвимый RSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (2 файл(ов))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "b302032650de6c165e0e74b7d843d367"
           },
           "properties": {
-            "qsiId": "QSI-2026-47910",
+            "qsiId": "QSI-2026-71103",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -384,7 +427,7 @@
             "qsiFindingKey/v1": "a0ab6acfa522e5871a59de356f7555aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-47911",
+            "qsiId": "QSI-2026-71104",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -396,13 +439,13 @@
           "ruleIndex": 1,
           "level": "warning",
           "message": {
-            "text": "Квантово-уязвимый ECDH: роль не определена (11 файл(ов))"
+            "text": "Квантово-уязвимый ECDH: роль не определена (12 файл(ов))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "22e492588f5031e09c2045ab9138ee42"
           },
           "properties": {
-            "qsiId": "QSI-2026-47912",
+            "qsiId": "QSI-2026-71105",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -420,7 +463,25 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-47913",
+            "qsiId": "QSI-2026-71106",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Квантово-уязвимый RSA: роль не определена (2 файл(ов))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "03839e83face834cc2d9cd1a759474aa"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71108",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -438,7 +499,7 @@
             "qsiFindingKey/v1": "59a3ce90999c07761680b7a82dddbdf8"
           },
           "properties": {
-            "qsiId": "QSI-2026-47924",
+            "qsiId": "QSI-2026-71118",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_vulnerability",
@@ -468,7 +529,7 @@
             "qsiFindingKey/v1": "9681280d7fbe76fc10410a863c955140"
           },
           "properties": {
-            "qsiId": "QSI-2026-47925",
+            "qsiId": "QSI-2026-71119",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_vulnerability",
@@ -498,10 +559,28 @@
             "qsiFindingKey/v1": "631111c82958a24ca4eb11ab8ee411e8"
           },
           "properties": {
-            "qsiId": "QSI-2026-47926",
+            "qsiId": "QSI-2026-71120",
             "severity": "info",
             "confidence": "high",
             "classification": "pq_long_term_risk",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Размеры подписей и ключей заданы без названия алгоритма: мест — 4"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71123",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
             "security-severity": "1.0"
           }
         },
@@ -516,7 +595,7 @@
             "qsiFindingKey/v1": "4401bcd6c35be444dde0ac6ac85e5fc3"
           },
           "properties": {
-            "qsiId": "QSI-2026-47928",
+            "qsiId": "QSI-2026-71122",
             "severity": "info",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -534,7 +613,7 @@
             "qsiFindingKey/v1": "606525f239b63ec48e5f0094cfd33a41"
           },
           "properties": {
-            "qsiId": "QSI-2026-47927",
+            "qsiId": "QSI-2026-71121",
             "severity": "info",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -543,16 +622,16 @@
         },
         {
           "ruleId": "DEP-ADVISORY-DEV",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
-            "text": "15 бюллетеней в 5 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
+            "text": "18 бюллетеней в 6 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "aad33e0cc70425cfe168680acf66e760"
           },
           "properties": {
-            "qsiId": "QSI-2026-47930",
+            "qsiId": "QSI-2026-71125",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -570,7 +649,7 @@
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "Не обнаружено криптобиблиотек с поддержкой PQC"
@@ -579,7 +658,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-47929",
+            "qsiId": "QSI-2026-71124",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -588,13 +667,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/jade @ a59d14c2b397/0a5f340c-135c-439f-98a8-78d4f470d37b"
+        "id": "qsi/jade @ a59d14c2b397/331d28b5-2d4a-49c8-bf9c-c288a47d681a"
       },
       "properties": {
-        "qsiContentSha256": "4c5e367731b15a2c72e3213604ac020a32b9015371aa1ae02eb1bed679f97cd3",
+        "qsiContentSha256": "73b101801217fce8ca64255b7a908e8c93666b28e49b4ea9bf4f419445939817",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T10:32:48.084987+00:00",
+        "qsiGeneratedAt": "2026-12-24T19:53:22.283147+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

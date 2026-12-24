@@ -1,8 +1,8 @@
 {
-  "content_sha256": "8b2f0411957dfe041bc5806c30b5f24dda7a0d343a483752fea0d534cd69c96d",
+  "content_sha256": "17fb4dea13a5625370895e55ea2e2d1c9c1302bc83f3f589740f41849eebb47d",
   "schema": "qsi.report/1",
   "language": "ru",
-  "generated_at": "2026-11-24T10:59:00.046790+00:00",
+  "generated_at": "2026-12-24T20:10:54.229236+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -11,23 +11,26 @@
     "id": "8d792cea-8db8-4c42-9cab-bdbe30c34021",
     "name": "orchard @ 616a669df8c9",
     "client_name": "Electric Coin Company (Zcash)",
-    "description": "Static review of the source tree orchard at 616a669df8c9a59c33d47064d3ce04b25d026b2e. 49 files analysed; of 109 files, 20 are test, fuzzing, benchmark or example code and were left out, 40 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .github/workflows/bench.yml, .github/workflows/book.yml, .github/workflows/ci.yml, .github/workflows/lints-beta.yml, .github/workflows/lints-stable.yml. 30 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.",
+    "description": "Static review of the source tree orchard at 616a669df8c9a59c33d47064d3ce04b25d026b2e. 46 files analysed; of 109 files, 24 are test, fuzzing, benchmark or example code and were left out, 39 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: book/.gitignore, book/src/concepts.md, book/src/design/circuit.md, book/src/concepts/preliminaries.md, book/src/user/creating-notes.md. 64 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.",
     "is_demo": false
   },
   "audit": {
-    "id": "f12078b3-00ae-4d17-8f63-19b3ab8a069f",
+    "id": "31982315-c790-4f2b-857f-3ade089b7c37",
     "mode": "document",
     "title": "Document audit: orchard",
     "status": "completed",
-    "engine_version": "1.20.0",
-    "started_at": "2026-11-24T10:58:40.058939+00:00",
-    "finished_at": "2026-11-24T10:58:59.939793+00:00",
+    "engine_version": "1.57.0",
+    "started_at": "2026-12-24T20:10:28.377671+00:00",
+    "finished_at": "2026-12-24T20:10:54.122349+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Криптобиржа, кастодиан или кошелёк",
     "parameters": {
       "ref": "616a669df8c9a59c33d47064d3ce04b25d026b2e",
       "language": "ru",
       "repo_url": "https://github.com/zcash/orchard",
+      "withheld": [
+        "bn254"
+      ],
       "osv_lookup": true,
       "public_review": true,
       "mosca_defaults": [
@@ -102,24 +105,6 @@
       "name": "src/circuit/commit_ivk.rs",
       "size": 36683,
       "sha256": "f6f69debeac9cee654c51c31851a05e2b1ef1466fd9b750d93df3ed8fd8dcaeb",
-      "redactions": 0
-    },
-    {
-      "name": "src/circuit/fingerprint/mod.rs",
-      "size": 9618,
-      "sha256": "6e569b29e22118b994a56ce10d9f9db1018e9e69d799c3e4c5e743dffc9713d0",
-      "redactions": 0
-    },
-    {
-      "name": "src/circuit/fingerprint/random.rs",
-      "size": 11636,
-      "sha256": "ffe8b2e8b33994d73e3df5641d095af98c842523e13c15caac455c899d7441b1",
-      "redactions": 0
-    },
-    {
-      "name": "src/circuit/fingerprint/rejected.rs",
-      "size": 10243,
-      "sha256": "9a0057e6f6bf0a116dd59087a64dd49d774051fe9407f3f34a3c0c4f5f3e6823",
       "redactions": 0
     },
     {
@@ -334,8 +319,8 @@
     }
   ],
   "inputs_total": {
-    "files": 49,
-    "bytes": 1692129,
+    "files": 46,
+    "bytes": 1660632,
     "redactions": 0
   },
   "coverage": [
@@ -351,237 +336,222 @@
     },
     {
       "area": "source_code",
-      "detail": "src/action.rs: 392 lines scanned with 17 rule patterns and 340 registry patterns; 205 lines in #[cfg(test)] modules ignored",
+      "detail": "src/action.rs: 392 lines scanned with 34 rule patterns and 547 registry patterns; 205 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/address.rs: 101 lines scanned with 17 rule patterns and 340 registry patterns; 20 lines in #[cfg(test)] modules ignored",
+      "detail": "src/address.rs: 101 lines scanned with 34 rule patterns and 547 registry patterns; 20 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/builder.rs: 3316 lines scanned with 17 rule patterns and 340 registry patterns; 1149 lines in #[cfg(test)] modules ignored",
+      "detail": "src/builder.rs: 3316 lines scanned with 34 rule patterns and 547 registry patterns; 1149 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/bundle.rs: 1783 lines scanned with 17 rule patterns and 340 registry patterns; 737 lines in #[cfg(test)] modules ignored",
+      "detail": "src/bundle.rs: 1783 lines scanned with 34 rule patterns and 547 registry patterns; 737 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/bundle/batch.rs: 195 lines scanned with 17 rule patterns and 340 registry patterns; 48 lines in #[cfg(test)] modules ignored",
+      "detail": "src/bundle/batch.rs: 195 lines scanned with 34 rule patterns and 547 registry patterns; 48 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/bundle/commitments.rs: 231 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/bundle/commitments.rs: 231 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/circuit.rs: 2119 lines scanned with 17 rule patterns and 340 registry patterns; 700 lines in #[cfg(test)] modules ignored",
+      "detail": "src/circuit.rs: 2119 lines scanned with 34 rule patterns and 547 registry patterns; 700 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/circuit/commit_ivk.rs: 925 lines scanned with 17 rule patterns and 340 registry patterns; 245 lines in #[cfg(test)] modules ignored",
+      "detail": "src/circuit/commit_ivk.rs: 925 lines scanned with 34 rule patterns and 547 registry patterns; 245 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/circuit/fingerprint/mod.rs: 254 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/circuit/gadget.rs: 211 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/circuit/fingerprint/random.rs: 258 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/circuit/gadget/add_chip.rs: 89 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/circuit/fingerprint/rejected.rs: 239 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/circuit/note_commit.rs: 2383 lines scanned with 34 rule patterns and 547 registry patterns; 348 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/circuit/gadget.rs: 211 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/constants.rs: 66 lines scanned with 34 rule patterns and 547 registry patterns; 31 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/circuit/gadget/add_chip.rs: 89 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/constants/fixed_bases.rs: 597 lines scanned with 34 rule patterns and 547 registry patterns; 363 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/circuit/note_commit.rs: 2383 lines scanned with 17 rule patterns and 340 registry patterns; 348 lines in #[cfg(test)] modules ignored",
+      "detail": "src/constants/fixed_bases/commit_ivk_r.rs: 2964 lines scanned with 34 rule patterns and 547 registry patterns; 33 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants.rs: 66 lines scanned with 17 rule patterns and 340 registry patterns; 31 lines in #[cfg(test)] modules ignored",
+      "detail": "src/constants/fixed_bases/note_commit_r.rs: 2965 lines scanned with 34 rule patterns and 547 registry patterns; 34 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants/fixed_bases.rs: 597 lines scanned with 17 rule patterns and 340 registry patterns; 363 lines in #[cfg(test)] modules ignored",
+      "detail": "src/constants/fixed_bases/nullifier_k.rs: 2961 lines scanned with 34 rule patterns and 547 registry patterns; 30 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants/fixed_bases/commit_ivk_r.rs: 2964 lines scanned with 17 rule patterns and 340 registry patterns; 33 lines in #[cfg(test)] modules ignored",
+      "detail": "src/constants/fixed_bases/spend_auth_g.rs: 3736 lines scanned with 34 rule patterns and 547 registry patterns; 45 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants/fixed_bases/note_commit_r.rs: 2965 lines scanned with 17 rule patterns and 340 registry patterns; 34 lines in #[cfg(test)] modules ignored",
+      "detail": "src/constants/fixed_bases/value_commit_r.rs: 2965 lines scanned with 34 rule patterns and 547 registry patterns; 33 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants/fixed_bases/nullifier_k.rs: 2961 lines scanned with 17 rule patterns and 340 registry patterns; 30 lines in #[cfg(test)] modules ignored",
+      "detail": "src/constants/fixed_bases/value_commit_v.rs: 818 lines scanned with 34 rule patterns and 547 registry patterns; 33 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants/fixed_bases/spend_auth_g.rs: 3736 lines scanned with 17 rule patterns and 340 registry patterns; 45 lines in #[cfg(test)] modules ignored",
+      "detail": "src/constants/load.rs: 255 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants/fixed_bases/value_commit_r.rs: 2965 lines scanned with 17 rule patterns and 340 registry patterns; 33 lines in #[cfg(test)] modules ignored",
+      "detail": "src/constants/sinsemilla.rs: 246 lines scanned with 34 rule patterns and 547 registry patterns; 105 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants/fixed_bases/value_commit_v.rs: 818 lines scanned with 17 rule patterns and 340 registry patterns; 33 lines in #[cfg(test)] modules ignored",
+      "detail": "src/constants/util.rs: 20 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants/load.rs: 255 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/keys.rs: 1273 lines scanned with 34 rule patterns and 547 registry patterns; 203 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants/sinsemilla.rs: 246 lines scanned with 17 rule patterns and 340 registry patterns; 105 lines in #[cfg(test)] modules ignored",
+      "detail": "src/lib.rs: 203 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/constants/util.rs: 20 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/note.rs: 589 lines scanned with 34 rule patterns and 547 registry patterns; 122 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/keys.rs: 1273 lines scanned with 17 rule patterns and 340 registry patterns; 203 lines in #[cfg(test)] modules ignored",
+      "detail": "src/note/commitment.rs: 139 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/lib.rs: 203 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/note/nullifier.rs: 112 lines scanned with 34 rule patterns and 547 registry patterns; 21 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/note.rs: 589 lines scanned with 17 rule patterns and 340 registry patterns; 122 lines in #[cfg(test)] modules ignored",
+      "detail": "src/note_encryption.rs: 1093 lines scanned with 34 rule patterns and 547 registry patterns; 452 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/note/commitment.rs: 139 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/pczt.rs: 1536 lines scanned with 34 rule patterns and 547 registry patterns; 1147 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/note/nullifier.rs: 112 lines scanned with 17 rule patterns and 340 registry patterns; 21 lines in #[cfg(test)] modules ignored",
+      "detail": "src/pczt/io_finalizer.rs: 117 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/note_encryption.rs: 1093 lines scanned with 17 rule patterns and 340 registry patterns; 452 lines in #[cfg(test)] modules ignored",
+      "detail": "src/pczt/note_encryption.rs: 593 lines scanned with 34 rule patterns and 547 registry patterns; 282 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pczt.rs: 1536 lines scanned with 17 rule patterns and 340 registry patterns; 1147 lines in #[cfg(test)] modules ignored",
+      "detail": "src/pczt/parse.rs: 526 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pczt/io_finalizer.rs: 117 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/pczt/prover.rs: 254 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pczt/note_encryption.rs: 593 lines scanned with 17 rule patterns and 340 registry patterns; 282 lines in #[cfg(test)] modules ignored",
+      "detail": "src/pczt/signer.rs: 90 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pczt/parse.rs: 526 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/pczt/tx_extractor.rs: 246 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pczt/prover.rs: 254 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/pczt/updater.rs: 106 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pczt/signer.rs: 90 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/pczt/verify.rs: 267 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pczt/tx_extractor.rs: 246 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/primitives.rs: 7 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pczt/updater.rs: 106 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/primitives/redpallas.rs: 263 lines scanned with 34 rule patterns and 547 registry patterns; 57 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pczt/verify.rs: 267 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/spec.rs: 488 lines scanned with 34 rule patterns and 547 registry patterns; 99 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/primitives.rs: 7 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/tree.rs: 519 lines scanned with 34 rule patterns and 547 registry patterns; 199 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/primitives/redpallas.rs: 263 lines scanned with 17 rule patterns and 340 registry patterns; 57 lines in #[cfg(test)] modules ignored",
+      "detail": "src/value.rs: 514 lines scanned with 34 rule patterns and 547 registry patterns; 105 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/spec.rs: 488 lines scanned with 17 rule patterns and 340 registry patterns; 99 lines in #[cfg(test)] modules ignored",
-      "status": "checked"
-    },
-    {
-      "area": "source_code",
-      "detail": "src/tree.rs: 519 lines scanned with 17 rule patterns and 340 registry patterns; 199 lines in #[cfg(test)] modules ignored",
-      "status": "checked"
-    },
-    {
-      "area": "source_code",
-      "detail": "src/value.rs: 514 lines scanned with 17 rule patterns and 340 registry patterns; 105 lines in #[cfg(test)] modules ignored",
-      "status": "checked"
-    },
-    {
-      "area": "source_code",
-      "detail": "src/zip32.rs: 327 lines scanned with 17 rule patterns and 340 registry patterns; 90 lines in #[cfg(test)] modules ignored",
+      "detail": "src/zip32.rs: 327 lines scanned with 34 rule patterns and 547 registry patterns; 90 lines in #[cfg(test)] modules ignored",
       "status": "checked"
     },
     {
       "area": "entropy",
-      "detail": "random-number generation: 46 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
+      "detail": "random-number generation: 43 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
       "status": "checked"
     },
     {
@@ -590,9 +560,19 @@
       "status": "checked"
     },
     {
-      "area": "osv_advisories",
-      "detail": "341 pinned packages queried at OSV.dev; 12 affected (2 of them only in development or build dependencies)",
+      "area": "size_limits",
+      "detail": "3 place(s) in 1 of 43 file(s) fix the size of a signature or public key without naming its algorithm",
       "status": "checked"
+    },
+    {
+      "area": "osv_advisories",
+      "detail": "341 pinned packages queried at OSV.dev; 13 affected (3 of them only in development or build dependencies)",
+      "status": "checked"
+    },
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
     }
   ],
   "coverage_grouped": [
@@ -609,12 +589,12 @@
     {
       "area": "source_code",
       "status": "checked",
-      "count": 46,
-      "rows": 46,
+      "count": 43,
+      "rows": 43,
       "examples": [
-        "src/action.rs: 392 lines scanned with 17 rule patterns and 340 registry patterns; 205 lines in #[cfg(test)] modules ignored",
-        "src/address.rs: 101 lines scanned with 17 rule patterns and 340 registry patterns; 20 lines in #[cfg(test)] modules ignored",
-        "src/builder.rs: 3316 lines scanned with 17 rule patterns and 340 registry patterns; 1149 lines in #[cfg(test)] modules ignored"
+        "src/action.rs: 392 lines scanned with 34 rule patterns and 547 registry patterns; 205 lines in #[cfg(test)] modules ignored",
+        "src/address.rs: 101 lines scanned with 34 rule patterns and 547 registry patterns; 20 lines in #[cfg(test)] modules ignored",
+        "src/builder.rs: 3316 lines scanned with 34 rule patterns and 547 registry patterns; 1149 lines in #[cfg(test)] modules ignored"
       ]
     },
     {
@@ -623,7 +603,7 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "random-number generation: 46 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
+        "random-number generation: 43 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
       ]
     },
     {
@@ -636,23 +616,58 @@
       ]
     },
     {
+      "area": "size_limits",
+      "status": "checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "3 place(s) in 1 of 43 file(s) fix the size of a signature or public key without naming its algorithm"
+      ]
+    },
+    {
       "area": "osv_advisories",
       "status": "checked",
       "count": 1,
       "rows": 1,
       "examples": [
-        "341 pinned packages queried at OSV.dev; 12 affected (2 of them only in development or build dependencies)"
+        "341 pinned packages queried at OSV.dev; 13 affected (3 of them only in development or build dependencies)"
+      ]
+    },
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
       ]
     }
   ],
-  "not_checked": [],
-  "not_checked_grouped": [],
+  "not_checked": [
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
+    }
+  ],
+  "not_checked_grouped": [
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
+    }
+  ],
   "compact_at": 30,
   "authorization": null,
   "assets": {
     "registered": [],
     "examined_inputs": [
-      "341 pinned packages queried at OSV.dev; 12 affected (2 of them only in development or build dependencies)",
+      "3 place(s) in 1 of 43 file(s) fix the size of a signature or public key without naming its algorithm",
+      "341 pinned packages queried at OSV.dev; 13 affected (3 of them only in development or build dependencies)",
       "Cargo.lock",
       "Cargo.toml",
       "key settings with a fallback in the code",
@@ -665,9 +680,6 @@
       "src/bundle/commitments.rs",
       "src/circuit.rs",
       "src/circuit/commit_ivk.rs",
-      "src/circuit/fingerprint/mod.rs",
-      "src/circuit/fingerprint/random.rs",
-      "src/circuit/fingerprint/rejected.rs",
       "src/circuit/gadget.rs",
       "src/circuit/gadget/add_chip.rs",
       "src/circuit/note_commit.rs",
@@ -713,7 +725,7 @@
       "high": 0,
       "medium": 7,
       "low": 4,
-      "info": 7
+      "info": 8
     },
     "by_classification": {
       "confirmed_vulnerability": 0,
@@ -721,18 +733,18 @@
       "confirmed_misconfiguration": 0,
       "potential_crypto_risk": 0,
       "pq_long_term_risk": 6,
-      "improvement": 6,
+      "improvement": 7,
       "insufficient_data": 1
     },
-    "total": 18,
+    "total": 19,
     "posture_index": 91,
-    "pq_vulnerable_share": 63.6,
-    "inventory_total": 66,
+    "pq_vulnerable_share": 62.5,
+    "inventory_total": 64,
     "inventory_by_quantum_status": {
       "grover_margin": 1,
       "grover_reduced": 3,
       "not_applicable": 20,
-      "vulnerable_shor": 42
+      "vulnerable_shor": 40
     },
     "inventory_by_origin": {
       "dependency": {
@@ -740,15 +752,15 @@
         "vulnerable_shor": 0
       },
       "own": {
-        "total": 46,
-        "vulnerable_shor": 42
+        "total": 44,
+        "vulnerable_shor": 40
       }
     }
   },
   "findings": [
     {
-      "id": "aaa6e9f5-7329-45aa-961f-2e6b2203fd00",
-      "public_id": "QSI-2026-48387",
+      "id": "a8429b8d-3a7c-4a9e-a271-bdb36fd35320",
+      "public_id": "QSI-2026-71854",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый Pedersen commitment: пороговая подпись и протоколы MPC (14 файл(ов))",
       "description": "98 упоминаний Pedersen commitment в 14 файл(ах), например src/action.rs:12. Роль по путям, именам функций и соседнему коду: пороговая подпись и протоколы MPC. Paillier, обязательства Педерсена и доказательства на дискретном логарифме внутри пороговых ECDSA и EdDSA ломаются алгоритмом Шора; постквантовая пороговая схема — это смена протокола, а не параметра.",
@@ -767,8 +779,8 @@
       "triage": null,
       "affected_asset": "source-code:Pedersen commitment:threshold_mpc",
       "data_source": "src/action.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.809334+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:10:53.977504+00:00",
       "risk_score": 35.6,
       "risk_breakdown": {
         "mosca": {
@@ -864,8 +876,8 @@
           "content": "   11 |     primitives::redpallas::{self, SpendAuth},\n   12 |     value::ValueCommitment,\n   13 | };",
           "content_sha256": "e5d8830b9f60595446d63c29d4904e1b0929f88ea9cc24cedf1f95113d96aa54",
           "source_sha256": "3f80c4d1ee3bed8fc4548c26fddd425c6727cea87758b4f4fe8843fec98902af",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.821556+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:53.992882+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/action.rs#L12"
         },
         {
@@ -875,8 +887,8 @@
           "content": "   34 |     /// A commitment to the net value created or consumed by this action.\n   35 |     cv_net: ValueCommitment,\n   36 |     /// The authorization for this action.",
           "content_sha256": "972403f772b62fb7f315b39c8842d56e99d3bf5e0aac977ceb207f4bad05cae6",
           "source_sha256": "3f80c4d1ee3bed8fc4548c26fddd425c6727cea87758b4f4fe8843fec98902af",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.821565+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:53.992892+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/action.rs#L35"
         },
         {
@@ -886,8 +898,8 @@
           "content": "   61 |         encrypted_note: TransmittedNoteCiphertext,\n   62 |         cv_net: ValueCommitment,\n   63 |         authorization: T,",
           "content_sha256": "824f61a2a3abdd887f8106d29a20c9778b28a3a1eb7379cc89164222a8bba71e",
           "source_sha256": "3f80c4d1ee3bed8fc4548c26fddd425c6727cea87758b4f4fe8843fec98902af",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.821569+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:53.992896+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/action.rs#L62"
         },
         {
@@ -897,8 +909,8 @@
           "content": "   22 |     tree::{Anchor, MerklePath},\n   23 |     value::{self, BalanceError, NoteValue, ValueCommitTrapdoor, ValueCommitment, ValueSum},\n   24 |     Proof,",
           "content_sha256": "82bbd588ddd2f3212ccfc607449a81f488a0f4a1c15bdd6d1d14502fa12e6553",
           "source_sha256": "4535e4fd73b38529e6d3ac88b337a335df35eb64734cba074a506554640a4a81",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.821574+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:53.992900+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/builder.rs#L23"
         },
         {
@@ -908,8 +920,8 @@
           "content": "  560 |         &self,\n  561 |         cv_net: &ValueCommitment,\n  562 |         nf_old: Nullifier,",
           "content_sha256": "bf43470bb74580f5684224cdf375be40ae62938b5cb7d392e1c963506647113b",
           "source_sha256": "4535e4fd73b38529e6d3ac88b337a335df35eb64734cba074a506554640a4a81",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.821579+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:53.992904+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/builder.rs#L561"
         },
         {
@@ -919,8 +931,8 @@
           "content": "  599 |         self,\n  600 |         cv_net: &ValueCommitment,\n  601 |         nf_old: Nullifier,",
           "content_sha256": "b8bc237c3ba4c3e6683dbdf21c8e8fddf2b5ddcf3d157a293e4d6b3410574036",
           "source_sha256": "4535e4fd73b38529e6d3ac88b337a335df35eb64734cba074a506554640a4a81",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.821583+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:53.992907+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/builder.rs#L600"
         },
         {
@@ -930,8 +942,8 @@
           "content": "   29 |     tree::Anchor,\n   30 |     value::{ValueCommitTrapdoor, ValueCommitment, ValueSum},\n   31 |     Proof, ProtocolVersion, ValuePool,",
           "content_sha256": "9657b354fe5a1def177280be196c1d882e0269df8475a49977833b6ed8a30bb2",
           "source_sha256": "2b2071844373ac89aed0533ec5734ba9f241a977158ced05f9f1734b80215737",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.821588+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:53.992910+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/bundle.rs#L30"
         },
         {
@@ -941,8 +953,8 @@
           "content": "  772 |             .map(|a| a.cv_net())\n  773 |             .sum::<ValueCommitment>()\n  774 |             - ValueCommitment::derive(",
           "content_sha256": "65682451219d3eeaaf00c0b737928e8685d5b814d76d992c118d59a95d721ae0",
           "source_sha256": "2b2071844373ac89aed0533ec5734ba9f241a977158ced05f9f1734b80215737",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.821592+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:53.992914+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/bundle.rs#L773"
         },
         {
@@ -952,8 +964,8 @@
           "content": "  773 |             .sum::<ValueCommitment>()\n  774 |             - ValueCommitment::derive(\n  775 |                 ValueSum::from_raw(self.value_balance.into()),",
           "content_sha256": "667aaf19ff04cd8e52e0be57a2c46c9694e11fc555cc16eb1233912af2444e54",
           "source_sha256": "2b2071844373ac89aed0533ec5734ba9f241a977158ced05f9f1734b80215737",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.821597+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:53.992917+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/bundle.rs#L774"
         },
         {
@@ -963,15 +975,15 @@
           "content": "   43 |     tree::{Anchor, MerkleHashOrchard},\n   44 |     value::{NoteValue, ValueCommitTrapdoor, ValueCommitment},\n   45 | };",
           "content_sha256": "350ccda8f79df0f8ca95418c29b13ca81627d6d528168fab0603d8e7a1ef19d6",
           "source_sha256": "ce6506c490ce3ebea6ac833432052a8928051c5bea34bb5cdea22ce9ac49600c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.821602+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:53.992920+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit.rs#L44"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования Pedersen commitment в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите Pedersen commitment (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -986,7 +998,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию Pedersen commitment на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с Pedersen commitment на систему доказательств на хешах, когда её поддержит протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -996,14 +1008,14 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь Pedersen commitment только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "195b0e60-f5f4-45f0-87ba-0f443cc4c3c8",
-      "public_id": "QSI-2026-48391",
+      "id": "83e9d656-4040-4fb5-b901-e9b5f62676dd",
+      "public_id": "QSI-2026-71858",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый RedDSA: подпись транзакций и сообщений (1 файл(ов))",
       "description": "3 упоминаний RedDSA в 1 файл(ах), например src/pczt/tx_extractor.rs:39. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.",
@@ -1022,8 +1034,8 @@
       "triage": null,
       "affected_asset": "source-code:RedDSA:transaction_signing",
       "data_source": "src/pczt/tx_extractor.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.852276+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.027280+00:00",
       "risk_score": 35.6,
       "risk_breakdown": {
         "mosca": {
@@ -1119,8 +1131,8 @@
           "content": "   38 |                     .clone()\n   39 |                     .ok_or(TxExtractorError::MissingSpendAuthSig)\n   40 |             },",
           "content_sha256": "976eedb3b42e2e84d0655680233dd3730528683449eeffb89a5dda86ef97c0af",
           "source_sha256": "8aafd9b876be6fdd1f52cf5ee572ac9c84768ea0a909310012e6ac07b00f43c8",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.864291+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.043479+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/pczt/tx_extractor.rs#L39"
         },
         {
@@ -1130,8 +1142,8 @@
           "content": "  131 |     /// The Transaction Extractor role requires all `spend_auth_sig` fields to be set.\n  132 |     MissingSpendAuthSig,\n  133 |     /// The value sum does not fit into a `valueBalance`.",
           "content_sha256": "e67b814c2d11524bb235cd195a6ef25354ecd72df8cfb248e3f448bd69a1ed1e",
           "source_sha256": "8aafd9b876be6fdd1f52cf5ee572ac9c84768ea0a909310012e6ac07b00f43c8",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.864300+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.043488+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/pczt/tx_extractor.rs#L132"
         },
         {
@@ -1141,15 +1153,15 @@
           "content": "  182 |             ),\n  183 |             TxExtractorError::MissingSpendAuthSig => write!(\n  184 |                 f,",
           "content_sha256": "9312355404236df59bd148d1ceb0843e9e5ff699e6eee60c41208b13c957238d",
           "source_sha256": "8aafd9b876be6fdd1f52cf5ee572ac9c84768ea0a909310012e6ac07b00f43c8",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.864304+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.043491+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/pczt/tx_extractor.rs#L183"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования RedDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите RedDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -1164,7 +1176,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию RedDSA на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с RedDSA на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -1174,19 +1186,19 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь RedDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "6493efab-2a75-4a96-a498-3cc3da54b138",
-      "public_id": "QSI-2026-48388",
+      "id": "b00b9a13-5f0c-47e2-ad8b-a3777ae2d0f6",
+      "public_id": "QSI-2026-71855",
       "rule_id": "CODE-QV-ASYMMETRIC",
-      "title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (16 файл(ов))",
-      "description": "38 упоминаний Halo 2 (IPA) в 16 файл(ах), например src/builder.rs:175. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
+      "title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (13 файл(ов))",
+      "description": "29 упоминаний Halo 2 (IPA) в 13 файл(ах), например src/builder.rs:175. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
       "impact": "Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).",
-      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости.",
+      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на систему доказательств на хешах, когда её поддержит протокол; введите уровень абстракции для криптогибкости.",
       "retest": "Повторите инвентаризацию после рефакторинга.",
       "limitations": "Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.",
       "method": "Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.",
@@ -1200,8 +1212,8 @@
       "triage": null,
       "affected_asset": "source-code:Halo 2 (IPA):general",
       "data_source": "src/builder.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.817981+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:10:53.986802+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -1297,8 +1309,8 @@
           "content": "  174 |     #[cfg(feature = \"circuit\")]\n  175 |     Proof(halo2_proofs::plonk::Error),\n  176 |     /// An overflow error occurred while attempting to construct the value",
           "content_sha256": "aa83a0541362884c99cd3d1433eec24bc6c4475c901e2c35fa61d27a241a065f",
           "source_sha256": "4535e4fd73b38529e6d3ac88b337a335df35eb64734cba074a506554640a4a81",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.836661+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.010952+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/builder.rs#L175"
         },
         {
@@ -1308,8 +1320,8 @@
           "content": "  212 |             #[cfg(feature = \"circuit\")]\n  213 |             Proof(halo2_proofs::plonk::Error::InvalidInstances) => f.write_str(\n  214 |                 \"Could not create proof: provided instances do not match the circuit, or \\",
           "content_sha256": "7a6ff77cfe4f75248f1186fbcbef8d52745123f76c045b8e3f8e2244390c2ddf",
           "source_sha256": "4535e4fd73b38529e6d3ac88b337a335df35eb64734cba074a506554640a4a81",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.836670+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.010960+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/builder.rs#L213"
         },
         {
@@ -1319,8 +1331,8 @@
           "content": "  262 | #[cfg(feature = \"circuit\")]\n  263 | impl From<halo2_proofs::plonk::Error> for BuildError {\n  264 |     fn from(e: halo2_proofs::plonk::Error) -> Self {",
           "content_sha256": "a5ee79a37e37bfee599723658b682905117aa8e496e2ff64ea07eac3cf1e7b6f",
           "source_sha256": "4535e4fd73b38529e6d3ac88b337a335df35eb64734cba074a506554640a4a81",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.836675+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.010963+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/builder.rs#L263"
         },
         {
@@ -1330,8 +1342,8 @@
           "content": "  993 |     #[cfg(feature = \"circuit\")]\n  994 |     pub fn verify_proof(&self, vk: &VerifyingKey) -> Result<(), halo2_proofs::plonk::Error> {\n  995 |         self.authorization()",
           "content_sha256": "b85407df5b82b26e5f80fbcacf4d713d31af30e8f446961c0fe8e5e0cf6e9f79",
           "source_sha256": "2b2071844373ac89aed0533ec5734ba9f241a977158ced05f9f1734b80215737",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.836680+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.010967+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/bundle.rs#L994"
         },
         {
@@ -1341,8 +1353,8 @@
           "content": "    3 | \n    4 | use halo2_proofs::plonk;\n    5 | use pasta_curves::vesta;",
           "content_sha256": "b344fb383055e558ec2ee08c9aac997d0a054e34fdde166d7893a529801c5d6d",
           "source_sha256": "3358e5fdd1400d3801b8df3b7ea36acd21a1d04ee53665e4da1d40c3fc16a880",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.836684+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.010971+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/bundle/batch.rs#L4"
         },
         {
@@ -1352,8 +1364,8 @@
           "content": "    5 | use group::{Curve, GroupEncoding};\n    6 | use halo2_proofs::{\n    7 |     circuit::{floor_planner, Layouter, Value},",
           "content_sha256": "a5ec358aa8647a7a4521e411f7053ad1f909f4e4897f732e86819baae2a48a9d",
           "source_sha256": "ce6506c490ce3ebea6ac833432052a8928051c5bea34bb5cdea22ce9ac49600c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.836689+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.010974+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit.rs#L6"
         },
         {
@@ -1363,8 +1375,8 @@
           "content": "   45 | };\n   46 | use halo2_gadgets::{\n   47 |     ecc::{",
           "content_sha256": "67027352377c7215dca0e0220c2898dcfc4882e7a9d53d2d0fdeb0e073efb778",
           "source_sha256": "ce6506c490ce3ebea6ac833432052a8928051c5bea34bb5cdea22ce9ac49600c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.836694+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.010977+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit.rs#L46"
         },
         {
@@ -1374,8 +1386,8 @@
           "content": " 1083 | pub struct VerifyingKey {\n 1084 |     pub(crate) params: halo2_proofs::poly::commitment::Params<vesta::Affine>,\n 1085 |     pub(crate) vk: plonk::VerifyingKey<vesta::Affine>,",
           "content_sha256": "469460fd1efe3a59a4dcb07be54ba4465e76e25c1d61e4426fb9a829ad476467",
           "source_sha256": "ce6506c490ce3ebea6ac833432052a8928051c5bea34bb5cdea22ce9ac49600c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.836698+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.010981+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit.rs#L1084"
         },
         {
@@ -1385,8 +1397,8 @@
           "content": "   10 | use group::ff::{Field, PrimeField};\n   11 | use halo2_proofs::{\n   12 |     circuit::{AssignedCell, Layouter, Value},",
           "content_sha256": "e0dce980da151ec8b1d48997a87add72640da9eb8848c99094286856261ecdfb",
           "source_sha256": "f6f69debeac9cee654c51c31851a05e2b1ef1466fd9b750d93df3ed8fd8dcaeb",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.836703+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.010984+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit/commit_ivk.rs#L11"
         },
         {
@@ -1396,15 +1408,15 @@
           "content": "   18 | use crate::constants::{OrchardCommitDomains, OrchardFixedBases, OrchardHashDomains, T_P};\n   19 | use halo2_gadgets::{\n   20 |     ecc::{chip::EccChip, ScalarFixed, X},",
           "content_sha256": "d691a5d17cf21c26fa80b85ace59e4621e6696de2ad130975b848c2587fd9d8d",
           "source_sha256": "f6f69debeac9cee654c51c31851a05e2b1ef1466fd9b750d93df3ed8fd8dcaeb",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.836707+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.010988+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit/commit_ivk.rs#L19"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования Halo 2 (IPA) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите Halo 2 (IPA) (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -1419,7 +1431,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию Halo 2 (IPA) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с Halo 2 (IPA) на систему доказательств на хешах, когда её поддержит протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -1429,19 +1441,19 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь Halo 2 (IPA) только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "1ebdc4a0-7b70-4bbd-86a4-0b52df485556",
-      "public_id": "QSI-2026-48389",
+      "id": "63920c08-5340-449e-9295-88591f22db30",
+      "public_id": "QSI-2026-71856",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый RedDSA: роль не определена (1 файл(ов))",
       "description": "1 упоминаний RedDSA в 1 файл(ах), например src/bundle/batch.rs:141. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
       "impact": "Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).",
-      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости.",
+      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовую схему подписи, которую примет сеть или протокол; введите уровень абстракции для криптогибкости.",
       "retest": "Повторите инвентаризацию после рефакторинга.",
       "limitations": "Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.",
       "method": "Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.",
@@ -1455,8 +1467,8 @@
       "triage": null,
       "affected_asset": "source-code:RedDSA:general",
       "data_source": "src/bundle/batch.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.834075+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.008369+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -1552,15 +1564,15 @@
           "content": "  140 |             Err(e) => {\n  141 |                 debug!(\"RedPallas batch validation failed: {}\", e);\n  142 |                 false",
           "content_sha256": "cd05302928e4635fd465edcdb188eb27d7b531b4c24d08727d7cb530c642440c",
           "source_sha256": "3358e5fdd1400d3801b8df3b7ea36acd21a1d04ee53665e4da1d40c3fc16a880",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.846091+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.021246+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/bundle/batch.rs#L141"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования RedDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите RedDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -1575,7 +1587,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию RedDSA на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с RedDSA на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -1585,19 +1597,19 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь RedDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "ea8542c9-549a-4390-a2e6-bbf2b821b1ac",
-      "public_id": "QSI-2026-48390",
+      "id": "ac26b518-04ee-4d5f-a32d-ed6ef6f35de4",
+      "public_id": "QSI-2026-71857",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый Sinsemilla: роль не определена (9 файл(ов))",
       "description": "61 упоминаний Sinsemilla в 9 файл(ах), например src/circuit.rs:53. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.",
       "impact": "Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).",
-      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости.",
+      "recommendation": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на хеш без структуры алгебраической группы (Poseidon, SHA-2, SHA-3, BLAKE2/3); введите уровень абстракции для криптогибкости.",
       "retest": "Повторите инвентаризацию после рефакторинга.",
       "limitations": "Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.",
       "method": "Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.",
@@ -1611,8 +1623,8 @@
       "triage": null,
       "affected_asset": "source-code:Sinsemilla:general",
       "data_source": "src/circuit.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.843489+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.018352+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -1708,8 +1720,8 @@
           "content": "   52 |     poseidon::{primitives as poseidon, Pow5Chip as PoseidonChip, Pow5Config as PoseidonConfig},\n   53 |     sinsemilla::{\n   54 |         chip::{SinsemillaChip, SinsemillaConfig},",
           "content_sha256": "5cfdaf4aa8e3530135c304111a3ad9c253e74031e78b5c3c46d39f873ce7ff4c",
           "source_sha256": "ce6506c490ce3ebea6ac833432052a8928051c5bea34bb5cdea22ce9ac49600c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.854707+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.029801+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit.rs#L53"
         },
         {
@@ -1719,8 +1731,8 @@
           "content": "   53 |     sinsemilla::{\n   54 |         chip::{SinsemillaChip, SinsemillaConfig},\n   55 |         merkle::{",
           "content_sha256": "35cb3cc6b4ce753a858f7094a10cc562e7e8282bb89f6d7eba16def3a1e81e77",
           "source_sha256": "ce6506c490ce3ebea6ac833432052a8928051c5bea34bb5cdea22ce9ac49600c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.854716+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.029808+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit.rs#L54"
         },
         {
@@ -1730,8 +1742,8 @@
           "content": "  104 |     merkle_config_2: MerkleConfig<OrchardHashDomains, OrchardCommitDomains, OrchardFixedBases>,\n  105 |     sinsemilla_config_1:\n  106 |         SinsemillaConfig<OrchardHashDomains, OrchardCommitDomains, OrchardFixedBases>,",
           "content_sha256": "ffc3a9cefb7347d291e61139893647a6d7c03e5eb7134ab6003c71089e45f863",
           "source_sha256": "ce6506c490ce3ebea6ac833432052a8928051c5bea34bb5cdea22ce9ac49600c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.854721+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.029812+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit.rs#L105"
         },
         {
@@ -1741,8 +1753,8 @@
           "content": "   20 |     ecc::{chip::EccChip, ScalarFixed, X},\n   21 |     sinsemilla::{chip::SinsemillaChip, CommitDomain, Message, MessagePiece},\n   22 |     utilities::{bool_check, RangeConstrained},",
           "content_sha256": "e288e7407359fe86c8dfb11546b83d626e4495da73a5542b6d1ee1b793799ab3",
           "source_sha256": "f6f69debeac9cee654c51c31851a05e2b1ef1466fd9b750d93df3ed8fd8dcaeb",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.854726+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.029815+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit/commit_ivk.rs#L21"
         },
         {
@@ -1752,8 +1764,8 @@
           "content": "  260 |     pub(in crate::circuit) fn commit_ivk(\n  261 |         sinsemilla_chip: SinsemillaChip<\n  262 |             OrchardHashDomains,",
           "content_sha256": "f3a1b25ca018b62f8f7ae98c67dcafde74a4ca70019a617818d61af487becc65",
           "source_sha256": "f6f69debeac9cee654c51c31851a05e2b1ef1466fd9b750d93df3ed8fd8dcaeb",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.854730+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.029818+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit/commit_ivk.rs#L261"
         },
         {
@@ -1763,8 +1775,8 @@
           "content": "  272 |     ) -> Result<X<pallas::Affine, EccChip<OrchardFixedBases>>, Error> {\n  273 |         let lookup_config = sinsemilla_chip.config().lookup_config();\n  274 | ",
           "content_sha256": "bb5744fcd3a4303abe48dd365fd01940038f6ae7b2f3ebd305f25799e2bece09",
           "source_sha256": "f6f69debeac9cee654c51c31851a05e2b1ef1466fd9b750d93df3ed8fd8dcaeb",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.854735+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.029821+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit/commit_ivk.rs#L273"
         },
         {
@@ -1774,8 +1786,8 @@
           "content": "   19 |     },\n   20 |     sinsemilla::{chip::SinsemillaChip, merkle::chip::MerkleChip},\n   21 | };",
           "content_sha256": "197036e6dc95da5e1c46294e6464d7e201c68884abc672861bec1a9cdd0a3309",
           "source_sha256": "46110394daa01a948e50e899840a44fd5095ce5daea259f1a6f280316763d820",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.854739+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.029825+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit/gadget.rs#L20"
         },
         {
@@ -1785,8 +1797,8 @@
           "content": "   45 | \n   46 |     pub(super) fn sinsemilla_chip_1(\n   47 |         &self,",
           "content_sha256": "68451e2605261fd9ccef4ef33d6d3061da2e1721512fe5543fe00362cdc038fc",
           "source_sha256": "46110394daa01a948e50e899840a44fd5095ce5daea259f1a6f280316763d820",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.854744+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.029828+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit/gadget.rs#L46"
         },
         {
@@ -1796,8 +1808,8 @@
           "content": "   47 |         &self,\n   48 |     ) -> SinsemillaChip<OrchardHashDomains, OrchardCommitDomains, OrchardFixedBases> {\n   49 |         SinsemillaChip::construct(self.sinsemilla_config_1.clone())",
           "content_sha256": "0e7e45ddcf19d38afa525a0ba29131ecdf8c513e66bfb166e642678bd6da0c1d",
           "source_sha256": "46110394daa01a948e50e899840a44fd5095ce5daea259f1a6f280316763d820",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.854748+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.029831+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit/gadget.rs#L48"
         },
         {
@@ -1807,15 +1819,15 @@
           "content": "   27 |     },\n   28 |     sinsemilla::{\n   29 |         chip::{SinsemillaChip, SinsemillaConfig},",
           "content_sha256": "301d50ca2c9b51fc5eb073ab9d33caa643b759c469eb7005174941ee14ba6945",
           "source_sha256": "f44b6fa63163cf0f297d2dafdcd029bb9a3dfb3587b675853cb3a1a00a101c10",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.854753+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.029834+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/circuit/note_commit.rs#L28"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования Sinsemilla в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите Sinsemilla (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -1830,7 +1842,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию Sinsemilla на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с Sinsemilla на хеш без структуры алгебраической группы (Poseidon, SHA-2, SHA-3, BLAKE2/3); срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -1840,14 +1852,14 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь Sinsemilla только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "ce2ba4d6-c205-496a-b4be-810ffee78eae",
-      "public_id": "QSI-2026-48392",
+      "id": "00b605c2-31ae-49ff-9e00-ecd614c00338",
+      "public_id": "QSI-2026-71859",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый RedDSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (1 файл(ов))",
       "description": "14 упоминаний RedDSA в 1 файл(ах), например src/primitives/redpallas.rs:11. Роль по путям, именам функций и соседнему коду: аутентификация и идентификация (сертификаты, токены, аттестация устройств). Краткоживущая аутентификация безопасна до появления CRQC; долгоживущим идентификаторам (аттестация устройств, ключи УЦ и SSH) план нужен раньше.",
@@ -1866,8 +1878,8 @@
       "triage": null,
       "affected_asset": "source-code:RedDSA:authentication",
       "data_source": "src/primitives/redpallas.rs",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.861512+00:00",
+      "analyzer": "source_code 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.040202+00:00",
       "risk_score": 34.2,
       "risk_breakdown": {
         "mosca": {
@@ -1963,8 +1975,8 @@
           "content": "   10 | #[cfg(feature = \"std\")]\n   11 | pub use reddsa::batch;\n   12 | ",
           "content_sha256": "20b6c92840064dacb9b8f031eeaf5f58e8cf7007b1806e45b2bbe3db75ffaed7",
           "source_sha256": "f9bde36b81685daaa0076e730d4b3e52bbb1a4958d8de9279124e9b1584b32fa",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.871494+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.052645+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/primitives/redpallas.rs#L11"
         },
         {
@@ -1974,8 +1986,8 @@
           "content": "   16 | /// A RedPallas signature type.\n   17 | pub trait SigType: reddsa::SigType + private::Sealed {}\n   18 | ",
           "content_sha256": "e55901da5d1f5bf297e719b3ebb973481517bcb88cea54bd0fc519a61ef00e84",
           "source_sha256": "f9bde36b81685daaa0076e730d4b3e52bbb1a4958d8de9279124e9b1584b32fa",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.871503+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.052655+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/primitives/redpallas.rs#L17"
         },
         {
@@ -1985,15 +1997,15 @@
           "content": "   19 | /// A type variable corresponding to an Orchard spend authorization signature.\n   20 | pub type SpendAuth = reddsa::orchard::SpendAuth;\n   21 | impl SigType for SpendAuth {}",
           "content_sha256": "ed5fe6cfa4b058c5b2858ece79aa91869d5bb15599ac1e81b25c0c8dbced81cd",
           "source_sha256": "f9bde36b81685daaa0076e730d4b3e52bbb1a4958d8de9279124e9b1584b32fa",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.871508+00:00",
+          "collector": "source_code 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.052658+00:00",
           "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/primitives/redpallas.rs#L20"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования RedDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите RedDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -2008,7 +2020,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию RedDSA на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с RedDSA на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -2018,14 +2030,14 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь RedDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "7fad0bae-8109-4929-b569-3a938879d02f",
-      "public_id": "QSI-2026-48402",
+      "id": "b9853605-1f65-4bef-a84f-6afdfd419bc1",
+      "public_id": "QSI-2026-71870",
       "rule_id": "DEP-KNOWN-ADVISORY",
       "title": "rustix 0.38.11 затронут GHSA-c827-hfw6-qwvm (CVE-2024-43806)",
       "description": "OSV.dev сообщает GHSA-c827-hfw6-qwvm (CVE-2024-43806) для пакета crates.io rustix версии 0.38.11: rustix's `rustix::fs::Dir` iterator with the `linux_raw` backend can cause memory explosion. Ни один исходный файл продукта не импортирует rustix: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.",
@@ -2045,8 +2057,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/rustix@0.38.11",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.920832+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.104296+00:00",
       "risk_score": 33.1,
       "risk_breakdown": {
         "cvss": {
@@ -2121,8 +2133,8 @@
           "content": "{\"id\": \"GHSA-c827-hfw6-qwvm\", \"aliases\": [\"CVE-2024-43806\"], \"modified\": \"2026-09-10T03:50:03.698097046Z\", \"summary\": \"rustix's `rustix::fs::Dir` iterator with the `linux_raw` backend can cause memory explosion\", \"severity\": [{\"type\": \"CVSS_V3\", \"score\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H\"}], \"declared_in_manifest\": false}",
           "content_sha256": "9c2468db6c4225cd0b638f111cbc67a3f01a6b4433bdbe4c9b587cb7712c486e",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.927830+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.111824+00:00",
           "url": "https://osv.dev/vulnerability/GHSA-c827-hfw6-qwvm"
         }
       ],
@@ -2145,8 +2157,8 @@
       ]
     },
     {
-      "id": "56d0ff30-353e-46ca-bfc6-e4fd02e75cdb",
-      "public_id": "QSI-2026-48401",
+      "id": "c3a95139-a210-4a6e-9c17-cff2bf62d601",
+      "public_id": "QSI-2026-71869",
       "rule_id": "DEP-KNOWN-ADVISORY",
       "title": "rand 0.8.5 затронут GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097)",
       "description": "OSV.dev сообщает GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097) для пакета crates.io rand версии 0.8.5: Rand is unsound with a custom logger using rand::rng(). Проверенный код называет rand::rng: затронутый код может быть достижим.",
@@ -2166,8 +2178,8 @@
       "reachability": "referenced",
       "affected_asset": "dependency:crates.io/rand@0.8.5",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.915480+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.099131+00:00",
       "risk_score": 39.2,
       "risk_breakdown": {
         "score": 39.2,
@@ -2222,8 +2234,8 @@
           "content": "{\"id\": \"GHSA-cq8v-f236-94qc\", \"aliases\": [\"RUSTSEC-2026-0097\"], \"modified\": \"2026-09-10T03:50:43.958966498Z\", \"summary\": \"Rand is unsound with a custom logger using rand::rng()\", \"severity\": null, \"declared_in_manifest\": true}",
           "content_sha256": "a61cde8ef254431f750cff43ce8ebe999ba61525990761c3c15b83d24b6124b6",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.922732+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.106318+00:00",
           "url": "https://osv.dev/vulnerability/GHSA-cq8v-f236-94qc"
         }
       ],
@@ -2246,11 +2258,11 @@
       ]
     },
     {
-      "id": "c5739334-340f-4154-bf3f-ca7f228d01d0",
-      "public_id": "QSI-2026-48395",
+      "id": "fcd6e2db-3a7f-4761-a201-31030ef2eeb7",
+      "public_id": "QSI-2026-71863",
       "rule_id": "DEP-ADVISORY-UNRATED",
       "title": "anyhow 1.0.75 затронут RUSTSEC-2026-0190 (без оценки серьёзности)",
-      "description": "OSV.dev сообщает RUSTSEC-2026-0190 для пакета crates.io anyhow версии 1.0.75: Unsoundness in `Error::downcast_mut()`. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Ни один исходный файл продукта не импортирует anyhow: он приходит через другие зависимости, и как они его используют, не прослеживалось. Проверенный код не упоминает затронутые функции (anyhow::Error::downcast_mut); anyhow приходит через другие зависимости, которые могут их вызывать.",
+      "description": "OSV.dev сообщает RUSTSEC-2026-0190 для пакета crates.io anyhow версии 1.0.75: Unsoundness in `Error::downcast_mut()`. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Проверенный код не упоминает затронутые функции (anyhow::Error::downcast_mut); anyhow приходит через другие зависимости, которые могут их вызывать.",
       "impact": "Неизвестно без разбора: прочитайте бюллетень и проверьте, достижим ли затронутый код в вашей сборке.",
       "recommendation": "Разберите бюллетень; если он применим, обновите до исправленной версии (1.0.103).",
       "retest": "Повторите сканирование зависимостей после обновления.",
@@ -2267,8 +2279,8 @@
       "reachability": "not_referenced",
       "affected_asset": "dependency:crates.io/anyhow@1.0.75",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.880907+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.068714+00:00",
       "risk_score": 20.3,
       "risk_breakdown": {
         "score": 20.3,
@@ -2323,8 +2335,8 @@
           "content": "{\"id\": \"RUSTSEC-2026-0190\", \"aliases\": [], \"modified\": \"2026-06-29T14:15:03.650725453Z\", \"summary\": \"Unsoundness in `Error::downcast_mut()`\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "12d4b3eeb5a7dc67549bc112051813542621c4c3bb2d3ddfb353886e687f8013",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.889559+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.075448+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0190"
         }
       ],
@@ -2347,8 +2359,8 @@
       ]
     },
     {
-      "id": "50887a79-7881-4add-a9a0-5a9367fd2653",
-      "public_id": "QSI-2026-48397",
+      "id": "f5ece658-4518-4392-8923-9f05ca2a3e94",
+      "public_id": "QSI-2026-71865",
       "rule_id": "DEP-ADVISORY-UNRATED",
       "title": "crossbeam-epoch 0.9.15 затронут RUSTSEC-2026-0204 (без оценки серьёзности)",
       "description": "OSV.dev сообщает RUSTSEC-2026-0204 для пакета crates.io crossbeam-epoch версии 0.9.15: Invalid pointer dereference in `fmt::Pointer` impl for `Atomic` and `Shared` when the underlying pointer is invalid. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Ни один исходный файл продукта не импортирует crossbeam-epoch: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.",
@@ -2368,8 +2380,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/crossbeam-epoch@0.9.15",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.893373+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.078696+00:00",
       "risk_score": 20.3,
       "risk_breakdown": {
         "score": 20.3,
@@ -2424,8 +2436,8 @@
           "content": "{\"id\": \"RUSTSEC-2026-0204\", \"aliases\": [], \"modified\": \"2026-07-06T22:30:04.159269138Z\", \"summary\": \"Invalid pointer dereference in `fmt::Pointer` impl for `Atomic` and `Shared` when the underlying pointer is invalid\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "87f069b4fa857d22ba2571deff7f541f4622924fb5fc8545cd46d35b7d427b95",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.901099+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.085930+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0204"
         }
       ],
@@ -2448,8 +2460,8 @@
       ]
     },
     {
-      "id": "014aa67b-f857-4351-8c22-26e6c3c06ad0",
-      "public_id": "QSI-2026-48398",
+      "id": "d0243e2c-7f2a-4dcc-bd4f-7679972f34fc",
+      "public_id": "QSI-2026-71866",
       "rule_id": "DEP-ADVISORY-UNRATED",
       "title": "ctutils 0.4.2 затронут RUSTSEC-2026-0385 (без оценки серьёзности)",
       "description": "OSV.dev сообщает RUSTSEC-2026-0385 для пакета crates.io ctutils версии 0.4.2: Non-constant-time mask generation and `u128` comparisons. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Ни один исходный файл продукта не импортирует ctutils: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.",
@@ -2469,8 +2481,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/ctutils@0.4.2",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.899286+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.084270+00:00",
       "risk_score": 20.3,
       "risk_breakdown": {
         "score": 20.3,
@@ -2525,8 +2537,8 @@
           "content": "{\"id\": \"RUSTSEC-2026-0385\", \"aliases\": [], \"modified\": \"2026-10-23T08:30:02.389575143Z\", \"summary\": \"Non-constant-time mask generation and `u128` comparisons\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "200470326c8a5ad19deb3639dff41d33749b1153097b6b87ef95e4beec747848",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.906554+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.090825+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0385"
         }
       ],
@@ -2549,11 +2561,139 @@
       ]
     },
     {
-      "id": "e7386dcb-a583-4cfc-bf4b-b19262303c65",
-      "public_id": "QSI-2026-48404",
+      "id": "250b46ad-f90b-420e-9fd9-9ef4755c731c",
+      "public_id": "QSI-2026-71860",
+      "rule_id": "PQ-SIZE-LIMITS",
+      "title": "Размеры подписей и ключей заданы без названия алгоритма: мест — 3",
+      "description": "Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 3, файлов: 1. Уровни: код. Первое место — src/pczt/parse.rs:143.",
+      "impact": "Подпись ML-DSA-65 занимает 3 309 байт, её открытый ключ — 1 952 (FIPS 204), подпись SLH-DSA-128s — 7 856 байт (FIPS 205). Каждое из этих мест их отклонит, поэтому библиотека под ними может быть готова, а продукт — нет. Дольше всего меняются контракты, базы данных и интерфейсы: развёрнутый контракт новой длине не научить, а от остального зависят другие системы. Это работа для плана перехода, а не слабость сегодня.",
+      "recommendation": "В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы.",
+      "retest": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+      "limitations": "Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта.",
+      "method": "Классический размер рядом с именем подписи или открытого ключа: в сравнении, массиве, константе, столбце, схеме или списке параметров (v, r, s); размеры, при которых назван алгоритм, хеши, подписи HMAC и вебхуков, тесты, сгенерированный и сторонний код не учтены.",
+      "repro": "Откройте src/pczt/parse.rs:143 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.",
+      "category": "source_code",
+      "classification": "improvement",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": null,
+      "affected_asset": "source code",
+      "data_source": "src/pczt/parse.rs",
+      "analyzer": "size_limits 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.049763+00:00",
+      "risk_score": 30.4,
+      "risk_breakdown": {
+        "score": 30.4,
+        "factors": {
+          "ease": 0.6,
+          "asset": 0.6,
+          "impact": 0.54,
+          "urgency": 1.0,
+          "exposure": 0.6,
+          "severity": 0.05,
+          "exploitability": 0.05
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 38.05,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 10.8,
+          "urgency": 10.0,
+          "exposure": 9.0,
+          "severity": 1.25,
+          "exploitability": 1.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "FIPS204",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final",
+          "title": "FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+          "status": "final (August 2024)",
+          "publisher": "NIST"
+        },
+        {
+          "key": "FIPS205",
+          "url": "https://csrc.nist.gov/pubs/fips/205/final",
+          "title": "FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+          "status": "final (August 2024)",
+          "publisher": "NIST"
+        },
+        {
+          "key": "CIRCLE-PQ-TARGETS-2026",
+          "url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+          "title": "Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers",
+          "status": "published 2026-12-14; asks the ecosystem to aim for the same date",
+          "publisher": "Circle"
+        },
+        {
+          "key": "ERC-1271",
+          "url": "https://eips.ethereum.org/EIPS/eip-1271",
+          "title": "ERC-1271 — Standard Signature Validation Method for Contracts",
+          "status": "Final",
+          "publisher": "Ethereum Improvement Proposals"
+        },
+        {
+          "key": "ERC-7913",
+          "url": "https://eips.ethereum.org/EIPS/eip-7913",
+          "title": "ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key)",
+          "status": "Final",
+          "publisher": "Ethereum Improvement Proposals"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "file_excerpt",
+          "source": "src/pczt/parse.rs",
+          "location": "line 143",
+          "content": "  143 |         spend_auth_sig: Option<[u8; 64]>,",
+          "content_sha256": "40b2e95c4eb7bd49feeac4e714922887839f8c7af8b5460ca090f04eda986e85",
+          "source_sha256": "2f6293a857bc374a04a09584a500d50fd2b1cf39cd4bea558ae5e95d59829e7d",
+          "collector": "size_limits 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.059717+00:00",
+          "url": "https://github.com/zcash/orchard/blob/616a669df8c9a59c33d47064d3ce04b25d026b2e/src/pczt/parse.rs#L143"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы.",
+          "rationale": "Подпись ML-DSA-65 занимает 3 309 байт, её открытый ключ — 1 952 (FIPS 204), подпись SLH-DSA-128s — 7 856 байт (FIPS 205). Каждое из этих мест их отклонит, поэтому библиотека под ними может быть готова, а продукт — нет. Дольше всего меняются контракты, базы данных и интерфейсы: развёрнутый контракт новой длине не научить, а от остального зависят другие системы. Это работа для плана перехода, а не слабость сегодня.",
+          "expected_outcome": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+          "priority": "P4",
+          "horizon_days": 90,
+          "complexity": "medium",
+          "dependencies": "",
+          "side_effects": "",
+          "pre_tests": "Откройте src/pczt/parse.rs:143 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.",
+          "post_tests": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+          "closure_criteria": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "e8243cbd-26f0-41a5-a367-bf75712f7af5",
+      "public_id": "QSI-2026-71872",
       "rule_id": "DEP-ADVISORY-DEV",
-      "title": "4 бюллетеней в 2 пакет(ах) crates.io, нужных только для разработки или сборки",
-      "description": "OSV.dev сообщает 4 бюллетеней (2 с оценкой high или critical) для 2 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, atty@0.2.14 [dev]: GHSA-g98v-hv3f-hcfr, RUSTSEC-2024-0375; quick-xml@0.26.0 [dev]: RUSTSEC-2026-0194, RUSTSEC-2026-0195. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят.",
+      "title": "6 бюллетеней в 3 пакет(ах) crates.io, нужных только для разработки или сборки",
+      "description": "OSV.dev сообщает 6 бюллетеней (2 с оценкой high или critical) для 3 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, atty@0.2.14 [dev]: GHSA-g98v-hv3f-hcfr, RUSTSEC-2024-0375; quick-xml@0.26.0 [dev]: RUSTSEC-2026-0194, RUSTSEC-2026-0195; serde_json@1.0.105 [dev]: RUSTSEC-2026-0650, RUSTSEC-2026-0659. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят.",
       "impact": "Пользователей продукта они не затрагивают. Они могут влиять на машины разработчиков и CI (цепочка поставки): скомпрометированный или уязвимый инструмент способен изменить сборку.",
       "recommendation": "Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты.",
       "retest": "Повторите сканирование зависимостей после обновления.",
@@ -2569,8 +2709,8 @@
       "triage": null,
       "affected_asset": "dependencies:crates.io:non-runtime",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.931798+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.115317+00:00",
       "risk_score": 15.5,
       "risk_breakdown": {
         "score": 15.5,
@@ -2622,11 +2762,11 @@
           "kind": "tool_output",
           "source": "OSV.dev (crates.io)",
           "location": "Cargo.lock",
-          "content": "atty@0.2.14 [dev]: GHSA-g98v-hv3f-hcfr, RUSTSEC-2024-0375\nquick-xml@0.26.0 [dev]: RUSTSEC-2026-0194, RUSTSEC-2026-0195",
-          "content_sha256": "e22695b368f9e87a47d361b015b702b9ae8607b8cc11a6f7193d4090df5e10c5",
+          "content": "atty@0.2.14 [dev]: GHSA-g98v-hv3f-hcfr, RUSTSEC-2024-0375\nquick-xml@0.26.0 [dev]: RUSTSEC-2026-0194, RUSTSEC-2026-0195\nserde_json@1.0.105 [dev]: RUSTSEC-2026-0650, RUSTSEC-2026-0659",
+          "content_sha256": "b577ad394dd0d3ae99581d2fc11b240878ba2a42250a2effcadcaf9d2693684b",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.969137+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.153258+00:00",
           "url": "https://osv.dev/"
         }
       ],
@@ -2649,8 +2789,8 @@
       ]
     },
     {
-      "id": "18978cab-6790-4c96-8334-a9118e731f03",
-      "public_id": "QSI-2026-48393",
+      "id": "011240a5-fc4a-49de-b5da-89ebf6abdcbb",
+      "public_id": "QSI-2026-71861",
       "rule_id": "DEP-NO-PQC-LIBRARY",
       "title": "Не обнаружено криптобиблиотек с поддержкой PQC",
       "description": "В 2 манифестах зависимостей QSI нашёл криптобиблиотеки (bls12_381, halo2_gadgets, halo2_poseidon, halo2_proofs, jubjub, pasta_curves, reddsa, sinsemilla, zcash_note_encryption, zcash_spec, zip32), но ни одной из списка поддерживающих PQC.",
@@ -2669,8 +2809,8 @@
       "triage": null,
       "affected_asset": "dependencies",
       "data_source": "dependency manifests",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.869759+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.057755+00:00",
       "risk_score": 13.3,
       "risk_breakdown": {
         "score": 13.3,
@@ -2732,16 +2872,16 @@
           "content": "Crypto libraries: bls12_381, halo2_gadgets, halo2_poseidon, halo2_proofs, jubjub, pasta_curves, reddsa, sinsemilla, zcash_note_encryption, zcash_spec, zip32",
           "content_sha256": "f2a4dce68a567c1ef9c4670ab5daa50adc1bb693d379238676ef4dd61ee3f7ad",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.878006+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.066240+00:00",
           "url": null
         }
       ],
       "remediation": []
     },
     {
-      "id": "2e9388c2-90b2-4eb6-ad73-6b2cf56eeb43",
-      "public_id": "QSI-2026-48394",
+      "id": "61d96d4d-5be1-47a5-81e9-e360b4e77592",
+      "public_id": "QSI-2026-71862",
       "rule_id": "DEP-ADVISORY-INFORMATIONAL",
       "title": "adler 1.0.2: информационный бюллетень RUSTSEC-2025-0056 (unmaintained)",
       "description": "OSV.dev отмечает RUSTSEC-2025-0056 для пакета crates.io adler версии 1.0.2 как информационный (unmaintained): adler crate is unmaintained, use adler2 instead. Уязвимости в нём нет; неподдерживаемый пакет не получит исправлений будущих уязвимостей.",
@@ -2761,8 +2901,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/adler@1.0.2",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.876048+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.064452+00:00",
       "risk_score": 11.8,
       "risk_breakdown": {
         "score": 11.8,
@@ -2817,8 +2957,8 @@
           "content": "{\"id\": \"RUSTSEC-2025-0056\", \"aliases\": [], \"modified\": \"2025-09-05T09:05:48Z\", \"summary\": \"adler crate is unmaintained, use adler2 instead\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "e9b7ae0431d69f626bc876560ccaff44bb57b35757fd9296256424ca73e69fd2",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.882927+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.070492+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2025-0056"
         }
       ],
@@ -2841,8 +2981,8 @@
       ]
     },
     {
-      "id": "2406e7cc-cd93-4121-8d9b-0dbf9d44ed13",
-      "public_id": "QSI-2026-48396",
+      "id": "7868eab2-04bb-46e2-8ca4-397d10f206e8",
+      "public_id": "QSI-2026-71864",
       "rule_id": "DEP-ADVISORY-INFORMATIONAL",
       "title": "chrono 0.4.44: информационный бюллетень RUSTSEC-2026-0543 (unmaintained)",
       "description": "OSV.dev отмечает RUSTSEC-2026-0543 для пакета crates.io chrono версии 0.4.44 как информационный (unmaintained): chrono is unmaintained. Уязвимости в нём нет; неподдерживаемый пакет не получит исправлений будущих уязвимостей.",
@@ -2862,8 +3002,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/chrono@0.4.44",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.887897+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.073879+00:00",
       "risk_score": 11.8,
       "risk_breakdown": {
         "score": 11.8,
@@ -2918,8 +3058,8 @@
           "content": "{\"id\": \"RUSTSEC-2026-0543\", \"aliases\": [], \"modified\": \"2026-11-17T10:15:02.344223779Z\", \"summary\": \"chrono is unmaintained\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "37d2d647609cf3ea819b650afa04f4f974a83c89d3c0613ec3b45f6d0e14c207",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.895122+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.080542+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0543"
         }
       ],
@@ -2942,8 +3082,8 @@
       ]
     },
     {
-      "id": "3d9de450-e446-48b6-9d7b-c6ca81da5dd9",
-      "public_id": "QSI-2026-48399",
+      "id": "07b641b1-faa6-4017-baf5-7728133226b7",
+      "public_id": "QSI-2026-71867",
       "rule_id": "DEP-ADVISORY-INFORMATIONAL",
       "title": "paste 1.0.15: информационный бюллетень RUSTSEC-2024-0436 (unmaintained)",
       "description": "OSV.dev отмечает RUSTSEC-2024-0436 для пакета crates.io paste версии 1.0.15 как информационный (unmaintained): paste - no longer maintained. Уязвимости в нём нет; неподдерживаемый пакет не получит исправлений будущих уязвимостей.",
@@ -2963,8 +3103,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/paste@1.0.15",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.905123+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.089324+00:00",
       "risk_score": 11.8,
       "risk_breakdown": {
         "score": 11.8,
@@ -3019,8 +3159,8 @@
           "content": "{\"id\": \"RUSTSEC-2024-0436\", \"aliases\": [], \"modified\": \"2026-01-27T22:03:15.694766Z\", \"summary\": \"paste - no longer maintained\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "ea867adb8ba26c96c3779becf55b3de25d46f37f23ab55131e09c98a8b0b9975",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.911932+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.095942+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2024-0436"
         }
       ],
@@ -3043,8 +3183,8 @@
       ]
     },
     {
-      "id": "094ff2fd-1b9e-4b9c-b55d-2babb54849c0",
-      "public_id": "QSI-2026-48400",
+      "id": "48ff583f-80a9-4c03-bc02-94899aa38a11",
+      "public_id": "QSI-2026-71868",
       "rule_id": "DEP-ADVISORY-INFORMATIONAL",
       "title": "proc-macro-error2 2.0.1: информационный бюллетень RUSTSEC-2026-0173 (unmaintained)",
       "description": "OSV.dev отмечает RUSTSEC-2026-0173 для пакета crates.io proc-macro-error2 версии 2.0.1 как информационный (unmaintained): proc-macro-error2 is unmaintained. Уязвимости в нём нет; неподдерживаемый пакет не получит исправлений будущих уязвимостей.",
@@ -3064,8 +3204,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/proc-macro-error2@2.0.1",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.910428+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.094211+00:00",
       "risk_score": 11.8,
       "risk_breakdown": {
         "score": 11.8,
@@ -3120,8 +3260,8 @@
           "content": "{\"id\": \"RUSTSEC-2026-0173\", \"aliases\": [], \"modified\": \"2026-06-07T21:00:04.318567692Z\", \"summary\": \"proc-macro-error2 is unmaintained\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "0ecc182141bd9effc6d35bc24dc20c57e6473fb3877ad59a5fbdb1cd55b56528",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.917033+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.100688+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0173"
         }
       ],
@@ -3144,8 +3284,8 @@
       ]
     },
     {
-      "id": "7effb60d-72fa-462a-9bd6-ba688faa4b96",
-      "public_id": "QSI-2026-48403",
+      "id": "ef7b3ee7-660a-4066-a33a-15ac21dfd482",
+      "public_id": "QSI-2026-71871",
       "rule_id": "DEP-ADVISORY-INFORMATIONAL",
       "title": "ttf-parser 0.20.0: информационный бюллетень RUSTSEC-2026-0192 (unmaintained)",
       "description": "OSV.dev отмечает RUSTSEC-2026-0192 для пакета crates.io ttf-parser версии 0.20.0 как информационный (unmaintained): `ttf-parser` is unmaintained. Уязвимости в нём нет; неподдерживаемый пакет не получит исправлений будущих уязвимостей.",
@@ -3165,8 +3305,8 @@
       "reachability": "via_dependencies",
       "affected_asset": "dependency:crates.io/ttf-parser@0.20.0",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:58:59.926362+00:00",
+      "analyzer": "dependencies 1.57.0",
+      "detected_at": "2026-12-24T20:10:54.109984+00:00",
       "risk_score": 11.8,
       "risk_breakdown": {
         "score": 11.8,
@@ -3221,8 +3361,8 @@
           "content": "{\"id\": \"RUSTSEC-2026-0192\", \"aliases\": [], \"modified\": \"2026-06-29T21:15:04.384453633Z\", \"summary\": \"`ttf-parser` is unmaintained\", \"severity\": null, \"declared_in_manifest\": false}",
           "content_sha256": "d3f7ce2105a490b5cc0802ff198a1ca809120d266ed32b6200a30a1ab6d06752",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:58:59.933516+00:00",
+          "collector": "dependencies 1.57.0",
+          "collected_at": "2026-12-24T20:10:54.117210+00:00",
           "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0192"
         }
       ],
@@ -3266,12 +3406,12 @@
     },
     "assumptions": "Допущения планирования: x для обмена ключами, x для подписей, y — значения по умолчанию профиля риска «Криптобиржа, кастодиан или кошелёк», а не данные клиента; с фактическими сроками клиента вывод может измениться.",
     "pq_findings": [
-      "QSI-2026-48387",
-      "QSI-2026-48391",
-      "QSI-2026-48388",
-      "QSI-2026-48389",
-      "QSI-2026-48390",
-      "QSI-2026-48392"
+      "QSI-2026-71854",
+      "QSI-2026-71858",
+      "QSI-2026-71855",
+      "QSI-2026-71856",
+      "QSI-2026-71857",
+      "QSI-2026-71859"
     ],
     "roles": [
       {
@@ -3287,7 +3427,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-48387"
+          "QSI-2026-71854"
         ],
         "files": 14
       },
@@ -3304,7 +3444,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-48391"
+          "QSI-2026-71858"
         ],
         "files": 1
       },
@@ -3321,20 +3461,20 @@
           }
         ],
         "findings": [
-          "QSI-2026-48392"
+          "QSI-2026-71859"
         ],
         "files": 1
       },
       {
         "role": "general",
         "label": "роль не определена",
-        "action": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости",
+        "action": "Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на систему доказательств на хешах, когда её поддержит протокол; введите уровень абстракции для криптогибкости",
         "criticality": 3,
         "severity": "medium",
         "algorithms": [
           {
             "algorithm": "Halo 2 (IPA)",
-            "files": 16
+            "files": 13
           },
           {
             "algorithm": "Sinsemilla",
@@ -3346,11 +3486,11 @@
           }
         ],
         "findings": [
-          "QSI-2026-48388",
-          "QSI-2026-48389",
-          "QSI-2026-48390"
+          "QSI-2026-71855",
+          "QSI-2026-71856",
+          "QSI-2026-71857"
         ],
-        "files": 26
+        "files": 23
       }
     ],
     "maturity": {
@@ -3372,7 +3512,7 @@
         "affected": [
           {
             "algorithm": "Halo 2 (IPA)",
-            "rows": 16
+            "rows": 13
           },
           {
             "algorithm": "Pedersen commitment",
@@ -3380,7 +3520,7 @@
           },
           {
             "algorithm": "RedDSA",
-            "rows": 3
+            "rows": 4
           },
           {
             "algorithm": "Sinsemilla",
@@ -3448,6 +3588,216 @@
         ]
       }
     ],
+    "cnsa2": {
+      "verdict": "Пока не CNSA 2.0. Строки инвентаризации: вне набора — 16.",
+      "counts": {
+        "cnsa2": 1,
+        "conditional": 0,
+        "cnsa1": 0,
+        "outside": 16,
+        "parameter": 0
+      },
+      "groups": [
+        {
+          "key": "cnsa2",
+          "label": "Входит в CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "AES-256",
+              "parameter": "AES-256",
+              "registry_id": "aes-256",
+              "rows": 1,
+              "expects": "входит в набор",
+              "nsa": "CNSA 2.0 (and 1.0) cipher: AES with 256-bit keys at all classification levels; NSA's profiles use it in GCM for TLS, SSH and S/MIME content and as AES-KWP for key wrap."
+            }
+          ]
+        },
+        {
+          "key": "outside",
+          "label": "Не входит в CNSA 2.0",
+          "items": [
+            {
+              "algorithm": "Sinsemilla",
+              "parameter": "",
+              "registry_id": "sinsemilla",
+              "rows": 9,
+              "expects": "SHA-384 или SHA-512",
+              "nsa": ""
+            },
+            {
+              "algorithm": "Poseidon",
+              "parameter": "",
+              "registry_id": "poseidon",
+              "rows": 3,
+              "expects": "SHA-384 или SHA-512",
+              "nsa": ""
+            },
+            {
+              "algorithm": "RedDSA",
+              "parameter": "",
+              "registry_id": "reddsa",
+              "rows": 2,
+              "expects": "ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS)",
+              "nsa": ""
+            },
+            {
+              "algorithm": "RedDSA",
+              "parameter": "RedPallas",
+              "registry_id": "reddsa",
+              "rows": 2,
+              "expects": "ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS)",
+              "nsa": ""
+            }
+          ]
+        }
+      ],
+      "apart": "Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 27; строк библиотек — 20: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0.",
+      "not_assessed": 27,
+      "libraries": 20,
+      "unresolved": 0,
+      "advisory": {
+        "title": "Названо в рекомендации АНБ от 2 декабря 2026",
+        "rows": 0,
+        "lead": "В инвентаризации нет строк тех видов, что названы в рекомендации.",
+        "items": [],
+        "note": "Ни один алгоритм АНБ сломанным не называет. Специалисты читают перечень как предупреждение о 256-битных эллиптических кривых (P-256, Curve25519/Ed25519); временной мерой рекомендация оставляет RSA от 3072 бит и P-384 и разрешает гибриды по RFC 10024. Другие схемы на тех же кривых (Schnorr BIP-340, FROST, sr25519) не названы и здесь не считаются, хотя опираются на тот же дискретный логарифм.",
+        "sources": [
+          "NSA-CSA-PQC-2026",
+          "VALSORDA-NSA-2026"
+        ]
+      },
+      "note": "CNSA 2.0 обязателен для систем национальной безопасности США и, через NIAP, для продуктов, которые для них оцениваются; для остальных это самый строгий публичный профиль. Перечень закрыт: алгоритм, которого в наборе нет, в него не входит. Это взгляд на инвентаризацию, а не заключение о соответствии: отвечает ли конфигурация TLS или SSH профилям АНБ (только TLS 1.3, единственная группа ML-KEM-1024, ML-DSA-87, без early data; для SSH — mlkem1024-sha384 и ssh-mldsa-87) и прошли ли реализации валидацию, проверяется отдельно. FAQ АНБ добавляет: криптовалюты, как правило, не относятся к системам национальной безопасности — их сообщества сами оценивают риски и решают, следовать ли публичным рекомендациям АНБ.",
+      "timeline": [
+        {
+          "when": "2025",
+          "what": "Подпись ПО и прошивок; браузеры, серверы и облачные сервисы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "2026",
+          "what": "Сетевое оборудование (VPN, маршрутизаторы): поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "13 окт. 2026",
+          "what": "FAQ CNSA 2.0, версия 2.2: повторяет сроки CNSS Policy 15; хеш-подписи сужены до одноуровневых LMS и XMSS; SLH-DSA, HashML-DSA и SHA-3 общего назначения не допускаются; FN-DSA добавлять не будут.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2 дек. 2026",
+          "what": "Рекомендация «Immediate Actions to Push Toward Post-Quantum»: ускорить переход сейчас; отметить DSA, кривые кроме P-384/P-521, EdDSA, устаревшие группы DH и спаривания; гибрид по RFC 10024, где нужен; корни — RSA от 3072 бит или P-384; CNSA 1.0 как временная мера.",
+          "sources": [
+            "NSA-CSA-PQC-2026"
+          ]
+        },
+        {
+          "when": "1 янв. 2027",
+          "what": "Новые закупки для систем национальной безопасности — только с CNSA 2.0, если не оговорено иное; ни одного нового продукта с зашитым корнем доверия на квантово-уязвимом примитиве; NIAP принимает на оценку только продукты, соответствующие хотя бы CNSA 1.0.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ",
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2027",
+          "what": "Операционные системы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "конец 2027",
+          "what": "NIAP, по ожиданию АНБ, начнёт архивировать сертификаты частично квантово-стойких и квантово-уязвимых продуктов; продукты с архивными сертификатами для систем нацбезопасности больше не годятся.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "1 янв. 2028",
+          "what": "NIAP принимает на оценку только продукты, у которых CNSA 2.0 во всех криптографических функциях.",
+          "sources": [
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2030",
+          "what": "Подпись ПО и прошивок, сетевое оборудование: только CNSA 2.0; специализированное оборудование: поддерживать и предпочитать (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "31 дек. 2030",
+          "what": "Оборудование и сервисы систем нацбезопасности, не поддерживающие CNSA 2.0, выводятся из эксплуатации, если нет исключения; шифрование, по ожиданию АНБ, становится квантово-стойким по умолчанию. Указ 14412: постквантовое установление ключей в федеральных гражданских системах из перечня.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "31 дек. 2031",
+          "what": "CNSA 2.0 обязателен, если не оговорено иное: полная квантовая стойкость систем нацбезопасности. Указ 14412: полная квантовая стойкость, включая подписи, в федеральных гражданских системах из перечня.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2033",
+          "what": "Рекомендация 2022 г.: браузеры, серверы, облачные сервисы, ОС и специализированное оборудование — только CNSA 2.0; собственные приложения и унаследованное оборудование обновлены или заменены. CNSS Policy 15 теперь требует полного перехода к 31.12.2031.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2035",
+          "what": "Все системы национальной безопасности устойчивы к квантовым атакам (NSM-10); АНБ рассчитывает успеть заметно раньше.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        }
+      ],
+      "sources": [
+        "CNSA2",
+        "CNSA2-FAQ",
+        "CNSSP15",
+        "NSA-CNSA2-TLS",
+        "NSA-CNSA2-SSH",
+        "NSA-CNSA2-PKIX",
+        "NIAP-PL33",
+        "NSA-CSA-PQC-2026",
+        "NSA-PR-PQC-2026",
+        "VALSORDA-NSA-2026"
+      ]
+    },
+    "itsp40062": {
+      "title": "ITSP.40.062 Киберцентра Канады: настройки сетевых протоколов",
+      "verdict": "В исходных данных нет настроек TLS, SSH или IPsec, поэтому ITSP.40.062 не применялся.",
+      "counts": {
+        "recommended": 0,
+        "sufficient": 0,
+        "phase_out": 0,
+        "not_listed": 0,
+        "do_not_use": 0,
+        "deferred": 0
+      },
+      "total": 0,
+      "protocols": [],
+      "note": "ITSP.40.062 — руководство Киберцентра Канады по настройке TLS, IPsec и SSH для информации UNCLASSIFIED, PROTECTED A и PROTECTED B; его перечни называют настройки, соответствующие ITSP.40.111. Раздел 9 откладывает постквантовые настройки до готовности стандартов протоколов, поэтому постквантовые и гибридные настройки помечены «документ откладывает», а не «нет в перечне». Для TLS 1.3 такой стандарт уже есть: RFC 10024 (август 2026) описывает X25519MLKEM768, SecP256r1MLKEM768 и SecP384r1MLKEM1024. Строки шифров из ключевых слов OpenSSL (HIGH, ECDHE+AESGCM) раскрываются по-разному в разных версиях OpenSSL и не оцениваются; их перечисляют заметки о покрытии.",
+      "sources": [
+        "CCCS-ITSP-40-062",
+        "RFC10024"
+      ]
+    },
     "crqc_basis": {
       "likelihood": [
         {
@@ -3497,7 +3847,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-c827-hfw6-qwvm (CVE-2024-43806).",
         "status": "todo",
-        "finding": "QSI-2026-48402",
+        "finding": "QSI-2026-71870",
         "finding_title": "rustix 0.38.11 затронут GHSA-c827-hfw6-qwvm (CVE-2024-43806)",
         "severity": "medium"
       },
@@ -3515,7 +3865,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097).",
         "status": "todo",
-        "finding": "QSI-2026-48401",
+        "finding": "QSI-2026-71869",
         "finding_title": "rand 0.8.5 затронут GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097)",
         "severity": "low"
       }
@@ -3535,7 +3885,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование больше не сообщает RUSTSEC-2026-0190 или результат разбора записан.",
         "status": "todo",
-        "finding": "QSI-2026-48395",
+        "finding": "QSI-2026-71863",
         "finding_title": "anyhow 1.0.75 затронут RUSTSEC-2026-0190 (без оценки серьёзности)",
         "severity": "low"
       },
@@ -3553,7 +3903,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование больше не сообщает RUSTSEC-2026-0204 или результат разбора записан.",
         "status": "todo",
-        "finding": "QSI-2026-48397",
+        "finding": "QSI-2026-71865",
         "finding_title": "crossbeam-epoch 0.9.15 затронут RUSTSEC-2026-0204 (без оценки серьёзности)",
         "severity": "low"
       },
@@ -3571,7 +3921,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование больше не сообщает RUSTSEC-2026-0385 или результат разбора записан.",
         "status": "todo",
-        "finding": "QSI-2026-48398",
+        "finding": "QSI-2026-71866",
         "finding_title": "ctutils 0.4.2 затронут RUSTSEC-2026-0385 (без оценки серьёзности)",
         "severity": "low"
       }
@@ -3579,7 +3929,7 @@
     "90": [
       {
         "kind": "mitigation",
-        "action": "Внесите использования Pedersen commitment в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите Pedersen commitment (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -3591,13 +3941,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-48387",
+        "finding": "QSI-2026-71854",
         "finding_title": "Квантово-уязвимый Pedersen commitment: пороговая подпись и протоколы MPC (14 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Внесите использования RedDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите RedDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -3609,13 +3959,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-48391",
+        "finding": "QSI-2026-71858",
         "finding_title": "Квантово-уязвимый RedDSA: подпись транзакций и сообщений (1 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Внесите использования Halo 2 (IPA) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите Halo 2 (IPA) (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -3627,13 +3977,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-48388",
-        "finding_title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (16 файл(ов))",
+        "finding": "QSI-2026-71855",
+        "finding_title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (13 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Внесите использования RedDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите RedDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -3645,13 +3995,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-48389",
+        "finding": "QSI-2026-71856",
         "finding_title": "Квантово-уязвимый RedDSA: роль не определена (1 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Внесите использования Sinsemilla в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите Sinsemilla (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -3663,13 +4013,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-48390",
+        "finding": "QSI-2026-71857",
         "finding_title": "Квантово-уязвимый Sinsemilla: роль не определена (9 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "mitigation",
-        "action": "Внесите использования RedDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите RedDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -3681,13 +4031,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-48392",
+        "finding": "QSI-2026-71859",
         "finding_title": "Квантово-уязвимый RedDSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (1 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию Pedersen commitment на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с Pedersen commitment на систему доказательств на хешах, когда её поддержит протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -3697,15 +4047,15 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь Pedersen commitment только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-48387",
+        "finding": "QSI-2026-71854",
         "finding_title": "Квантово-уязвимый Pedersen commitment: пороговая подпись и протоколы MPC (14 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию RedDSA на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с RedDSA на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -3715,15 +4065,15 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь RedDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-48391",
+        "finding": "QSI-2026-71858",
         "finding_title": "Квантово-уязвимый RedDSA: подпись транзакций и сообщений (1 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию Halo 2 (IPA) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с Halo 2 (IPA) на систему доказательств на хешах, когда её поддержит протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -3733,15 +4083,15 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь Halo 2 (IPA) только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-48388",
-        "finding_title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (16 файл(ов))",
+        "finding": "QSI-2026-71855",
+        "finding_title": "Квантово-уязвимый Halo 2 (IPA): роль не определена (13 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию RedDSA на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с RedDSA на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -3751,15 +4101,15 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь RedDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-48389",
+        "finding": "QSI-2026-71856",
         "finding_title": "Квантово-уязвимый RedDSA: роль не определена (1 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию Sinsemilla на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с Sinsemilla на хеш без структуры алгебраической группы (Poseidon, SHA-2, SHA-3, BLAKE2/3); срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -3769,15 +4119,15 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь Sinsemilla только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-48390",
+        "finding": "QSI-2026-71857",
         "finding_title": "Квантово-уязвимый Sinsemilla: роль не определена (9 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию RedDSA на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с RedDSA на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -3787,11 +4137,29 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование  или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь RedDSA только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-48392",
+        "finding": "QSI-2026-71859",
         "finding_title": "Квантово-уязвимый RedDSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (1 файл(ов))",
         "severity": "medium"
+      },
+      {
+        "kind": "root_cause",
+        "action": "В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы.",
+        "rationale": "Подпись ML-DSA-65 занимает 3 309 байт, её открытый ключ — 1 952 (FIPS 204), подпись SLH-DSA-128s — 7 856 байт (FIPS 205). Каждое из этих мест их отклонит, поэтому библиотека под ними может быть готова, а продукт — нет. Дольше всего меняются контракты, базы данных и интерфейсы: развёрнутый контракт новой длине не научить, а от остального зависят другие системы. Это работа для плана перехода, а не слабость сегодня.",
+        "expected_outcome": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+        "priority": "P4",
+        "horizon_days": 90,
+        "complexity": "medium",
+        "dependencies": "",
+        "side_effects": "",
+        "pre_tests": "Откройте src/pczt/parse.rs:143 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.",
+        "post_tests": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+        "closure_criteria": "Повторно просканируйте код и проверьте места вызова из доказательства.",
+        "status": "todo",
+        "finding": "QSI-2026-71860",
+        "finding_title": "Размеры подписей и ключей заданы без названия алгоритма: мест — 3",
+        "severity": "info"
       },
       {
         "kind": "root_cause",
@@ -3807,8 +4175,8 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы.",
         "status": "todo",
-        "finding": "QSI-2026-48404",
-        "finding_title": "4 бюллетеней в 2 пакет(ах) crates.io, нужных только для разработки или сборки",
+        "finding": "QSI-2026-71872",
+        "finding_title": "6 бюллетеней в 3 пакет(ах) crates.io, нужных только для разработки или сборки",
         "severity": "info"
       },
       {
@@ -3825,7 +4193,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "adler заменён или решение зафиксировано.",
         "status": "todo",
-        "finding": "QSI-2026-48394",
+        "finding": "QSI-2026-71862",
         "finding_title": "adler 1.0.2: информационный бюллетень RUSTSEC-2025-0056 (unmaintained)",
         "severity": "info"
       },
@@ -3843,7 +4211,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "chrono заменён или решение зафиксировано.",
         "status": "todo",
-        "finding": "QSI-2026-48396",
+        "finding": "QSI-2026-71864",
         "finding_title": "chrono 0.4.44: информационный бюллетень RUSTSEC-2026-0543 (unmaintained)",
         "severity": "info"
       },
@@ -3861,7 +4229,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "paste заменён или решение зафиксировано.",
         "status": "todo",
-        "finding": "QSI-2026-48399",
+        "finding": "QSI-2026-71867",
         "finding_title": "paste 1.0.15: информационный бюллетень RUSTSEC-2024-0436 (unmaintained)",
         "severity": "info"
       },
@@ -3879,7 +4247,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "proc-macro-error2 заменён или решение зафиксировано.",
         "status": "todo",
-        "finding": "QSI-2026-48400",
+        "finding": "QSI-2026-71868",
         "finding_title": "proc-macro-error2 2.0.1: информационный бюллетень RUSTSEC-2026-0173 (unmaintained)",
         "severity": "info"
       },
@@ -3897,7 +4265,7 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "ttf-parser заменён или решение зафиксировано.",
         "status": "todo",
-        "finding": "QSI-2026-48403",
+        "finding": "QSI-2026-71871",
         "finding_title": "ttf-parser 0.20.0: информационный бюллетень RUSTSEC-2026-0192 (unmaintained)",
         "severity": "info"
       }
@@ -3906,34 +4274,46 @@
   "tools": [
     {
       "name": "blockchain",
-      "version": "1.0.0"
+      "version": "1.0.1"
+    },
+    {
+      "name": "bn254",
+      "version": "1.0.2"
     },
     {
       "name": "certificates",
-      "version": "1.2.0"
-    },
-    {
-      "name": "chain_map",
-      "version": "1.0.0"
-    },
-    {
-      "name": "configs",
-      "version": "1.1.0"
-    },
-    {
-      "name": "crediting",
       "version": "1.4.0"
     },
     {
+      "name": "chain_map",
+      "version": "1.2.5"
+    },
+    {
+      "name": "configs",
+      "version": "1.3.0"
+    },
+    {
+      "name": "crediting",
+      "version": "1.5.2"
+    },
+    {
       "name": "dependencies",
-      "version": "1.6.0"
+      "version": "1.7.0"
+    },
+    {
+      "name": "ebics",
+      "version": "1.1.0"
     },
     {
       "name": "hndl",
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "inventory_document",
+      "version": "1.2.1"
+    },
+    {
+      "name": "jvm_crypto",
       "version": "1.1.0"
     },
     {
@@ -3945,36 +4325,60 @@
       "version": "1.0.0"
     },
     {
-      "name": "solidity",
-      "version": "1.8.1"
-    },
-    {
-      "name": "source_code",
-      "version": "1.11.0"
-    },
-    {
-      "name": "tls_code",
+      "name": "pq_diversity",
       "version": "1.1.0"
     },
     {
-      "name": "tls_live",
+      "name": "reserve_keys",
       "version": "1.0.0"
+    },
+    {
+      "name": "size_limits",
+      "version": "1.1.0"
+    },
+    {
+      "name": "solidity",
+      "version": "1.12.3"
+    },
+    {
+      "name": "source_code",
+      "version": "1.27.0"
+    },
+    {
+      "name": "tls_code",
+      "version": "1.2.0"
+    },
+    {
+      "name": "tls_live",
+      "version": "1.1.0"
+    },
+    {
+      "name": "token_control",
+      "version": "1.1.0"
     },
     {
       "name": "ton_contracts",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "name": "validator_keys",
-      "version": "1.2.0"
+      "version": "1.5.0"
     },
     {
       "name": "wallet_login",
       "version": "1.0.0"
     },
     {
+      "name": "withdrawal_contracts",
+      "version": "1.0.0"
+    },
+    {
+      "name": "zk_params",
+      "version": "1.0.0"
+    },
+    {
       "name": "qsi-engine",
-      "version": "1.20.0"
+      "version": "1.57.0"
     },
     {
       "name": "OSV.dev API",
@@ -3982,6 +4386,20 @@
     }
   ],
   "references": [
+    {
+      "key": "NSA-CNSA2-SSH",
+      "title": "A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication."
+    },
+    {
+      "key": "NSA-CNSA2-TLS",
+      "title": "A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+      "status": "Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant."
+    },
     {
       "key": "CNS2017",
       "title": "A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847)",
@@ -4004,6 +4422,20 @@
       "status": "peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space"
     },
     {
+      "key": "CNSSP15",
+      "title": "CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025)",
+      "publisher": "Committee on National Security Systems",
+      "url": "https://www.cnss.gov/CNSS/issuances/Policies.cfm",
+      "status": "national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI."
+    },
+    {
+      "key": "CIRCLE-PQ-TARGETS-2026",
+      "url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+      "title": "Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers",
+      "status": "published 2026-12-14; asks the ecosystem to aim for the same date",
+      "publisher": "Circle"
+    },
+    {
       "key": "CVSS31",
       "title": "Common Vulnerability Scoring System v3.1: Specification Document",
       "publisher": "FIRST",
@@ -4023,6 +4455,27 @@
       "publisher": "arXiv",
       "url": "https://arxiv.org/abs/2306.08585",
       "status": "preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions"
+    },
+    {
+      "key": "ERC-1271",
+      "url": "https://eips.ethereum.org/EIPS/eip-1271",
+      "title": "ERC-1271 — Standard Signature Validation Method for Contracts",
+      "status": "Final",
+      "publisher": "Ethereum Improvement Proposals"
+    },
+    {
+      "key": "ERC-7913",
+      "url": "https://eips.ethereum.org/EIPS/eip-7913",
+      "title": "ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key)",
+      "status": "Final",
+      "publisher": "Ethereum Improvement Proposals"
+    },
+    {
+      "key": "VALSORDA-NSA-2026",
+      "title": "F. Valsorda — What to Make of the NSA Advisory",
+      "publisher": "words.filippo.io",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "status": "expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms"
     },
     {
       "key": "FIPS203",
@@ -4081,6 +4534,13 @@
       "status": "preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer"
     },
     {
+      "key": "NSA-CNSA2-PKIX",
+      "title": "M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted."
+    },
+    {
       "key": "MOSCA2018",
       "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
       "publisher": "IEEE",
@@ -4095,6 +4555,13 @@
       "status": "peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates"
     },
     {
+      "key": "NIAP-PL33",
+      "title": "NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations",
+      "publisher": "National Information Assurance Partnership (NIAP)",
+      "url": "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf",
+      "status": "as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01)"
+    },
+    {
       "key": "NISTIR8547",
       "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
       "publisher": "NIST",
@@ -4107,6 +4574,34 @@
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)",
       "status": "security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96"
+    },
+    {
+      "key": "CNSA2",
+      "title": "NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+      "status": "cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.'"
+    },
+    {
+      "key": "NSA-CSA-PQC-2026",
+      "title": "NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "status": "cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused)."
+    },
+    {
+      "key": "NSA-PR-PQC-2026",
+      "title": "NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "NSA",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "status": "press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement"
+    },
+    {
+      "key": "CNSA2-FAQ",
+      "title": "NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+      "status": "October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'."
     },
     {
       "key": "GHSA-c827-hfw6-qwvm",
@@ -4357,7 +4852,7 @@
       "family": "library",
       "parameter": "0.6.0",
       "usage": "crates.io dependency",
-      "library": "pasta_curves (pasta_curves (Pallas/Vesta))",
+      "library": "halo2_gadgets (halo2 (Zcash))",
       "location": "Cargo.lock",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
@@ -4370,7 +4865,7 @@
       "family": "library",
       "parameter": "0.6.0",
       "usage": "crates.io dependency",
-      "library": "halo2_gadgets (halo2 (Zcash))",
+      "library": "pasta_curves (pasta_curves (Pallas/Vesta))",
       "location": "Cargo.lock",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
@@ -4409,7 +4904,7 @@
       "family": "library",
       "parameter": "0.2",
       "usage": "crates.io dependency",
-      "library": "halo2_poseidon (halo2 (Zcash))",
+      "library": "sinsemilla (sinsemilla)",
       "location": "Cargo.toml",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
@@ -4422,7 +4917,7 @@
       "family": "library",
       "parameter": "0.2",
       "usage": "crates.io dependency",
-      "library": "sinsemilla (sinsemilla)",
+      "library": "halo2_poseidon (halo2 (Zcash))",
       "location": "Cargo.toml",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
@@ -4500,7 +4995,7 @@
       "family": "library",
       "parameter": "0.6",
       "usage": "crates.io dependency",
-      "library": "halo2_gadgets (halo2 (Zcash))",
+      "library": "pasta_curves (pasta_curves (Pallas/Vesta))",
       "location": "Cargo.toml",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
@@ -4513,7 +5008,7 @@
       "family": "library",
       "parameter": "0.6",
       "usage": "crates.io dependency",
-      "library": "pasta_curves (pasta_curves (Pallas/Vesta))",
+      "library": "halo2_gadgets (halo2 (Zcash))",
       "location": "Cargo.toml",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
@@ -4584,45 +5079,6 @@
       "classical_status": "ok",
       "confidence": "medium",
       "occurrences": 4,
-      "origin": "own"
-    },
-    {
-      "algorithm": "Halo 2 (IPA)",
-      "family": "zk_proof",
-      "parameter": "",
-      "usage": "source code (2 reference(s))",
-      "library": "",
-      "location": "src/circuit/fingerprint/mod.rs:32",
-      "quantum_status": "vulnerable_shor",
-      "classical_status": "ok",
-      "confidence": "medium",
-      "occurrences": 2,
-      "origin": "own"
-    },
-    {
-      "algorithm": "Halo 2 (IPA)",
-      "family": "zk_proof",
-      "parameter": "",
-      "usage": "source code (2 reference(s))",
-      "library": "",
-      "location": "src/circuit/fingerprint/random.rs:49",
-      "quantum_status": "vulnerable_shor",
-      "classical_status": "ok",
-      "confidence": "medium",
-      "occurrences": 2,
-      "origin": "own"
-    },
-    {
-      "algorithm": "Halo 2 (IPA)",
-      "family": "zk_proof",
-      "parameter": "",
-      "usage": "source code (5 reference(s))",
-      "library": "",
-      "location": "src/circuit/fingerprint/rejected.rs:6",
-      "quantum_status": "vulnerable_shor",
-      "classical_status": "ok",
-      "confidence": "medium",
-      "occurrences": 5,
       "origin": "own"
     },
     {
@@ -4940,6 +5396,19 @@
     {
       "algorithm": "RedDSA",
       "family": "signature",
+      "parameter": "RedPallas",
+      "usage": "implemented in a file of this name",
+      "library": "",
+      "location": "src/primitives/redpallas.rs",
+      "quantum_status": "vulnerable_shor",
+      "classical_status": "ok",
+      "confidence": "low",
+      "occurrences": 1,
+      "origin": "own"
+    },
+    {
+      "algorithm": "RedDSA",
+      "family": "signature",
       "parameter": "",
       "usage": "source code (14 reference(s))",
       "library": "",
@@ -5184,7 +5653,7 @@
     {
       "algorithm": "Crypto library",
       "parameter": "0.6.0",
-      "library": "pasta_curves (pasta_curves (Pallas/Vesta))",
+      "library": "halo2_gadgets (halo2 (Zcash))",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
       "count": 1,
@@ -5196,7 +5665,7 @@
     {
       "algorithm": "Crypto library",
       "parameter": "0.6.0",
-      "library": "halo2_gadgets (halo2 (Zcash))",
+      "library": "pasta_curves (pasta_curves (Pallas/Vesta))",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
       "count": 1,
@@ -5232,7 +5701,7 @@
     {
       "algorithm": "Crypto library",
       "parameter": "0.2",
-      "library": "halo2_poseidon (halo2 (Zcash))",
+      "library": "sinsemilla (sinsemilla)",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
       "count": 1,
@@ -5244,7 +5713,7 @@
     {
       "algorithm": "Crypto library",
       "parameter": "0.2",
-      "library": "sinsemilla (sinsemilla)",
+      "library": "halo2_poseidon (halo2 (Zcash))",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
       "count": 1,
@@ -5292,7 +5761,7 @@
     {
       "algorithm": "Crypto library",
       "parameter": "0.6",
-      "library": "halo2_gadgets (halo2 (Zcash))",
+      "library": "pasta_curves (pasta_curves (Pallas/Vesta))",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
       "count": 1,
@@ -5304,7 +5773,7 @@
     {
       "algorithm": "Crypto library",
       "parameter": "0.6",
-      "library": "pasta_curves (pasta_curves (Pallas/Vesta))",
+      "library": "halo2_gadgets (halo2 (Zcash))",
       "quantum_status": "not_applicable",
       "classical_status": "ok",
       "count": 1,
@@ -5319,8 +5788,8 @@
       "library": "",
       "quantum_status": "vulnerable_shor",
       "classical_status": "ok",
-      "count": 16,
-      "rows": 16,
+      "count": 13,
+      "rows": 13,
       "examples": [
         "src/builder.rs:175",
         "src/bundle.rs:994",
@@ -5347,10 +5816,11 @@
       "library": "",
       "quantum_status": "vulnerable_shor",
       "classical_status": "ok",
-      "count": 1,
-      "rows": 1,
+      "count": 2,
+      "rows": 2,
       "examples": [
-        "src/bundle/batch.rs:141"
+        "src/bundle/batch.rs:141",
+        "src/primitives/redpallas.rs"
       ]
     },
     {

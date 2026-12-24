@@ -4,32 +4,34 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-11-24 17:25 UTC |
+| Report date | 2026-12-24 19:54 UTC |
 | Report version | 1 |
-| Audit run | 55abac1e-862e-45f6-bedc-6e2595c180d6 (Document audit) |
-| Analyzer engine | qsi-engine 1.21.0 |
+| Audit run | cbd34df7-4aff-4f3a-b6ae-e8fa7f4b1b4c (Document audit) |
+| Analyzer engine | qsi-engine 1.57.0 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `57d4712c4ea496b59b47089d4e312745c731ae6bbb963a54636265041952a410` |
-| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| Content SHA-256 | `0ece0fe5fa43e6325555f196091b47dd914a7c99884fd6a35d2084bdbb3e1ca0` |
+| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
 ## 1. Executive summary
 
 - Critical: **0**
 - High: **0**
-- Medium: **7**
-- Low: **7**
-- Info: **16**
+- Medium: **9**
+- Low: **9**
+- Info: **22**
 
 - Confirmed technical vulnerability: 0
-- Known vulnerable component: 21
+- Known vulnerable component: 29
 - Confirmed configuration error: 0
-- Potential cryptographic risk: 1
+- Potential cryptographic risk: 3
 - Long-term post-quantum risk: 8
 - Improvement recommendation: 0
 - Insufficient data: 0
 
 Mosca's inequality (x + y > z): x = 10, y = 5, z = 8 → migration would finish too late under this scenario. _z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today._
+
+Analyst review: 0 confirmed, 2 not applicable, 0 dismissed as false positives.
 
 **Post-quantum maturity: Level 3 of 4 — hybrid protection in a critical path.** Next step: Pin the toolchain version and set the TLS groups in the code (X25519MLKEM768 first): the hybrid key exchange found rests on a default the code does not show, and a toolchain or library change would change it.
 
@@ -39,29 +41,28 @@ Mode: Document audit
 
 Repository: <https://github.com/hyperledger/fabric> @ `13ef9e5ee59466b152c8fe65b3a095234de671f7` — evidence links open the lines at this commit.
 
-813 files, 5274323 bytes in total, 0 redaction(s); the per-file SHA-256 list is in appendix C.
+817 files, 5295245 bytes in total, 0 redaction(s); the per-file SHA-256 list is in appendix C.
 
 ## 3. Methodology
 
 | Area | Status | Count | Examples |
 |---|---|---|---|
-| source_code | checked | 788 | ccaas_builder/cmd/detect/main.go: 68 lines scanned with 17 rule patterns and 340 registry patterns; ccaas_builder/cmd/release/main.go: 106 lines scanned with 17 rule patterns and 340 registry patterns; cmd/common/cli.go: 157 lines scanned with 17 rule patterns and 340 registry patterns |
+| source_code | checked | 788 | ccaas_builder/cmd/detect/main.go: 68 lines scanned with 34 rule patterns and 547 registry patterns; ccaas_builder/cmd/release/main.go: 106 lines scanned with 34 rule patterns and 547 registry patterns; cmd/common/cli.go: 157 lines scanned with 34 rule patterns and 547 registry patterns |
 | dependencies | checked | 6 | ccaas_builder/go.mod: 10 dependencies parsed (10 pinned); docs/requirements.txt: 39 dependencies parsed (39 pinned); docs/source/requirements.txt: 1 dependencies parsed (1 pinned) |
-| tls_code | checked | 32 | cmd/common/comm/client.go: TLS key-exchange settings read; cmd/common/comm/config.go: TLS key-exchange settings read; cmd/common/signer/signer.go: TLS key-exchange settings read |
-| certificates | error (not checked) | 14 | docs/source/cc_service.md line 164: certificate could not be parsed (ValueError); docs/source/commands/peerchaincode.md line 161: certificate could not be parsed (ValueError); docs/source/discovery-cli.md line 137: certificate could not be parsed (ValueError) |
+| tls_code | checked | 32 | cmd/common/comm/client.go: TLS key-exchange and version settings read; cmd/common/comm/config.go: TLS key-exchange and version settings read; cmd/common/signer/signer.go: TLS key-exchange and version settings read |
+| certificates | checked | 1 | docs/source/cc_service.md line 164: BEGIN and END CERTIFICATE markers with no certificate data between them (code that reads or writes PEM) |
 | certificates_and_keys | checked | 6 | docs/source/cc_service.md: certificates/keys parsed; docs/source/commands/peerchaincode.md: certificates/keys parsed; docs/source/discovery-cli.md: certificates/keys parsed |
-| tls_key_exchange_groups | Insufficient data | 1 | internal/pkg/gateway/endorse.go line 102: not in the algorithm registry, not assessed: append(groups |
-| tls_configuration | checked | 1 | internal/pkg/gateway/endorse.go: openssl TLS directives parsed |
-| entropy | checked | 1 | random-number generation: 788 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| certificates | error (not checked) | 13 | docs/source/commands/peerchaincode.md line 161: certificate could not be parsed (ValueError); docs/source/discovery-cli.md line 137: certificate could not be parsed (ValueError); docs/source/discovery-cli.md line 146: certificate could not be parsed (ValueError) |
+| entropy | checked | 1 | random-number generation: 788 code files read with 0 macro definitions from the tree and 4 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (a KMS, HSM or vault service is used); author warnings: 0 |
-| govulncheck | checked | 1 | govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: 3 of 4 Go module(s) scanned from their product packages; not scanned: tools (no product packages in this module) |
-| osv_advisories | checked | 1 | 385 pinned packages queried at OSV.dev; 6 affected |
+| govulncheck | checked | 1 | govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: 3 of 4 Go module(s) scanned from their product packages; not scanned: tools (no product packages in this module) |
+| osv_advisories | checked | 1 | 385 pinned packages queried at OSV.dev; 8 affected |
+| bn254 | not checked | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
 ## 4. Assets examined and not examined
 
-- certificates — error (not checked): docs/source/cc_service.md line 164: certificate could not be parsed (ValueError)
 - certificates — error (not checked): docs/source/commands/peerchaincode.md line 161: certificate could not be parsed (ValueError)
 - certificates — error (not checked): docs/source/discovery-cli.md line 137: certificate could not be parsed (ValueError)
 - certificates — error (not checked): docs/source/discovery-cli.md line 146: certificate could not be parsed (ValueError)
@@ -75,30 +76,98 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 - certificates — error (not checked): docs/source/discovery-cli.md line 457: certificate could not be parsed (ValueError)
 - certificates — error (not checked): docs/source/discovery-cli.md line 462: certificate could not be parsed (ValueError)
 - certificates — error (not checked): docs/wrappers/peer_chaincode_postscript.md line 20: certificate could not be parsed (ValueError)
-- tls_key_exchange_groups — Insufficient data: internal/pkg/gateway/endorse.go line 102: not in the algorithm registry, not assessed: append(groups
+- bn254 — not checked: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Architecture overview
 
-Static review of the source tree hyperledger-fabric at 13ef9e5ee59466b152c8fe65b3a095234de671f7. 813 files analysed; of 2874 files, 1651 are test, fuzzing, benchmark or example code and were left out, 410 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .dockerignore, .gitattributes, .github/ISSUE_TEMPLATE/bug.yaml, .github/ISSUE_TEMPLATE/feature.yaml, .github/ISSUE_TEMPLATE/workitem.yaml. 3585 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
+Static review of the source tree hyperledger-fabric at 13ef9e5ee59466b152c8fe65b3a095234de671f7. 817 files analysed; of 2874 files, 1651 are test, fuzzing, benchmark or example code and were left out, 406 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: release_notes/RELEASE_NOTES_MOVED_TO_ASSOCIATED_RELEASE-X.X_BRANCH.txt, docs/.gitignore, ccaas_builder/.gitignore, cmd/osnadmin/.gitignore, internal/configtxgen/.gitignore. 3586 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
 
 ## 6. Overall security posture
 
-- Indicative posture index: **92** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
+- Indicative posture index: **81** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
 - Quantum-vulnerable share of inventory: 37.0%
 
 ## 7. Detailed findings
 
-### QSI-2026-50980 — Quantum-vulnerable ECDSA: transaction and message signing (1 file(s))
+### QSI-2026-71147 — docutils 0.21.2 is affected by GHSA-c3cf-rq9c-2hg9 (CVE-2026-144963)
+
+- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
+- Affected asset: `dependency:PyPI/docutils@0.21.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
+- Priority score: 44.2 / 100
+- CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N`)
+
+OSV.dev reports GHSA-c3cf-rq9c-2hg9 (CVE-2026-144963) for PyPI package docutils at version 0.21.2: Docutils has TeX injection in the LaTeX writer through image URIs. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-c3cf-rq9c-2hg9
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-c3cf-rq9c-2hg9](https://osv.dev/vulnerability/GHSA-c3cf-rq9c-2hg9) · line 6 · SHA-256 7c666a67e6e670578bfdf1381292a06646e53e4b50d0540582b0515914083e36_
+
+```
+{"id": "GHSA-c3cf-rq9c-2hg9", "aliases": ["CVE-2026-144963"], "modified": "2026-12-22T00:30:06.875519137Z", "summary": "Docutils has TeX injection in the LaTeX writer through image URIs", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"}], "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.23.1).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-71148 — docutils 0.21.2 is affected by GHSA-v94f-35v7-v735 (CVE-2026-144966)
+
+- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
+- Affected asset: `dependency:PyPI/docutils@0.21.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
+- Priority score: 44.2 / 100
+- CVSS v3.1: 6.1 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N`)
+
+OSV.dev reports GHSA-v94f-35v7-v735 (CVE-2026-144966) for PyPI package docutils at version 0.21.2: Docutils: HTML writers allow XSS through unescaped image alt text. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-v94f-35v7-v735
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-v94f-35v7-v735](https://osv.dev/vulnerability/GHSA-v94f-35v7-v735) · line 6 · SHA-256 2403cd489dca58a5d958c94e33f40903d6d3bf4ccd8fa3da88751330381893e7_
+
+```
+{"id": "GHSA-v94f-35v7-v735", "aliases": ["CVE-2026-144966"], "modified": "2026-12-22T00:30:06.270001612Z", "summary": "Docutils: HTML writers allow XSS through unescaped image alt text", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N"}], "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.23.1).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-71126 — Quantum-vulnerable ECDSA: transaction and message signing (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:transaction_signing`
 - Data source: cmd/common/signer/signer.go
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
-2 reference(s) to ECDSA across 1 file(s), e.g. cmd/common/signer/signer.go:11. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
+3 reference(s) to ECDSA across 1 file(s), e.g. cmd/common/signer/signer.go:11. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -118,6 +187,14 @@ _file_excerpt · [cmd/common/signer/signer.go](https://github.com/hyperledger/fa
    12 | 	"crypto/ed25519"
 ```
 
+_file_excerpt · [cmd/common/signer/signer.go](https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/cmd/common/signer/signer.go#L141) · line 141 · SHA-256 d559a36597e55b022807256516790aa117d375cd395f6e6ef6194d7d697750fc_
+
+```
+  140 | 	// OpenSSL ecparam generates SEC1 EC private keys for ECDSA.
+  141 | 	key, err := x509.ParseECPrivateKey(der)
+  142 | 	if err != nil {
+```
+
 _file_excerpt · [cmd/common/signer/signer.go](https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/cmd/common/signer/signer.go#L150) · line 150 · SHA-256 f011e69596df627e3b3b07a4a83601487a855461b916d998f1b2d2d6c355769d_
 
 ```
@@ -132,13 +209,13 @@ _file_excerpt · [cmd/common/signer/signer.go](https://github.com/hyperledger/fa
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50981 — Quantum-vulnerable Ed25519: transaction and message signing (1 file(s))
+### QSI-2026-71127 — Quantum-vulnerable Ed25519: transaction and message signing (1 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:transaction_signing`
 - Data source: cmd/common/signer/signer.go
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -168,13 +245,13 @@ _file_excerpt · [cmd/common/signer/signer.go](https://github.com/hyperledger/fa
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50982 — Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (2 file(s))
+### QSI-2026-71128 — Quantum-vulnerable ECDSA: authentication and identity (certificates, tokens, device attestation) (2 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:authentication`
 - Data source: common/crypto/sanitize.go
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -212,13 +289,13 @@ _file_excerpt · [msp/cert.go](https://github.com/hyperledger/fabric/blob/13ef9e
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50983 — Quantum-vulnerable ECDSA: role not determined (7 file(s))
+### QSI-2026-71129 — Quantum-vulnerable ECDSA: role not determined (7 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:general`
 - Data source: common/crypto/tlsgen/key.go
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -320,13 +397,13 @@ _file_excerpt · [internal/cryptogen/csp/csp.go](https://github.com/hyperledger/
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50984 — Quantum-vulnerable ECDH: role not determined (2 file(s))
+### QSI-2026-71130 — Quantum-vulnerable ECDH: role not determined (2 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDH:general`
 - Data source: common/crypto/tlsgen/key.go
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -360,17 +437,17 @@ _file_excerpt · [internal/cryptogen/ca/ca.go](https://github.com/hyperledger/fa
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50986 — Quantum-vulnerable Ed25519: role not determined (2 file(s))
+### QSI-2026-71132 — Quantum-vulnerable Ed25519: role not determined (2 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:general`
 - Data source: integration/nwo/signingid.go
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -416,13 +493,13 @@ _file_excerpt · [internal/cryptogen/csp/csp.go](https://github.com/hyperledger/
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50985 — MD5 used in common/deliverclient/orderers/connection.go
+### QSI-2026-71131 — MD5 used in common/deliverclient/orderers/connection.go
 
 - Severity: **Medium** · Classification: Potential cryptographic risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `file:common/deliverclient/orderers/connection.go`
 - Data source: common/deliverclient/orderers/connection.go
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 33.7 / 100
 - CVSS v3.1: not applicable
 
@@ -464,13 +541,13 @@ _file_excerpt · [common/deliverclient/orderers/connection.go](https://github.co
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-50987 — Quantum-vulnerable ECDSA key in certificate (ca.org1.example.com)
+### QSI-2026-71134 — Quantum-vulnerable ECDSA key in certificate (ca.org1.example.com)
 
 - Severity: **Low** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `certificate:ca.org1.example.com`
 - Data source: sampleconfig/msp/cacerts/cacert.pem
 - Detection method: X.509 public key algorithm identification.
-- Analyzer: certificates 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 40.0 / 100
 - CVSS v3.1: not applicable
 
@@ -508,13 +585,13 @@ SHA-256 fingerprint: dfbbd654ce60aaac86dc995580aad33347a4a5baaf484ca64892cebd8ed
 
 **Retest procedure.** Re-audit once PQC or hybrid certificates are deployed.
 
-### QSI-2026-50988 — Quantum-vulnerable ECDSA key in certificate (Org2-child1)
+### QSI-2026-71136 — Quantum-vulnerable ECDSA key in certificate (Org2-child1)
 
 - Severity: **Low** · Classification: Long-term post-quantum risk · Confidence: High
 - Affected asset: `certificate:Org2-child1`
 - Data source: sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem
 - Detection method: X.509 public key algorithm identification.
-- Analyzer: certificates 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 40.0 / 100
 - CVSS v3.1: not applicable
 
@@ -552,17 +629,17 @@ SHA-256 fingerprint: 9b616809f5500b33c2b0e19be94a8bd1122b049dd8b19b957487ad4ed0d
 
 **Retest procedure.** Re-audit once PQC or hybrid certificates are deployed.
 
-### QSI-2026-51000 — golang.org/x/net v0.55.0 is affected by GO-2026-6603 (CVE-2026-78659) (no severity rating)
+### QSI-2026-71154 — golang.org/x/net v0.55.0 is affected by GO-2026-6603 (CVE-2026-78659) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: High · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 33.9 / 100
 - CVSS v3.1: not applicable
 
-OSV.dev reports GO-2026-6603 (CVE-2026-78659) for Go package golang.org/x/net at version v0.55.0: HTTP/2 server memory exhaustion due to Trailer headers in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck traced a call from the product code to the affected code: module.main → … → golang.org/x/net/http2.SettingID.String.
+OSV.dev reports GO-2026-6603 (CVE-2026-78659) for Go package golang.org/x/net at version v0.55.0: HTTP/2 server memory exhaustion due to Trailer headers in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck traced a call from the product code to the affected code: module.main → … → golang.org/x/net/http2.FrameType.String.
 
 **Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
 
@@ -574,25 +651,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-6603
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-6603](https://osv.dev/vulnerability/GO-2026-6603) · line 11 · SHA-256 41efef6f9e261038a26d570f9d667deff8b8cf67065d827b3e65e9b8473ee664_
+_tool_output · [OSV.dev GO-2026-6603](https://osv.dev/vulnerability/GO-2026-6603) · line 11 · SHA-256 1bdbf88c137c6810302a37e7f65ec73a3b4a21663cc25fc100e43928cd7a86d6_
 
 ```
-{"id": "GO-2026-6603", "aliases": ["BIT-golang-2026-78659", "CVE-2026-78659"], "modified": "2026-11-23T21:12:29.903950358Z", "summary": "HTTP/2 server memory exhaustion due to Trailer headers in net/http", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-6603", "aliases": ["BIT-golang-2026-78659", "CVE-2026-78659"], "modified": "2026-12-21T09:27:57.559131152Z", "summary": "HTTP/2 server memory exhaustion due to Trailer headers in net/http", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.60.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-51002 — golang.org/x/net v0.55.0 is affected by GO-2026-6611 (CVE-2026-78669) (no severity rating)
+### QSI-2026-71156 — golang.org/x/net v0.55.0 is affected by GO-2026-6611 (CVE-2026-78669) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: High · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 33.9 / 100
 - CVSS v3.1: not applicable
 
@@ -608,25 +685,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-6611
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-6611](https://osv.dev/vulnerability/GO-2026-6611) · line 11 · SHA-256 3f6098f691faf768a7e747628144bd25947e949fc71b328f78074bdf4638333d_
+_tool_output · [OSV.dev GO-2026-6611](https://osv.dev/vulnerability/GO-2026-6611) · line 11 · SHA-256 8af3faf977001f49842e4159f70f12f3e71f0d5dc37bb2a1c8337b257073e960_
 
 ```
-{"id": "GO-2026-6611", "aliases": ["BIT-golang-2026-78669", "CVE-2026-78669"], "modified": "2026-11-23T21:12:29.007257358Z", "summary": "Excessive CPU consumption from repeated initial window changes in net/http", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-6611", "aliases": ["BIT-golang-2026-78669", "CVE-2026-78669"], "modified": "2026-12-21T15:27:37.052416388Z", "summary": "Excessive CPU consumption from repeated initial window changes in net/http", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.60.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-51003 — golang.org/x/net v0.55.0 is affected by GO-2026-6612 (CVE-2026-78663) (no severity rating)
+### QSI-2026-71157 — golang.org/x/net v0.55.0 is affected by GO-2026-6612 (CVE-2026-78663) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: High · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 33.9 / 100
 - CVSS v3.1: not applicable
 
@@ -648,23 +725,23 @@ _tool_output · [OSV.dev GO-2026-6612](https://osv.dev/vulnerability/GO-2026-661
 {"id": "GO-2026-6612", "aliases": ["BIT-golang-2026-78663", "CVE-2026-78663"], "modified": "2026-11-23T21:12:28.295006823Z", "summary": "Double flow control refund on HTTP/2 server streams in net/http", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.60.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-51004 — golang.org/x/net v0.55.0 is affected by GO-2026-6617 (CVE-2026-97032) (no severity rating)
+### QSI-2026-71158 — golang.org/x/net v0.55.0 is affected by GO-2026-6617 (CVE-2026-97032) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: High · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 33.9 / 100
 - CVSS v3.1: not applicable
 
-OSV.dev reports GO-2026-6617 (CVE-2026-97032) for Go package golang.org/x/net at version v0.55.0: HTTP/2 server crash due to HPACK encoder race in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck traced a call from the product code to the affected code: module.main → … → golang.org/x/net/http2.headerFieldNameError.Error.
+OSV.dev reports GO-2026-6617 (CVE-2026-97032) for Go package golang.org/x/net at version v0.55.0: HTTP/2 server crash due to HPACK encoder race in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck traced a call from the product code to the affected code: module.main → … → golang.org/x/net/http2.ErrCode.String.
 
 **Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
 
@@ -682,19 +759,19 @@ _tool_output · [OSV.dev GO-2026-6617](https://osv.dev/vulnerability/GO-2026-661
 {"id": "GO-2026-6617", "aliases": ["BIT-golang-2026-97032", "CVE-2026-97032"], "modified": "2026-11-23T21:12:28.960393562Z", "summary": "HTTP/2 server crash due to HPACK encoder race in net/http", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.60.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50997 — golang.org/x/crypto v0.58.0 is affected by GO-2026-5932 (no severity rating)
+### QSI-2026-71149 — golang.org/x/crypto v0.58.0 is affected by GO-2026-5932 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/crypto@v0.58.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -722,13 +799,171 @@ _tool_output · [OSV.dev GO-2026-5932](https://osv.dev/vulnerability/GO-2026-593
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-51009 — google.golang.org/grpc v1.83.1 is affected by GHSA-2v4p-qf9q-27wj (CVE-2026-84445, GO-2026-6443)
+### QSI-2026-71150 — golang.org/x/net v0.62.0 is affected by GO-2026-7051 (CVE-2026-97044) (no severity rating)
+
+- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:Go/golang.org/x/net@v0.62.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
+- Priority score: 20.3 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GO-2026-7051 (CVE-2026-97044) for Go package golang.org/x/net at version v0.62.0: Excessive CPU consumption in IDNA processing in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The audited code does not name the affected functions (golang.org/x/net/idna.Profile.ToASCII, golang.org/x/net/idna.Profile.ToUnicode, golang.org/x/net/idna.ToASCII, golang.org/x/net/idna.ToUnicode, golang.org/x/net/idna.encode); golang.org/x/net comes in through other dependencies, which may still call them.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GO-2026-7051
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GO-2026-7051](https://osv.dev/vulnerability/GO-2026-7051) · line 109 · SHA-256 e71762703925996a26221899d73ac1617cbbd84b39686db616033e966e920a6c_
+
+```
+{"id": "GO-2026-7051", "aliases": ["BIT-golang-2026-97044", "CVE-2026-97044"], "modified": "2026-12-21T06:40:54.146002910Z", "summary": "Excessive CPU consumption in IDNA processing in net/http", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed. A Go function counts only in a file that also names its package (a method: its type); unexported functions only through the exported ones.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.64.0) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-71151 — golang.org/x/net v0.62.0 is affected by GO-2026-7052 (CVE-2026-97047) (no severity rating)
+
+- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:Go/golang.org/x/net@v0.62.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
+- Priority score: 20.3 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GO-2026-7052 (CVE-2026-97047) for Go package golang.org/x/net at version v0.62.0: Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The audited code does not name the affected functions (golang.org/x/net/http2.responseWriterState.declareTrailer, golang.org/x/net/http2.responseWriterState.promoteUndeclaredTrailers, golang.org/x/net/http2.responseWriterState.writeChunk); golang.org/x/net comes in through other dependencies, which may still call them.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GO-2026-7052
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GO-2026-7052](https://osv.dev/vulnerability/GO-2026-7052) · line 109 · SHA-256 e5c86ec4558d110e8d7b644798d4d6b968b3293d0623d219b946f38d76383685_
+
+```
+{"id": "GO-2026-7052", "aliases": ["BIT-golang-2026-97047", "CVE-2026-97047"], "modified": "2026-12-21T06:40:43.651981790Z", "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed. A Go function counts only in a file that also names its package (a method: its type); unexported functions only through the exported ones.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.64.0) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-71133 — CA certificate with an ECDSA P-256 key: Chrome stops trusting such keys on 15 March 2027 (ca.org1.example.com)
+
+- Severity: **Info** · Classification: Potential cryptographic risk · Confidence: High
+> **Analyst review (QSI review, 2026-12-24): not applicable to this code.** sampleconfig/msp/cacerts/cacert.pem is the CA of the sample organization that the documented development mode uses (docs/source/peer-chaincode-devmode.md). The release archive and the peer and orderer images take only the YAML files of sampleconfig (Makefile:288, images/peer/Dockerfile:67, images/orderer/Dockerfile:64-65). Nor does a browser ever check the CA of a membership service provider, so Chrome's date does not concern it. The key itself, ECDSA P-256 and quantum-vulnerable, stays reported as CERT-QV-KEY. _automated severity: Medium._
+- Affected asset: `certificate:ca.org1.example.com`
+- Data source: sampleconfig/msp/cacerts/cacert.pem
+- Detection method: X.509 basicConstraints and public-key parsing (curve secp256r1).
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:54 UTC
+- Priority score: 41.0 / 100
+- CVSS v3.1: not applicable
+
+The CA certificate ca.org1.example.com (sampleconfig/msp/cacerts/cacert.pem, line 1) has an ECDSA P-256 (secp256r1) public key. Chrome intends to stop trusting CA keys using ECDSA P-256 as of 15 March 2027 and to show a full-page warning for certificates that chain to one. NSA's advisory of 2 December 2026 asks for RSA 3072 or P-384 as the base size for roots and flags elliptic curves other than P-384 or P-521.
+
+**Potential impact.** After 15 March 2027, Chrome users who reach a site whose certificate chains to this CA see a full-page warning instead of the site. The advisory followed disclosures by frontier AI companies of discoveries affecting some cryptography in use; Mozilla understands that a widely deployed public-key cryptosystem has weakened, and specialists read NSA's list as pointing at 256-bit curves. NSA has named no algorithm.
+
+**Reproduction steps.**
+
+```
+openssl x509 -in sampleconfig/msp/cacerts/cacert.pem -noout -text | grep -E 'CA:TRUE|ASN1 OID'
+```
+
+**Evidence.**
+
+_certificate · sampleconfig/msp/cacerts/cacert.pem · line 1 · SHA-256 7d234b9db694a12867c13b15237565e0ed9ef98c6d0b3ce9ac79f192e1930cc1_
+
+```
+Subject: CN=ca.org1.example.com,OU=COP,O=org1.example.com,L=San Francisco,ST=California,C=US
+Issuer: CN=ca.org1.example.com,OU=COP,O=org1.example.com,L=San Francisco,ST=California,C=US
+Serial: bd5f1009f3e73a789a827c31d49bfe56
+Not before: 2017-11-12T13:41:11+00:00
+Not after: 2027-11-10T13:41:11+00:00
+Public key: ECDSA secp256r1
+Signature algorithm: 1.2.840.10045.4.3.2 (ECDSA)
+Signature hash: sha256
+CA: True
+SAN: -
+SHA-256 fingerprint: dfbbd654ce60aaac86dc995580aad33347a4a5baaf484ca64892cebd8ed014f2
+```
+
+**Limitations of the check.** Only CA certificates present in the inputs, or sent by the server in a live handshake, are checked; servers rarely send the root, so a P-256 root above an intermediate with another key is not seen. Chrome's date concerns its default trust; a private root installed by an organization may be handled differently. Whether NSA's concern covers P-256 is an interpretation: NSA named no algorithm.
+
+**Recommendation.** Before 15 March 2027, get the chain re-issued by a CA whose key is not P-256 — ideally CNSA 1.0 compliant (P-384, or RSA of 3072 bits or more). For a private PKI, plan an ML-DSA root (RSA 3072 or P-384 meanwhile), and move server keys off P-256 as well.
+
+**Retest procedure.** Confirm that no CA certificate in the chain, as shipped or as served, has an ECDSA P-256 key.
+
+### QSI-2026-71135 — CA certificate with an ECDSA P-256 key: Chrome stops trusting such keys on 15 March 2027 (Org2-child1)
+
+- Severity: **Info** · Classification: Potential cryptographic risk · Confidence: High
+> **Analyst review (QSI review, 2026-12-24): not applicable to this code.** sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem, the intermediate TLS CA of the same sample organization: development mode only, not part of the releases or of the images, and not a CA that a browser checks. The key itself stays reported as CERT-QV-KEY. _automated severity: Medium._
+- Affected asset: `certificate:Org2-child1`
+- Data source: sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem
+- Detection method: X.509 basicConstraints and public-key parsing (curve secp256r1).
+- Analyzer: certificates 1.57.0 · 2026-12-24 19:54 UTC
+- Priority score: 41.0 / 100
+- CVSS v3.1: not applicable
+
+The CA certificate Org2-child1 (sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem, line 1) has an ECDSA P-256 (secp256r1) public key. Chrome intends to stop trusting CA keys using ECDSA P-256 as of 15 March 2027 and to show a full-page warning for certificates that chain to one. NSA's advisory of 2 December 2026 asks for RSA 3072 or P-384 as the base size for roots and flags elliptic curves other than P-384 or P-521.
+
+**Potential impact.** After 15 March 2027, Chrome users who reach a site whose certificate chains to this CA see a full-page warning instead of the site. The advisory followed disclosures by frontier AI companies of discoveries affecting some cryptography in use; Mozilla understands that a widely deployed public-key cryptosystem has weakened, and specialists read NSA's list as pointing at 256-bit curves. NSA has named no algorithm.
+
+**Reproduction steps.**
+
+```
+openssl x509 -in sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem -noout -text | grep -E 'CA:TRUE|ASN1 OID'
+```
+
+**Evidence.**
+
+_certificate · sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem · line 1 · SHA-256 d5fc619450742a088d4757537f3f7311c9445391166ce0c5da0d55aa1c6047ae_
+
+```
+Subject: CN=Org2-child1,O=Org2-child1,L=San Francisco,ST=California,C=US
+Issuer: CN=Org2,O=Org2,L=San Francisco,ST=California,C=US
+Serial: 36982801213d7e2d28a1954a727c2767
+Not before: 2017-05-08T09:30:34+00:00
+Not after: 2027-05-06T09:30:34+00:00
+Public key: ECDSA secp256r1
+Signature algorithm: 1.2.840.10045.4.3.2 (ECDSA)
+Signature hash: sha256
+CA: True
+SAN: -
+SHA-256 fingerprint: 9b616809f5500b33c2b0e19be94a8bd1122b049dd8b19b957487ad4ed0d24ed5
+```
+
+**Limitations of the check.** Only CA certificates present in the inputs, or sent by the server in a live handshake, are checked; servers rarely send the root, so a P-256 root above an intermediate with another key is not seen. Chrome's date concerns its default trust; a private root installed by an organization may be handled differently. Whether NSA's concern covers P-256 is an interpretation: NSA named no algorithm.
+
+**Recommendation.** Before 15 March 2027, get the chain re-issued by a CA whose key is not P-256 — ideally CNSA 1.0 compliant (P-384, or RSA of 3072 bits or more). For a private PKI, plan an ML-DSA root (RSA 3072 or P-384 meanwhile), and move server keys off P-256 as well.
+
+**Retest procedure.** Confirm that no CA certificate in the chain, as shipped or as served, has an ECDSA P-256 key.
+
+### QSI-2026-71165 — google.golang.org/grpc v1.83.1 is affected by GHSA-2v4p-qf9q-27wj (CVE-2026-84445, GO-2026-6443)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:Go/google.golang.org/grpc@v1.83.1`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 35.2 / 100
 - CVSS v3.1: not applicable
 
@@ -750,19 +985,19 @@ _tool_output · [OSV.dev GHSA-2v4p-qf9q-27wj](https://osv.dev/vulnerability/GHSA
 {"id": "GHSA-2v4p-qf9q-27wj", "aliases": ["CVE-2026-84445", "GO-2026-6443"], "modified": "2026-09-25T18:00:05.270054427Z", "summary": "gRPC-Go xDS servers: Denial of Service (DoS) via crash due to missing `:authority` and `Host` headers", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"}], "declared_in_manifest": true}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Upgrade to a fixed version (1.82.2, 1.83.2, 1.84.0-dev.0.20260825144003-d5a41119e0e3, 1.85.0-dev.0.20260825072537-93e31b48545e).
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50989 — golang.org/x/net v0.57.0 is affected by GO-2026-6603 (CVE-2026-78659) (no severity rating)
+### QSI-2026-71137 — golang.org/x/net v0.57.0 is affected by GO-2026-6603 (CVE-2026-78659) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.57.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -778,25 +1013,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-6603
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-6603](https://osv.dev/vulnerability/GO-2026-6603) · line 15 · SHA-256 41efef6f9e261038a26d570f9d667deff8b8cf67065d827b3e65e9b8473ee664_
+_tool_output · [OSV.dev GO-2026-6603](https://osv.dev/vulnerability/GO-2026-6603) · line 15 · SHA-256 1bdbf88c137c6810302a37e7f65ec73a3b4a21663cc25fc100e43928cd7a86d6_
 
 ```
-{"id": "GO-2026-6603", "aliases": ["BIT-golang-2026-78659", "CVE-2026-78659"], "modified": "2026-11-23T21:12:29.903950358Z", "summary": "HTTP/2 server memory exhaustion due to Trailer headers in net/http", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-6603", "aliases": ["BIT-golang-2026-78659", "CVE-2026-78659"], "modified": "2026-12-21T09:27:57.559131152Z", "summary": "HTTP/2 server memory exhaustion due to Trailer headers in net/http", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.60.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50990 — golang.org/x/net v0.57.0 is affected by GO-2026-6610 (CVE-2026-78660) (no severity rating)
+### QSI-2026-71138 — golang.org/x/net v0.57.0 is affected by GO-2026-6610 (CVE-2026-78660) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.57.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -812,25 +1047,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-6610
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-6610](https://osv.dev/vulnerability/GO-2026-6610) · line 15 · SHA-256 0ed28b7d57d567c00a5d74ef09d210e9b41ca752a9f786aab84734fcca7dab74_
+_tool_output · [OSV.dev GO-2026-6610](https://osv.dev/vulnerability/GO-2026-6610) · line 15 · SHA-256 d7af675032bf73fc820c972bb615840fad6f4c2b45c505adde8f1ece615926c6_
 
 ```
-{"id": "GO-2026-6610", "aliases": ["BIT-golang-2026-78660", "CVE-2026-78660"], "modified": "2026-11-23T21:12:29.831892156Z", "summary": "HTTP/2 transport accepts malformed framing-related headers in net/http", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-6610", "aliases": ["BIT-golang-2026-78660", "CVE-2026-78660"], "modified": "2026-12-09T03:42:34.931314238Z", "summary": "HTTP/2 transport accepts malformed framing-related headers in net/http", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.60.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50991 — golang.org/x/net v0.57.0 is affected by GO-2026-6611 (CVE-2026-78669) (no severity rating)
+### QSI-2026-71139 — golang.org/x/net v0.57.0 is affected by GO-2026-6611 (CVE-2026-78669) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.57.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -846,25 +1081,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-6611
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-6611](https://osv.dev/vulnerability/GO-2026-6611) · line 15 · SHA-256 3f6098f691faf768a7e747628144bd25947e949fc71b328f78074bdf4638333d_
+_tool_output · [OSV.dev GO-2026-6611](https://osv.dev/vulnerability/GO-2026-6611) · line 15 · SHA-256 8af3faf977001f49842e4159f70f12f3e71f0d5dc37bb2a1c8337b257073e960_
 
 ```
-{"id": "GO-2026-6611", "aliases": ["BIT-golang-2026-78669", "CVE-2026-78669"], "modified": "2026-11-23T21:12:29.007257358Z", "summary": "Excessive CPU consumption from repeated initial window changes in net/http", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-6611", "aliases": ["BIT-golang-2026-78669", "CVE-2026-78669"], "modified": "2026-12-21T15:27:37.052416388Z", "summary": "Excessive CPU consumption from repeated initial window changes in net/http", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.60.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50992 — golang.org/x/net v0.57.0 is affected by GO-2026-6612 (CVE-2026-78663) (no severity rating)
+### QSI-2026-71140 — golang.org/x/net v0.57.0 is affected by GO-2026-6612 (CVE-2026-78663) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.57.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -886,19 +1121,19 @@ _tool_output · [OSV.dev GO-2026-6612](https://osv.dev/vulnerability/GO-2026-661
 {"id": "GO-2026-6612", "aliases": ["BIT-golang-2026-78663", "CVE-2026-78663"], "modified": "2026-11-23T21:12:28.295006823Z", "summary": "Double flow control refund on HTTP/2 server streams in net/http", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.60.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50993 — golang.org/x/net v0.57.0 is affected by GO-2026-6617 (CVE-2026-97032) (no severity rating)
+### QSI-2026-71141 — golang.org/x/net v0.57.0 is affected by GO-2026-6617 (CVE-2026-97032) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.57.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -920,19 +1155,19 @@ _tool_output · [OSV.dev GO-2026-6617](https://osv.dev/vulnerability/GO-2026-661
 {"id": "GO-2026-6617", "aliases": ["BIT-golang-2026-97032", "CVE-2026-97032"], "modified": "2026-11-23T21:12:28.960393562Z", "summary": "HTTP/2 server crash due to HPACK encoder race in net/http", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.60.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50994 — golang.org/x/net v0.57.0 is affected by GO-2026-6860 (CVE-2026-78661) (no severity rating)
+### QSI-2026-71142 — golang.org/x/net v0.57.0 is affected by GO-2026-6860 (CVE-2026-78661) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.57.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -948,25 +1183,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-6860
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-6860](https://osv.dev/vulnerability/GO-2026-6860) · line 15 · SHA-256 850b298c34c0a0f97f8e85b1a9e277a2618a27421c9c964f241541b7a5147e9e_
+_tool_output · [OSV.dev GO-2026-6860](https://osv.dev/vulnerability/GO-2026-6860) · line 15 · SHA-256 9b4ea125c0a9eadbda910c516dc0999cf421d4425b8e3ece2fc5aa940ab44e5b_
 
 ```
-{"id": "GO-2026-6860", "aliases": ["CVE-2026-78661"], "modified": "2026-10-27T21:30:04.890809062Z", "summary": "Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-6860", "aliases": ["CVE-2026-78661", "GHSA-75pg-wvh3-34jr"], "modified": "2026-12-21T18:41:01.000836483Z", "summary": "Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.62.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50995 — golang.org/x/net v0.57.0 is affected by GO-2026-6866 (CVE-2026-97045) (no severity rating)
+### QSI-2026-71143 — golang.org/x/net v0.57.0 is affected by GO-2026-6866 (CVE-2026-97045) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.57.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -988,19 +1223,87 @@ _tool_output · [OSV.dev GO-2026-6866](https://osv.dev/vulnerability/GO-2026-686
 {"id": "GO-2026-6866", "aliases": ["CVE-2026-97045"], "modified": "2026-10-27T21:45:08.978077289Z", "summary": "Check all ancestor namespace transitions when rendering raw text in html in golang.org/x/net", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.62.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50996 — golang.org/x/text v0.40.0 is affected by GO-2026-6629 (CVE-2026-56851) (no severity rating)
+### QSI-2026-71144 — golang.org/x/net v0.57.0 is affected by GO-2026-7051 (CVE-2026-97044) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:Go/golang.org/x/net@v0.57.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
+- Priority score: 17.8 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GO-2026-7051 (CVE-2026-97044) for Go package golang.org/x/net at version v0.57.0: Excessive CPU consumption in IDNA processing in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. golang.org/x/net is not in the build of any product package (govulncheck): only tests or tools use it, so the advisory does not apply to the shipped code.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GO-2026-7051
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GO-2026-7051](https://osv.dev/vulnerability/GO-2026-7051) · line 15 · SHA-256 e71762703925996a26221899d73ac1617cbbd84b39686db616033e966e920a6c_
+
+```
+{"id": "GO-2026-7051", "aliases": ["BIT-golang-2026-97044", "CVE-2026-97044"], "modified": "2026-12-21T06:40:54.146002910Z", "summary": "Excessive CPU consumption in IDNA processing in net/http", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.64.0) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-71145 — golang.org/x/net v0.57.0 is affected by GO-2026-7052 (CVE-2026-97047) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:Go/golang.org/x/net@v0.57.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
+- Priority score: 17.8 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GO-2026-7052 (CVE-2026-97047) for Go package golang.org/x/net at version v0.57.0: Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. golang.org/x/net is not in the build of any product package (govulncheck): only tests or tools use it, so the advisory does not apply to the shipped code.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GO-2026-7052
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GO-2026-7052](https://osv.dev/vulnerability/GO-2026-7052) · line 15 · SHA-256 e5c86ec4558d110e8d7b644798d4d6b968b3293d0623d219b946f38d76383685_
+
+```
+{"id": "GO-2026-7052", "aliases": ["BIT-golang-2026-97047", "CVE-2026-97047"], "modified": "2026-12-21T06:40:43.651981790Z", "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.64.0) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-71146 — golang.org/x/text v0.40.0 is affected by GO-2026-6629 (CVE-2026-56851) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/text@v0.40.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -1016,25 +1319,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-6629
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-6629](https://osv.dev/vulnerability/GO-2026-6629) · line 18 · SHA-256 41214c2900243582e86ff2d02722e1ef316bbc64e14dce6180f3c37e992fdcaa_
+_tool_output · [OSV.dev GO-2026-6629](https://osv.dev/vulnerability/GO-2026-6629) · line 18 · SHA-256 018dda4d2c3e10e40766daa3a1c14a99d1b7131c82ab56da0f94683e178aafae_
 
 ```
-{"id": "GO-2026-6629", "aliases": ["CVE-2026-56851"], "modified": "2026-11-23T21:12:29.495073874Z", "summary": "Panic parsing crafted input in x/text/secure/precis in golang.org/x/text", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-6629", "aliases": ["CVE-2026-56851", "GHSA-gx9w-9qq8-m485"], "modified": "2026-12-21T18:40:51.491559377Z", "summary": "Panic parsing crafted input in x/text/secure/precis in golang.org/x/text", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.41.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50998 — golang.org/x/net v0.55.0 is affected by GO-2026-5026 (CVE-2026-39821) (no severity rating)
+### QSI-2026-71152 — golang.org/x/net v0.55.0 is affected by GO-2026-5026 (CVE-2026-39821) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -1050,25 +1353,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-5026
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-5026](https://osv.dev/vulnerability/GO-2026-5026) · line 11 · SHA-256 0c8c1c1d52d99f1aa4409e163a96e360b04c6bb0633261fe5b868c1a207a5cdc_
+_tool_output · [OSV.dev GO-2026-5026](https://osv.dev/vulnerability/GO-2026-5026) · line 11 · SHA-256 2c3e4889efc331906bc9899fad27c1ba9cc8beddd751d97dbdc5b1b872e793f1_
 
 ```
-{"id": "GO-2026-5026", "aliases": ["CVE-2026-39821"], "modified": "2026-11-23T21:12:28.671130412Z", "summary": "Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-5026", "aliases": ["CVE-2026-39821"], "modified": "2026-12-21T09:27:57.451873571Z", "summary": "Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.57.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50999 — golang.org/x/net v0.55.0 is affected by GO-2026-5942 (CVE-2026-46600) (no severity rating)
+### QSI-2026-71153 — golang.org/x/net v0.55.0 is affected by GO-2026-5942 (CVE-2026-46600) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -1090,19 +1393,19 @@ _tool_output · [OSV.dev GO-2026-5942](https://osv.dev/vulnerability/GO-2026-594
 {"id": "GO-2026-5942", "aliases": ["BIT-golang-2026-46600", "CVE-2026-46600"], "modified": "2026-08-17T12:25:32.471119200Z", "summary": "Parsing an invalid SVCB or HTTPS RR can panic in golang.org/x/net/dns/dnsmessage", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.56.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-51001 — golang.org/x/net v0.55.0 is affected by GO-2026-6610 (CVE-2026-78660) (no severity rating)
+### QSI-2026-71155 — golang.org/x/net v0.55.0 is affected by GO-2026-6610 (CVE-2026-78660) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -1118,25 +1421,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-6610
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-6610](https://osv.dev/vulnerability/GO-2026-6610) · line 11 · SHA-256 0ed28b7d57d567c00a5d74ef09d210e9b41ca752a9f786aab84734fcca7dab74_
+_tool_output · [OSV.dev GO-2026-6610](https://osv.dev/vulnerability/GO-2026-6610) · line 11 · SHA-256 d7af675032bf73fc820c972bb615840fad6f4c2b45c505adde8f1ece615926c6_
 
 ```
-{"id": "GO-2026-6610", "aliases": ["BIT-golang-2026-78660", "CVE-2026-78660"], "modified": "2026-11-23T21:12:29.831892156Z", "summary": "HTTP/2 transport accepts malformed framing-related headers in net/http", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-6610", "aliases": ["BIT-golang-2026-78660", "CVE-2026-78660"], "modified": "2026-12-09T03:42:34.931314238Z", "summary": "HTTP/2 transport accepts malformed framing-related headers in net/http", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.60.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-51005 — golang.org/x/net v0.55.0 is affected by GO-2026-6860 (CVE-2026-78661) (no severity rating)
+### QSI-2026-71159 — golang.org/x/net v0.55.0 is affected by GO-2026-6860 (CVE-2026-78661) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -1152,25 +1455,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-6860
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-6860](https://osv.dev/vulnerability/GO-2026-6860) · line 11 · SHA-256 850b298c34c0a0f97f8e85b1a9e277a2618a27421c9c964f241541b7a5147e9e_
+_tool_output · [OSV.dev GO-2026-6860](https://osv.dev/vulnerability/GO-2026-6860) · line 11 · SHA-256 9b4ea125c0a9eadbda910c516dc0999cf421d4425b8e3ece2fc5aa940ab44e5b_
 
 ```
-{"id": "GO-2026-6860", "aliases": ["CVE-2026-78661"], "modified": "2026-10-27T21:30:04.890809062Z", "summary": "Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-6860", "aliases": ["CVE-2026-78661", "GHSA-75pg-wvh3-34jr"], "modified": "2026-12-21T18:41:01.000836483Z", "summary": "Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.62.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-51006 — golang.org/x/net v0.55.0 is affected by GO-2026-6866 (CVE-2026-97045) (no severity rating)
+### QSI-2026-71160 — golang.org/x/net v0.55.0 is affected by GO-2026-6866 (CVE-2026-97045) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -1192,19 +1495,87 @@ _tool_output · [OSV.dev GO-2026-6866](https://osv.dev/vulnerability/GO-2026-686
 {"id": "GO-2026-6866", "aliases": ["CVE-2026-97045"], "modified": "2026-10-27T21:45:08.978077289Z", "summary": "Check all ancestor namespace transitions when rendering raw text in html in golang.org/x/net", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.62.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-51007 — golang.org/x/text v0.37.0 is affected by GO-2026-5970 (CVE-2026-56852) (no severity rating)
+### QSI-2026-71161 — golang.org/x/net v0.55.0 is affected by GO-2026-7051 (CVE-2026-97044) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
+- Priority score: 17.8 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GO-2026-7051 (CVE-2026-97044) for Go package golang.org/x/net at version v0.55.0: Excessive CPU consumption in IDNA processing in net/http. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck followed the calls from the product's packages through every dependency: the affected package is imported, but no call reaches the affected functions, so the advisory does not apply to the shipped code.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GO-2026-7051
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GO-2026-7051](https://osv.dev/vulnerability/GO-2026-7051) · line 11 · SHA-256 e71762703925996a26221899d73ac1617cbbd84b39686db616033e966e920a6c_
+
+```
+{"id": "GO-2026-7051", "aliases": ["BIT-golang-2026-97044", "CVE-2026-97044"], "modified": "2026-12-21T06:40:54.146002910Z", "summary": "Excessive CPU consumption in IDNA processing in net/http", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.64.0) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-71162 — golang.org/x/net v0.55.0 is affected by GO-2026-7052 (CVE-2026-97047) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:Go/golang.org/x/net@v0.55.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
+- Priority score: 17.8 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GO-2026-7052 (CVE-2026-97047) for Go package golang.org/x/net at version v0.55.0: Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck followed the calls from the product's packages through every dependency: the affected package is imported, but no call reaches the affected functions, so the advisory does not apply to the shipped code.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GO-2026-7052
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GO-2026-7052](https://osv.dev/vulnerability/GO-2026-7052) · line 11 · SHA-256 e5c86ec4558d110e8d7b644798d4d6b968b3293d0623d219b946f38d76383685_
+
+```
+{"id": "GO-2026-7052", "aliases": ["BIT-golang-2026-97047", "CVE-2026-97047"], "modified": "2026-12-21T06:40:43.651981790Z", "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.64.0) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-71163 — golang.org/x/text v0.37.0 is affected by GO-2026-5970 (CVE-2026-56852) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/text@v0.37.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -1220,25 +1591,25 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-5970
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-5970](https://osv.dev/vulnerability/GO-2026-5970) · line 13 · SHA-256 e965b42570e47460633ab14761c247210322f7fd2bcaec0ba80a47fa7231bc2a_
+_tool_output · [OSV.dev GO-2026-5970](https://osv.dev/vulnerability/GO-2026-5970) · line 13 · SHA-256 1055d8cd0cb4316f949e4e6782c30c746203e8eea66856a057282b710a00fee3_
 
 ```
-{"id": "GO-2026-5970", "aliases": ["CVE-2026-56852"], "modified": "2026-11-23T21:12:29.269820156Z", "summary": "Infinite loop on invalid input in golang.org/x/text", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-5970", "aliases": ["CVE-2026-56852"], "modified": "2026-12-19T13:12:48.073289301Z", "summary": "Infinite loop on invalid input in golang.org/x/text", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.39.0) if it applies.
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-51008 — golang.org/x/text v0.37.0 is affected by GO-2026-6629 (CVE-2026-56851) (no severity rating)
+### QSI-2026-71164 — golang.org/x/text v0.37.0 is affected by GO-2026-6629 (CVE-2026-56851) (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:Go/golang.org/x/text@v0.37.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.21.0 · 2026-11-24 17:25 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:54 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -1254,13 +1625,13 @@ curl -s https://api.osv.dev/v1/vulns/GO-2026-6629
 
 **Evidence.**
 
-_tool_output · [OSV.dev GO-2026-6629](https://osv.dev/vulnerability/GO-2026-6629) · line 13 · SHA-256 41214c2900243582e86ff2d02722e1ef316bbc64e14dce6180f3c37e992fdcaa_
+_tool_output · [OSV.dev GO-2026-6629](https://osv.dev/vulnerability/GO-2026-6629) · line 13 · SHA-256 018dda4d2c3e10e40766daa3a1c14a99d1b7131c82ab56da0f94683e178aafae_
 
 ```
-{"id": "GO-2026-6629", "aliases": ["CVE-2026-56851"], "modified": "2026-11-23T21:12:29.495073874Z", "summary": "Panic parsing crafted input in x/text/secure/precis in golang.org/x/text", "severity": null, "declared_in_manifest": false}
+{"id": "GO-2026-6629", "aliases": ["CVE-2026-56851", "GHSA-gx9w-9qq8-m485"], "modified": "2026-12-21T18:40:51.491559377Z", "summary": "Panic parsing crafted input in x/text/secure/precis in golang.org/x/text", "severity": null, "declared_in_manifest": false}
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed.
 
 **Recommendation.** Triage the advisory; upgrade to a fixed version (0.41.0) if it applies.
 
@@ -1310,9 +1681,9 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **transaction and message signing** | ECDSA (1), Ed25519 (1) | QSI-2026-50980, QSI-2026-50981 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
-| **authentication and identity (certificates, tokens, device attestation)** | ECDSA (2) | QSI-2026-50982 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
-| **role not determined** | ECDSA (7), ECDH (2), Ed25519 (2) | QSI-2026-50983, QSI-2026-50984, QSI-2026-50986 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
+| **transaction and message signing** | ECDSA (1), Ed25519 (1) | QSI-2026-71126, QSI-2026-71127 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **authentication and identity (certificates, tokens, device attestation)** | ECDSA (2) | QSI-2026-71128 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
+| **role not determined** | ECDSA (7), ECDH (2), Ed25519 (2) | QSI-2026-71129, QSI-2026-71130, QSI-2026-71132 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -1329,11 +1700,72 @@ No readiness questionnaire was completed for this project.
 _Effects: breaks — replace the algorithm; weakens — larger keys or outputs restore the margin; included in standard parameters — no action at standard parameter sets; only with superposition queries — not applicable to ordinary deployments._
 
 
+### NSA's CNSA 2.0 and this inventory
+
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 22; parameter set to check — 12.**
+
+| Algorithm (parameter set) | Rows | CNSA 2.0 expects |
+|---|---|---|
+| **Allowed under a condition** | | |
+| X25519MLKEM768 | 9 | interim only: a hybrid per RFC 10024 (NSA's advisory of 2 December 2026); CNSA 2.0: pure ML-KEM-1024 |
+| **Not in CNSA 2.0** | | |
+| SHA-2 (SHA-256) | 15 | SHA-384 or SHA-512 |
+| Ed25519 | 3 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ECDSA (P-256) | 2 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| AES-128 | 1 | AES-256 |
+| MD5 | 1 | SHA-384 or SHA-512 |
+| **Depends on the parameter set** | | |
+| ECDSA | 10 | P-384: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ECDH | 2 | P-384: CNSA 1.0 only; CNSA 2.0: ML-KEM-1024 |
+
+_Not judged: 0 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 3 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry._
+
+**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 5.
+
+| Algorithm (parameter set) | Rows |
+|---|---|
+| ECDSA (P-256) — ECDH or ECDSA on a curve other than P-384 or P-521 | 2 |
+| Ed25519 — EdDSA | 3 |
+
+_NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm._
+
+**NSA's timeline**
+
+| When | What | Sources |
+|---|---|---|
+| 2025 | Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 2026 | Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 13 Oct 2026 | CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added. | CNSA2-FAQ |
+| 2 Dec 2026 | Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim. | NSA-CSA-PQC-2026 |
+| 1 Jan 2027 | New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Operating systems: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| late 2027 | NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS. | CNSA2-FAQ |
+| 1 Jan 2028 | NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function. | NIAP-PL33 |
+| 2030 | Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory). | CNSA2 |
+| 31 Dec 2030 | NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 31 Dec 2031 | CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 2033 | 2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031. | CNSA2, CNSA2-FAQ |
+| 2035 | All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'._
+
+
+### Cyber Centre ITSP.40.062: network protocol settings
+
+**9 protocol settings graded against ITSP.40.062 (version 3, January 2025): 9 post-quantum (deferred by the document).**
+
+| Setting | Value | ITSP.40.062 | Rows | Where |
+|---|---|---|---|---|
+| **TLS** | | | | |
+| Key exchange group (List 3) | X25519MLKEM768 | post-quantum: deferred by the document: post-quantum: section 9 defers its configuration until the protocol standards are final | 9 | common/fabhttp/tls.go:43, gossip/util/grpc.go:58, integration/nwo/network.go:1448 |
+
+_ITSP.40.062 is the Cyber Centre's guidance for configuring TLS, IPsec and SSH for UNCLASSIFIED, PROTECTED A and PROTECTED B information; its lists name the settings that comply with ITSP.40.111. Section 9 defers post-quantum configuration until the protocol standards are final, so post-quantum and hybrid settings are marked "deferred", not "not listed". For TLS 1.3 that standard now exists: RFC 10024 (August 2026) defines X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. Cipher strings built from OpenSSL keywords (HIGH, ECDHE+AESGCM) expand differently by OpenSSL version and are not graded; the coverage notes name them._
+
+
 ## 9. Limitations and assumptions
 
 - This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
-- certificates: docs/source/cc_service.md line 164: certificate could not be parsed (ValueError)
 - certificates: docs/source/commands/peerchaincode.md line 161: certificate could not be parsed (ValueError)
 - certificates: docs/source/discovery-cli.md line 137: certificate could not be parsed (ValueError)
 - certificates: docs/source/discovery-cli.md line 146: certificate could not be parsed (ValueError)
@@ -1347,7 +1779,7 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 - certificates: docs/source/discovery-cli.md line 457: certificate could not be parsed (ValueError)
 - certificates: docs/source/discovery-cli.md line 462: certificate could not be parsed (ValueError)
 - certificates: docs/wrappers/peer_chaincode_postscript.md line 20: certificate could not be parsed (ValueError)
-- tls_key_exchange_groups: internal/pkg/gateway/endorse.go line 102: not in the algorithm registry, not assessed: append(groups
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
 
@@ -1355,115 +1787,152 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P2 | QSI-2026-51009 | Upgrade google.golang.org/grpc to a fixed version (1.82.2, 1.83.2, 1.84.0-dev.0.20260825144003-d5a41119e0e3, 1.85.0-dev.0.20260825072537-93e31b48545e). | root-cause fix | Dependency scan no longer reports GHSA-2v4p-qf9q-27wj (CVE-2026-84445, GO-2026-6443). |
+| P1 | QSI-2026-71133 | Re-issue the chain of ca.org1.example.com from a CA whose key is P-384 or RSA-3072+ (or ML-DSA for a private PKI). | root-cause fix | No CA certificate in the chain has an ECDSA P-256 key. |
+| P1 | QSI-2026-71135 | Re-issue the chain of Org2-child1 from a CA whose key is P-384 or RSA-3072+ (or ML-DSA for a private PKI). | root-cause fix | No CA certificate in the chain has an ECDSA P-256 key. |
+| P2 | QSI-2026-71147 | Upgrade docutils to a fixed version (0.23.1). | root-cause fix | Dependency scan no longer reports GHSA-c3cf-rq9c-2hg9 (CVE-2026-144963). |
+| P2 | QSI-2026-71148 | Upgrade docutils to a fixed version (0.23.1). | root-cause fix | Dependency scan no longer reports GHSA-v94f-35v7-v735 (CVE-2026-144966). |
+| P2 | QSI-2026-71165 | Upgrade google.golang.org/grpc to a fixed version (1.82.2, 1.83.2, 1.84.0-dev.0.20260825144003-d5a41119e0e3, 1.85.0-dev.0.20260825072537-93e31b48545e). | root-cause fix | Dependency scan no longer reports GHSA-2v4p-qf9q-27wj (CVE-2026-84445, GO-2026-6443). |
 ### 60 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-50985 | Review each MD5 call site in common/deliverclient/orderers/connection.go; replace security-relevant ones with SHA-256 or a password hash. | root-cause fix | No security-relevant MD5 usage remains. |
-| P3 | QSI-2026-51000 | Triage GO-2026-6603 (CVE-2026-78659); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6603 (CVE-2026-78659), or the triage is recorded. |
-| P3 | QSI-2026-51002 | Triage GO-2026-6611 (CVE-2026-78669); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6611 (CVE-2026-78669), or the triage is recorded. |
-| P3 | QSI-2026-51003 | Triage GO-2026-6612 (CVE-2026-78663); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6612 (CVE-2026-78663), or the triage is recorded. |
-| P3 | QSI-2026-51004 | Triage GO-2026-6617 (CVE-2026-97032); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6617 (CVE-2026-97032), or the triage is recorded. |
-| P3 | QSI-2026-50997 | Triage GO-2026-5932; upgrade golang.org/x/crypto to a fixed version (0.58.1-0.20261009181718-2f1f834330b2) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-5932, or the triage is recorded. |
-| P3 | QSI-2026-50989 | Triage GO-2026-6603 (CVE-2026-78659); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6603 (CVE-2026-78659), or the triage is recorded. |
-| P3 | QSI-2026-50990 | Triage GO-2026-6610 (CVE-2026-78660); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6610 (CVE-2026-78660), or the triage is recorded. |
-| P3 | QSI-2026-50991 | Triage GO-2026-6611 (CVE-2026-78669); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6611 (CVE-2026-78669), or the triage is recorded. |
-| P3 | QSI-2026-50992 | Triage GO-2026-6612 (CVE-2026-78663); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6612 (CVE-2026-78663), or the triage is recorded. |
-| P3 | QSI-2026-50993 | Triage GO-2026-6617 (CVE-2026-97032); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6617 (CVE-2026-97032), or the triage is recorded. |
-| P3 | QSI-2026-50994 | Triage GO-2026-6860 (CVE-2026-78661); upgrade golang.org/x/net to a fixed version (0.62.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6860 (CVE-2026-78661), or the triage is recorded. |
-| P3 | QSI-2026-50995 | Triage GO-2026-6866 (CVE-2026-97045); upgrade golang.org/x/net to a fixed version (0.62.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6866 (CVE-2026-97045), or the triage is recorded. |
-| P3 | QSI-2026-50996 | Triage GO-2026-6629 (CVE-2026-56851); upgrade golang.org/x/text to a fixed version (0.41.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6629 (CVE-2026-56851), or the triage is recorded. |
-| P3 | QSI-2026-50998 | Triage GO-2026-5026 (CVE-2026-39821); upgrade golang.org/x/net to a fixed version (0.57.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-5026 (CVE-2026-39821), or the triage is recorded. |
-| P3 | QSI-2026-50999 | Triage GO-2026-5942 (CVE-2026-46600); upgrade golang.org/x/net to a fixed version (0.56.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-5942 (CVE-2026-46600), or the triage is recorded. |
-| P3 | QSI-2026-51001 | Triage GO-2026-6610 (CVE-2026-78660); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6610 (CVE-2026-78660), or the triage is recorded. |
-| P3 | QSI-2026-51005 | Triage GO-2026-6860 (CVE-2026-78661); upgrade golang.org/x/net to a fixed version (0.62.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6860 (CVE-2026-78661), or the triage is recorded. |
-| P3 | QSI-2026-51006 | Triage GO-2026-6866 (CVE-2026-97045); upgrade golang.org/x/net to a fixed version (0.62.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6866 (CVE-2026-97045), or the triage is recorded. |
-| P3 | QSI-2026-51007 | Triage GO-2026-5970 (CVE-2026-56852); upgrade golang.org/x/text to a fixed version (0.39.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-5970 (CVE-2026-56852), or the triage is recorded. |
-| P3 | QSI-2026-51008 | Triage GO-2026-6629 (CVE-2026-56851); upgrade golang.org/x/text to a fixed version (0.41.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6629 (CVE-2026-56851), or the triage is recorded. |
+| P3 | QSI-2026-71131 | Review each MD5 call site in common/deliverclient/orderers/connection.go; replace security-relevant ones with SHA-256 or a password hash. | root-cause fix | No security-relevant MD5 usage remains. |
+| P3 | QSI-2026-71154 | Triage GO-2026-6603 (CVE-2026-78659); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6603 (CVE-2026-78659), or the triage is recorded. |
+| P3 | QSI-2026-71156 | Triage GO-2026-6611 (CVE-2026-78669); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6611 (CVE-2026-78669), or the triage is recorded. |
+| P3 | QSI-2026-71157 | Triage GO-2026-6612 (CVE-2026-78663); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6612 (CVE-2026-78663), or the triage is recorded. |
+| P3 | QSI-2026-71158 | Triage GO-2026-6617 (CVE-2026-97032); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6617 (CVE-2026-97032), or the triage is recorded. |
+| P3 | QSI-2026-71149 | Triage GO-2026-5932; upgrade golang.org/x/crypto to a fixed version (0.58.1-0.20261009181718-2f1f834330b2) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-5932, or the triage is recorded. |
+| P3 | QSI-2026-71150 | Triage GO-2026-7051 (CVE-2026-97044); upgrade golang.org/x/net to a fixed version (0.64.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-7051 (CVE-2026-97044), or the triage is recorded. |
+| P3 | QSI-2026-71151 | Triage GO-2026-7052 (CVE-2026-97047); upgrade golang.org/x/net to a fixed version (0.64.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-7052 (CVE-2026-97047), or the triage is recorded. |
+| P3 | QSI-2026-71137 | Triage GO-2026-6603 (CVE-2026-78659); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6603 (CVE-2026-78659), or the triage is recorded. |
+| P3 | QSI-2026-71138 | Triage GO-2026-6610 (CVE-2026-78660); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6610 (CVE-2026-78660), or the triage is recorded. |
+| P3 | QSI-2026-71139 | Triage GO-2026-6611 (CVE-2026-78669); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6611 (CVE-2026-78669), or the triage is recorded. |
+| P3 | QSI-2026-71140 | Triage GO-2026-6612 (CVE-2026-78663); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6612 (CVE-2026-78663), or the triage is recorded. |
+| P3 | QSI-2026-71141 | Triage GO-2026-6617 (CVE-2026-97032); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6617 (CVE-2026-97032), or the triage is recorded. |
+| P3 | QSI-2026-71142 | Triage GO-2026-6860 (CVE-2026-78661); upgrade golang.org/x/net to a fixed version (0.62.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6860 (CVE-2026-78661), or the triage is recorded. |
+| P3 | QSI-2026-71143 | Triage GO-2026-6866 (CVE-2026-97045); upgrade golang.org/x/net to a fixed version (0.62.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6866 (CVE-2026-97045), or the triage is recorded. |
+| P3 | QSI-2026-71144 | Triage GO-2026-7051 (CVE-2026-97044); upgrade golang.org/x/net to a fixed version (0.64.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-7051 (CVE-2026-97044), or the triage is recorded. |
+| P3 | QSI-2026-71145 | Triage GO-2026-7052 (CVE-2026-97047); upgrade golang.org/x/net to a fixed version (0.64.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-7052 (CVE-2026-97047), or the triage is recorded. |
+| P3 | QSI-2026-71146 | Triage GO-2026-6629 (CVE-2026-56851); upgrade golang.org/x/text to a fixed version (0.41.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6629 (CVE-2026-56851), or the triage is recorded. |
+| P3 | QSI-2026-71152 | Triage GO-2026-5026 (CVE-2026-39821); upgrade golang.org/x/net to a fixed version (0.57.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-5026 (CVE-2026-39821), or the triage is recorded. |
+| P3 | QSI-2026-71153 | Triage GO-2026-5942 (CVE-2026-46600); upgrade golang.org/x/net to a fixed version (0.56.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-5942 (CVE-2026-46600), or the triage is recorded. |
+| P3 | QSI-2026-71155 | Triage GO-2026-6610 (CVE-2026-78660); upgrade golang.org/x/net to a fixed version (0.60.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6610 (CVE-2026-78660), or the triage is recorded. |
+| P3 | QSI-2026-71159 | Triage GO-2026-6860 (CVE-2026-78661); upgrade golang.org/x/net to a fixed version (0.62.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6860 (CVE-2026-78661), or the triage is recorded. |
+| P3 | QSI-2026-71160 | Triage GO-2026-6866 (CVE-2026-97045); upgrade golang.org/x/net to a fixed version (0.62.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6866 (CVE-2026-97045), or the triage is recorded. |
+| P3 | QSI-2026-71161 | Triage GO-2026-7051 (CVE-2026-97044); upgrade golang.org/x/net to a fixed version (0.64.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-7051 (CVE-2026-97044), or the triage is recorded. |
+| P3 | QSI-2026-71162 | Triage GO-2026-7052 (CVE-2026-97047); upgrade golang.org/x/net to a fixed version (0.64.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-7052 (CVE-2026-97047), or the triage is recorded. |
+| P3 | QSI-2026-71163 | Triage GO-2026-5970 (CVE-2026-56852); upgrade golang.org/x/text to a fixed version (0.39.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-5970 (CVE-2026-56852), or the triage is recorded. |
+| P3 | QSI-2026-71164 | Triage GO-2026-6629 (CVE-2026-56851); upgrade golang.org/x/text to a fixed version (0.41.0) if it applies. | root-cause fix | Dependency scan no longer reports GO-2026-6629 (CVE-2026-56851), or the triage is recorded. |
 ### 90 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-50980 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50981 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50982 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50983 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50984 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50986 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50987 | Add ECDSA usages at certificate:ca.org1.example.com to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50988 | Add ECDSA usages at certificate:Org2-child1 to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P4 | QSI-2026-50980 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50981 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50982 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50983 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50984 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-50986 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50987 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
-| P4 | QSI-2026-50988 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. or a hybrid scheme in use. |
+| P3 | QSI-2026-71126 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71127 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71128 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71129 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71130 | Add ECDH (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71132 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71134 | Add ECDSA (certificate:ca.org1.example.com) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71136 | Add ECDSA (certificate:Org2-child1) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P4 | QSI-2026-71126 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71127 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71128 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71129 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71130 | Plan the move from ECDH to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDH here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71132 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71134 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71136 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
 
 ## 11. Tools used
 
-- blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.1
-- hndl 1.0.0
-- inventory_document 1.1.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
-- tls_code 1.1.0
-- tls_live 1.0.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- pq_diversity 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
+- tls_live 1.1.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.21.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
 
-1. A. Becker, L. Ducas, N. Gama, T. Laarhoven — New directions in nearest neighbor searching with applications to lattice sieving (SODA 2016; IACR ePrint 2015/1128) — IACR ePrint. <https://eprint.iacr.org/2015/1128> (peer-reviewed article: classical sieving in 2^{0.292n + o(n)})
-2. A. Chailloux, J. Loyer — Lattice sieving via quantum random walks (ASIACRYPT 2021; IACR ePrint 2021/570) — IACR ePrint. <https://eprint.iacr.org/2021/570> (peer-reviewed article: 2^{0.2570d + o(d)}, previously 2^{0.2653d + o(d)} (Laarhoven))
-3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-4. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-5. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-6. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
-7. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-8. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-9. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-10. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-11. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-12. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-13. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-14. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-15. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-16. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-17. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-18. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-19. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-20. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-21. NIST SP 800-131A Rev. 2 — Transitioning the Use of Cryptographic Algorithms and Key Lengths — NIST. <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> (final (2019))
-22. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-23. OSV advisory GHSA-2v4p-qf9q-27wj — OSV.dev. <https://osv.dev/vulnerability/GHSA-2v4p-qf9q-27wj> (modified 2026-09-25T18:00:05.270054427Z)
-24. OSV advisory GO-2026-5026 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-5026> (modified 2026-11-23T21:12:28.671130412Z)
-25. OSV advisory GO-2026-5932 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-5932> (modified 2026-11-02T22:15:06.677088389Z)
-26. OSV advisory GO-2026-5942 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-5942> (modified 2026-08-17T12:25:32.471119200Z)
-27. OSV advisory GO-2026-5970 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-5970> (modified 2026-11-23T21:12:29.269820156Z)
-28. OSV advisory GO-2026-6603 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6603> (modified 2026-11-23T21:12:29.903950358Z)
-29. OSV advisory GO-2026-6610 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6610> (modified 2026-11-23T21:12:29.831892156Z)
-30. OSV advisory GO-2026-6611 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6611> (modified 2026-11-23T21:12:29.007257358Z)
-31. OSV advisory GO-2026-6612 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6612> (modified 2026-11-23T21:12:28.295006823Z)
-32. OSV advisory GO-2026-6617 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6617> (modified 2026-11-23T21:12:28.960393562Z)
-33. OSV advisory GO-2026-6629 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6629> (modified 2026-11-23T21:12:29.495073874Z)
-34. OSV advisory GO-2026-6860 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6860> (modified 2026-10-27T21:30:04.890809062Z)
-35. OSV advisory GO-2026-6866 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6866> (modified 2026-10-27T21:45:08.978077289Z)
-36. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-37. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-38. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, L. Ducas, N. Gama, T. Laarhoven — New directions in nearest neighbor searching with applications to lattice sieving (SODA 2016; IACR ePrint 2015/1128) — IACR ePrint. <https://eprint.iacr.org/2015/1128> (peer-reviewed article: classical sieving in 2^{0.292n + o(n)})
+3. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+4. A. Chailloux, J. Loyer — Lattice sieving via quantum random walks (ASIACRYPT 2021; IACR ePrint 2021/570) — IACR ePrint. <https://eprint.iacr.org/2021/570> (peer-reviewed article: 2^{0.2570d + o(d)}, previously 2^{0.2653d + o(d)} (Laarhoven))
+5. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+6. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+7. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+8. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+9. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
+10. Canadian Centre for Cyber Security — Guidance on securely configuring network protocols (ITSP.40.062, version 3) — Canadian Centre for Cyber Security (Communications Security Establishment Canada). <https://www.cyber.gc.ca/en/guidance/guidance-securely-configuring-network-protocols-itsp40062> (guidance for Government of Canada departments and agencies (UNCLASSIFIED, PROTECTED A and PROTECTED B information), effective January 2025 (version 3; version 2 was of October 2020); read in full on 2026-12-08. Lists TLS 1.3 and TLS 1.2 cipher suites, TLS groups and signature algorithms, IKEv2/ESP transforms and groups, and SSH ciphers, MACs, key exchanges and public-key algorithms as recommended, sufficient or to be phased out; TLS 1.3 is recommended, TLS 1.2 sufficient, older TLS and all SSL to be phased out; IKEv1 'should no longer be used' and CBC mode is not to be used in SSH. Its configurations comply with ITSP.40.111. Section 9 defers post-quantum configuration until the protocol standards are finalized.)
+11. Chrome Security — Keeping HTTPS connections safe in Chrome — Google. <https://blog.google/security/keeping-https-connections-safe-in-chrome/> (announcement of 2026-12-03, read 2026-12-07: 'As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1)'; sites whose certificates chain to such a CA need a new certificate from a CA 'ideally one that is CNSA 1.0 compliant', or users get a full-page interstitial; server keys should move off P-256 and adopt X25519MLKEM768)
+12. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+13. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+14. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+15. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+16. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+17. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+18. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+19. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+20. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+21. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+22. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+23. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+24. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+25. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+26. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+27. Mozilla — Accelerating our post-quantum transition (D. Jackson, J. Schanck) — Mozilla. <https://blog.mozilla.org/en/mozilla/post-quantum-transition/> (post of 2026-12-03, read 2026-12-07: 'a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem'; Firefox keeps X25519MLKEM768 first and promotes P-384 ahead of X25519 and P-256 where hybrid PQ is unavailable; servers without the hybrid should enable P-384 for key exchange)
+28. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+29. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+30. NIST SP 800-131A Rev. 2 — Transitioning the Use of Cryptographic Algorithms and Key Lengths — NIST. <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> (final (2019))
+31. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+32. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+33. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+34. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+35. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+36. OSV advisory GHSA-2v4p-qf9q-27wj — OSV.dev. <https://osv.dev/vulnerability/GHSA-2v4p-qf9q-27wj> (modified 2026-09-25T18:00:05.270054427Z)
+37. OSV advisory GHSA-c3cf-rq9c-2hg9 — OSV.dev. <https://osv.dev/vulnerability/GHSA-c3cf-rq9c-2hg9> (modified 2026-12-22T00:30:06.875519137Z)
+38. OSV advisory GHSA-v94f-35v7-v735 — OSV.dev. <https://osv.dev/vulnerability/GHSA-v94f-35v7-v735> (modified 2026-12-22T00:30:06.270001612Z)
+39. OSV advisory GO-2026-5026 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-5026> (modified 2026-12-21T09:27:57.451873571Z)
+40. OSV advisory GO-2026-5932 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-5932> (modified 2026-11-02T22:15:06.677088389Z)
+41. OSV advisory GO-2026-5942 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-5942> (modified 2026-08-17T12:25:32.471119200Z)
+42. OSV advisory GO-2026-5970 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-5970> (modified 2026-12-19T13:12:48.073289301Z)
+43. OSV advisory GO-2026-6603 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6603> (modified 2026-12-21T09:27:57.559131152Z)
+44. OSV advisory GO-2026-6610 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6610> (modified 2026-12-09T03:42:34.931314238Z)
+45. OSV advisory GO-2026-6611 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6611> (modified 2026-12-21T15:27:37.052416388Z)
+46. OSV advisory GO-2026-6612 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6612> (modified 2026-11-23T21:12:28.295006823Z)
+47. OSV advisory GO-2026-6617 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6617> (modified 2026-11-23T21:12:28.960393562Z)
+48. OSV advisory GO-2026-6629 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6629> (modified 2026-12-21T18:40:51.491559377Z)
+49. OSV advisory GO-2026-6860 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6860> (modified 2026-12-21T18:41:01.000836483Z)
+50. OSV advisory GO-2026-6866 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-6866> (modified 2026-10-27T21:45:08.978077289Z)
+51. OSV advisory GO-2026-7051 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-7051> (modified 2026-12-21T06:40:54.146002910Z)
+52. OSV advisory GO-2026-7052 — OSV.dev. <https://osv.dev/vulnerability/GO-2026-7052> (modified 2026-12-21T06:40:43.651981790Z)
+53. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+54. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+55. RFC 10024 — Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3 — IETF. <https://www.rfc-editor.org/rfc/rfc10024> (Standards Track, August 2026: defines X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 (ML-KEM combined with ECDHE); title corrected after reading the RFC on 2026-12-08 (checked 2026-10-13))
+56. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Appendices: Cryptographic inventory
 
@@ -1488,6 +1957,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 
 | File | Size | SHA-256 | Redactions |
 |---|---|---|---|
+| Makefile | 15184 | `22ec28584d0936cdf315ef04c4c8fb344e4d7715270bfc82fcdcc8382362341e` | 0 |
 | ccaas_builder/cmd/detect/main.go | 1353 | `1de145460a329829fb9f33e478316c932e1eb525d009a98db022df609f3b9260` | 0 |
 | ccaas_builder/cmd/release/main.go | 2425 | `fd425bcc404d2cc8b8ad6441770fe066b2b59801afc7113fc85cbddff689362d` | 0 |
 | ccaas_builder/go.mod | 465 | `310154c5e1171385c3a55b5b5d7902bfd1d7b7e3d42535c66b7ae0a8d8dc4390` | 0 |
@@ -1952,6 +2422,8 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | discovery/support/config/support.go | 8520 | `b4b86032c225ac965cb6cc18b01b84b49856cae256575a3f548b9e1038285f6f` | 0 |
 | discovery/support/gossip/support.go | 2765 | `a8152929c569a86753efeda538c1768533f3c377a3610204ec49a5931f53e8f8` | 0 |
 | discovery/support/support.go | 3015 | `22d2db8f2ce6c5f7bf2fe5183a454b3b2b16ed5e83293451ba8671954ded7e1b` | 0 |
+| docker-env.mk | 1996 | `0e5f56bbdda8131224380623d3c9f0f3a769a579d89673a4e6fe48088882aa79` | 0 |
+| docs/Makefile | 2197 | `2419b87857143fb77b4393182389ebcc6d7d8e62621fa242a83cb2acfb00645f` | 0 |
 | docs/requirements.txt | 815 | `a38d70b7cdc8de8fd432b12cd302fa341b91e3586ad789aa1d9a96c2c86971f2` | 0 |
 | docs/source/cc_service.md | 14783 | `6acb92fde03c38e33997b79ed77e51464a532dd80f024d06ee72c3bb69d43257` | 0 |
 | docs/source/commands/peerchaincode.md | 12168 | `36ed0eee09c21cd5fcffd7ef1a44974b7de8da226f03baa912b87e6252de2982` | 0 |
@@ -2015,6 +2487,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | gossip/util/msgs.go | 1664 | `abf0e66c80e0cddb6ac8f466876d28fb8ee26047fbe0a4c55103f93ffdbfb0be` | 0 |
 | gossip/util/privdata.go | 3080 | `ec9655a618a497e8b5f969a801e5c2a14e18e6f5975819a758ba51526cc7e2a8` | 0 |
 | gossip/util/pubsub.go | 2707 | `d4785ff2b99317bc104c8ffa01a4a5f559f1af10aba4c223a7d183305ba2811d` | 0 |
+| gotools.mk | 1545 | `9044255ca7689d2e2031a63f291a3aa299363a75e6b340d84ec60979bfdcae56` | 0 |
 | integration/chaincode/keylevelep/chaincode.go | 7613 | `cfbcf74d69e8fdcfef17459a1d1ded73e213545127114b1c568762d7ba12420b` | 0 |
 | integration/chaincode/keylevelep/cmd/main.go | 401 | `624d2b008129f73e3c7871e48bb4361877735cf38d5ac2c61fb26c41f4fceff1` | 0 |
 | integration/chaincode/kvexecutor/chaincode.go | 3658 | `966a2eb95706849a5cbc73e9a1891c6028e1b45aa2511a98f245da0abb303554` | 0 |

@@ -4,13 +4,13 @@
 | | |
 |---|---|
 | Организация | QSI |
-| Дата отчёта | 2026-11-24 11:41 UTC |
+| Дата отчёта | 2026-12-24 20:03 UTC |
 | Версия отчёта | 1 |
-| Запуск аудита | 5e8fc295-1c82-4dfd-8b18-63072cab04ad (Документальный аудит) |
-| Версия анализатора | qsi-engine 1.20.0 |
+| Запуск аудита | c045774a-5e62-4d14-8914-3966070af481 (Документальный аудит) |
+| Версия анализатора | qsi-engine 1.57.0 |
 | Профиль риска | Криптобиржа, кастодиан или кошелёк |
-| SHA-256 содержимого | `90199a527c8c6652c5e50afdb3cc8c73fc7c8a8bbc01a2488c3b1f5d82f5a446` |
-| Ключ подписи (отпечаток SHA-256 ключа Ed25519, затем ML-DSA-65, если он подписывает вместе с ним; подпись — отдельный файл report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| SHA-256 содержимого | `703c82c57018e2ea99a50e0cb13d1533442239b742912b018c1ab8ff59bb74d5` |
+| Ключ подписи (отпечаток SHA-256 ключа Ed25519, затем ML-DSA-65, если он подписывает вместе с ним; подпись — отдельный файл report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > Отчёт содержит результаты автоматизированного и документального анализа в указанных границах. Он не является юридическим заключением, сертификацией или подтверждением соответствия какому-либо стандарту.
 
 ## 1. Резюме для руководства
@@ -18,15 +18,15 @@
 - Критическая: **0**
 - Высокая: **2**
 - Средняя: **14**
-- Низкая: **11**
+- Низкая: **16**
 - Информационная: **8**
 
 - Подтверждённая техническая уязвимость: 0
-- Известная уязвимая версия компонента: 15
+- Известная уязвимая версия компонента: 19
 - Подтверждённая ошибка конфигурации: 0
 - Потенциальный криптографический риск: 0
 - Долгосрочный постквантовый риск: 13
-- Рекомендация по улучшению: 6
+- Рекомендация по улучшению: 7
 - Недостаточность данных: 1
 
 Неравенство Моски (x + y > z): x = 10, y = 5, z = 8 → при этом сценарии миграция завершится слишком поздно. _z — плановое допущение профиля риска, а не прогноз. Публично известного криптографически значимого квантового компьютера сегодня не существует._
@@ -41,7 +41,7 @@
 
 Репозиторий: <https://github.com/ZcashFoundation/zebra> @ `147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522` — ссылки в доказательствах открывают строки на этом коммите.
 
-437 файлов, всего 5415631 байт, редактирований: 0; список SHA-256 по файлам — в приложении C.
+411 файлов, всего 5250479 байт, редактирований: 2; список SHA-256 по файлам — в приложении C.
 
 ## 3. Методология
 
@@ -50,40 +50,42 @@
 | dependencies | проверено | 13 | Cargo.lock: 709 dependencies parsed (709 pinned); Cargo.toml: 148 dependencies parsed (0 pinned); tower-batch-control/Cargo.toml: 16 dependencies parsed (0 pinned) |
 | keys | Недостаточность данных | 1 | SECURITY.md line 70: OpenPGP algorithm ID 18 is not in the algorithm registry |
 | certificates_and_keys | проверено | 1 | SECURITY.md: certificates/keys parsed |
-| source_code | проверено | 417 | book/lens-init.js: 132 lines scanned with 17 rule patterns and 340 registry patterns; book/mermaid-init.js: 1 lines scanned with 17 rule patterns and 340 registry patterns; tower-batch-control/src/error.rs: 65 lines scanned with 17 rule patterns and 340 registry patterns |
-| tls_configuration | проверено | 1 | book/src/user/lightwalletd.md: nginx TLS directives parsed |
-| entropy | проверено | 1 | random-number generation: 417 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| source_code | проверено | 390 | book/lens-init.js: 132 lines scanned with 34 rule patterns and 547 registry patterns; book/mermaid-init.js: 1 lines scanned with 34 rule patterns and 547 registry patterns; tower-batch-control/src/error.rs: 65 lines scanned with 34 rule patterns and 547 registry patterns |
+| entropy | проверено | 1 | random-number generation: 390 code files read with 0 macro definitions from the tree and 2 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | key_storage | проверено | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
-| osv_advisories | проверено | 1 | 709 pinned packages queried at OSV.dev; 15 affected (2 of them only in development or build dependencies) |
+| size_limits | проверено | 1 | 11 place(s) in 4 of 387 file(s) fix the size of a signature or public key without naming its algorithm |
+| osv_advisories | проверено | 1 | 709 pinned packages queried at OSV.dev; 17 affected (2 of them only in development or build dependencies) |
+| bn254 | не проверено | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Длинные списки здесь сгруппированы; полный список по файлам — в JSON-версии отчёта, подписанной тем же ключом._
 
 ## 4. Проверенные и непроверенные активы
 
 - keys — Недостаточность данных: SECURITY.md line 70: OpenPGP algorithm ID 18 is not in the algorithm registry
+- bn254 — не проверено: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Краткое описание архитектуры
 
-Static review of the source tree zebra at 147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522. 437 files analysed; of 1600 files, 837 are test, fuzzing, benchmark or example code and were left out, 325 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .agents/skills/zebra-pr/SKILL.md, .changes/header.tpl.md, .changes/tower-batch-control/v1.1.1.md, .changes/tower-fallback/v0.2.43.md, .changes/unreleased/.gitkeep. 33 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
+Static review of the source tree zebra at 147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522. 411 files analysed; of 1600 files, 864 are test, fuzzing, benchmark or example code and were left out, 324 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .changes/unreleased/.gitkeep, book/.gitignore, book/src/dev/diagrams.md, book/src/README.md, docker/zcash.conf. 33 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
 
 ## 6. Общая оценка состояния безопасности
 
-- Ориентировочный индекс состояния: **61** / 100 — _Рассчитан по находкам в области проверки (подтверждённые и потенциальные проблемы, взвешенные по серьёзности). Ориентировочный; не сравним между аудитами с разной областью._
-- Доля квантово-уязвимых элементов инвентаризации: 46.6%
+- Ориентировочный индекс состояния: **58** / 100 — _Рассчитан по находкам в области проверки (подтверждённые и потенциальные проблемы, взвешенные по серьёзности). Ориентировочный; не сравним между аудитами с разной областью._
+- Доля квантово-уязвимых элементов инвентаризации: 42.6%
 
 ## 7. Подробное описание находок
 
-### QSI-2026-49789 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0340
+### QSI-2026-71575 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0340 (CVE-2026-145176)
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
 - Затронутый актив: `dependency:crates.io/quinn-proto@0.11.16`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 37.6 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
-OSV.dev сообщает RUSTSEC-2026-0340 для пакета crates.io quinn-proto версии 0.11.16: Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled. Ни один исходный файл продукта не импортирует quinn-proto: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+OSV.dev сообщает RUSTSEC-2026-0340 (CVE-2026-145176) для пакета crates.io quinn-proto версии 0.11.16: Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled. Ни один исходный файл продукта не импортирует quinn-proto: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
 
 **Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
 
@@ -95,10 +97,10 @@ curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0340
 
 **Подтверждающие доказательства.**
 
-_tool_output · [OSV.dev RUSTSEC-2026-0340](https://osv.dev/vulnerability/RUSTSEC-2026-0340) · manifest · SHA-256 20321fd13a708b936ab6ccc115a6ed97f9b78eb43a4e76d134ec1664a5fc8feb_
+_tool_output · [OSV.dev RUSTSEC-2026-0340](https://osv.dev/vulnerability/RUSTSEC-2026-0340) · manifest · SHA-256 337eaffea312394010e3bfd8e04db675de0d1f5e27c71a66d16afea972eee3af_
 
 ```
-{"id": "RUSTSEC-2026-0340", "aliases": ["GHSA-3g6h-r5qx-f6hq"], "modified": "2026-10-12T18:15:01.975478256Z", "summary": "Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
+{"id": "RUSTSEC-2026-0340", "aliases": ["CVE-2026-145176", "GHSA-3g6h-r5qx-f6hq"], "modified": "2026-12-04T19:11:00.657417236Z", "summary": "Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
 ```
 
 **Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
@@ -107,13 +109,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0340](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49790 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0341
+### QSI-2026-71576 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0341
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
 - Затронутый актив: `dependency:crates.io/quinn-proto@0.11.16`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 37.6 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -141,13 +143,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0341](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49765 — Квантово-уязвимый ключ Ed25519 (Ed25519) в SECURITY.md
+### QSI-2026-71549 — Квантово-уязвимый ключ Ed25519 (Ed25519) в SECURITY.md
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Высокая
 - Затронутый актив: `file:SECURITY.md#line 70`
 - Источник данных: SECURITY.md
 - Метод обнаружения: Разбор открытого ключа.
-- Анализатор: certificates 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: certificates 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 50.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -171,17 +173,17 @@ OpenPGP primary key: algorithm ID 22 (Ed25519) Ed25519
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня.
 
-**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it..
+**Рекомендация.** Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема.
 
 **Повторная проверка.** Повторный аудит после миграции.
 
-### QSI-2026-49785 — opentelemetry_sdk 0.31.0 затронут GHSA-w9wp-h8wv-79jx (CVE-2026-48504)
+### QSI-2026-71571 — opentelemetry_sdk 0.31.0 затронут GHSA-w9wp-h8wv-79jx (CVE-2026-48504)
 
 - Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:crates.io/opentelemetry_sdk@0.31.0`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 44.2 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L`)
 
@@ -209,17 +211,17 @@ _tool_output · [OSV.dev GHSA-w9wp-h8wv-79jx](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49770 — Квантово-уязвимый Sinsemilla: обёртка ключей и шифрование хранимых данных (1 файл(ов))
+### QSI-2026-71554 — Квантово-уязвимый Sinsemilla: обёртка ключей и шифрование данных (1 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:Sinsemilla:key_wrapping`
 - Источник данных: zebra-chain/src/orchard/note.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 36.9 / 100
 - CVSS v3.1: неприменимо
 
-1 упоминаний Sinsemilla в 1 файл(ах), например zebra-chain/src/orchard/note.rs:12. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование хранимых данных. Ключи или данные, зашифрованные на эти открытые ключи, хранятся: кто скопирует их сейчас, расшифрует, когда появится CRQC («собери сейчас — расшифруй потом»).
+1 упоминаний Sinsemilla в 1 файл(ах), например zebra-chain/src/orchard/note.rs:12. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование данных. Кто скопирует сейчас ключи или данные, зашифрованные на эти открытые ключи, — из хранилища или по пути, — расшифрует их, когда появится CRQC («собери сейчас — расшифруй потом»).
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -241,21 +243,21 @@ _file_excerpt · [zebra-chain/src/orchard/note.rs](https://github.com/ZcashFound
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Оборачивайте ключи ML-KEM или гибридным KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи; для данных, которые уже могли скопировать, нужна отдельная оценка.
+**Рекомендация.** Шифруйте на ML-KEM или гибридный KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи, если они есть; для данных, которые уже могли скопировать, нужна отдельная оценка.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49767 — Квантово-уязвимый Pedersen commitment: пороговая подпись и протоколы MPC (12 файл(ов))
+### QSI-2026-71551 — Квантово-уязвимый Pedersen commitment: пороговая подпись и протоколы MPC (10 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:Pedersen commitment:threshold_mpc`
 - Источник данных: zebra-chain/src/orchard.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 35.6 / 100
 - CVSS v3.1: неприменимо
 
-82 упоминаний Pedersen commitment в 12 файл(ах), например zebra-chain/src/orchard.rs:22. Роль по путям, именам функций и соседнему коду: пороговая подпись и протоколы MPC. Paillier, обязательства Педерсена и доказательства на дискретном логарифме внутри пороговых ECDSA и EdDSA ломаются алгоритмом Шора; постквантовая пороговая схема — это смена протокола, а не параметра.
+77 упоминаний Pedersen commitment в 10 файл(ах), например zebra-chain/src/orchard.rs:22. Роль по путям, именам функций и соседнему коду: пороговая подпись и протоколы MPC. Paillier, обязательства Педерсена и доказательства на дискретном логарифме внутри пороговых ECDSA и EdDSA ломаются алгоритмом Шора; постквантовая пороговая схема — это смена протокола, а не параметра.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -299,22 +301,6 @@ _file_excerpt · [zebra-chain/src/orchard/action.rs](https://github.com/ZcashFou
    76 |             // Type is `{0 .. 𝑞_ℙ − 1}`. See [`Nullifier::try_from`].
 ```
 
-_file_excerpt · [zebra-chain/src/orchard/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/arbitrary.rs#L13) · line 13 · SHA-256 1ed2ce6ff82f4c37762407c3c49f9f7f2fb752e4c9d2116aa67f10e8f404b764_
-
-```
-   12 | use super::{
-   13 |     keys::*, note, tree, Action, AuthorizedAction, Flags, NoteCommitment, ValueCommitment,
-   14 | };
-```
-
-_file_excerpt · [zebra-chain/src/orchard/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/arbitrary.rs#L27) · line 27 · SHA-256 207ee8f19d55595b48bba6b8182485f0a51d069d4470178b3c7341c9612cc687_
-
-```
-   26 |             .prop_map(|(nullifier, rk, enc_ciphertext, out_ciphertext)| Self {
-   27 |                 cv: ValueCommitment(pallas::Affine::identity()),
-   28 |                 nullifier,
-```
-
 _file_excerpt · [zebra-chain/src/orchard/commitment.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/commitment.rs#L106) · line 106 · SHA-256 08f8542a29446e7fda07bc27147d3f2a10e4f01644379e61049e5e722ef2bdc3_
 
 ```
@@ -347,23 +333,39 @@ _file_excerpt · [zebra-chain/src/orchard/shielded_data.rs](https://github.com/Z
    17 |     primitives::Halo2Proof,
 ```
 
+_file_excerpt · [zebra-chain/src/orchard/shielded_data.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/shielded_data.rs#L156) · line 156 · SHA-256 9a833f71db9f06c9ea844e348cfab0277adb8acee4dc6c190f516665e977ab1c_
+
+```
+  155 |     pub fn binding_verification_key(&self) -> reddsa::VerificationKeyBytes<Binding> {
+  156 |         let cv: ValueCommitment = self.actions().map(|action| action.cv).sum();
+  157 |         let cv_balance: ValueCommitment =
+```
+
+_file_excerpt · [zebra-chain/src/orchard/shielded_data.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/shielded_data.rs#L157) · line 157 · SHA-256 c19c4f91c7b24858eae527560f17f33e3d7c51cdfa6b8a1402f596c0af2b632b_
+
+```
+  156 |         let cv: ValueCommitment = self.actions().map(|action| action.cv).sum();
+  157 |         let cv_balance: ValueCommitment =
+  158 |             ValueCommitment::new(pallas::Scalar::zero(), self.value_balance);
+```
+
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
 **Рекомендация.** Отслеживайте постквантовые пороговые подписи (NIST IR 8214C) и держите слой протоколов готовым к замене схемы подписи; зафиксируйте, сколько должны жить ключи и доли.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49772 — Квантово-уязвимый Halo 2 (IPA): подпись транзакций и сообщений (5 файл(ов))
+### QSI-2026-71556 — Квантово-уязвимый Halo 2 (IPA): подпись транзакций и сообщений (3 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:Halo 2 (IPA):transaction_signing`
 - Источник данных: zebra-chain/src/primitives/proofs/halo2.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 35.6 / 100
 - CVSS v3.1: неприменимо
 
-18 упоминаний Halo 2 (IPA) в 5 файл(ах), например zebra-chain/src/primitives/proofs/halo2.rs:15. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.
+15 упоминаний Halo 2 (IPA) в 3 файл(ах), например zebra-chain/src/primitives/proofs/halo2.rs:15. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -399,30 +401,6 @@ _file_excerpt · [zebra-chain/src/primitives/proofs/halo2.rs](https://github.com
    25 |     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
 ```
 
-_file_excerpt · [zebra-chain/src/transaction/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/arbitrary.rs#L23) · line 23 · SHA-256 2a3cc9295bdcf82ce5e2f03b098204c896d3963fc7bbeec86ffb435febd2e652_
-
-```
-   22 |     parameters::{Network, NetworkUpgrade},
-   23 |     primitives::{Halo2Proof, ZkSnarkProof},
-   24 |     sapling::{self, AnchorVariant, PerSpendAnchor, SharedAnchor},
-```
-
-_file_excerpt · [zebra-chain/src/transaction/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/arbitrary.rs#L754) · line 754 · SHA-256 b09d9f14818cad29469bff6e6e4af613ffe3e0ee6ef208c1256cd6ff3f977a49_
-
-```
-  753 |                         Just(shared_anchor),
-  754 |                         vec(any::<u8>(), proof_size).prop_map(Halo2Proof),
-  755 |                         Just(actions),
-```
-
-_file_excerpt · [zebra-chain/src/transaction/arbitrary/shielded.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/arbitrary/shielded.rs#L21) · line 21 · SHA-256 69e43a64dc3e4160f4ddf4178fbb2c94ded8e90907efed13240f873e4d5bc6c2_
-
-```
-   20 | };
-   21 | use halo2::pasta::pallas;
-   22 | use nonempty::NonEmpty;
-```
-
 _file_excerpt · [zebra-chain/src/transaction/serialize.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/serialize.rs#L6) · line 6 · SHA-256 89eb454cabb9555d702bf81f201bfbedaed739a5c891ded0e6de215085f3d123_
 
 ```
@@ -455,23 +433,39 @@ _file_excerpt · [zebra-consensus/src/transaction.rs](https://github.com/ZcashFo
  1437 |         bundle,
 ```
 
+_file_excerpt · [zebra-consensus/src/transaction.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-consensus/src/transaction.rs#L1455) · line 1455 · SHA-256 5864b9ce0f09f39d37ac203e00d278cbec615ed715ab6b7e5652709640dd7a6d_
+
+```
+ 1454 |     queue_orchard_bundle(
+ 1455 |         primitives::halo2::cached_orchard_v6_verifier,
+ 1456 |         bundle,
+```
+
+_file_excerpt · [zebra-consensus/src/transaction.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-consensus/src/transaction.rs#L1484) · line 1484 · SHA-256 f1ad23a7ce15514c3b1bcc9b174f0a738454cd122795610b4ca8e80fe5ece969_
+
+```
+ 1483 | fn queue_orchard_bundle(
+ 1484 |     select_verifier: impl FnOnce() -> &'static primitives::halo2::CachedVerifierService,
+ 1485 |     bundle: Option<::orchard::bundle::Bundle<::orchard::bundle::Authorized, ZatBalance>>,
+```
+
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
 **Рекомендация.** Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49773 — Квантово-уязвимый Ed25519: подпись транзакций и сообщений (5 файл(ов))
+### QSI-2026-71557 — Квантово-уязвимый Ed25519: подпись транзакций и сообщений (4 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:Ed25519:transaction_signing`
 - Источник данных: zebra-chain/src/transaction.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 35.6 / 100
 - CVSS v3.1: неприменимо
 
-10 упоминаний Ed25519 в 5 файл(ах), например zebra-chain/src/transaction.rs:366. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.
+8 упоминаний Ed25519 в 4 файл(ах), например zebra-chain/src/transaction.rs:366. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -497,22 +491,6 @@ _file_excerpt · [zebra-chain/src/transaction.rs](https://github.com/ZcashFounda
   367 |         self.sprout_bundle()
   368 |             .map(|b| crate::primitives::ed25519::VerificationKeyBytes::from(b.joinsplit_pubkey))
   369 |     }
-```
-
-_file_excerpt · [zebra-chain/src/transaction/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/arbitrary.rs#L599) · line 599 · SHA-256 8f71407faa8566ff36208e1da0b175001d73bd39d5767b564a20022a3c4b9a28_
-
-```
-  598 |                 rest,
-  599 |                 pub_key: ed25519_zebra::VerificationKeyBytes::from(pub_key_bytes),
-  600 |                 sig: ed25519_zebra::Signature::from({
-```
-
-_file_excerpt · [zebra-chain/src/transaction/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/arbitrary.rs#L600) · line 600 · SHA-256 c49c5934757ec6355cd4befad43a8d05dd101a65b6a2ef24b30059549253d727_
-
-```
-  599 |                 pub_key: ed25519_zebra::VerificationKeyBytes::from(pub_key_bytes),
-  600 |                 sig: ed25519_zebra::Signature::from({
-  601 |                     let mut b = [0u8; 64];
 ```
 
 _file_excerpt · [zebra-chain/src/transaction/joinsplit.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/joinsplit.rs#L47) · line 47 · SHA-256 755296ea1883298622d32d32fbbabc78850ce287d8fabf9afbc08361f3778ad4_
@@ -569,51 +547,27 @@ _file_excerpt · [zebra-rpc/src/methods/types/transaction.rs](https://github.com
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49774 — Квантово-уязвимый RedDSA: подпись транзакций и сообщений (3 файл(ов))
+### QSI-2026-71558 — Квантово-уязвимый RedDSA: подпись транзакций и сообщений (1 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:RedDSA:transaction_signing`
-- Источник данных: zebra-chain/src/transaction/arbitrary.rs
+- Источник данных: zebra-chain/src/transaction/serialize.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 35.6 / 100
 - CVSS v3.1: неприменимо
 
-6 упоминаний RedDSA в 3 файл(ах), например zebra-chain/src/transaction/arbitrary.rs:16. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.
+3 упоминаний RedDSA в 1 файл(ах), например zebra-chain/src/transaction/serialize.rs:33. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
 **Шаги воспроизведения.**
 
 ```
-Откройте zebra-chain/src/transaction/arbitrary.rs:16 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
+Откройте zebra-chain/src/transaction/serialize.rs:33 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
 ```
 
 **Подтверждающие доказательства.**
-
-_file_excerpt · [zebra-chain/src/transaction/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/arbitrary.rs#L16) · line 16 · SHA-256 14fb1e83c0850cdff4bcaa4ed51bd8127eee8188f0a0c409f8ff82eaf7811b5f_
-
-```
-   15 | use proptest::{array, collection::vec, option, prelude::*};
-   16 | use reddsa::{orchard::Binding, Signature};
-   17 | 
-```
-
-_file_excerpt · [zebra-chain/src/transaction/arbitrary/shielded.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/arbitrary/shielded.rs#L60) · line 60 · SHA-256 9e9556eb1c075707348f12dc9376cb21d3228980eac5a34d46f86db365aa7da4_
-
-```
-   59 |     let sk_bytes = scalar_from_seed(seed).to_repr();
-   60 |     let sk = reddsa::SigningKey::<reddsa::orchard::SpendAuth>::from_bytes(&sk_bytes)
-   61 |         .expect("a canonical scalar is a valid signing key");
-```
-
-_file_excerpt · [zebra-chain/src/transaction/arbitrary/shielded.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/arbitrary/shielded.rs#L62) · line 62 · SHA-256 953f972dcd8576796d134435f501c55ff678f7173bd86787614e01b43c882408_
-
-```
-   61 |         .expect("a canonical scalar is a valid signing key");
-   62 |     let pk_bytes: [u8; 32] = reddsa::VerificationKey::from(&sk).into();
-   63 | 
-```
 
 _file_excerpt · [zebra-chain/src/transaction/serialize.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/transaction/serialize.rs#L33) · line 33 · SHA-256 c456d56f57bf7875db3002833cf9b0fb22583e23d4965e87a39efe47dc77eee4_
 
@@ -645,17 +599,17 @@ _file_excerpt · [zebra-chain/src/transaction/serialize.rs](https://github.com/Z
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49766 — Квантово-уязвимый Halo 2 (IPA): роль не определена (17 файл(ов))
+### QSI-2026-71550 — Квантово-уязвимый Halo 2 (IPA): роль не определена (15 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:Halo 2 (IPA):general`
 - Источник данных: zebra-chain/src/amount.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
-32 упоминаний Halo 2 (IPA) в 17 файл(ах), например zebra-chain/src/amount.rs:264. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
+29 упоминаний Halo 2 (IPA) в 15 файл(ах), например zebra-chain/src/amount.rs:264. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -699,36 +653,12 @@ _file_excerpt · [zebra-chain/src/block.rs](https://github.com/ZcashFoundation/z
     6 | 
 ```
 
-_file_excerpt · [zebra-chain/src/block/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/block/arbitrary.rs#L492) · line 492 · SHA-256 8a41c9cdc06dbfa4a8ef5e7ecd09e446a62e548a27965c4f0a9421ab7d435fd6_
-
-```
-  491 |                             for orchard_note_commitment in transaction.orchard_note_commitments() {
-  492 |                                 use halo2::pasta::group::ff::PrimeField;
-  493 |                                 let cm =
-```
-
-_file_excerpt · [zebra-chain/src/block/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/block/arbitrary.rs#L500) · line 500 · SHA-256 ad6311b9b3237b7c651149259b770a03746022a64a10f31589ab2f50e6c49578_
-
-```
-  499 |                             {
-  500 |                                 use halo2::pasta::group::ff::PrimeField;
-  501 |                                 let cm =
-```
-
 _file_excerpt · [zebra-chain/src/orchard/action.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/action.rs#L3) · line 3 · SHA-256 e97967ce213a5d55c7e7d018a23b72bdd98520e92cf30ccd33e1458d2054d81c_
 
 ```
     2 | 
     3 | use halo2::pasta::pallas;
     4 | use reddsa::orchard::SpendAuth;
-```
-
-_file_excerpt · [zebra-chain/src/orchard/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/arbitrary.rs#L7) · line 7 · SHA-256 a98ae52f00d0d763d02b607e03ab85354a3b5ab4dbabdd655e98061a2e198947_
-
-```
-    6 | };
-    7 | use halo2::pasta::pallas;
-    8 | use reddsa::{orchard::SpendAuth, Signature, SigningKey, VerificationKey, VerificationKeyBytes};
 ```
 
 _file_excerpt · [zebra-chain/src/orchard/commitment.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/commitment.rs#L9) · line 9 · SHA-256 c21ce720a70617f6374576d5f00e60f395e2291b8583ddff9c39d22857b8e658_
@@ -747,19 +677,43 @@ _file_excerpt · [zebra-chain/src/orchard/keys.rs](https://github.com/ZcashFound
    11 |     arithmetic::{Coordinates, CurveAffine},
 ```
 
+_file_excerpt · [zebra-chain/src/orchard/note.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/note.rs#L4) · line 4 · SHA-256 0590fba385c6604fd26c94aa44b68bfb0d8839ec8f745cc03764fee5455c721d_
+
+```
+    3 | use group::{ff::PrimeField, GroupEncoding};
+    4 | use halo2::pasta::pallas;
+    5 | use rand_core::{CryptoRng, Rng};
+```
+
+_file_excerpt · [zebra-chain/src/orchard/note/nullifiers.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/note/nullifiers.rs#L5) · line 5 · SHA-256 eb4e5e9b7b24d0c980195d6f122583c83f067c0bb10274f47bfe589303e4114a_
+
+```
+    4 | 
+    5 | use halo2::pasta::{group::ff::PrimeField, pallas};
+    6 | 
+```
+
+_file_excerpt · [zebra-chain/src/orchard/shielded_data.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/shielded_data.rs#L10) · line 10 · SHA-256 04ca4046fc8b331efc956ab02e39cefe3898724cd441eec18f4805abe3ceec98_
+
+```
+    9 | use byteorder::{ReadBytesExt, WriteBytesExt};
+   10 | use halo2::pasta::pallas;
+   11 | use reddsa::{orchard::Binding, orchard::SpendAuth, Signature};
+```
+
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости.
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на систему доказательств на хешах, когда её поддержит протокол; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49768 — Квантово-уязвимый Sinsemilla: роль не определена (5 файл(ов))
+### QSI-2026-71552 — Квантово-уязвимый Sinsemilla: роль не определена (5 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:Sinsemilla:general`
 - Источник данных: zebra-chain/src/orchard.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -833,21 +787,21 @@ _file_excerpt · [zebra-chain/src/orchard/tree.rs](https://github.com/ZcashFound
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости.
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на хеш без структуры алгебраической группы (Poseidon, SHA-2, SHA-3, BLAKE2/3); введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49769 — Квантово-уязвимый RedDSA: роль не определена (5 файл(ов))
+### QSI-2026-71553 — Квантово-уязвимый RedDSA: роль не определена (4 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:RedDSA:general`
 - Источник данных: zebra-chain/src/orchard/action.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
-13 упоминаний RedDSA в 5 файл(ах), например zebra-chain/src/orchard/action.rs:4. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
+12 упоминаний RedDSA в 4 файл(ах), например zebra-chain/src/orchard/action.rs:4. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -873,14 +827,6 @@ _file_excerpt · [zebra-chain/src/orchard/action.rs](https://github.com/ZcashFou
    29 |     /// The randomized validating key for spendAuthSig,
    30 |     pub rk: reddsa::VerificationKeyBytes<SpendAuth>,
    31 |     /// The x-coordinate of the note commitment for the output note.
-```
-
-_file_excerpt · [zebra-chain/src/orchard/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/arbitrary.rs#L8) · line 8 · SHA-256 5f29a767440e7d72f55106e4e8de16a27d0144668635ebc29595eeed8f28d792_
-
-```
-    7 | use halo2::pasta::pallas;
-    8 | use reddsa::{orchard::SpendAuth, Signature, SigningKey, VerificationKey, VerificationKeyBytes};
-    9 | 
 ```
 
 _file_excerpt · [zebra-chain/src/orchard/shielded_data.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/shielded_data.rs#L11) · line 11 · SHA-256 3d3c73ed944bd7739526c51a997b8ca2d31189b699f00a4872118bcd683f13a2_
@@ -933,21 +879,21 @@ _file_excerpt · [zebra-consensus/src/primitives/redpallas.rs](https://github.co
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости.
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовую схему подписи, которую примет сеть или протокол; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49771 — Квантово-уязвимый X25519: роль не определена (3 файл(ов))
+### QSI-2026-71555 — Квантово-уязвимый X25519: роль не определена (2 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:X25519:general`
 - Источник данных: zebra-chain/src/primitives.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
-6 упоминаний X25519 в 3 файл(ах), например zebra-chain/src/primitives.rs:18. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
+5 упоминаний X25519 в 2 файл(ах), например zebra-chain/src/primitives.rs:18. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка.
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -965,14 +911,6 @@ _file_excerpt · [zebra-chain/src/primitives.rs](https://github.com/ZcashFoundat
    17 | pub use redjubjub;
    18 | pub use x25519_dalek as x25519;
    19 | 
-```
-
-_file_excerpt · [zebra-chain/src/sprout/arbitrary.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/sprout/arbitrary.rs#L45) · line 45 · SHA-256 6cca04a7b460f9f82202ad7ad023ebc45568a78ab720f6ad0d67cbbfcdceb1b9_
-
-```
-   44 |                         commitments,
-   45 |                         ephemeral_key: x25519_dalek::PublicKey::from(ephemeral_key_bytes),
-   46 |                         random_seed,
 ```
 
 _file_excerpt · [zebra-chain/src/sprout/joinsplit.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/sprout/joinsplit.rs#L11) · line 11 · SHA-256 04fa2797580674ce63171073ee35b73933dbee77849cf3418329cec5339caaaa_
@@ -1001,17 +939,17 @@ _file_excerpt · [zebra-chain/src/sprout/joinsplit.rs](https://github.com/ZcashF
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49775 — Квантово-уязвимый ECDSA: роль не определена (1 файл(ов))
+### QSI-2026-71559 — Квантово-уязвимый ECDSA: роль не определена (1 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:ECDSA:general`
 - Источник данных: zebra-chain/src/transparent/keys.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -1049,13 +987,13 @@ _file_excerpt · [zebra-chain/src/transparent/keys.rs](https://github.com/ZcashF
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49776 — Квантово-уязвимый Ed25519: роль не определена (2 файл(ов))
+### QSI-2026-71560 — Квантово-уязвимый Ed25519: роль не определена (2 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:Ed25519:general`
 - Источник данных: zebra-consensus/src/error.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -1101,13 +1039,13 @@ _file_excerpt · [zebra-consensus/src/primitives/ed25519.rs](https://github.com/
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49777 — Квантово-уязвимый BLS12-381: роль не определена (2 файл(ов))
+### QSI-2026-71561 — Квантово-уязвимый BLS12-381: роль не определена (2 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:BLS12-381:general`
 - Источник данных: zebra-consensus/src/primitives/groth16.rs
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: source_code 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -1141,17 +1079,103 @@ _file_excerpt · [zebra-consensus/src/primitives/groth16/params.rs](https://gith
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости.
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовую схему подписи, которую примет сеть или протокол; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49782 — libz-sys 1.1.28 затронут RUSTSEC-2026-0418 (без оценки серьёзности)
+### QSI-2026-71562 — Размеры подписей и ключей заданы без названия алгоритма: мест — 11
+
+- Серьёзность: **Низкая** · Классификация: Рекомендация по улучшению · Уверенность: Средняя
+- Затронутый актив: `source code`
+- Источник данных: zebrad/src/components/mempool/storage/policy.rs
+- Метод обнаружения: Классический размер рядом с именем подписи или открытого ключа: в сравнении, массиве, константе, столбце, схеме или списке параметров (v, r, s); размеры, при которых назван алгоритм, хеши, подписи HMAC и вебхуков, тесты, сгенерированный и сторонний код не учтены.
+- Анализатор: size_limits 1.57.0 · 2026-12-24 20:03 UTC
+- Балл приоритета: 34.4 / 100
+- CVSS v3.1: неприменимо
+
+Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 11, файлов: 4. Уровни: хранимые данные, код. Первое место — zebrad/src/components/mempool/storage/policy.rs:53.
+
+**Возможные последствия.** Подпись ML-DSA-65 занимает 3 309 байт, её открытый ключ — 1 952 (FIPS 204), подпись SLH-DSA-128s — 7 856 байт (FIPS 205). Каждое из этих мест их отклонит, поэтому библиотека под ними может быть готова, а продукт — нет. Дольше всего меняются контракты, базы данных и интерфейсы: развёрнутый контракт новой длине не научить, а от остального зависят другие системы. Это работа для плана перехода, а не слабость сегодня.
+
+**Шаги воспроизведения.**
+
+```
+Откройте zebrad/src/components/mempool/storage/policy.rs:53 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [zebrad/src/components/mempool/storage/policy.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebrad/src/components/mempool/storage/policy.rs#L53) · line 53 · SHA-256 0ff1e1c49c1ff3189e92dd3407651ab6768ec398771adccb93ace5b0367d58c6_
+
+```
+   53 | pub(super) fn p2pk_lock_script(pubkey: &[u8; 33]) -> transparent::Script {
+```
+
+_file_excerpt · [zebra-consensus/src/primitives/groth16.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-consensus/src/primitives/groth16.rs#L105) · line 105 · SHA-256 158331593c9a2aaa0d729ded21a193785f77afd88aebdde5f0fc597a62c7b7fe_
+
+```
+  105 |     joinsplit_pub_key: &[u8; 32],
+```
+
+_file_excerpt · [zebra-chain/src/orchard/shielded_data.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-chain/src/orchard/shielded_data.rs#L234) · line 234 · SHA-256 03df8e6d5b0fe06b3bbd0d7669e59de4205dff2c84a13be03be0052b9a40ef1c_
+
+```
+  234 | pub const SPEND_AUTH_SIG_SIZE: u64 = 64;
+```
+
+_file_excerpt · [zebra-rpc/src/methods/types/transaction.rs](https://github.com/ZcashFoundation/zebra/blob/147a6a8bf7d3b1427a9c0557f284d5bfa7b0e522/zebra-rpc/src/methods/types/transaction.rs#L360) · line 360 · SHA-256 4afdc3395451c3302a8cbb2c02f747419c6dc5a3a0fd9d564e3bcc4e7d8e5317_
+
+```
+  360 |     pub(crate) binding_sig: Option<[u8; 64]>,
+```
+
+**Ограничения проверки.** Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта.
+
+**Рекомендация.** В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы.
+
+**Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
+
+### QSI-2026-71566 — curve25519-dalek 5.0.0 затронут RUSTSEC-2026-0620 (без оценки серьёзности)
+
+- Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `dependency:crates.io/curve25519-dalek@5.0.0`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
+- Балл приоритета: 20.3 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает RUSTSEC-2026-0620 для пакета crates.io curve25519-dalek версии 5.0.0: Scalar Multiplication Arithmetic Bug in AVX-512 Backend. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Ни один исходный файл продукта не импортирует curve25519-dalek: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Касается только целевых платформ x86_64.
+
+**Возможные последствия.** Неизвестно без разбора: прочитайте бюллетень и проверьте, достижим ли затронутый код в вашей сборке.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0620
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0620](https://osv.dev/vulnerability/RUSTSEC-2026-0620) · manifest · SHA-256 d4390160a46e6f8ce3bbb66f573d9453a21621e54587305f3218f15616d0a7cb_
+
+```
+{"id": "RUSTSEC-2026-0620", "aliases": [], "modified": "2026-11-29T16:45:02.223195995Z", "summary": "Scalar Multiplication Arithmetic Bug in AVX-512 Backend", "severity": null, "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. У бюллетеня нет оценки серьёзности. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Разберите бюллетень; если он применим, обновите до исправленной версии (5.1.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-71568 — libz-sys 1.1.28 затронут RUSTSEC-2026-0418 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/libz-sys@1.1.28`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1179,17 +1203,17 @@ _tool_output · [OSV.dev RUSTSEC-2026-0418](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49783 — libz-sys 1.1.28 затронут RUSTSEC-2026-0544 (CVE-2026-85091) (без оценки серьёзности)
+### QSI-2026-71569 — libz-sys 1.1.28 затронут RUSTSEC-2026-0544 (CVE-2026-85091) (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/libz-sys@1.1.28`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
-OSV.dev сообщает RUSTSEC-2026-0544 (CVE-2026-85091) для пакета crates.io libz-sys версии 1.1.28: libs-sys: heap buffer overflow. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+OSV.dev сообщает RUSTSEC-2026-0544 (CVE-2026-85091) для пакета crates.io libz-sys версии 1.1.28: libz-sys: heap buffer overflow. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
 
 **Возможные последствия.** Неизвестно без разбора: прочитайте бюллетень и проверьте, достижим ли затронутый код в вашей сборке.
 
@@ -1201,10 +1225,10 @@ curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0544
 
 **Подтверждающие доказательства.**
 
-_tool_output · [OSV.dev RUSTSEC-2026-0544](https://osv.dev/vulnerability/RUSTSEC-2026-0544) · manifest · SHA-256 fc0224ada61ed9bbe0b0f3f0aeb3ca77f1145b2f420b1f7f9fd101c9dc1e85a1_
+_tool_output · [OSV.dev RUSTSEC-2026-0544](https://osv.dev/vulnerability/RUSTSEC-2026-0544) · manifest · SHA-256 bcc88a1bfcba4ac8e5bd5928e14259bbab500e588a08c0df08ae1e4406d94a32_
 
 ```
-{"id": "RUSTSEC-2026-0544", "aliases": ["CVE-2026-85091"], "modified": "2026-11-17T10:15:02.362721160Z", "summary": "libs-sys: heap buffer overflow", "severity": null, "declared_in_manifest": false}
+{"id": "RUSTSEC-2026-0544", "aliases": ["CVE-2026-85091"], "modified": "2026-12-03T09:45:03.205136931Z", "summary": "libz-sys: heap buffer overflow", "severity": null, "declared_in_manifest": false}
 ```
 
 **Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. У бюллетеня нет оценки серьёзности. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
@@ -1213,13 +1237,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0544](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49787 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0338 (без оценки серьёзности)
+### QSI-2026-71573 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0338 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/quinn-proto@0.11.16`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1247,13 +1271,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0338](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49788 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0339 (без оценки серьёзности)
+### QSI-2026-71574 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0339 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/quinn-proto@0.11.16`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1281,13 +1305,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0339](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49791 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0342 (без оценки серьёзности)
+### QSI-2026-71577 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0342 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/quinn-proto@0.11.16`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1315,13 +1339,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0342](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49792 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0523 (без оценки серьёзности)
+### QSI-2026-71578 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0523 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/quinn-proto@0.11.16`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1349,13 +1373,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0523](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49793 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0524 (без оценки серьёзности)
+### QSI-2026-71579 — quinn-proto 0.11.16 затронут RUSTSEC-2026-0524 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/quinn-proto@0.11.16`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1383,17 +1407,17 @@ _tool_output · [OSV.dev RUSTSEC-2026-0524](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49794 — quinn-udp 0.5.14 затронут RUSTSEC-2026-0538 (без оценки серьёзности)
+### QSI-2026-71580 — quinn-udp 0.5.14 затронут RUSTSEC-2026-0538 (CVE-2026-145181) (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/quinn-udp@0.5.14`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
-OSV.dev сообщает RUSTSEC-2026-0538 для пакета crates.io quinn-udp версии 0.5.14: Receive loop can spin after a truncated datagram. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Ни один исходный файл продукта не импортирует quinn-udp: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+OSV.dev сообщает RUSTSEC-2026-0538 (CVE-2026-145181) для пакета crates.io quinn-udp версии 0.5.14: Receive loop can spin after a truncated datagram. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Ни один исходный файл продукта не импортирует quinn-udp: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
 
 **Возможные последствия.** Неизвестно без разбора: прочитайте бюллетень и проверьте, достижим ли затронутый код в вашей сборке.
 
@@ -1405,10 +1429,10 @@ curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0538
 
 **Подтверждающие доказательства.**
 
-_tool_output · [OSV.dev RUSTSEC-2026-0538](https://osv.dev/vulnerability/RUSTSEC-2026-0538) · manifest · SHA-256 a253fc85c2462bf8cb9613adb913b5e61c4a5d4ae73f83f65e16cf568f6c2409_
+_tool_output · [OSV.dev RUSTSEC-2026-0538](https://osv.dev/vulnerability/RUSTSEC-2026-0538) · manifest · SHA-256 aedf76dc04960f877a2386c49fdf06452e1fe6fafeb7bd4fbd2abf2779375847_
 
 ```
-{"id": "RUSTSEC-2026-0538", "aliases": ["GHSA-6pp4-4cxf-xf88"], "modified": "2026-11-13T12:45:08.844283231Z", "summary": "Receive loop can spin after a truncated datagram", "severity": null, "declared_in_manifest": false}
+{"id": "RUSTSEC-2026-0538", "aliases": ["CVE-2026-145181", "GHSA-6pp4-4cxf-xf88"], "modified": "2026-12-04T19:11:04.175516377Z", "summary": "Receive loop can spin after a truncated datagram", "severity": null, "declared_in_manifest": false}
 ```
 
 **Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. У бюллетеня нет оценки серьёзности. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
@@ -1417,17 +1441,17 @@ _tool_output · [OSV.dev RUSTSEC-2026-0538](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49795 — rustix 1.1.4 затронут RUSTSEC-2026-0486 (без оценки серьёзности)
+### QSI-2026-71581 — rustix 1.1.4 затронут RUSTSEC-2026-0486 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/rustix@1.1.4`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
-OSV.dev сообщает RUSTSEC-2026-0486 для пакета crates.io rustix версии 1.1.4: xattr functions mark unwritten bytes as initialized when given a zero-length buffer. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Ни один исходный файл продукта не импортирует rustix: он приходит через другие зависимости, и как они его используют, не прослеживалось. Проверенный код не упоминает затронутые функции (rustix::fs::fgetxattr, rustix::fs::flistxattr, rustix::fs::getxattr, rustix::fs::lgetxattr, rustix::fs::listxattr, rustix::fs::llistxattr); rustix приходит через другие зависимости, которые могут их вызывать.
+OSV.dev сообщает RUSTSEC-2026-0486 для пакета crates.io rustix версии 1.1.4: xattr functions mark unwritten bytes as initialized when given a zero-length buffer. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Проверенный код не упоминает затронутые функции (rustix::fs::fgetxattr, rustix::fs::flistxattr, rustix::fs::getxattr, rustix::fs::lgetxattr, rustix::fs::listxattr, rustix::fs::llistxattr); rustix приходит через другие зависимости, которые могут их вызывать.
 
 **Возможные последствия.** Неизвестно без разбора: прочитайте бюллетень и проверьте, достижим ли затронутый код в вашей сборке.
 
@@ -1451,13 +1475,115 @@ _tool_output · [OSV.dev RUSTSEC-2026-0486](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49797 — url 2.5.4 затронут RUSTSEC-2026-0592 (без оценки серьёзности)
+### QSI-2026-71582 — serde_json 1.0.149 затронут RUSTSEC-2026-0649 (без оценки серьёзности)
+
+- Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `dependency:crates.io/serde_json@1.0.149`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
+- Балл приоритета: 20.3 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает RUSTSEC-2026-0649 для пакета crates.io serde_json версии 1.0.149: Deserializing RawValue from Map skips JSON validation. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Неизвестно без разбора: прочитайте бюллетень и проверьте, достижим ли затронутый код в вашей сборке.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0649
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0649](https://osv.dev/vulnerability/RUSTSEC-2026-0649) · manifest · SHA-256 4fae13a078e20ea6579c4735392560e10c20cd0518882e9433a949c111ee47e7_
+
+```
+{"id": "RUSTSEC-2026-0649", "aliases": [], "modified": "2026-12-07T09:15:02.493995356Z", "summary": "Deserializing RawValue from Map skips JSON validation", "severity": null, "declared_in_manifest": true}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. У бюллетеня нет оценки серьёзности. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Разберите бюллетень; если он применим, обновите до исправленной версии (1.0.157).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-71583 — serde_json 1.0.149 затронут RUSTSEC-2026-0650 (без оценки серьёзности)
+
+- Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `dependency:crates.io/serde_json@1.0.149`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
+- Балл приоритета: 20.3 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает RUSTSEC-2026-0650 для пакета crates.io serde_json версии 1.0.149: Parsing Value from untrusted input can overflow stack. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Неизвестно без разбора: прочитайте бюллетень и проверьте, достижим ли затронутый код в вашей сборке.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0650
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0650](https://osv.dev/vulnerability/RUSTSEC-2026-0650) · manifest · SHA-256 ed6c469f1a325c8a153af1c2e240468bcf95ca3e614cc7f8f78f473209c5e1f5_
+
+```
+{"id": "RUSTSEC-2026-0650", "aliases": [], "modified": "2026-12-07T09:45:02.269115236Z", "summary": "Parsing Value from untrusted input can overflow stack", "severity": null, "declared_in_manifest": true}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. У бюллетеня нет оценки серьёзности. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Разберите бюллетень; если он применим, обновите до исправленной версии (1.0.157).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-71584 — serde_json 1.0.149 затронут RUSTSEC-2026-0659 (без оценки серьёзности)
+
+- Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
+- Затронутый актив: `dependency:crates.io/serde_json@1.0.149`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
+- Балл приоритета: 20.3 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает RUSTSEC-2026-0659 для пакета crates.io serde_json версии 1.0.149: Deserialization of `bool` in a map key can produce non-UTF-8 error message. У бюллетеня нет ни вектора CVSS, ни оценки базы данных, поэтому QSI ставит низкую серьёзность и пометку «предварительно» до разбора. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Неизвестно без разбора: прочитайте бюллетень и проверьте, достижим ли затронутый код в вашей сборке.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0659
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0659](https://osv.dev/vulnerability/RUSTSEC-2026-0659) · manifest · SHA-256 ab225c4f53a3841af27eeec2b0789906464d65e0862e86c69653beab5d67a8f8_
+
+```
+{"id": "RUSTSEC-2026-0659", "aliases": [], "modified": "2026-12-08T08:30:07.106567580Z", "summary": "Deserialization of `bool` in a map key can produce non-UTF-8 error message", "severity": null, "declared_in_manifest": true}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. У бюллетеня нет оценки серьёзности. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Разберите бюллетень; если он применим, обновите до исправленной версии (1.0.156).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-71586 — url 2.5.4 затронут RUSTSEC-2026-0592 (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/url@2.5.4`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1485,13 +1611,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0592](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49798 — webpki-root-certs 1.0.7 затронут RUSTSEC-2026-0383 (CVE-2026-111943) (без оценки серьёзности)
+### QSI-2026-71587 — webpki-root-certs 1.0.7 затронут RUSTSEC-2026-0383 (CVE-2026-111943) (без оценки серьёзности)
 
 - Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/webpki-root-certs@1.0.7`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 20.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1519,13 +1645,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0383](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49779 — bincode 1.3.3: информационный бюллетень RUSTSEC-2025-0141 (unmaintained)
+### QSI-2026-71564 — bincode 1.3.3: информационный бюллетень RUSTSEC-2025-0141 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Высокая
 - Затронутый актив: `dependency:crates.io/bincode@1.3.3`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 19.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1553,13 +1679,13 @@ _tool_output · [OSV.dev RUSTSEC-2025-0141](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после изменения.
 
-### QSI-2026-49780 — chrono 0.4.44: информационный бюллетень RUSTSEC-2026-0543 (unmaintained)
+### QSI-2026-71565 — chrono 0.4.44: информационный бюллетень RUSTSEC-2026-0543 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Высокая
 - Затронутый актив: `dependency:crates.io/chrono@0.4.44`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 19.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1587,13 +1713,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0543](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после изменения.
 
-### QSI-2026-49781 — humantime 2.3.0: информационный бюллетень RUSTSEC-2026-0542 (unmaintained)
+### QSI-2026-71567 — humantime 2.3.0: информационный бюллетень RUSTSEC-2026-0542 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Высокая
 - Затронутый актив: `dependency:crates.io/humantime@2.3.0`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 19.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1609,10 +1735,10 @@ curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0542
 
 **Подтверждающие доказательства.**
 
-_tool_output · [OSV.dev RUSTSEC-2026-0542](https://osv.dev/vulnerability/RUSTSEC-2026-0542) · manifest · SHA-256 1801eea1fc9fa4e2027f460c88e35b575a132be484986db07570c61e9067ca0d_
+_tool_output · [OSV.dev RUSTSEC-2026-0542](https://osv.dev/vulnerability/RUSTSEC-2026-0542) · manifest · SHA-256 905c92c5db6677a01605d790602eec4aaf2555ade4d264b19b18d406d81fe408_
 
 ```
-{"id": "RUSTSEC-2026-0542", "aliases": [], "modified": "2026-11-17T10:15:02.347148964Z", "summary": "humantime is unmaintained", "severity": null, "declared_in_manifest": true}
+{"id": "RUSTSEC-2026-0542", "aliases": [], "modified": "2026-12-23T10:15:02.839837533Z", "summary": "humantime is unmaintained", "severity": null, "declared_in_manifest": true}
 ```
 
 **Ограничения проверки.** Данные получены от OSV.dev в зафиксированное время.
@@ -1621,13 +1747,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0542](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после изменения.
 
-### QSI-2026-49796 — tokio 1.52.1 затронут RUSTSEC-2026-0386 (без оценки серьёзности)
+### QSI-2026-71585 — tokio 1.52.1 затронут RUSTSEC-2026-0386 (без оценки серьёзности)
 
 - Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependency:crates.io/tokio@1.52.1`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 17.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1655,17 +1781,17 @@ _tool_output · [OSV.dev RUSTSEC-2026-0386](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49799 — 4 бюллетеней в 2 пакет(ах) crates.io, нужных только для разработки или сборки
+### QSI-2026-71588 — 5 бюллетеней в 2 пакет(ах) crates.io, нужных только для разработки или сборки
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependencies:crates.io:non-runtime`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch по точным версиям; область применения — из devDependencies, флагов dev в package-lock.json, разделов importers в pnpm, графа Cargo.lock от таблиц Cargo.toml и — для yarn.lock, который область не записывает вовсе — графа файла блокировки, пройденного от package.json. Если рабочее требование в файле блокировки разрешить не удалось, файл остаётся без классификации, чтобы пакет не был отложен в сторону по ошибке.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 15.5 / 100
 - CVSS v3.1: неприменимо
 
-OSV.dev сообщает 4 бюллетеней (2 с оценкой high или critical) для 2 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, git2@0.20.4 [build]: RUSTSEC-2026-0183, RUSTSEC-2026-0184; pulldown-cmark@0.13.3 [build]: RUSTSEC-2026-0414, RUSTSEC-2026-0433. Манифесты помечают их так (devDependencies, "dev": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят.
+OSV.dev сообщает 5 бюллетеней (2 с оценкой high или critical) для 2 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, git2@0.20.4 [build]: RUSTSEC-2026-0183, RUSTSEC-2026-0184, RUSTSEC-2026-0706; pulldown-cmark@0.13.3 [build]: RUSTSEC-2026-0414, RUSTSEC-2026-0433. Манифесты помечают их так (devDependencies, "dev": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят.
 
 **Возможные последствия.** Пользователей продукта они не затрагивают. Они могут влиять на машины разработчиков и CI (цепочка поставки): скомпрометированный или уязвимый инструмент способен изменить сборку.
 
@@ -1677,10 +1803,10 @@ OSV.dev сообщает 4 бюллетеней (2 с оценкой high или
 
 **Подтверждающие доказательства.**
 
-_tool_output · [OSV.dev (crates.io)](https://osv.dev/) · Cargo.lock · SHA-256 678e54865e562e792fee792e6f065190a3303f6c90abae758098d7e9848d4251_
+_tool_output · [OSV.dev (crates.io)](https://osv.dev/) · Cargo.lock · SHA-256 ebec57bbbcc3e4be8c89a21961556dc25ed0e7ed9a95ba9a7a6b35506ffed2df_
 
 ```
-git2@0.20.4 [build]: RUSTSEC-2026-0183, RUSTSEC-2026-0184
+git2@0.20.4 [build]: RUSTSEC-2026-0183, RUSTSEC-2026-0184, RUSTSEC-2026-0706
 pulldown-cmark@0.13.3 [build]: RUSTSEC-2026-0414, RUSTSEC-2026-0433
 ```
 
@@ -1690,13 +1816,13 @@ pulldown-cmark@0.13.3 [build]: RUSTSEC-2026-0414, RUSTSEC-2026-0433
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49778 — Не обнаружено криптобиблиотек с поддержкой PQC
+### QSI-2026-71563 — Не обнаружено криптобиблиотек с поддержкой PQC
 
 - Серьёзность: **Информационная** · Классификация: Недостаточность данных · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependencies`
 - Источник данных: dependency manifests
 - Метод обнаружения: Сопоставление названий зависимостей.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 13.3 / 100
 - CVSS v3.1: неприменимо
 
@@ -1724,13 +1850,13 @@ Crypto libraries: bellman, bls12_381, curve25519-dalek, halo2, halo2_gadgets, ha
 
 **Повторная проверка.** Повторите сканирование после обновлений.
 
-### QSI-2026-49784 — number_prefix 0.4.0: информационный бюллетень RUSTSEC-2025-0119 (unmaintained)
+### QSI-2026-71570 — number_prefix 0.4.0: информационный бюллетень RUSTSEC-2025-0119 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Низкая
 - Затронутый актив: `dependency:crates.io/number_prefix@0.4.0`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 11.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1758,13 +1884,13 @@ _tool_output · [OSV.dev RUSTSEC-2025-0119](https://osv.dev/vulnerability/RUSTSE
 
 **Повторная проверка.** Повторите сканирование зависимостей после изменения.
 
-### QSI-2026-49786 — proc-macro-error2 2.0.1: информационный бюллетень RUSTSEC-2026-0173 (unmaintained)
+### QSI-2026-71572 — proc-macro-error2 2.0.1: информационный бюллетень RUSTSEC-2026-0173 (unmaintained)
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Низкая
 - Затронутый актив: `dependency:crates.io/proc-macro-error2@2.0.1`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:41 UTC
+- Анализатор: dependencies 1.57.0 · 2026-12-24 20:03 UTC
 - Балл приоритета: 11.8 / 100
 - CVSS v3.1: неприменимо
 
@@ -1816,8 +1942,8 @@ _Допущения планирования: x для обмена ключам
 
 ### Постквантовая зрелость: Уровень 0 из 4 — постквантовой криптографии нет
 
-- Только классика — обёртка ключей и шифрование хранимых данных: Sinsemilla (1 файл(ов))
-- Только классика — пороговая подпись и протоколы MPC: Pedersen commitment (12 файл(ов))
+- Только классика — обёртка ключей и шифрование данных: Sinsemilla (1 файл(ов))
+- Только классика — пороговая подпись и протоколы MPC: Pedersen commitment (10 файл(ов))
 
 **Следующий шаг:** Проведите инвентаризацию: где классическая криптография с открытым ключом защищает долгоживущие данные и ключи, и выберите первую миграцию — обычно гибридный обмен ключами TLS и обёрнутые ключи.
 
@@ -1827,10 +1953,10 @@ _Уровни: 0 — нет; 1 — есть, но не подключено; 2 �
 
 | Роль | Алгоритмы (файлы) | ID | Первый шаг |
 |---|---|---|---|
-| **обёртка ключей и шифрование хранимых данных** | Sinsemilla (1) | QSI-2026-49770 | Оборачивайте ключи ML-KEM или гибридным KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи; для данных, которые уже могли скопировать, нужна отдельная оценка |
-| **пороговая подпись и протоколы MPC** | Pedersen commitment (12) | QSI-2026-49767 | Отслеживайте постквантовые пороговые подписи (NIST IR 8214C) и держите слой протоколов готовым к замене схемы подписи; зафиксируйте, сколько должны жить ключи и доли |
-| **подпись транзакций и сообщений** | Ed25519 (5), Halo 2 (IPA) (5), RedDSA (3) | QSI-2026-49772, QSI-2026-49773, QSI-2026-49774 | Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями |
-| **роль не определена** | Halo 2 (IPA) (17), RedDSA (5), Sinsemilla (5), X25519 (3), BLS12-381 (2), Ed25519 (2), ECDSA (1) | QSI-2026-49766, QSI-2026-49768, QSI-2026-49769, QSI-2026-49771, QSI-2026-49775, QSI-2026-49776, QSI-2026-49777 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на постквантовый алгоритм; введите уровень абстракции для криптогибкости |
+| **обёртка ключей и шифрование данных** | Sinsemilla (1) | QSI-2026-71554 | Шифруйте на ML-KEM или гибридный KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи, если они есть; для данных, которые уже могли скопировать, нужна отдельная оценка |
+| **пороговая подпись и протоколы MPC** | Pedersen commitment (10) | QSI-2026-71551 | Отслеживайте постквантовые пороговые подписи (NIST IR 8214C) и держите слой протоколов готовым к замене схемы подписи; зафиксируйте, сколько должны жить ключи и доли |
+| **подпись транзакций и сообщений** | Ed25519 (4), Halo 2 (IPA) (3), RedDSA (1) | QSI-2026-71556, QSI-2026-71557, QSI-2026-71558 | Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями |
+| **роль не определена** | Halo 2 (IPA) (15), Sinsemilla (5), RedDSA (4), BLS12-381 (2), Ed25519 (2), X25519 (2), ECDSA (1) | QSI-2026-71550, QSI-2026-71552, QSI-2026-71553, QSI-2026-71555, QSI-2026-71559, QSI-2026-71560, QSI-2026-71561 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на систему доказательств на хешах, когда её поддержит протокол; введите уровень абстракции для криптогибкости |
 
 _Роль определяется по путям файлов, именам функций и коду вокруг совпадений; проверка её подтверждает. Сначала — ключи корня доверия и обёрнутые ключи: их трудно заменить или можно записать уже сегодня._
 Анкета готовности для проекта не заполнялась.
@@ -1840,11 +1966,95 @@ _Роль определяется по путям файлов, именам ф
 | Квантовый алгоритм | Действие | Модель атаки | Алгоритмы из инвентаризации (строк) | Что это значит для аудита |
 |---|---|---|---|---|
 | Алгоритм Шора — дискретный логарифм в конечных полях | взламывает | Q1 | BLS12-381 (2), Groth16 (2) | Взламывает Диффи–Хеллмана в конечных полях и DSA при любом размере. Переводите установление ключей на ML-KEM (на переходный период — гибрид с X25519 или ECDH), подписи — на ML-DSA или SLH-DSA. |
-| Алгоритм Шора — дискретный логарифм на эллиптических кривых | взламывает | Q1 | BLS12-381 (2), ECDSA (1), Ed25519 (8), Groth16 (2), Halo 2 (IPA) (22), Pedersen commitment (12), RedDSA (11), Sinsemilla (6), X25519 (4) | Ключи на эллиптических кривых, по оценкам, падут раньше ключей RSA сопоставимой классической стойкости. В блокчейнах первыми под угрозой монеты, чей открытый ключ уже опубликован (повторно используемые адреса, выходы pay-to-public-key и Taproot); планируйте переход на постквантовые подписи и до этого избегайте повторного использования ключей. |
+| Алгоритм Шора — дискретный логарифм на эллиптических кривых | взламывает | Q1 | BLS12-381 (2), ECDSA (1), Ed25519 (7), Groth16 (2), Halo 2 (IPA) (18), Pedersen commitment (10), RedDSA (9), Sinsemilla (6), X25519 (3) | Ключи на эллиптических кривых, по оценкам, падут раньше ключей RSA сопоставимой классической стойкости. В блокчейнах первыми под угрозой монеты, чей открытый ключ уже опубликован (повторно используемые адреса, выходы pay-to-public-key и Taproot); планируйте переход на постквантовые подписи и до этого избегайте повторного использования ключей. |
 | Алгоритм Гровера — поиск ключа и прообразов | ослабляет (более длинные ключи восстанавливают запас) | Q1 | SHA-2 (3) | Не взлом. Ключи 256 бит (AES-256, ChaCha20) сохраняют хороший запас; AES-128 соответствует категории 1 NIST, но некоторые регуляторы требуют 256-битных ключей в квантово-устойчивых системах (см. запись AES-128). Для долгоживущих данных предпочитайте 256-битные ключи; 256-битные хеши для стойкости к прообразам менять не нужно. |
 | Брассар–Хойер–Тапп — поиск коллизий | ослабляет (более длинные ключи восстанавливают запас) | Q1 | SHA-2 (3) | 256-битные хеши (SHA-256, SHA3-256) остаются достаточными по стойкости к коллизиям; 160-битные хеши слабы уже классически (коллизии SHA-1 практичны). Где нужны категории NIST 4–5, используйте хеши на 384/512 бит. |
 
 _Действие: взламывает — алгоритм нужно заменить; ослабляет — более длинные ключи или выходы восстанавливают запас; учтено в стандартных параметрах — при стандартных наборах действий не требуется; только при суперпозиционных запросах — к обычному применению неприменимо._
+
+
+### CNSA 2.0 АНБ и эта инвентаризация
+
+**Пока не CNSA 2.0. Строки инвентаризации: вне набора — 31.**
+
+| Алгоритм (набор параметров) | Строк | Что требует CNSA 2.0 |
+|---|---|---|
+| **Не входит в CNSA 2.0** | | |
+| Ed25519 | 7 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| Sinsemilla | 6 | SHA-384 или SHA-512 |
+| RedDSA | 5 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| SHA-2 (SHA-256) | 3 | SHA-384 или SHA-512 |
+| X25519 | 3 | ML-KEM-1024 |
+| BLS12-381 | 2 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| RedDSA (RedJubjub) | 2 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| RedDSA (RedPallas) | 2 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+| ECDSA (secp256k1) | 1 | ML-DSA-87 (для подписи ПО и прошивок — LMS или XMSS) |
+
+_Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 30; строк библиотек — 75: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0._
+
+**Названо в рекомендации АНБ от 2 декабря 2026.** Рекомендация просит отметить в инвентаризации, в частности, DSA, эллиптические кривые, кроме P-384 и P-521, для ECDH и ECDSA, EdDSA, устаревшие группы Диффи — Хеллмана и криптографию на спариваниях. Строк инвентаризации этих видов: 13.
+
+| Алгоритм (набор параметров) | Строк |
+|---|---|
+| X25519 — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 3 |
+| ECDSA (secp256k1) — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 1 |
+| Ed25519 — EdDSA | 7 |
+| BLS12-381 — Криптография на спариваниях | 2 |
+
+_Ни один алгоритм АНБ сломанным не называет. Специалисты читают перечень как предупреждение о 256-битных эллиптических кривых (P-256, Curve25519/Ed25519); временной мерой рекомендация оставляет RSA от 3072 бит и P-384 и разрешает гибриды по RFC 10024. Другие схемы на тех же кривых (Schnorr BIP-340, FROST, sr25519) не названы и здесь не считаются, хотя опираются на тот же дискретный логарифм._
+
+**Сроки АНБ**
+
+| Когда | Что | Источники |
+|---|---|---|
+| 2025 | Подпись ПО и прошивок; браузеры, серверы и облачные сервисы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.). | CNSA2 |
+| 2026 | Сетевое оборудование (VPN, маршрутизаторы): поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.). | CNSA2 |
+| 13 окт. 2026 | FAQ CNSA 2.0, версия 2.2: повторяет сроки CNSS Policy 15; хеш-подписи сужены до одноуровневых LMS и XMSS; SLH-DSA, HashML-DSA и SHA-3 общего назначения не допускаются; FN-DSA добавлять не будут. | CNSA2-FAQ |
+| 2 дек. 2026 | Рекомендация «Immediate Actions to Push Toward Post-Quantum»: ускорить переход сейчас; отметить DSA, кривые кроме P-384/P-521, EdDSA, устаревшие группы DH и спаривания; гибрид по RFC 10024, где нужен; корни — RSA от 3072 бит или P-384; CNSA 1.0 как временная мера. | NSA-CSA-PQC-2026 |
+| 1 янв. 2027 | Новые закупки для систем национальной безопасности — только с CNSA 2.0, если не оговорено иное; ни одного нового продукта с зашитым корнем доверия на квантово-уязвимом примитиве; NIAP принимает на оценку только продукты, соответствующие хотя бы CNSA 1.0. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Операционные системы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.). | CNSA2 |
+| конец 2027 | NIAP, по ожиданию АНБ, начнёт архивировать сертификаты частично квантово-стойких и квантово-уязвимых продуктов; продукты с архивными сертификатами для систем нацбезопасности больше не годятся. | CNSA2-FAQ |
+| 1 янв. 2028 | NIAP принимает на оценку только продукты, у которых CNSA 2.0 во всех криптографических функциях. | NIAP-PL33 |
+| 2030 | Подпись ПО и прошивок, сетевое оборудование: только CNSA 2.0; специализированное оборудование: поддерживать и предпочитать (рекомендация 2022 г.). | CNSA2 |
+| 31 дек. 2030 | Оборудование и сервисы систем нацбезопасности, не поддерживающие CNSA 2.0, выводятся из эксплуатации, если нет исключения; шифрование, по ожиданию АНБ, становится квантово-стойким по умолчанию. Указ 14412: постквантовое установление ключей в федеральных гражданских системах из перечня. | CNSSP15, CNSA2-FAQ |
+| 31 дек. 2031 | CNSA 2.0 обязателен, если не оговорено иное: полная квантовая стойкость систем нацбезопасности. Указ 14412: полная квантовая стойкость, включая подписи, в федеральных гражданских системах из перечня. | CNSSP15, CNSA2-FAQ |
+| 2033 | Рекомендация 2022 г.: браузеры, серверы, облачные сервисы, ОС и специализированное оборудование — только CNSA 2.0; собственные приложения и унаследованное оборудование обновлены или заменены. CNSS Policy 15 теперь требует полного перехода к 31.12.2031. | CNSA2, CNSA2-FAQ |
+| 2035 | Все системы национальной безопасности устойчивы к квантовым атакам (NSM-10); АНБ рассчитывает успеть заметно раньше. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 обязателен для систем национальной безопасности США и, через NIAP, для продуктов, которые для них оцениваются; для остальных это самый строгий публичный профиль. Перечень закрыт: алгоритм, которого в наборе нет, в него не входит. Это взгляд на инвентаризацию, а не заключение о соответствии: отвечает ли конфигурация TLS или SSH профилям АНБ (только TLS 1.3, единственная группа ML-KEM-1024, ML-DSA-87, без early data; для SSH — mlkem1024-sha384 и ssh-mldsa-87) и прошли ли реализации валидацию, проверяется отдельно. FAQ АНБ добавляет: криптовалюты, как правило, не относятся к системам национальной безопасности — их сообщества сами оценивают риски и решают, следовать ли публичным рекомендациям АНБ._
+
+
+### Что рассчитано на размер классической подписи
+
+Мест, где подпись или открытый ключ имеют классический размер, а алгоритм не назван: 11, файлов: 4 (хранимые данные, код). Постквантовая подпись занимает от 666 до 7 856 байт.
+
+Подпись ECDSA или Ed25519 занимает 64 или 65 байт, открытый ключ — от 32 до 65. В таблице — места, где такой размер задан числом, а алгоритм не назван: каждое из них отклонит постквантовую подпись или ключ, что бы ни умела библиотека под ними. Контракты, хранимые данные и интерфейсы идут первыми: от них зависят другие, и меняются они дольше всего.
+
+| Уровень | Чем задан размер | Что | Байт | Мест | Первое место |
+|---|---|---|---|---|---|
+| хранимые данные | массив фиксированного размера | открытый ключ | 33 | 1 | zebrad/src/components/mempool/storage/policy.rs:53 |
+| код | массив фиксированного размера | открытый ключ | 32 | 3 | zebra-consensus/src/primitives/groth16.rs:105 |
+| код | константа длины без названия алгоритма | подпись | 64 | 1 | zebra-chain/src/orchard/shielded_data.rs:234 |
+| код | массив фиксированного размера | подпись | 64 | 6 | zebra-rpc/src/methods/types/transaction.rs:360 |
+
+**Что должно поместиться**
+
+| Алгоритм | Открытый ключ, байт | Подпись, байт | Где используется или предложен |
+|---|---|---|---|
+| ML-DSA-44 | 1 312 | 2 420 | контракты Stellar; тестовая сеть Tron; план Solana на февраль 2027 г.; предложение XRP Ledger |
+| ML-DSA-65 | 1 952 | 3 309 | Sui, NEAR, Canton, Cosmos SDK, контракты Stellar; тестовая сеть BNB Smart Chain |
+| FN-DSA-512 (Falcon-512) | 897 | 666 | тестовая сеть Tron; план Solana |
+| Falcon-1024 | 1 793 | 1 280 | Algorand |
+| SLH-DSA-SHA2-128s | 32 | 7 856 | Aptos, Arc; тестовая сеть BNB Smart Chain |
+| leanSPHINCS | 40 | 6 772 | EIP-8141 для Ethereum, черновик |
+
+**Порядок работы**
+
+1. Контракты: принимайте подпись одним значением bytes и отдавайте её проверку счёту или зарегистрированному проверяющему контракту (ERC-1271 для счетов-контрактов, ERC-7913 для ключей без адреса). Развёрнутый контракт, который берёт (v, r, s) или сравнивает длину с 65, потом этому не научить: заложите изменение в следующую версию или в обновление.
+2. Хранимые данные и интерфейсы: храните рядом с каждой подписью и каждым ключом название алгоритма и задайте для них предел длины под самую большую схему, которую готовы принять (около 8 КБ для подписи, 2 КБ для ключа), а не размер одной кривой. Сам предел оставьте: ввод без ограничения длины — отдельный риск.
+3. Код: берите длину по идентификатору алгоритма, а не из числа. Размеры, которые задаёт протокол самой сети (скрипт Bitcoin, 32-байтный адрес Solana), изменятся вместе с протоколом: отметьте их и следите за сетью.
+
+_Прочитан код: размеры, при которых назван алгоритм (класс Ed25519, модуль ECDSA), хеши, подписи HMAC и вебхуков, тесты, сгенерированный и сторонний код не учтены. Размер, который вычисляется во время работы или хранится в настройках, не виден._
 
 
 ## 9. Ограничения и допущения
@@ -1852,6 +2062,7 @@ _Действие: взламывает — алгоритм нужно заме
 - Отчёт содержит результаты автоматизированного и документального анализа в указанных границах. Он не является юридическим заключением, сертификацией или подтверждением соответствия какому-либо стандарту.
 - z — плановое допущение профиля риска, а не прогноз. Публично известного криптографически значимого квантового компьютера сегодня не существует.
 - keys: SECURITY.md line 70: OpenPGP algorithm ID 18 is not in the algorithm registry
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. План устранения проблем / Приоритеты на 30, 60 и 90 дней
 
@@ -1859,134 +2070,167 @@ _Действие: взламывает — алгоритм нужно заме
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P2 | QSI-2026-49789 | Обновите quinn-proto до исправленной версии (0.11.18). | устранение первопричины | Сканирование зависимостей больше не сообщает RUSTSEC-2026-0340. |
-| P2 | QSI-2026-49790 | Обновите quinn-proto до исправленной версии (0.11.17). | устранение первопричины | Сканирование зависимостей больше не сообщает RUSTSEC-2026-0341. |
-| P2 | QSI-2026-49785 | Обновите opentelemetry_sdk до исправленной версии (0.32.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-w9wp-h8wv-79jx (CVE-2026-48504). |
+| P2 | QSI-2026-71575 | Обновите quinn-proto до исправленной версии (0.11.18). | устранение первопричины | Сканирование зависимостей больше не сообщает RUSTSEC-2026-0340 (CVE-2026-145176). |
+| P2 | QSI-2026-71576 | Обновите quinn-proto до исправленной версии (0.11.17). | устранение первопричины | Сканирование зависимостей больше не сообщает RUSTSEC-2026-0341. |
+| P2 | QSI-2026-71571 | Обновите opentelemetry_sdk до исправленной версии (0.32.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-w9wp-h8wv-79jx (CVE-2026-48504). |
 ### 60 дн.
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P3 | QSI-2026-49782 | Разберите RUSTSEC-2026-0418; при необходимости обновите libz-sys до исправленной версии (1.1.31). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0418 или результат разбора записан. |
-| P3 | QSI-2026-49783 | Разберите RUSTSEC-2026-0544 (CVE-2026-85091); при необходимости обновите libz-sys до исправленной версии (1.1.33). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0544 (CVE-2026-85091) или результат разбора записан. |
-| P3 | QSI-2026-49787 | Разберите RUSTSEC-2026-0338; при необходимости обновите quinn-proto до исправленной версии (0.11.18). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0338 или результат разбора записан. |
-| P3 | QSI-2026-49788 | Разберите RUSTSEC-2026-0339; при необходимости обновите quinn-proto до исправленной версии (0.11.17). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0339 или результат разбора записан. |
-| P3 | QSI-2026-49791 | Разберите RUSTSEC-2026-0342; при необходимости обновите quinn-proto до исправленной версии (0.11.17). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0342 или результат разбора записан. |
-| P3 | QSI-2026-49792 | Разберите RUSTSEC-2026-0523; при необходимости обновите quinn-proto до исправленной версии (0.11.19). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0523 или результат разбора записан. |
-| P3 | QSI-2026-49793 | Разберите RUSTSEC-2026-0524; при необходимости обновите quinn-proto до исправленной версии (0.11.19). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0524 или результат разбора записан. |
-| P3 | QSI-2026-49794 | Разберите RUSTSEC-2026-0538; при необходимости обновите quinn-udp до исправленной версии (0.5.16, 0.6.3). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0538 или результат разбора записан. |
-| P3 | QSI-2026-49795 | Разберите RUSTSEC-2026-0486; при необходимости обновите rustix до исправленной версии (1.1.6). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0486 или результат разбора записан. |
-| P3 | QSI-2026-49797 | Разберите RUSTSEC-2026-0592; при необходимости обновите url до исправленной версии (2.5.9). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0592 или результат разбора записан. |
-| P3 | QSI-2026-49798 | Разберите RUSTSEC-2026-0383 (CVE-2026-111943); при необходимости обновите webpki-root-certs до исправленной версии (0.26.11, 1.0.10). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0383 (CVE-2026-111943) или результат разбора записан. |
-| P3 | QSI-2026-49796 | Разберите RUSTSEC-2026-0386; при необходимости обновите tokio до исправленной версии (1.51.6, 1.53.3). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0386 или результат разбора записан. |
+| P3 | QSI-2026-71566 | Разберите RUSTSEC-2026-0620; при необходимости обновите curve25519-dalek до исправленной версии (5.1.0). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0620 или результат разбора записан. |
+| P3 | QSI-2026-71568 | Разберите RUSTSEC-2026-0418; при необходимости обновите libz-sys до исправленной версии (1.1.31). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0418 или результат разбора записан. |
+| P3 | QSI-2026-71569 | Разберите RUSTSEC-2026-0544 (CVE-2026-85091); при необходимости обновите libz-sys до исправленной версии (1.1.33). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0544 (CVE-2026-85091) или результат разбора записан. |
+| P3 | QSI-2026-71573 | Разберите RUSTSEC-2026-0338; при необходимости обновите quinn-proto до исправленной версии (0.11.18). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0338 или результат разбора записан. |
+| P3 | QSI-2026-71574 | Разберите RUSTSEC-2026-0339; при необходимости обновите quinn-proto до исправленной версии (0.11.17). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0339 или результат разбора записан. |
+| P3 | QSI-2026-71577 | Разберите RUSTSEC-2026-0342; при необходимости обновите quinn-proto до исправленной версии (0.11.17). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0342 или результат разбора записан. |
+| P3 | QSI-2026-71578 | Разберите RUSTSEC-2026-0523; при необходимости обновите quinn-proto до исправленной версии (0.11.19). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0523 или результат разбора записан. |
+| P3 | QSI-2026-71579 | Разберите RUSTSEC-2026-0524; при необходимости обновите quinn-proto до исправленной версии (0.11.19). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0524 или результат разбора записан. |
+| P3 | QSI-2026-71580 | Разберите RUSTSEC-2026-0538 (CVE-2026-145181); при необходимости обновите quinn-udp до исправленной версии (0.5.16, 0.6.3). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0538 (CVE-2026-145181) или результат разбора записан. |
+| P3 | QSI-2026-71581 | Разберите RUSTSEC-2026-0486; при необходимости обновите rustix до исправленной версии (1.1.6). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0486 или результат разбора записан. |
+| P3 | QSI-2026-71582 | Разберите RUSTSEC-2026-0649; при необходимости обновите serde_json до исправленной версии (1.0.157). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0649 или результат разбора записан. |
+| P3 | QSI-2026-71583 | Разберите RUSTSEC-2026-0650; при необходимости обновите serde_json до исправленной версии (1.0.157). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0650 или результат разбора записан. |
+| P3 | QSI-2026-71584 | Разберите RUSTSEC-2026-0659; при необходимости обновите serde_json до исправленной версии (1.0.156). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0659 или результат разбора записан. |
+| P3 | QSI-2026-71586 | Разберите RUSTSEC-2026-0592; при необходимости обновите url до исправленной версии (2.5.9). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0592 или результат разбора записан. |
+| P3 | QSI-2026-71587 | Разберите RUSTSEC-2026-0383 (CVE-2026-111943); при необходимости обновите webpki-root-certs до исправленной версии (0.26.11, 1.0.10). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0383 (CVE-2026-111943) или результат разбора записан. |
+| P3 | QSI-2026-71585 | Разберите RUSTSEC-2026-0386; при необходимости обновите tokio до исправленной версии (1.51.6, 1.53.3). | устранение первопричины | Сканирование больше не сообщает RUSTSEC-2026-0386 или результат разбора записан. |
 ### 90 дн.
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P3 | QSI-2026-49765 | Внесите использования Ed25519 в file:SECURITY.md в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49770 | Внесите использования Sinsemilla в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49767 | Внесите использования Pedersen commitment в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49772 | Внесите использования Halo 2 (IPA) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49773 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49774 | Внесите использования RedDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49766 | Внесите использования Halo 2 (IPA) в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49768 | Внесите использования Sinsemilla в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49769 | Внесите использования RedDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49771 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49775 | Внесите использования ECDSA в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49776 | Внесите использования Ed25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49777 | Внесите использования BLS12-381 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P4 | QSI-2026-49765 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it. или гибридной схемы. |
-| P4 | QSI-2026-49770 | Запланируйте миграцию Sinsemilla на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-49767 | Запланируйте миграцию Pedersen commitment на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-49772 | Запланируйте миграцию Halo 2 (IPA) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-49773 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-49774 | Запланируйте миграцию RedDSA на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-49766 | Запланируйте миграцию Halo 2 (IPA) на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-49768 | Запланируйте миграцию Sinsemilla на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-49769 | Запланируйте миграцию RedDSA на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-49771 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-49775 | Запланируйте миграцию ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-49776 | Запланируйте миграцию Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема или гибридной схемы. |
-| P4 | QSI-2026-49777 | Запланируйте миграцию BLS12-381 на  (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование  или гибридной схемы. |
-| P4 | QSI-2026-49779 | Замените bincode поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | bincode заменён или решение зафиксировано. |
-| P4 | QSI-2026-49780 | Замените chrono поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | chrono заменён или решение зафиксировано. |
-| P4 | QSI-2026-49781 | Замените humantime поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | humantime заменён или решение зафиксировано. |
-| P4 | QSI-2026-49799 | Обновите зависимости разработки и сборки из доказательства. | устранение первопричины | Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы. |
-| P4 | QSI-2026-49784 | Замените number_prefix поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | number_prefix заменён или решение зафиксировано. |
-| P4 | QSI-2026-49786 | Замените proc-macro-error2 поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | proc-macro-error2 заменён или решение зафиксировано. |
+| P3 | QSI-2026-71549 | Внесите Ed25519 (file:SECURITY.md) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71554 | Внесите Sinsemilla (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71551 | Внесите Pedersen commitment (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71556 | Внесите Halo 2 (IPA) (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71557 | Внесите Ed25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71558 | Внесите RedDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71550 | Внесите Halo 2 (IPA) (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71552 | Внесите Sinsemilla (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71553 | Внесите RedDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71555 | Внесите X25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71559 | Внесите ECDSA (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71560 | Внесите Ed25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71561 | Внесите BLS12-381 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-71562 | В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы. | устранение первопричины | Повторно просканируйте код и проверьте места вызова из доказательства. |
+| P4 | QSI-2026-71549 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71554 | Запланируйте переход с Sinsemilla на хеш без структуры алгебраической группы (Poseidon, SHA-2, SHA-3, BLAKE2/3); срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Sinsemilla только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71551 | Запланируйте переход с Pedersen commitment на систему доказательств на хешах, когда её поддержит протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Pedersen commitment только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71556 | Запланируйте переход с Halo 2 (IPA) на систему доказательств на хешах, когда её поддержит протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Halo 2 (IPA) только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71557 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71558 | Запланируйте переход с RedDSA на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RedDSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71550 | Запланируйте переход с Halo 2 (IPA) на систему доказательств на хешах, когда её поддержит протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Halo 2 (IPA) только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71552 | Запланируйте переход с Sinsemilla на хеш без структуры алгебраической группы (Poseidon, SHA-2, SHA-3, BLAKE2/3); срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Sinsemilla только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71553 | Запланируйте переход с RedDSA на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь RedDSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71555 | Запланируйте переход с X25519 на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь X25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71559 | Запланируйте переход с ECDSA на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь ECDSA только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71560 | Запланируйте переход с Ed25519 на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь Ed25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71561 | Запланируйте переход с BLS12-381 на постквантовую схему подписи, которую примет сеть или протокол; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь BLS12-381 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-71564 | Замените bincode поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | bincode заменён или решение зафиксировано. |
+| P4 | QSI-2026-71565 | Замените chrono поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | chrono заменён или решение зафиксировано. |
+| P4 | QSI-2026-71567 | Замените humantime поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | humantime заменён или решение зафиксировано. |
+| P4 | QSI-2026-71588 | Обновите зависимости разработки и сборки из доказательства. | устранение первопричины | Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы. |
+| P4 | QSI-2026-71570 | Замените number_prefix поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | number_prefix заменён или решение зафиксировано. |
+| P4 | QSI-2026-71572 | Замените proc-macro-error2 поддерживаемой альтернативой или зафиксируйте, почему он остаётся. | устранение первопричины | proc-macro-error2 заменён или решение зафиксировано. |
 
 ## 11. Использованные инструменты
 
-- blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.0
-- hndl 1.0.0
-- inventory_document 1.1.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
-- tls_code 1.1.0
-- tls_live 1.0.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- pq_diversity 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
+- tls_live 1.1.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.20.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Источники и нормативные документы
 
-1. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-2. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-3. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
-4. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-5. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-6. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-7. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-8. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-9. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-10. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-11. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-12. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-13. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-14. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-15. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-16. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
-17. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-18. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-19. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-20. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-21. OSV advisory GHSA-w9wp-h8wv-79jx — OSV.dev. <https://osv.dev/vulnerability/GHSA-w9wp-h8wv-79jx> (modified 2026-09-10T03:50:50.807599062Z)
-22. OSV advisory RUSTSEC-2025-0119 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0119> (modified 2025-11-18T08:13:56Z)
-23. OSV advisory RUSTSEC-2025-0141 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0141> (modified 2026-01-16T11:07:28.867553Z)
-24. OSV advisory RUSTSEC-2026-0173 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0173> (modified 2026-06-07T21:00:04.318567692Z)
-25. OSV advisory RUSTSEC-2026-0338 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0338> (modified 2026-10-12T18:15:01.969514645Z)
-26. OSV advisory RUSTSEC-2026-0339 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0339> (modified 2026-10-12T18:15:01.956822776Z)
-27. OSV advisory RUSTSEC-2026-0340 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0340> (modified 2026-10-12T18:15:01.975478256Z)
-28. OSV advisory RUSTSEC-2026-0341 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0341> (modified 2026-10-12T18:15:01.969505433Z)
-29. OSV advisory RUSTSEC-2026-0342 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0342> (modified 2026-10-12T18:15:01.956681478Z)
-30. OSV advisory RUSTSEC-2026-0383 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0383> (modified 2026-10-29T10:55:54.096394276Z)
-31. OSV advisory RUSTSEC-2026-0386 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0386> (modified 2026-10-23T14:45:03.847864944Z)
-32. OSV advisory RUSTSEC-2026-0418 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0418> (modified 2026-10-29T14:15:02.333141406Z)
-33. OSV advisory RUSTSEC-2026-0486 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0486> (modified 2026-11-11T08:45:02.466292839Z)
-34. OSV advisory RUSTSEC-2026-0523 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0523> (modified 2026-11-13T12:45:04.789912316Z)
-35. OSV advisory RUSTSEC-2026-0524 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0524> (modified 2026-11-13T12:45:06.127108520Z)
-36. OSV advisory RUSTSEC-2026-0538 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0538> (modified 2026-11-13T12:45:08.844283231Z)
-37. OSV advisory RUSTSEC-2026-0542 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0542> (modified 2026-11-17T10:15:02.347148964Z)
-38. OSV advisory RUSTSEC-2026-0543 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0543> (modified 2026-11-17T10:15:02.344223779Z)
-39. OSV advisory RUSTSEC-2026-0544 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0544> (modified 2026-11-17T10:15:02.362721160Z)
-40. OSV advisory RUSTSEC-2026-0592 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0592> (modified 2026-11-22T10:00:02.260974192Z)
-41. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
-42. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-43. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-44. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+4. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+5. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
+6. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+7. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+8. Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers — Circle. <https://www.circle.com/blog/circles-post-quantum-readiness-targets> (published 2026-12-14; asks the ecosystem to aim for the same date)
+9. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+10. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+11. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+12. EIP-8141 — Frame Transaction (protocol verifiers for secp256k1, P-256 and the hash-based leanSPHINCS signature) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-8141> (Draft; Scheduled for Inclusion in the Hegotá upgrade since 27 August 2026 (EIP-8081). In the draft of 22 December 2026 a leanSPHINCS public key takes 40 bytes and a signature 6,772)
+13. ERC-1271 — Standard Signature Validation Method for Contracts — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-1271> (Final)
+14. ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-7913> (Final)
+15. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+16. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+17. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+18. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+19. Falcon — Fast-Fourier Lattice-based Compact Signatures over NTRU (submission site) — Falcon team. <https://falcon-sign.info/> (algorithm specification site; FN-DSA (FIPS 206) parameters may differ)
+20. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+21. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+22. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+23. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+24. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+25. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
+26. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+27. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+28. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+29. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+30. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+31. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+32. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+33. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+34. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+35. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+36. OSV advisory GHSA-w9wp-h8wv-79jx — OSV.dev. <https://osv.dev/vulnerability/GHSA-w9wp-h8wv-79jx> (modified 2026-09-10T03:50:50.807599062Z)
+37. OSV advisory RUSTSEC-2025-0119 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0119> (modified 2025-11-18T08:13:56Z)
+38. OSV advisory RUSTSEC-2025-0141 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0141> (modified 2026-01-16T11:07:28.867553Z)
+39. OSV advisory RUSTSEC-2026-0173 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0173> (modified 2026-06-07T21:00:04.318567692Z)
+40. OSV advisory RUSTSEC-2026-0338 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0338> (modified 2026-10-12T18:15:01.969514645Z)
+41. OSV advisory RUSTSEC-2026-0339 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0339> (modified 2026-10-12T18:15:01.956822776Z)
+42. OSV advisory RUSTSEC-2026-0340 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0340> (modified 2026-12-04T19:11:00.657417236Z)
+43. OSV advisory RUSTSEC-2026-0341 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0341> (modified 2026-10-12T18:15:01.969505433Z)
+44. OSV advisory RUSTSEC-2026-0342 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0342> (modified 2026-10-12T18:15:01.956681478Z)
+45. OSV advisory RUSTSEC-2026-0383 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0383> (modified 2026-10-29T10:55:54.096394276Z)
+46. OSV advisory RUSTSEC-2026-0386 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0386> (modified 2026-10-23T14:45:03.847864944Z)
+47. OSV advisory RUSTSEC-2026-0418 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0418> (modified 2026-10-29T14:15:02.333141406Z)
+48. OSV advisory RUSTSEC-2026-0486 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0486> (modified 2026-11-11T08:45:02.466292839Z)
+49. OSV advisory RUSTSEC-2026-0523 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0523> (modified 2026-11-13T12:45:04.789912316Z)
+50. OSV advisory RUSTSEC-2026-0524 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0524> (modified 2026-11-13T12:45:06.127108520Z)
+51. OSV advisory RUSTSEC-2026-0538 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0538> (modified 2026-12-04T19:11:04.175516377Z)
+52. OSV advisory RUSTSEC-2026-0542 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0542> (modified 2026-12-23T10:15:02.839837533Z)
+53. OSV advisory RUSTSEC-2026-0543 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0543> (modified 2026-11-17T10:15:02.344223779Z)
+54. OSV advisory RUSTSEC-2026-0544 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0544> (modified 2026-12-03T09:45:03.205136931Z)
+55. OSV advisory RUSTSEC-2026-0592 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0592> (modified 2026-11-22T10:00:02.260974192Z)
+56. OSV advisory RUSTSEC-2026-0620 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0620> (modified 2026-11-29T16:45:02.223195995Z)
+57. OSV advisory RUSTSEC-2026-0649 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0649> (modified 2026-12-07T09:15:02.493995356Z)
+58. OSV advisory RUSTSEC-2026-0650 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0650> (modified 2026-12-07T09:45:02.269115236Z)
+59. OSV advisory RUSTSEC-2026-0659 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0659> (modified 2026-12-08T08:30:07.106567580Z)
+60. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
+61. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+62. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+63. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Приложения: Криптографическая инвентаризация
 
-По происхождению: манифесты зависимостей 75 (0 уязвимы для алгоритма Шора) · собственный код 71 (68 уязвимы для алгоритма Шора).
+По происхождению: манифесты зависимостей 75 (0 уязвимы для алгоритма Шора) · собственный код 61 (58 уязвимы для алгоритма Шора).
 
 | Алгоритм | Параметр | Библиотека | Квантовый статус | Классический статус | Количество | Мест | Примеры |
 |---|---|---|---|---|---|---|---|
@@ -2008,11 +2252,11 @@ _Действие: взламывает — алгоритм нужно заме
 | Crypto library | 0.4.0 | halo2_proofs (halo2 (Zcash)) | н/п | допустимо | 1 | 1 | Cargo.lock |
 | Crypto library | 0.5.1 | zcash_note_encryption (Zcash protocol crates) | н/п | допустимо | 2 | 2 | Cargo.lock; Cargo.toml |
 | Crypto library | 0.6.0 | halo2_gadgets (halo2 (Zcash)) | н/п | допустимо | 1 | 1 | Cargo.lock |
-| Crypto library | 0.6.1 | pasta_curves (pasta_curves (Pallas/Vesta)) | н/п | допустимо | 1 | 1 | Cargo.lock |
 | Crypto library | 0.6.1 | reddsa (reddsa) | н/п | допустимо | 2 | 2 | Cargo.lock; Cargo.toml |
+| Crypto library | 0.6.1 | pasta_curves (pasta_curves (Pallas/Vesta)) | н/п | допустимо | 1 | 1 | Cargo.lock |
+| Crypto library | 0.9.0 | sapling-crypto (Zcash protocol crates) | н/п | допустимо | 1 | 1 | Cargo.lock |
 | Crypto library | 0.9.0 | redjubjub (reddsa) | н/п | допустимо | 1 | 1 | Cargo.lock |
 | Crypto library | 0.9.0 | bls12_381 (bls12_381) | н/п | допустимо | 1 | 1 | Cargo.lock |
-| Crypto library | 0.9.0 | sapling-crypto (Zcash protocol crates) | н/п | допустимо | 1 | 1 | Cargo.lock |
 | Crypto library | 3.0.0 | x25519-dalek (ed25519-dalek) | н/п | допустимо | 2 | 2 | Cargo.lock; Cargo.toml |
 | Crypto library | 5.0.0 | curve25519-dalek (ed25519-dalek) | н/п | допустимо | 1 | 1 | Cargo.lock |
 | Crypto library | 0.11 | jubjub (jubjub) | н/п | допустимо | 1 | 1 | Cargo.toml |
@@ -2022,35 +2266,35 @@ _Действие: взламывает — алгоритм нужно заме
 | Crypto library | 0.33 | secp256k1 (secp256k1 bindings) | н/п | допустимо | 1 | 1 | Cargo.toml |
 | Crypto library | 0.4 | halo2 (halo2 (Zcash)) | н/п | допустимо | 1 | 1 | Cargo.toml |
 | Crypto library | 0.9 | bls12_381 (bls12_381) | н/п | допустимо | 1 | 1 | Cargo.toml |
-| Crypto library | 0.9 | redjubjub (reddsa) | н/п | допустимо | 1 | 1 | Cargo.toml |
 | Crypto library | 0.9 | sapling-crypto (Zcash protocol crates) | н/п | допустимо | 1 | 1 | Cargo.toml |
+| Crypto library | 0.9 | redjubjub (reddsa) | н/п | допустимо | 1 | 1 | Cargo.toml |
 | Crypto library | 0.4 | halo2_proofs (halo2 (Zcash)) | н/п | допустимо | 3 | 3 | zebra-chain/Cargo.toml; zebra-consensus/Cargo.toml; zebra-state/Cargo.toml |
-| Crypto library | workspace | secp256k1 (secp256k1 bindings) | н/п | допустимо | 2 | 2 | zebra-chain/Cargo.toml; zebra-script/Cargo.toml |
-| Crypto library | workspace | zcash_primitives (Zcash protocol crates) | н/п | допустимо | 5 | 5 | zebra-chain/Cargo.toml; zebra-consensus/Cargo.toml; zebra-rpc/Cargo.toml |
-| Crypto library | workspace | x25519-dalek (ed25519-dalek) | н/п | допустимо | 1 | 1 | zebra-chain/Cargo.toml |
-| Crypto library | workspace | zcash_note_encryption (Zcash protocol crates) | н/п | допустимо | 1 | 1 | zebra-chain/Cargo.toml |
-| Crypto library | workspace | sinsemilla (sinsemilla) | н/п | допустимо | 1 | 1 | zebra-chain/Cargo.toml |
-| Crypto library | workspace | redjubjub (reddsa) | н/п | допустимо | 1 | 1 | zebra-chain/Cargo.toml |
-| Crypto library | workspace | jubjub (jubjub) | н/п | допустимо | 3 | 3 | zebra-chain/Cargo.toml; zebra-consensus/Cargo.toml; zebra-state/Cargo.toml |
 | Crypto library | workspace | orchard (Zcash protocol crates) | н/п | допустимо | 3 | 3 | zebra-chain/Cargo.toml; zebra-consensus/Cargo.toml; zebra-rpc/Cargo.toml |
-| Crypto library | workspace | reddsa (reddsa) | н/п | допустимо | 1 | 1 | zebra-chain/Cargo.toml |
-| Crypto library | workspace | sapling-crypto (Zcash protocol crates) | н/п | допустимо | 4 | 4 | zebra-chain/Cargo.toml; zebra-consensus/Cargo.toml; zebra-rpc/Cargo.toml |
+| Crypto library | workspace | secp256k1 (secp256k1 bindings) | н/п | допустимо | 2 | 2 | zebra-chain/Cargo.toml; zebra-script/Cargo.toml |
 | Crypto library | workspace | zcash_protocol (Zcash protocol crates) | н/п | допустимо | 4 | 4 | zebra-chain/Cargo.toml; zebra-consensus/Cargo.toml; zebra-rpc/Cargo.toml |
-| Crypto library | workspace | bls12_381 (bls12_381) | н/п | допустимо | 1 | 1 | zebra-consensus/Cargo.toml |
-| Crypto library | workspace | zcash_proofs (Zcash protocol crates) | н/п | допустимо | 1 | 1 | zebra-consensus/Cargo.toml |
+| Crypto library | workspace | zcash_note_encryption (Zcash protocol crates) | н/п | допустимо | 1 | 1 | zebra-chain/Cargo.toml |
+| Crypto library | workspace | jubjub (jubjub) | н/п | допустимо | 3 | 3 | zebra-chain/Cargo.toml; zebra-consensus/Cargo.toml; zebra-state/Cargo.toml |
+| Crypto library | workspace | x25519-dalek (ed25519-dalek) | н/п | допустимо | 1 | 1 | zebra-chain/Cargo.toml |
+| Crypto library | workspace | reddsa (reddsa) | н/п | допустимо | 1 | 1 | zebra-chain/Cargo.toml |
+| Crypto library | workspace | redjubjub (reddsa) | н/п | допустимо | 1 | 1 | zebra-chain/Cargo.toml |
+| Crypto library | workspace | sapling-crypto (Zcash protocol crates) | н/п | допустимо | 4 | 4 | zebra-chain/Cargo.toml; zebra-consensus/Cargo.toml; zebra-rpc/Cargo.toml |
+| Crypto library | workspace | zcash_primitives (Zcash protocol crates) | н/п | допустимо | 5 | 5 | zebra-chain/Cargo.toml; zebra-consensus/Cargo.toml; zebra-rpc/Cargo.toml |
+| Crypto library | workspace | sinsemilla (sinsemilla) | н/п | допустимо | 1 | 1 | zebra-chain/Cargo.toml |
 | Crypto library | workspace | bellman (bellman) | н/п | допустимо | 1 | 1 | zebra-consensus/Cargo.toml |
+| Crypto library | workspace | zcash_proofs (Zcash protocol crates) | н/п | допустимо | 1 | 1 | zebra-consensus/Cargo.toml |
+| Crypto library | workspace | bls12_381 (bls12_381) | н/п | допустимо | 1 | 1 | zebra-consensus/Cargo.toml |
 | Crypto library | workspace | zcash_keys (Zcash protocol crates) | н/п | допустимо | 2 | 2 | zebra-rpc/Cargo.toml; zebrad/Cargo.toml |
 | BLS12-381 |  |  | уязвим (Шор) | допустимо | 2 | 2 | zebra-consensus/src/primitives/groth16.rs:6; zebra-consensus/src/primitives/groth16/params.rs:3 |
 | ECDSA | secp256k1 |  | уязвим (Шор) | допустимо | 1 | 1 | zebra-chain/src/transparent/keys.rs:8 |
-| Ed25519 | Ed25519 |  | уязвим (Шор) | допустимо | 8 | 8 | SECURITY.md (line 70); zebra-chain/src/transaction.rs:366; zebra-chain/src/transaction/arbitrary.rs:599 |
+| Ed25519 | Ed25519 |  | уязвим (Шор) | допустимо | 7 | 7 | SECURITY.md (line 70); zebra-chain/src/transaction.rs:366; zebra-chain/src/transaction/joinsplit.rs:47 |
 | Groth16 |  |  | уязвим (Шор) | допустимо | 2 | 2 | zebra-chain/src/primitives/proofs/groth16.rs; zebra-consensus/src/primitives/groth16.rs |
-| Halo 2 (IPA) |  |  | уязвим (Шор) | допустимо | 22 | 22 | zebra-chain/src/amount.rs:264; zebra-chain/src/block.rs:5; zebra-chain/src/block/arbitrary.rs:492 |
-| Pedersen commitment |  |  | уязвим (Шор) | допустимо | 12 | 12 | zebra-chain/src/orchard.rs:22; zebra-chain/src/orchard/action.rs:11; zebra-chain/src/orchard/arbitrary.rs:13 |
-| RedDSA |  |  | уязвим (Шор) | допустимо | 8 | 8 | zebra-chain/src/orchard/action.rs:4; zebra-chain/src/orchard/arbitrary.rs:8; zebra-chain/src/orchard/shielded_data.rs:11 |
+| Halo 2 (IPA) |  |  | уязвим (Шор) | допустимо | 18 | 18 | zebra-chain/src/amount.rs:264; zebra-chain/src/block.rs:5; zebra-chain/src/orchard/action.rs:3 |
+| Pedersen commitment |  |  | уязвим (Шор) | допустимо | 10 | 10 | zebra-chain/src/orchard.rs:22; zebra-chain/src/orchard/action.rs:11; zebra-chain/src/orchard/commitment.rs:106 |
+| RedDSA |  |  | уязвим (Шор) | допустимо | 5 | 5 | zebra-chain/src/orchard/action.rs:4; zebra-chain/src/orchard/shielded_data.rs:11; zebra-chain/src/transaction/serialize.rs:33 |
 | RedDSA | RedJubjub |  | уязвим (Шор) | допустимо | 2 | 2 | zebra-consensus/src/error.rs:161; zebra-consensus/src/primitives/redjubjub.rs |
-| RedDSA | RedPallas |  | уязвим (Шор) | допустимо | 1 | 1 | zebra-consensus/src/error.rs:165 |
+| RedDSA | RedPallas |  | уязвим (Шор) | допустимо | 2 | 2 | zebra-consensus/src/error.rs:165; zebra-consensus/src/primitives/redpallas.rs |
 | Sinsemilla |  |  | уязвим (Шор) | допустимо | 6 | 6 | zebra-chain/src/orchard.rs:9; zebra-chain/src/orchard/commitment.rs:24; zebra-chain/src/orchard/keys.rs:23 |
-| X25519 | X25519 |  | уязвим (Шор) | допустимо | 4 | 4 | zebra-chain/src/primitives.rs:18; zebra-chain/src/sprout/arbitrary.rs:45; zebra-chain/src/sprout/joinsplit.rs:11 |
+| X25519 | X25519 |  | уязвим (Шор) | допустимо | 3 | 3 | zebra-chain/src/primitives.rs:18; zebra-chain/src/sprout/joinsplit.rs:11; zebra-chain/src/sprout/joinsplit.rs:220 |
 
 _Длинные списки здесь сгруппированы; полный список по файлам — в JSON-версии отчёта, подписанной тем же ключом._
 
@@ -2061,10 +2305,11 @@ _Длинные списки здесь сгруппированы; полный
 | .cargo/config.toml | 603 | `dff3518ee1e2ad6ee6398cfa26a9fd7848684707097382aa5fc6b9f89a16055f` | 0 |
 | Cargo.lock | 187356 | `31268fbfed2d1ab05e8e561c75b7ed13f252cc361b8cabb4ddb2d6bc1f828a48` | 0 |
 | Cargo.toml | 9681 | `f40661a9b68a8e78079cd541f480fd8607b99585587d198d8a0251e70478a854` | 0 |
+| Makefile | 883 | `240b802587ec47e2976d7d06d1d27ab431c77629fa9ba38bab8e06ce47785265` | 0 |
 | SECURITY.md | 7370 | `fdf8e8c7b66b1c640102ef75de09b95e23577560eec69998771454639f621771` | 0 |
 | book/lens-init.js | 5043 | `49002bf2f55877de5dd757cf6edba104327a2872d379a9961e2b8784a1207f79` | 0 |
 | book/mermaid-init.js | 40 | `4533fb1122e7a9ba074cd643af9dfcb80ac55d856f404809b64f825a968a69b1` | 0 |
-| book/src/user/lightwalletd.md | 12256 | `ad8a9013e04f614e75d6ea060f2b8a14392de076d6e7cf4f4a600fd9762c6ea2` | 0 |
+| make/zcashd-compat.mk | 10304 | `bf8f4436728d53f1b3e2065691bb6e55b9ac23638c34ba084d00f601a5085903` | 2 |
 | rust-toolchain.toml | 116 | `cdfe339851a0498ade3c898923a8b85ef0d0b8e62f89b17acedd84215f631b39` | 0 |
 | tower-batch-control/Cargo.toml | 1803 | `628573df8b60fb6427ea3bddb62ecf9c590dd11b9fc83c0aa40dc4d43d053d58` | 0 |
 | tower-batch-control/src/error.rs | 1481 | `35901dc0c75beb0414425cde78b7db648f67d2084b0d7abbc3f0641f72a3097b` | 0 |
@@ -2080,9 +2325,7 @@ _Длинные списки здесь сгруппированы; полный
 | tower-fallback/src/service.rs | 3021 | `43782a22f8f7dd114b81d5cfa25160fb8365d27ab7121dc826e4318bcdb1f2eb` | 0 |
 | zebra-chain/Cargo.toml | 4688 | `44e15e5b237327f489597cda1b77c69c440ac927d8551c96bb9e8fd5ae517cf1` | 0 |
 | zebra-chain/src/amount.rs | 18625 | `e15a28102acccd42d64392c3bcceefaf9a8faf5d454f12b12ed68360060378e0` | 0 |
-| zebra-chain/src/amount/arbitrary.rs | 389 | `aa32760cc0157fc35a503adbe2b568cc17bf1eaae0a97723d40147f10748dd9d` | 0 |
 | zebra-chain/src/block.rs | 17661 | `9bd39dc802c8dc796514c3a8e56868edd9b4542100ab6c6591abba776a2d2431` | 0 |
-| zebra-chain/src/block/arbitrary.rs | 34669 | `098a8c1d268edd40a80dc7f36ba78a97fd5e045f6c10a76419ff51da21fad9d3` | 0 |
 | zebra-chain/src/block/commitment.rs | 14574 | `39b46bb7447e89451c4f526ff658eaec8d40bcb52b28dbfa71fb615d0fd1d69c` | 0 |
 | zebra-chain/src/block/error.rs | 296 | `a4b8243c60f155e0034561d8f001f711e2b6199984582b318ea15ce337d384b3` | 0 |
 | zebra-chain/src/block/genesis.rs | 632 | `4b9028a0c6e7d6a1572d9626d80f7ff968ed984ab2e8b6d34108bc3ac41dfa21` | 0 |
@@ -2094,9 +2337,7 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-chain/src/block/serialize.rs | 8112 | `029e7606cc75087e0a1db4b51c6d0735b4ce31953da2ca14072e6eac016331b6` | 0 |
 | zebra-chain/src/block_info.rs | 818 | `4beefa42b13e2c438e0428d87809b183dea12853b6962a72f4124931794e8358` | 0 |
 | zebra-chain/src/chain_sync_status.rs | 485 | `b95881d999d704f40e1d96ab5839c2771e222ccbbddd883cc0b90a92cad6f318` | 0 |
-| zebra-chain/src/chain_sync_status/mock.rs | 731 | `36a21322f4b5a99a0093e89ee05dde7b99ddd210a86528b996f18d0c858998fe` | 0 |
 | zebra-chain/src/chain_tip.rs | 6495 | `8097d0688ae51b012415e5d78b861d4fdf0a0d95e1f17a4a6654749d574adefb` | 0 |
-| zebra-chain/src/chain_tip/mock.rs | 6939 | `ee59ec57f1eb77fb0333f0e5a470ea7b1e392c01e5a7ae7cb553bc0c68072c45` | 0 |
 | zebra-chain/src/chain_tip/network_chain_tip_height_estimator.rs | 6483 | `1be19e70741e76dd84e206e4169961ef18571480ecb81ca890da1bc26bff23c9` | 0 |
 | zebra-chain/src/common.rs | 2131 | `dcf90854986f510c261e7814bf9abe77777bb5fd076366311635200bf534e89f` | 0 |
 | zebra-chain/src/diagnostic.rs | 4205 | `63bd5393a2157e454c91162a51d0f0d67a6436c2fa6ebd31dfb30f00261cfeb6` | 0 |
@@ -2108,16 +2349,13 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-chain/src/fmt/time.rs | 2342 | `1649f9d937e997da7d23a08efcc5263447c16147812462da5386198971515831` | 0 |
 | zebra-chain/src/history_tree.rs | 19397 | `0cb24cc368a7a17db48a674a001cbe091531adc30fc3db321db2a4d736b75bfd` | 0 |
 | zebra-chain/src/ironwood.rs | 2953 | `de87d15629219937b55b53f685b037d1aeb748534c685990a6d56e6d07806ebf` | 0 |
-| zebra-chain/src/ironwood/arbitrary.rs | 1233 | `043fd48b3c50d09bf4763c2d903590f1931d9c2ee4d24e3c5ad49dfdc6131bee` | 0 |
 | zebra-chain/src/lib.rs | 1562 | `e48b0ec19655441fe086c03c49c784dbb43a84163576de607cddbe8c073d7c4e` | 0 |
 | zebra-chain/src/orchard.rs | 598 | `b7f0abb3cbf0981292a87835c0eea78ac2be639a5437024e5d07f03d7b26665f` | 0 |
 | zebra-chain/src/orchard/action.rs | 5420 | `c5068a760712065f44b778c4ccdb4533bb457d78b4b9d6011a68ebf13a1922aa` | 0 |
 | zebra-chain/src/orchard/address.rs | 820 | `257fc309060e5636708c22dc699845f5dcef46d3f22685684c30986f26bc98c2` | 0 |
-| zebra-chain/src/orchard/arbitrary.rs | 5686 | `2eabb4db744661c2725262b2d6d3152b2f14b9b73f2e2e4438399389ce0341f4` | 0 |
 | zebra-chain/src/orchard/commitment.rs | 9137 | `8179aae615fc05d61f0c62b42f5c399d695958bc3cd8058b25fda8b980cb7fe0` | 0 |
 | zebra-chain/src/orchard/keys.rs | 7762 | `67d77ec4946b8439f69756fb2809de0394293957613a803f64b51c2342ff8897` | 0 |
 | zebra-chain/src/orchard/note.rs | 3848 | `0e66b1742e47bcec0e13659be92ce4403c6ddf1372105ccbe9abc0699401f9d9` | 0 |
-| zebra-chain/src/orchard/note/arbitrary.rs | 857 | `6bee4793cf9dfbc26d2067f79b7e6e13342987045cd2bf77d968603e0d5fcd01` | 0 |
 | zebra-chain/src/orchard/note/ciphertexts.rs | 4023 | `88a1b4e069c8f84ef33fff3d4dcd39fed39f86f81aa0ad305afeeeb330b56c18` | 0 |
 | zebra-chain/src/orchard/note/nullifiers.rs | 1162 | `03df8a232a1b86e118e7556434d7488476f94c66ab15decf86852fe0ca05566b` | 0 |
 | zebra-chain/src/orchard/shielded_data.rs | 16997 | `c4873e6049ab863eccb08538f6762795b8e027bde737af269eacf37d2314baa7` | 0 |
@@ -2127,7 +2365,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-chain/src/parallel.rs | 50 | `ebbfb209c4f369a11112a321b5cfd9a6aef5bfcbb432b6d5e5eca7609427f16d` | 0 |
 | zebra-chain/src/parallel/tree.rs | 11332 | `5ba43594a39938e06775bdd78431040d3d81690988a2a06e14e26e667d58a810` | 0 |
 | zebra-chain/src/parameters.rs | 958 | `23803edfe51d24ac0ee1986111a9fdd5bfcf01c602173984d35135fac0243970` | 0 |
-| zebra-chain/src/parameters/arbitrary.rs | 2132 | `f37328224e67d0dd960b2f65cfe02c38caa37ab4cbe10cc5c698fc04733d06e9` | 0 |
 | zebra-chain/src/parameters/checkpoint.rs | 132 | `d97706dd4dba16c13c9dc94b127bb0dcc2963d2f03181b195957878b1bc83147` | 0 |
 | zebra-chain/src/parameters/checkpoint/constants.rs | 1012 | `b2bb552020f2b36e6cad1f167866046275a47a37c430f4ebb745ad1981354ab1` | 0 |
 | zebra-chain/src/parameters/checkpoint/list.rs | 9141 | `e46116db16c16dc26495836cc5193ffe4155bbe80693f8297c08321c47811046` | 0 |
@@ -2155,11 +2392,9 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-chain/src/primitives/zcash_note_encryption.rs | 2715 | `7116a10cac1a7967d8b7370f700ae4f9e1b74044b663fe92644516c64ebe0543` | 0 |
 | zebra-chain/src/primitives/zcash_primitives.rs | 20361 | `367fb2a554dc6fe631176e15a088f3f82fa78b27f184f2bf98fff79e62cf5741` | 0 |
 | zebra-chain/src/sapling.rs | 1087 | `44ae19da15e35988abbfa94f93a2023f869188cff52a55f22523395f36d6b4d1` | 0 |
-| zebra-chain/src/sapling/arbitrary.rs | 4816 | `3e1e6cb51df6f1d628b475fc3eac6ec4addaafb4ae8c4c0c1b1e957ac8d35778` | 0 |
 | zebra-chain/src/sapling/commitment.rs | 4339 | `d0317def005af6256855210d70c74125cf4ecc58bcf6ea44f9012c13c6c8fedc` | 0 |
 | zebra-chain/src/sapling/keys.rs | 12808 | `03b4a8a0d9eaf0c324eea219e1ee0488a1d8359507289590f6bc7ab856e2ac32` | 0 |
 | zebra-chain/src/sapling/note.rs | 1097 | `45b7021ec07f8a5f1563f84690a7ae7ec067f65a675ec02e794fc443d7cc5703` | 0 |
-| zebra-chain/src/sapling/note/arbitrary.rs | 857 | `6bee4793cf9dfbc26d2067f79b7e6e13342987045cd2bf77d968603e0d5fcd01` | 0 |
 | zebra-chain/src/sapling/note/ciphertexts.rs | 3903 | `a2aba8d43f997995a7f43e017cbbe1063e71c21f943828e297d899c3b878f3d3` | 0 |
 | zebra-chain/src/sapling/note/nullifiers.rs | 1646 | `cae53d6498a61d058c58a60ce7c3e7e51585556e31fba7b3304a6109dde41da9` | 0 |
 | zebra-chain/src/sapling/output.rs | 13221 | `ba0547370f0283c4c3112a76ad83d833b0f82a2120c470ad4bbe3f46495ecbf4` | 0 |
@@ -2168,7 +2403,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-chain/src/sapling/tree.rs | 18270 | `d4c4b3593b1ffdfbf8cf97ee9d374970e5b8dc8242aa27d999409d7fa668ede9` | 0 |
 | zebra-chain/src/sapling/tree/legacy.rs | 5391 | `8d13e720180681dd31955acec27207a13f668ca964ae81d150fe2b996a89e08a` | 0 |
 | zebra-chain/src/serialization.rs | 1525 | `ebbbed84ff65f46a705f687d5760572444e76d9fea97c70e8815e00eda4ae41f` | 0 |
-| zebra-chain/src/serialization/arbitrary.rs | 4595 | `4b041e61cfb03b854997a48f9095558b3fb24b94e628a4c3562646cdc0c2acc1` | 0 |
 | zebra-chain/src/serialization/compact_size.rs | 12681 | `ee2d9fb79d02cd62c0f956442e18ee57201f239b6aa66f5193eb9857d9e33706` | 0 |
 | zebra-chain/src/serialization/constraint.rs | 1828 | `7205b3b6d684ae47b18bd4ef31bdf02e98b94ddb4d49244c3770218443063f19` | 0 |
 | zebra-chain/src/serialization/date_time.rs | 12483 | `d506fd40b83e2973c895ec36d27235c809bc6577813365434d23c4524267e8b2` | 0 |
@@ -2182,12 +2416,10 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-chain/src/serialization/zcash_serialize.rs | 7108 | `55c9faa8ecd0891ca27af3d89f246d0d5fdd6988e7d9fcc56004909bac40eb97` | 0 |
 | zebra-chain/src/shutdown.rs | 928 | `01b43125129536b7d964368d5a40dae892bd9bb74b456eead8afc0540df70a10` | 0 |
 | zebra-chain/src/sprout.rs | 364 | `6bbede02b43bbf7a935458e4b1703f4e74218e41f4384d287d7473dd59b3df6f` | 0 |
-| zebra-chain/src/sprout/arbitrary.rs | 1764 | `f60e27780ae48066f427d32c054ae0d14eeb341a101987799ee3a3a03cbfd0d0` | 0 |
 | zebra-chain/src/sprout/commitment.rs | 1959 | `b5cd52f35dd286b4443d748f68d0a5ca6ba6a1f5e1f1f053fc0aac8d5b048319` | 0 |
 | zebra-chain/src/sprout/joinsplit.rs | 12408 | `225314a0c4d61733ecda0df7371e4d1402c4d9dc5c3c5bcf61607d1551a50cc9` | 0 |
 | zebra-chain/src/sprout/keys.rs | 920 | `ae215808e68ef32bde73763b47088ca8e1b152ef536a841649f6f4781283a341` | 0 |
 | zebra-chain/src/sprout/note.rs | 1166 | `78660a4ac0863cda459e07c7c75b00fda43d622292382064a2cd4413e5495191` | 0 |
-| zebra-chain/src/sprout/note/arbitrary.rs | 451 | `69dee95b10e0716bb56fcd3bf6afcbd88c094b46eab666a3fc430941ba805675` | 0 |
 | zebra-chain/src/sprout/note/ciphertexts.rs | 1871 | `78084e824e1e3a149c1ce3915b0643e05178e33981f3f17286b423dbdfa81ff3` | 0 |
 | zebra-chain/src/sprout/note/mac.rs | 1505 | `a21e86a1105814f54ad84a92574b86698165c6dd0d1d7ed4cabedd2dafd0415f` | 0 |
 | zebra-chain/src/sprout/note/nullifiers.rs | 1551 | `0d64e64a4822b3ddd1725a0c0b287964104e7d13e5023a048cfec614d04f97d7` | 0 |
@@ -2195,8 +2427,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-chain/src/sprout/tree/legacy.rs | 4551 | `4032a5bc7c51e428314399c8334015176847871b722271887585703e48ada6b5` | 0 |
 | zebra-chain/src/subtree.rs | 3886 | `4dbe0b16ea003164a1d1f48b218baf494117836b1fdc5eead9814363fac906a8` | 0 |
 | zebra-chain/src/transaction.rs | 60832 | `8c24c5c78507be94b192690c46e4847da30f24b922013a9de872b6b1befdeb06` | 0 |
-| zebra-chain/src/transaction/arbitrary.rs | 40697 | `140024574bacd582d1cb281a3671983040423e6557ba740f87359cdbf24fce1b` | 0 |
-| zebra-chain/src/transaction/arbitrary/shielded.rs | 21374 | `da2dcb7e899c41a867fc382a4f96565ef72282086ca758066f3f51649aafb4c4` | 0 |
 | zebra-chain/src/transaction/auth_digest.rs | 3496 | `1e6ce46a66da8d4d35e18b9c220d9aaef74a34dbbdeb994bf971d813a1a8718f` | 0 |
 | zebra-chain/src/transaction/compat.rs | 14448 | `ddf86281e59c80e95b1ec3edd3af7ec65d8ff5cc5f7164c2febf5be8a10ae109` | 0 |
 | zebra-chain/src/transaction/hash.rs | 9968 | `c25708575e6843b699facbe77784cd7b2421cfe7ebdfa0fe95a050b4068fec20` | 0 |
@@ -2209,18 +2439,14 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-chain/src/transaction/unmined/zip317.rs | 10256 | `f9963948c37ad2a23e2febdfe0eac6d7d5f3b663d8dc412a9b6e841ba205f708` | 0 |
 | zebra-chain/src/transparent.rs | 14247 | `3db4148660472fd980c0650bb517fb0beebb8f2e49ccbc3b021a354243ac3c01` | 0 |
 | zebra-chain/src/transparent/address.rs | 18822 | `7865566939e6b3222a12a534225bb2df5869aa4c6cbf5fdbf854208e004737c0` | 0 |
-| zebra-chain/src/transparent/arbitrary.rs | 2638 | `9be4a12a5f30af236055a2ac52a1b95b844df6429e8a7685240dcade94c9ce6c` | 0 |
 | zebra-chain/src/transparent/keys.rs | 846 | `88ba431df453bf5fe71627394e61f4246e4cc3f1e66944562a8df27009a506bc` | 0 |
 | zebra-chain/src/transparent/opcodes.rs | 407 | `d45a159a18bb94c33394c54b2e2a4c3cec812702ebf6002e48cba16f13a12f32` | 0 |
 | zebra-chain/src/transparent/script.rs | 3318 | `d85b97c2a244dc88a614e8170980be2cda7d6785a446b550b7642059daed6da9` | 0 |
 | zebra-chain/src/transparent/serialize.rs | 11181 | `04a4b80a25ad61446c6a0bb94d843bca2d984dd099a4301b0551aa9ed660c0f9` | 0 |
 | zebra-chain/src/transparent/utxo.rs | 8200 | `fb9a156731d924a0e41fb37c4903f50630eac0f304dfea9e4d00be4a3ba69714` | 0 |
 | zebra-chain/src/value_balance.rs | 25713 | `f259fe4e9cb12149cd8b38cf900e8dd80e1c3de571f480912c1203eb3abb13d0` | 0 |
-| zebra-chain/src/value_balance/arbitrary.rs | 1854 | `125e78fa73d41745a0824dedb3111bee24330ec3dda13c1a1d04a13712514583` | 0 |
 | zebra-chain/src/work.rs | 168 | `09c782cfa1b6b6b997f5666cca8e54e2ef01d4ea01b2b8356f4aed1176b18ac5` | 0 |
-| zebra-chain/src/work/arbitrary.rs | 512 | `3b187c27d5a165cdca00f04c5484a15788c22a90863a75d0ec7ae3e98200bd17` | 0 |
 | zebra-chain/src/work/difficulty.rs | 28204 | `82adf21c7a8d95d50f5cd1b73cc70b32e5b956f54f284a1bbdf6d31c1d1f4a59` | 0 |
-| zebra-chain/src/work/difficulty/arbitrary.rs | 2535 | `6100459afb3105a3c4042ff14c7f365b5f8f1dd580ada704f640071d18636c39` | 0 |
 | zebra-chain/src/work/equihash.rs | 11789 | `55f50d87fa325f94611b3b8b6f06e84f2c7ce475bc6334f86463353ff34639d5` | 0 |
 | zebra-chain/src/work/u256.rs | 648 | `ac8d55d47e3e6a677bcccbc7144fa491fb45fb46d13882b344c043a9380013e0` | 0 |
 | zebra-consensus/Cargo.toml | 3748 | `d723c9e8bc329f5929d138e6bbe87e4126a6784b50dd303ecf42ef1aceab855f` | 0 |
@@ -2249,7 +2475,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-network/Cargo.toml | 3570 | `8a428d90481eb5a1eefae34b0eb0441d96613d94bdbaed7505692f66c5cf9995` | 0 |
 | zebra-network/src/address_book.rs | 37540 | `0c4ca80d952f174b04374bb5201946474c7a6ae141ed83bec072ca0b334a7de8` | 0 |
 | zebra-network/src/address_book_peers.rs | 1184 | `55d724e4d4f6e15d35fa67fc88eb45b1dfe004c22b49eab50f415ae0f639c038` | 0 |
-| zebra-network/src/address_book_peers/mock.rs | 2599 | `d42e6f85abdcb2acfa65baa37a0f8586c141f7b30237328ac703220d228318d2` | 0 |
 | zebra-network/src/address_book_updater.rs | 16551 | `e579c9b0cc6dcc572e4714eb6eb2737de730039d5acac4bc1c792a74cab90bc7` | 0 |
 | zebra-network/src/ban_list.rs | 4247 | `d4530bac69640902bc74f366e4b1bab97bccc09156455f4acf0fa41819c1837a` | 0 |
 | zebra-network/src/config.rs | 46088 | `915904806ecf15f43ba41498178ff3bd7d4632b58e226431ee7d076eb61d6435` | 0 |
@@ -2260,7 +2485,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-network/src/isolated/tor.rs | 4908 | `a3ddad853b71e8a780edeb904ed9b1ebf5e7cb23e792ecc09c3c16d10aceb3d2` | 0 |
 | zebra-network/src/lib.rs | 9059 | `881795f1aaa97d5130991d0833514f7e9043fc745103323236e3009d64afc3f8` | 0 |
 | zebra-network/src/meta_addr.rs | 55335 | `578598a8051f2fbb6db11b7cbdc1d0c986edc58f2fa7c921639cf59bf3037035` | 0 |
-| zebra-network/src/meta_addr/arbitrary.rs | 4067 | `916cc073daa359d4e1b11269721c34a4bc9af1c33bfbe60ff30a4693ebfa8a92` | 0 |
 | zebra-network/src/meta_addr/peer_addr.rs | 2325 | `bf52563c0c38e7ca1065ce969abf41f728a5b55aa96858640eb14f2c48473a00` | 0 |
 | zebra-network/src/peer.rs | 1132 | `c8fd05c3b1aa1ffd88706542e9f0e111689cf9c7eba7927bb3d77d7e5324e45c` | 0 |
 | zebra-network/src/peer/client.rs | 26617 | `71a7ac6fb96ada2c34af1e7a7189b08faf2d94a281c1ccbbed44c027caf84ae0` | 0 |
@@ -2294,7 +2518,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-network/src/protocol/external/addr/in_version.rs | 3495 | `d1df383a9adc5dc6df27743b96bf0b1a1c66a046e398c37e60a4c985f79881e3` | 0 |
 | zebra-network/src/protocol/external/addr/v1.rs | 5351 | `5d67060fe9d72950c89cb022f9a11d6ef428e32632fcdfb81b607a3147f4e9de` | 0 |
 | zebra-network/src/protocol/external/addr/v2.rs | 12580 | `4a805fcb71e65d24b4386026695302d16c5b36a5ff91ca948ca20330d0e09442` | 0 |
-| zebra-network/src/protocol/external/arbitrary.rs | 4086 | `51b20d867a54f435c7b31ff8b78b97a180faf7e770c5febb396920b338894fa9` | 0 |
 | zebra-network/src/protocol/external/codec.rs | 33791 | `16af05828ad59fe29e7ab7171c2d2ffd0717b5820503560f363a0d4bd959e7aa` | 0 |
 | zebra-network/src/protocol/external/inv.rs | 7873 | `dd872231f6f0483035bba0ff6375b2a1f22cbc30b879f6c8422a6c45770e7e6f` | 0 |
 | zebra-network/src/protocol/external/message.rs | 20628 | `2088412c6f61a59f7363fdfb7f7437d3eb7d274fb6e18f1240210e61065c7f90` | 0 |
@@ -2370,7 +2593,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-script/Cargo.toml | 1451 | `a7877eb8f872c67f2ce79f5ae936baf243a6a8992c0a5f97f9461b9f749b0cef` | 0 |
 | zebra-script/src/lib.rs | 19139 | `8e3e24c4c68f464e628e25f722f68a6f5d7a8c37f4ea4562c8e060178e63fd97` | 0 |
 | zebra-state/Cargo.toml | 3444 | `5b64a2d0c0fff829a720054b2d28caa2d7576da3c3909fee5d581c22ea754102` | 0 |
-| zebra-state/src/arbitrary.rs | 3743 | `4385f83332b6ff6fc77ea3598b60b5544ab058c58c47117faccf67c2620c9628` | 0 |
 | zebra-state/src/config.rs | 22511 | `e9b28f9ef9e0add64b337f1a2c2fb2450de73c2d5e2828e377ec7e9d00ad393b` | 0 |
 | zebra-state/src/constants.rs | 6446 | `a355d3f1b07f3a82ca673d80deab163b22c479b45558f5ea8a584abc5aeb0f5c` | 0 |
 | zebra-state/src/error.rs | 29378 | `15c39917660edc96a60a84cc33ef7d66a4b3708b7d4a6d06984c9be098aa184b` | 0 |
@@ -2378,7 +2600,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-state/src/request.rs | 73952 | `819b801382a2fe1dfa3a1e1dd240be9832662779c96cc4f338935b3239443a0e` | 0 |
 | zebra-state/src/response.rs | 27434 | `a18cc3f68271c6c1e959df2f9791f0d59f3ad32c35099066495420dd3577fa95` | 0 |
 | zebra-state/src/service.rs | 89598 | `e55de008aabc58d32acd2aa5db926a4b8a1abad25785e635354b72410d3b1046` | 0 |
-| zebra-state/src/service/arbitrary.rs | 9145 | `40d69854b7c961e248194fac9726bdea0716b7204bc421cd07341e943e1416ba` | 0 |
 | zebra-state/src/service/block_iter.rs | 6661 | `a04b688c87babc2b397b51088d5c5a73c28aeab90c3b13d094f69a90666a1f0c` | 0 |
 | zebra-state/src/service/chain_tip.rs | 26686 | `19318cb5a1de6743264aaea1267e4042f45d0e8112b923f4cf4fecbda3e066d3` | 0 |
 | zebra-state/src/service/check.rs | 18459 | `5e7db52f0d578345d34f1ef1f1a8b65ca3d86ac4cb1dfee24848b173a8e3abdc` | 0 |
@@ -2387,7 +2608,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-state/src/service/check/nullifier.rs | 9082 | `749be77f30b15da3e68f4471d8994056e4518c0adacac9009f76adccc94a77a7` | 0 |
 | zebra-state/src/service/check/utxo.rs | 11844 | `e165110675ff77ec5e4144527c63b564e43de69f568349bdf50e0dd2206306f5` | 0 |
 | zebra-state/src/service/finalized_state.rs | 26964 | `e2058ef9a866ba28f1088d126cb8e08baeeb2747197650b0e2c4135c41b6e83a` | 0 |
-| zebra-state/src/service/finalized_state/arbitrary.rs | 1984 | `dac47f5015238073f5e19e2823150c552d8a173fb1c38482c165a10c54e7ca3d` | 0 |
 | zebra-state/src/service/finalized_state/column_family.rs | 10664 | `16ba1885be079d656ae288444356b899a1f5c8272627ea0270e3e340ce8d80dd` | 0 |
 | zebra-state/src/service/finalized_state/disk_db.rs | 67360 | `2e8195b747134db362606f9a0ca1431e997c81bbbef53c815564f2dcff081785` | 0 |
 | zebra-state/src/service/finalized_state/disk_format.rs | 5344 | `d60a25b81ddddcd06478afeef7d7f80f53e33d8424ee5519b6869017e724965c` | 0 |
@@ -2407,7 +2627,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebra-state/src/service/finalized_state/disk_format/upgrade/track_tx_locs_by_spends.rs | 3959 | `32288068ac736fb662d4bb1efe47efe197c6ac372ec511b1ffaef6aa6e8d559b` | 0 |
 | zebra-state/src/service/finalized_state/disk_format/upgrade/tree_keys_and_caches_upgrade.rs | 1795 | `4c77ec574152a4911e501c644adbbf6655cfc98b3f85cc52fbf5a7214fa243f3` | 0 |
 | zebra-state/src/service/finalized_state/zebra_db.rs | 17407 | `2d4b60deba1582b2db7cdecb63ce7ad2ca6b57fab08b7d36df8457cfb160b271` | 0 |
-| zebra-state/src/service/finalized_state/zebra_db/arbitrary.rs | 2745 | `9a73a46fc0b4001f9da6525b5ffedd0dae4d795a733ec4cb3fadafc43af6f89c` | 0 |
 | zebra-state/src/service/finalized_state/zebra_db/block.rs | 29154 | `0acff88f1145be9bbd7310f1af9ba079a51e9cb714f22e98f0dabe2076481af0` | 0 |
 | zebra-state/src/service/finalized_state/zebra_db/chain.rs | 12542 | `fe325e785bdbbd0604cb15ba3387987688122c973ab2b1dd8ca80ce8ad9676ec` | 0 |
 | zebra-state/src/service/finalized_state/zebra_db/metrics.rs | 4165 | `aeb82941b63d769625c5538ad77cb5164b6ecec35efd9c5f16ed3ac673f08b5a` | 0 |
@@ -2477,7 +2696,6 @@ _Длинные списки здесь сгруппированы; полный
 | zebrad/src/components/sync/progress.rs | 17110 | `413575e4caa05f3319ac7d866bdd22c18370021cc0837f7be8af4af4202d6ca1` | 0 |
 | zebrad/src/components/sync/recent_sync_lengths.rs | 3461 | `c914e79f9004b0c00ab7b55098845e60de8eb2b50cd175b441e6823c2cdecb57` | 0 |
 | zebrad/src/components/sync/status.rs | 3302 | `dea341fd74e3702ff529e96e46322eae4cfb46fe0dde9440780b3bcb3d010e89` | 0 |
-| zebrad/src/components/sync/status/mock.rs | 985 | `3d00fc970c96832beb0bc9269494692980639e55ef44d6f4cada5f9fe624c440` | 0 |
 | zebrad/src/components/tokio.rs | 5744 | `664a837a178bd3d8f9800aaafb55eb7584f3e86530de46f3998e1a4bba0630cf` | 0 |
 | zebrad/src/components/tracing.rs | 11997 | `58a5e65a0625cfc4ea48d4e809005bea39bb0a915ea8668f581a925f179a0c29` | 0 |
 | zebrad/src/components/tracing/component.rs | 20990 | `606674e14b908fee082c838e4fc2c0db081fa23c393d649879f68aeb8ee62d11` | 0 |

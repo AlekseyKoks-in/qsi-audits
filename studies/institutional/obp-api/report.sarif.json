@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "DEP-KNOWN-ADVISORY",
@@ -36,6 +36,31 @@
               "helpUri": "https://osv.dev/vulnerability/GHSA-j92g-9f8w-j867"
             },
             {
+              "id": "CHAINMAP-QV",
+              "name": "ChainmapQv",
+              "shortDescription": {
+                "text": "Transaction signing for 2 chain(s) relies on elliptic-curve signatures"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "blockchain",
+                  "pq_long_term_risk"
+                ],
+                "security-severity": "5.0"
+              },
+              "fullDescription": {
+                "text": "The project's per-chain modules cover Cardano, Ethereum and EVM chains. These chains authorize transactions with ECDSA, Ed25519, which Shor's algorithm breaks on a cryptographically relevant quantum computer. Neither a wallet nor a library can move a chain to post-quantum signatures on its own: the chain has to adopt a scheme first. Post-quantum account signatures of these chains (QSI review of 2026-12-23): Ethereum and EVM chains — planned: Ethereum's Hegotá upgrade, which has no activation date yet, schedules frame transactions (EIP-8141, a draft) with a protocol verifier for the hash-based leanSPHINCS signature (40-byte keys and 6,772-byte signatures in the draft of 22 December 2026); ML-DSA and Falcon verification precompiles (EIP-8051, EIP-8052) are drafts, and EIP-8355 was declined for Hegotá; other EVM chains decide on their own, and two let smart accounts verify post-quantum signatures in a precompile: Circle's Arc SLH-DSA-SHA2-128s on mainnet, BNB Smart Chain ML-DSA-65 and SL…"
+              },
+              "help": {
+                "text": "The project's per-chain modules cover Cardano, Ethereum and EVM chains. These chains authorize transactions with ECDSA, Ed25519, which Shor's algorithm breaks on a cryptographically relevant quantum computer. Neither a wallet nor a library can move a chain to post-quantum signatures on its own: the chain has to adopt a scheme first. Post-quantum account signatures of these chains (QSI review of 2026-12-23): Ethereum and EVM chains — planned: Ethereum's Hegotá upgrade, which has no activation date yet, schedules frame transactions (EIP-8141, a draft) with a protocol verifier for the hash-based leanSPHINCS signature (40-byte keys and 6,772-byte signatures in the draft of 22 December 2026); ML-DSA and Falcon verification precompiles (EIP-8051, EIP-8052) are drafts, and EIP-8355 was declined for Hegotá; other EVM chains decide on their own, and two let smart accounts verify post-quantum signatures in a precompile: Circle's Arc SLH-DSA-SHA2-128s on mainnet, BNB Smart Chain ML-DSA-65 and SLH-DSA-SHA2-128s on its test network from 21 December 2026 (BEP-736; mainnet targeted for mid to late January 2027); on Tempo an account can take an SLH-DSA-SHAKE-128s or ML-DSA-65 key at its present address from the upgrade T15, targeted for 12 January 2027. Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them. Keep the signing layer crypto-agile per chain (algorithm identifiers in messages and storage, room for larger keys and signatures) and track each chain's post-quantum proposals, so that a new scheme can be added when a chain activates it. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Chains are recognized from the names of the message definitions (.proto files and packages) and of per-chain code directories (one module per chain, such as packages/coin-bitcoin or rust/apps/ethereum). Not counted: copies of third-party code bundled in the tree, packages of a chain's own node or of a protocol, and the chains of a copied hardware-wallet protocol that the wallet's own code does not use. The schemes are the chains' documented account signatures, not an analysis of the wallet's signing code. The post-quantum status of each chain is QSI's reading of the chain's releases and published plans on the review date; plans and dates change."
+              },
+              "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
               "shortDescription": {
@@ -53,10 +78,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "8 reference(s) to RSA across 5 file(s), e.g. obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala:95. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier. Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "9 reference(s) to RSA across 5 file(s), e.g. obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala:95. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier. Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "help": {
-                "text": "8 reference(s) to RSA across 5 file(s), e.g. obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala:95. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier. Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
+                "text": "9 reference(s) to RSA across 5 file(s), e.g. obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala:95. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier. Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -84,6 +109,31 @@
                 "text": "The certificate app.example.com uses a RSA 2048-bit public key, valid until 2025-11-26. RSA is broken by Shor's algorithm on a CRQC. Track in the PQC inventory; prefer short certificate lifetimes; follow CA/Browser Forum and NIST PQC transition guidance for ML-DSA certificates. This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 1 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "3.0"
+              },
+              "fullDescription": {
+                "text": "1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: interfaces to others. The first is obp-api/src/main/scala/code/api/siwe.scala:241. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: interfaces to others. The first is obp-api/src/main/scala/code/api/siwe.scala:241. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
             },
             {
               "id": "CERT-LONG-VALIDITY",
@@ -128,10 +178,10 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "The X.509 certificate with subject app.example.com expired on 2025-11-26 (362 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
+                "text": "The X.509 certificate with subject app.example.com expired on 2025-11-26 (393 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
               },
               "help": {
-                "text": "The X.509 certificate with subject app.example.com expired on 2025-11-26 (362 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
+                "text": "The X.509 certificate with subject app.example.com expired on 2025-11-26 (393 days ago). Renew the certificate and automate renewal (e.g. ACME) with expiry monitoring. Document-based analysis: only the supplied file was examined. Deployed configuration may differ; the result reflects the file content at the recorded SHA-256."
               },
               "helpUri": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
             },
@@ -225,7 +275,7 @@
             "qsiFindingKey/v1": "8ecd1f2461d1e6b28f077c89cb7ba1a3"
           },
           "properties": {
-            "qsiId": "QSI-2026-49955",
+            "qsiId": "QSI-2026-71078",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -243,7 +293,25 @@
             "qsiFindingKey/v1": "59fc4fd7ad19f1fb3ba0c379700f744f"
           },
           "properties": {
-            "qsiId": "QSI-2026-49956",
+            "qsiId": "QSI-2026-71079",
+            "severity": "high",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "org.xerial.snappy:snappy-java 1.1.10.4 is affected by GHSA-pm27-vjq7-f5fv (CVE-2026-93452) (dependency: Maven/org.xerial.snappy:snappy-java@1.1.10.4)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "0852393f9863080e95bd388e7f194a66"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71080",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -261,7 +329,7 @@
             "qsiFindingKey/v1": "dec256294cc94947fca207423f2cc7f6"
           },
           "properties": {
-            "qsiId": "QSI-2026-49957",
+            "qsiId": "QSI-2026-71081",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -279,7 +347,7 @@
             "qsiFindingKey/v1": "ed5a0b06001324d900980e2f9bb80790"
           },
           "properties": {
-            "qsiId": "QSI-2026-49960",
+            "qsiId": "QSI-2026-71084",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -297,7 +365,7 @@
             "qsiFindingKey/v1": "3952a60483c5fc444e2eafdded57d949"
           },
           "properties": {
-            "qsiId": "QSI-2026-49964",
+            "qsiId": "QSI-2026-71088",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -315,7 +383,7 @@
             "qsiFindingKey/v1": "f0b2620d40943640196c3f6db0bfb814"
           },
           "properties": {
-            "qsiId": "QSI-2026-49965",
+            "qsiId": "QSI-2026-71089",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -333,7 +401,7 @@
             "qsiFindingKey/v1": "1f67ffc887da0131ba011ff900e470e2"
           },
           "properties": {
-            "qsiId": "QSI-2026-49967",
+            "qsiId": "QSI-2026-71091",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -351,11 +419,29 @@
             "qsiFindingKey/v1": "ccc76d975ff1ab509a8f072b02c029c1"
           },
           "properties": {
-            "qsiId": "QSI-2026-49970",
+            "qsiId": "QSI-2026-71094",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
             "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "CHAINMAP-QV",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Transaction signing for 2 chain(s) relies on elliptic-curve signatures"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "0f1866f57949bcc0f570965f128a101d"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71075",
+            "severity": "medium",
+            "confidence": "high",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
           }
         },
         {
@@ -369,7 +455,7 @@
             "qsiFindingKey/v1": "a631bd07dff3b1dcfc472866cfff7239"
           },
           "properties": {
-            "qsiId": "QSI-2026-49958",
+            "qsiId": "QSI-2026-71082",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -387,7 +473,7 @@
             "qsiFindingKey/v1": "a912fd0dcad4088d25dc9ce1c414325b"
           },
           "properties": {
-            "qsiId": "QSI-2026-49959",
+            "qsiId": "QSI-2026-71083",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -405,7 +491,7 @@
             "qsiFindingKey/v1": "a9984dba09ea23461deb2b204ca40c99"
           },
           "properties": {
-            "qsiId": "QSI-2026-49961",
+            "qsiId": "QSI-2026-71085",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -423,7 +509,7 @@
             "qsiFindingKey/v1": "c4d255e4972549248786960d710ef9ed"
           },
           "properties": {
-            "qsiId": "QSI-2026-49962",
+            "qsiId": "QSI-2026-71086",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -441,7 +527,7 @@
             "qsiFindingKey/v1": "8b13a930fa85a7988646f0e540f793dd"
           },
           "properties": {
-            "qsiId": "QSI-2026-49966",
+            "qsiId": "QSI-2026-71090",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -459,7 +545,7 @@
             "qsiFindingKey/v1": "b91d55d512cd79b1785ae53401059f4e"
           },
           "properties": {
-            "qsiId": "QSI-2026-49968",
+            "qsiId": "QSI-2026-71092",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -477,7 +563,7 @@
             "qsiFindingKey/v1": "88886c774623d8c6bfec9d3efd2c282c"
           },
           "properties": {
-            "qsiId": "QSI-2026-49969",
+            "qsiId": "QSI-2026-71093",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -495,7 +581,7 @@
             "qsiFindingKey/v1": "a876e48105361c9c001b6d0489ff2499"
           },
           "properties": {
-            "qsiId": "QSI-2026-49971",
+            "qsiId": "QSI-2026-71095",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -513,7 +599,7 @@
             "qsiFindingKey/v1": "b98f733018b7d767b653976bbac2f742"
           },
           "properties": {
-            "qsiId": "QSI-2026-49972",
+            "qsiId": "QSI-2026-71096",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -531,7 +617,7 @@
             "qsiFindingKey/v1": "c3ce3725b09acb03f6b8f64434d9deb4"
           },
           "properties": {
-            "qsiId": "QSI-2026-49973",
+            "qsiId": "QSI-2026-71097",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -540,7 +626,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable RSA: authentication and identity (certificates, tokens, device attestation) (5 file(s))"
@@ -549,7 +635,7 @@
             "qsiFindingKey/v1": "b302032650de6c165e0e74b7d843d367"
           },
           "properties": {
-            "qsiId": "QSI-2026-49945",
+            "qsiId": "QSI-2026-71066",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -558,7 +644,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Quantum-vulnerable RSA: role not determined (3 file(s))"
@@ -567,7 +653,7 @@
             "qsiFindingKey/v1": "03839e83face834cc2d9cd1a759474aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-49947",
+            "qsiId": "QSI-2026-71068",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -585,7 +671,7 @@
             "qsiFindingKey/v1": "434ecfb6e1caab6b55b381d81438dd3a"
           },
           "properties": {
-            "qsiId": "QSI-2026-49963",
+            "qsiId": "QSI-2026-71087",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -594,7 +680,7 @@
         },
         {
           "ruleId": "CERT-QV-KEY",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "Quantum-vulnerable RSA key in certificate (app.example.com)"
@@ -603,7 +689,7 @@
             "qsiFindingKey/v1": "383b1e0263774ae538b44269c69fa4d7"
           },
           "properties": {
-            "qsiId": "QSI-2026-49937",
+            "qsiId": "QSI-2026-71058",
             "severity": "low",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -624,7 +710,7 @@
         },
         {
           "ruleId": "CERT-QV-KEY",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "Quantum-vulnerable RSA key in certificate (app.example.com)"
@@ -633,7 +719,7 @@
             "qsiFindingKey/v1": "383b1e0263774ae538b44269c69fa4d7"
           },
           "properties": {
-            "qsiId": "QSI-2026-49941",
+            "qsiId": "QSI-2026-71062",
             "severity": "low",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -653,8 +739,26 @@
           ]
         },
         {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "Signature and key sizes fixed without naming the algorithm: 1 place(s)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71076",
+            "severity": "low",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "3.0"
+          }
+        },
+        {
           "ruleId": "CERT-LONG-VALIDITY",
-          "ruleIndex": 3,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "Leaf certificate validity of 730 days (app.example.com)"
@@ -663,7 +767,7 @@
             "qsiFindingKey/v1": "508f4eeb279d1d6810cb740e82332273"
           },
           "properties": {
-            "qsiId": "QSI-2026-49938",
+            "qsiId": "QSI-2026-71059",
             "severity": "low",
             "confidence": "high",
             "classification": "improvement",
@@ -684,7 +788,7 @@
         },
         {
           "ruleId": "CERT-LONG-VALIDITY",
-          "ruleIndex": 3,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "Leaf certificate validity of 730 days (app.example.com)"
@@ -693,7 +797,7 @@
             "qsiFindingKey/v1": "508f4eeb279d1d6810cb740e82332273"
           },
           "properties": {
-            "qsiId": "QSI-2026-49942",
+            "qsiId": "QSI-2026-71063",
             "severity": "low",
             "confidence": "high",
             "classification": "improvement",
@@ -714,7 +818,7 @@
         },
         {
           "ruleId": "CERT-EXPIRED",
-          "ruleIndex": 4,
+          "ruleIndex": 6,
           "level": "note",
           "message": {
             "text": "Certificate has expired (app.example.com)"
@@ -723,7 +827,7 @@
             "qsiFindingKey/v1": "9f30684c251e6c15a7ed10176261da83"
           },
           "properties": {
-            "qsiId": "QSI-2026-49936",
+            "qsiId": "QSI-2026-71057",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_misconfiguration",
@@ -744,7 +848,7 @@
         },
         {
           "ruleId": "CERT-EXPIRED",
-          "ruleIndex": 4,
+          "ruleIndex": 6,
           "level": "note",
           "message": {
             "text": "Certificate has expired (app.example.com)"
@@ -753,7 +857,7 @@
             "qsiFindingKey/v1": "9f30684c251e6c15a7ed10176261da83"
           },
           "properties": {
-            "qsiId": "QSI-2026-49940",
+            "qsiId": "QSI-2026-71061",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_misconfiguration",
@@ -774,7 +878,7 @@
         },
         {
           "ruleId": "CODE-HARDCODED-SECRET",
-          "ruleIndex": 5,
+          "ruleIndex": 7,
           "level": "note",
           "message": {
             "text": "Possible hard-coded secret in obp-api/src/main/scala/code/paymetngateway/StripeExample.scala"
@@ -783,7 +887,7 @@
             "qsiFindingKey/v1": "77eae3369620e9a0d4e3de4395811f5e"
           },
           "properties": {
-            "qsiId": "QSI-2026-49951",
+            "qsiId": "QSI-2026-71072",
             "severity": "info",
             "confidence": "medium",
             "classification": "confirmed_misconfiguration",
@@ -804,7 +908,7 @@
         },
         {
           "ruleId": "CODE-HARDCODED-SECRET",
-          "ruleIndex": 5,
+          "ruleIndex": 7,
           "level": "note",
           "message": {
             "text": "Possible hard-coded secret in obp-api/src/main/scala/code/sandbox/OBPDataImport.scala"
@@ -813,7 +917,7 @@
             "qsiFindingKey/v1": "7683c95a8e70442a25ed66a28e120cb3"
           },
           "properties": {
-            "qsiId": "QSI-2026-49952",
+            "qsiId": "QSI-2026-71073",
             "severity": "info",
             "confidence": "medium",
             "classification": "confirmed_misconfiguration",
@@ -834,7 +938,7 @@
         },
         {
           "ruleId": "CERT-SELF-SIGNED",
-          "ruleIndex": 6,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "Self-signed end-entity certificate (app.example.com)"
@@ -843,7 +947,7 @@
             "qsiFindingKey/v1": "faf1421fc059cc7873b81b92e4d900cd"
           },
           "properties": {
-            "qsiId": "QSI-2026-49939",
+            "qsiId": "QSI-2026-71060",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -864,7 +968,7 @@
         },
         {
           "ruleId": "CERT-SELF-SIGNED",
-          "ruleIndex": 6,
+          "ruleIndex": 8,
           "level": "note",
           "message": {
             "text": "Self-signed end-entity certificate (app.example.com)"
@@ -873,7 +977,7 @@
             "qsiFindingKey/v1": "faf1421fc059cc7873b81b92e4d900cd"
           },
           "properties": {
-            "qsiId": "QSI-2026-49943",
+            "qsiId": "QSI-2026-71064",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -894,7 +998,7 @@
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 7,
+          "ruleIndex": 9,
           "level": "note",
           "message": {
             "text": "No post-quantum capable cryptographic library detected"
@@ -903,7 +1007,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-49954",
+            "qsiId": "QSI-2026-71077",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -912,13 +1016,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/obp-api @ 6a4a13ef079f/5ab997b7-c15d-4480-8384-981f120a981e"
+        "id": "qsi/obp-api @ 6a4a13ef079f/9345c69c-5c04-4002-a944-26132e592b05"
       },
       "properties": {
-        "qsiContentSha256": "e5a7852ac0bd2a437c9b86ce887fe8f140790ffa617ff73ab1a470aa832d1c60",
+        "qsiContentSha256": "aba1acba71d096aea1ad9fa574f4fcf47749d3a0ce809197daaedf97eb96d9bb",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T12:00:34.446488+00:00",
+        "qsiGeneratedAt": "2026-12-24T19:51:22.257083+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

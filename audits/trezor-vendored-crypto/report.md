@@ -4,13 +4,13 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-11-24 11:34 UTC |
+| Report date | 2026-12-24 19:57 UTC |
 | Report version | 1 |
-| Audit run | b6998e49-e0de-422c-82c3-e7e1e71a1ff7 (Document audit) |
-| Analyzer engine | qsi-engine 1.20.0 |
+| Audit run | cacbeb3c-565b-4b1a-bc07-64605ec0ff35 (Document audit) |
+| Analyzer engine | qsi-engine 1.57.0 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `a8a4a4ee3674869449b4e7825689e0dedcad75a74eaf6b1995352b8b76855802` |
-| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| Content SHA-256 | `043920f164e9220e9c665cc19edd13261abe992c8e224fcbfcb326d53e97987f` |
+| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
 ## 1. Executive summary
@@ -39,26 +39,27 @@ Mode: Document audit
 
 Repository: <https://github.com/trezor/trezor-firmware> @ `72489948b3c44a37598de9da658be28e4fabb4ae` — evidence links open the lines at this commit.
 
-504 files, 4963822 bytes in total, 0 redaction(s); the per-file SHA-256 list is in appendix C.
+698 files, 5368976 bytes in total, 0 redaction(s); the per-file SHA-256 list is in appendix C.
 
 ## 3. Methodology
 
 | Area | Status | Count | Examples |
 |---|---|---|---|
-| source_code | checked | 504 | vendor/mldsa-native/.github/actions/cbmc/report.py: 297 lines scanned with 17 rule patterns and 340 registry patterns; vendor/mldsa-native/dev/aarch64_clean/meta.h: 247 lines scanned with 17 rule patterns and 340 registry patterns; vendor/mldsa-native/dev/aarch64_clean/src/aarch64_zetas.c: 231 lines scanned with 17 rule patterns and 340 registry patterns |
-| entropy | checked | 1 | random-number generation: 504 code files read with 519 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| source_code | checked | 504 | vendor/mldsa-native/.github/actions/cbmc/report.py: 297 lines scanned with 34 rule patterns and 547 registry patterns; 1 lines in docstrings ignored; vendor/mldsa-native/dev/aarch64_clean/meta.h: 247 lines scanned with 34 rule patterns and 547 registry patterns; vendor/mldsa-native/dev/aarch64_clean/src/aarch64_zetas.c: 231 lines scanned with 34 rule patterns and 547 registry patterns |
+| entropy | checked | 1 | random-number generation: 504 code files read with 519 macro definitions from the tree and 194 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | mpc | checked | 1 | Paillier in 1 file(s), 0 in a multi-party context; modulus proofs absent |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
+| bn254 | not checked | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
 ## 4. Assets examined and not examined
 
-- None
+- bn254 — not checked: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Architecture overview
 
-Static review of the source tree trezor-vendored-crypto at 72489948b3c44a37598de9da658be28e4fabb4ae. 504 files analysed; of 1159 files, 190 are test, fuzzing, benchmark or example code and were left out, 465 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. The review was restricted to 4 path(s) of the repository: .clang-format, vendor/mldsa-native, vendor/secp256k1-zkp, vendor/sphincsplus; 24327 files outside them were not read. Files no analyzer reads include: .clang-format, vendor/mldsa-native/.clang-format, vendor/mldsa-native/.envrc, vendor/mldsa-native/.git, vendor/mldsa-native/.github/actionlint.yaml. 504 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: vendor/mldsa-native (301), vendor/sphincsplus (120), vendor/secp256k1-zkp (83). No requests were sent to the owner's systems.
+Static review of the source tree trezor-vendored-crypto at 72489948b3c44a37598de9da658be28e4fabb4ae. 698 files analysed; of 1159 files, 190 are test, fuzzing, benchmark or example code and were left out, 271 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. The review was restricted to 4 path(s) of the repository: .clang-format, vendor/mldsa-native, vendor/secp256k1-zkp, vendor/sphincsplus; 5574 files outside them were not read. Files no analyzer reads include: .clang-format, vendor/sphincsplus/.git, vendor/mldsa-native/.git, vendor/secp256k1-zkp/autogen.sh, vendor/secp256k1-zkp/.git. 698 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: vendor/mldsa-native (481), vendor/sphincsplus (125), vendor/secp256k1-zkp (92). No requests were sent to the owner's systems.
 
 ## 6. Overall security posture
 
@@ -67,13 +68,13 @@ Static review of the source tree trezor-vendored-crypto at 72489948b3c44a37598de
 
 ## 7. Detailed findings
 
-### QSI-2026-49623 — Quantum-vulnerable ECDSA: transaction and message signing (21 file(s))
+### QSI-2026-71383 — Quantum-vulnerable ECDSA: transaction and message signing (21 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:transaction_signing`
 - Data source: vendor/secp256k1-zkp/contrib/lax_der_parsing.c
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:34 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:57 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -175,13 +176,13 @@ _file_excerpt · [vendor/secp256k1-zkp/include/secp256k1.h](https://github.com/t
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49625 — Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (3 file(s))
+### QSI-2026-71385 — Quantum-vulnerable Schnorr (BIP-340): transaction and message signing (3 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Schnorr (BIP-340):transaction_signing`
 - Data source: vendor/secp256k1-zkp/include/secp256k1_schnorrsig.h
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:34 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:57 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -259,13 +260,13 @@ _file_excerpt · [vendor/secp256k1-zkp/src/modules/schnorrsig/main_impl.h](https
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-49624 — Quantum-vulnerable ECDH: role not determined (4 file(s))
+### QSI-2026-71384 — Quantum-vulnerable ECDH: role not determined (4 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDH:general`
 - Data source: vendor/secp256k1-zkp/include/secp256k1_ecdh.h
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 11:34 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:57 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -323,7 +324,7 @@ _file_excerpt · [vendor/secp256k1-zkp/src/modules/ellswift/main_impl.h](https:/
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
@@ -365,8 +366,8 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **transaction and message signing** | ECDSA (21), Schnorr (BIP-340) (3) | QSI-2026-49623, QSI-2026-49625 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
-| **role not determined** | ECDH (4) | QSI-2026-49624 | Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility |
+| **transaction and message signing** | ECDSA (21), Schnorr (BIP-340) (3) | QSI-2026-71383, QSI-2026-71385 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **role not determined** | ECDH (4) | QSI-2026-71384 | Classify each usage, record data lifetimes, and plan migration to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -383,10 +384,59 @@ No readiness questionnaire was completed for this project.
 _Effects: breaks — replace the algorithm; weakens — larger keys or outputs restore the margin; included in standard parameters — no action at standard parameter sets; only with superposition queries — not applicable to ordinary deployments._
 
 
+### NSA's CNSA 2.0 and this inventory
+
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 118; parameter set to check — 23.**
+
+| Algorithm (parameter set) | Rows | CNSA 2.0 expects |
+|---|---|---|
+| **In CNSA 2.0** | | |
+| AES-256 | 1 | in the suite |
+| SHA-2 (SHA-512) | 1 | in the suite |
+| **Not in CNSA 2.0** | | |
+| SLH-DSA | 94 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ECDSA (secp256k1) | 18 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| SHA-2 (SHA-256) | 3 | SHA-384 or SHA-512 |
+| Schnorr (BIP-340) | 3 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| **Depends on the parameter set** | | |
+| ECDSA | 11 | P-384: CNSA 1.0 only; CNSA 2.0: ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ML-DSA | 8 | in CNSA 2.0: ML-DSA-87 |
+| ECDH | 4 | P-384: CNSA 1.0 only; CNSA 2.0: ML-KEM-1024 |
+
+**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 18.
+
+| Algorithm (parameter set) | Rows |
+|---|---|
+| ECDSA (secp256k1) — ECDH or ECDSA on a curve other than P-384 or P-521 | 18 |
+
+_NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm._
+
+**NSA's timeline**
+
+| When | What | Sources |
+|---|---|---|
+| 2025 | Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 2026 | Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 13 Oct 2026 | CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added. | CNSA2-FAQ |
+| 2 Dec 2026 | Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim. | NSA-CSA-PQC-2026 |
+| 1 Jan 2027 | New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Operating systems: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| late 2027 | NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS. | CNSA2-FAQ |
+| 1 Jan 2028 | NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function. | NIAP-PL33 |
+| 2030 | Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory). | CNSA2 |
+| 31 Dec 2030 | NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 31 Dec 2031 | CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 2033 | 2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031. | CNSA2, CNSA2-FAQ |
+| 2035 | All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'._
+
+
 ## 9. Limitations and assumptions
 
 - This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
 
@@ -402,61 +452,80 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-49623 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49625 | Add Schnorr (BIP-340) usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-49624 | Add ECDH usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P4 | QSI-2026-49623 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-49625 | Plan migration of Schnorr (BIP-340) to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-49624 | Plan migration of ECDH to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
+| P3 | QSI-2026-71383 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71385 | Add Schnorr (BIP-340) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-71384 | Add ECDH (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P4 | QSI-2026-71383 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71385 | Plan the move from Schnorr (BIP-340) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Schnorr (BIP-340) here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-71384 | Plan the move from ECDH to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDH here only together with a post-quantum algorithm, or not at all. |
 
 ## 11. Tools used
 
-- blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.0
-- hndl 1.0.0
-- inventory_document 1.1.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
-- tls_code 1.1.0
-- tls_live 1.0.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- pq_diversity 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
+- tls_live 1.1.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.20.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
 
-1. A. Becker, L. Ducas, N. Gama, T. Laarhoven — New directions in nearest neighbor searching with applications to lattice sieving (SODA 2016; IACR ePrint 2015/1128) — IACR ePrint. <https://eprint.iacr.org/2015/1128> (peer-reviewed article: classical sieving in 2^{0.292n + o(n)})
-2. A. Chailloux, J. Loyer — Lattice sieving via quantum random walks (ASIACRYPT 2021; IACR ePrint 2021/570) — IACR ePrint. <https://eprint.iacr.org/2021/570> (peer-reviewed article: 2^{0.2570d + o(d)}, previously 2^{0.2653d + o(d)} (Laarhoven))
-3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-4. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-5. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-6. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
-7. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-8. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-9. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-10. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-11. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-12. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-13. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-14. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-15. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-16. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-17. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-18. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-19. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-20. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-21. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-22. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-23. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-24. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, L. Ducas, N. Gama, T. Laarhoven — New directions in nearest neighbor searching with applications to lattice sieving (SODA 2016; IACR ePrint 2015/1128) — IACR ePrint. <https://eprint.iacr.org/2015/1128> (peer-reviewed article: classical sieving in 2^{0.292n + o(n)})
+3. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+4. A. Chailloux, J. Loyer — Lattice sieving via quantum random walks (ASIACRYPT 2021; IACR ePrint 2021/570) — IACR ePrint. <https://eprint.iacr.org/2021/570> (peer-reviewed article: 2^{0.2570d + o(d)}, previously 2^{0.2653d + o(d)} (Laarhoven))
+5. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+6. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+7. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+8. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+9. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
+10. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+11. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+12. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+13. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+14. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+15. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+16. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+17. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+18. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+19. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+20. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+21. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+22. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+23. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+24. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+25. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+26. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+27. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+28. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+29. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+30. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+31. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+32. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+33. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+34. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Appendices: Cryptographic inventory
 
@@ -481,6 +550,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | File | Size | SHA-256 | Redactions |
 |---|---|---|---|
 | vendor/mldsa-native/.github/actions/cbmc/report.py | 8847 | `6fa18f2c8481cc906f39b461fcf770b78b81af81d5e04183d0dafeede2874a81` | 0 |
+| vendor/mldsa-native/Makefile | 10725 | `26970bf60c997fe1bcd836ae1e6fd16aae7952a5a164f530604f003e6cd8e9cd` | 0 |
 | vendor/mldsa-native/dev/aarch64_clean/meta.h | 9372 | `86458b409219c5b521acd1c8e780a7dd5b680ab1607f548861cbf98a09ffbd59` | 0 |
 | vendor/mldsa-native/dev/aarch64_clean/src/aarch64_zetas.c | 14368 | `87e22e4dd92e86f655870785fc8a6f40be187b543c0466920092f69daace620d` | 0 |
 | vendor/mldsa-native/dev/aarch64_clean/src/arith_native_aarch64.h | 6497 | `406b41271328f5f5488b25a2dd061787c2d73bc4e1cc1e0b13ce7218860478ad` | 0 |
@@ -488,6 +558,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | vendor/mldsa-native/dev/aarch64_clean/src/rej_uniform_eta_table.c | 25597 | `9bd3425816dcc0c21115f6955cc8830c4cdc3c7bebb1e1d6ed76ec717db50115` | 0 |
 | vendor/mldsa-native/dev/aarch64_clean/src/rej_uniform_table.c | 2295 | `3308702a2208ea746e77c02792fa47ccfd0ea7ed7fc439e7cbcfde39d668c82a` | 0 |
 | vendor/mldsa-native/dev/aarch64_opt/meta.h | 9372 | `86458b409219c5b521acd1c8e780a7dd5b680ab1607f548861cbf98a09ffbd59` | 0 |
+| vendor/mldsa-native/dev/aarch64_opt/src/Makefile | 4509 | `f96ee344c61617de71f3aeb52201f640ce7918e294114ccef4906474092929d2` | 0 |
 | vendor/mldsa-native/dev/aarch64_opt/src/aarch64_zetas.c | 14368 | `87e22e4dd92e86f655870785fc8a6f40be187b543c0466920092f69daace620d` | 0 |
 | vendor/mldsa-native/dev/aarch64_opt/src/arith_native_aarch64.h | 6497 | `406b41271328f5f5488b25a2dd061787c2d73bc4e1cc1e0b13ce7218860478ad` | 0 |
 | vendor/mldsa-native/dev/aarch64_opt/src/polyz_unpack_table.c | 1417 | `0961cb66fd4951a3b01a243cf6886949d497b7ed19fefc7264d4507362ed87e6` | 0 |
@@ -599,188 +670,375 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | vendor/mldsa-native/mldsa/src/symmetric.h | 2635 | `4ed2df211b960a747e29aec04055100470def1ae8c481feb203c27fbc61a0b70` | 0 |
 | vendor/mldsa-native/mldsa/src/sys.h | 8233 | `e06262e46cccab6479f296bea6ec25f7efe4fc0901dcca6fcc6c9aae0a087b74` | 0 |
 | vendor/mldsa-native/proofs/cbmc/H/H_harness.c | 527 | `e749847d3f8c767b90624626b37b0c4af774eade89a9bf964c757ef0364ad119` | 0 |
+| vendor/mldsa-native/proofs/cbmc/H/Makefile | 2143 | `f62673f1853792fa9227d92d2625886e5c642326a3ecfcbcf886a891685df038` | 0 |
+| vendor/mldsa-native/proofs/cbmc/attempt_signature_generation/Makefile | 3073 | `7b4ae46087a461603500816f68c399a5383e10abd74e7ef6b385eba63caf190b` | 0 |
 | vendor/mldsa-native/proofs/cbmc/attempt_signature_generation/attempt_signature_generation_harness.c | 831 | `ae6995401b38cca523bba39b83d5680a0b992dbad065337c9df8cd021c9013ad` | 0 |
+| vendor/mldsa-native/proofs/cbmc/caddq/Makefile | 2015 | `5f9dade98c5a31e2fcfa3e1dbcf596350efca94d7cd25650f9863dbe7c7531fb` | 0 |
 | vendor/mldsa-native/proofs/cbmc/caddq/caddq_harness.c | 194 | `f9d8824447cd28249f74839921d89964a3f2ec6e3123cc23fd74f13231ccc8cc` | 0 |
+| vendor/mldsa-native/proofs/cbmc/check_pct/Makefile | 2086 | `d002fd3b526cdb841e86c93c53a5c5e0336c2b52b47b88c4bd91d8d5ffa34e8d` | 0 |
 | vendor/mldsa-native/proofs/cbmc/check_pct/check_pct_harness.c | 370 | `689efda6dda3e3df8be93861b8603f636edb345170008653fc8fe37e1dc03e6b` | 0 |
+| vendor/mldsa-native/proofs/cbmc/compute_pack_z/Makefile | 2401 | `f52bfa298944dbe67827ad5a8edb03e9f860ba8e17a5f73f99d5c7b213eb53b5` | 0 |
 | vendor/mldsa-native/proofs/cbmc/compute_pack_z/compute_pack_z_harness.c | 471 | `3c08fbd60f4b4f5ab3c4188dd541d06322bb860b029c7454af62a7b3fbbdadff` | 0 |
+| vendor/mldsa-native/proofs/cbmc/compute_t0_t1_tr_from_sk_components/Makefile | 2678 | `39f2d1a82d3e688965e37a7db808bfdb1117c89e00d0163e533bd5da81c238c7` | 0 |
 | vendor/mldsa-native/proofs/cbmc/compute_t0_t1_tr_from_sk_components/compute_t0_t1_tr_from_sk_components_harness.c | 592 | `a544301effa169155e36e7f65ce05d959376dcde387b97d8f9422fc6677e8eed` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ct_abs_i32/Makefile | 2075 | `144b8e44793bb94e7d13595144e4fcf34bb7bf7b85f6bfc30d285a146b4f063e` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ct_abs_i32/ct_abs_i32_harness.c | 178 | `e66eae9fc96dc3bcf4360c8be26126e06a0a4c59adaf5e1a4992e76f762e9728` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ct_cmask_neg_i32/Makefile | 2059 | `2bcd7a87b31bddb3311b13d7ff8024e520ecbe8d9678b50311a551bceae1e9da` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ct_cmask_neg_i32/ct_cmask_neg_i32_harness.c | 184 | `ed9551addb563305fa9cbec757a7d77ccf74b14948313a32e29b725a3ab33ab7` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ct_cmask_nonzero_u32/Makefile | 2104 | `f1fa03b920ce5459ef75d1da78d0e1faa04b1c454022f58b2c82152344ec0af4` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ct_cmask_nonzero_u32/ct_cmask_nonzero_u32_harness.c | 313 | `331d478700ba98d10c129f7a25e9985c6cfed6d9e72872f33e2ec853a6b0c253` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ct_cmask_nonzero_u8/Makefile | 2149 | `78f51e119481dcbf2105dbd8256cddb4ab19ed3f81c947fb909dbed2780b8f72` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ct_cmask_nonzero_u8/ct_cmask_nonzero_u8_harness.c | 311 | `6bc2b61cededf0e83ba25b14c673e8431ada042b6a794ecd032889472d1862d8` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ct_get_optblocker_i64/Makefile | 2083 | `3417757830adb40c2233065e2723d850209745e2810e04e0f693b5da17c9310e` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ct_get_optblocker_i64/ct_get_optblocker_i64_harness.c | 173 | `5668162b8a1efca7c18f3ca85863c69934b819702c3c94d6f6200884c84c667e` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ct_get_optblocker_u32/Makefile | 2083 | `97dbc060ab5a72d290d3d5459a6e64f4a35a78848c54fb03cc99e0e6b93318c2` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ct_get_optblocker_u32/ct_get_optblocker_u32_harness.c | 173 | `d049b9acb822c220941d4ff114b1f7e8f2b558341e45ab6e0db0f8e87179ad29` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ct_get_optblocker_u8/Makefile | 2087 | `4879b03d436353b6786290b915f9292d8a7a9339798c1e9261f25e0667f720e2` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ct_get_optblocker_u8/ct_get_optblocker_u8_harness.c | 250 | `b7808efafa87e3ea2277f24b3acf8cc1a19a94b7547add727c16f71a2d7e66f8` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ct_memcmp/Makefile | 2048 | `2db27dc4f118c18b591531fb0556c9976d102fa177c7e5d1eb6cd96f808af6c8` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ct_memcmp/ct_memcmp_harness.c | 293 | `8d9228d349de84dda94943610525af23819275c20427c7d6c366e21e56d4e54e` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ct_sel_int32/Makefile | 2043 | `769afc0f3b9a3a04e49dc34cdcef00506c08c2ec01e6dbcb151740153550d0fa` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ct_sel_int32/ct_sel_int32_harness.c | 209 | `3b5b44ba8264a5521744b3db9a2e3f4fd052ae277f91daffe67c19a0d6e0144d` | 0 |
+| vendor/mldsa-native/proofs/cbmc/decompose/Makefile | 2031 | `b4ba10d7f3ad31639f2ce4e0b2e34ab0db9cbfc0d36b31a1d26430f5db72fc3b` | 0 |
 | vendor/mldsa-native/proofs/cbmc/decompose/decompose_harness.c | 212 | `56a8d8087f70bf7df54ba5d17f6fe3cfc284fd3d53042522fcec2dfcc4a843aa` | 0 |
 | vendor/mldsa-native/proofs/cbmc/dummy_backend.h | 1007 | `bd8e59bf29c6de7f0cad6063473a52e447d18af2d4b0a428ae2a0b315f732b1b` | 0 |
 | vendor/mldsa-native/proofs/cbmc/dummy_backend_fips202_x1.h | 317 | `96b98dc14759349d4df9b22f64e14c3d0b115effb7f0bfd4c16b0e810ab31b65` | 0 |
 | vendor/mldsa-native/proofs/cbmc/dummy_backend_fips202_x4.h | 317 | `cde24902521e1f5b71bb18d8b9180920760089b098916faa82aaa6591a61a9c0` | 0 |
+| vendor/mldsa-native/proofs/cbmc/fqmul/Makefile | 1983 | `b352f9b7ca8c31b33cb16c574dd36e5a24ba7bdefffa9c0b24fc6154f96ca668` | 0 |
 | vendor/mldsa-native/proofs/cbmc/fqmul/fqmul_harness.c | 229 | `959b03e64a88f12451edb6c20566cdfb39d67143e998a93bb0642a61f9f12bd0` | 0 |
+| vendor/mldsa-native/proofs/cbmc/fqscale/Makefile | 1991 | `6dd953c5cd14e5fddae36699673aaf736aa053ec500e5de2f8b5d22989a9716c` | 0 |
 | vendor/mldsa-native/proofs/cbmc/fqscale/fqscale_harness.c | 216 | `75172268b10d4eb6438afab0da048e1d85d05aaeb60271a57e156634bf387a39` | 0 |
+| vendor/mldsa-native/proofs/cbmc/intt_native_x86_64/Makefile | 2373 | `d0cfab6e8f0fc620268548e8444b839e719da66811504a3721dbcf75a8019832` | 0 |
 | vendor/mldsa-native/proofs/cbmc/intt_native_x86_64/intt_native_x86_64_harness.c | 281 | `b5c8189ba6f1fac79794453e916ccf64e9a11e5af527b5bcd8efef32bd73a8f3` | 0 |
+| vendor/mldsa-native/proofs/cbmc/invntt_layer/Makefile | 1999 | `e77314e9a01a6879c658c4978413317fdff03c5d60e14287bb8ed7696ac36472` | 0 |
 | vendor/mldsa-native/proofs/cbmc/invntt_layer/invntt_layer_harness.c | 290 | `b6decf5f9c7b946d36a3584dceb636f61aa32f8eba47f0b5bc2b97a4e7b86ef4` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccak_absorb/Makefile | 2227 | `85f5df1f74eb7e1a26d120afb57db337e456452651e8f84cd9bfb29c4de70119` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccak_absorb/keccak_absorb_harness.c | 494 | `c8b604a618b2341f278ac085aa0387d6735c7efa63ffb2f7caf5459715b77cdf` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccak_absorb_once_x4/Makefile | 2161 | `0774cb2635a38d9f1f4ef0db5d083a843db09a7b53467e03f9c3c85099b3f539` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccak_absorb_once_x4/keccak_absorb_once_x4_harness.c | 703 | `0ab6a116e2e7b4d0e17d33bef4e9e691ea923e3b25703c02f8ec252ea7210b1b` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccak_finalize/Makefile | 2026 | `6e3ef2cf2733ee2fd87db3994e71b69a9939ea3480b3aa359fd3faa8133a9466` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccak_finalize/keccak_finalize_harness.c | 375 | `4147bf5ceb790eb7403de0d2a0d2d045107d6a5b550693042f251f5efb20abdf` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccak_init/Makefile | 1985 | `5d0396d9240dd591ab3b948d52a68cf9b30b55a8beef11c02a541dfab24a5c18` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccak_init/keccak_init_harness.c | 247 | `d934019cc0e71d9eeaa62fc1a5e014f5fd5afe7b3d4435f84227461423610880` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccak_squeeze/Makefile | 2078 | `2df85eb9265cba5c859061097631cfa26228be0cfd3ff8dfd458f69990522232` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccak_squeeze/keccak_squeeze_harness.c | 471 | `cd602700f126ea46245fb11b92789cf213dfac73a7d4fd199d9c25c372ad0b19` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccak_squeezeblocks_x4/Makefile | 2691 | `a65613c726004a29fbfbe4455995144d58eb1d569d34f06eab704ecb26c15d20` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccak_squeezeblocks_x4/keccak_squeezeblocks_x4_harness.c | 669 | `b57affd2cf79a582ecd3aa72be6b63819908a3f6c88b8294aa3be9429044de33` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccakf1600_extract_bytes/Makefile | 2057 | `2248d9bad6eb9960c5b7584ac18ea9f323aed0ee7b7432ad34a482325fb184e2` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccakf1600_extract_bytes/keccakf1600_extract_bytes_harness.c | 325 | `1e1a3d064aa57342f541931970cd49198e801b059c6451f427b1821e67c75b64` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccakf1600_extract_bytes_BE/Makefile | 2116 | `d59a942d781947dc03bda8cb42e4e7ee433cb53d927b0b8300382bf375dbe755` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccakf1600_extract_bytes_BE/keccakf1600_extract_bytes_be_harness.c | 325 | `1e1a3d064aa57342f541931970cd49198e801b059c6451f427b1821e67c75b64` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccakf1600_permute/Makefile | 2029 | `0191aa69f5dc381233e4d2ee78dd171aeecc158b58978a54d4710c43218632c5` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccakf1600_permute/keccakf1600_permute_harness.c | 198 | `c844e9144ab782ec5604ade65ea925af1f2951cb7e80ff42e0a4cc9f713fffbb` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccakf1600_permute_native/Makefile | 2183 | `31f5d0905f2f917ff003a40439672f43e8173d98d6a0e6ef86ec7de2881408fc` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccakf1600_permute_native/keccakf1600_permute_native_harness.c | 198 | `c844e9144ab782ec5604ade65ea925af1f2951cb7e80ff42e0a4cc9f713fffbb` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccakf1600_xor_bytes/Makefile | 2086 | `3209b5e8d60bbd5ef7cd2fc6c017435f2d692d47234f637aad44c3eeabb60b2b` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccakf1600_xor_bytes/keccakf1600_xor_bytes_harness.c | 398 | `96d61e662fc375f9586f9d2d50092365630fb839ae464ac862e9d3da8d64d6ac` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccakf1600_xor_bytes_BE/Makefile | 2148 | `26a039244a96cff0c5e313542a3299588fbc96fb9ac160f24ca2d508208571d2` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccakf1600_xor_bytes_BE/keccakf1600_xor_bytes_be_harness.c | 398 | `96d61e662fc375f9586f9d2d50092365630fb839ae464ac862e9d3da8d64d6ac` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccakf1600x4_extract_bytes/Makefile | 2139 | `977381264fc0b86ea1cea5cf815b9d12464837060cdc62eda60702039183d097` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccakf1600x4_extract_bytes/keccakf1600x4_extract_bytes_harness.c | 479 | `cde3591d13269dbe5fe0071b1f9a321cd8c3f91fdf5070be6024f2a2bd8a5470` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccakf1600x4_permute/Makefile | 2623 | `8bcaba18d5c7826abe5638dbb5fc304ac1efb48ebce09974df1d1f3174389154` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccakf1600x4_permute/keccakf1600x4_permute_harness.c | 301 | `32d13750d6249c35b8b49f1b24c96ff15456c3ac39e812d04a34b9cc777d819b` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccakf1600x4_permute_native/Makefile | 2754 | `1b1a0f6e8f2497b2a2b07cf5c04a129d60302431207dcdda1174f67e1530cebe` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccakf1600x4_permute_native/keccakf1600x4_permute_native_harness.c | 301 | `32d13750d6249c35b8b49f1b24c96ff15456c3ac39e812d04a34b9cc777d819b` | 0 |
+| vendor/mldsa-native/proofs/cbmc/keccakf1600x4_xor_bytes/Makefile | 2119 | `f60efc80c550839bb77f2b10171d82c644a6874eea95bc76161b331ffaa9bdbf` | 0 |
 | vendor/mldsa-native/proofs/cbmc/keccakf1600x4_xor_bytes/keccakf1600x4_xor_bytes_harness.c | 477 | `19d4fa4254cf02f0415ad022f53fdb118b2e7c1f5af3cbe06301cfaca9cd3a2f` | 0 |
 | vendor/mldsa-native/proofs/cbmc/lib/__init__.py | 52 | `34743113a2b63e6ac66a6019ce7182327c3435bbfdbe6486b17bf8c54a8d3578` | 0 |
 | vendor/mldsa-native/proofs/cbmc/lib/print_tool_versions.py | 1875 | `b0ab0604a9d785964bcf05c344564361567567fcd076c711a475ff4a85be29de` | 0 |
 | vendor/mldsa-native/proofs/cbmc/lib/summarize.py | 7122 | `d19d04bae53d0b7cf7aaa174592015a15e7f15efc9a0866ae2438e1b75445975` | 0 |
+| vendor/mldsa-native/proofs/cbmc/make_hint/Makefile | 1970 | `a6221023b65e0ae03c03e4ad4c92d5b4b6fb224dc866d8d98f53ee29d967dc76` | 0 |
 | vendor/mldsa-native/proofs/cbmc/make_hint/make_hint_harness.c | 211 | `e0e3c615e0e9ac954b545504c3428662d403adc5098e703068590fb54d011601` | 0 |
 | vendor/mldsa-native/proofs/cbmc/mldsa_native_config_cbmc.h | 31575 | `27362b86f5896bdd16fecc5f31070ab5adb3fdd477e67580ee4540e5517dca45` | 0 |
+| vendor/mldsa-native/proofs/cbmc/montgomery_reduce/Makefile | 2002 | `cbdcb83fd6709d70dcb28592a098b2bbe3ff36e2784f547d36acc0a280e4a6a3` | 0 |
 | vendor/mldsa-native/proofs/cbmc/montgomery_reduce/montgomery_reduce_harness.c | 206 | `d3ec1f2d7a3c236a4d8b15171944fa1887cdd8930660d1bbccfd7b5c22b277e4` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ntt_butterfly_block/Makefile | 2031 | `4d18cc5e421f3d2482bc2a2043e249543391a9da5f823b14e54c48d292638c5d` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ntt_butterfly_block/ntt_butterfly_block_harness.c | 424 | `8f0fa4eeab6935b7314d7652856bb8b1a374f124da1b28272eb3536778c1e1ce` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ntt_layer/Makefile | 2005 | `23ef8dba159f501b85d92abd9747e7cfa2201b10b7436604baf0c53dae3e6ca8` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ntt_layer/ntt_layer_harness.c | 284 | `42b103c069ef26d6453ffb8acb4ed693dd71fcac4e3f14db4723e62a404aa7fb` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ntt_native_aarch64/Makefile | 2381 | `369b28f75ed6096e9007138a53b4765469b4e51bb1314ca8e7b6d8b06e8660ca` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ntt_native_aarch64/ntt_native_aarch64_harness.c | 279 | `831338b93557f55f6e8f8bc5d68da5f30f0ca6f2899b20d0c3d63017307938d8` | 0 |
+| vendor/mldsa-native/proofs/cbmc/ntt_native_x86_64/Makefile | 2366 | `3d054519d226652001076b90b7ecf0dcae4596cebd446bd66abec542fabecc62` | 0 |
 | vendor/mldsa-native/proofs/cbmc/ntt_native_x86_64/ntt_native_x86_64_harness.c | 279 | `831338b93557f55f6e8f8bc5d68da5f30f0ca6f2899b20d0c3d63017307938d8` | 0 |
+| vendor/mldsa-native/proofs/cbmc/pack_pk/Makefile | 2013 | `e105d404b706cd31fc4b05a2bb4f18eead78f8a934a0d560ee234929073cb274` | 0 |
 | vendor/mldsa-native/proofs/cbmc/pack_pk/pack_pk_harness.c | 211 | `5f5464fe13fd1a13c39a9fea93bda4fe6e33cc01c069838b196f3a95007479ad` | 0 |
+| vendor/mldsa-native/proofs/cbmc/pack_sig_c_h/Makefile | 1999 | `84494f450103f4007a7d1da91f37a56a0868d3b0560cb344ee078013dec82ad7` | 0 |
 | vendor/mldsa-native/proofs/cbmc/pack_sig_c_h/pack_sig_c_h_harness.c | 239 | `d90dd7ebac29c2560ea9c2c07e89ceaa2814f9c89516e7d3a37065be594b54f0` | 0 |
+| vendor/mldsa-native/proofs/cbmc/pack_sig_z/Makefile | 2005 | `90d5b5e2878ea27da3b7523202f811b2eebca6b8ce1b5f568ea9d3710d7697f4` | 0 |
 | vendor/mldsa-native/proofs/cbmc/pack_sig_z/pack_sig_z_harness.c | 222 | `8543f988096f9dd4fc3510cb287359e644257593c7dfdccac600e9ff2f359f8a` | 0 |
+| vendor/mldsa-native/proofs/cbmc/pack_sk/Makefile | 2077 | `0b9fcf8fa69580ece3d4f89423a711f01630ce6491cd787e841b0c16d3fcec94` | 0 |
 | vendor/mldsa-native/proofs/cbmc/pack_sk/pack_sk_harness.c | 260 | `419f9e42d6191553ec99b6345a7bfb8ab729d5645b86cb7280adf2bdb30dd5f9` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_add/Makefile | 2002 | `59407b5d6707880167d4f2511747b2a7db7de436aaf3a22f3a580da1d20bcdca` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_add/poly_add_harness.c | 187 | `692027b67f1a5d054cc7078c475d268b05a827baae2fa7afb3382c57f92a6bef` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_caddq/Makefile | 1989 | `f6b4bb88f29cba80edd6f33113df48fd246ce38b576b1054f7f790d5bb967efe` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_caddq/poly_caddq_harness.c | 183 | `6b0389b3d65f668c64e318bf1682fb405cab925d407d1ee71e34f744ae507168` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_caddq_c/Makefile | 1994 | `dabbf2050797dc580fca8b5c181415dfdb53b0e1dab3fc609cfbe81536309479` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_caddq_c/poly_caddq_c_harness.c | 263 | `259862d68ad758d412dbacb668ece357b1d5e19bea7632f2b77e882d6ddfbe60` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_caddq_native/Makefile | 2148 | `b7055b8f3434454daa0df59b7de60be3c475caa0e7bd98455e5002e0bcef6412` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_caddq_native/poly_caddq_native_harness.c | 183 | `6b0389b3d65f668c64e318bf1682fb405cab925d407d1ee71e34f744ae507168` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_caddq_native_aarch64/Makefile | 2365 | `9984346ff10544a5704b76722a3b8d4da6f90d8fcb1b3141a9dd303651e7d090` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_caddq_native_aarch64/poly_caddq_native_aarch64_harness.c | 289 | `5f2f7e02d0661fc34bbab6c41d7fff957937eb83a659df9249425d55dd6d8d08` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_challenge/Makefile | 2255 | `d16d76892c9aec02c65a8f673ff300841305b1ef35c4fc7737c9cb469200ac19` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_challenge/poly_challenge_harness.c | 213 | `18e7f7451aaac811149c8c305c1c7d96434fd5e3a0abdd772bc370ff8f538922` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_chknorm/Makefile | 1999 | `eab4759d065a13be30c74bbab8822e49ebe7db061bba2bf4b8960f970fbff104` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_chknorm/poly_chknorm_harness.c | 222 | `edef1c4ef04e1ba7c42bc8a7e1dcc8ca761ceb216017c7757ffcd0b988f119d1` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_chknorm_c/Makefile | 2052 | `7618eafd3370816d4a18b1c4ff1423a63ed8f6e3e4591603049eaaf5345edd81` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_chknorm_c/poly_chknorm_c_harness.c | 318 | `bf1b411bfbadd8bec4775371e0260617af10852801faa4eb504a7696e10671c6` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_chknorm_native/Makefile | 2209 | `361a5b0c5b010eb3a94456031eeae6d5a2186274b9b52a65b3ad16a796980116` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_chknorm_native/poly_chknorm_native_harness.c | 222 | `edef1c4ef04e1ba7c42bc8a7e1dcc8ca761ceb216017c7757ffcd0b988f119d1` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_chknorm_native_aarch64/Makefile | 2375 | `e85bc215dd67d4d61d75fc1ba2f43ade068f606ae1d3efe8166fb507732e9876` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_chknorm_native_aarch64/poly_chknorm_native_aarch64_harness.c | 332 | `b57e5b09592aa320aa81221a2e74becb22bd28057b31147b0d6d3038fc713611` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_decompose/Makefile | 2014 | `1dc97baf012cbec82cf2134f27e2e31684e4b2906e77a669680fbb5a6ba7e124` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_decompose/poly_decompose_harness.c | 201 | `7b4e7156247c75e7395be5bad8220fa8654d10543f257cd1d865f8e1fb3203e1` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_decompose_c/Makefile | 2018 | `15a5fd6685d79489f45c0c80f2810e27ceeb80024bd5dacf7c5a027ed6d972b8` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_decompose_c/poly_decompose_c_harness.c | 368 | `65ec91efab88016745e454c3a6739cf052ea484d0587e6491b5bf47189b1ce9f` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_decompose_native/Makefile | 2419 | `21a8a3ee3972462500f43242a9d2c3690029fca6cd3cd5d5a2d895db18a88a13` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_decompose_native/poly_decompose_native_harness.c | 201 | `7b4e7156247c75e7395be5bad8220fa8654d10543f257cd1d865f8e1fb3203e1` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_invntt_tomont/Makefile | 2030 | `14a9abc70ad1d5b4fe30e17b25a72c6064e3304e0bdf587013511740a05b56f5` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_invntt_tomont/poly_invntt_tomont_harness.c | 230 | `907160eb7f5dd06ca0ee79ac442783b5eed7ffb14b5db100241bab972ea0e8cc` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_invntt_tomont_c/Makefile | 2034 | `f9b73b56cc103934b74452e2a18670fd2a55b242f060fd862b9ffc17f0f58c9a` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_invntt_tomont_c/poly_invntt_tomont_c_harness.c | 319 | `36c15a1fd269700c7a3ccb94421a098d80fde05db2ea30c068f086564d2511c3` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_invntt_tomont_native/Makefile | 2183 | `7c606a690d0b4b4444e4d212d4e0f8035d4c61cb83545ab9a28c7403d886896a` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_invntt_tomont_native/poly_invntt_tomont_native_harness.c | 190 | `289370c115290baf53c6d099e9a2d484ae64b64b2bee805fc995d55d20209e08` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_make_hint/Makefile | 2006 | `637da6a129ed006d7e382b603e19319a7351d34fb2b44feb72a477c47bc1813e` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_make_hint/poly_make_hint_harness.c | 225 | `42bd17c27d93686c3aab69275becd2e1a9493e6ded3e3a71a70529a4740de0c6` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_ntt/Makefile | 1980 | `a24476e265c9252f013de6c8f21133895fd1c476ec392b0366246e0b76d4dd3c` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_ntt/poly_ntt_harness.c | 180 | `30de42fc7799dbc347dc1a0398182f378699b0f798a3b102cb05da621976d1f0` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_ntt_c/Makefile | 1991 | `f4798b44aa2f37a3e8a15dc44177271661f9c8ea16e8f47612adca7cdeeba43c` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_ntt_c/poly_ntt_c_harness.c | 258 | `3a4b83c31c13e0244228f831d55133138a77aef24b47af5e69307c24a2a2842a` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_ntt_native/Makefile | 2125 | `2c9b757144b8c06daed98ebce9574977834cf325529759efb798e3bd854d11ee` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_ntt_native/poly_ntt_native_harness.c | 180 | `30de42fc7799dbc347dc1a0398182f378699b0f798a3b102cb05da621976d1f0` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_pointwise_montgomery/Makefile | 2066 | `f723920ee59c6848f4c176a2d06251c773ff0863686a003f40ac603b9cde5d2c` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_pointwise_montgomery/poly_pointwise_montgomery_harness.c | 211 | `9e9a87f3dece9742c166a0907d900ae5c889c919996197c31b664ee9f9a76a25` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_pointwise_montgomery_c/Makefile | 2068 | `5eb1b67364e57abd12e5406526236d7657ae5f8d978f3e0141f3a8e68acd093b` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_pointwise_montgomery_c/poly_pointwise_montgomery_c_harness.c | 333 | `d53b3d205f1712e6a9643a0408952aedc3f5cd92866fd54a8a47e1490152df64` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_pointwise_montgomery_native/Makefile | 2240 | `e6b19eee522f9d8c9135b80dd97aaf575d69ab0b8a911601afe90e2a408ffc9b` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_pointwise_montgomery_native/poly_pointwise_montgomery_native_harness.c | 211 | `9e9a87f3dece9742c166a0907d900ae5c889c919996197c31b664ee9f9a76a25` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_power2round/Makefile | 2012 | `055c63f6b0ba9ab6e5981dab0e3896a85480acca782a3ea51377f83f57a80b96` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_power2round/poly_power2round_harness.c | 207 | `881bedd316a96fb7d3c4cb8b70bb2aa3f0377f18617cb5dcdae738b216389eba` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_reduce/Makefile | 1990 | `f70364401c5f449ed82ed41916b43418762d380a0165d487b9d3b83d6ee52e8c` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_reduce/poly_reduce_harness.c | 183 | `588953c052099600f23be51a09e1c812222a525cf8594e91c8c6386937e90e71` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_shiftl/Makefile | 1978 | `e9b5a4c29ec548cbad97eeab8c091352e443a662c48e0c4c0ade92748cf55cb9` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_shiftl/poly_shiftl_harness.c | 183 | `0c1f24d94e6c978cca90a0d34a029f50eefe4b282e1ad01b3efdbe02222e4bc2` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_sub/Makefile | 1966 | `c378357b1f4c6e452609fce738f15bf98d94337ab51d89f93f97647ff3fc1a63` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_sub/poly_sub_harness.c | 187 | `334af03d7558ea47c76d1c939b66f86216c6191440e7f02aeb7edaf71616f2a5` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_uniform/Makefile | 2322 | `320ea7c533f9210757df2a8a749515c06fcab16a96fa98697ff2892cd57c5801` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_uniform/poly_uniform_harness.c | 243 | `6d739549c4e484a3145e4802a5a6b70b6b58c6f9bda93c95a59cb224ff14577a` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_uniform_4x/Makefile | 2189 | `8b144531e1cdd330981b7e61e7dce8fed4e588b2c7dd9b453edd246ddc3a2f22` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_uniform_4x/poly_uniform_4x_harness.c | 310 | `f2cddb38b31e53d17ac20dda7e81a386e031009c747818d7cc96e6c3acee65aa` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_uniform_eta/Makefile | 2299 | `1f2f5418bd0862ff87f26b3b0eb8cf0b9717aad211916e299fb0445dc23e291a` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_uniform_eta/poly_uniform_eta_harness.c | 241 | `6f2554154a41c68d5057bb9903bf4e8ff74254073c3199786499d2375afa7d3a` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_uniform_eta_4x/Makefile | 2204 | `1bb45ae25c2547205624811e171c013da80199e141b1ca3b10044c54db3ebba5` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_uniform_eta_4x/poly_uniform_eta_4x_harness.c | 295 | `9b8a74c5e7496bd197507cb19780c79232f26bd5103cd3e327050c70c5de8473` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_uniform_gamma1/Makefile | 2430 | `596a63ad87804cb47d221db18814132c0848bdf3197d8a6e9af190dcf24558be` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_uniform_gamma1/poly_uniform_gamma1_harness.c | 388 | `232cbaca6d3c1f0d3f1b6d3901a1fd8ea18295125f3b2ef2833f4cd3b56c83be` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_uniform_gamma1_4x/Makefile | 2250 | `0eec5e5132952ca638f2d03642820449034e4e6bd3213fe6f8a01fa6f5a1ec52` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_uniform_gamma1_4x/poly_uniform_gamma1_4x_harness.c | 299 | `58b0068d870dddb94ba045e5f7c85365ff95f31dd1df664f07b45385e7be5693` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_use_hint/Makefile | 2008 | `6dddfa1147b52d4b56cfcf8fd8cb4dd2f865ce63d401eeadcfaecf2b84f0a159` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_use_hint/poly_use_hint_harness.c | 203 | `7861d11cf75f2b52050226a1310847612ef0bfb3266237c5dd57830278cad6c5` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_use_hint_c/Makefile | 2013 | `c2d89753fe83e26aafe6df978621945527a46ef70d64f091b9d087e60a5083f9` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_use_hint_c/poly_use_hint_c_harness.c | 379 | `e40f57748b95d4d4f1efdae4cad864f34e75cee1fcb11050266bdd9592c7189d` | 0 |
+| vendor/mldsa-native/proofs/cbmc/poly_use_hint_native/Makefile | 2410 | `27dab32009778d39376e5be553104c1dd0078ceb48c3fe9efc5c409a02af16e1` | 0 |
 | vendor/mldsa-native/proofs/cbmc/poly_use_hint_native/poly_use_hint_native_harness.c | 203 | `7861d11cf75f2b52050226a1310847612ef0bfb3266237c5dd57830278cad6c5` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyeta_pack/Makefile | 1985 | `273eb63f5af9b347dca647aebd937f7f928981fc14ad5d4ce023fb6e0a68151e` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyeta_pack/polyeta_pack_harness.c | 204 | `9f2346fbb8acdb498cab30f1b66f766ca0879360a874bf4ade603b26431e42b1` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyeta_unpack/Makefile | 1993 | `08ff61fc34e58588a99b665bf6de37ac92e244f94b98b5c5c74c1f7966868b0f` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyeta_unpack/polyeta_unpack_harness.c | 206 | `e797b287b8e43be91d8b327baf8073def1f6e6ecb46a060dd2d59cbd60f1cf18` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polymat_permute_bitrev_to_custom/Makefile | 2099 | `4e01654620eae9a8d08468d04d50bc638eaed46b281d947aa13e399a9b825e6b` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polymat_permute_bitrev_to_custom/polymat_permute_bitrev_to_custom_harness.c | 276 | `5246e2088be4e55ec041752d3cd4e12e97bcd8f7e6cd26214cd84bc4594e0dfc` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyt0_pack/Makefile | 1978 | `62caf0e1a2269a24f6a14eee7648e45641860b734c27f56241ae1260c42fd454` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyt0_pack/polyt0_pack_harness.c | 200 | `0cc9c4c79e88d13dab0d7050fdc4d95fdc02b0f442ae5349177d53007d536257` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyt0_unpack/Makefile | 1986 | `6c110046cbf85469c363c8fadcf07ea08c42caf57a4604ca30f17dd9693b9261` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyt0_unpack/polyt0_unpack_harness.c | 202 | `51b72eff6cedcbc85af6e65f30e71cdc83b267888e1532c619e12d3d73ec930d` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyt1_pack/Makefile | 1978 | `208f2648a98a4718128934d88f58cc3e334635789de15449ce9921d97064fa97` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyt1_pack/polyt1_pack_harness.c | 200 | `c5ff9ac76197959cf122094b52b10b7abd4b373a46791cf8a48b6183988c50c2` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyt1_unpack/Makefile | 1986 | `141f51643ddcd9a9d3d092a8975213ddfcd14f0cc8d0469fc667b0a1631569da` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyt1_unpack/polyt1_unpack_harness.c | 202 | `55eaf2a62d5e2d8c74f654ded9473c192b76c386974217f626315c15353cbd26` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvec_matrix_expand/Makefile | 2228 | `9ea31c0b73f5bc9db1524cedd772dab7e8c97ea7a79e749ff14cbbbc5b8d1576` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvec_matrix_expand/polyvec_matrix_expand_harness.c | 225 | `40c33a9fe78ca444fbf20cf1d6dce8b7e73e2bfa53e9f76611aafff14eda1dc4` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvec_matrix_expand_serial/Makefile | 2116 | `d5fbb4c9a62f0f68b453d37edcf9507b0cfe90b90c5552eb6123898a91a1f1b7` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvec_matrix_expand_serial/polyvec_matrix_expand_harness.c | 225 | `40c33a9fe78ca444fbf20cf1d6dce8b7e73e2bfa53e9f76611aafff14eda1dc4` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvec_matrix_pointwise_montgomery/Makefile | 2150 | `731501b43ecba1c16de146fba2a4c53596e719b3541d500e5d204d577a617bc9` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvec_matrix_pointwise_montgomery/polyvec_matrix_pointwise_montgomery_harness.c | 257 | `6d863d6f846cb42ee9af68287dab732b0d6bc484f62d3a7026267c1fccadae9d` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_add/Makefile | 2032 | `77e0de36842dbabedefe40bff89d2470e346f8c79f4d55946bb8f862e989cc18` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_add/polyveck_add_harness.c | 198 | `02c2d04095b6417fd055b699122179cc14c225d39b1627da0e2e6e308b06f68d` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_caddq/Makefile | 2007 | `9c597dc89ca714b304fa3956916180616d9bed6fa1192912a87ca07f9a9495d7` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_caddq/polyveck_caddq_harness.c | 193 | `17e5fa581ada0f479e233fa24c7e00e5bd40f766de9720a88e9bd347db7083a8` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_chknorm/Makefile | 2088 | `6ddc9ec376f18de7173aa9246eb65e07846a51d146abfe85007a698b80f0e055` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_chknorm/polyveck_chknorm_harness.c | 229 | `4af1d58a2a0683ba21e47a0576aa41d36ca001d81bbb5ef49746d8abd9b0c198` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_decompose/Makefile | 2057 | `f14380cdfc65e40b41901d896d67cdb4e7297f07802f911799cc8709044ebb07` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_decompose/polyveck_decompose_harness.c | 208 | `44fc31ba646a62f36088f9bda37d2ba9435d70aa128f8671eecc3c08223b0675` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_invntt_tomont/Makefile | 2047 | `bc4bf7ff941ceb7bff07bb165faac917ea36c2445a4f49014c0d56d07330af1b` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_invntt_tomont/polyveck_invntt_tomont_harness.c | 241 | `7b13da771afe678e3edfdc22876f02871d256774c4229c6279576d8502563876` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_make_hint/Makefile | 2043 | `4d912a425580d6d602e22b31a379aa4ae34220ce5aa368aeb6cf7cf2b0229c24` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_make_hint/polyveck_make_hint_harness.c | 233 | `db53736caf25b8e189b2c727a643843708f8e4d9b990e46595f7d17610bafb75` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_ntt/Makefile | 1997 | `5afa2ee0d2bc2a8a61d1d1b69b8df18e8620d57a17e0b04327116750f762fef7` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_ntt/polyveck_ntt_harness.c | 191 | `e40816a6c1925779ef2300db035f28cc46cd2fe497b05d1f446ab86abf746e7e` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_pack_eta/Makefile | 2038 | `e51577e6dbb91fa0c3632c74f63f469978370e56749465a514944438999f6874` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_pack_eta/polyveck_pack_eta_harness.c | 213 | `766c08d262e5b5d87e530ef780dc4b41cb8b5f34f43983691150340dde37da09` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_pack_t0/Makefile | 2074 | `bb480deab3a1b39c54643309da562c3b66fee3e9fd5077ef4147ffae430827b8` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_pack_t0/polyveck_pack_t0_harness.c | 212 | `f9d2d448c4c5e5fe00270dfc2b7a9466cc04463e92da2062e3f134e0c912d66c` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_pack_w1/Makefile | 2045 | `87664947a2c64371b895a5a04ec279bd975b241146c961f66d0d486de524b080` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_pack_w1/polyveck_pack_w1_harness.c | 212 | `998802abc5584ee719867e2723e4915aea25415e9e33878a8aa19162c7f2a3bb` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_pointwise_poly_montgomery/Makefile | 2105 | `f1b811365dd115a23274c0f1ae60e608dd603a89e74f10aef8bd153d12946d59` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_pointwise_poly_montgomery/polyveck_pointwise_poly_montgomery_harness.c | 238 | `eba56283557e023eb4306656c1fc8830d9d1292bfce37ae87de2767e23b80511` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_power2round/Makefile | 2054 | `143c83f6908f0885b88f11233ab904c027745f0bc2d8029a5bf252b136a3f298` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_power2round/polyveck_power2round_harness.c | 213 | `0a0fdfdbb62786d3840cf5344395c3ebe8132424f2f63b8b512d2fd51de5266e` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_reduce/Makefile | 2012 | `288eeadc93ca95705933606cce38902f3a54bfc33d038a297ec318d165ab70f7` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_reduce/polyveck_reduce_harness.c | 194 | `6c46aa82cf2965d7d72b62054cf16ff2d62a823e519ba584e550d58fa0f757c5` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_shiftl/Makefile | 2013 | `a3b3991d9be56cd06f329b8f5a08c9f4e7b8259b1175bd02c047341ea7204555` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_shiftl/polyveck_shiftl_harness.c | 194 | `96b4c489dd75a37d64ecf41cd8e8a444dce076488dd72052ec83d16414c8e325` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_sub/Makefile | 1998 | `d2cf454398f6e9e3cb0498546849515c64db856703416ce8e2578fc76ad02734` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_sub/polyveck_sub_harness.c | 198 | `f1d0467f63cf2c521da6565547fffbcff2c7a7ca1bf362c26426c9fb751e4430` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_unpack_eta/Makefile | 2086 | `dbc2d707fc8d18bb08c49d1f0e638065abd5bc48cbd7ed67010d86d3be44e555` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_unpack_eta/polyveck_unpack_eta_harness.c | 215 | `d1bba1b5fca09379db8d0bc909707bc5459a6d0dd27ec7e7460b02ba995ad856` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_unpack_t0/Makefile | 2080 | `e2838422378fe4965b669fe2a3cecfd30fdf3edfa8b45d5072859592cd9a8078` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_unpack_t0/polyveck_unpack_t0_harness.c | 214 | `7921912bb4dd500324da3f04d256c7a0d21fe93634095ac63000d6e48f750941` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyveck_use_hint/Makefile | 2022 | `4775e9f3af064dc9464aef13b1cf1963b63f7ba56220cc9f7013135551022d25` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyveck_use_hint/polyveck_use_hint_harness.c | 210 | `f76c9f42a029dfac1342fffc976f18fc98fb7c9e76e12c98c6ae89d8131f3bb9` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_chknorm/Makefile | 2089 | `cb65dea4c62811e573170b02679d06dea7a08dc8137cb707afebbdfb9325f7a4` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_chknorm/polyvecl_chknorm_harness.c | 220 | `12779c60b393ed168aa82ed17370832329580f4a459c287e310ea2b6da8fd0b5` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_ntt/Makefile | 1997 | `49edc5538597d6227ef7645f74469a9a7c778e694f4afa9ffb18859f6d9167c0` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_ntt/polyvecl_ntt_harness.c | 191 | `adf108ee1420e3908e1e670636caba6678df1ab5f5251edab814f9b43b90efeb` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_pack_eta/Makefile | 2037 | `56cb56d2da5d6753c9a679238356210b29b872660a7b94d8e385006e8279c33a` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_pack_eta/polyvecl_pack_eta_harness.c | 213 | `e3e34ac585455e38de3fa8b4223134a0e6fab1596e3698ecb83d4594dbe9a270` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_permute_bitrev_to_custom/Makefile | 2111 | `6339320dad28e512afb87268947f4e0f39166a8a97064d549d813e9227786868` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_permute_bitrev_to_custom/polyvecl_permute_bitrev_to_custom_harness.c | 274 | `362188cffed11abeacb7f6eafa50fff67ae01e7813c8d9d5deb761d9942c431f` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_permute_bitrev_to_custom_native/Makefile | 2271 | `d0539ca10818828e58cb0e1cc67866508807463be7f44a08455e3932adb10b36` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_permute_bitrev_to_custom_native/polyvecl_permute_bitrev_to_custom_native_harness.c | 274 | `362188cffed11abeacb7f6eafa50fff67ae01e7813c8d9d5deb761d9942c431f` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_pointwise_acc_montgomery/Makefile | 2232 | `b257b9bc25c4bcaaff9ce404da6b7689d511eba82870fc47fd9bf8f4e892db0f` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_pointwise_acc_montgomery/polyvecl_pointwise_acc_montgomery_harness.c | 237 | `25f0386652609a7b56fc7ea3ccb52fd753de0bc0cc9d95a3875542939462c817` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_pointwise_acc_montgomery_c/Makefile | 2230 | `ca114da75856c927a431adbf05021984352b00aec2a3c244350265ca19cb5678` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_pointwise_acc_montgomery_c/polyvecl_pointwise_acc_montgomery_c_harness.c | 531 | `139d2a314a5f2c508483dfe9ad3fa7d02b64bc238840d5d704c5d48ffac6deba` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_pointwise_acc_montgomery_native/Makefile | 2694 | `6c1437b18cf7beac1bfac25181557d663b9c3405c4458422b49390902e750b35` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_pointwise_acc_montgomery_native/polyvecl_pointwise_acc_montgomery_native_harness.c | 237 | `25f0386652609a7b56fc7ea3ccb52fd753de0bc0cc9d95a3875542939462c817` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_uniform_gamma1/Makefile | 2148 | `87a558bcdb2dae0371be6b6eeef8db0c121b1e3c7d62165611173f1b61b43609` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_uniform_gamma1/polyvecl_uniform_gamma1_harness.c | 257 | `1c9026e4610b2c872902038aecec4f54a456f73e6d8ca0438708b16538dd0000` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_uniform_gamma1_serial/Makefile | 2157 | `3b462d92215e3d6443f80977e4136f6e3066438e88d0d589114e63fb4b499ff8` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_uniform_gamma1_serial/polyvecl_uniform_gamma1_harness.c | 257 | `1c9026e4610b2c872902038aecec4f54a456f73e6d8ca0438708b16538dd0000` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_unpack_eta/Makefile | 2086 | `713bd5fe92085138b5309cf77bc06460bf92ccf95a92d2ef040b10ca6c8b564a` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_unpack_eta/polyvecl_unpack_eta_harness.c | 215 | `e24c14259c7a72c3443d634abb5348f7e63b0af4dd6a30fac60f455d5e3ca743` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyvecl_unpack_z/Makefile | 2074 | `d3aa141f76f0f9abeee4bb09aaa1f5b7d7deb022cc243eef0a893b5c30742de6` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyvecl_unpack_z/polyvecl_unpack_z_harness.c | 213 | `80a9e70b0d04bbd374d060c4f5c4574c93b66002e20b8ce5b734b5784de67d38` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyw1_pack/Makefile | 1981 | `ae76278f444d1765437e051e6029d4780e8e7fd14802305820baffeca8d2ce23` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyw1_pack/polyw1_pack_harness.c | 203 | `98a6533440ed3a273f45e658d54b07bd931d08a80a5ae4109cca39c33ebce7d1` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyz_pack/Makefile | 1977 | `eb305bebb36dd3c6056705659f8a26804ffbfd1ca23a24daaee234b138762894` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyz_pack/polyz_pack_harness.c | 202 | `97bd63a11889029bfce54e035f821c16ff7b72333dabe42265bec384d1475394` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyz_unpack/Makefile | 2003 | `267fe45599e142a645e037f334d749944f703aefabfa8345cd6bccb6ff7c9df5` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyz_unpack/polyz_unpack_harness.c | 204 | `167850a9aae54273f22f4f3c61774192a2ae90dcf8cc4b6e5e912b5a0e8c700f` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyz_unpack_c/Makefile | 1998 | `7e513b60f7862bfe01dbd6f511dc69fd7d3726c46aa939f855756b830a201957` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyz_unpack_c/polyz_unpack_c_harness.c | 365 | `8d4a68a217b1f29174eab59348bcd0f9dc21ce69d147ae8049cc0822022f3c7d` | 0 |
+| vendor/mldsa-native/proofs/cbmc/polyz_unpack_native/Makefile | 2402 | `1893e089f879936fd1295cf04d8d002f426b51ab343bafd41cd2414c361f89b9` | 0 |
 | vendor/mldsa-native/proofs/cbmc/polyz_unpack_native/polyz_unpack_native_harness.c | 204 | `167850a9aae54273f22f4f3c61774192a2ae90dcf8cc4b6e5e912b5a0e8c700f` | 0 |
+| vendor/mldsa-native/proofs/cbmc/power2round/Makefile | 1978 | `6c81f80acf9e67c16c3f00826be1596ae5511b00bce4f21e7b2b7d6023d9bd10` | 0 |
 | vendor/mldsa-native/proofs/cbmc/power2round/power2round_harness.c | 214 | `da7ca4f0fe1941cc884a9d6220e32ee3726a5fe00b0bdd41e0badf354c98dbfd` | 0 |
+| vendor/mldsa-native/proofs/cbmc/prepare_domain_separation_prefix/Makefile | 723 | `3bd560b9c95069c3aec956406bfa9831f6258f28619504ba5d27c4042c816487` | 0 |
 | vendor/mldsa-native/proofs/cbmc/prepare_domain_separation_prefix/prepare_domain_separation_prefix_harness.c | 338 | `f35957138eac0b01011cc8a03a71d781141f104d472c69ded9a78a86e465b282` | 0 |
+| vendor/mldsa-native/proofs/cbmc/reduce32/Makefile | 1966 | `171fed85e6dde0b2ea3b0de05dfaaa8d52f727a6233987d862a1c7090d3b83d0` | 0 |
 | vendor/mldsa-native/proofs/cbmc/reduce32/reduce32_harness.c | 197 | `725225bb92a0e44a4e9102a836bf05aace2beb90b069a88cb9e39991bab73025` | 0 |
+| vendor/mldsa-native/proofs/cbmc/rej_eta/Makefile | 1987 | `2784f68db84fdecb6cca4d43d169fd39db4bcf840d7f96eace06ec860a667609` | 0 |
 | vendor/mldsa-native/proofs/cbmc/rej_eta/rej_eta_harness.c | 492 | `5a4e8571621f0ae80b9a2da803e820648a6c0214f41ce3a86be5e69d7a6708ac` | 0 |
+| vendor/mldsa-native/proofs/cbmc/rej_eta_c/Makefile | 1981 | `c6a6837babb80cccfd18a65c64422e8cad3b4ca415107e64f3d24228b1d2450b` | 0 |
 | vendor/mldsa-native/proofs/cbmc/rej_eta_c/rej_eta_c_harness.c | 555 | `984de377f74fd69703f22c3c2ecba12b02bfd86f56af05dd84a956f65c71e4d0` | 0 |
+| vendor/mldsa-native/proofs/cbmc/rej_eta_native/Makefile | 2389 | `f948d39f14312f1f18bb9264fbc6efdc5c9223cb6c7451d3646e9cbd5e90472b` | 0 |
 | vendor/mldsa-native/proofs/cbmc/rej_eta_native/rej_eta_native_harness.c | 492 | `5a4e8571621f0ae80b9a2da803e820648a6c0214f41ce3a86be5e69d7a6708ac` | 0 |
+| vendor/mldsa-native/proofs/cbmc/rej_uniform/Makefile | 1999 | `d0d9430e8aaae3f5b23012d7cefe47918dbf887891d4f9ed58a7a87687291edf` | 0 |
 | vendor/mldsa-native/proofs/cbmc/rej_uniform/rej_uniform_harness.c | 508 | `978cfa69c16c19ad668eea07cb18237ad19ce1309d37a80c42d7d596590b3c00` | 0 |
+| vendor/mldsa-native/proofs/cbmc/rej_uniform_c/Makefile | 1990 | `474ad2e031c398a7e271954fc4bedfa9c405f19f9403ae6add13fefef8dfc4b0` | 0 |
 | vendor/mldsa-native/proofs/cbmc/rej_uniform_c/rej_uniform_c_harness.c | 516 | `3df2cba3e53afa788b334709c77740763d52b35fc0509bd250b60ecdfb36125a` | 0 |
+| vendor/mldsa-native/proofs/cbmc/rej_uniform_native/Makefile | 2166 | `6a774fe376d5c8fb6273a0799da44aea1a84b88e1641a1b37a2aa468e776a72e` | 0 |
 | vendor/mldsa-native/proofs/cbmc/rej_uniform_native/rej_uniform_native_harness.c | 508 | `978cfa69c16c19ad668eea07cb18237ad19ce1309d37a80c42d7d596590b3c00` | 0 |
 | vendor/mldsa-native/proofs/cbmc/run-cbmc-proofs.py | 16123 | `0cf33268a521d573aaa2c2063265dd0986bbb2e7fda50c5bce2598442af28638` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake128_absorb/Makefile | 2018 | `8dc3b9a1369dc55f0f76904932c866333fe286a19c147b15b41cbb90dfb33b2e` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake128_absorb/shake128_absorb_harness.c | 254 | `ffe929e975d1858338b860516f649bcefb3ba8a67b34202deeea6c5ac99b6955` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake128_finalize/Makefile | 2028 | `635807ae700cb544b808909d1e252713c6b05b51253060d9201855c480811acd` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake128_finalize/shake128_finalize_harness.c | 208 | `6cc48af79f24865e33690bd3207e382cc0e81ea018ff5c647d305de700a45724` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake128_init/Makefile | 1997 | `f331616ae44d23fd46cf9047de7b64560d915af3ab510ed16ec9feaa0d828cc2` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake128_init/shake128_init_harness.c | 204 | `3852905daf05da84e2278f38836323066abe5a84fafb0c7272c00b90886ad7cd` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake128_release/Makefile | 2009 | `0a1840821eeb2961353f8e4d966d8ba93ba85b95fd66da98f4e09973ec66b549` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake128_release/shake128_release_harness.c | 207 | `c803522db52c3c1bdd76dd5875215505ffe3612ac063c71ce32cefddd778508c` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake128_squeeze/Makefile | 2028 | `acdbc6ce7b46a7d8b79fb5299945d56a51f1b29aba05b7f595e21823eee2e11a` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake128_squeeze/shake128_squeeze_harness.c | 261 | `a331241aa65a8ab8ab9124a145443161428e5e1848be3d29286880eedc488fb9` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake128x4_absorb_once/Makefile | 2113 | `d68c8326624e5df7deacfeb43ba171e2635a6daf42f036c992872e72c1fe5418` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake128x4_absorb_once/shake128x4_absorb_once_harness.c | 457 | `2673de3726cac76151641bb219f4826052bd299287610e7aa074df21d42b0b81` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake128x4_squeezeblocks/Makefile | 2123 | `dd212841162bdda268abd031852fba3066d424f0285e6433f6f79ac092c0135e` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake128x4_squeezeblocks/shake128x4_squeezeblocks_harness.c | 520 | `df05655fb74dd32d8644092575a659383477d3ad9e11f97748965bb2775b11fb` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake256/Makefile | 2174 | `d8ed99d667fa8b01427f0d0f08a0710db2885fba7c4b37d4609c576244848a59` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake256/shake256_harness.c | 268 | `f0252e6a66aebcc7f4377bdd924b1c57746f58a2f3bfa6cb690d005f405d4c02` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake256_absorb/Makefile | 2018 | `e5e66c6c7eb7b6660be2959ffbd4e9054bd643ae2058fa0120374afcf23bfa27` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake256_absorb/shake256_absorb_harness.c | 254 | `25d04147e7948c34b95b921222a5fd87978db34cd749748301e73e72c5fe2bde` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake256_finalize/Makefile | 2028 | `5561a9d547d182fec86a424086afb33ddca399004189696a4f40d6a7054fabc0` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake256_finalize/shake256_finalize_harness.c | 208 | `7b3d3a4f37d1005377d0884d93ca6b771c9a1fc43461c5cd7c078e54d84d856a` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake256_init/Makefile | 1997 | `8059d4dc47c4a2070d3ce64165de53ca8e6bcdc84a7b2604954da7ee9e4421d0` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake256_init/shake256_init_harness.c | 204 | `fa067930119c65ed016589ac289e558cc55d866d276c1aab72983801251d77c3` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake256_release/Makefile | 2009 | `35012de5ee1f53123af6d9ae2a0dea25a7d15dfe855b847fc255ee03876404b9` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake256_release/shake256_release_harness.c | 207 | `5fba1e02a3c7cc7589edba89bf49ad08d6226bbdbb103a0055ff2fb7e28a8d8e` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake256_squeeze/Makefile | 2028 | `17040fed5ccbda0e24cd034832387cf25a5993db24be174ec4d1d8eebca3e91d` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake256_squeeze/shake256_squeeze_harness.c | 261 | `4c4db9c83ca163a9d1e609967aaa40418086d16919fefb2726e82f920610e1b8` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake256x4_absorb_once/Makefile | 2113 | `0306bdde78cb0861cd4e489ae5ee636a0a84ea60b98fd56fad83cbb7c4cb52ea` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake256x4_absorb_once/shake256x4_absorb_once_harness.c | 457 | `5f009ba561567b35e620e0b893a547361efbf444a40c35e8e5d8dbe6851034fb` | 0 |
+| vendor/mldsa-native/proofs/cbmc/shake256x4_squeezeblocks/Makefile | 2123 | `e352ab5aa08543b7b3c15ff0771de657dde278283005bcc75175a1bb3afb8c9c` | 0 |
 | vendor/mldsa-native/proofs/cbmc/shake256x4_squeezeblocks/shake256x4_squeezeblocks_harness.c | 520 | `213521bcc666f500fa149c8dabec63638818050d52164e9fe0bd65857b832f7f` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign/Makefile | 1993 | `7eecc4140579632f73a2e004a328aa3fe9536d71082d68a84d0c3baca09c3564` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign/sign_harness.c | 385 | `c55578eb683a6e15aa017a2fbb8f982712ef7c225dee1e2aac3f44270f4fcfb3` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_keypair/Makefile | 2103 | `95bae033ce54fb3b659bfd49dc439e5463a44f0baa7bf94237941db2874973aa` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_keypair/sign_keypair_harness.c | 282 | `b75d18b1af095e0c6c6691228ad684b64df49a5f38ddf1d56710e09a8b55d0f6` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_keypair_internal/Makefile | 2455 | `6433249168f35699d8cbb573c1da731c5ab4291313ca3f4e8a01f0084d49b697` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_keypair_internal/sign_keypair_internal_harness.c | 286 | `2570459c0c5720f01d04b858158a80017433683860b0feb072d15e8c20d18552` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_open/Makefile | 2005 | `8d5a6622d6ec0718106e36da86c2db328ea2952e3a1dbce1efc51ae4c5f0afcb` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_open/sign_open_harness.c | 396 | `69bad8f112936b863f41f67d96353e9835f18e6ebb557b545014ac5ffbbd6edc` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_pk_from_sk/Makefile | 2440 | `cbc41133bccd0beea75d88612f2054db818e6a3e094d4f36c5853f34d909f6f5` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_pk_from_sk/sign_pk_from_sk_harness.c | 299 | `2295bce73a3f8983c9504e091dcf071d6731417d13aaa6131cff1ac3017a4f70` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_signature/Makefile | 2077 | `55e9024197885faae1f61245d9f95d799e6acadd16e4e172076b8bdfba241099` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_signature/sign_signature_harness.c | 409 | `f60db4865279c7ba91cb013be960acb736e11b3972281ba926e4917d98fe41b6` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_signature_extmu/Makefile | 2101 | `71f45a239d8c085649f522be5bd8d5c4fab68e3fee783901046f70fdc4527f43` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_signature_extmu/sign_signature_extmu_harness.c | 332 | `1836b4bddf8d4fe59ef08857440ff0b07004fcfe0310d261b33d15edbea07832` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_signature_internal/Makefile | 2421 | `0263a8e2c98ccd5debcbfa21064979fe5561b60f9ba872a7d5828175ac41ba7e` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_signature_internal/sign_signature_internal_harness.c | 456 | `9f08ad9e854e850866ea1d5e4cd3cee72e7b675a002281d2d8aa2c19b60dc2c1` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_signature_pre_hash_internal/Makefile | 2151 | `cb3965f539c86c07b12886ab013bac73672d04d4d73f34aec308c2af5e34c4ff` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_signature_pre_hash_internal/sign_signature_pre_hash_internal_harness.c | 487 | `062764b60b7a236b5d23cf2305069f76cb7207844cbcf901e08ffca9b7c78218` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_signature_pre_hash_shake256/Makefile | 2197 | `57c34a78bd56ab3e426f0c9ba1a77374f851b80899bff65ec125f2538cefb2db` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_signature_pre_hash_shake256/sign_signature_pre_hash_shake256_harness.c | 459 | `c417ccc690fd8494d8f616589b773b7f564c789ce8069b6a882ce5dbd953a6a5` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_verify/Makefile | 2058 | `abab174d8312e52a0c8508f69f1a07b0689823fd3cf561545a9a054925b3c3f2` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_verify/sign_verify_harness.c | 427 | `0bb35259822af765896d6e0e5696eaae5c0eba8bad386a47fadc8a5a8969a8f1` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_verify_extmu/Makefile | 2046 | `6eb1a9a1325fe6ee2bca849feece4b09f9e2897156573c0754c6d0378e03cec9` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_verify_extmu/sign_verify_extmu_harness.c | 352 | `bbba233035e102ecd3612f2c182d7b1480eba3595921031ae2d0552a6d98adde` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_verify_internal/Makefile | 2894 | `f0caf3e476459237f450641265a489099736493144c85096a8c2c83cf532fded` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_verify_internal/sign_verify_internal_harness.c | 457 | `8b2399f221589beeafc508221db1daf952dcc015c9fa9ac77873945cf8bd33e2` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_verify_pre_hash_internal/Makefile | 2172 | `22f9784065c18ef937ecd4e63c9788e972bdd534f89bab37bb4f1600bed81bcd` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_verify_pre_hash_internal/sign_verify_pre_hash_internal_harness.c | 462 | `f8097d88c40a83648bffdaff7be4e5ae2ec16d2ae2bc3943b0ed928fb82402a2` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sign_verify_pre_hash_shake256/Makefile | 2182 | `d4a2b48e33a91694498148f31b76e4638b2d20a9dbb86240a838026a97cc5407` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sign_verify_pre_hash_shake256/sign_verify_pre_hash_shake256_harness.c | 434 | `300e312dd72cf1a6e419351e5074d05cf7ba10467b1ee0a1eb7f920741297e1d` | 0 |
+| vendor/mldsa-native/proofs/cbmc/sys_check_capability/Makefile | 2144 | `67a58fd3813a09c0a9a5b75f417bcb41f2f056388c6fb59d88ad1b10e01f37b1` | 0 |
 | vendor/mldsa-native/proofs/cbmc/sys_check_capability/sys_check_capability_harness.c | 261 | `dacdec03b1cece8f747f4aa0f760a6f1a0e7e3af2c42463eae094fa3e5717f5e` | 0 |
+| vendor/mldsa-native/proofs/cbmc/unpack_hints/Makefile | 2003 | `51e6052969df771f34513a4c10280f71997f62fa11a5a7b58089dc04673c62e5` | 0 |
 | vendor/mldsa-native/proofs/cbmc/unpack_hints/unpack_hints_harness.c | 342 | `ad42b5e0e26fe0fd278b32ab4df5bf130b4588419caf4dad41ded883c2c04267` | 0 |
+| vendor/mldsa-native/proofs/cbmc/unpack_pk/Makefile | 2035 | `37d6cc8777f405ae157a25fb401b88cf264b4b96baf864cc037a006a8f44170d` | 0 |
 | vendor/mldsa-native/proofs/cbmc/unpack_pk/unpack_pk_harness.c | 213 | `6c61550567df357d0c730bdc1495982a993ae8720c7c951c313a200d4766bb1f` | 0 |
+| vendor/mldsa-native/proofs/cbmc/unpack_sig/Makefile | 2053 | `0bb3017c7e8a5abe0489bbf8adb2d87012799571afb532e14708b70c4eff6fb4` | 0 |
 | vendor/mldsa-native/proofs/cbmc/unpack_sig/unpack_sig_harness.c | 263 | `3cdcbacd35378bac719449eaff2592b6ca7a6fa2fab16d16bb0eb12542e1804f` | 0 |
+| vendor/mldsa-native/proofs/cbmc/unpack_sk/Makefile | 2091 | `916b1bed48fbcc85a5c985a81fc5bdf98b655ca076482722cd1d7799501820f3` | 0 |
 | vendor/mldsa-native/proofs/cbmc/unpack_sk/unpack_sk_harness.c | 262 | `7bca77f595eaa715552d94bd6f809382eba95b96dc96de0019eaa716118a2624` | 0 |
+| vendor/mldsa-native/proofs/cbmc/use_hint/Makefile | 1979 | `6e8e1e0f58779f090e95458736a325c17e9b2a640628bb61994dcc93a1d43f97` | 0 |
 | vendor/mldsa-native/proofs/cbmc/use_hint/use_hint_harness.c | 201 | `4d037cbcea49b6b2e190eaf2db0c7d5f994723204153574f554a35e13e39c11b` | 0 |
+| vendor/mldsa-native/proofs/cbmc/value_barrier_i64/Makefile | 2067 | `7b79077e74cee1e0ab76193b0f2ab50c51a6ed7ec920d0c52dcc7b0efdcb60e2` | 0 |
 | vendor/mldsa-native/proofs/cbmc/value_barrier_i64/value_barrier_i64_harness.c | 185 | `e892a64739e6dffdff0d178c8d99c1237195d43db1e27b038890f2fdd995810a` | 0 |
+| vendor/mldsa-native/proofs/cbmc/value_barrier_u32/Makefile | 2067 | `10187dba04f0456805fc7ddbc6932b57fbdaf8f4e68adffb98e708734b0a333d` | 0 |
 | vendor/mldsa-native/proofs/cbmc/value_barrier_u32/value_barrier_u32_harness.c | 186 | `5accd53c3deaa9e64b21bb5056b3f08fb07749bbe8dc9c433ebb66f1bed03aeb` | 0 |
+| vendor/mldsa-native/proofs/cbmc/value_barrier_u8/Makefile | 2062 | `85944437b24f22408e5f3233f3955807f6b8c36e2cfce3ab19b23f7d06c91e5c` | 0 |
 | vendor/mldsa-native/proofs/cbmc/value_barrier_u8/value_barrier_u8_harness.c | 257 | `43b718b7fd4adcd05ccd0bc0b44753aa30f096fd954bee526eafcdaa250a6a12` | 0 |
+| vendor/mldsa-native/proofs/hol_light/aarch64/Makefile | 4475 | `46e453a2366eb543aefbf43bb8c191528580a02a0990cfdcfb0ac0e30c52e709` | 0 |
+| vendor/mldsa-native/proofs/hol_light/x86_64/Makefile | 4016 | `cb054c71b38d455b5622b04748f4988eb4a785ad7d24f75d6c5d5a33fc965796` | 0 |
+| vendor/mldsa-native/proofs/isabelle/compress/Makefile | 378 | `f6805d520f049ab1133ab43d36a10fb6032850a5a546113ec79021c8b9c59541` | 0 |
+| vendor/secp256k1-zkp/cmake/CheckArm32Assembly.cmake | 180 | `54e0fe566784cdc81303bb946d6adf670c0c7e64fb3abb46888c11382b9d5b49` | 0 |
+| vendor/secp256k1-zkp/cmake/CheckMemorySanitizer.cmake | 502 | `3bc84f6a89f4eaf5c8f3a9f53860f3c8011722354764ec8773e8f5d840293816` | 0 |
+| vendor/secp256k1-zkp/cmake/CheckStringOptionValue.cmake | 441 | `be1cf5216a1e2295eb59dd451f67929579fe8dcecf24ea075779788515901444` | 0 |
+| vendor/secp256k1-zkp/cmake/CheckX86_64Assembly.cmake | 395 | `14932027547282b6c1d4fd179155783695e8f1c967b6fc14558c5822544768ae` | 0 |
+| vendor/secp256k1-zkp/cmake/FindValgrind.cmake | 913 | `1903c71941b5c2542cb3bd05289daede00d95a37baa28c636f4813bdc0cdd605` | 0 |
+| vendor/secp256k1-zkp/cmake/GeneratePkgConfigFile.cmake | 332 | `b94ae8deffc543863e4be000944b581fc83a28b382b9cf4b23c7d3a6c5042994` | 0 |
+| vendor/secp256k1-zkp/cmake/TryAppendCFlags.cmake | 685 | `896470e31b7f4662fd865132644ad67300318ad854fbe4f5ecdaf009c7bba11e` | 0 |
+| vendor/secp256k1-zkp/cmake/arm-linux-gnueabihf.toolchain.cmake | 107 | `f676673885cc05509b1ca2d564f8b2ef378dae26bf3696f0bc1d2297f97db0d9` | 0 |
+| vendor/secp256k1-zkp/cmake/x86_64-w64-mingw32.toolchain.cmake | 111 | `fe3095d7f8daa7f0c63e0bf510b8a701289612f183e03477c42a4d9f7dc90ffc` | 0 |
 | vendor/secp256k1-zkp/contrib/lax_der_parsing.c | 3595 | `4da2ecdc0a3b9dbb9029d188bb0243764a3c2f2324613a688f1ac4d3fc878851` | 0 |
 | vendor/secp256k1-zkp/contrib/lax_der_parsing.h | 4230 | `7f3e8ba009f19a5f2759c9065af02cc8e62351100d69f8ae7e762fa4b65ea675` | 0 |
 | vendor/secp256k1-zkp/contrib/lax_der_privatekey_parsing.c | 5112 | `48352c75520eecd141936c0011601925510cdf60afd3e46e79f0a0547cbc78da` | 0 |
@@ -864,12 +1122,14 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | vendor/secp256k1-zkp/src/util_local_visibility.h | 402 | `d47d4a58f40157ab2a298151f366c5ebec8f7a1e7aaba88e36b530b1c01584ca` | 0 |
 | vendor/secp256k1-zkp/tools/symbol-check.py | 2416 | `1706069df728c1a2ac1d2578897076713c16eed73315be6c83ad9690007bca70` | 0 |
 | vendor/secp256k1-zkp/tools/wycheproof_utils.py | 427 | `9f2c2368953eeb3c9b7c3b31a807cde76b3106df93fbb975993638d5eb1a1e8a` | 0 |
+| vendor/sphincsplus/haraka-aesni/Makefile | 1214 | `5c3831065bf07235f3b2c5f82a326c4eb1d3dc637c0c36e6f4ba5ccc5c0b1c8a` | 0 |
 | vendor/sphincsplus/haraka-aesni/context.h | 224 | `9bc8fdb0a0806946f5323c2c6eceb380380dbd0f84b23321ef3f1d027953c1aa` | 0 |
 | vendor/sphincsplus/haraka-aesni/haraka.c | 22888 | `1bbec250d990bc84459f12bcdcfae1c82d2ab1f6eba55daa8c5419f94ef86d7a` | 0 |
 | vendor/sphincsplus/haraka-aesni/harakax4.h | 1165 | `68a1c2f8f83f5f89ffb5fc4b02b1a81cd4a4da4e5cc9880a4d908b07c656d8e1` | 0 |
 | vendor/sphincsplus/haraka-aesni/hash_harakax4.c | 999 | `e0ee5b5b6b44ae8f04038eee5223e8638b57954e84b41c04e40129a00d9b53b8` | 0 |
 | vendor/sphincsplus/haraka-aesni/thash_haraka_robustx4.c | 3506 | `426efc721b11778b64e84216280c4854d5c19fe164340b1b5df7e79e0ca9da56` | 0 |
 | vendor/sphincsplus/haraka-aesni/thash_haraka_simplex4.c | 2307 | `0e83c32e43788e7a364db2c517c87d2511ce6b2019d37afdf5e3cf424dea046b` | 0 |
+| vendor/sphincsplus/ref/Makefile | 1731 | `b6823faba878674fc092593c52ed4b7890ae3ac2f1122a392ec51b094b3715a7` | 0 |
 | vendor/sphincsplus/ref/address.c | 2957 | `e07ecc87e564db0f2055b761d9b9a56edec7cb7508e3410117e857f4e4e5a5aa` | 0 |
 | vendor/sphincsplus/ref/address.h | 1683 | `86b33648b11e72d09c21e4b478881f5e6aaf6770ef47a29df6fd7d424aaa4a88` | 0 |
 | vendor/sphincsplus/ref/api.h | 2116 | `a0c7abd648a4a695ff031f034a68e431559338c37890b428f21ce3fd91314636` | 0 |
@@ -930,6 +1190,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | vendor/sphincsplus/ref/wots.h | 663 | `18a7c81e8006bef01e33e2894f51f3d54583f43c29a631691cbb1e1c46674655` | 0 |
 | vendor/sphincsplus/ref/wotsx1.c | 2269 | `37159c12b101033de2a53fe4125f9c5d8f254115e9e19f6b34d3b715c03f759b` | 0 |
 | vendor/sphincsplus/ref/wotsx1.h | 1190 | `fdf5431c896cba8814fb5a682df259ba5267d0643e726469801ee9f33810a024` | 0 |
+| vendor/sphincsplus/sha2-avx2/Makefile | 1327 | `3f09b72984d62aa157bd2328585c91c17444c02c7bf06d81f27a2938691b163b` | 0 |
 | vendor/sphincsplus/sha2-avx2/context.h | 267 | `63af0bb93c6c7b6647c096187fffa93ae85f420f7b1bbc0930d864363971c5e4` | 0 |
 | vendor/sphincsplus/sha2-avx2/fors.c | 8090 | `353c87a66fffa6f359d4f9d2a31dd15e70555d3867f54c3bab2e0b21862a3818` | 0 |
 | vendor/sphincsplus/sha2-avx2/hash_sha2x8.c | 2538 | `5704865283ff2d1c1878386fd36e5b8ca330b3d7aa2406c1f39ff9da8a619d19` | 0 |
@@ -948,6 +1209,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | vendor/sphincsplus/sha2-avx2/utilsx8.h | 1084 | `55d8fa8004c3a2457f8a52ab8b7f0a5c59874cbaba99718edbb6b963c119f7b2` | 0 |
 | vendor/sphincsplus/sha2-avx2/wots.c | 9351 | `0d4fcb08b4f1927233d1b9542ac98b7db0909b93fd05ae589eb61b58c4637ab9` | 0 |
 | vendor/sphincsplus/sha2-avx2/wotsx8.h | 1307 | `5b59d3e8e6eb9a66a598c91746c1ee4216aef974e3d99449ff3513662d00fdf4` | 0 |
+| vendor/sphincsplus/shake-a64/Makefile | 1411 | `f8e14233a2a0f1f48f9b0ce84070a760307318d1c21dc1e83fe7d67ee27a5b07` | 0 |
 | vendor/sphincsplus/shake-a64/context.h | 180 | `69f3f1756e1ac7cbc9827e8a83aab74d1086e9f70f505c39e5687be3194a26d3` | 0 |
 | vendor/sphincsplus/shake-a64/f1600x2.h | 212 | `55a55ff09c9e06979dadba873be952b9cfa17b1289449564dfeef19b3a404204` | 0 |
 | vendor/sphincsplus/shake-a64/f1600x2_const.c | 557 | `3b3fde30ca2c99c95a0ff283a226999f97908fcae4fb07a84d19f2b01ef58a2e` | 0 |
@@ -965,6 +1227,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | vendor/sphincsplus/shake-a64/utilsx2.h | 1085 | `637d21c0996c970a8e227de0746c716ff812a58a2fc321b3358a88299060250f` | 0 |
 | vendor/sphincsplus/shake-a64/wots.c | 8017 | `f30ebe58a2205e7974415949288f284824ec5fdad0a82d27757aa7eb54e24940` | 0 |
 | vendor/sphincsplus/shake-a64/wotsx2.h | 1307 | `19a5bff0c7c5365049aaf8d3e1383b58659a4c2b666202b155974814432484c6` | 0 |
+| vendor/sphincsplus/shake-avx2/Makefile | 1729 | `c7825fb99e6803137da0f119305bb10986f33beb0f09f22e64e614649a33871c` | 0 |
 | vendor/sphincsplus/shake-avx2/context.h | 180 | `69f3f1756e1ac7cbc9827e8a83aab74d1086e9f70f505c39e5687be3194a26d3` | 0 |
 | vendor/sphincsplus/shake-avx2/fips202x4.c | 5440 | `ee5b05ad7d7d0a18707b5fec2b55e50ac4d9ed1e090fa80bc89e45fee05a390f` | 0 |
 | vendor/sphincsplus/shake-avx2/fips202x4.h | 774 | `57bedbbd125434c43982b95df9e8af0dfb55f853489834366221f8abda7ba65b` | 0 |

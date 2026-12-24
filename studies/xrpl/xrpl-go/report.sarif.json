@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "CODE-QV-ASYMMETRIC",
@@ -36,10 +36,35 @@
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
             {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Signature and key sizes fixed without naming the algorithm: 1 place(s)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is confidential/deps/include/mpt_protocol.h:19. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "help": {
+                "text": "1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is confidential/deps/include/mpt_protocol.h:19. In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
+            },
+            {
               "id": "DEP-ADVISORY-UNRATED",
               "name": "DepAdvisoryUnrated",
               "shortDescription": {
-                "text": "github.com/gorilla/websocket v1.5.3 is affected by GO-2026-6278 (no severity rating)"
+                "text": "golang.org/x/crypto v0.56.0 is affected by GO-2026-5932 (no severity rating)"
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -50,21 +75,21 @@
                   "dependencies",
                   "known_vulnerable_component"
                 ],
-                "security-severity": "3.0"
+                "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "OSV.dev reports GO-2026-6278 for Go package github.com/gorilla/websocket at version v1.5.3: Gorilla WebSocket Uses Cryptographically Weak PRNG for WebSocket Mask Key in github.com/gorilla/websocket. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck traced a call from the product code to the affected code: github.com/Peersyst/xrpl-go/xrpl/websocket.Connection.Connect → … → github.com/gorilla/websocket.Dialer.DialContext. Triage the advisory; upgrade to a fixed version (1.5.1, 1.5.4-0.20240701034025-d67f41855da4) if it applies. Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly ar…"
+                "text": "OSV.dev reports GO-2026-5932 for Go package golang.org/x/crypto at version v0.56.0: The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The product's build includes golang.org/x/crypto, but govulncheck found none of its affected packages imported: the advisory does not apply to the shipped code. Triage the advisory; upgrade to a fixed version (0.58.1-0.20261009181718-2f1f834330b2) if it applies. Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed."
               },
               "help": {
-                "text": "OSV.dev reports GO-2026-6278 for Go package github.com/gorilla/websocket at version v1.5.3: Gorilla WebSocket Uses Cryptographically Weak PRNG for WebSocket Mask Key in github.com/gorilla/websocket. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. govulncheck traced a call from the product code to the affected code: github.com/Peersyst/xrpl-go/xrpl/websocket.Connection.Connect → … → github.com/gorilla/websocket.Dialer.DialContext. Triage the advisory; upgrade to a fixed version (1.5.1, 1.5.4-0.20240701034025-d67f41855da4) if it applies. Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-11-23: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed."
+                "text": "OSV.dev reports GO-2026-5932 for Go package golang.org/x/crypto at version v0.56.0: The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The product's build includes golang.org/x/crypto, but govulncheck found none of its affected packages imported: the advisory does not apply to the shipped code. Triage the advisory; upgrade to a fixed version (0.58.1-0.20261009181718-2f1f834330b2) if it applies. Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability was decided by govulncheck@v1.9.0 with the Go vulnerability database of 2026-12-16: a call graph from the product's packages (tests, examples and benchmarks left out) through every dependency to the affected functions. Calls through reflection, unsafe pointers or assembly are not followed."
               },
-              "helpUri": "https://osv.dev/vulnerability/GO-2026-6278"
+              "helpUri": "https://osv.dev/vulnerability/GO-2026-5932"
             },
             {
               "id": "DEP-ADVISORY-DEV",
               "name": "DepAdvisoryDev",
               "shortDescription": {
-                "text": "1 advisories in 1 development or build-only npm package(s)"
+                "text": "36 advisories in 15 development or build-only npm package(s)"
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -78,10 +103,10 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "OSV.dev lists 1 advisories (1 rated high or critical) for 1 npm package(s) that only development or build tooling pulls in (docs/yarn.lock): e.g. webpack-dev-middleware@7.4.5 [build]: GHSA-g84c-rxfj-3j2c. The manifests mark them as such (devDependencies, \"dev\": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or that produce release artefacts. Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality, never smaller."
+                "text": "OSV.dev lists 36 advisories (20 rated high or critical) for 15 npm package(s) that only development or build tooling pulls in (docs/yarn.lock): e.g. cross-spawn@7.0.6 [build]: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f; css-what@6.2.2 [build]: GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff; domutils@2.8.0 [build]: GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj, GHSA-67qx-9g9r-35qr, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp; domutils@3.2.2 [build]: GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj, GHSA-67qx-9g9r-35qr, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w; http-cache-semantics@4.2.0 [build]: GHSA-f27v-pv5m-c5g6. The manifests mark them as such (devDependencies, \"dev\": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Update the tooling during…"
               },
               "help": {
-                "text": "OSV.dev lists 1 advisories (1 rated high or critical) for 1 npm package(s) that only development or build tooling pulls in (docs/yarn.lock): e.g. webpack-dev-middleware@7.4.5 [build]: GHSA-g84c-rxfj-3j2c. The manifests mark them as such (devDependencies, \"dev\": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or that produce release artefacts. Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality, never smaller."
+                "text": "OSV.dev lists 36 advisories (20 rated high or critical) for 15 npm package(s) that only development or build tooling pulls in (docs/yarn.lock): e.g. cross-spawn@7.0.6 [build]: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f; css-what@6.2.2 [build]: GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff; domutils@2.8.0 [build]: GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj, GHSA-67qx-9g9r-35qr, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp; domutils@3.2.2 [build]: GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj, GHSA-67qx-9g9r-35qr, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w; http-cache-semantics@4.2.0 [build]: GHSA-f27v-pv5m-c5g6. The manifests mark them as such (devDependencies, \"dev\": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or that produce release artefacts. Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality, never smaller."
               },
               "helpUri": "https://osv.dev/"
             },
@@ -125,7 +150,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-50278",
+            "qsiId": "QSI-2026-71428",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -143,7 +168,7 @@
             "qsiFindingKey/v1": "4401bcd6c35be444dde0ac6ac85e5fc3"
           },
           "properties": {
-            "qsiId": "QSI-2026-50280",
+            "qsiId": "QSI-2026-71430",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -161,7 +186,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-50279",
+            "qsiId": "QSI-2026-71429",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -179,7 +204,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-50283",
+            "qsiId": "QSI-2026-71433",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -187,53 +212,17 @@
           }
         },
         {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 1,
-          "level": "note",
-          "message": {
-            "text": "github.com/gorilla/websocket v1.5.3 is affected by GO-2026-6278 (no severity rating) (dependency: Go/github.com/gorilla/websocket@v1.5.3)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "2fb782e656929b4310e5ca4cee28e71f"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-50286",
-            "severity": "low",
-            "confidence": "high",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
-          }
-        },
-        {
           "ruleId": "CODE-QV-ASYMMETRIC",
           "ruleIndex": 0,
           "level": "note",
           "message": {
-            "text": "Quantum-vulnerable EC-ElGamal: key wrapping and data encryption at rest (4 file(s))"
+            "text": "Quantum-vulnerable EC-ElGamal: key wrapping and data encryption (5 file(s))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "efdc4d587b2d71d3dce86b3cee0780ad"
           },
           "properties": {
-            "qsiId": "QSI-2026-50281",
-            "severity": "low",
-            "confidence": "medium",
-            "classification": "pq_long_term_risk",
-            "security-severity": "3.0"
-          }
-        },
-        {
-          "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 0,
-          "level": "note",
-          "message": {
-            "text": "Quantum-vulnerable ElGamal: key wrapping and data encryption at rest (1 file(s))"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "0904b31236bfd574348786617dde92ca"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-50284",
+            "qsiId": "QSI-2026-71431",
             "severity": "low",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -251,7 +240,7 @@
             "qsiFindingKey/v1": "fa34198662ed4654d505a0eac8a789b5"
           },
           "properties": {
-            "qsiId": "QSI-2026-50282",
+            "qsiId": "QSI-2026-71432",
             "severity": "low",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -259,8 +248,26 @@
           }
         },
         {
-          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleId": "PQ-SIZE-LIMITS",
           "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Signature and key sizes fixed without naming the algorithm: 1 place(s)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71434",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 2,
           "level": "note",
           "message": {
             "text": "golang.org/x/crypto v0.56.0 is affected by GO-2026-5932 (no severity rating) (dependency: Go/golang.org/x/crypto@v0.56.0)"
@@ -269,7 +276,7 @@
             "qsiFindingKey/v1": "4fdd1fd1877cd6452c3b3d542e967b84"
           },
           "properties": {
-            "qsiId": "QSI-2026-50287",
+            "qsiId": "QSI-2026-71436",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -278,16 +285,16 @@
         },
         {
           "ruleId": "DEP-ADVISORY-DEV",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
-            "text": "1 advisories in 1 development or build-only npm package(s) (dependencies: npm:non-runtime)"
+            "text": "36 advisories in 15 development or build-only npm package(s) (dependencies: npm:non-runtime)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "aad33e0cc70425cfe168680acf66e760"
           },
           "properties": {
-            "qsiId": "QSI-2026-50288",
+            "qsiId": "QSI-2026-71437",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -305,7 +312,7 @@
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "No post-quantum capable cryptographic library detected"
@@ -314,7 +321,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-50285",
+            "qsiId": "QSI-2026-71435",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -323,13 +330,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/xrpl-go @ 23275f007b47/d0ec19fe-029d-4de5-b315-e8a92baf2623"
+        "id": "qsi/xrpl-go @ 23275f007b47/fd466876-b9c8-4b77-b80d-76275566fb30"
       },
       "properties": {
-        "qsiContentSha256": "f9db4079968b71a485ee3267c4405c7e7d0a37423da25741100e5100741b87e8",
+        "qsiContentSha256": "3d8e325c01658adf90f810379f6e7e7184954aecdab4f1f23384376bd5d02fb9",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "web3",
-        "qsiGeneratedAt": "2026-11-24T12:23:20.304880+00:00",
+        "qsiGeneratedAt": "2026-12-24T19:59:38.618424+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

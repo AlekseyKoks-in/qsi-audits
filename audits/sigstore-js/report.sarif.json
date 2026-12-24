@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "DEP-KNOWN-ADVISORY",
@@ -36,60 +36,10 @@
               "helpUri": "https://osv.dev/vulnerability/GHSA-jqcg-44mw-7w3h"
             },
             {
-              "id": "KEY-PRIVATE-IN-INPUT",
-              "name": "KeyPrivateInInput",
-              "shortDescription": {
-                "text": "Закрытый ключ присутствует в packages/cli/src/signer.ts"
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "security",
-                  "secrets",
-                  "confirmed_vulnerability"
-                ],
-                "security-severity": "8.1"
-              },
-              "fullDescription": {
-                "text": "Блок «EC PRIVATE KEY» найден в строке 5 файла packages/cli/src/signer.ts. QSI замаскировал ключ перед сохранением; исходный файл по-прежнему его содержит. Считайте ключ скомпрометированным: замените его, отзовите связанные сертификаты, удалите из истории версий, храните ключи в менеджере секретов/HSM. QSI не может определить, используется ли ключ в продуктиве. Значение ключа не сохранялось."
-              },
-              "help": {
-                "text": "Блок «EC PRIVATE KEY» найден в строке 5 файла packages/cli/src/signer.ts. QSI замаскировал ключ перед сохранением; исходный файл по-прежнему его содержит. Считайте ключ скомпрометированным: замените его, отзовите связанные сертификаты, удалите из истории версий, храните ключи в менеджере секретов/HSM. QSI не может определить, используется ли ключ в продуктиве. Значение ключа не сохранялось."
-              },
-              "helpUri": "https://owasp.org/www-project-application-security-verification-standard/"
-            },
-            {
-              "id": "KEY-QV-PUBLIC",
-              "name": "KeyQvPublic",
-              "shortDescription": {
-                "text": "Квантово-уязвимый ключ ECDSA (secp256r1) в packages/cli/src/signer.ts"
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "security",
-                  "post_quantum",
-                  "pq_long_term_risk"
-                ],
-                "security-severity": "5.0"
-              },
-              "fullDescription": {
-                "text": "Найден открытый ключ ECDSA secp256r1 (строка 12). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it.. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
-              },
-              "help": {
-                "text": "Найден открытый ключ ECDSA secp256r1 (строка 12). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it.. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
-              },
-              "helpUri": "https://doi.org/10.1137/S0097539795293172"
-            },
-            {
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
               "shortDescription": {
-                "text": "Квантово-уязвимый ECDSA: роль не определена (1 файл(ов))"
+                "text": "Квантово-уязвимый RSA or ECDSA (set by the key): подпись транзакций и сообщений (1 файл(ов))"
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -103,10 +53,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "1 упоминаний ECDSA в 1 файл(ах), например packages/conformance/src/commands/verify-bundle.ts:189. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка. Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; введите уровень абстракции для криптогибкости. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
+                "text": "1 упоминаний RSA or ECDSA (set by the key) в 1 файл(ах), например packages/cli/src/signer.ts:22. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции. Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
               },
               "help": {
-                "text": "1 упоминаний ECDSA в 1 файл(ах), например packages/conformance/src/commands/verify-bundle.ts:189. Роль по путям, именам функций и соседнему коду: роль не определена. По коду не видно, что защищают ключи; приоритет определит проверка. Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема; введите уровень абстракции для криптогибкости. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
+                "text": "1 упоминаний RSA or ECDSA (set by the key) в 1 файл(ах), например packages/cli/src/signer.ts:22. Роль по путям, именам функций и соседнему коду: подпись транзакций и сообщений. CRQC восстанавливает закрытый ключ по уже известному открытому (в блокчейне после первой траты, при повторном использовании адреса): средствам и подтверждениям под этими ключами нужен путь миграции. Следите за постквантовыми планами каждой сети, не используйте открытые ключи повторно и держите подписание готовым к постквантовым схемам по мере их принятия сетями. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -136,10 +86,60 @@
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
             {
+              "id": "KEY-PRIVATE-IN-INPUT",
+              "name": "KeyPrivateInInput",
+              "shortDescription": {
+                "text": "Закрытый ключ присутствует в packages/cli/src/signer.ts"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "secrets",
+                  "confirmed_vulnerability"
+                ],
+                "security-severity": "8.1"
+              },
+              "fullDescription": {
+                "text": "Блок «EC PRIVATE KEY» найден в строке 5 файла packages/cli/src/signer.ts. QSI замаскировал ключ перед сохранением; исходный файл по-прежнему его содержит. Считайте ключ скомпрометированным: замените его, отзовите связанные сертификаты, удалите из истории версий, храните ключи в менеджере секретов/HSM. QSI не может определить, используется ли ключ в продуктиве. Значение ключа не сохранялось."
+              },
+              "help": {
+                "text": "Блок «EC PRIVATE KEY» найден в строке 5 файла packages/cli/src/signer.ts. QSI замаскировал ключ перед сохранением; исходный файл по-прежнему его содержит. Считайте ключ скомпрометированным: замените его, отзовите связанные сертификаты, удалите из истории версий, храните ключи в менеджере секретов/HSM. QSI не может определить, используется ли ключ в продуктиве. Значение ключа не сохранялось."
+              },
+              "helpUri": "https://owasp.org/www-project-application-security-verification-standard/"
+            },
+            {
+              "id": "KEY-QV-PUBLIC",
+              "name": "KeyQvPublic",
+              "shortDescription": {
+                "text": "Квантово-уязвимый ключ ECDSA (secp256r1) в packages/cli/src/signer.ts"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "post_quantum",
+                  "pq_long_term_risk"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "Найден открытый ключ ECDSA secp256r1 (строка 12). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
+              },
+              "help": {
+                "text": "Найден открытый ключ ECDSA secp256r1 (строка 12). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
+              },
+              "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
               "id": "DEP-ADVISORY-DEV",
               "name": "DepAdvisoryDev",
               "shortDescription": {
-                "text": "20 бюллетеней в 11 пакет(ах) npm, нужных только для разработки или сборки"
+                "text": "31 бюллетеней в 16 пакет(ах) npm, нужных только для разработки или сборки"
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -153,10 +153,10 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "OSV.dev сообщает 20 бюллетеней (10 с оценкой high или critical) для 11 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (package-lock.json): например, @babel/core@7.29.0 [dev]: GHSA-4x5r-pxfx-6jf8; @humanfs/node@0.16.6 [dev]: GHSA-p498-v437-472g; baseline-browser-mapping@2.10.31 [dev]: GHSA-w5vr-8v7q-w6rv; browserslist@4.28.2 [dev]: GHSA-73wf-gq98-2v4g, GHSA-c83g-rgw3-j3cx; diff@4.0.2 [dev]: GHSA-73rr-hh4g-fpgx. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реально…"
+                "text": "OSV.dev сообщает 31 бюллетеней (17 с оценкой high или critical) для 16 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (package-lock.json): например, @babel/core@7.29.0 [dev]: GHSA-4x5r-pxfx-6jf8; @humanfs/node@0.16.6 [dev]: GHSA-p498-v437-472g; baseline-browser-mapping@2.10.31 [dev]: GHSA-w5vr-8v7q-w6rv; browserslist@4.28.2 [dev]: GHSA-73wf-gq98-2v4g, GHSA-c83g-rgw3-j3cx; cross-spawn@6.0.6 [dev]: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому…"
               },
               "help": {
-                "text": "OSV.dev сообщает 20 бюллетеней (10 с оценкой high или critical) для 11 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (package-lock.json): например, @babel/core@7.29.0 [dev]: GHSA-4x5r-pxfx-6jf8; @humanfs/node@0.16.6 [dev]: GHSA-p498-v437-472g; baseline-browser-mapping@2.10.31 [dev]: GHSA-w5vr-8v7q-w6rv; browserslist@4.28.2 [dev]: GHSA-73wf-gq98-2v4g, GHSA-c83g-rgw3-j3cx; diff@4.0.2 [dev]: GHSA-73rr-hh4g-fpgx. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
+                "text": "OSV.dev сообщает 31 бюллетеней (17 с оценкой high или critical) для 16 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (package-lock.json): например, @babel/core@7.29.0 [dev]: GHSA-4x5r-pxfx-6jf8; @humanfs/node@0.16.6 [dev]: GHSA-p498-v437-472g; baseline-browser-mapping@2.10.31 [dev]: GHSA-w5vr-8v7q-w6rv; browserslist@4.28.2 [dev]: GHSA-73wf-gq98-2v4g, GHSA-c83g-rgw3-j3cx; cross-spawn@6.0.6 [dev]: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
               },
               "helpUri": "https://osv.dev/"
             },
@@ -200,7 +200,7 @@
             "qsiFindingKey/v1": "36a4bc50e6c80291be86799e8f59c0ad"
           },
           "properties": {
-            "qsiId": "QSI-2026-49582",
+            "qsiId": "QSI-2026-71790",
             "severity": "critical",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -217,36 +217,6 @@
           ]
         },
         {
-          "ruleId": "KEY-PRIVATE-IN-INPUT",
-          "ruleIndex": 1,
-          "level": "error",
-          "message": {
-            "text": "Закрытый ключ присутствует в packages/cli/src/signer.ts"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "0ca094a70170e073e4153cc78ef318ce"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-49560",
-            "severity": "high",
-            "confidence": "high",
-            "classification": "confirmed_vulnerability",
-            "security-severity": "8.1"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "packages/cli/src/signer.ts"
-                },
-                "region": {
-                  "startLine": 5
-                }
-              }
-            }
-          ]
-        },
-        {
           "ruleId": "DEP-KNOWN-ADVISORY",
           "ruleIndex": 0,
           "level": "error",
@@ -257,7 +227,7 @@
             "qsiFindingKey/v1": "d7e2af9f0fc6d67be06280b7b34f6ebc"
           },
           "properties": {
-            "qsiId": "QSI-2026-49564",
+            "qsiId": "QSI-2026-71769",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -284,7 +254,7 @@
             "qsiFindingKey/v1": "a97f2c6f2d257322275f3044907e947a"
           },
           "properties": {
-            "qsiId": "QSI-2026-49566",
+            "qsiId": "QSI-2026-71771",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -311,7 +281,7 @@
             "qsiFindingKey/v1": "f7e8c4679956e2618817ee2208769add"
           },
           "properties": {
-            "qsiId": "QSI-2026-49568",
+            "qsiId": "QSI-2026-71774",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -338,7 +308,7 @@
             "qsiFindingKey/v1": "d7e2af9f0fc6d67be06280b7b34f6ebc"
           },
           "properties": {
-            "qsiId": "QSI-2026-49569",
+            "qsiId": "QSI-2026-71775",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -365,7 +335,7 @@
             "qsiFindingKey/v1": "a97f2c6f2d257322275f3044907e947a"
           },
           "properties": {
-            "qsiId": "QSI-2026-49571",
+            "qsiId": "QSI-2026-71777",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -392,7 +362,7 @@
             "qsiFindingKey/v1": "d7e2af9f0fc6d67be06280b7b34f6ebc"
           },
           "properties": {
-            "qsiId": "QSI-2026-49579",
+            "qsiId": "QSI-2026-71787",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -419,7 +389,7 @@
             "qsiFindingKey/v1": "a97f2c6f2d257322275f3044907e947a"
           },
           "properties": {
-            "qsiId": "QSI-2026-49581",
+            "qsiId": "QSI-2026-71789",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -436,24 +406,6 @@
           ]
         },
         {
-          "ruleId": "KEY-QV-PUBLIC",
-          "ruleIndex": 2,
-          "level": "warning",
-          "message": {
-            "text": "Квантово-уязвимый ключ ECDSA (secp256r1) в packages/cli/src/signer.ts"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "c54d547a0a3284b8f7f283eaceea0e36"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-49561",
-            "severity": "medium",
-            "confidence": "high",
-            "classification": "pq_long_term_risk",
-            "security-severity": "5.0"
-          }
-        },
-        {
           "ruleId": "DEP-KNOWN-ADVISORY",
           "ruleIndex": 0,
           "level": "warning",
@@ -464,7 +416,7 @@
             "qsiFindingKey/v1": "84a7ab124d4db916ee85eea8154bac57"
           },
           "properties": {
-            "qsiId": "QSI-2026-49573",
+            "qsiId": "QSI-2026-71780",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -482,7 +434,25 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 3,
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Квантово-уязвимый RSA or ECDSA (set by the key): подпись транзакций и сообщений (1 файл(ов))"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "2346356c2fba844a5eebf6b8ade77d8f"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71766",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "pq_long_term_risk",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: роль не определена (1 файл(ов))"
@@ -491,7 +461,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-49562",
+            "qsiId": "QSI-2026-71767",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -509,11 +479,38 @@
             "qsiFindingKey/v1": "d9a4face229b6e3eb187858a4f78901e"
           },
           "properties": {
-            "qsiId": "QSI-2026-49565",
+            "qsiId": "QSI-2026-71770",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
             "security-severity": "5.3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "minimatch 10.2.5 затронут GHSA-c859-jr93-m5j4 (CVE-2026-140006) (dependency: npm/minimatch@10.2.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "551a3c2e8cd4675e5df334f81e11354c"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71772",
+            "severity": "medium",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "5.4"
           },
           "locations": [
             {
@@ -536,7 +533,7 @@
             "qsiFindingKey/v1": "45341742a21e85e68351e63550edd0db"
           },
           "properties": {
-            "qsiId": "QSI-2026-49567",
+            "qsiId": "QSI-2026-71773",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -563,7 +560,7 @@
             "qsiFindingKey/v1": "d9a4face229b6e3eb187858a4f78901e"
           },
           "properties": {
-            "qsiId": "QSI-2026-49570",
+            "qsiId": "QSI-2026-71776",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -590,11 +587,65 @@
             "qsiFindingKey/v1": "e7af3d5d95ea203247df4ecd54432acd"
           },
           "properties": {
-            "qsiId": "QSI-2026-49572",
+            "qsiId": "QSI-2026-71778",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
             "security-severity": "5.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "glob 13.0.6 затронут GHSA-qxr8-q827-836c (CVE-2026-137196) (dependency: npm/glob@13.0.6)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "6e16b971d46def549f67ca8c76f5b378"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71779",
+            "severity": "medium",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "5.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "http-cache-semantics 4.1.1 затронут GHSA-f27v-pv5m-c5g6 (CVE-2026-93750) (dependency: npm/http-cache-semantics@4.1.1)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "a369740ffa06faf27c7d3051898402a2"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71781",
+            "severity": "medium",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "5.9"
           },
           "locations": [
             {
@@ -617,7 +668,7 @@
             "qsiFindingKey/v1": "537be754fc583dd296a29e42766c0b64"
           },
           "properties": {
-            "qsiId": "QSI-2026-49574",
+            "qsiId": "QSI-2026-71782",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -644,7 +695,7 @@
             "qsiFindingKey/v1": "f60accf858dc5dc061345f9c9912ca9f"
           },
           "properties": {
-            "qsiId": "QSI-2026-49575",
+            "qsiId": "QSI-2026-71783",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -671,7 +722,7 @@
             "qsiFindingKey/v1": "b36522f20d5048e3e09c3fc9db8d8967"
           },
           "properties": {
-            "qsiId": "QSI-2026-49576",
+            "qsiId": "QSI-2026-71784",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -698,7 +749,7 @@
             "qsiFindingKey/v1": "938769ac38cc88b48c8cb206da1275de"
           },
           "properties": {
-            "qsiId": "QSI-2026-49577",
+            "qsiId": "QSI-2026-71785",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -725,7 +776,7 @@
             "qsiFindingKey/v1": "7a9a0e722bf8efc5a1269e081d19f5ff"
           },
           "properties": {
-            "qsiId": "QSI-2026-49578",
+            "qsiId": "QSI-2026-71786",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -752,7 +803,7 @@
             "qsiFindingKey/v1": "d9a4face229b6e3eb187858a4f78901e"
           },
           "properties": {
-            "qsiId": "QSI-2026-49580",
+            "qsiId": "QSI-2026-71788",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -779,7 +830,7 @@
             "qsiFindingKey/v1": "5eae0405711ecaa841966573121b57f1"
           },
           "properties": {
-            "qsiId": "QSI-2026-49583",
+            "qsiId": "QSI-2026-71791",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -806,7 +857,7 @@
             "qsiFindingKey/v1": "156b25f742ea6e412aca32e75ea63ea3"
           },
           "properties": {
-            "qsiId": "QSI-2026-49584",
+            "qsiId": "QSI-2026-71792",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -823,8 +874,35 @@
           ]
         },
         {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "semver 7.8.5 затронут GHSA-rfgr-cjwv-66j6 (CVE-2026-137201) (dependency: npm/semver@7.8.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "f2cad4aaea0555cc541c5e840a957f9c"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71794",
+            "severity": "medium",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "6.2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                }
+              }
+            }
+          ]
+        },
+        {
           "ruleId": "CERT-QV-KEY",
-          "ruleIndex": 4,
+          "ruleIndex": 2,
           "level": "note",
           "message": {
             "text": "Квантово-уязвимый ключ ECDSA в сертификате ((empty))"
@@ -833,7 +911,7 @@
             "qsiFindingKey/v1": "25df2eae1091e24e8e608d7031aaa218"
           },
           "properties": {
-            "qsiId": "QSI-2026-49559",
+            "qsiId": "QSI-2026-71763",
             "severity": "low",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -851,7 +929,7 @@
             "qsiFindingKey/v1": "a9a2b54863e53d3973710590114af0f2"
           },
           "properties": {
-            "qsiId": "QSI-2026-49585",
+            "qsiId": "QSI-2026-71793",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -868,17 +946,65 @@
           ]
         },
         {
+          "ruleId": "KEY-PRIVATE-IN-INPUT",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Закрытый ключ присутствует в packages/cli/src/signer.ts"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "0ca094a70170e073e4153cc78ef318ce"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71764",
+            "severity": "info",
+            "confidence": "high",
+            "classification": "confirmed_vulnerability",
+            "security-severity": "8.1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/cli/src/signer.ts"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KEY-QV-PUBLIC",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "Квантово-уязвимый ключ ECDSA (secp256r1) в packages/cli/src/signer.ts"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "c54d547a0a3284b8f7f283eaceea0e36"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-71765",
+            "severity": "info",
+            "confidence": "high",
+            "classification": "pq_long_term_risk",
+            "security-severity": "1.0"
+          }
+        },
+        {
           "ruleId": "DEP-ADVISORY-DEV",
           "ruleIndex": 5,
           "level": "note",
           "message": {
-            "text": "20 бюллетеней в 11 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
+            "text": "31 бюллетеней в 16 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "aad33e0cc70425cfe168680acf66e760"
           },
           "properties": {
-            "qsiId": "QSI-2026-49586",
+            "qsiId": "QSI-2026-71795",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -905,7 +1031,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-49563",
+            "qsiId": "QSI-2026-71768",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -914,13 +1040,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/sigstore-js @ 769a53d87132/c572542d-4061-4bb6-8094-b1f1410d4d50"
+        "id": "qsi/sigstore-js @ 769a53d87132/d7e46cf5-c7f8-4382-9259-d676d8b08679"
       },
       "properties": {
-        "qsiContentSha256": "60b964217cf750c6a1bee736cdb817c9c0c97bc82a22d9a62389eea60f6c7c7c",
+        "qsiContentSha256": "ab3485d76334c71399e14ae7953db26ae09225a5585842c4e59399780c903dcb",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T11:26:18.057513+00:00",
+        "qsiGeneratedAt": "2026-12-24T20:08:43.461937+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

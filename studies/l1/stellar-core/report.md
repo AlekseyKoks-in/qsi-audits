@@ -4,36 +4,36 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-11-24 12:49 UTC |
+| Report date | 2026-12-24 19:34 UTC |
 | Report version | 1 |
-| Audit run | 18ab3be7-1154-4a2a-bf1d-f508c13c6347 (Document audit) |
-| Analyzer engine | qsi-engine 1.20.0 |
+| Audit run | 7781316b-f649-4b3e-8753-739ceb63a5bc (Document audit) |
+| Analyzer engine | qsi-engine 1.57.0 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `f9281f5842a7a0e108f6c1ab8f0b7da0d65c121ee2b7bb5827b79143a43701e5` |
-| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| Content SHA-256 | `98b0deccac7b21f2fecd519a38b49ecc6e6f84f6a6c5dd611f0574a21ec25ce2` |
+| Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
 ## 1. Executive summary
 
 - Critical: **0**
 - High: **0**
-- Medium: **22**
-- Low: **36**
-- Info: **9**
+- Medium: **17**
+- Low: **40**
+- Info: **13**
 
 - Confirmed technical vulnerability: 0
-- Known vulnerable component: 50
+- Known vulnerable component: 52
 - Confirmed configuration error: 0
 - Potential cryptographic risk: 2
 - Long-term post-quantum risk: 8
-- Improvement recommendation: 7
+- Improvement recommendation: 8
 - Insufficient data: 0
 
 Mosca's inequality (x + y > z): x = 10, y = 5, z = 8 → migration would finish too late under this scenario. _z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today._
 
 Analyst review: 0 confirmed, 0 not applicable, 1 dismissed as false positives.
 
-**Post-quantum maturity: Level 1 of 4 — post-quantum code present, not wired.** Next step: Wire the existing post-quantum primitive into a critical path (key wrapping or the channel) behind a hybrid construction, and test interoperability.
+**Post-quantum maturity: Level 2 of 4 — post-quantum in use outside the critical paths.** Next step: Extend post-quantum protection to the critical roles that stay classical, starting with what can be recorded today (wrapped keys, channel key exchange).
 
 ## 2. Scope and boundaries
 
@@ -41,47 +41,48 @@ Mode: Document audit
 
 Repository: <https://github.com/stellar/stellar-core> @ `362dbc5184c5fdc0d6e898f3046639dc5e2a4f32` — evidence links open the lines at this commit.
 
-3401 files, 52428766 bytes in total, 2 redaction(s); the per-file SHA-256 list is in appendix C.
+3829 files, 52252249 bytes in total, 2 redaction(s); the per-file SHA-256 list is in appendix C.
 
 ## 3. Methodology
 
 | Area | Status | Count | Examples |
 |---|---|---|---|
-| dependencies | checked | 154 | Cargo.lock: 288 dependencies parsed (288 pinned); Cargo.toml: 0 dependencies parsed (0 pinned); scripts/apply_load/token/Cargo.lock: 184 dependencies parsed (184 pinned) |
-| source_code | checked | 3238 | lib/asio.cpp: 2 lines scanned with 17 rule patterns and 340 registry patterns; lib/autocheck/include/autocheck/arbitrary.hpp: 133 lines scanned with 17 rule patterns and 340 registry patterns; lib/autocheck/include/autocheck/autocheck.hpp: 5 lines scanned with 17 rule patterns and 340 registry patterns |
-| tls_key_exchange_groups | Insufficient data | 1 | lib/fmt/support/docopt.py line 80: not in the algorithm registry, not assessed: [[pattern]] |
-| tls_configuration | checked | 1 | lib/fmt/support/docopt.py: openssl TLS directives parsed |
+| dependencies | checked | 102 | Cargo.lock: 288 dependencies parsed (288 pinned); Cargo.toml: 0 dependencies parsed (0 pinned); scripts/apply_load/token/Cargo.lock: 184 dependencies parsed (184 pinned) |
+| source_code | checked | 3648 | lib/asio.cpp: 2 lines scanned with 34 rule patterns and 547 registry patterns; lib/autocheck/include/autocheck/arbitrary.hpp: 133 lines scanned with 34 rule patterns and 547 registry patterns; lib/autocheck/include/autocheck/autocheck.hpp: 5 lines scanned with 34 rule patterns and 547 registry patterns |
+| tls_code | checked | 1 | lib/asio/asio/include/asio/ssl/context_base.hpp: TLS key-exchange and version settings read |
 | secrets | checked | 1 | lib/tracy/nfd/nfd_portal.cpp: 1 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name) |
-| entropy | checked | 1 | random-number generation: 3234 code files read with 6405 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| entropy | checked | 1 | random-number generation: 3644 code files read with 6161 macro definitions from the tree and 58 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
-| osv_advisories | not checked | 1 | 14 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: soroban-builtin-sdk-macros, soroban-env-common, soroban-env-host, soroban-env-macros, soroban-fuzz-targets, soroban-synth-wasm, soroban-test-wasms, soroban-wasmi, stellar-quorum-analyzer, stellar-strkey, stellar-xdr, wasmi_arena … |
-| osv_advisories | checked | 1 | 575 pinned packages queried at OSV.dev; 40 affected |
+| size_limits | checked | 1 | 1 place(s) in 1 of 3379 file(s) fix the size of a signature or public key without naming its algorithm |
+| osv_advisories | not checked | 1 | 13 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: soroban-builtin-sdk-macros, soroban-env-common, soroban-env-host, soroban-env-macros, soroban-fuzz-targets, soroban-synth-wasm, soroban-test-wasms, soroban-wasmi, stellar-quorum-analyzer, stellar-strkey, stellar-xdr, wasmi_arena … |
+| osv_advisories | checked | 1 | 552 pinned packages queried at OSV.dev; 38 affected |
+| bn254 | not checked | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
 ## 4. Assets examined and not examined
 
-- tls_key_exchange_groups — Insufficient data: lib/fmt/support/docopt.py line 80: not in the algorithm registry, not assessed: [[pattern]]
-- osv_advisories — not checked: 14 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: soroban-builtin-sdk-macros, soroban-env-common, soroban-env-host, soroban-env-macros, soroban-fuzz-targets, soroban-synth-wasm, soroban-test-wasms, soroban-wasmi, stellar-quorum-analyzer, stellar-strkey, stellar-xdr, wasmi_arena …
+- osv_advisories — not checked: 13 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: soroban-builtin-sdk-macros, soroban-env-common, soroban-env-host, soroban-env-macros, soroban-fuzz-targets, soroban-synth-wasm, soroban-test-wasms, soroban-wasmi, stellar-quorum-analyzer, stellar-strkey, stellar-xdr, wasmi_arena …
+- bn254 — not checked: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Architecture overview
 
-Static review of the source tree stellar-core at 362dbc5184c5fdc0d6e898f3046639dc5e2a4f32. 3401 files analysed; of 27064 files, 5224 are test, fuzzing, benchmark or example code and were left out, 16879 are not read by any analyzer, 0 exceed the per-file limit and 1560 did not fit the total limit. Files no analyzer reads include: .clang-format, .claude/skills/adding-a-new-skill/SKILL.md, .claude/skills/configuring-the-build/SKILL.md, .claude/skills/high-level-code-review/SKILL.md, .claude/skills/low-level-code-review/SKILL.md. Because the total limit bound, this inventory covers 3401 of 27064 candidate files (12%) and is a sample of the tree rather than a reading of it; a different limit gives a different figure. Files it could not fit include: lib/tracy/server/TracyMicroArchitecture.cpp, src/rust/soroban/p24/soroban-simulation/src/simulation.rs, src/rust/soroban/p24/soroban-simulation/src/snapshot_source.rs, src/rust/soroban/p24/soroban-synth-wasm/src/func_emitter.rs, src/rust/soroban/p24/soroban-synth-wasm/src/host_funcs.rs. 814 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. 2641 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: lib/asio (596), lib/tracy (344), lib/libsodium (240), lib/gperftools (238). No requests were sent to the owner's systems.
+Static review of the source tree stellar-core at 362dbc5184c5fdc0d6e898f3046639dc5e2a4f32. 3829 files analysed; of 27064 files, 6854 are test, fuzzing, benchmark or example code and were left out, 16361 are not read by any analyzer, 0 exceed the per-file limit and 20 did not fit the total limit. Files no analyzer reads include: src/rust/install-cxxbridge-cmd, stellar-core.supp, scripts/.python-version, NEWS, README. The tree holds 4 compiled libraries (4 wasm): src/rust/apply-load-wasm/soroswap_factory.wasm, src/rust/apply-load-wasm/soroswap_pool.wasm, src/rust/apply-load-wasm/soroswap_router.wasm, src/rust/apply-load-wasm/token.wasm. Compiled code is not read, so the cryptography in them is in this inventory only where the source is in the tree too. Because the total limit bound, 20 of the 3849 files to analyse did not fit, so this inventory covers 99% of them; a different limit gives a different figure. The limit is spent on the project's own files before pinned ones, smallest first, so the files left out are the largest: lib/tracy/server/TracyMicroArchitecture.cpp, lib/tracy/profiler/src/font/FontAwesomeSolid.hpp, lib/tracy/imgui/imgui.cpp, lib/tracy/import-chrome/src/json.hpp, lib/tracy/profiler/src/font/FiraCodeRetina.hpp. 804 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. 3068 files come from directories a .gitmodules pins and are read as shipped source rather than skipped as a dependency cache: lib/asio (596), lib/tracy (362), lib/libsodium (241), lib/gperftools (238). No requests were sent to the owner's systems.
 
 ## 6. Overall security posture
 
-- Indicative posture index: **0** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
-- Quantum-vulnerable share of inventory: 38.4%
+- Indicative posture index: **5** / 100 — _Derived from findings in scope (confirmed and potential issues weighted by severity). Indicative only; not comparable across differently scoped audits._
+- Quantum-vulnerable share of inventory: 28.5%
 
 ## 7. Detailed findings
 
-### QSI-2026-50488 — stellar-xdr 21.2.0 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
+### QSI-2026-70152 — stellar-xdr 21.2.0 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/stellar-xdr@21.2.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 4.0 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`)
 
@@ -109,13 +110,13 @@ _tool_output · [OSV.dev GHSA-x57h-xx53-v53w](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50489 — stellar-xdr 22.0.0 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
+### QSI-2026-70153 — stellar-xdr 22.0.0 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/stellar-xdr@22.0.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 4.0 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`)
 
@@ -143,13 +144,13 @@ _tool_output · [OSV.dev GHSA-x57h-xx53-v53w](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50490 — stellar-xdr 23.0.0 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
+### QSI-2026-70154 — stellar-xdr 23.0.0 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/stellar-xdr@23.0.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 4.0 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`)
 
@@ -177,13 +178,13 @@ _tool_output · [OSV.dev GHSA-x57h-xx53-v53w](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50491 — stellar-xdr 24.0.0 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
+### QSI-2026-70155 — stellar-xdr 24.0.0 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/stellar-xdr@24.0.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 4.0 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`)
 
@@ -211,17 +212,17 @@ _tool_output · [OSV.dev GHSA-x57h-xx53-v53w](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50519 — stellar-xdr 20.1.0 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
+### QSI-2026-70189 — stellar-xdr 25.0.0 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
-- Affected asset: `dependency:crates.io/stellar-xdr@20.1.0`
+- Affected asset: `dependency:crates.io/stellar-xdr@25.0.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: 4.0 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`)
 
-OSV.dev reports GHSA-x57h-xx53-v53w (CVE-2026-29795) for crates.io package stellar-xdr at version 20.1.0: stellar-xdr's StringM::from_str bypasses max length validation. The advisory names no affected functions, so reachability was not determined.
+OSV.dev reports GHSA-x57h-xx53-v53w (CVE-2026-29795) for crates.io package stellar-xdr at version 25.0.0: stellar-xdr's StringM::from_str bypasses max length validation. The advisory names no affected functions, so reachability was not determined.
 
 **Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
 
@@ -245,119 +246,125 @@ _tool_output · [OSV.dev GHSA-x57h-xx53-v53w](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50521 — soroban-sdk 21.4.0 is affected by GHSA-96xm-fv9w-pf3f (CVE-2026-24889)
+### QSI-2026-70123 — Quantum-vulnerable X25519: key wrapping and data encryption (4 file(s))
 
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
-- Affected asset: `dependency:crates.io/soroban-sdk@21.4.0`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 44.2 / 100
-- CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`)
+- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
+- Affected asset: `source-code:X25519:key_wrapping`
+- Data source: src/crypto/Curve25519.cpp
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 36.9 / 100
+- CVSS v3.1: not applicable
 
-OSV.dev reports GHSA-96xm-fv9w-pf3f (CVE-2026-24889) for crates.io package soroban-sdk at version 21.4.0: soroban-sdk has overflow in Bytes::slice, Vec::slice, GenRange::gen_range for u64. The advisory names no affected functions, so reachability was not determined.
+26 reference(s) to X25519 across 4 file(s), e.g. src/crypto/Curve25519.cpp:35. Role, judged from paths, function names and nearby code: key wrapping and data encryption. Whoever copies keys or data encrypted to these public keys now, from storage or on the way, decrypts them once a CRQC exists (harvest now, decrypt later).
 
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-96xm-fv9w-pf3f
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-96xm-fv9w-pf3f](https://osv.dev/vulnerability/GHSA-96xm-fv9w-pf3f) · manifest · SHA-256 5b23dbea201762df014224d30d1230a1d84fab5f03c2e79f87537d1c8c42bab0_
-
-```
-{"id": "GHSA-96xm-fv9w-pf3f", "aliases": ["CVE-2026-24889"], "modified": "2026-02-03T03:04:15.587576Z", "summary": "soroban-sdk has overflow in Bytes::slice, Vec::slice, GenRange::gen_range for u64", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"}], "declared_in_manifest": true}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (22.0.9, 23.5.1, 25.0.2).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-50522 — soroban-sdk 21.4.0 is affected by GHSA-x2hw-px52-wp4m (CVE-2026-32322)
-
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
-- Affected asset: `dependency:crates.io/soroban-sdk@21.4.0`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 44.2 / 100
-- CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`)
-
-OSV.dev reports GHSA-x2hw-px52-wp4m (CVE-2026-32322) for crates.io package soroban-sdk at version 21.4.0: rs-soroban-sdk: `Fr` scalar field equality comparison bypasses modular reduction. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
 **Reproduction steps.**
 
 ```
-curl -s https://api.osv.dev/v1/vulns/GHSA-x2hw-px52-wp4m
+Open src/crypto/Curve25519.cpp:35 and inspect the quoted lines; the evidence lists further files.
 ```
 
 **Evidence.**
 
-_tool_output · [OSV.dev GHSA-x2hw-px52-wp4m](https://osv.dev/vulnerability/GHSA-x2hw-px52-wp4m) · manifest · SHA-256 73de902765c346e5f5eb0e174c0654bdef6b7e36fde6663bd43958d99a5e564e_
+_file_excerpt · [src/crypto/Curve25519.cpp](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/crypto/Curve25519.cpp#L35) · line 35 · SHA-256 34b5a7f361a2076f165704d19d6c8bc72a57bc0f04a50f154d86825ae7804ecb_
 
 ```
-{"id": "GHSA-x2hw-px52-wp4m", "aliases": ["CVE-2026-32322"], "modified": "2026-03-16T17:16:39.585918Z", "summary": "rs-soroban-sdk: `Fr` scalar field equality comparison bypasses modular reduction", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"}], "declared_in_manifest": true}
+   34 |     Curve25519Public out;
+   35 |     if (crypto_scalarmult_base(out.key.data(), sec.key.data()) != 0)
+   36 |     {
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (22.0.11, 23.5.3, 25.3.0).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-50527 — stellar-xdr 23.0.0-rc.2 is affected by GHSA-x57h-xx53-v53w (CVE-2026-29795)
-
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
-- Affected asset: `dependency:crates.io/stellar-xdr@23.0.0-rc.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 44.2 / 100
-- CVSS v3.1: 4.0 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`)
-
-OSV.dev reports GHSA-x57h-xx53-v53w (CVE-2026-29795) for crates.io package stellar-xdr at version 23.0.0-rc.2: stellar-xdr's StringM::from_str bypasses max length validation. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
+_file_excerpt · [src/crypto/Curve25519.cpp](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/crypto/Curve25519.cpp#L60) · line 60 · SHA-256 f99598248d34bcd27601da554c7848d301156064073d000fb82f753cc5220c7f_
 
 ```
-curl -s https://api.osv.dev/v1/vulns/GHSA-x57h-xx53-v53w
+   59 |     unsigned char q[crypto_scalarmult_BYTES];
+   60 |     if (crypto_scalarmult(q, localSecret.key.data(), remotePublic.key.data()) !=
+   61 |         0)
 ```
 
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-x57h-xx53-v53w](https://osv.dev/vulnerability/GHSA-x57h-xx53-v53w) · manifest · SHA-256 8303f2513b789fb23ce8020249b81fdaf696f193dc0ce9ed3044b8b855ed10ea_
+_file_excerpt · [src/crypto/Curve25519.cpp](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/crypto/Curve25519.cpp#L92) · line 92 · SHA-256 50caf12fefee9aacacbcbd8a5a6b17a107087a19c79edc89acfaddb8f0d88e36_
 
 ```
-{"id": "GHSA-x57h-xx53-v53w", "aliases": ["CVE-2026-29795"], "modified": "2026-03-06T23:02:40.557695Z", "summary": "stellar-xdr's StringM::from_str bypasses max length validation", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"}], "declared_in_manifest": true}
+   91 | 
+   92 |     if (crypto_box_seal_open(decrypted.data(), encrypted.data(),
+   93 |                              encrypted.size(), localPublic.key.data(),
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+_file_excerpt · [src/crypto/Curve25519.h](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/crypto/Curve25519.h#L68) · line 68 · SHA-256 f27b223eed332715f3f78200493b252757d707bf6e4d259d941d031fb74aad47_
 
-**Recommendation.** Upgrade to a fixed version (25.0.1).
+```
+   67 | 
+   68 |     if (crypto_box_seal(ciphertext.data(), bin.data(), bin.size(),
+   69 |                         remotePublic.key.data()) != 0)
+```
 
-**Retest procedure.** Re-run the dependency scan after upgrading.
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c#L24) · line 24 · SHA-256 6cd1023b052e5d75af0d9e6efd77c24549cbc46dc30c021ea143fdea3a34159d_
 
-### QSI-2026-50465 — Quantum-vulnerable Ed25519: transaction and message signing (13 file(s))
+```
+   23 | int
+   24 | crypto_box_seal(unsigned char *c, const unsigned char *m,
+   25 |                 unsigned long long mlen, const unsigned char *pk)
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c#L32) · line 32 · SHA-256 7639098c5e359f826c9a3a9916473df34aeaeacbae782ff962a91a2774a1d37e_
+
+```
+   31 | 
+   32 |     if (crypto_box_keypair(epk, esk) != 0) {
+   33 |         return -1; /* LCOV_EXCL_LINE */
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c#L37) · line 37 · SHA-256 92cb47abc1cd37fd5f4e98b55404e12ea7912affdc263b65e0bc81ef3576b7b5_
+
+```
+   36 |     _crypto_box_seal_nonce(nonce, epk, pk);
+   37 |     ret = crypto_box_easy(c + crypto_box_PUBLICKEYBYTES, m, mlen,
+   38 |                           nonce, pk, esk);
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/include/sodium/crypto_box.h](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/include/sodium/crypto_box.h#L57) · line 57 · SHA-256 1e27fc2ee2b495c03ffc60eb0aec55dd21579565e536b07d5739843e21d2005d_
+
+```
+   56 | SODIUM_EXPORT
+   57 | int crypto_box_keypair(unsigned char *pk, unsigned char *sk)
+   58 |             __attribute__ ((nonnull));
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/include/sodium/crypto_box.h](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/include/sodium/crypto_box.h#L61) · line 61 · SHA-256 2d75653327acc1784cec0c308c546e62a88d9a02a31ab1cfaf49b486aee88ddb_
+
+```
+   60 | SODIUM_EXPORT
+   61 | int crypto_box_easy(unsigned char *c, const unsigned char *m,
+   62 |                     unsigned long long mlen, const unsigned char *n,
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/include/sodium/crypto_box.h](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/include/sodium/crypto_box.h#L67) · line 67 · SHA-256 b2897720b81df8bb7420e295af465bf6f7b16883bdf0034d64fda9ca3792e0e1_
+
+```
+   66 | SODIUM_EXPORT
+   67 | int crypto_box_open_easy(unsigned char *m, const unsigned char *c,
+   68 |                          unsigned long long clen, const unsigned char *n,
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-70125 — Quantum-vulnerable Ed25519: transaction and message signing (20 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:transaction_signing`
 - Data source: src/crypto/SignerKey.cpp
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
-19 reference(s) to Ed25519 across 13 file(s), e.g. src/crypto/SignerKey.cpp:132. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
+27 reference(s) to Ed25519 across 20 file(s), e.g. src/crypto/SignerKey.cpp:132. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -455,233 +462,17 @@ _file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/host.rs](https://git
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50468 — Quantum-vulnerable ECDSA: transaction and message signing (8 file(s))
-
-- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
-- Affected asset: `source-code:ECDSA:transaction_signing`
-- Data source: src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs
-- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 35.6 / 100
-- CVSS v3.1: not applicable
-
-12 reference(s) to ECDSA across 8 file(s), e.g. src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs:7. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.
-
-**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
-
-**Reproduction steps.**
-
-```
-Open src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs:7 and inspect the quoted lines; the evidence lists further files.
-```
-
-**Evidence.**
-
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs#L7) · line 7 · SHA-256 92080872f39f646ca72af7f62a1a86aafc23f66369b0c021ba531097dc6e1f43_
-
-```
-    6 | };
-    7 | use k256::ecdsa::{RecoveryId, Signature};
-    8 | 
-```
-
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs#L28) · line 28 · SHA-256 f3357cb7a595c1e3ce6deec4fed0973bae3735ea3092adff5321706ae9d88f8c_
-
-```
-   27 |             host.recover_key_ecdsa_secp256k1_internal(&sample.hash, &sample.sig, sample.rid)
-   28 |                 .expect("recover ecdsa secp256k1 key"),
-   29 |         );
-```
-
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs#L6) · line 6 · SHA-256 58340089301d1dbfa155c975109ed0bf7958615b3c0a53cda374c00df04c04a4_
-
-```
-    5 | };
-    6 | use k256::ecdsa::{Signature, VerifyingKey};
-    7 | use std::hint::black_box;
-```
-
-_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs#L7) · line 7 · SHA-256 92080872f39f646ca72af7f62a1a86aafc23f66369b0c021ba531097dc6e1f43_
-
-```
-    6 | };
-    7 | use k256::ecdsa::{RecoveryId, Signature};
-    8 | 
-```
-
-_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs#L28) · line 28 · SHA-256 f3357cb7a595c1e3ce6deec4fed0973bae3735ea3092adff5321706ae9d88f8c_
-
-```
-   27 |             host.recover_key_ecdsa_secp256k1_internal(&sample.hash, &sample.sig, sample.rid)
-   28 |                 .expect("recover ecdsa secp256k1 key"),
-   29 |         );
-```
-
-_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs#L6) · line 6 · SHA-256 58340089301d1dbfa155c975109ed0bf7958615b3c0a53cda374c00df04c04a4_
-
-```
-    5 | };
-    6 | use k256::ecdsa::{Signature, VerifyingKey};
-    7 | use std::hint::black_box;
-```
-
-_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs#L7) · line 7 · SHA-256 92080872f39f646ca72af7f62a1a86aafc23f66369b0c021ba531097dc6e1f43_
-
-```
-    6 | };
-    7 | use k256::ecdsa::{RecoveryId, Signature};
-    8 | 
-```
-
-_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs#L28) · line 28 · SHA-256 f3357cb7a595c1e3ce6deec4fed0973bae3735ea3092adff5321706ae9d88f8c_
-
-```
-   27 |             host.recover_key_ecdsa_secp256k1_internal(&sample.hash, &sample.sig, sample.rid)
-   28 |                 .expect("recover ecdsa secp256k1 key"),
-   29 |         );
-```
-
-_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs#L6) · line 6 · SHA-256 58340089301d1dbfa155c975109ed0bf7958615b3c0a53cda374c00df04c04a4_
-
-```
-    5 | };
-    6 | use k256::ecdsa::{Signature, VerifyingKey};
-    7 | use std::hint::black_box;
-```
-
-_file_excerpt · [src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs#L7) · line 7 · SHA-256 92080872f39f646ca72af7f62a1a86aafc23f66369b0c021ba531097dc6e1f43_
-
-```
-    6 | };
-    7 | use k256::ecdsa::{RecoveryId, Signature};
-    8 | 
-```
-
-**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
-
-**Recommendation.** Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them.
-
-**Retest procedure.** Re-run the inventory after refactoring.
-
-### QSI-2026-50463 — Quantum-vulnerable X25519: role not determined (9 file(s))
-
-- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
-- Affected asset: `source-code:X25519:general`
-- Data source: src/crypto/Curve25519.cpp
-- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 34.2 / 100
-- CVSS v3.1: not applicable
-
-18 reference(s) to X25519 across 9 file(s), e.g. src/crypto/Curve25519.cpp:35. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
-
-**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
-
-**Reproduction steps.**
-
-```
-Open src/crypto/Curve25519.cpp:35 and inspect the quoted lines; the evidence lists further files.
-```
-
-**Evidence.**
-
-_file_excerpt · [src/crypto/Curve25519.cpp](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/crypto/Curve25519.cpp#L35) · line 35 · SHA-256 34b5a7f361a2076f165704d19d6c8bc72a57bc0f04a50f154d86825ae7804ecb_
-
-```
-   34 |     Curve25519Public out;
-   35 |     if (crypto_scalarmult_base(out.key.data(), sec.key.data()) != 0)
-   36 |     {
-```
-
-_file_excerpt · [src/crypto/Curve25519.cpp](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/crypto/Curve25519.cpp#L60) · line 60 · SHA-256 f99598248d34bcd27601da554c7848d301156064073d000fb82f753cc5220c7f_
-
-```
-   59 |     unsigned char q[crypto_scalarmult_BYTES];
-   60 |     if (crypto_scalarmult(q, localSecret.key.data(), remotePublic.key.data()) !=
-   61 |         0)
-```
-
-_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box.c#L72) · line 72 · SHA-256 c0013e4cf7927fd70e25378a8286496ad969d4b79b00df8c55a6e5409c688412_
-
-```
-   71 | int
-   72 | crypto_box_keypair(unsigned char *pk, unsigned char *sk)
-   73 | {
-```
-
-_file_excerpt · [lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c#L7) · line 7 · SHA-256 b83e11b5df3ca6749d82125bb5fd506677971c2838c5fa944770caa7bf54b093_
-
-```
-    6 | #include "crypto_kx.h"
-    7 | #include "crypto_scalarmult.h"
-    8 | #include "private/common.h"
-```
-
-_file_excerpt · [lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c#L19) · line 19 · SHA-256 e7a0f139312c3eacae72fffe977326fc3f794ebf892a4122f800b74e7814c806_
-
-```
-   18 |                        seed, crypto_kx_SEEDBYTES, NULL, 0);
-   19 |     return crypto_scalarmult_base(pk, sk);
-   20 | }
-```
-
-_file_excerpt · [lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c#L23) · line 23 · SHA-256 5383dc5a21d6f55f1471d2781d4cf72a3ddd9273156da5e2c116be73263793ca_
-
-```
-   22 | int
-   23 | crypto_kx_keypair(unsigned char pk[crypto_kx_PUBLICKEYBYTES],
-   24 |                   unsigned char sk[crypto_kx_SECRETKEYBYTES])
-```
-
-_file_excerpt · [lib/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c#L2) · line 2 · SHA-256 9e041e272488a8a0e015c3ed4d2f88cc794e4a4624edd654c3479fd30584e19e_
-
-```
-    1 | 
-    2 | #include "crypto_scalarmult.h"
-    3 | 
-```
-
-_file_excerpt · [lib/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c#L11) · line 11 · SHA-256 590a3b390a9b88adc1097caf758a9fb4db7943d6aad90aa926c13e3b4fc3517b_
-
-```
-   10 | int
-   11 | crypto_scalarmult_base(unsigned char *q, const unsigned char *n)
-   12 | {
-```
-
-_file_excerpt · [lib/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c#L17) · line 17 · SHA-256 f6246df4fcb69f3a7aa66b422cfd40eb0895a3f3e743fd5effbb0a50ab21c7d0_
-
-```
-   16 | int
-   17 | crypto_scalarmult(unsigned char *q, const unsigned char *n,
-   18 |                   const unsigned char *p)
-```
-
-_file_excerpt · [lib/libsodium/src/libsodium/include/sodium.h](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/include/sodium.h#L34) · line 34 · SHA-256 1309d78496f4478e5aad9c0b0a2ff383888c6e5db2568d5c032018177c4220d9_
-
-```
-   33 | #include "sodium/crypto_pwhash_argon2i.h"
-   34 | #include "sodium/crypto_scalarmult.h"
-   35 | #include "sodium/crypto_scalarmult_curve25519.h"
-```
-
-**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
-
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
-
-**Retest procedure.** Re-run the inventory after refactoring.
-
-### QSI-2026-50464 — Quantum-vulnerable Ed25519: role not determined (36 file(s))
+### QSI-2026-70124 — Quantum-vulnerable Ed25519: role not determined (42 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:general`
 - Data source: src/crypto/SecretKey.cpp
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-144 reference(s) to Ed25519 across 36 file(s), e.g. src/crypto/SecretKey.cpp:117. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+199 reference(s) to Ed25519 across 42 file(s), e.g. src/crypto/SecretKey.cpp:117. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
@@ -741,36 +532,36 @@ _file_excerpt · [src/rust/src/lib.rs](https://github.com/stellar/stellar-core/b
    33 | mod i128;
 ```
 
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/compute_ed25519_pubkey.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/compute_ed25519_pubkey.rs#L3) · line 3 · SHA-256 74b96e0e9b3aa5141b6dd1b7ed5f7590736faade905cb0fa9e3ea1fc04b5a809_
+_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/events/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/events/mod.rs#L30) · line 30 · SHA-256 3482bc89aebfeb8ad0d9b9651d72695d317c56f48b7ac7efad2d530f58e7f910_
 
 ```
-    2 | 
-    3 | use ed25519_dalek::VerifyingKey;
-    4 | 
+   29 |             PublicKeyTypeEd25519(e) => {
+   30 |                 let strkey = stellar_strkey::ed25519::PublicKey(e.0);
+   31 |                 write!(f, "{}", strkey)
 ```
 
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/mod.rs#L21) · line 21 · SHA-256 896d377622abe317555acc54017eba72d23da32f1211a37e108ec0886b7d6a05_
+_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs#L23) · line 23 · SHA-256 ddb462d6115e163c35e243115f3bc619bd60bfe6638fd002b2c13287a9bab565_
 
 ```
-   20 | 
-   21 | pub use compute_ed25519_pubkey::*;
-   22 | pub use compute_keccak256_hash::*;
+   22 |     // Ed25519 functions
+   23 |     pub(crate) fn ed25519_signature_from_bytesobj_input(
+   24 |         &self,
 ```
 
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/mod.rs#L36) · line 36 · SHA-256 d911560d331b33e40bd6926211e316361654845f296c6a6fa78e8182135b9fa5_
+_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs#L27) · line 27 · SHA-256 d2869c655c199e7cffd42ac42a8095e65b42bb4f4e900882118c483635311a76_
 
 ```
-   35 | pub use verify_ecdsa_secp256r1_sig::*;
-   36 | pub use verify_ed25519_sig::*;
-   37 | pub use visit_object::*;
+   26 |         sig: BytesObject,
+   27 |     ) -> Result<ed25519_dalek::Signature, HostError> {
+   28 |         self.fixed_length_bytes_from_bytesobj_input::<ed25519_dalek::Signature, {ed25519_dalek::SIGNATURE_LENGTH}>(name, sig)
 ```
 
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/verify_ed25519_sig.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/verify_ed25519_sig.rs#L7) · line 7 · SHA-256 27fd12545ba8cdbed39e35e8e33d4ec4344551df83db28052eb1ef64d82b2e13_
+_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs#L28) · line 28 · SHA-256 ca29817b83744b80717dabb841e5c2d0bb285ba533260973df5203ab2e493b43_
 
 ```
-    6 | };
-    7 | use ed25519_dalek::{Signature, VerifyingKey};
-    8 | 
+   27 |     ) -> Result<ed25519_dalek::Signature, HostError> {
+   28 |         self.fixed_length_bytes_from_bytesobj_input::<ed25519_dalek::Signature, {ed25519_dalek::SIGNATURE_LENGTH}>(name, sig)
+   29 |     }
 ```
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
@@ -779,83 +570,27 @@ _file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_typ
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50469 — Quantum-vulnerable ECDSA: role not determined (24 file(s))
+### QSI-2026-70129 — Quantum-vulnerable ECDSA: role not determined (10 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:general`
-- Data source: src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/sec1_decode_point_uncompressed.rs
+- Data source: src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-92 reference(s) to ECDSA across 24 file(s), e.g. src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/sec1_decode_point_uncompressed.rs:5. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+150 reference(s) to ECDSA across 10 file(s), e.g. src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs:86. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
 **Reproduction steps.**
 
 ```
-Open src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/sec1_decode_point_uncompressed.rs:5 and inspect the quoted lines; the evidence lists further files.
+Open src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs:86 and inspect the quoted lines; the evidence lists further files.
 ```
 
 **Evidence.**
-
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/sec1_decode_point_uncompressed.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/sec1_decode_point_uncompressed.rs#L5) · line 5 · SHA-256 7d2cb0b1b110ea53e52a6a1c0f0e5651f2b202b8ee2d8a87a785a863cef85eac_
-
-```
-    4 | };
-    5 | use p256::ecdsa::VerifyingKey;
-    6 | use std::hint::black_box;
-```
-
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/verify_ecdsa_secp256r1_sig.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/verify_ecdsa_secp256r1_sig.rs#L5) · line 5 · SHA-256 f2d53d01d18c1fcc2292c319846326c466197df63a11674ca35578b3d82a2a58_
-
-```
-    4 | };
-    5 | use p256::ecdsa::{Signature, VerifyingKey};
-    6 | use std::hint::black_box;
-```
-
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256r1_recover.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256r1_recover.rs#L7) · line 7 · SHA-256 f935f9980262fe702e4e637a6cf0d94ad4f11c566858c98586bc13d04001bcb0_
-
-```
-    6 | use ecdsa::RecoveryId;
-    7 | use p256::ecdsa::Signature;
-    8 | use std::hint::black_box;
-```
-
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/sec1_decode_point_compressed.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/sec1_decode_point_compressed.rs#L5) · line 5 · SHA-256 198adb0a3b79fd9b102dd1d8010f7ec744f8079e2a92651a7102cc7ae2294827_
-
-```
-    4 | };
-    5 | use p256::ecdsa::VerifyingKey;
-    6 | 
-```
-
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/util.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/util.rs#L12) · line 12 · SHA-256 ae5512776b1eff8b7ccfcfb61c0d70042d1f24134c5c6eda6ece2ae4ae526f1e_
-
-```
-   11 |         &self,
-   12 |         verifying_key: &k256::ecdsa::VerifyingKey,
-   13 |         msg_hash: &Hash,
-```
-
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/util.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/util.rs#L22) · line 22 · SHA-256 993641d576de59cd5cd5c46079bf94b0b97dd9b3daf2fa32acbb1a0ac59b3d3e_
-
-```
-   21 |                     ScErrorCode::InvalidInput,
-   22 |                     "failed secp256r1 verification",
-   23 |                     &[],
-```
-
-_file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/cost_runner/util.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/cost_runner/util.rs#L35) · line 35 · SHA-256 50fcd60c33b696e792d7360322abca7b4a8d38f256054a0598d0e767569d7ccc_
-
-```
-   34 |         let recovered_key =
-   35 |             p256::ecdsa::VerifyingKey::recover_from_prehash(msg_hash.as_slice(), &sig, rid)
-   36 |                 .map_err(|_| {
-```
 
 _file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs#L86) · line 86 · SHA-256 3dcc374d93ecf28ae4784c8385574da8fed9f0cada9ff3a5ec5b0bc637f24140_
 
@@ -881,123 +616,89 @@ _file_excerpt · [src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs](http
   108 |         use sec1::point::Tag;
 ```
 
+_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs#L87) · line 87 · SHA-256 ee38ca75aeab7d45079486a3f2e668541a7d3e6cde9298eff439c57a287b35c7_
+
+```
+   86 |         &self,
+   87 |         verifying_key: &p256::ecdsa::VerifyingKey,
+   88 |         msg_hash: &Hash,
+```
+
+_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs#L99) · line 99 · SHA-256 b0b053f59adc19cded2f388464132504b29b2fc471d274b9a86cdb06119a1c99_
+
+```
+   98 |                     ScErrorCode::InvalidInput,
+   99 |                     "failed secp256r1 verification",
+  100 |                     &[],
+```
+
+_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs#L108) · line 108 · SHA-256 5ba2cc7df1c252dd358dc97660a5fc8e5d69f2b84c1be8a0233dece6e420b8d5_
+
+```
+  107 |         bytes: &[u8],
+  108 |     ) -> Result<p256::ecdsa::VerifyingKey, HostError> {
+  109 |         use sec1::point::Tag;
+```
+
+_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs#L87) · line 87 · SHA-256 ee38ca75aeab7d45079486a3f2e668541a7d3e6cde9298eff439c57a287b35c7_
+
+```
+   86 |         &self,
+   87 |         verifying_key: &p256::ecdsa::VerifyingKey,
+   88 |         msg_hash: &Hash,
+```
+
+_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs#L99) · line 99 · SHA-256 b0b053f59adc19cded2f388464132504b29b2fc471d274b9a86cdb06119a1c99_
+
+```
+   98 |                     ScErrorCode::InvalidInput,
+   99 |                     "failed secp256r1 verification",
+  100 |                     &[],
+```
+
+_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs#L108) · line 108 · SHA-256 5ba2cc7df1c252dd358dc97660a5fc8e5d69f2b84c1be8a0233dece6e420b8d5_
+
+```
+  107 |         bytes: &[u8],
+  108 |     ) -> Result<p256::ecdsa::VerifyingKey, HostError> {
+  109 |         use sec1::point::Tag;
+```
+
+_file_excerpt · [src/rust/soroban/p24/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p24/soroban-env-host/src/crypto/mod.rs#L87) · line 87 · SHA-256 ee38ca75aeab7d45079486a3f2e668541a7d3e6cde9298eff439c57a287b35c7_
+
+```
+   86 |         &self,
+   87 |         verifying_key: &p256::ecdsa::VerifyingKey,
+   88 |         msg_hash: &Hash,
+```
+
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
 **Recommendation.** Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50470 — Quantum-vulnerable Ed25519: authentication and identity (certificates, tokens, device attestation) (3 file(s))
-
-- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
-- Affected asset: `source-code:Ed25519:authentication`
-- Data source: src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs
-- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 34.2 / 100
-- CVSS v3.1: not applicable
-
-3 reference(s) to Ed25519 across 3 file(s), e.g. src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs:33. Role, judged from paths, function names and nearby code: authentication and identity (certificates, tokens, device attestation). Short-lived authentication stays safe until a CRQC exists; long-lived identities (device attestation, CA and SSH keys) need a plan earlier.
-
-**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
-
-**Reproduction steps.**
-
-```
-Open src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs:33 and inspect the quoted lines; the evidence lists further files.
-```
-
-**Evidence.**
-
-_file_excerpt · [src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs#L33) · line 33 · SHA-256 304dbfe7372763418ad046fb11f27c77b2f1ff85af31a304470b3ab55e541259_
-
-```
-   32 |         env.crypto()
-   33 |             .ed25519_verify(&public_key, &signature_payload.into(), &signature);
-   34 |     }
-```
-
-_file_excerpt · [src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs#L33) · line 33 · SHA-256 304dbfe7372763418ad046fb11f27c77b2f1ff85af31a304470b3ab55e541259_
-
-```
-   32 |         env.crypto()
-   33 |             .ed25519_verify(&public_key, &signature_payload.into(), &signature);
-   34 |     }
-```
-
-_file_excerpt · [src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs#L33) · line 33 · SHA-256 304dbfe7372763418ad046fb11f27c77b2f1ff85af31a304470b3ab55e541259_
-
-```
-   32 |         env.crypto()
-   33 |             .ed25519_verify(&public_key, &signature_payload.into(), &signature);
-   34 |     }
-```
-
-**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
-
-**Recommendation.** Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them.
-
-**Retest procedure.** Re-run the inventory after refactoring.
-
-### QSI-2026-50471 — Quantum-vulnerable BLS12-381: role not determined (12 file(s))
+### QSI-2026-70130 — Quantum-vulnerable BLS12-381: role not determined (15 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:BLS12-381:general`
-- Data source: src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs
+- Data source: src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
-18 reference(s) to BLS12-381 across 12 file(s), e.g. src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs:6. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+27 reference(s) to BLS12-381 across 15 file(s), e.g. src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs:20. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
 **Reproduction steps.**
 
 ```
-Open src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs:6 and inspect the quoted lines; the evidence lists further files.
+Open src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs:20 and inspect the quoted lines; the evidence lists further files.
 ```
 
 **Evidence.**
-
-_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs#L6) · line 6 · SHA-256 cbe62e9967b82476495c9289979771bf8833f7794b9da7dff040caf4695bf1f8_
-
-```
-    5 |     cost_runner::{CostRunner, CostType},
-    6 |     crypto::bls12_381::FP_SERIALIZED_SIZE,
-    7 |     impl_const_cost_runner_for_bls_consume_sample, impl_const_cost_runner_for_bls_deref_sample,
-```
-
-_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/mod.rs#L1) · line 1 · SHA-256 efbd8cc16388e85c4398fca007e662d5a95ad2f4b6ccbeab99e246366a6a2d54_
-
-```
-    1 | mod bls12_381;
-    2 | mod compute_ed25519_pubkey;
-```
-
-_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/mod.rs#L22) · line 22 · SHA-256 5b8e0290b587c95f0e51fb26254a581f2cdd8890650bf4a8e5a2e70cf5f82547_
-
-```
-   21 | 
-   22 | pub use bls12_381::*;
-   23 | pub use compute_ed25519_pubkey::*;
-```
-
-_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/mod.rs#L1) · line 1 · SHA-256 61704a40c8060cf429540fade251e2c1e888ad9950384d99454d1671677606d7_
-
-```
-    1 | mod bls12_381;
-    2 | mod decode_secp256r1_sig;
-```
-
-_file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/mod.rs#L9) · line 9 · SHA-256 38ff3b522b1267ca4d3296c833e5512d6bc78f147cee0494ec3d69896b690949_
-
-```
-    8 | 
-    9 | pub use bls12_381::*;
-   10 | pub use decode_secp256r1_sig::*;
-```
 
 _file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs#L20) · line 20 · SHA-256 cb3233be2ba455f96d95e9eb30bedc835251c0ae5a3be3312a24a81176a30702_
 
@@ -1007,49 +708,199 @@ _file_excerpt · [src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs](https
    21 | 
 ```
 
-_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs#L6) · line 6 · SHA-256 cbe62e9967b82476495c9289979771bf8833f7794b9da7dff040caf4695bf1f8_
+_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs#L20) · line 20 · SHA-256 cb3233be2ba455f96d95e9eb30bedc835251c0ae5a3be3312a24a81176a30702_
 
 ```
-    5 |     cost_runner::{CostRunner, CostType},
-    6 |     crypto::bls12_381::FP_SERIALIZED_SIZE,
-    7 |     impl_const_cost_runner_for_bls_consume_sample, impl_const_cost_runner_for_bls_deref_sample,
-```
-
-_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/mod.rs#L1) · line 1 · SHA-256 efbd8cc16388e85c4398fca007e662d5a95ad2f4b6ccbeab99e246366a6a2d54_
-
-```
-    1 | mod bls12_381;
-    2 | mod compute_ed25519_pubkey;
-```
-
-_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/mod.rs#L22) · line 22 · SHA-256 5b8e0290b587c95f0e51fb26254a581f2cdd8890650bf4a8e5a2e70cf5f82547_
-
-```
+   19 | use generic_array::ArrayLength;
+   20 | pub(crate) mod bls12_381;
    21 | 
-   22 | pub use bls12_381::*;
-   23 | pub use compute_ed25519_pubkey::*;
 ```
 
-_file_excerpt · [src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/mod.rs#L1) · line 1 · SHA-256 61704a40c8060cf429540fade251e2c1e888ad9950384d99454d1671677606d7_
+_file_excerpt · [src/rust/soroban/p24/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p24/soroban-env-host/src/crypto/mod.rs#L20) · line 20 · SHA-256 cb3233be2ba455f96d95e9eb30bedc835251c0ae5a3be3312a24a81176a30702_
 
 ```
-    1 | mod bls12_381;
-    2 | mod decode_secp256r1_sig;
+   19 | use generic_array::ArrayLength;
+   20 | pub(crate) mod bls12_381;
+   21 | 
+```
+
+_file_excerpt · [src/rust/soroban/p25/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p25/soroban-env-host/src/crypto/mod.rs#L23) · line 23 · SHA-256 7990a12f3e16bfef9c4846c4ef99db1fac6a5217e5e22db8ff01a957ee395551_
+
+```
+   22 | use generic_array::ArrayLength;
+   23 | pub(crate) mod bls12_381;
+   24 | pub(crate) mod bn254;
+```
+
+_file_excerpt · [src/rust/soroban/p25/soroban-env-host/src/host.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p25/soroban-env-host/src/host.rs#L3287) · line 3287 · SHA-256 eabc1099bc74eb32165b19dcd824c26eafb8dcbb73d1a424e35a8b58122ec205_
+
+```
+ 3286 | 
+ 3287 |         if self.symbol_matches("BLS12_381".as_bytes(), field)? {
+ 3288 |             self.poseidon_permutation_impl::<BlsScalar>(
+```
+
+_file_excerpt · [src/rust/soroban/p25/soroban-env-host/src/host.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p25/soroban-env-host/src/host.rs#L3311) · line 3311 · SHA-256 a2d28376fa4b9986c6c6cf8058720352f0888c10a08a551bdedb39736d74eeb1_
+
+```
+ 3310 |                 ScErrorCode::InvalidInput,
+ 3311 |                 "poseidon_permutation: invalid field symbol, must be 'BLS12_381' or 'BN254'",
+ 3312 |                 &[field.to_val()],
+```
+
+_file_excerpt · [src/rust/soroban/p25/soroban-env-host/src/host.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p25/soroban-env-host/src/host.rs#L3337) · line 3337 · SHA-256 df6f5ab15ec0a2424b03c2defe0d6d537f4dac11052abf06d4c217ef2cb19d9a_
+
+```
+ 3336 | 
+ 3337 |         if self.symbol_matches("BLS12_381".as_bytes(), field)? {
+ 3338 |             self.poseidon2_permutation_impl::<BlsScalar>(
+```
+
+_file_excerpt · [src/rust/soroban/p26/soroban-env-host/src/crypto/mod.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p26/soroban-env-host/src/crypto/mod.rs#L23) · line 23 · SHA-256 7990a12f3e16bfef9c4846c4ef99db1fac6a5217e5e22db8ff01a957ee395551_
+
+```
+   22 | use generic_array::ArrayLength;
+   23 | pub(crate) mod bls12_381;
+   24 | pub(crate) mod bn254;
+```
+
+_file_excerpt · [src/rust/soroban/p26/soroban-env-host/src/host.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p26/soroban-env-host/src/host.rs#L3495) · line 3495 · SHA-256 a97915ad00c8d47ed02b2095b7cfb560d5a460ced57f395c0a58db55de0e23ce_
+
+```
+ 3494 | 
+ 3495 |         if self.symbol_matches("BLS12_381".as_bytes(), field)? {
+ 3496 |             self.poseidon_permutation_impl::<BlsScalar>(
+```
+
+_file_excerpt · [src/rust/soroban/p26/soroban-env-host/src/host.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p26/soroban-env-host/src/host.rs#L3519) · line 3519 · SHA-256 8679525a3a3e7065b6a72c60c2d5957a157757521d87fd12d72ea5b0d116246a_
+
+```
+ 3518 |                 ScErrorCode::InvalidInput,
+ 3519 |                 "poseidon_permutation: invalid field symbol, must be 'BLS12_381' or 'BN254'",
+ 3520 |                 &[field.to_val()],
 ```
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Classify each usage, record data lifetimes, and plan migration to a post-quantum algorithm; introduce an abstraction layer for crypto-agility.
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to the post-quantum signature scheme that the network or protocol adopts; introduce an abstraction layer for crypto-agility.
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50503 — serde_with 3.18.0 is affected by GHSA-7gcf-g7xr-8hxj
+### QSI-2026-70131 — Quantum-vulnerable BN254 (alt_bn128): role not determined (6 file(s))
+
+- Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
+- Affected asset: `source-code:BN254 (alt_bn128):general`
+- Data source: src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 34.2 / 100
+- CVSS v3.1: not applicable
+
+30 reference(s) to BN254 (alt_bn128) across 6 file(s), e.g. src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs:4. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
+
+**Reproduction steps.**
+
+```
+Open src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs:4 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs#L4) · line 4 · SHA-256 f7bf8b218395ce977ab90e65b7e49029f29344afa5b619dacdde20dd077539fd_
+
+```
+    3 | 
+    4 | use ark_bn254::{Bn254, Fq as Fp, Fq12, Fq2 as Fp2, Fr, G1Affine, G1Projective, G2Affine};
+    5 | use ark_ec::AffineRepr;
+```
+
+_file_excerpt · [src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs#L477) · line 477 · SHA-256 15d4eb73a360abf51f2f7eb016a95fee3fb8edeeb3c89fca6ee13e715666bb68_
+
+```
+  476 |         vp2: &Vec<G2Affine>,
+  477 |     ) -> Result<PairingOutput<Bn254>, HostError> {
+  478 |         self.charge_budget(ContractCostType::Bn254Pairing, Some(vp1.len() as u64))?;
+```
+
+_file_excerpt · [src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs#L511) · line 511 · SHA-256 9c53c73abe7a43c05ee700fd5f3796cd7e6af9dc33a1c2d02a999d751108ff57_
+
+```
+  510 |         // every panic condition has been excluded.
+  511 |         let mlo = Bn254::multi_miller_loop(vp1, vp2);
+  512 |         // final_exponentiation returning None means the `mlo.0.is_zero()`
+```
+
+_file_excerpt · [src/rust/soroban/p26/soroban-env-host/src/crypto/bn254.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p26/soroban-env-host/src/crypto/bn254.rs#L4) · line 4 · SHA-256 f7bf8b218395ce977ab90e65b7e49029f29344afa5b619dacdde20dd077539fd_
+
+```
+    3 | 
+    4 | use ark_bn254::{Bn254, Fq as Fp, Fq12, Fq2 as Fp2, Fr, G1Affine, G1Projective, G2Affine};
+    5 | use ark_ec::AffineRepr;
+```
+
+_file_excerpt · [src/rust/soroban/p26/soroban-env-host/src/crypto/bn254.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p26/soroban-env-host/src/crypto/bn254.rs#L526) · line 526 · SHA-256 a4274c7c0a1836e3effc17a944587fc4523bc97379c56241b9941d97db383452_
+
+```
+  525 |         vp2: &Vec<G2Affine>,
+  526 |     ) -> Result<PairingOutput<Bn254>, HostError> {
+  527 |         self.charge_budget(ContractCostType::Bn254Pairing, Some(vp1.len() as u64))?;
+```
+
+_file_excerpt · [src/rust/soroban/p26/soroban-env-host/src/crypto/bn254.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p26/soroban-env-host/src/crypto/bn254.rs#L560) · line 560 · SHA-256 05f2a34a6c508f13012111c63e0e6e88430ec4b4a066bf4716afa2a06874d00d_
+
+```
+  559 |         // every panic condition has been excluded.
+  560 |         let mlo = Bn254::multi_miller_loop(vp1, vp2);
+  561 |         // final_exponentiation returning None means the `mlo.0.is_zero()`
+```
+
+_file_excerpt · [src/rust/soroban/p27/soroban-env-host/src/crypto/bn254.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p27/soroban-env-host/src/crypto/bn254.rs#L4) · line 4 · SHA-256 f7bf8b218395ce977ab90e65b7e49029f29344afa5b619dacdde20dd077539fd_
+
+```
+    3 | 
+    4 | use ark_bn254::{Bn254, Fq as Fp, Fq12, Fq2 as Fp2, Fr, G1Affine, G1Projective, G2Affine};
+    5 | use ark_ec::AffineRepr;
+```
+
+_file_excerpt · [src/rust/soroban/p27/soroban-env-host/src/crypto/bn254.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p27/soroban-env-host/src/crypto/bn254.rs#L526) · line 526 · SHA-256 a4274c7c0a1836e3effc17a944587fc4523bc97379c56241b9941d97db383452_
+
+```
+  525 |         vp2: &Vec<G2Affine>,
+  526 |     ) -> Result<PairingOutput<Bn254>, HostError> {
+  527 |         self.charge_budget(ContractCostType::Bn254Pairing, Some(vp1.len() as u64))?;
+```
+
+_file_excerpt · [src/rust/soroban/p27/soroban-env-host/src/crypto/bn254.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p27/soroban-env-host/src/crypto/bn254.rs#L560) · line 560 · SHA-256 05f2a34a6c508f13012111c63e0e6e88430ec4b4a066bf4716afa2a06874d00d_
+
+```
+  559 |         // every panic condition has been excluded.
+  560 |         let mlo = Bn254::multi_miller_loop(vp1, vp2);
+  561 |         // final_exponentiation returning None means the `mlo.0.is_zero()`
+```
+
+_file_excerpt · [src/rust/soroban/p28/soroban-env-host/src/crypto/bn254.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p28/soroban-env-host/src/crypto/bn254.rs#L4) · line 4 · SHA-256 f7bf8b218395ce977ab90e65b7e49029f29344afa5b619dacdde20dd077539fd_
+
+```
+    3 | 
+    4 | use ark_bn254::{Bn254, Fq as Fp, Fq12, Fq2 as Fp2, Fr, G1Affine, G1Projective, G2Affine};
+    5 | use ark_ec::AffineRepr;
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to the post-quantum signature scheme that the network or protocol adopts; introduce an abstraction layer for crypto-agility.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-70170 — serde_with 3.18.0 is affected by GHSA-7gcf-g7xr-8hxj
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/serde_with@3.18.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: not applicable
 
@@ -1077,13 +928,13 @@ _tool_output · [OSV.dev GHSA-7gcf-g7xr-8hxj](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50512 — serde_with 3.4.0 is affected by GHSA-7gcf-g7xr-8hxj
+### QSI-2026-70180 — serde_with 3.4.0 is affected by GHSA-7gcf-g7xr-8hxj
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/serde_with@3.4.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: not applicable
 
@@ -1111,13 +962,13 @@ _tool_output · [OSV.dev GHSA-7gcf-g7xr-8hxj](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50513 — time 0.3.30 is affected by GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009)
+### QSI-2026-70181 — time 0.3.30 is affected by GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/time@0.3.30`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: not applicable
 
@@ -1145,13 +996,13 @@ _tool_output · [OSV.dev GHSA-r6v5-fh4h-64xc](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50523 — serde_with 3.12.0 is affected by GHSA-7gcf-g7xr-8hxj
+### QSI-2026-70185 — serde_with 3.12.0 is affected by GHSA-7gcf-g7xr-8hxj
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/serde_with@3.12.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: not applicable
 
@@ -1179,13 +1030,13 @@ _tool_output · [OSV.dev GHSA-7gcf-g7xr-8hxj](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50524 — time 0.3.41 is affected by GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009)
+### QSI-2026-70186 — time 0.3.41 is affected by GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/time@0.3.41`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: not applicable
 
@@ -1213,47 +1064,13 @@ _tool_output · [OSV.dev GHSA-r6v5-fh4h-64xc](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50526 — serde_with 3.14.0 is affected by GHSA-7gcf-g7xr-8hxj
-
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
-- Affected asset: `dependency:crates.io/serde_with@3.14.0`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 33.1 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-7gcf-g7xr-8hxj for crates.io package serde_with at version 3.14.0: serde_with: KeyValueMap serialization panics on empty sequence or map entries. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-7gcf-g7xr-8hxj
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-7gcf-g7xr-8hxj](https://osv.dev/vulnerability/GHSA-7gcf-g7xr-8hxj) · manifest · SHA-256 9a6efbdf7670d9ead9898fb39da9d141ceec2380712ba7d56de6b7ec07c98051_
-
-```
-{"id": "GHSA-7gcf-g7xr-8hxj", "aliases": [], "modified": "2026-09-10T03:51:10.897685062Z", "summary": "serde_with: KeyValueMap serialization panics on empty sequence or map entries", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (3.21.0).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-50462 — Non-cryptographic RNG near security-sensitive identifiers in scripts/OverlaySurvey.py
+### QSI-2026-70122 — Non-cryptographic RNG near security-sensitive identifiers in scripts/OverlaySurvey.py
 
 - Severity: **Medium** · Classification: Potential cryptographic risk · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `file:scripts/OverlaySurvey.py`
 - Data source: scripts/OverlaySurvey.py
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 25.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1285,13 +1102,13 @@ _file_excerpt · [scripts/OverlaySurvey.py](https://github.com/stellar/stellar-c
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-50487 — rand 0.8.5 is affected by GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097)
+### QSI-2026-70149 — rand 0.8.5 is affected by GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/rand@0.8.5`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1319,13 +1136,13 @@ _tool_output · [OSV.dev GHSA-cq8v-f236-94qc](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50504 — soroban-env-host 23.0.1 is affected by GHSA-pm4j-7r4q-ccg8
+### QSI-2026-70171 — soroban-env-host 23.0.1 is affected by GHSA-pm4j-7r4q-ccg8
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/soroban-env-host@23.0.1`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1353,13 +1170,13 @@ _tool_output · [OSV.dev GHSA-pm4j-7r4q-ccg8](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50509 — curve25519-dalek 4.1.1 is affected by GHSA-x4gp-pqpj-f43q (CVE-2024-58262, RUSTSEC-2024-0344)
+### QSI-2026-70176 — curve25519-dalek 4.1.1 is affected by GHSA-x4gp-pqpj-f43q (CVE-2024-58262, RUSTSEC-2024-0344)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/curve25519-dalek@4.1.1`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: 2.9 (`CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N`)
 
@@ -1387,13 +1204,13 @@ _tool_output · [OSV.dev GHSA-x4gp-pqpj-f43q](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50515 — soroban-env-host 21.2.2 is affected by GHSA-pm4j-7r4q-ccg8
+### QSI-2026-70183 — soroban-env-host 21.2.2 is affected by GHSA-pm4j-7r4q-ccg8
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/soroban-env-host@21.2.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1421,47 +1238,13 @@ _tool_output · [OSV.dev GHSA-pm4j-7r4q-ccg8](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50518 — soroban-env-host 20.3.0 is affected by GHSA-pm4j-7r4q-ccg8
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
-- Affected asset: `dependency:crates.io/soroban-env-host@20.3.0`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 39.2 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-pm4j-7r4q-ccg8 for crates.io package soroban-env-host at version 20.3.0: Soroban: Muxed address<->ScVal conversions may break after a conversion failure. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-pm4j-7r4q-ccg8
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-pm4j-7r4q-ccg8](https://osv.dev/vulnerability/GHSA-pm4j-7r4q-ccg8) · manifest · SHA-256 8ec7c5fed3ab66bac5c327dac5ca89326bf6696bcb1164bfd1f8cbbba8eff743_
-
-```
-{"id": "GHSA-pm4j-7r4q-ccg8", "aliases": [], "modified": "2026-03-07T02:47:39.508852Z", "summary": "Soroban: Muxed address<->ScVal conversions may break after a conversion failure", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:U"}], "declared_in_manifest": true}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (26.0.0).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-50520 — soroban-env-host 22.0.0 is affected by GHSA-pm4j-7r4q-ccg8
+### QSI-2026-70184 — soroban-env-host 22.0.0 is affected by GHSA-pm4j-7r4q-ccg8
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/soroban-env-host@22.0.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1489,13 +1272,13 @@ _tool_output · [OSV.dev GHSA-pm4j-7r4q-ccg8](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50525 — soroban-env-host 23.0.0 is affected by GHSA-pm4j-7r4q-ccg8
+### QSI-2026-70187 — soroban-env-host 23.0.0 is affected by GHSA-pm4j-7r4q-ccg8
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/soroban-env-host@23.0.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1523,13 +1306,13 @@ _tool_output · [OSV.dev GHSA-pm4j-7r4q-ccg8](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50528 — soroban-env-host 24.0.0 is affected by GHSA-pm4j-7r4q-ccg8
+### QSI-2026-70188 — soroban-env-host 24.0.0 is affected by GHSA-pm4j-7r4q-ccg8
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/soroban-env-host@24.0.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1557,13 +1340,47 @@ _tool_output · [OSV.dev GHSA-pm4j-7r4q-ccg8](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50492 — tracing-subscriber 0.3.17 is affected by GHSA-xwfj-jgwm-7wp5 (CVE-2025-58160, RUSTSEC-2025-0055)
+### QSI-2026-70190 — soroban-env-host 25.0.0 is affected by GHSA-pm4j-7r4q-ccg8
+
+- Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
+- Affected asset: `dependency:crates.io/soroban-env-host@25.0.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 39.2 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-pm4j-7r4q-ccg8 for crates.io package soroban-env-host at version 25.0.0: Soroban: Muxed address<->ScVal conversions may break after a conversion failure. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-pm4j-7r4q-ccg8
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-pm4j-7r4q-ccg8](https://osv.dev/vulnerability/GHSA-pm4j-7r4q-ccg8) · manifest · SHA-256 8ec7c5fed3ab66bac5c327dac5ca89326bf6696bcb1164bfd1f8cbbba8eff743_
+
+```
+{"id": "GHSA-pm4j-7r4q-ccg8", "aliases": [], "modified": "2026-03-07T02:47:39.508852Z", "summary": "Soroban: Muxed address<->ScVal conversions may break after a conversion failure", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:U"}], "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (26.0.0).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-70156 — tracing-subscriber 0.3.17 is affected by GHSA-xwfj-jgwm-7wp5 (CVE-2025-58160, RUSTSEC-2025-0055)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/tracing-subscriber@0.3.17`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 29.4 / 100
 - CVSS v3.1: not applicable
 
@@ -1591,13 +1408,13 @@ _tool_output · [OSV.dev GHSA-xwfj-jgwm-7wp5](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50514 — tracing-subscriber 0.3.18 is affected by GHSA-xwfj-jgwm-7wp5 (CVE-2025-58160, RUSTSEC-2025-0055)
+### QSI-2026-70182 — tracing-subscriber 0.3.18 is affected by GHSA-xwfj-jgwm-7wp5 (CVE-2025-58160, RUSTSEC-2025-0055)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/tracing-subscriber@0.3.18`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 29.4 / 100
 - CVSS v3.1: not applicable
 
@@ -1625,13 +1442,13 @@ _tool_output · [OSV.dev GHSA-xwfj-jgwm-7wp5](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50485 — keccak 0.1.5 is affected by GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
+### QSI-2026-70147 — keccak 0.1.5 is affected by GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/keccak@0.1.5`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 25.0 / 100
 - CVSS v3.1: not applicable
 
@@ -1659,13 +1476,13 @@ _tool_output · [OSV.dev GHSA-3288-p39f-rqpv](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50510 — keccak 0.1.4 is affected by GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
+### QSI-2026-70178 — keccak 0.1.4 is affected by GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/keccak@0.1.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 25.0 / 100
 - CVSS v3.1: not applicable
 
@@ -1693,13 +1510,13 @@ _tool_output · [OSV.dev GHSA-3288-p39f-rqpv](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50472 — crypto-bigint 0.5.5 is affected by RUSTSEC-2026-0387 (no severity rating)
+### QSI-2026-70133 — crypto-bigint 0.5.5 is affected by RUSTSEC-2026-0387 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/crypto-bigint@0.5.5`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1715,10 +1532,10 @@ curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0387
 
 **Evidence.**
 
-_tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSEC-2026-0387) · manifest · SHA-256 eab63427da988e95becf061fd8169abcb9634f743aeeb7567dfa2ba2667b05a5_
+_tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSEC-2026-0387) · manifest · SHA-256 c04c0d427ec918d4430f1ca2ddab9e6d23797b68ac5b7e21f02f108f57e9bede_
 
 ```
-{"id": "RUSTSEC-2026-0387", "aliases": [], "modified": "2026-10-24T03:45:02.365137418Z", "summary": "Multiple timing variability issues in operations intended to be constant-time", "severity": null, "declared_in_manifest": false}
+{"id": "RUSTSEC-2026-0387", "aliases": [], "modified": "2026-12-04T13:45:02.302441111Z", "summary": "Multiple timing variability issues in operations intended to be constant-time", "severity": null, "declared_in_manifest": false}
 ```
 
 **Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
@@ -1727,13 +1544,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50473 — ctutils 0.4.2 is affected by RUSTSEC-2026-0385 (no severity rating)
+### QSI-2026-70134 — ctutils 0.4.2 is affected by RUSTSEC-2026-0385 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/ctutils@0.4.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1761,13 +1578,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0385](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50474 — cxx 1.0.97 is affected by RUSTSEC-2026-0202 (no severity rating)
+### QSI-2026-70136 — cxx 1.0.97 is affected by RUSTSEC-2026-0202 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/cxx@1.0.97`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1795,13 +1612,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0202](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50476 — heapless 0.9.3 is affected by RUSTSEC-2026-0574 (no severity rating)
+### QSI-2026-70138 — heapless 0.9.3 is affected by RUSTSEC-2026-0574 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.9.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1829,13 +1646,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0574](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50477 — heapless 0.9.3 is affected by RUSTSEC-2026-0575 (no severity rating)
+### QSI-2026-70139 — heapless 0.9.3 is affected by RUSTSEC-2026-0575 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.9.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1863,13 +1680,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0575](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50478 — heapless 0.9.3 is affected by RUSTSEC-2026-0576 (no severity rating)
+### QSI-2026-70140 — heapless 0.9.3 is affected by RUSTSEC-2026-0576 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.9.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1897,13 +1714,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0576](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50479 — heapless 0.9.3 is affected by RUSTSEC-2026-0577 (no severity rating)
+### QSI-2026-70141 — heapless 0.9.3 is affected by RUSTSEC-2026-0577 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.9.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1931,13 +1748,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0577](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50480 — heapless 0.9.3 is affected by RUSTSEC-2026-0578 (no severity rating)
+### QSI-2026-70142 — heapless 0.9.3 is affected by RUSTSEC-2026-0578 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.9.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1965,13 +1782,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0578](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50481 — heapless 0.9.3 is affected by RUSTSEC-2026-0579 (no severity rating)
+### QSI-2026-70143 — heapless 0.9.3 is affected by RUSTSEC-2026-0579 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.9.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1999,13 +1816,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0579](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50482 — heapless 0.9.3 is affected by RUSTSEC-2026-0580 (no severity rating)
+### QSI-2026-70144 — heapless 0.9.3 is affected by RUSTSEC-2026-0580 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.9.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2033,13 +1850,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0580](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50483 — heapless 0.9.3 is affected by RUSTSEC-2026-0581 (no severity rating)
+### QSI-2026-70145 — heapless 0.9.3 is affected by RUSTSEC-2026-0581 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.9.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2067,13 +1884,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0581](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50484 — heapless 0.9.3 is affected by RUSTSEC-2026-0582 (no severity rating)
+### QSI-2026-70146 — heapless 0.9.3 is affected by RUSTSEC-2026-0582 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.9.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2101,13 +1918,81 @@ _tool_output · [OSV.dev RUSTSEC-2026-0582](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50494 — heapless 0.8.0 is affected by RUSTSEC-2026-0574 (no severity rating)
+### QSI-2026-70150 — serde_json 1.0.108 is affected by RUSTSEC-2026-0650 (no severity rating)
+
+- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:crates.io/serde_json@1.0.108`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 20.3 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0650 for crates.io package serde_json at version 1.0.108: Parsing Value from untrusted input can overflow stack. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0650
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0650](https://osv.dev/vulnerability/RUSTSEC-2026-0650) · manifest · SHA-256 ed6c469f1a325c8a153af1c2e240468bcf95ca3e614cc7f8f78f473209c5e1f5_
+
+```
+{"id": "RUSTSEC-2026-0650", "aliases": [], "modified": "2026-12-07T09:45:02.269115236Z", "summary": "Parsing Value from untrusted input can overflow stack", "severity": null, "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (1.0.157) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-70151 — serde_json 1.0.108 is affected by RUSTSEC-2026-0659 (no severity rating)
+
+- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:crates.io/serde_json@1.0.108`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 20.3 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0659 for crates.io package serde_json at version 1.0.108: Deserialization of `bool` in a map key can produce non-UTF-8 error message. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0659
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0659](https://osv.dev/vulnerability/RUSTSEC-2026-0659) · manifest · SHA-256 ab225c4f53a3841af27eeec2b0789906464d65e0862e86c69653beab5d67a8f8_
+
+```
+{"id": "RUSTSEC-2026-0659", "aliases": [], "modified": "2026-12-08T08:30:07.106567580Z", "summary": "Deserialization of `bool` in a map key can produce non-UTF-8 error message", "severity": null, "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (1.0.156) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-70158 — heapless 0.8.0 is affected by RUSTSEC-2026-0574 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.8.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2135,13 +2020,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0574](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50495 — heapless 0.8.0 is affected by RUSTSEC-2026-0575 (no severity rating)
+### QSI-2026-70159 — heapless 0.8.0 is affected by RUSTSEC-2026-0575 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.8.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2169,13 +2054,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0575](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50496 — heapless 0.8.0 is affected by RUSTSEC-2026-0576 (no severity rating)
+### QSI-2026-70160 — heapless 0.8.0 is affected by RUSTSEC-2026-0576 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.8.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2203,13 +2088,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0576](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50497 — heapless 0.8.0 is affected by RUSTSEC-2026-0577 (no severity rating)
+### QSI-2026-70161 — heapless 0.8.0 is affected by RUSTSEC-2026-0577 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.8.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2237,13 +2122,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0577](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50498 — heapless 0.8.0 is affected by RUSTSEC-2026-0578 (no severity rating)
+### QSI-2026-70162 — heapless 0.8.0 is affected by RUSTSEC-2026-0578 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.8.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2271,13 +2156,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0578](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50499 — heapless 0.8.0 is affected by RUSTSEC-2026-0579 (no severity rating)
+### QSI-2026-70163 — heapless 0.8.0 is affected by RUSTSEC-2026-0579 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.8.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2305,13 +2190,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0579](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50500 — heapless 0.8.0 is affected by RUSTSEC-2026-0580 (no severity rating)
+### QSI-2026-70164 — heapless 0.8.0 is affected by RUSTSEC-2026-0580 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.8.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2339,13 +2224,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0580](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50501 — heapless 0.8.0 is affected by RUSTSEC-2026-0581 (no severity rating)
+### QSI-2026-70165 — heapless 0.8.0 is affected by RUSTSEC-2026-0581 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.8.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2373,13 +2258,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0581](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50502 — heapless 0.8.0 is affected by RUSTSEC-2026-0582 (no severity rating)
+### QSI-2026-70166 — heapless 0.8.0 is affected by RUSTSEC-2026-0582 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/heapless@0.8.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2407,13 +2292,115 @@ _tool_output · [OSV.dev RUSTSEC-2026-0582](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50506 — anyhow 1.0.75 is affected by RUSTSEC-2026-0190 (no severity rating)
+### QSI-2026-70167 — serde_json 1.0.149 is affected by RUSTSEC-2026-0649 (no severity rating)
+
+- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:crates.io/serde_json@1.0.149`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 20.3 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0649 for crates.io package serde_json at version 1.0.149: Deserializing RawValue from Map skips JSON validation. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0649
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0649](https://osv.dev/vulnerability/RUSTSEC-2026-0649) · manifest · SHA-256 4fae13a078e20ea6579c4735392560e10c20cd0518882e9433a949c111ee47e7_
+
+```
+{"id": "RUSTSEC-2026-0649", "aliases": [], "modified": "2026-12-07T09:15:02.493995356Z", "summary": "Deserializing RawValue from Map skips JSON validation", "severity": null, "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (1.0.157) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-70168 — serde_json 1.0.149 is affected by RUSTSEC-2026-0650 (no severity rating)
+
+- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:crates.io/serde_json@1.0.149`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 20.3 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0650 for crates.io package serde_json at version 1.0.149: Parsing Value from untrusted input can overflow stack. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0650
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0650](https://osv.dev/vulnerability/RUSTSEC-2026-0650) · manifest · SHA-256 ed6c469f1a325c8a153af1c2e240468bcf95ca3e614cc7f8f78f473209c5e1f5_
+
+```
+{"id": "RUSTSEC-2026-0650", "aliases": [], "modified": "2026-12-07T09:45:02.269115236Z", "summary": "Parsing Value from untrusted input can overflow stack", "severity": null, "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (1.0.157) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-70169 — serde_json 1.0.149 is affected by RUSTSEC-2026-0659 (no severity rating)
+
+- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:crates.io/serde_json@1.0.149`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 20.3 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0659 for crates.io package serde_json at version 1.0.149: Deserialization of `bool` in a map key can produce non-UTF-8 error message. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0659
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0659](https://osv.dev/vulnerability/RUSTSEC-2026-0659) · manifest · SHA-256 ab225c4f53a3841af27eeec2b0789906464d65e0862e86c69653beab5d67a8f8_
+
+```
+{"id": "RUSTSEC-2026-0659", "aliases": [], "modified": "2026-12-08T08:30:07.106567580Z", "summary": "Deserialization of `bool` in a map key can produce non-UTF-8 error message", "severity": null, "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (1.0.156) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-70173 — anyhow 1.0.75 is affected by RUSTSEC-2026-0190 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/anyhow@1.0.75`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2441,13 +2428,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0190](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50508 — crypto-bigint 0.5.2 is affected by RUSTSEC-2026-0387 (no severity rating)
+### QSI-2026-70175 — crypto-bigint 0.5.2 is affected by RUSTSEC-2026-0387 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/crypto-bigint@0.5.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2463,10 +2450,10 @@ curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0387
 
 **Evidence.**
 
-_tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSEC-2026-0387) · manifest · SHA-256 eab63427da988e95becf061fd8169abcb9634f743aeeb7567dfa2ba2667b05a5_
+_tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSEC-2026-0387) · manifest · SHA-256 c04c0d427ec918d4430f1ca2ddab9e6d23797b68ac5b7e21f02f108f57e9bede_
 
 ```
-{"id": "RUSTSEC-2026-0387", "aliases": [], "modified": "2026-10-24T03:45:02.365137418Z", "summary": "Multiple timing variability issues in operations intended to be constant-time", "severity": null, "declared_in_manifest": false}
+{"id": "RUSTSEC-2026-0387", "aliases": [], "modified": "2026-12-04T13:45:02.302441111Z", "summary": "Multiple timing variability issues in operations intended to be constant-time", "severity": null, "declared_in_manifest": false}
 ```
 
 **Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
@@ -2475,83 +2462,207 @@ _tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-50516 — crypto-bigint 0.5.4 is affected by RUSTSEC-2026-0387 (no severity rating)
+### QSI-2026-70132 — Signature and key sizes fixed without naming the algorithm: 1 place(s)
 
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/crypto-bigint@0.5.4`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 20.3 / 100
+- Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium
+- Affected asset: `source code`
+- Data source: src/crypto/SecretKey.cpp
+- Detection method: A classical size next to the name of a signature or public key, in a comparison, a fixed array, a constant, a column, a schema or a (v, r, s) parameter list; a size that names its algorithm, hashes, HMAC and webhook signatures, tests, generated and third-party code are left out.
+- Analyzer: size_limits 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 30.4 / 100
 - CVSS v3.1: not applicable
 
-OSV.dev reports RUSTSEC-2026-0387 for crates.io package crypto-bigint at version 0.5.4: Multiple timing variability issues in operations intended to be constant-time. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The advisory names no affected functions, so reachability was not determined.
+1 place(s) in 1 file(s) hold a signature or a public key of a fixed classical size (64 or 65 bytes for a signature, 32 to 65 for a key) and name no algorithm: code. The first is src/crypto/SecretKey.cpp:472.
 
-**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+**Potential impact.** An ML-DSA-65 signature is 3,309 bytes and its public key 1,952 (FIPS 204); an SLH-DSA-128s signature is 7,856 bytes (FIPS 205). Each of these places refuses them, so the library underneath can be ready while the product is not. Contracts, databases and interfaces take longest: a deployed contract cannot learn a new length, and other systems depend on the others. This is work for the migration plan, not a weakness today.
 
 **Reproduction steps.**
 
 ```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0387
+Open src/crypto/SecretKey.cpp:472 and inspect the quoted lines; the evidence lists further files.
 ```
 
 **Evidence.**
 
-_tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSEC-2026-0387) · manifest · SHA-256 eab63427da988e95becf061fd8169abcb9634f743aeeb7567dfa2ba2667b05a5_
+_file_excerpt · [src/crypto/SecretKey.cpp](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/crypto/SecretKey.cpp#L472) · line 472 · SHA-256 f4f40bbc2e82b346e9779df6d147cba36372ea724d1ac892c209577ceba93cc7_
 
 ```
-{"id": "RUSTSEC-2026-0387", "aliases": [], "modified": "2026-10-24T03:45:02.365137418Z", "summary": "Multiple timing variability issues in operations intended to be constant-time", "severity": null, "declared_in_manifest": false}
+  472 |     if (signature.size() != 64)
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+**Limitations of the check.** A size computed at run time or kept in a configuration is not seen. Sizes that a network's own protocol fixes change with that protocol, not with the project.
 
-**Recommendation.** Triage the advisory; upgrade to a fixed version (0.7.6) if it applies.
+**Recommendation.** In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme.
 
-**Retest procedure.** Re-run the dependency scan after upgrading.
+**Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-50467 — In bundled third-party code: Quantum-vulnerable X25519: key wrapping and data encryption at rest (1 file(s))
+### QSI-2026-70128 — In bundled third-party code: Quantum-vulnerable X25519: channel key exchange (TLS, Noise, handshakes) (1 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
-- Affected asset: `source-code:X25519:key_wrapping`
-- Data source: lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c
+- Affected asset: `source-code:X25519:channel`
+- Data source: lib/libsodium/src/libsodium/include/sodium/crypto_kx.h
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 29.3 / 100
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 27.9 / 100
 - CVSS v3.1: not applicable
 
-1 reference(s) to X25519 across 1 file(s), e.g. lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c:32. Role, judged from paths, function names and nearby code: key wrapping and data encryption at rest. Keys or data encrypted to these public keys are stored: anyone who copies them now decrypts them once a CRQC exists (harvest now, decrypt later).
+3 reference(s) to X25519 across 1 file(s), e.g. lib/libsodium/src/libsodium/include/sodium/crypto_kx.h:42. Role, judged from paths, function names and nearby code: channel key exchange (TLS, Noise, handshakes). Traffic protected by this key exchange can be recorded now and decrypted later; a hybrid exchange keeps the classical guarantees and adds post-quantum ones.
 
 **Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
 
 **Reproduction steps.**
 
 ```
-Open lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c:32 and inspect the quoted lines; the evidence lists further files.
+Open lib/libsodium/src/libsodium/include/sodium/crypto_kx.h:42 and inspect the quoted lines; the evidence lists further files.
 ```
 
 **Evidence.**
 
-_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c#L32) · line 32 · SHA-256 7639098c5e359f826c9a3a9916473df34aeaeacbae782ff962a91a2774a1d37e_
+_file_excerpt · [lib/libsodium/src/libsodium/include/sodium/crypto_kx.h](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/include/sodium/crypto_kx.h#L42) · line 42 · SHA-256 293662ab6df380d996d32badde3bebe43c337a3b9eccbe4ef68ea677f3df6206_
 
 ```
-   31 | 
-   32 |     if (crypto_box_keypair(epk, esk) != 0) {
-   33 |         return -1; /* LCOV_EXCL_LINE */
+   41 | SODIUM_EXPORT
+   42 | int crypto_kx_keypair(unsigned char pk[crypto_kx_PUBLICKEYBYTES],
+   43 |                       unsigned char sk[crypto_kx_SECRETKEYBYTES])
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/include/sodium/crypto_kx.h](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/include/sodium/crypto_kx.h#L47) · line 47 · SHA-256 cab9fb24be9bb35f24267c0c4b19dda15d04e7f91215a90bb91daf6c90506fc6_
+
+```
+   46 | SODIUM_EXPORT
+   47 | int crypto_kx_client_session_keys(unsigned char rx[crypto_kx_SESSIONKEYBYTES],
+   48 |                                   unsigned char tx[crypto_kx_SESSIONKEYBYTES],
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/include/sodium/crypto_kx.h](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/include/sodium/crypto_kx.h#L55) · line 55 · SHA-256 852f07ae6c53567beb5dc78118151ebf5c2ba61966f8c3460bc578ed3ec9c6f2_
+
+```
+   54 | SODIUM_EXPORT
+   55 | int crypto_kx_server_session_keys(unsigned char rx[crypto_kx_SESSIONKEYBYTES],
+   56 |                                   unsigned char tx[crypto_kx_SESSIONKEYBYTES],
 ```
 
 **Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
 
-**Recommendation.** Wrap keys with ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap the stored keys; data that may already have been copied needs its own assessment.
+**Recommendation.** Move the handshake to a hybrid key exchange (X25519MLKEM768 in TLS 1.3; a hybrid KEM in Noise-based protocols).
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-50466 — In bundled third-party code: MD5 used in lib/gperftools/src/gen_getpc.rb
+### QSI-2026-70127 — In bundled third-party code: Quantum-vulnerable X25519: role not determined (7 file(s))
+
+- Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
+- Affected asset: `source-code:X25519:general`
+- Data source: lib/libsodium/src/libsodium/crypto_box/crypto_box.c
+- Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 26.6 / 100
+- CVSS v3.1: not applicable
+
+36 reference(s) to X25519 across 7 file(s), e.g. lib/libsodium/src/libsodium/crypto_box/crypto_box.c:23. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.
+
+**Potential impact.** Long-term risk depends on what the algorithm protects: signatures (authenticity until migration) or key exchange/encryption (retroactive decryption of recorded data).
+
+**Reproduction steps.**
+
+```
+Open lib/libsodium/src/libsodium/crypto_box/crypto_box.c:23 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box.c#L23) · line 23 · SHA-256 1bbe447370e37f8ace9807a7c0f068f440debc753d1ae8e0501ba85290ee9866_
+
+```
+   22 | size_t
+   23 | crypto_box_beforenmbytes(void)
+   24 | {
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box.c#L72) · line 72 · SHA-256 c0013e4cf7927fd70e25378a8286496ad969d4b79b00df8c55a6e5409c688412_
+
+```
+   71 | int
+   72 | crypto_box_keypair(unsigned char *pk, unsigned char *sk)
+   73 | {
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box.c#L78) · line 78 · SHA-256 709b0dc7ffd3f7723383eca3e10d2ef8b01e283c96b437b1bbd54496f4446d08_
+
+```
+   77 | int
+   78 | crypto_box_beforenm(unsigned char *k, const unsigned char *pk,
+   79 |                     const unsigned char *sk)
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box_easy.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L13) · line 13 · SHA-256 57ddfc563c3a88c0d25b8b64082b10da1969bae307f7d008a0bd3139090ce6b4_
+
+```
+   12 | int
+   13 | crypto_box_detached_afternm(unsigned char *c, unsigned char *mac,
+   14 |                             const unsigned char *m, unsigned long long mlen,
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box_easy.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L21) · line 21 · SHA-256 dc0fcae47ab67b37d89ce27ca757924adb0b2145d090a817053d378023d57ad7_
+
+```
+   20 | int
+   21 | crypto_box_detached(unsigned char *c, unsigned char *mac,
+   22 |                     const unsigned char *m, unsigned long long mlen,
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_box/crypto_box_easy.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L30) · line 30 · SHA-256 7af921d650d6744e8a26aee69bcf2275cf4e81efb3de4bf9c511e8aad42fd8af_
+
+```
+   29 |     COMPILER_ASSERT(crypto_box_BEFORENMBYTES >= crypto_secretbox_KEYBYTES);
+   30 |     if (crypto_box_beforenm(k, pk, sk) != 0) {
+   31 |         return -1;
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c#L7) · line 7 · SHA-256 b83e11b5df3ca6749d82125bb5fd506677971c2838c5fa944770caa7bf54b093_
+
+```
+    6 | #include "crypto_kx.h"
+    7 | #include "crypto_scalarmult.h"
+    8 | #include "private/common.h"
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c#L19) · line 19 · SHA-256 e7a0f139312c3eacae72fffe977326fc3f794ebf892a4122f800b74e7814c806_
+
+```
+   18 |                        seed, crypto_kx_SEEDBYTES, NULL, 0);
+   19 |     return crypto_scalarmult_base(pk, sk);
+   20 | }
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c#L23) · line 23 · SHA-256 5383dc5a21d6f55f1471d2781d4cf72a3ddd9273156da5e2c116be73263793ca_
+
+```
+   22 | int
+   23 | crypto_kx_keypair(unsigned char pk[crypto_kx_PUBLICKEYBYTES],
+   24 |                   unsigned char sk[crypto_kx_SECRETKEYBYTES])
+```
+
+_file_excerpt · [lib/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/lib/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c#L2) · line 2 · SHA-256 9e041e272488a8a0e015c3ed4d2f88cc794e4a4624edd654c3479fd30584e19e_
+
+```
+    1 | 
+    2 | #include "crypto_scalarmult.h"
+    3 | 
+```
+
+**Limitations of the check.** This is a forward-looking risk that depends on the arrival of a cryptographically relevant quantum computer (CRQC). No such computer is publicly known to exist today; the timeline is uncertain. It is not a present-day exploitable vulnerability. Heuristic pattern match on source text without data-flow analysis. The usage context (security-relevant or not) must be confirmed manually; treat as preliminary.
+
+**Recommendation.** Classify each usage, record data lifetimes, and plan migration to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility.
+
+**Retest procedure.** Re-run the inventory after refactoring.
+
+### QSI-2026-70126 — In bundled third-party code: MD5 used in lib/gperftools/src/gen_getpc.rb
 
 - Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `file:lib/gperftools/src/gen_getpc.rb`
 - Data source: lib/gperftools/src/gen_getpc.rb
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 26.0 / 100
 - CVSS v3.1: not applicable
 
@@ -2583,13 +2694,121 @@ _file_excerpt · [lib/gperftools/src/gen_getpc.rb](https://github.com/stellar/st
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-50475 — derivative 2.2.0: informational advisory RUSTSEC-2024-0388 (unmaintained)
+### QSI-2026-70191 — One post-quantum foundation for signatures: structured lattices only
+
+- Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium
+- Affected asset: `tree:pq-foundations:signatures`
+- Data source: src/rust/soroban/p30/soroban-env-host/src/crypto/ml_dsa.rs
+- Detection method: The algorithm registry gives each post-quantum algorithm in the inventory its function and its mathematical foundation; a hybrid counts by its post-quantum component.
+- Analyzer: source_code 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 24.8 / 100
+- CVSS v3.1: not applicable
+
+The post-quantum algorithms the code uses for signatures (ML-DSA; first at src/rust/soroban/p30/soroban-env-host/src/crypto/ml_dsa.rs:21, 2 file(s)) all rest on structured (module or NTRU) lattices. On 30 Nov 2026 CIRG assessed a new quantum algorithm for some module-lattice problems, found by Anthropic: far from practical against today's parameters, but expected to improve. CIRG recommends hybrids that combine schemes with different mathematical foundations, and systems in which a scheme can be replaced quickly.
+
+**Potential impact.** No attack on the deployed parameters is known. If structured lattices weaken, all post-quantum protection of signatures here weakens at once; a hybrid with X25519 or ECDH covers that only until a quantum computer exists.
+
+**Reproduction steps.**
+
+```
+Open src/rust/soroban/p30/soroban-env-host/src/crypto/ml_dsa.rs:21 and inspect the quoted lines; the evidence lists further files.
+```
+
+**Evidence.**
+
+_file_excerpt · [src/rust/soroban/p30/soroban-env-host/src/crypto/ml_dsa.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p30/soroban-env-host/src/crypto/ml_dsa.rs#L21) · line 21 · SHA-256 281984d021ffe91cfce1930b0447d95d50a1311b390ca5f999a864c2e2e8acbf_
+
+```
+   21 | use ml_dsa::{
+```
+
+_file_excerpt · [src/rust/soroban/p30/soroban-env-host/src/host.rs](https://github.com/stellar/stellar-core/blob/362dbc5184c5fdc0d6e898f3046639dc5e2a4f32/src/rust/soroban/p30/soroban-env-host/src/host.rs#L3503) · line 3503 · SHA-256 b251e641a207aa44c7b1204d878485c0216c06e06c1284ccfcd9978561c01851_
+
+```
+ 3503 | self.ml_dsa_verify_sig_with_context::<ml_dsa::MlDsa44>(
+```
+
+**Limitations of the check.** Key establishment and signatures are assessed separately: a second foundation in one does not cover the other. Read from the algorithms the source code uses, not from TLS or SSH group and key names (the standard hybrids there all rest on ML-KEM or ML-DSA), a toolchain's defaults or the code of a post-quantum library itself (a directory named after the algorithm, a vendored copy); a project's own module named after the algorithm counts. A scheme used only in a part of the system the audit did not see is not counted.
+
+**Recommendation.** Continue the migration. Where the application allows, add a hash-based signature (SLH-DSA, XMSS, LMS), first for long-lived keys and roots of trust. Choose the highest parameter set each use supports, and keep the algorithm choice in configuration so that a scheme can be replaced.
+
+**Retest procedure.** Re-audit after the change.
+
+### QSI-2026-70135 — curve25519-dalek 4.1.3 is affected by RUSTSEC-2026-0620 (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:crates.io/curve25519-dalek@4.1.3`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 17.8 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0620 for crates.io package curve25519-dalek at version 4.1.3: Scalar Multiplication Arithmetic Bug in AVX-512 Backend. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The advisory affects only x86_64 targets; the repository declares the Rust targets wasm32-unknown-unknown, wasm32v1-none.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0620
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0620](https://osv.dev/vulnerability/RUSTSEC-2026-0620) · manifest · SHA-256 a8dca19ba7fad9138a96e3355d1f38b9c9ac99484a73a6f35565d1e997da3b41_
+
+```
+{"id": "RUSTSEC-2026-0620", "aliases": [], "modified": "2026-11-29T16:45:02.223195995Z", "summary": "Scalar Multiplication Arithmetic Bug in AVX-512 Backend", "severity": null, "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (5.1.0) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-70177 — curve25519-dalek 4.1.1 is affected by RUSTSEC-2026-0620 (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:crates.io/curve25519-dalek@4.1.1`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
+- Priority score: 17.8 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0620 for crates.io package curve25519-dalek at version 4.1.1: Scalar Multiplication Arithmetic Bug in AVX-512 Backend. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The advisory affects only x86_64 targets; the repository declares the Rust targets wasm32-unknown-unknown, wasm32v1-none.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0620
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0620](https://osv.dev/vulnerability/RUSTSEC-2026-0620) · manifest · SHA-256 a8dca19ba7fad9138a96e3355d1f38b9c9ac99484a73a6f35565d1e997da3b41_
+
+```
+{"id": "RUSTSEC-2026-0620", "aliases": [], "modified": "2026-11-29T16:45:02.223195995Z", "summary": "Scalar Multiplication Arithmetic Bug in AVX-512 Backend", "severity": null, "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (5.1.0) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-70137 — derivative 2.2.0: informational advisory RUSTSEC-2024-0388 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/derivative@2.2.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -2617,13 +2836,13 @@ _tool_output · [OSV.dev RUSTSEC-2024-0388](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-50486 — paste 1.0.15: informational advisory RUSTSEC-2024-0436 (unmaintained)
+### QSI-2026-70148 — paste 1.0.15: informational advisory RUSTSEC-2024-0436 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/paste@1.0.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -2651,13 +2870,13 @@ _tool_output · [OSV.dev RUSTSEC-2024-0436](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-50493 — chrono 0.4.44: informational advisory RUSTSEC-2026-0543 (unmaintained)
+### QSI-2026-70157 — chrono 0.4.44: informational advisory RUSTSEC-2026-0543 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/chrono@0.4.44`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -2685,13 +2904,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0543](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-50505 — adler 1.0.2: informational advisory RUSTSEC-2025-0056 (unmaintained)
+### QSI-2026-70172 — adler 1.0.2: informational advisory RUSTSEC-2025-0056 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/adler@1.0.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -2719,13 +2938,13 @@ _tool_output · [OSV.dev RUSTSEC-2025-0056](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-50507 — chrono 0.4.31: informational advisory RUSTSEC-2026-0543 (unmaintained)
+### QSI-2026-70174 — chrono 0.4.31: informational advisory RUSTSEC-2026-0543 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/chrono@0.4.31`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -2753,51 +2972,17 @@ _tool_output · [OSV.dev RUSTSEC-2026-0543](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-50511 — paste 1.0.12: informational advisory RUSTSEC-2024-0436 (unmaintained)
+### QSI-2026-70179 — paste 1.0.12: informational advisory RUSTSEC-2024-0436 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/paste@1.0.12`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
+- Analyzer: dependencies 1.57.0 · 2026-12-24 19:34 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
 OSV.dev lists RUSTSEC-2024-0436 for crates.io package paste at version 1.0.12 as informational (unmaintained): paste - no longer maintained. It reports no vulnerability; an unmaintained package will not receive fixes for future ones.
-
-**Potential impact.** No known vulnerability. Future security fixes may not be released.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2024-0436
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2024-0436](https://osv.dev/vulnerability/RUSTSEC-2024-0436) · manifest · SHA-256 ea867adb8ba26c96c3779becf55b3de25d46f37f23ab55131e09c98a8b0b9975_
-
-```
-{"id": "RUSTSEC-2024-0436", "aliases": [], "modified": "2026-01-27T22:03:15.694766Z", "summary": "paste - no longer maintained", "severity": null, "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time.
-
-**Recommendation.** Plan a move to a maintained alternative, or record the decision to keep it.
-
-**Retest procedure.** Re-run the dependency scan after the change.
-
-### QSI-2026-50517 — paste 1.0.14: informational advisory RUSTSEC-2024-0436 (unmaintained)
-
-- Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
-- Affected asset: `dependency:crates.io/paste@1.0.14`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.20.0 · 2026-11-24 12:49 UTC
-- Priority score: 11.8 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev lists RUSTSEC-2024-0436 for crates.io package paste at version 1.0.14 as informational (unmaintained): paste - no longer maintained. It reports no vulnerability; an unmaintained package will not receive fixes for future ones.
 
 **Potential impact.** No known vulnerability. Future security fixes may not be released.
 
@@ -2827,7 +3012,7 @@ _The analyst dismissed these findings as false positives; they are not counted i
 
 | ID | Detailed findings | Analyst review |
 |---|---|---|
-| QSI-2026-50461 | Possible hard-coded secret in lib/sqlite/sqlite3.c | Not a secret: lib/sqlite/sqlite3.c is the SQLite 3.45.1 amalgamation the project vendors, and line 106875 is its name resolver rewriting a column of a FULL JOIN into a call of the coalesce() function (pExpr->op = TK_FUNCTION; pExpr->u.zToken = "coalesce"). zToken is the text of a parser token, here a function name. |
+| QSI-2026-70121 | Possible hard-coded secret in lib/sqlite/sqlite3.c | Not a secret: lib/sqlite/sqlite3.c is the SQLite 3.45.1 amalgamation the project vendors, and line 106875 is its name resolver rewriting a column of a FULL JOIN into a call of the coalesce() function (pExpr->op = TK_FUNCTION; pExpr->u.zToken = "coalesce"). zToken is the text of a parser token, here a function name. |
 
 ## 8. Post-quantum assessment
 
@@ -2850,12 +3035,15 @@ Averaged expert likelihood that a CRQC exists within each horizon, from the annu
 **Why this scenario (early, z = 8):** Inside the 10-year horizon the survey puts at 28-49% ('quite possible'), and consistent with the BSI estimate of 15 years that 'could shrink to 10 or even less'. Use it for data that must stay confidential for decades, where being wrong is expensive.
 _Planning assumptions: x for key establishment, x for signatures, y are the defaults of the risk profile “Crypto exchange, custodian or wallet”, not the client's figures; with the client's actual lifetimes the verdict can change._
 
-### Post-quantum maturity: Level 1 of 4 — post-quantum code present, not wired
+### Post-quantum maturity: Level 2 of 4 — post-quantum in use outside the critical paths
 
+- In use: ML-DSA — src/rust/soroban/p30/soroban-env-host/src/host.rs
+- Present, not wired: ML-DSA — src/rust/soroban/p30/soroban-env-host/src/crypto/ml_dsa.rs
 - A post-quantum library is declared as a dependency
-- Classical only — key wrapping and data encryption at rest: X25519 (1 file(s))
+- Classical only — channel key exchange (TLS, Noise, handshakes): X25519 (1 file(s))
+- Classical only — key wrapping and data encryption: X25519 (4 file(s))
 
-**Next step:** Wire the existing post-quantum primitive into a critical path (key wrapping or the channel) behind a hybrid construction, and test interoperability.
+**Next step:** Extend post-quantum protection to the critical roles that stay classical, starting with what can be recorded today (wrapped keys, channel key exchange).
 
 _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hybrid in a critical path; 4 post-quantum by default in the critical paths (root of trust, key wrapping, channel key exchange). Judged from code and manifests._
 
@@ -2863,9 +3051,9 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **transaction and message signing** | Ed25519 (13), ECDSA (8) | QSI-2026-50465, QSI-2026-50468 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
-| **authentication and identity (certificates, tokens, device attestation)** | Ed25519 (3) | QSI-2026-50470 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
-| **role not determined** | Ed25519 (36), ECDSA (24), BLS12-381 (12), X25519 (9) | QSI-2026-50463, QSI-2026-50464, QSI-2026-50469, QSI-2026-50471 | Classify each usage, record data lifetimes, and plan migration to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; introduce an abstraction layer for crypto-agility |
+| **key wrapping and data encryption** | X25519 (4) | QSI-2026-70123 | Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already have been copied needs its own assessment |
+| **transaction and message signing** | Ed25519 (20) | QSI-2026-70125 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **role not determined** | Ed25519 (42), BLS12-381 (15), ECDSA (10), BN254 (alt_bn128) (6) | QSI-2026-70124, QSI-2026-70129, QSI-2026-70130, QSI-2026-70131 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -2874,20 +3062,88 @@ No readiness questionnaire was completed for this project.
 
 | Quantum algorithm | Effect | Attack model | Inventoried algorithms (rows) | What it means for this audit |
 |---|---|---|---|---|
-| Shor's algorithm — discrete logarithms in finite fields | breaks | Q1 | BLS12-381 (18) | Breaks finite-field Diffie–Hellman and DSA at every size. Move key establishment to ML-KEM (hybrid with X25519 or ECDH during the transition) and signatures to ML-DSA or SLH-DSA. |
-| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | BLS12-381 (18), ECDSA (44), Ed25519 (69), X25519 (18) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
-| Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | AES-256 (2), Argon2 (17), BLAKE2 (28), ChaCha20-Poly1305 (21), HMAC (16), Keccak-256 (8), MD5 (1), PBKDF2 (2), Poly1305 (18), SHA-2 (25), XSalsa20-Poly1305 (29), scrypt (3) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
-| Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | BLAKE2 (28), Keccak-256 (8), MD5 (1), SHA-2 (25) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
+| Shor's algorithm — discrete logarithms in finite fields | breaks | Q1 | BLS12-381 (24), BN254 (alt_bn128) (6) | Breaks finite-field Diffie–Hellman and DSA at every size. Move key establishment to ML-KEM (hybrid with X25519 or ECDH during the transition) and signatures to ML-DSA or SLH-DSA. |
+| Shor's algorithm — elliptic-curve discrete logarithms | breaks | Q1 | BLS12-381 (24), BN254 (alt_bn128) (6), ECDSA (20), Ed25519 (76), X25519 (19) | Elliptic-curve keys are expected to fall before RSA keys of comparable classical strength. On blockchains, coins whose public key is already on chain (reused addresses, pay-to-public-key and Taproot outputs) are exposed first; plan the move to post-quantum signatures and avoid key reuse in the meantime. |
+| Grover's algorithm — key search and preimages | weakens (larger keys restore the margin) | Q1 | AES-256 (2), Argon2 (17), BLAKE2 (28), ChaCha20-Poly1305 (24), HMAC (22), Keccak-256 (10), MD5 (1), PBKDF2 (2), Poly1305 (18), Poseidon (48), SHA-2 (38), XSalsa20-Poly1305 (26), scrypt (3) | Not a break. 256-bit keys (AES-256, ChaCha20) keep a comfortable margin; AES-128 meets NIST category 1, while some authorities ask for 256-bit keys in quantum-resistant contexts (see the AES-128 entry). Prefer 256-bit keys for long-lived data; 256-bit hashes need no change for preimage resistance. |
+| Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | BLAKE2 (28), Keccak-256 (10), MD5 (1), Poseidon (48), SHA-2 (38) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
+| Quantum lattice sieving | included in standard parameters | Q1 | ML-DSA (2) | No change for ML-KEM or ML-DSA at the standard parameter sets. A 2024 claim of a polynomial-time quantum LWE algorithm was withdrawn after a bug was found (see claims). |
 
 _Effects: breaks — replace the algorithm; weakens — larger keys or outputs restore the margin; included in standard parameters — no action at standard parameter sets; only with superposition queries — not applicable to ordinary deployments._
+
+
+### NSA's CNSA 2.0 and this inventory
+
+**Not CNSA 2.0 yet. Inventory rows: outside the suite — 337; parameter set to check — 20.**
+
+| Algorithm (parameter set) | Rows | CNSA 2.0 expects |
+|---|---|---|
+| **In CNSA 2.0** | | |
+| SHA-2 (SHA-512) | 3 | in the suite |
+| AES-256 | 2 | in the suite |
+| **Allowed under a condition** | | |
+| HMAC (HMAC-SHA-512) | 2 | only over SHA-384 or SHA-512 |
+| **Not in CNSA 2.0** | | |
+| Ed25519 | 76 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| Poseidon | 48 | SHA-384 or SHA-512 |
+| SHA-2 (SHA-256) | 35 | SHA-384 or SHA-512 |
+| BLAKE2 | 28 | SHA-384 or SHA-512 |
+| XSalsa20-Poly1305 | 26 | AES-256 |
+| BLS12-381 | 24 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ChaCha20-Poly1305 | 24 | AES-256 |
+| X25519 | 19 | ML-KEM-1024 |
+| Poly1305 | 18 | HMAC over SHA-384 or SHA-512 |
+| ECDSA (P-256) | 10 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| ECDSA (secp256k1) | 10 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| Keccak-256 | 10 | SHA-384 or SHA-512 |
+| BN254 (alt_bn128) | 6 | ML-DSA-87 (LMS or XMSS for software and firmware signing) |
+| HMAC (HMAC-SHA-256) | 2 | HMAC over SHA-384 or SHA-512 |
+| MD5 | 1 | SHA-384 or SHA-512 |
+| **Depends on the parameter set** | | |
+| HMAC | 18 | HMAC over SHA-384 or SHA-512 |
+| ML-DSA | 2 | in CNSA 2.0: ML-DSA-87 |
+
+_Not judged: 22 row(s) of kinds the suite lists no algorithm for (modes, password hashing, protocols, formats, proof systems); 123 library row(s), since CNSA 2.0 judges algorithms, not packages; 0 row(s) not resolved to the registry._
+
+**Named in NSA's advisory of 2 December 2026.** The advisory asks to record, in particular, DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography. Inventory rows of those kinds: 145.
+
+| Algorithm (parameter set) | Rows |
+|---|---|
+| X25519 — ECDH or ECDSA on a curve other than P-384 or P-521 | 19 |
+| ECDSA (P-256) — ECDH or ECDSA on a curve other than P-384 or P-521 | 10 |
+| ECDSA (secp256k1) — ECDH or ECDSA on a curve other than P-384 or P-521 | 10 |
+| Ed25519 — EdDSA | 76 |
+| BLS12-381 — Pairing-based cryptography | 24 |
+| BN254 (alt_bn128) — Pairing-based cryptography | 6 |
+
+_NSA names no broken algorithm. Specialists read the list as a warning about 256-bit elliptic curves (P-256, Curve25519/Ed25519); the advisory keeps RSA of 3072 bits or more and P-384 as the interim and allows hybrids per RFC 10024. Other schemes on the same curves (Schnorr BIP-340, FROST, sr25519) are not named and not counted here, though they rest on the same discrete logarithm._
+
+**NSA's timeline**
+
+| When | What | Sources |
+|---|---|---|
+| 2025 | Software and firmware signing; web browsers, servers and cloud services: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 2026 | Traditional networking equipment (VPNs, routers): support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| 13 Oct 2026 | CNSA 2.0 FAQ v2.2: restates CNSS Policy 15's dates; hash-based signatures narrowed to single-tree LMS and XMSS; SLH-DSA, HashML-DSA and general-purpose SHA-3 not allowed; FN-DSA not to be added. | CNSA2-FAQ |
+| 2 Dec 2026 | Advisory «Immediate Actions to Push Toward Post-Quantum»: accelerate now; flag DSA, curves other than P-384/P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography; a hybrid per RFC 10024 where needed; RSA 3072+ or P-384 for roots; CNSA 1.0 as the interim. | NSA-CSA-PQC-2026 |
+| 1 Jan 2027 | New National Security System acquisitions CNSA 2.0 compliant unless otherwise noted; no new NSS product with a burned-in root of trust on a quantum-vulnerable primitive; NIAP evaluates only products at least CNSA 1.0 compliant. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Operating systems: support and prefer CNSA 2.0 (2022 advisory). | CNSA2 |
+| late 2027 | NIAP expected to start archiving the certificates of partially quantum-resistant and quantum-vulnerable products; products with archived certificates no longer fit NSS. | CNSA2-FAQ |
+| 1 Jan 2028 | NIAP evaluates only products CNSA 2.0 compliant for every cryptographic function. | NIAP-PL33 |
+| 2030 | Software and firmware signing, networking equipment: CNSA 2.0 exclusively; niche equipment: support and prefer (2022 advisory). | CNSA2 |
+| 31 Dec 2030 | NSS equipment and services that cannot support CNSA 2.0 phased out unless granted an exception; NSA expects encryption broadly quantum-resistant by default. Executive Order 14412: post-quantum key establishment for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 31 Dec 2031 | CNSA 2.0 mandated for use unless otherwise noted: full quantum resistance for NSS. Executive Order 14412: full quantum resistance, signatures included, for directed federal civilian systems. | CNSSP15, CNSA2-FAQ |
+| 2033 | 2022 advisory: browsers, servers, cloud services, operating systems and niche equipment CNSA 2.0 exclusively; custom applications and legacy equipment updated or replaced. CNSS Policy 15 now asks for full CNSA 2.0 by 31 Dec 2031. | CNSA2, CNSA2-FAQ |
+| 2035 | All National Security Systems quantum-resistant (NSM-10); NSA intends to get there well ahead of it. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the products evaluated for them; elsewhere it is the strictest public profile. Its list is closed, so an algorithm the suite does not name is outside it. This is an inventory view, not an attestation: whether a TLS or SSH configuration meets NSA's profiles (TLS 1.3 only, ML-KEM-1024 as the only group, ML-DSA-87, no early data; mlkem1024-sha384 and ssh-mldsa-87 for SSH) and whether implementations are validated are separate checks. NSA's FAQ adds that cryptocurrencies are typically not National Security Systems: their communities make their own risk determinations and 'may choose whether to follow NSA public guidance'._
 
 
 ## 9. Limitations and assumptions
 
 - This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
-- tls_key_exchange_groups: lib/fmt/support/docopt.py line 80: not in the algorithm registry, not assessed: [[pattern]]
-- osv_advisories: 14 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: soroban-builtin-sdk-macros, soroban-env-common, soroban-env-host, soroban-env-macros, soroban-fuzz-targets, soroban-synth-wasm, soroban-test-wasms, soroban-wasmi, stellar-quorum-analyzer, stellar-strkey, stellar-xdr, wasmi_arena …
+- osv_advisories: 13 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: soroban-builtin-sdk-macros, soroban-env-common, soroban-env-host, soroban-env-macros, soroban-fuzz-targets, soroban-synth-wasm, soroban-test-wasms, soroban-wasmi, stellar-quorum-analyzer, stellar-strkey, stellar-xdr, wasmi_arena …
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
 
@@ -2895,214 +3151,252 @@ _Effects: breaks — replace the algorithm; weakens — larger keys or outputs r
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P2 | QSI-2026-50488 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
-| P2 | QSI-2026-50489 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
-| P2 | QSI-2026-50490 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
-| P2 | QSI-2026-50491 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
-| P2 | QSI-2026-50519 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
-| P2 | QSI-2026-50521 | Upgrade soroban-sdk to a fixed version (22.0.9, 23.5.1, 25.0.2). | root-cause fix | Dependency scan no longer reports GHSA-96xm-fv9w-pf3f (CVE-2026-24889). |
-| P2 | QSI-2026-50522 | Upgrade soroban-sdk to a fixed version (22.0.11, 23.5.3, 25.3.0). | root-cause fix | Dependency scan no longer reports GHSA-x2hw-px52-wp4m (CVE-2026-32322). |
-| P2 | QSI-2026-50527 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
-| P2 | QSI-2026-50503 | Upgrade serde_with to a fixed version (3.21.0). | root-cause fix | Dependency scan no longer reports GHSA-7gcf-g7xr-8hxj. |
-| P2 | QSI-2026-50512 | Upgrade serde_with to a fixed version (3.21.0). | root-cause fix | Dependency scan no longer reports GHSA-7gcf-g7xr-8hxj. |
-| P2 | QSI-2026-50513 | Upgrade time to a fixed version (0.3.47). | root-cause fix | Dependency scan no longer reports GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009). |
-| P2 | QSI-2026-50523 | Upgrade serde_with to a fixed version (3.21.0). | root-cause fix | Dependency scan no longer reports GHSA-7gcf-g7xr-8hxj. |
-| P2 | QSI-2026-50524 | Upgrade time to a fixed version (0.3.47). | root-cause fix | Dependency scan no longer reports GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009). |
-| P2 | QSI-2026-50526 | Upgrade serde_with to a fixed version (3.21.0). | root-cause fix | Dependency scan no longer reports GHSA-7gcf-g7xr-8hxj. |
-| P2 | QSI-2026-50487 | Upgrade rand to a fixed version (0.10.1, 0.8.6, 0.9.3). | root-cause fix | Dependency scan no longer reports GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097). |
-| P2 | QSI-2026-50504 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
-| P2 | QSI-2026-50509 | Upgrade curve25519-dalek to a fixed version (4.1.3). | root-cause fix | Dependency scan no longer reports GHSA-x4gp-pqpj-f43q (CVE-2024-58262, RUSTSEC-2024-0344). |
-| P2 | QSI-2026-50515 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
-| P2 | QSI-2026-50518 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
-| P2 | QSI-2026-50520 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
-| P2 | QSI-2026-50525 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
-| P2 | QSI-2026-50528 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
-| P2 | QSI-2026-50492 | Upgrade tracing-subscriber to a fixed version (0.3.20). | root-cause fix | Dependency scan no longer reports GHSA-xwfj-jgwm-7wp5 (CVE-2025-58160, RUSTSEC-2025-0055). |
-| P2 | QSI-2026-50514 | Upgrade tracing-subscriber to a fixed version (0.3.20). | root-cause fix | Dependency scan no longer reports GHSA-xwfj-jgwm-7wp5 (CVE-2025-58160, RUSTSEC-2025-0055). |
-| P2 | QSI-2026-50485 | Upgrade keccak to a fixed version (0.1.6). | root-cause fix | Dependency scan no longer reports GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
-| P2 | QSI-2026-50510 | Upgrade keccak to a fixed version (0.1.6). | root-cause fix | Dependency scan no longer reports GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
+| P2 | QSI-2026-70152 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
+| P2 | QSI-2026-70153 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
+| P2 | QSI-2026-70154 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
+| P2 | QSI-2026-70155 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
+| P2 | QSI-2026-70189 | Upgrade stellar-xdr to a fixed version (25.0.1). | root-cause fix | Dependency scan no longer reports GHSA-x57h-xx53-v53w (CVE-2026-29795). |
+| P2 | QSI-2026-70170 | Upgrade serde_with to a fixed version (3.21.0). | root-cause fix | Dependency scan no longer reports GHSA-7gcf-g7xr-8hxj. |
+| P2 | QSI-2026-70180 | Upgrade serde_with to a fixed version (3.21.0). | root-cause fix | Dependency scan no longer reports GHSA-7gcf-g7xr-8hxj. |
+| P2 | QSI-2026-70181 | Upgrade time to a fixed version (0.3.47). | root-cause fix | Dependency scan no longer reports GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009). |
+| P2 | QSI-2026-70185 | Upgrade serde_with to a fixed version (3.21.0). | root-cause fix | Dependency scan no longer reports GHSA-7gcf-g7xr-8hxj. |
+| P2 | QSI-2026-70186 | Upgrade time to a fixed version (0.3.47). | root-cause fix | Dependency scan no longer reports GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009). |
+| P2 | QSI-2026-70149 | Upgrade rand to a fixed version (0.10.1, 0.8.6, 0.9.3). | root-cause fix | Dependency scan no longer reports GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097). |
+| P2 | QSI-2026-70171 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
+| P2 | QSI-2026-70176 | Upgrade curve25519-dalek to a fixed version (4.1.3). | root-cause fix | Dependency scan no longer reports GHSA-x4gp-pqpj-f43q (CVE-2024-58262, RUSTSEC-2024-0344). |
+| P2 | QSI-2026-70183 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
+| P2 | QSI-2026-70184 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
+| P2 | QSI-2026-70187 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
+| P2 | QSI-2026-70188 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
+| P2 | QSI-2026-70190 | Upgrade soroban-env-host to a fixed version (26.0.0). | root-cause fix | Dependency scan no longer reports GHSA-pm4j-7r4q-ccg8. |
+| P2 | QSI-2026-70156 | Upgrade tracing-subscriber to a fixed version (0.3.20). | root-cause fix | Dependency scan no longer reports GHSA-xwfj-jgwm-7wp5 (CVE-2025-58160, RUSTSEC-2025-0055). |
+| P2 | QSI-2026-70182 | Upgrade tracing-subscriber to a fixed version (0.3.20). | root-cause fix | Dependency scan no longer reports GHSA-xwfj-jgwm-7wp5 (CVE-2025-58160, RUSTSEC-2025-0055). |
+| P2 | QSI-2026-70147 | Upgrade keccak to a fixed version (0.1.6). | root-cause fix | Dependency scan no longer reports GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
+| P2 | QSI-2026-70178 | Upgrade keccak to a fixed version (0.1.6). | root-cause fix | Dependency scan no longer reports GHSA-3288-p39f-rqpv (RUSTSEC-2026-0012). |
 ### 60 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P2 | QSI-2026-50462 | Use a CSPRNG (secrets, crypto.getRandomValues, crypto/rand). | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
-| P3 | QSI-2026-50472 | Triage RUSTSEC-2026-0387; upgrade crypto-bigint to a fixed version (0.7.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0387, or the triage is recorded. |
-| P3 | QSI-2026-50473 | Triage RUSTSEC-2026-0385; upgrade ctutils to a fixed version (0.4.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0385, or the triage is recorded. |
-| P3 | QSI-2026-50474 | Triage RUSTSEC-2026-0202; upgrade cxx to a fixed version (1.0.195) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0202, or the triage is recorded. |
-| P3 | QSI-2026-50476 | Triage RUSTSEC-2026-0574; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0574, or the triage is recorded. |
-| P3 | QSI-2026-50477 | Triage RUSTSEC-2026-0575; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0575, or the triage is recorded. |
-| P3 | QSI-2026-50478 | Triage RUSTSEC-2026-0576; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0576, or the triage is recorded. |
-| P3 | QSI-2026-50479 | Triage RUSTSEC-2026-0577; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0577, or the triage is recorded. |
-| P3 | QSI-2026-50480 | Triage RUSTSEC-2026-0578; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0578, or the triage is recorded. |
-| P3 | QSI-2026-50481 | Triage RUSTSEC-2026-0579; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0579, or the triage is recorded. |
-| P3 | QSI-2026-50482 | Triage RUSTSEC-2026-0580; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0580, or the triage is recorded. |
-| P3 | QSI-2026-50483 | Triage RUSTSEC-2026-0581; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0581, or the triage is recorded. |
-| P3 | QSI-2026-50484 | Triage RUSTSEC-2026-0582; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0582, or the triage is recorded. |
-| P3 | QSI-2026-50494 | Triage RUSTSEC-2026-0574; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0574, or the triage is recorded. |
-| P3 | QSI-2026-50495 | Triage RUSTSEC-2026-0575; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0575, or the triage is recorded. |
-| P3 | QSI-2026-50496 | Triage RUSTSEC-2026-0576; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0576, or the triage is recorded. |
-| P3 | QSI-2026-50497 | Triage RUSTSEC-2026-0577; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0577, or the triage is recorded. |
-| P3 | QSI-2026-50498 | Triage RUSTSEC-2026-0578; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0578, or the triage is recorded. |
-| P3 | QSI-2026-50499 | Triage RUSTSEC-2026-0579; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0579, or the triage is recorded. |
-| P3 | QSI-2026-50500 | Triage RUSTSEC-2026-0580; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0580, or the triage is recorded. |
-| P3 | QSI-2026-50501 | Triage RUSTSEC-2026-0581; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0581, or the triage is recorded. |
-| P3 | QSI-2026-50502 | Triage RUSTSEC-2026-0582; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0582, or the triage is recorded. |
-| P3 | QSI-2026-50506 | Triage RUSTSEC-2026-0190; upgrade anyhow to a fixed version (1.0.103) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0190, or the triage is recorded. |
-| P3 | QSI-2026-50508 | Triage RUSTSEC-2026-0387; upgrade crypto-bigint to a fixed version (0.7.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0387, or the triage is recorded. |
-| P3 | QSI-2026-50516 | Triage RUSTSEC-2026-0387; upgrade crypto-bigint to a fixed version (0.7.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0387, or the triage is recorded. |
-| P3 | QSI-2026-50466 | Review each MD5 call site in lib/gperftools/src/gen_getpc.rb; replace security-relevant ones with SHA-256 or a password hash. | root-cause fix | No security-relevant MD5 usage remains. |
+| P2 | QSI-2026-70122 | Use a CSPRNG (secrets, crypto.getRandomValues, crypto/rand). | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P3 | QSI-2026-70133 | Triage RUSTSEC-2026-0387; upgrade crypto-bigint to a fixed version (0.7.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0387, or the triage is recorded. |
+| P3 | QSI-2026-70134 | Triage RUSTSEC-2026-0385; upgrade ctutils to a fixed version (0.4.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0385, or the triage is recorded. |
+| P3 | QSI-2026-70136 | Triage RUSTSEC-2026-0202; upgrade cxx to a fixed version (1.0.195) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0202, or the triage is recorded. |
+| P3 | QSI-2026-70138 | Triage RUSTSEC-2026-0574; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0574, or the triage is recorded. |
+| P3 | QSI-2026-70139 | Triage RUSTSEC-2026-0575; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0575, or the triage is recorded. |
+| P3 | QSI-2026-70140 | Triage RUSTSEC-2026-0576; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0576, or the triage is recorded. |
+| P3 | QSI-2026-70141 | Triage RUSTSEC-2026-0577; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0577, or the triage is recorded. |
+| P3 | QSI-2026-70142 | Triage RUSTSEC-2026-0578; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0578, or the triage is recorded. |
+| P3 | QSI-2026-70143 | Triage RUSTSEC-2026-0579; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0579, or the triage is recorded. |
+| P3 | QSI-2026-70144 | Triage RUSTSEC-2026-0580; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0580, or the triage is recorded. |
+| P3 | QSI-2026-70145 | Triage RUSTSEC-2026-0581; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0581, or the triage is recorded. |
+| P3 | QSI-2026-70146 | Triage RUSTSEC-2026-0582; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0582, or the triage is recorded. |
+| P3 | QSI-2026-70150 | Triage RUSTSEC-2026-0650; upgrade serde_json to a fixed version (1.0.157) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0650, or the triage is recorded. |
+| P3 | QSI-2026-70151 | Triage RUSTSEC-2026-0659; upgrade serde_json to a fixed version (1.0.156) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0659, or the triage is recorded. |
+| P3 | QSI-2026-70158 | Triage RUSTSEC-2026-0574; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0574, or the triage is recorded. |
+| P3 | QSI-2026-70159 | Triage RUSTSEC-2026-0575; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0575, or the triage is recorded. |
+| P3 | QSI-2026-70160 | Triage RUSTSEC-2026-0576; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0576, or the triage is recorded. |
+| P3 | QSI-2026-70161 | Triage RUSTSEC-2026-0577; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0577, or the triage is recorded. |
+| P3 | QSI-2026-70162 | Triage RUSTSEC-2026-0578; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0578, or the triage is recorded. |
+| P3 | QSI-2026-70163 | Triage RUSTSEC-2026-0579; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0579, or the triage is recorded. |
+| P3 | QSI-2026-70164 | Triage RUSTSEC-2026-0580; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0580, or the triage is recorded. |
+| P3 | QSI-2026-70165 | Triage RUSTSEC-2026-0581; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0581, or the triage is recorded. |
+| P3 | QSI-2026-70166 | Triage RUSTSEC-2026-0582; upgrade heapless to a fixed version (0.9.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0582, or the triage is recorded. |
+| P3 | QSI-2026-70167 | Triage RUSTSEC-2026-0649; upgrade serde_json to a fixed version (1.0.157) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0649, or the triage is recorded. |
+| P3 | QSI-2026-70168 | Triage RUSTSEC-2026-0650; upgrade serde_json to a fixed version (1.0.157) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0650, or the triage is recorded. |
+| P3 | QSI-2026-70169 | Triage RUSTSEC-2026-0659; upgrade serde_json to a fixed version (1.0.156) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0659, or the triage is recorded. |
+| P3 | QSI-2026-70173 | Triage RUSTSEC-2026-0190; upgrade anyhow to a fixed version (1.0.103) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0190, or the triage is recorded. |
+| P3 | QSI-2026-70175 | Triage RUSTSEC-2026-0387; upgrade crypto-bigint to a fixed version (0.7.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0387, or the triage is recorded. |
+| P3 | QSI-2026-70126 | Review each MD5 call site in lib/gperftools/src/gen_getpc.rb; replace security-relevant ones with SHA-256 or a password hash. | root-cause fix | No security-relevant MD5 usage remains. |
+| P3 | QSI-2026-70135 | Triage RUSTSEC-2026-0620; upgrade curve25519-dalek to a fixed version (5.1.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0620, or the triage is recorded. |
+| P3 | QSI-2026-70177 | Triage RUSTSEC-2026-0620; upgrade curve25519-dalek to a fixed version (5.1.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0620, or the triage is recorded. |
 ### 90 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-50465 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50468 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50463 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50464 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50469 | Add ECDSA usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50470 | Add Ed25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50471 | Add BLS12-381 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-50467 | Add X25519 usages at source code to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P4 | QSI-2026-50465 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50468 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50463 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-50464 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50469 | Plan migration of ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50470 | Plan migration of Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it or a hybrid scheme in use. |
-| P4 | QSI-2026-50471 | Plan migration of BLS12-381 to  (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows  or a hybrid scheme in use. |
-| P4 | QSI-2026-50467 | Plan migration of X25519 to Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH (or a hybrid scheme) once supported by your libraries, protocols and counterparties. | root-cause fix | Re-audit shows Hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH or a hybrid scheme in use. |
-| P4 | QSI-2026-50475 | Replace derivative with a maintained alternative or record why it stays. | root-cause fix | derivative replaced, or the decision recorded. |
-| P4 | QSI-2026-50486 | Replace paste with a maintained alternative or record why it stays. | root-cause fix | paste replaced, or the decision recorded. |
-| P4 | QSI-2026-50493 | Replace chrono with a maintained alternative or record why it stays. | root-cause fix | chrono replaced, or the decision recorded. |
-| P4 | QSI-2026-50505 | Replace adler with a maintained alternative or record why it stays. | root-cause fix | adler replaced, or the decision recorded. |
-| P4 | QSI-2026-50507 | Replace chrono with a maintained alternative or record why it stays. | root-cause fix | chrono replaced, or the decision recorded. |
-| P4 | QSI-2026-50511 | Replace paste with a maintained alternative or record why it stays. | root-cause fix | paste replaced, or the decision recorded. |
-| P4 | QSI-2026-50517 | Replace paste with a maintained alternative or record why it stays. | root-cause fix | paste replaced, or the decision recorded. |
+| P3 | QSI-2026-70123 | Add X25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70125 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70124 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70129 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70130 | Add BLS12-381 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70131 | Add BN254 (alt_bn128) (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70128 | Add X25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-70127 | Add X25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P4 | QSI-2026-70123 | Plan the move from X25519 to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds X25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70125 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70124 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70129 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70130 | Plan the move from BLS12-381 to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds BLS12-381 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70131 | Plan the move from BN254 (alt_bn128) to the post-quantum signature scheme that the network or protocol adopts; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds BN254 (alt_bn128) here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70132 | In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P4 | QSI-2026-70128 | Plan the move from X25519 to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds X25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70127 | Plan the move from X25519 to hybrid key establishment with ML-KEM (FIPS 203), e.g. X25519MLKEM768 in TLS 1.3 or mlkem768x25519-sha256 in SSH; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds X25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-70137 | Replace derivative with a maintained alternative or record why it stays. | root-cause fix | derivative replaced, or the decision recorded. |
+| P4 | QSI-2026-70148 | Replace paste with a maintained alternative or record why it stays. | root-cause fix | paste replaced, or the decision recorded. |
+| P4 | QSI-2026-70157 | Replace chrono with a maintained alternative or record why it stays. | root-cause fix | chrono replaced, or the decision recorded. |
+| P4 | QSI-2026-70172 | Replace adler with a maintained alternative or record why it stays. | root-cause fix | adler replaced, or the decision recorded. |
+| P4 | QSI-2026-70174 | Replace chrono with a maintained alternative or record why it stays. | root-cause fix | chrono replaced, or the decision recorded. |
+| P4 | QSI-2026-70179 | Replace paste with a maintained alternative or record why it stays. | root-cause fix | paste replaced, or the decision recorded. |
+### 365 days
+
+| Priority | ID | Action | Type | Closure criteria |
+|---|---|---|---|---|
+| P4 | QSI-2026-70191 | Plan a second post-quantum foundation for signatures (the uses are listed in the evidence). | root-cause fix | The inventory shows post-quantum algorithms of at least two foundations for signatures, or the reason one is enough is recorded. |
 
 ## 11. Tools used
 
-- blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.0
-- hndl 1.0.0
-- inventory_document 1.1.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.4.0
+- chain_map 1.2.5
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.7.0
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.2.1
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
-- tls_code 1.1.0
-- tls_live 1.0.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- pq_diversity 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
+- tls_live 1.1.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.20.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.57.0
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
 
-1. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-2. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-3. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
-4. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-5. CWE-338 — Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) — MITRE. <https://cwe.mitre.org/data/definitions/338.html> (weakness catalogue entry: the consequence is predictable values where unpredictability was assumed, which is what makes a token or key guessable)
-6. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-7. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-8. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-9. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-10. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-11. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-12. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-13. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-14. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-15. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-16. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-17. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
-18. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-19. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-20. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-21. NIST SP 800-131A Rev. 2 — Transitioning the Use of Cryptographic Algorithms and Key Lengths — NIST. <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> (final (2019))
-22. NIST SP 800-90A Rev. 1 — Recommendation for Random Number Generation Using Deterministic Random Bit Generators — NIST. <https://csrc.nist.gov/pubs/sp/800/90/a/r1/final> (final (June 2015; supersedes SP 800-90A of 2012): which constructions count as a cryptographically secure generator, and why a general-purpose PRNG does not)
-23. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-24. OSV advisory GHSA-3288-p39f-rqpv — OSV.dev. <https://osv.dev/vulnerability/GHSA-3288-p39f-rqpv> (modified 2026-09-10T03:50:59.332505686Z)
-25. OSV advisory GHSA-7gcf-g7xr-8hxj — OSV.dev. <https://osv.dev/vulnerability/GHSA-7gcf-g7xr-8hxj> (modified 2026-09-10T03:51:10.897685062Z)
-26. OSV advisory GHSA-96xm-fv9w-pf3f — OSV.dev. <https://osv.dev/vulnerability/GHSA-96xm-fv9w-pf3f> (modified 2026-02-03T03:04:15.587576Z)
-27. OSV advisory GHSA-cq8v-f236-94qc — OSV.dev. <https://osv.dev/vulnerability/GHSA-cq8v-f236-94qc> (modified 2026-09-10T03:50:43.958966498Z)
-28. OSV advisory GHSA-pm4j-7r4q-ccg8 — OSV.dev. <https://osv.dev/vulnerability/GHSA-pm4j-7r4q-ccg8> (modified 2026-03-07T02:47:39.508852Z)
-29. OSV advisory GHSA-r6v5-fh4h-64xc — OSV.dev. <https://osv.dev/vulnerability/GHSA-r6v5-fh4h-64xc> (modified 2026-09-10T03:50:35.583241382Z)
-30. OSV advisory GHSA-x2hw-px52-wp4m — OSV.dev. <https://osv.dev/vulnerability/GHSA-x2hw-px52-wp4m> (modified 2026-03-16T17:16:39.585918Z)
-31. OSV advisory GHSA-x4gp-pqpj-f43q — OSV.dev. <https://osv.dev/vulnerability/GHSA-x4gp-pqpj-f43q> (modified 2026-09-10T03:50:15.886084155Z)
-32. OSV advisory GHSA-x57h-xx53-v53w — OSV.dev. <https://osv.dev/vulnerability/GHSA-x57h-xx53-v53w> (modified 2026-03-06T23:02:40.557695Z)
-33. OSV advisory GHSA-xwfj-jgwm-7wp5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xwfj-jgwm-7wp5> (modified 2026-09-10T03:50:27.766863705Z)
-34. OSV advisory RUSTSEC-2024-0388 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2024-0388> (modified 2024-11-10T13:34:40Z)
-35. OSV advisory RUSTSEC-2024-0436 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2024-0436> (modified 2026-01-27T22:03:15.694766Z)
-36. OSV advisory RUSTSEC-2025-0056 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0056> (modified 2025-09-05T09:05:48Z)
-37. OSV advisory RUSTSEC-2026-0190 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0190> (modified 2026-06-29T14:15:03.650725453Z)
-38. OSV advisory RUSTSEC-2026-0202 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0202> (modified 2026-07-05T08:45:04.168768726Z)
-39. OSV advisory RUSTSEC-2026-0385 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0385> (modified 2026-10-23T08:30:02.389575143Z)
-40. OSV advisory RUSTSEC-2026-0387 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0387> (modified 2026-10-24T03:45:02.365137418Z)
-41. OSV advisory RUSTSEC-2026-0543 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0543> (modified 2026-11-17T10:15:02.344223779Z)
-42. OSV advisory RUSTSEC-2026-0574 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0574> (modified 2026-11-19T09:00:03.915405109Z)
-43. OSV advisory RUSTSEC-2026-0575 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0575> (modified 2026-11-19T09:00:04.331392862Z)
-44. OSV advisory RUSTSEC-2026-0576 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0576> (modified 2026-11-19T09:00:03.918246184Z)
-45. OSV advisory RUSTSEC-2026-0577 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0577> (modified 2026-11-19T09:00:04.328496490Z)
-46. OSV advisory RUSTSEC-2026-0578 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0578> (modified 2026-11-19T09:00:04.321872625Z)
-47. OSV advisory RUSTSEC-2026-0579 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0579> (modified 2026-11-19T09:00:03.915731439Z)
-48. OSV advisory RUSTSEC-2026-0580 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0580> (modified 2026-11-19T09:00:04.526645559Z)
-49. OSV advisory RUSTSEC-2026-0581 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0581> (modified 2026-11-19T09:00:03.911566789Z)
-50. OSV advisory RUSTSEC-2026-0582 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0582> (modified 2026-11-19T09:00:04.317864790Z)
-51. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-52. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-53. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, L. Ducas, N. Gama, T. Laarhoven — New directions in nearest neighbor searching with applications to lattice sieving (SODA 2016; IACR ePrint 2015/1128) — IACR ePrint. <https://eprint.iacr.org/2015/1128> (peer-reviewed article: classical sieving in 2^{0.292n + o(n)})
+3. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+4. A. Chailloux, J. Loyer — Lattice sieving via quantum random walks (ASIACRYPT 2021; IACR ePrint 2021/570) — IACR ePrint. <https://eprint.iacr.org/2021/570> (peer-reviewed article: 2^{0.2570d + o(d)}, previously 2^{0.2653d + o(d)} (Laarhoven))
+5. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+6. Anthropic — Four papers on lattices: a Lean 4 formalization (formal-math/lattices) — Anthropic. <https://github.com/anthropics/formal-math/tree/main/lattices> (research artifact (2026-11-30, read 2026-12-01): quasi-polynomial quantum algorithms for integral and module lattices, including search Module-LWE for every fixed rank as the ring degree grows; stated as not practical for the ML-KEM and ML-DSA parameter sets)
+7. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+8. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
+9. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+10. CIRG — Initial Assessment of Anthropic's Findings on Lattice Cryptography (statement 1) — Cryptography Incident Review Group. <https://cirg.org/statements/1/> (statement (2026-11-30, read 2026-12-01): a quantum quasi-polynomial-time attack on some module-lattice problems is asymptotic and far costlier than known attacks on ML-KEM and ML-DSA; no classical improvement and no quantum improvement on unstructured lattices; recommends continuing the migration, the highest security level each application supports, hybrids of different mathematical foundations, agility, and standardising more diverse public-key designs)
+11. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+12. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
+13. CWE-338 — Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) — MITRE. <https://cwe.mitre.org/data/definitions/338.html> (weakness catalogue entry: the consequence is predictable values where unpredictability was assumed, which is what makes a token or key guessable)
+14. Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers — Circle. <https://www.circle.com/blog/circles-post-quantum-readiness-targets> (published 2026-12-14; asks the ecosystem to aim for the same date)
+15. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+16. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+17. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+18. ERC-1271 — Standard Signature Validation Method for Contracts — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-1271> (Final)
+19. ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-7913> (Final)
+20. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+21. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+22. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+23. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+24. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+25. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+26. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+27. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+28. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+29. M. Ekerå, J. Gärtner — A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography (arXiv:2405.14381) — arXiv. <https://arxiv.org/abs/2405.14381> (preprint (2024-05-23): Regev-style algorithms show no overall advantage yet for cryptographic RSA and finite-field sizes)
+30. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+31. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+32. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+33. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+34. NIST IR 8545 — Status Report on the Fourth Round of the NIST PQC Standardization Process — NIST. <https://csrc.nist.gov/pubs/ir/8545/final> (final (March 2025): HQC selected; BIKE and Classic McEliece no longer under consideration in the current process)
+35. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+36. NIST SP 800-131A Rev. 2 — Transitioning the Use of Cryptographic Algorithms and Key Lengths — NIST. <https://csrc.nist.gov/pubs/sp/800/131/a/r2/final> (final (2019))
+37. NIST SP 800-90A Rev. 1 — Recommendation for Random Number Generation Using Deterministic Random Bit Generators — NIST. <https://csrc.nist.gov/pubs/sp/800/90/a/r1/final> (final (June 2015; supersedes SP 800-90A of 2012): which constructions count as a cryptographically secure generator, and why a general-purpose PRNG does not)
+38. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+39. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+40. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+41. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+42. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+43. OSV advisory GHSA-3288-p39f-rqpv — OSV.dev. <https://osv.dev/vulnerability/GHSA-3288-p39f-rqpv> (modified 2026-09-10T03:50:59.332505686Z)
+44. OSV advisory GHSA-7gcf-g7xr-8hxj — OSV.dev. <https://osv.dev/vulnerability/GHSA-7gcf-g7xr-8hxj> (modified 2026-09-10T03:51:10.897685062Z)
+45. OSV advisory GHSA-cq8v-f236-94qc — OSV.dev. <https://osv.dev/vulnerability/GHSA-cq8v-f236-94qc> (modified 2026-09-10T03:50:43.958966498Z)
+46. OSV advisory GHSA-pm4j-7r4q-ccg8 — OSV.dev. <https://osv.dev/vulnerability/GHSA-pm4j-7r4q-ccg8> (modified 2026-03-07T02:47:39.508852Z)
+47. OSV advisory GHSA-r6v5-fh4h-64xc — OSV.dev. <https://osv.dev/vulnerability/GHSA-r6v5-fh4h-64xc> (modified 2026-09-10T03:50:35.583241382Z)
+48. OSV advisory GHSA-x4gp-pqpj-f43q — OSV.dev. <https://osv.dev/vulnerability/GHSA-x4gp-pqpj-f43q> (modified 2026-09-10T03:50:15.886084155Z)
+49. OSV advisory GHSA-x57h-xx53-v53w — OSV.dev. <https://osv.dev/vulnerability/GHSA-x57h-xx53-v53w> (modified 2026-03-06T23:02:40.557695Z)
+50. OSV advisory GHSA-xwfj-jgwm-7wp5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xwfj-jgwm-7wp5> (modified 2026-09-10T03:50:27.766863705Z)
+51. OSV advisory RUSTSEC-2024-0388 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2024-0388> (modified 2024-11-10T13:34:40Z)
+52. OSV advisory RUSTSEC-2024-0436 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2024-0436> (modified 2026-01-27T22:03:15.694766Z)
+53. OSV advisory RUSTSEC-2025-0056 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0056> (modified 2025-09-05T09:05:48Z)
+54. OSV advisory RUSTSEC-2026-0190 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0190> (modified 2026-06-29T14:15:03.650725453Z)
+55. OSV advisory RUSTSEC-2026-0202 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0202> (modified 2026-07-05T08:45:04.168768726Z)
+56. OSV advisory RUSTSEC-2026-0385 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0385> (modified 2026-10-23T08:30:02.389575143Z)
+57. OSV advisory RUSTSEC-2026-0387 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0387> (modified 2026-12-04T13:45:02.302441111Z)
+58. OSV advisory RUSTSEC-2026-0543 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0543> (modified 2026-11-17T10:15:02.344223779Z)
+59. OSV advisory RUSTSEC-2026-0574 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0574> (modified 2026-11-19T09:00:03.915405109Z)
+60. OSV advisory RUSTSEC-2026-0575 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0575> (modified 2026-11-19T09:00:04.331392862Z)
+61. OSV advisory RUSTSEC-2026-0576 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0576> (modified 2026-11-19T09:00:03.918246184Z)
+62. OSV advisory RUSTSEC-2026-0577 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0577> (modified 2026-11-19T09:00:04.328496490Z)
+63. OSV advisory RUSTSEC-2026-0578 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0578> (modified 2026-11-19T09:00:04.321872625Z)
+64. OSV advisory RUSTSEC-2026-0579 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0579> (modified 2026-11-19T09:00:03.915731439Z)
+65. OSV advisory RUSTSEC-2026-0580 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0580> (modified 2026-11-19T09:00:04.526645559Z)
+66. OSV advisory RUSTSEC-2026-0581 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0581> (modified 2026-11-19T09:00:03.911566789Z)
+67. OSV advisory RUSTSEC-2026-0582 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0582> (modified 2026-11-19T09:00:04.317864790Z)
+68. OSV advisory RUSTSEC-2026-0620 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0620> (modified 2026-11-29T16:45:02.223195995Z)
+69. OSV advisory RUSTSEC-2026-0649 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0649> (modified 2026-12-07T09:15:02.493995356Z)
+70. OSV advisory RUSTSEC-2026-0650 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0650> (modified 2026-12-07T09:45:02.269115236Z)
+71. OSV advisory RUSTSEC-2026-0659 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0659> (modified 2026-12-08T08:30:07.106567580Z)
+72. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+73. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+74. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Appendices: Cryptographic inventory
 
-By origin: dependency manifests 69 (0 Shor-breakable) · own code 155 (116 Shor-breakable) · third-party code in the tree 164 (33 Shor-breakable).
+By origin: dependency manifests 123 (0 Shor-breakable) · own code 221 (111 Shor-breakable) · third-party code in the tree 165 (34 Shor-breakable).
 
 | Algorithm | Parameter | Library | Quantum status | Classical status | Count | Locations | Examples |
 |---|---|---|---|---|---|---|---|
 | MD5 |  |  | weak classically | broken | 1 | 1 | lib/gperftools/src/gen_getpc.rb:145 |
 | AES-256 |  |  | reduced margin (Grover), approved | acceptable | 2 | 2 | lib/libsodium/src/libsodium/crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c; lib/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h |
 | Argon2 |  |  | reduced margin (Grover), approved | acceptable | 17 | 17 | lib/libsodium/src/libsodium/crypto_pwhash/argon2/argon2-core.c; lib/libsodium/src/libsodium/crypto_pwhash/argon2/argon2-core.h; lib/libsodium/src/libsodium/crypto_pwhash/argon2/argon2-encoding.c |
-| ChaCha20-Poly1305 | ChaCha20-Poly1305 |  | reduced margin (Grover), approved | acceptable | 7 | 7 | lib/libsodium/src/libsodium/crypto_aead/chacha20poly1305/sodium/aead_chacha20poly1305.c:8; lib/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/sodium/aead_xchacha20poly1305.c:8; lib/libsodium/src/libsodium/crypto_secretstream/xchacha20poly1305/secretstream_xchacha20poly1305.c:7 |
-| ChaCha20-Poly1305 |  |  | reduced margin (Grover), approved | acceptable | 14 | 14 | lib/libsodium/src/libsodium/crypto_secretbox/xchacha20poly1305/secretbox_xchacha20poly1305.c; lib/libsodium/src/libsodium/crypto_stream/chacha20/dolbeau/chacha20_dolbeau-avx2.c; lib/libsodium/src/libsodium/crypto_stream/chacha20/dolbeau/chacha20_dolbeau-avx2.h |
+| ChaCha20-Poly1305 | ChaCha20-Poly1305 |  | reduced margin (Grover), approved | acceptable | 14 | 14 | lib/libsodium/src/libsodium/crypto_aead/chacha20poly1305/sodium/aead_chacha20poly1305.c:8; lib/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/sodium/aead_xchacha20poly1305.c:8; lib/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c:8 |
+| ChaCha20-Poly1305 |  |  | reduced margin (Grover), approved | acceptable | 10 | 10 | lib/libsodium/src/libsodium/crypto_stream/chacha20/dolbeau/chacha20_dolbeau-avx2.c; lib/libsodium/src/libsodium/crypto_stream/chacha20/dolbeau/chacha20_dolbeau-avx2.h; lib/libsodium/src/libsodium/crypto_stream/chacha20/dolbeau/chacha20_dolbeau-ssse3.c |
 | HMAC | HMAC-SHA-256 |  | reduced margin (Grover), approved | acceptable | 2 | 2 | lib/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c; lib/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h |
 | HMAC | HMAC-SHA-512 |  | reduced margin (Grover), approved | acceptable | 2 | 2 | lib/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c; lib/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h |
-| HMAC |  |  | reduced margin (Grover), approved | acceptable | 12 | 12 | src/crypto/Curve25519.cpp:50; src/crypto/Curve25519.h:45; src/crypto/SHA.cpp:85 |
+| HMAC |  |  | reduced margin (Grover), approved | acceptable | 18 | 18 | src/crypto/Curve25519.cpp:50; src/crypto/Curve25519.h:45; src/crypto/SHA.cpp:85 |
 | PBKDF2 |  |  | reduced margin (Grover), approved | acceptable | 2 | 2 | lib/libsodium/src/libsodium/crypto_pwhash/scryptsalsa208sha256/pbkdf2-sha256.c; lib/libsodium/src/libsodium/crypto_pwhash/scryptsalsa208sha256/pbkdf2-sha256.h |
 | Poly1305 |  |  | reduced margin (Grover), approved | acceptable | 18 | 18 | lib/libsodium/src/libsodium/crypto_aead/chacha20poly1305/sodium/aead_chacha20poly1305.c:9; lib/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/sodium/aead_xchacha20poly1305.c:11; lib/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c:27 |
 | SHA-2 | SHA-512 |  | reduced margin (Grover), approved | acceptable | 3 | 3 | lib/libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c:61; lib/libsodium/src/libsodium/crypto_hash/sha512/hash_sha512.c; lib/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h |
-| XSalsa20-Poly1305 | XSalsa20-Poly1305 |  | reduced margin (Grover), approved | acceptable | 17 | 17 | lib/libsodium/src/libsodium/crypto_box/crypto_box_easy.c:8; lib/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c:12; lib/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c:7 |
+| XSalsa20-Poly1305 | XSalsa20-Poly1305 |  | reduced margin (Grover), approved | acceptable | 14 | 14 | lib/libsodium/src/libsodium/crypto_box/crypto_box_easy.c:8; lib/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c:7; lib/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox.c:2 |
 | XSalsa20-Poly1305 |  |  | reduced margin (Grover), approved | acceptable | 12 | 12 | lib/libsodium/src/libsodium/crypto_stream/salsa20/ref/salsa20_ref.c; lib/libsodium/src/libsodium/crypto_stream/salsa20/ref/salsa20_ref.h; lib/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c |
 | scrypt |  |  | reduced margin (Grover), approved | acceptable | 3 | 3 | lib/libsodium/src/libsodium/crypto_pwhash/scryptsalsa208sha256/crypto_scrypt-common.c; lib/libsodium/src/libsodium/crypto_pwhash/scryptsalsa208sha256/crypto_scrypt.h; lib/libsodium/src/libsodium/crypto_pwhash/scryptsalsa208sha256/scrypt_platform.c |
 | BLAKE2 |  |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 28 | 28 | lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c:5; lib/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_seal_curve25519xchacha20poly1305.c:5; lib/libsodium/src/libsodium/crypto_generichash/blake2b/generichash_blake2.c |
-| Keccak-256 | Keccak-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 8 | 8 | src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/compute_keccak256_hash.rs; src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs:15; src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/compute_keccak256_hash.rs |
-| SHA-2 | SHA-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 22 | 22 | lib/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c:61; lib/libsodium/src/libsodium/crypto_hash/sha256/hash_sha256.c; lib/libsodium/src/libsodium/crypto_pwhash/scryptsalsa208sha256/pbkdf2-sha256.c |
-| Crypto library | 0.13.2 | p256 (RustCrypto elliptic curves) | n/a | acceptable | 12 | 12 | Cargo.lock; scripts/apply_load/token/Cargo.lock; src/rust/soroban/p21/Cargo.lock |
-| Crypto library | 0.13.4 | k256 (RustCrypto elliptic curves) | n/a | acceptable | 6 | 6 | Cargo.lock; scripts/apply_load/token/Cargo.lock; src/rust/soroban/p22/Cargo.lock |
-| Crypto library | 0.16.9 | ecdsa (python-ecdsa) | n/a | acceptable | 6 | 6 | Cargo.lock; scripts/apply_load/token/Cargo.lock; src/rust/soroban/p22/Cargo.lock |
+| Keccak-256 | Keccak-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 10 | 10 | src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs:15; src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs:15; src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs:15 |
+| Poseidon |  |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 48 | 48 | src/rust/soroban/p25/soroban-env-host/src/crypto/mod.rs:5; src/rust/soroban/p25/soroban-env-host/src/crypto/poseidon/mod.rs:6; src/rust/soroban/p25/soroban-env-host/src/crypto/poseidon/poseidon.rs:4 |
+| SHA-2 | SHA-256 |  | Grover: acceptable to NIST, below ECCG/ANSSI guidance | acceptable | 35 | 35 | lib/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c:61; lib/libsodium/src/libsodium/crypto_hash/sha256/hash_sha256.c; lib/libsodium/src/libsodium/crypto_pwhash/scryptsalsa208sha256/pbkdf2-sha256.c |
+| Crypto library | 0.13.2 | p256 (RustCrypto elliptic curves) | n/a | acceptable | 22 | 22 | Cargo.lock; scripts/apply_load/token/Cargo.lock; src/rust/soroban/p21/Cargo.lock |
+| Crypto library | 0.13.4 | k256 (RustCrypto elliptic curves) | n/a | acceptable | 11 | 11 | Cargo.lock; scripts/apply_load/token/Cargo.lock; src/rust/soroban/p22/Cargo.lock |
+| Crypto library | 0.16.9 | ecdsa (RustCrypto ecdsa) | n/a | acceptable | 11 | 11 | Cargo.lock; scripts/apply_load/token/Cargo.lock; src/rust/soroban/p22/Cargo.lock |
 | Crypto library | 2.2.0 | ed25519-dalek (ed25519-dalek) | n/a | acceptable | 2 | 2 | Cargo.lock; scripts/apply_load/token/Cargo.lock |
-| Crypto library | 4.1.3 | curve25519-dalek (ed25519-dalek) | n/a | acceptable | 6 | 6 | Cargo.lock; scripts/apply_load/token/Cargo.lock; src/rust/soroban/p22/Cargo.lock |
-| Crypto library | 2.1.1 | ed25519-dalek (ed25519-dalek) | n/a | acceptable | 5 | 5 | src/rust/Cargo.toml; src/rust/soroban/p22/Cargo.lock; src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/Cargo.lock |
-| Crypto library | 0.13.1 | k256 (RustCrypto elliptic curves) | n/a | acceptable | 7 | 7 | src/rust/soroban/p21/Cargo.lock; src/rust/soroban/p21/soroban-env-host/Cargo.toml; src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/Cargo.lock |
-| Crypto library | 0.16.7 | ecdsa (python-ecdsa) | n/a | acceptable | 6 | 6 | src/rust/soroban/p21/Cargo.lock; src/rust/soroban/p21/soroban-env-host/Cargo.toml; src/rust/soroban/p22/soroban-env-host/Cargo.toml |
-| Crypto library | 2.0.0 | ed25519-dalek (ed25519-dalek) | n/a | acceptable | 3 | 3 | src/rust/soroban/p21/Cargo.lock; src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/Cargo.lock; src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/Cargo.lock |
-| Crypto library | 4.1.1 | curve25519-dalek (ed25519-dalek) | n/a | acceptable | 3 | 3 | src/rust/soroban/p21/Cargo.lock; src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/Cargo.lock; src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/Cargo.lock |
-| Crypto library | >=2.0.0 | ed25519-dalek (ed25519-dalek) | n/a | acceptable | 4 | 4 | src/rust/soroban/p21/soroban-env-host/Cargo.toml; src/rust/soroban/p22/soroban-env-host/Cargo.toml; src/rust/soroban/p23/soroban-env-host/Cargo.toml |
+| Crypto library | 4.1.3 | curve25519-dalek (ed25519-dalek) | n/a | acceptable | 11 | 11 | Cargo.lock; scripts/apply_load/token/Cargo.lock; src/rust/soroban/p22/Cargo.lock |
+| Crypto library | 2.1.1 | ed25519-dalek (ed25519-dalek) | n/a | acceptable | 10 | 10 | src/rust/Cargo.toml; src/rust/soroban/p22/Cargo.lock; src/rust/soroban/p23/Cargo.lock |
+| Crypto library | 0.13.1 | k256 (RustCrypto elliptic curves) | n/a | acceptable | 11 | 11 | src/rust/soroban/p21/Cargo.lock; src/rust/soroban/p21/soroban-env-host/Cargo.toml; src/rust/soroban/p22/soroban-env-host/Cargo.toml |
+| Crypto library | 0.16.7 | ecdsa (RustCrypto ecdsa) | n/a | acceptable | 11 | 11 | src/rust/soroban/p21/Cargo.lock; src/rust/soroban/p21/soroban-env-host/Cargo.toml; src/rust/soroban/p22/soroban-env-host/Cargo.toml |
+| Crypto library | 2.0.0 | ed25519-dalek (ed25519-dalek) | n/a | acceptable | 3 | 3 | src/rust/soroban/p21/Cargo.lock; src/rust/soroban/p29/soroban-env-host/Cargo.toml; src/rust/soroban/p30/soroban-env-host/Cargo.toml |
+| Crypto library | 4.1.1 | curve25519-dalek (ed25519-dalek) | n/a | acceptable | 1 | 1 | src/rust/soroban/p21/Cargo.lock |
+| Crypto library | >=2.0.0 | ed25519-dalek (ed25519-dalek) | n/a | acceptable | 8 | 8 | src/rust/soroban/p21/soroban-env-host/Cargo.toml; src/rust/soroban/p22/soroban-env-host/Cargo.toml; src/rust/soroban/p23/soroban-env-host/Cargo.toml |
 | Crypto library | >=4.1.1 | curve25519-dalek (ed25519-dalek) | n/a | acceptable | 1 | 1 | src/rust/soroban/p21/soroban-env-host/Cargo.toml |
-| Crypto library | 0.16.8 | ecdsa (python-ecdsa) | n/a | acceptable | 1 | 1 | src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/Cargo.lock |
-| Crypto library | 0.13.3 | k256 (RustCrypto elliptic curves) | n/a | acceptable | 3 | 3 | src/rust/soroban/p22/soroban-env-host/Cargo.toml; src/rust/soroban/p23/soroban-env-host/Cargo.toml; src/rust/soroban/p24/soroban-env-host/Cargo.toml |
-| Crypto library | >=4.1.3 | curve25519-dalek (ed25519-dalek) | n/a | acceptable | 3 | 3 | src/rust/soroban/p22/soroban-env-host/Cargo.toml; src/rust/soroban/p23/soroban-env-host/Cargo.toml; src/rust/soroban/p24/soroban-env-host/Cargo.toml |
-| PQC library | 0.1.1 | ml-dsa (RustCrypto post-quantum crates) | post-quantum | acceptable | 1 | 1 | Cargo.lock |
-| BLS12-381 |  |  | vulnerable (Shor) | acceptable | 18 | 18 | src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs:6; src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/mod.rs:1; src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/bls12_381.rs |
-| ECDSA |  |  | vulnerable (Shor) | acceptable | 4 | 4 | src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/decode_ecdsa_curve256_sig.rs; src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/decode_ecdsa_curve256_sig.rs; src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/decode_ecdsa_curve256_sig.rs |
-| ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 16 | 16 | src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs:7; src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs:6; src/rust/soroban/p21/soroban-env-host/src/cost_runner/util.rs:12 |
-| ECDSA | P-256 |  | vulnerable (Shor) | acceptable | 24 | 24 | src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/sec1_decode_point_uncompressed.rs:5; src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/verify_ecdsa_secp256r1_sig.rs:5; src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256r1_recover.rs:7 |
-| Ed25519 | Ed25519 |  | vulnerable (Shor) | acceptable | 69 | 69 | lib/libsodium/src/libsodium/crypto_core/ed25519/core_ed25519.c; lib/libsodium/src/libsodium/crypto_core/ed25519/ref10/ed25519_ref10.c; lib/libsodium/src/libsodium/crypto_scalarmult/ed25519/ref10/scalarmult_ed25519_ref10.c |
-| X25519 | X25519 |  | vulnerable (Shor) | acceptable | 12 | 12 | lib/libsodium/src/libsodium/crypto_box/crypto_box.c:72; lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c:32; lib/libsodium/src/libsodium/crypto_kx/crypto_kx.c:7 |
-| X25519 |  |  | vulnerable (Shor) | acceptable | 6 | 6 | lib/libsodium/src/libsodium/crypto_scalarmult/curve25519/sandy2x/curve25519_sandy2x.c; lib/libsodium/src/libsodium/crypto_scalarmult/curve25519/sandy2x/curve25519_sandy2x.h; lib/libsodium/src/libsodium/crypto_scalarmult/curve25519/scalarmult_curve25519.c |
+| Crypto library | 0.13.3 | k256 (RustCrypto elliptic curves) | n/a | acceptable | 9 | 9 | src/rust/soroban/p22/soroban-env-host/Cargo.toml; src/rust/soroban/p23/soroban-env-host/Cargo.toml; src/rust/soroban/p24/soroban-env-host/Cargo.toml |
+| Crypto library | >=4.1.3 | curve25519-dalek (ed25519-dalek) | n/a | acceptable | 9 | 9 | src/rust/soroban/p22/soroban-env-host/Cargo.toml; src/rust/soroban/p23/soroban-env-host/Cargo.toml; src/rust/soroban/p24/soroban-env-host/Cargo.toml |
+| ML-DSA |  |  | post-quantum | acceptable | 2 | 2 | src/rust/soroban/p30/soroban-env-host/src/crypto/ml_dsa.rs:21; src/rust/soroban/p30/soroban-env-host/src/host.rs:3503 |
+| PQC library | 0.1.1 | ml-dsa (RustCrypto post-quantum crates) | post-quantum | acceptable | 3 | 3 | Cargo.lock; src/rust/soroban/p30/Cargo.lock; src/rust/soroban/p30/soroban-env-host/Cargo.toml |
+| BLS12-381 |  |  | vulnerable (Shor) | acceptable | 24 | 24 | src/rust/soroban/p22/soroban-env-host/src/crypto/bls12_381.rs; src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs:20; src/rust/soroban/p23/soroban-env-host/src/crypto/bls12_381.rs |
+| BN254 (alt_bn128) |  |  | vulnerable (Shor) | deprecated | 6 | 6 | src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs:4; src/rust/soroban/p26/soroban-env-host/src/crypto/bn254.rs:4; src/rust/soroban/p27/soroban-env-host/src/crypto/bn254.rs:4 |
+| ECDSA | secp256k1 |  | vulnerable (Shor) | acceptable | 10 | 10 | src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs:202; src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs:203; src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs:203 |
+| ECDSA | P-256 |  | vulnerable (Shor) | acceptable | 10 | 10 | src/rust/soroban/p21/soroban-env-host/src/host/crypto.rs:86; src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs:87; src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs:87 |
+| Ed25519 | Ed25519 |  | vulnerable (Shor) | acceptable | 76 | 76 | lib/libsodium/src/libsodium/crypto_core/ed25519/core_ed25519.c; lib/libsodium/src/libsodium/crypto_core/ed25519/ref10/ed25519_ref10.c; lib/libsodium/src/libsodium/crypto_scalarmult/ed25519/ref10/scalarmult_ed25519_ref10.c |
+| X25519 | X25519 |  | vulnerable (Shor) | acceptable | 14 | 14 | lib/libsodium/src/libsodium/crypto_box/crypto_box.c:23; lib/libsodium/src/libsodium/crypto_box/crypto_box_easy.c:13; lib/libsodium/src/libsodium/crypto_box/crypto_box_seal.c:24 |
+| X25519 |  |  | vulnerable (Shor) | acceptable | 5 | 5 | lib/libsodium/src/libsodium/crypto_scalarmult/curve25519/sandy2x/curve25519_sandy2x.c; lib/libsodium/src/libsodium/crypto_scalarmult/curve25519/sandy2x/curve25519_sandy2x.h; lib/libsodium/src/libsodium/crypto_scalarmult/curve25519/scalarmult_curve25519.c |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
 
@@ -3112,6 +3406,8 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 |---|---|---|---|
 | Cargo.lock | 81148 | `467e294b5049bcae9544b405507ba4d9ce1fb3784e68a453514bf75d206ed038` | 0 |
 | Cargo.toml | 609 | `173f391237ed93b1081b9594c426bb38440d01cb139b936b5b733d45ba4e4b4d` | 0 |
+| common.mk | 1916 | `b2b920799f9577e87ae6367307c88ed3fbe6e51bd980663e481b44a3c3cc799a` | 0 |
+| docker/Makefile | 1100 | `432c40dd8db2bd61d3a384971f24fea8b4ef3b31c312be0ff8301defe4a5d683` | 0 |
 | lib/asio.cpp | 57 | `0b5f44cf69ac9dc0d7ed0d407e6de0634d2a3d5bd594fe5e68765bc8c01fa573` | 0 |
 | lib/autocheck/include/autocheck/arbitrary.hpp | 3446 | `1bcffebcba1013cd0fe945013cfbdbd8c6893039e3d279e0495599c06a476fa3` | 0 |
 | lib/autocheck/include/autocheck/autocheck.hpp | 90 | `1725a8cf40031e862e1471d9548e5205337457bfe100f5eb5ea4fa373a2aa1fb` | 0 |
@@ -3652,7 +3948,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/src/soroban_module_cache.rs | 10471 | `fc36c15e50b689fc2b36163c4023e602b3fde9e2fbe7b4afd83544b97d158574` | 0 |
 | src/rust/src/soroban_proto_all.rs | 86518 | `71c76d1182a12792c0152875379121341230a657df6239e02df40ae4f6c237ec` | 0 |
 | src/rust/src/soroban_proto_any.rs | 34293 | `937c67d2a0af7a59d09e3f870958bb179bc1cc7bce50ba7a56f2e5c34b1e7296` | 0 |
-| src/rust/src/soroban_test_extra_protocol.rs | 8339 | `2b2f34c7435eb885b02bbb829321a679299d0c98e90582328aad99d4983d7bc0` | 0 |
 | src/rust/src/soroban_test_wasm.rs | 6609 | `01efa761a77632932664cc83e13c7a4d54fd09f7ffe360b027df533b0ed0a1e8` | 0 |
 | src/rust/src/tcmalloc.rs | 3603 | `66aa39b3fed8f258c62a17c2fab386baf22f500fc7b923e3e042824eed6c85e6` | 0 |
 | src/scp/BallotProtocol.cpp | 68363 | `1eba2feb54e4d53dbfe742b35e6aeffdc0523a254d8d2300ad6325906bd2a29a` | 0 |
@@ -4572,6 +4867,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/cereal/unittests/boost/boost_variant.hpp | 3469 | `23f674d0aa50fc75b2eff7ea85994938a2994ef86cd0f87a4ceb4386f0737842` | 0 |
 | lib/cereal/unittests/chrono.cpp | 2134 | `e1967e04c4bbccd86f23140d1ebb49d6d12d0738864920f37e2951cd30059033` | 0 |
 | lib/cereal/unittests/chrono.hpp | 3773 | `f3bd0a5abe7d0a036bbb8908feb246a710f43278237293fad263d63ce8665fe5` | 0 |
+| lib/cereal/unittests/cmake-config-module.cmake | 3266 | `003e40979976feabc7a578dbe24ed2eaff42899ac0d789bd4a226d4adc972042` | 0 |
 | lib/cereal/unittests/common.hpp | 8083 | `135d192468bbe0871c08013f10c57f233510884dee1d7d66708164a6b15f0f00` | 0 |
 | lib/cereal/unittests/complex.cpp | 2144 | `25cac5c53f5be5237e3410a857976754df2414b086c80e2dae3d35f6db6d4b49` | 0 |
 | lib/cereal/unittests/complex.hpp | 2955 | `c333fd23a549410109491211973be6c9ffebe8a948408f2e9477bb96ed6f4f19` | 0 |
@@ -4583,7 +4879,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/cereal/unittests/defer.hpp | 5730 | `f767373e822aa6f8234c84876051453b1687d622546eee94e01468bbec9401cd` | 0 |
 | lib/cereal/unittests/deque.cpp | 2132 | `82d8faff987c8491a34cde2c971e1592a630adff2aaec1c21040bea131140651` | 0 |
 | lib/cereal/unittests/deque.hpp | 3808 | `01393e62acd98a7a41ed3e30299a86151e6ec60de32b807a20f74642a797811e` | 0 |
-| lib/cereal/unittests/doctest.h | 305882 | `2b5cbdbf68516e26e93bc2d3a0edd5cec9d48969db04f731ac3c87fe530f11c5` | 0 |
 | lib/cereal/unittests/forward_list.cpp | 2194 | `7036de7188ebc8dfb1cfcd4dcd09d7b4ac27be5fff81db892c12676b0f156523` | 0 |
 | lib/cereal/unittests/forward_list.hpp | 3888 | `717cecb80e287679049c04ff10205302ac1fc613e06ed0edba3b15fc1c749c27` | 0 |
 | lib/cereal/unittests/list.cpp | 2114 | `e2aa1f2a6b05907dc56ad55d4ab2f06482256f5e276bab29e416e550e6073598` | 0 |
@@ -4612,6 +4907,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/cereal/unittests/priority_queue.hpp | 4831 | `7d043aeabc28688d9fbe8ff9eb3d5d10dba6b5b735067c05a013c7f5e7b8b642` | 0 |
 | lib/cereal/unittests/queue.cpp | 2124 | `315f15d68479f46061d2df7310b28677b07aba14762d7026a8e73f34eeecc76d` | 0 |
 | lib/cereal/unittests/queue.hpp | 4210 | `22ccaa6bf59e78b7290fe8bdda231f0a4fa993c2f68bdb9e52c54e5eb4de2ce7` | 0 |
+| lib/cereal/unittests/run_portability_test.cmake | 579 | `a8b4105fb143d6a29001f446a3a1f880a75f0a23fd024461353dc0dbe96b1ebf` | 0 |
 | lib/cereal/unittests/set.cpp | 2104 | `540bfeaf47188e97dfffaf2ee9e2086295093e50751035ead3f230ab9ac1e81b` | 0 |
 | lib/cereal/unittests/set.hpp | 3379 | `45edc9d52f418fa3f16daefdcc0672099fa585484772f5c9704d2ac93873a0d6` | 0 |
 | lib/cereal/unittests/stack.cpp | 2124 | `0bcd51d61f1a3945943d68e98f89b0f324b86e40112f1c22e01160fbd67543d3` | 0 |
@@ -4660,12 +4956,16 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/fmt/src/fmt.cc | 3331 | `7b58ba737d2dc1e61a5abcbade6f96125e5ae799baeefb05f23e65639e547998` | 0 |
 | lib/fmt/src/format.cc | 1221 | `f349197184b097403798c08b1758f4f7405916157cc7bcd070ea331f9f6604d5` | 0 |
 | lib/fmt/src/os.cc | 11388 | `2dc03e2c6dc21197f5ac967e01211feca1e5da7c51c07b27e80a1e54126ee313` | 0 |
+| lib/fmt/support/Android.mk | 299 | `3bed3cd78eda81bab8836b2ba69da50e88a1781760fb4219a35236bb34b58e6f` | 0 |
 | lib/fmt/support/build.gradle | 3977 | `761326806692d751cfb7ff2f4f7d4d7c0aa10de6856bba6ceb22dda2582c4c19` | 0 |
+| lib/fmt/support/cmake/FindSetEnv.cmake | 299 | `44fa708653778bc92c337fcc976e662f12e4a8efa943b5d0717c714897e34425` | 0 |
+| lib/fmt/support/cmake/JoinPaths.cmake | 959 | `8b7434dd86fdcb38e7ea037da0d3e069a015a439bfc5738f950c2b3cd9d04c9f` | 0 |
 | lib/fmt/support/docopt.py | 19784 | `ee8a677f71fa3ab35fb456c141d8853a366fe91d5fe73c2f84e7b4d3014f6980` | 0 |
 | lib/fmt/support/printable.py | 6109 | `c60d5af1143573bfb0995b36c3de7b56b2d8f8a910fbd7fea58b64bccf95f669` | 0 |
 | lib/fmt/support/python/mkdocstrings_handlers/cxx/__init__.py | 12091 | `5746f9b56895c28a1c5caaf5a496efe5549c24df0d6a3de7ad2ed6937abd5110` | 0 |
 | lib/fmt/support/release.py | 5908 | `e01fb0fad01f5b81cbe7ce4d9b2863790b8e0f8e568c72b7d585735ccef9d8cd` | 0 |
 | lib/gperftools/.github/workflows/scripts/msvc-env.rb | 1329 | `3a2e7d5d79e51a97ad7be32ba3233875704d9e039b8272af9841be5e3e1e51de` | 0 |
+| lib/gperftools/cmake/DefineTargetVariables.cmake | 1046 | `0c3a2a7af2c6b4f546b24744d6bcb118d2fdb2363b467cb397e8c80cd7c5fb0e` | 0 |
 | lib/gperftools/gen_compile_commands.rb | 2716 | `2608c9125d82faaa08cc1b47cc55d114dd75e73228fdefcb151d31f506e7a428` | 0 |
 | lib/gperftools/generic-config/config.h | 8560 | `be77f14fce43da23667143e019bb2617e8ef080d611d4eb1b275cbd84b8a0fb5` | 0 |
 | lib/gperftools/src/addressmap-inl.h | 15674 | `138905a279222f4bfe373d8900280f188def640ad5f76ec3f8cdec11e5a405ae` | 0 |
@@ -4809,7 +5109,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/gperftools/vendor/googletest/googlemock/include/gmock/gmock-actions.h | 92120 | `33a0c0b7fd9de0d8478d6160da1c6d55ce138a78d66bc50116356094cf990934` | 0 |
 | lib/gperftools/vendor/googletest/googlemock/include/gmock/gmock-cardinalities.h | 6118 | `a565787f3e15f81e1873d1ff9d97888ab1e37466165258cfffd6d4bafc086214` | 0 |
 | lib/gperftools/vendor/googletest/googlemock/include/gmock/gmock-function-mocker.h | 25796 | `1c7f47551aace89c30eb88563d4b1f147bdd368c25e10c1744673c4945c558c8` | 0 |
-| lib/gperftools/vendor/googletest/googlemock/include/gmock/gmock-matchers.h | 222884 | `ad1b592dccb23f72c6d78fd371e69eb64eea8eb6bad1f5417bcfe92c804cd59e` | 0 |
 | lib/gperftools/vendor/googletest/googlemock/include/gmock/gmock-more-actions.h | 38344 | `76db139ecd8af4272f979fa996e06ef52ba21d7cb1c6dc7f476fbbec1b3bac1f` | 0 |
 | lib/gperftools/vendor/googletest/googlemock/include/gmock/gmock-more-matchers.h | 4499 | `b5dfa602f4f05a92000fffe06236cbbadb20bda8e1a4e55b1cddf27ba586232f` | 0 |
 | lib/gperftools/vendor/googletest/googlemock/include/gmock/gmock-nice-strict.h | 10858 | `75324d2f796da7d611fb5d1da610c905f53e74247b02982ca63f5dcb91f4c33c` | 0 |
@@ -4828,6 +5127,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/gperftools/vendor/googletest/googlemock/src/gmock-spec-builders.cc | 29379 | `e4854e213cc766c4f2971d26679b85000684461332413c3de3c35a8dbe114ba3` | 0 |
 | lib/gperftools/vendor/googletest/googlemock/src/gmock.cc | 8547 | `1376daf6387eac94b5afaf2dfbf2e3aac098b5f97985f3f5660ab3f7d4948452` | 0 |
 | lib/gperftools/vendor/googletest/googlemock/src/gmock_main.cc | 3092 | `6c6f3fe5baaf769d384503793c3f44a59e1796bafe58f1eb37012944eb75bc18` | 0 |
+| lib/gperftools/vendor/googletest/googletest/cmake/internal_utils.cmake | 13911 | `da4565ad1bac90ad91d034855afc69437f658652008744f1007f40a1ba622114` | 0 |
 | lib/gperftools/vendor/googletest/googletest/include/gtest/gtest-assertion-result.h | 8703 | `26e1b24865009327384eb87a3839bd89e73fd85e2dbb72d108361283b2710bc4` | 0 |
 | lib/gperftools/vendor/googletest/googletest/include/gtest/gtest-death-test.h | 14917 | `ed31824987ec67ecd85a40a1be3b26293b22e888c9b73833e4e371cfc6add0f0` | 0 |
 | lib/gperftools/vendor/googletest/googletest/include/gtest/gtest-matchers.h | 33848 | `4b45c1c6ae19e9506920affe8862a144d7a8a5ef5f73020df12118e8a57e8680` | 0 |
@@ -4861,7 +5161,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/gperftools/vendor/googletest/googletest/src/gtest-printers.cc | 18617 | `e0606758fe2faf77004d19502e093254b1f15b1d94d390f6590b075ae6c40761` | 0 |
 | lib/gperftools/vendor/googletest/googletest/src/gtest-test-part.cc | 4028 | `b268314cbc718b485ff3e45fdeb5a1496bb8d87dadd5e824c558bf3b03e2dbf9` | 0 |
 | lib/gperftools/vendor/googletest/googletest/src/gtest-typed-test.cc | 3823 | `b92e70b2d7ee3b86328162cbda269a28de4ce67f0e8d9beec5ec2c73a93ba006` | 0 |
-| lib/gperftools/vendor/googletest/googletest/src/gtest.cc | 267916 | `2474ebe23fe042ecfe7c5a78788cc43e882a2abacf3952936bfc2ead48cebcfb` | 0 |
 | lib/gperftools/vendor/googletest/googletest/src/gtest_main.cc | 2430 | `3836c1ce7c4829c44a30f368d888ae3bed218437d61d102c50c0db4afca33b3f` | 0 |
 | lib/gperftools/vendor/libbacktrace-integration/backtrace-alloc.cc | 8509 | `f7c736df08d484cd1f40d9d0cf35f3a1143455d79d36304df2d23de6953136b1` | 0 |
 | lib/gperftools/vendor/libbacktrace-integration/backtrace-supported.h | 192 | `b31fbaaa92aca49d0516fdc2ed9b9857cec0af382b3c56e1c8b976ada8308ec7` | 0 |
@@ -4956,6 +5255,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/libmedida/src/medida/types.h | 273 | `e909ea1cd13976982d4977039f615fd64e0e3a247fc2662a17e0dd57fbfae819` | 0 |
 | lib/libsodium/builds/msvc/resource.h | 387 | `564ceb99be50ffe51b1189e56c1f79fd2b2425ee07eefcee078e72e8944d2acc` | 0 |
 | lib/libsodium/builds/msvc/version.h | 508 | `fa06ff06867b2d0e8449f1574f687d7d0bb4e268826017f585de52e0daaffe16` | 0 |
+| lib/libsodium/contrib/Findsodium.cmake | 10460 | `204546ea7faf7eb4c6701ec983fa20e6070c4ee8edd274753004e65450198cd2` | 0 |
 | lib/libsodium/packaging/dotnet-core/prepare.py | 10627 | `163e7a26bedb4e3c9ded143d7a18ec8bd927d1daf4ed42a88149b39d8daaa261` | 0 |
 | lib/libsodium/regen-msvc/regen-msvc.py | 5097 | `9f0314b4e71f9640c96aaf3e65d7dec1b3a91c6b3241a6fc2d635cf1bad0745b` | 0 |
 | lib/libsodium/src/libsodium/crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c | 41637 | `b4f47ed172754b876427f4ad3789c1b18a9777299ae44cde5f7b3eb076ad66fa` | 0 |
@@ -5194,6 +5494,9 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/libsodium/src/libsodium/sodium/runtime.c | 7620 | `15d89eb540b4e4ead4729ffe5e716eb9b3dd03b812cf092d6963a5ad5df6c54a` | 0 |
 | lib/libsodium/src/libsodium/sodium/utils.c | 20685 | `b22388b6cd8039b847a2ea003edbcd715132cb623d84ca716638da45c02363e4` | 0 |
 | lib/libsodium/src/libsodium/sodium/version.c | 381 | `f156b71249e77d49a3d31b8cd76fe8251da2df20a851c2e2ba91978847893823` | 0 |
+| lib/spdlog/cmake/ide.cmake | 1190 | `2f7b9b2a4637a699020402908b6cc0de76f159a07f8f8304d7f44ec6be08d2cf` | 0 |
+| lib/spdlog/cmake/spdlogCPack.cmake | 2716 | `e2482deb8541c34211f7e37d18faad0366b58ea319e9d1f8f2ab8fd1854ebcf6` | 0 |
+| lib/spdlog/cmake/utils.cmake | 3234 | `7de5cc47f4a9339f8ffc08b39f4a7a02105a4b7122aed1fa81de8d943de729a5` | 0 |
 | lib/spdlog/include/spdlog/async.h | 4012 | `3ddaaba57d2f757d6cb09568fe1823949e45426d73f6baeb4ca8d8a2fe78121b` | 0 |
 | lib/spdlog/include/spdlog/async_logger-inl.h | 2817 | `c298acfd85cd1ad21c0ff0a3cc930746174d4945f0844dcd6ca8b842ee9a22ce` | 0 |
 | lib/spdlog/include/spdlog/async_logger.h | 2556 | `5e3219c74c29dee0b04a8c72ae6568e6d44999071f4416453a01514eccd21b64` | 0 |
@@ -5306,7 +5609,19 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/spdlog/src/file_sinks.cpp | 797 | `02bfd1ee0bbdb51e476933c8da2db30810dbda9ace8a31485dd3aa854805629e` | 0 |
 | lib/spdlog/src/spdlog.cpp | 1134 | `e357d79d7816fe72f8d5203ee5624d0d73cf8f90076fa08302ce92035ae72ca5` | 0 |
 | lib/spdlog/src/stdout_sinks.cpp | 2014 | `f28d35429c75493a2cc67857fea53e4ad345666b04cc58082e023e684b91de39` | 0 |
+| lib/tracy/capture/build/unix/Makefile | 242 | `774fd2e167e4f739aae4d4712b85fff26cd555414f6e21a14b5953f8ef1cc5ef` | 0 |
+| lib/tracy/capture/build/unix/build.mk | 343 | `d5b61f93ce0229e6ab5210a18c14e7409f4e88201722ec3837ef7bf0382a0040` | 0 |
+| lib/tracy/capture/build/unix/debug.mk | 110 | `f25fac5639d66db83e0f704de3e26c603253c3df9bfbe0edad7d7ea44227e667` | 0 |
+| lib/tracy/capture/build/unix/release.mk | 151 | `f1d763aac59b5d9b2cb74b8c597a04d08d8d0a94c1460a4cf3b06e29ea09cf07` | 0 |
 | lib/tracy/capture/src/capture.cpp | 12123 | `fb02c5266d877279cf532fdcafdb307fc01b287852971bf860c47006a8473dce` | 0 |
+| lib/tracy/common/src-from-vcxproj.mk | 1036 | `53967b40170c292af3c51c11214b40ca9812fb5967ff402ea1d40ce6abb112c0` | 0 |
+| lib/tracy/common/unix-debug.mk | 365 | `5a72608f11d7cc2d6e748479c7b687c0ec08433165577be93884f4ce2630e4a8` | 0 |
+| lib/tracy/common/unix-release.mk | 407 | `c3bfc2439b9617579a923633aac75fea98a63afa2a2dbf9418bd6e9777fc3f8d` | 0 |
+| lib/tracy/common/unix.mk | 2599 | `98243400e761209f9f789369c7a8fd7b4638a1dd7cd7a62751f6c4042611fca8` | 0 |
+| lib/tracy/csvexport/build/unix/Makefile | 242 | `774fd2e167e4f739aae4d4712b85fff26cd555414f6e21a14b5953f8ef1cc5ef` | 0 |
+| lib/tracy/csvexport/build/unix/build.mk | 322 | `741acd0a5640a7bbfccfe77e914f0d47f62c08d330f8d18e5c16e87e3259a18d` | 0 |
+| lib/tracy/csvexport/build/unix/debug.mk | 110 | `f25fac5639d66db83e0f704de3e26c603253c3df9bfbe0edad7d7ea44227e667` | 0 |
+| lib/tracy/csvexport/build/unix/release.mk | 151 | `f1d763aac59b5d9b2cb74b8c597a04d08d8d0a94c1460a4cf3b06e29ea09cf07` | 0 |
 | lib/tracy/csvexport/src/csvexport.cpp | 9540 | `1ee8b802084a7de22d60eb06448fbc900747ea2e79651cf4a03fc0276442cf49` | 0 |
 | lib/tracy/dtl/Diff.hpp | 25667 | `a06791ab40e2e84e67c7b7581165828a2c2984471c75cf8f98ca4f8dc7ba27dc` | 0 |
 | lib/tracy/dtl/Diff3.hpp | 9498 | `2feb6d6188ecee1c0450ff4f1559751e5297b8d9efda9905dcaa91ca60483630` | 0 |
@@ -5329,26 +5644,35 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/tracy/getopt/getopt.c | 8492 | `caa9e8e8957c942ab6ad4159562016d78b2e473792de5811fdb7d66c5dd425de` | 0 |
 | lib/tracy/getopt/getopt.h | 2307 | `8df4d7ce4f278be1ae62e133b41aed38a382b0be8eab78c172418c6e4b249556` | 0 |
 | lib/tracy/imgui/imconfig.h | 10399 | `e1a10ba1fa942005454c9700694439e2550a0617cb05fc34ec87311d228d6f5a` | 0 |
-| lib/tracy/imgui/imgui.cpp | 1060218 | `fe25a154e9737c64928eeac892b4a2dfc14db55b7498b0fc16b4a464c9b6133d` | 0 |
-| lib/tracy/imgui/imgui.h | 350080 | `2580ce0dbbc7fb2c03598f3556e6ab36ffdc2f9119b6be69eaab79919b43c7b4` | 0 |
-| lib/tracy/imgui/imgui_demo.cpp | 442122 | `8ca0d46ebd1ad6bb54b6b7a8fdfb76391c19d7d976142dfe3bf457a60d75bc8a` | 0 |
-| lib/tracy/imgui/imgui_draw.cpp | 218906 | `869f342f83250cfc0e0d9d8b26ef217cfa5eb4d57a27dad3c75ffac12c992511` | 0 |
-| lib/tracy/imgui/imgui_internal.h | 271493 | `60c082a40ff9263fe33a53606a2490e2e2b3a5c5873de4252d025ec91d4d0281` | 0 |
-| lib/tracy/imgui/imgui_tables.cpp | 222752 | `39200172f9f17e59035255f967d59b337997fab377049a06da25dda4a05ce68e` | 0 |
-| lib/tracy/imgui/imgui_widgets.cpp | 435933 | `ac1f1f7bfd6ac10bc4340815422d43c8d20e748fcff8dfd629a21ad732259fb2` | 0 |
 | lib/tracy/imgui/imstb_rectpack.h | 20344 | `2efa3d5f7d003c19743b15155dad9f46d9f9fc783a18893d703b431d3c990972` | 0 |
 | lib/tracy/imgui/imstb_textedit.h | 54857 | `3f4cf71a2b771d938f62ce4225df3ebe429b334fcdb3b89f1fedf43eeb0a3e1e` | 0 |
 | lib/tracy/imgui/imstb_truetype.h | 199484 | `5b7693f174b0458c7bec5522c8d6be4fe606d3f5da5082351959c14e59269b53` | 0 |
 | lib/tracy/imgui/misc/freetype/imgui_freetype.cpp | 45632 | `65e43b2935c18d8dffdb602ff6908c0991a47eab024d2cd5c2d073b854f83a35` | 0 |
 | lib/tracy/imgui/misc/freetype/imgui_freetype.h | 3601 | `481ecb27aa90fbeb01a96d8663465fd1c40b2f2ce3e8713dd9118c0133b317e5` | 0 |
+| lib/tracy/import-chrome/build/unix/Makefile | 242 | `774fd2e167e4f739aae4d4712b85fff26cd555414f6e21a14b5953f8ef1cc5ef` | 0 |
+| lib/tracy/import-chrome/build/unix/build.mk | 324 | `535cdc29b7554e3f6b35122fee4754f740435e111a3bd03043c653feca0d0a8f` | 0 |
+| lib/tracy/import-chrome/build/unix/debug.mk | 110 | `f25fac5639d66db83e0f704de3e26c603253c3df9bfbe0edad7d7ea44227e667` | 0 |
+| lib/tracy/import-chrome/build/unix/release.mk | 151 | `f1d763aac59b5d9b2cb74b8c597a04d08d8d0a94c1460a4cf3b06e29ea09cf07` | 0 |
 | lib/tracy/import-chrome/src/import-chrome.cpp | 11540 | `ba0ee85f891b7c27df4728a897ee72c7332e911a9861c8cef04c202f0fc910d8` | 0 |
-| lib/tracy/import-chrome/src/json.hpp | 907858 | `665fa14b8af3837966949e8eb0052d583e2ac105d3438baba9951785512cf921` | 0 |
+| lib/tracy/library/unix/Makefile | 260 | `b7196109427566433d1ecda69a04d2f456e0da3866e2bb31dad1bb4ceea4b355` | 0 |
+| lib/tracy/library/unix/build.mk | 251 | `699204b857b56973bc17f554c357b66675ae264f3867a96a4dc10ea3eb701234` | 0 |
+| lib/tracy/library/unix/debug.mk | 184 | `fe5d81b95248c817cbc4a4a0a44e4963b4ff603a162f15cf75e7849b2cce2f7d` | 0 |
+| lib/tracy/library/unix/release.mk | 184 | `794a11b8a311d15d44155cefdfa0d6376ef86cbbb641d0a9d6611b1b62267228` | 0 |
 | lib/tracy/nfd/nfd.h | 11200 | `8e17f52a84c26c2a1e5b136d2e6c1f64fe67c64f3c9883d1132c622095f0b573` | 0 |
 | lib/tracy/nfd/nfd_cocoa.m | 13920 | `b2ad811e652afaa20cbdeb52a85627d1efbb5f05966124e988e4853ef9eece13` | 0 |
 | lib/tracy/nfd/nfd_gtk.cpp | 22680 | `810bac6ad4f729ae4e05169b739e645236a8e4fba8716ebc55edc4b6198fbbf6` | 0 |
 | lib/tracy/nfd/nfd_portal.cpp | 63775 | `dbb4e66831ee73c19dbc17a0cb867deb9325faeb8ce8256c7477eeefdcfdb96b` | 1 |
 | lib/tracy/nfd/nfd_win.cpp | 32686 | `6897abb0967cbc8fabd4640239482a985d2d2943513792c668247726d7eacd47` | 0 |
+| lib/tracy/profiler/build/unix/Makefile | 298 | `07f1902be86ea6c897d536faf9f03c801c5fc21333fc1f490e4824ac91294545` | 0 |
+| lib/tracy/profiler/build/unix/build.mk | 1056 | `12113afbdbdd6b726ca1f188f2624d0bc1948181ce6c9eaf793fbfc232bf295a` | 0 |
+| lib/tracy/profiler/build/unix/debug.mk | 167 | `ee374f644e8e93cea9169cc5b331aca32a37857f350d2fe15f224aa96b98fffd` | 0 |
+| lib/tracy/profiler/build/unix/legacy.mk | 977 | `5198f56837944448f56fd2b3f965a2171e41c442a48f50a1bd9fddc5e022ffad` | 0 |
+| lib/tracy/profiler/build/unix/release.mk | 208 | `5e5a2b84cac33711f9694639814e1e5f5baa0b69fd789e402dca25200826c9ef` | 0 |
+| lib/tracy/profiler/build/wasm/Makefile | 366 | `6a4e96074a2b7962b82eda1d04d49df03d715825fd2efc182c18264f088acfa6` | 0 |
+| lib/tracy/profiler/build/wasm/build.mk | 740 | `98b15b549421f1f7200f5590fdd4618983905132b3f7a45ae7c52973c02fba6a` | 0 |
+| lib/tracy/profiler/build/wasm/debug.mk | 152 | `4e2d36b87a1f04769915a430d8b2eef31de00ebb39840521f71bf8700335576d` | 0 |
 | lib/tracy/profiler/build/wasm/httpd.py | 628 | `0fdcd467fafcc0f0723a92dd7bd75e7b19c1c0b4afd425d24f812384fbc6e800` | 0 |
+| lib/tracy/profiler/build/wasm/release.mk | 132 | `274741bcc064cfe610695d617ddd18496fc037a8b5b85b4503423245f3142cea` | 0 |
 | lib/tracy/profiler/src/Backend.hpp | 577 | `4768574c71f335393f6d59e4e9be2619716b01dd2516f26f72e964e0af8f7d62` | 0 |
 | lib/tracy/profiler/src/BackendGlfw.cpp | 5782 | `229427fccacb5d63541f870d9ab0d09313f36fb533b823512ac7109aeb0f5e42` | 0 |
 | lib/tracy/profiler/src/BackendWayland.cpp | 26458 | `3b81dfee65aba638234cadab2a6d85303bec59c3ad9d9f8a3f9761a6853ecea4` | 0 |
@@ -5370,9 +5694,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/tracy/profiler/src/RunQueue.hpp | 387 | `54d22406de6dee54b0da7c7788a71d6b5a30326e80dda82677d8b26338af5388` | 0 |
 | lib/tracy/profiler/src/WindowPosition.cpp | 979 | `3906a9b6e20a66d93adbe4aa375a9406cb136fc0d2050b3ecaaa9c3832253189` | 0 |
 | lib/tracy/profiler/src/WindowPosition.hpp | 254 | `e186573c917fbd5b686ed300b44dade0e3c614180a871f6d3bb7fcb45e0ad4c2` | 0 |
-| lib/tracy/profiler/src/font/DroidSans.hpp | 418892 | `70dc20d5ddc88350c8b4df1a15b041733c6dfb0b117672fe73ddb8753cf2c820` | 0 |
-| lib/tracy/profiler/src/font/FiraCodeRetina.hpp | 593686 | `36fdb30e3fcadaa4e1ba79afd7102ccf04387eba81ddee685de5c33b30fcf312` | 0 |
-| lib/tracy/profiler/src/font/FontAwesomeSolid.hpp | 1841209 | `bdf624549c0e31e172b14482072fe35ce624cbbc1e0e003dfcf9febfa0559b2a` | 0 |
 | lib/tracy/profiler/src/icon.hpp | 2829 | `06c448c7818d7411d8c73591b514f501e790b144ee4f6cd1a737baaa2a406845` | 0 |
 | lib/tracy/profiler/src/imgui/imgui_impl_glfw.cpp | 69040 | `cb6139815c1780bc439f4fc5ef97de7d25890a021ca4b757c40e23e03f7b333f` | 0 |
 | lib/tracy/profiler/src/imgui/imgui_impl_glfw.h | 4048 | `5d0e20adda8f722564403eee002615cb458f11266291763cbb0916c9896a4c5a` | 0 |
@@ -5382,7 +5703,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/tracy/profiler/src/ini.c | 6005 | `a6ea2981ee05476937f53aa9ead534efd26f4765811562e0f0df541468a306dd` | 0 |
 | lib/tracy/profiler/src/ini.h | 606 | `2fad721941f145186292120b99a71fc685a2ad43d82867580d571cb0290d410f` | 0 |
 | lib/tracy/profiler/src/main.cpp | 42246 | `c077cc8046f7f23ce08473eb706090f493c990b2e2172f1610d8a4c518d55937` | 0 |
-| lib/tracy/profiler/src/stb_image.h | 284733 | `38e08c1c5ab8869ae8d605ddaefa85ad3fea24a2964fd63a099c0c0f79c70bcc` | 0 |
 | lib/tracy/profiler/src/stb_image_resize.h | 116516 | `6a0e75adbabb48df9031c2e39ccd97437bb226fe31e7d4a01c7bf70a18d32ec6` | 0 |
 | lib/tracy/profiler/src/wayland/xdg-activation.c | 2994 | `9b62187117fc94d0fbea5f9a9505c6ccc20107fa5bad8bc36166a5568470e6c8` | 0 |
 | lib/tracy/profiler/src/wayland/xdg-activation.h | 15153 | `7058f26dcfca034afaf4e721d4ae1a71408a6c6c72b133e9bbd14ab20235e420` | 0 |
@@ -5511,7 +5831,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/tracy/server/TracySourceContents.hpp | 851 | `77eb831f5f75a11be68fc0d11e4d4395893e0b892bdea1abc932e19566bb3c41` | 0 |
 | lib/tracy/server/TracySourceTokenizer.cpp | 17990 | `64ba9a4d12f8ace39fe94a842dd51e7b4bf995349b08b472ad385afead5b467c` | 0 |
 | lib/tracy/server/TracySourceTokenizer.hpp | 1389 | `0ecdc2d9e2399ed7548ebfe791c7bd583e068fbcc2a4e7f56028a0e864b68c78` | 0 |
-| lib/tracy/server/TracySourceView.cpp | 221118 | `ebfc4f72c6adb33430a3ec41b2f68ff1dafc8efc6aa6d472ee382e86d492db7d` | 0 |
 | lib/tracy/server/TracySourceView.hpp | 8943 | `701aa3aefaed65492dc5e832b09839f5e563b7e6b56f3726c31bee74fc5fa5e5` | 0 |
 | lib/tracy/server/TracyStorage.cpp | 4072 | `6027c5858a92a7973f27d8b787838e6aa85f227c6ef4f06e792bd1fac4b3f02f` | 0 |
 | lib/tracy/server/TracyStorage.hpp | 249 | `81beb41841f47cd3646767207bab4f3a4dac52913e508d479db9621a49bb2d65` | 0 |
@@ -5576,12 +5895,15 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/tracy/server/TracyView_ZoneTimeline.cpp | 27618 | `f0a060b8302db8e6358f855c09af51ae121fe7d6eb11442d57d777599e332356` | 0 |
 | lib/tracy/server/TracyWeb.cpp | 627 | `0ca2a3e36bfdb7f50dd357882879a9150f327804fff1c88ad9e2bf77b09b1080` | 0 |
 | lib/tracy/server/TracyWeb.hpp | 118 | `579ae853209dd57a465e98e4d44d04744e897d49517a6915297380e45e3ce7fe` | 0 |
-| lib/tracy/server/TracyWorker.cpp | 271219 | `464d6de0fe294519a9fe0c94e13b77e0ffaf38a29ce29cfcde056f7b6e19d253` | 0 |
 | lib/tracy/server/TracyWorker.hpp | 49841 | `b1fc87200b4d9c7b7abc90e4fd4ab4e619b387eb02e32969f2a2f3ff4fe1e821` | 0 |
 | lib/tracy/server/tracy_pdqsort.h | 22673 | `9f9267ed96c04c9ee58fc8a0e2f3ce76e5431127c1fe13bb7d3ac19645fbe1e7` | 0 |
 | lib/tracy/server/tracy_robin_hood.h | 94668 | `b341cbc928ae25fa36cbc8feb642d3b9c5b06c2ec6731c66858424b61a20a862` | 0 |
-| lib/tracy/server/tracy_xxhash.h | 253096 | `be275e9db21a503c37f24683cdb4908f2370a3e35ab96e02c4ea73dc8e399c43` | 0 |
+| lib/tracy/update/build/unix/Makefile | 242 | `774fd2e167e4f739aae4d4712b85fff26cd555414f6e21a14b5953f8ef1cc5ef` | 0 |
+| lib/tracy/update/build/unix/build.mk | 317 | `82c148d7b91370723b965a0c18d093e49e43a78f12af452aeea499eba88ad32d` | 0 |
+| lib/tracy/update/build/unix/debug.mk | 110 | `f25fac5639d66db83e0f704de3e26c603253c3df9bfbe0edad7d7ea44227e667` | 0 |
+| lib/tracy/update/build/unix/release.mk | 151 | `f1d763aac59b5d9b2cb74b8c597a04d08d8d0a94c1460a4cf3b06e29ea09cf07` | 0 |
 | lib/tracy/update/src/update.cpp | 6733 | `02a2467374283d93b1d7413b96465dc73c398c91bdcbb6466b29a766a7a73c0c` | 0 |
+| lib/tracy/version.cmake | 687 | `9e61a8e7f573e325b9b12c698e105f976dd544b8ab9ff7ece5449310cf4ed42e` | 0 |
 | lib/tracy/zstd/common/allocations.h | 1632 | `c1c971ac240e7709e0da2a0a1b249c9bf68f138d41c9f76ab1f0d31118560ef8` | 0 |
 | lib/tracy/zstd/common/bits.h | 6226 | `84447179d20e90fcb7ace6358ad79c1e1b978bc86f68568529ed24ca1777b49e` | 0 |
 | lib/tracy/zstd/common/bitstream.h | 17522 | `0a3303e7860609c72d4e83eb254b8144b8242c14c4b837fea3d6ae6d1d426db7` | 0 |
@@ -5612,7 +5934,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/tracy/zstd/compress/hist.c | 7448 | `154e5efd4f3cf8a4e6f29db6463fd3aa4e3694ae9b9c73e5c275a6cb1e3fefe1` | 0 |
 | lib/tracy/zstd/compress/hist.h | 3448 | `8dd30d7687fe59f8a3a5188dd36911bc1cf1211839e8c49afa1df8a8678fcada` | 0 |
 | lib/tracy/zstd/compress/huf_compress.c | 57710 | `a00a8a4f90b6dd42ef7733d4481d7e5793f674e574af5a854e256db683ee88f6` | 0 |
-| lib/tracy/zstd/compress/zstd_compress.c | 312776 | `298f4c03c87dc1c8443dc1d3ec24668d3834d8146c9c366bfb442836489245fe` | 0 |
 | lib/tracy/zstd/compress/zstd_compress_internal.h | 64416 | `e006bd17a75790314e1d5e78cc3dbd00fce8442fa6d50e19eaeeeeaa88cfa03d` | 0 |
 | lib/tracy/zstd/compress/zstd_compress_literals.c | 9155 | `c38586b65c69a1906e750bea5a49785b3502b1f52698eee597a4d037b2d9080f` | 0 |
 | lib/tracy/zstd/compress/zstd_compress_literals.h | 1613 | `02270cd6bc060279217861776a53adb67f8d7e54f47f59d2a4ddcef2e705fe2d` | 0 |
@@ -5690,21 +6011,18 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | lib/xdrpp/xdrpp/srpc.h | 5814 | `b51b9aa96d342ecce438ca46881692781f7f7356c36d483dadd5457894fbf484` | 0 |
 | lib/xdrpp/xdrpp/types.h | 37097 | `4abf52222441b973c11dc2320da95b92a828c0cbc7dde9952178eebe827e36a1` | 0 |
 | src/protocol-curr/xdr/.scripts/check-scspectype-superset.ts | 1652 | `30c4a2203b012e77d9cdcbf7b167c0381e8e0fe3f27eabb7286da26f410b0283` | 0 |
+| src/protocol-curr/xdr/Makefile | 216 | `5d629e2eb5db37f980afcc7ad35d8ca00371cfbb802f63f98f3c40223f2dae8b` | 0 |
 | src/rust/soroban/p21/.cargo/config.toml | 6711 | `b851d8821ee87ed933a3445bc9540231800afc8ce62e472e51a7af78b732930b` | 0 |
 | src/rust/soroban/p21/Cargo.lock | 51958 | `2ad340fe76d63cd98f40f03c2626648b521ee8a38ad4746de3c88cb7695876bc` | 0 |
 | src/rust/soroban/p21/Cargo.toml | 1896 | `1928c6a1ee45b09b46e9ec39cba8e611b2d572a61730a5448d0d577a27d7617b` | 0 |
+| src/rust/soroban/p21/Makefile | 1721 | `9a0833fb298bfdf6ef50ab2e07d9069c4b378d0654ba7c906d105ff30fac2dcf` | 0 |
 | src/rust/soroban/p21/rust-toolchain.toml | 133 | `dd1e82393723dd0546770d2e0fd9b64baab923e2cdba735bdff577a34a791081` | 0 |
-| src/rust/soroban/p21/soroban-bench-utils/Cargo.toml | 537 | `93988108ed3bea71358854bb28ad288013e9874d519c7ed41e4b0a8474cc9a0d` | 0 |
-| src/rust/soroban/p21/soroban-bench-utils/src/lib.rs | 75 | `4ed9af88c90c8137a175e9b2e583a3076ef13bc4911e133e889aa6f559caeeab` | 0 |
-| src/rust/soroban/p21/soroban-bench-utils/src/rusagev4.rs | 2027 | `e775f766b27fcece33febfaf91e1b2e46b4ff0d7028a326909fd910dd75c7b17` | 0 |
-| src/rust/soroban/p21/soroban-bench-utils/src/tracker.rs | 5779 | `e74a81521adf897e59bfda013cfd74d9a0020b7262fb0379c4d9c124befedd54` | 0 |
 | src/rust/soroban/p21/soroban-builtin-sdk-macros/Cargo.toml | 554 | `e1d1972e42e800ebea10f231b70d84999456cf99cca06b8bd371c5299e33cf2a` | 0 |
 | src/rust/soroban/p21/soroban-builtin-sdk-macros/src/derive_fn.rs | 2815 | `627430878da696e94b872adc29d71390e866277ee7acf6c1b42e7cdd2ccf15a0` | 0 |
 | src/rust/soroban/p21/soroban-builtin-sdk-macros/src/derive_type.rs | 8525 | `459416267127d646b9d105c16c046b210eeb22cd4c482511f268d8396120f215` | 0 |
 | src/rust/soroban/p21/soroban-builtin-sdk-macros/src/lib.rs | 1734 | `7120a6c227f456234536bfef7c7f9d82918a8c89d8c25f3f16eaccc404a79aad` | 0 |
 | src/rust/soroban/p21/soroban-env-common/Cargo.toml | 1564 | `13e8c1d44c2be115856ab715d280963f05c4fc0a9d9247d6ea6b7ce002c2e018` | 0 |
 | src/rust/soroban/p21/soroban-env-common/build.rs | 99 | `818b5844721186dd913412974faaff4bb45954e41b2cedeecb4b0a5ddcf90b35` | 0 |
-| src/rust/soroban/p21/soroban-env-common/src/arbitrary.rs | 2047 | `aaebd099ab97097e1ac2482ac4c437c99736f75ca822cfdcec435ccf8b8fb662` | 0 |
 | src/rust/soroban/p21/soroban-env-common/src/bytes.rs | 3066 | `768838872830e2352670e97ad9d9313c24db0efb8854847474739ed33c7c5735` | 0 |
 | src/rust/soroban/p21/soroban-env-common/src/compare.rs | 7453 | `6f02fb0afd08619f9566de017a510a5f7fb0202d4d5c589cf9f03dc7634d090d` | 0 |
 | src/rust/soroban/p21/soroban-env-common/src/convert.rs | 18162 | `4d953a32ac45849c3a86b02d7fddea462c0ff9b74f289a0b4f43990dfb023352` | 0 |
@@ -5754,39 +6072,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/soroban/p21/soroban-env-host/src/builtin_contracts/stellar_asset_contract/public_types.rs | 1318 | `84834c2fec3c9763ba73d89fdd44db86da9a35400e82401cd5ba04ed03874026` | 0 |
 | src/rust/soroban/p21/soroban-env-host/src/builtin_contracts/stellar_asset_contract/storage_types.rs | 1113 | `655a0cec594b78db2eeccabfe03e27f2ae0537c65729e456b604cbbdb579f298` | 0 |
 | src/rust/soroban/p21/soroban-env-host/src/builtin_contracts/storage_utils.rs | 362 | `216d16572291ac021fd3ee7a0ce6d4b1810f8dbee07fc2791bbf32236a75ed10` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/compute_ed25519_pubkey.rs | 952 | `c679365a8825299630452cf28daf21f4e6cff1805ca06910bc4ce49300d04a7c` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/compute_keccak256_hash.rs | 916 | `c70f481dcea5eba30a4ae54ea476efec3fb3bf938d15987042aaeac222bbef3d` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/compute_sha256_hash.rs | 902 | `5ef3a4dc6cbe4050c2b5d88e4bb438d948d21339ca57ab3fa9738285ea86d185` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/decode_ecdsa_curve256_sig.rs | 1407 | `6eae776ff6b8ee070b6d51f70a4b231bf78c2bd0e964c0cae695be06a66b251e` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/host_mem_alloc.rs | 951 | `53bd536e402308f09e0ead2a7825d8a7a88c6da46f0deb55ddce336d6a754a32` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/host_mem_cmp.rs | 957 | `db2b390ce0892f2b450a9707d8f3d54a9fe2438d88f73ae021263dc18b266a3c` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/host_mem_cpy.rs | 821 | `7ab8627489d5882ca2725d3e5872dc5cf3907890341065e5fa9149b121f11316` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/invoke.rs | 2040 | `df0598b3e358e7b4a46f5d7f58caa6d08d19e9994afbc828de39759ebc0b56cc` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/mod.rs | 946 | `a6f316e2befdaa4db531f8063f5e1e3ee6b6288032a0c929164d0a0bbd534600` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/num_ops.rs | 1546 | `cf08647785a4ede49183258e305e4520b3db286536bf2a6e71583e76c89be32b` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/prng.rs | 1009 | `bb034da3c3704cd2b2fd13d02e55d7edd3e1113ff189039812b03650170c178f` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs | 1140 | `21256191032a43cd2584275eebae7e034db553ee6c90c16d6ba5e5e2392eb69a` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/sec1_decode_point_uncompressed.rs | 1155 | `06fda4cc5f09ca513953f45424b1aa5277fb1fa0805e598e63466ea6b45d1863` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/val_deser.rs | 800 | `19b4abd59908d36bc2c1a2d7e05fc67db21df215cf02bcf91ff42d760f18e6d0` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/val_ser.rs | 1385 | `2b3aa6b23feb1d99fdfc267146458eba577e8641124c8673a606fa0cb976b08e` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/verify_ecdsa_secp256r1_sig.rs | 1124 | `8b1e249924c8f329e563122f8e2c1d0e60fbc6c788de70c0dd4e9aeaf8f8b833` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/verify_ed25519_sig.rs | 1079 | `da86df368d3cdc769f57e48a6fd160ba5c7f1dab0a44876587875be1167215bc` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/visit_object.rs | 1056 | `c66e1ae7580a923564f8694f34d3ee9ff4c3de2b768529cf75a9f86e23c9c656` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/vm_ops.rs | 8434 | `1f77d6fc6ff198a85d1871352c92d3eb85ae952d07f496cba0c4b42c7c23cad4` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/cost_types/wasm_insn_exec.rs | 9536 | `87db0f3d05e23d612549c9aad6f2d4565ffa2476ca3c0503c82efdc139d3256b` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/decode_secp256r1_sig.rs | 1444 | `d7bb6de22a5ad5872390289ab6e289162f1eb4f672b212e167fdf80f42d2ef74` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs | 1459 | `3595d51b531d9285d4685233f240282144308229e647f2aeefe9d0eef99d8f4d` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256r1_recover.rs | 1471 | `4e292e0dc316b81bfa206e6158cc898e4126e8a85a1ca4d948840685c525dea3` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/ed25519_scalar_mut.rs | 1325 | `8ef1a776485ad7ec1bc9d833744c7bcf5860c44f2291397a9d983f5cd1a720dd` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/map_ops.rs | 1005 | `5feb978d228ff705dcee86bb90cedaa328dfa196c6fdbbfc48468d6dfbd8cd74` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/mod.rs | 1476 | `6cd01d916403d3882bb936346bc543924acbafdc89d4aafd44bc736b9306fe8a` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/read_xdr.rs | 1360 | `18541840e2c4f85872cf9f47e8497dea8cb18e917c4aa73d05e47e39756e4939` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/sec1_decode_point_compressed.rs | 1728 | `d36738ca320aa22f294f727b8997faeac7e29190c94560e328545d92b217aab4` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/vec_ops.rs | 1132 | `8116fc7fe3f8d9259a9a98a719f9a8a67d96e2159db1644fc1e14cf352aaae48` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/experimental/vm_ops.rs | 2196 | `a253e366b149b7583c7e48b3aff4a982fca99e0194b526c5276fcaa81253323a` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/mod.rs | 787 | `d8b4f3f225b31efed2489ac70a610d6a774514944bdbb5645431e9cfef8251e3` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/runner.rs | 4175 | `3b52809532b30053143a982ab1c7ca72ae810e02b13c80b6ae15d1602241c664` | 0 |
-| src/rust/soroban/p21/soroban-env-host/src/cost_runner/util.rs | 1548 | `8d9741de3bc0ab1c9b3e4179d35cd04d8d61d9e5e42101a87763ba8f62325f92` | 0 |
 | src/rust/soroban/p21/soroban-env-host/src/e2e_invoke.rs | 33424 | `8a3b090887f7078ccb34d134117a0bc0b1fcc10e43d2c40e989386e8cdcab8f0` | 0 |
 | src/rust/soroban/p21/soroban-env-host/src/events/diagnostic.rs | 5724 | `cc9c9e7ed0036b849e7c42d73faf4e028fcf00a79d9d8b9e2bf8513eae78e6b6` | 0 |
 | src/rust/soroban/p21/soroban-env-host/src/events/internal.rs | 10770 | `e8e2f8e1c189d006db1d648f083857b519eb37c63012e25423b9e1c7ea58b64d` | 0 |
@@ -5837,84 +6122,21 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/soroban/p21/soroban-simulation/src/simulation.rs | 14279 | `1c49e7268cdddd6f7b2e57eeabc29dc58c0f5bca97a917583651158a8ac8e4f4` | 0 |
 | src/rust/soroban/p21/soroban-simulation/src/snapshot_source.rs | 10988 | `f491f1dc868e10849ad7102d8728f04efed8a015a0fc64d889abd46a79f4eb81` | 0 |
 | src/rust/soroban/p21/soroban-synth-wasm/Cargo.toml | 809 | `716d98debb3338990d4d706eec504fc8dea0bad1f4a52626eae0da6e4ae138be` | 0 |
-| src/rust/soroban/p21/soroban-synth-wasm/src/expr.rs | 3370 | `20abb89282b4fcc30d85aa162b3edf8c49cd59a5d90ebc6bfd6ae6a24eacc3cd` | 0 |
 | src/rust/soroban/p21/soroban-synth-wasm/src/func_emitter.rs | 15938 | `38d2d41444363114390bd9272701b0441a27402584df4983a08e075b7b9440e2` | 0 |
 | src/rust/soroban/p21/soroban-synth-wasm/src/host_funcs.rs | 3101 | `92915e01ca0f79e0254df9d102417c9a14dbb8ad39fa28c3de967b5f20876832` | 0 |
 | src/rust/soroban/p21/soroban-synth-wasm/src/lib.rs | 1130 | `b94fdbd1d86e3438c269123a6f6c9426e0791bf3b60d81d7b0b40dceb9544328` | 0 |
 | src/rust/soroban/p21/soroban-synth-wasm/src/mod_emitter.rs | 17571 | `a00ebcc5927127a2ca07f082eeb2023b2d75084b54d1fd62974f16f060aa8632` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/Cargo.toml | 241 | `6eef4c0875ef4d266d255a5f5c6bdfee377c1d347b4f7e5418f6ee1134739280` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/src/lib.rs | 6176 | `50f58dfeccbf81f54ff17a4e0005e3080ba76b948603e6895d99750570f9d8a4` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/Cargo.lock | 40146 | `9a6efe112f6debec16ce78a60fc261cab0cc936fed56710172399cdca3eb3916` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/Cargo.toml | 2426 | `74d7ff30f09ad74b8568052990bbb167439fb2a3a994d2a9ea2f962dbb6eb3df` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/add_f32/Cargo.toml | 398 | `57b505c9403f7350323dc9766db9276f9ac37f114ab4b2d6eaefbf0d536fa478` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/add_f32/src/lib.rs | 336 | `099703bd2f3f4088add74ae0d0f900d1cddb16967d483ca76480bd37e5aaa525` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/add_i32/Cargo.toml | 398 | `bf7cbb00090208bb631be314c43a23bd82873a766f44117e95b6d2d5119d05c0` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/add_i32/src/lib.rs | 275 | `609f7db6583e31743bb9b6baa6d7f9f272b3d0f76cc9bc633244bdadc1ae7856` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/alloc/Cargo.toml | 418 | `3481fa592be927a6bc916cfa97a4bbd6fc3882e17e707f5c44d573ab2afb989c` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/alloc/src/lib.rs | 708 | `3ad94be5c06b55ed4639bb79f59be677ae9f8c38884bccb249bade8e7f4ad870` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/auth/Cargo.toml | 401 | `584b31c30ce5b2c0068535098587c2685bc51509257afe979574448724e76910` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/auth/src/lib.rs | 8544 | `2e0064ca991f83c3a00177f052bbc5c053087546ed1e42a944c7af810bb03621` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/complex/Cargo.toml | 382 | `1012d55446546ce1bdd1548f8e09d7ee382b7c543f30b0d45802981774d00f1d` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/complex/src/lib.rs | 1522 | `7fb764db8fd1ff735f0077daa0c0f8fbca952fb621075820dd741321a27b37d0` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/conditional_account/Cargo.toml | 391 | `cd4b7a2986343e3a1dc896dc015aa7ef752d9eb493a2f7ccb2f72c9f30292df4` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/conditional_account/src/lib.rs | 1190 | `8373ab257590bdc0023784bdcd8c465630ca631a1f820b1db1e6fb9b88fbf4ab` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/contract_data/Cargo.toml | 426 | `eea0cfb3398a8905b1c749d382010df92150da82a86208562c54c29f26ec44ca` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/contract_data/src/lib.rs | 2543 | `6c0338d09518eb380e996f7ea007f5f50a9f3c6d37b1e2a26913622e71aec0d8` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/contract_sac_transfer/Cargo.toml | 388 | `9b4d6396f0ffd2ed7d6cc30886dc66142ddab1b795a7e2880df933a6867df109` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/contract_sac_transfer/src/lib.rs | 516 | `3ea0c5d8a73c364a635b1c2679bfa610ac657642451bc639f6dc5ff4c16020ba` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/create_contract/Cargo.toml | 406 | `acfd5c14bf5d848c890dbed7d59f09438e497f3fb0b94558c7825395a2f30e93` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/create_contract/src/lib.rs | 419 | `d999ae4431e2cca2ff8500a042c58581208a70775eada7264e8985de95b11138` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/delegated_account/Cargo.toml | 389 | `775e8481ca0f918a0b3cecf8f72d3334f9e9ecafa7976cdf73c483b7d6480438` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/delegated_account/src/lib.rs | 868 | `36ad27bafba63f3f84003fc542a5ea676ae40bd5cf95d76532fcbf15f57c64e2` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/deployer/Cargo.toml | 333 | `ffac8815e6d766ee6503c586199ad9e737532fb2986e799c63be683baacdc544` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/deployer/src/lib.rs | 1873 | `ade03dfecc57c2a865c94f0e96203aae80eb6b5a081827a7247768a55fd561cc` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/err/Cargo.toml | 394 | `1199ec7e73ed605a36cec60abcf9e764efa1647a15bb70d752f5e6e7b41fd296` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/err/src/lib.rs | 2881 | `6d421da68d5bcfb4dec07757387e48833cb5f3bbe6ce99dfd8730a08605aed23` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/fannkuch/Cargo.toml | 399 | `671e27d1ef8a0fb4484973c5078c52a733411f1691f3ac81244ba436511d6346` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/fannkuch/src/lib.rs | 2236 | `f8af8a42fd6fc33fde15a97091e4382bba5c851e44210cf3a840f70d8ef81c97` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/fib/Cargo.toml | 394 | `ab3b6ac2010d7fb21193c223de82c9de425ac203ba5dade839346faf4ebe16a9` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/fib/src/lib.rs | 268 | `c957875f4c1b35d053c3b2d746bcf748667913f12e33be6e03d244b537521d84` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/hostile/Cargo.toml | 398 | `2fd054cecd1e274843d7646455d52e12387ffb57d1d5d7b2944e00d3731ba617` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/hostile/src/lib.rs | 3124 | `c2eedf2f69c9f8cefbcf0e12967b76413d1b42e347f6478c221e8b294c6227f9` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/hostile_large_val/Cargo.toml | 400 | `84c37ed639216b8696c0ca335098408978497b3f9b10fd5fc02f0d13eb260dc0` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/hostile_large_val/src/lib.rs | 2553 | `dbf1d00afd9f5f62c0bab4a4e51114fb876585262f8da8af1f030f04031d9a02` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/invoke_contract/Cargo.toml | 406 | `ef18142c281c7be0329a7a73a35bbac9682cedc8ddeb6fc59c7fd97fd346132b` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/invoke_contract/src/lib.rs | 1943 | `331251706eeb7ca4c8f64877b2f4e2176b7195299989a6271db21db3c0a70357` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/linear_memory/Cargo.toml | 388 | `68fcd3be1c41a4d6976d07965387ffcfe8f5245840cb44d0f41737caf7a4a02e` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/linear_memory/src/lib.rs | 2861 | `998f890f085a31c269dee25aa5ac3eef9a62efc4166d2d26377073eab3574a3d` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/loadgen/Cargo.toml | 382 | `ad44b1176d45c730d89e27b0ad3fab9da047ba3c7ca403bebe5578146e3b0db5` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/loadgen/src/lib.rs | 1370 | `44d808454841cb78617330c260c6fe73b5fb13b095c15c88bc117a9787f6c664` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/recursive_account/Cargo.toml | 375 | `aa8e4f9caf805a878a44d89cc8b4f1023a146ccb235467257b69a9d151d6b939` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/recursive_account/src/lib.rs | 1819 | `99df3ded80c336870ed36935ca34af8306c1644bcc127f8adee9e6cb26ff2a24` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/sac_reentry_account/Cargo.toml | 386 | `90859f5d2e828c0dfae664526a298218c3225f629ace5d27309e1296b55ab7e9` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/sac_reentry_account/src/lib.rs | 1176 | `44c4a73769a6db79991b2b981560e4c62df6a07a5a467550c8995f5333af2164` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/simple_account/Cargo.toml | 389 | `b4146ef0490991bc020fec1529ab9cf7abd8a1e0c9278f57fbd1c214652e3111` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs | 948 | `7c74cf48ea7db5ed1ff209926ba7d98ba4c32127d9e52e229a3c90eedfed4e28` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/sum_i32/Cargo.toml | 398 | `fceccbc33a828ebda7dd4aace444eb8a5b508ed79907b7478dc1ac3fbbe111b1` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/sum_i32/src/lib.rs | 561 | `4b1c69bf2e59646c6202ce0e9e460a7d22eea3490e517ecc4f56cfc8e4b8f49b` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/update/Cargo.toml | 410 | `7e3d997807ffbc354ffd26c1556458e6776aa98dbf978d05256b5e395289f02a` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/update/src/lib.rs | 945 | `d0ae9d5190e0f6251ee7182be9c052e068695ed305c7666caf4b455789c72c93` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/upload_contract/Cargo.toml | 406 | `79f437d05d1eb91269ba587ab4c1f40c5a76b3194864a16f55cb869f45bb5507` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/upload_contract/src/lib.rs | 252 | `5033bb1c628243bdaecc55b1c7676b20b22f73fe4842905b5bb92a1a111061c9` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/vec/Cargo.toml | 378 | `076d8806b4b214776eacf7e39cccb493b2db1b850e006ef73a6c33736ef8da4c` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/vec/src/lib.rs | 346 | `a358381709762177476df8c9dcacdc6406e499b81de7523278f3fbf5212aa7d3` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/write_upgrade_bytes/Cargo.toml | 419 | `dd1b71224963adf1942f76d1646e4740bea337536eb26da0ad22c651dc2bfc25` | 0 |
-| src/rust/soroban/p21/soroban-test-wasms/wasm-workspace/write_upgrade_bytes/src/lib.rs | 996 | `8e689d1b7baa6649a6367775d91623e6ecd59da6841f151e39ddf937f8b7f260` | 0 |
 | src/rust/soroban/p22/.cargo/config.toml | 6685 | `deaae172a164fb2ba5bfa0e6b3658fc8ef043a348c861936762a8a210c213ca0` | 0 |
 | src/rust/soroban/p22/Cargo.lock | 59614 | `14c9c48bd35c564077aad0a9f4c0225fa40f9c92bcf4c31c4b8986934ee3ec5e` | 0 |
 | src/rust/soroban/p22/Cargo.toml | 1913 | `3d1bc370af21e192a5f47d1d20cd03b4e8b0c24a667bb429a58fce75820a382e` | 0 |
+| src/rust/soroban/p22/Makefile | 1721 | `c6aa3d305871f8f8cbf12e455704679c9d45ab641fde8b38a52d80184adcdb85` | 0 |
 | src/rust/soroban/p22/rust-toolchain.toml | 133 | `dd1e82393723dd0546770d2e0fd9b64baab923e2cdba735bdff577a34a791081` | 0 |
-| src/rust/soroban/p22/soroban-bench-utils/Cargo.toml | 787 | `2020e9795c6dc4edfee39f36f1d78cf16b954f69ac16f9cba453485985d4edd3` | 0 |
-| src/rust/soroban/p22/soroban-bench-utils/src/lib.rs | 75 | `4ed9af88c90c8137a175e9b2e583a3076ef13bc4911e133e889aa6f559caeeab` | 0 |
-| src/rust/soroban/p22/soroban-bench-utils/src/rusagev4.rs | 2027 | `e775f766b27fcece33febfaf91e1b2e46b4ff0d7028a326909fd910dd75c7b17` | 0 |
-| src/rust/soroban/p22/soroban-bench-utils/src/tracker.rs | 5923 | `71df7e2a505682276058fba51644bfe0f0d59934c327b9f4bb14ee6d59a6f8b4` | 0 |
 | src/rust/soroban/p22/soroban-builtin-sdk-macros/Cargo.toml | 554 | `828f2414d8e7d7ded5567797a4eae4cd132908234489fc5ef6d327e99fe29d32` | 0 |
 | src/rust/soroban/p22/soroban-builtin-sdk-macros/src/derive_fn.rs | 2815 | `627430878da696e94b872adc29d71390e866277ee7acf6c1b42e7cdd2ccf15a0` | 0 |
 | src/rust/soroban/p22/soroban-builtin-sdk-macros/src/derive_type.rs | 8525 | `459416267127d646b9d105c16c046b210eeb22cd4c482511f268d8396120f215` | 0 |
 | src/rust/soroban/p22/soroban-builtin-sdk-macros/src/lib.rs | 1734 | `7120a6c227f456234536bfef7c7f9d82918a8c89d8c25f3f16eaccc404a79aad` | 0 |
 | src/rust/soroban/p22/soroban-env-common/Cargo.toml | 1564 | `0f5adc80e188724943b19317d9385671b59ca6f14d482a3cf067f4daeab7d89c` | 0 |
 | src/rust/soroban/p22/soroban-env-common/build.rs | 99 | `818b5844721186dd913412974faaff4bb45954e41b2cedeecb4b0a5ddcf90b35` | 0 |
-| src/rust/soroban/p22/soroban-env-common/src/arbitrary.rs | 2047 | `aaebd099ab97097e1ac2482ac4c437c99736f75ca822cfdcec435ccf8b8fb662` | 0 |
 | src/rust/soroban/p22/soroban-env-common/src/bytes.rs | 3066 | `768838872830e2352670e97ad9d9313c24db0efb8854847474739ed33c7c5735` | 0 |
 | src/rust/soroban/p22/soroban-env-common/src/compare.rs | 7453 | `6f02fb0afd08619f9566de017a510a5f7fb0202d4d5c589cf9f03dc7634d090d` | 0 |
 | src/rust/soroban/p22/soroban-env-common/src/convert.rs | 19671 | `c5f685d8b7a75354c2b2b00154a331d5f93d97b9cf5ff8f0d6d245670da1e9f4` | 0 |
@@ -5964,41 +6186,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/soroban/p22/soroban-env-host/src/builtin_contracts/stellar_asset_contract/public_types.rs | 1318 | `84834c2fec3c9763ba73d89fdd44db86da9a35400e82401cd5ba04ed03874026` | 0 |
 | src/rust/soroban/p22/soroban-env-host/src/builtin_contracts/stellar_asset_contract/storage_types.rs | 1113 | `655a0cec594b78db2eeccabfe03e27f2ae0537c65729e456b604cbbdb579f298` | 0 |
 | src/rust/soroban/p22/soroban-env-host/src/builtin_contracts/storage_utils.rs | 362 | `216d16572291ac021fd3ee7a0ce6d4b1810f8dbee07fc2791bbf32236a75ed10` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs | 10204 | `965dff98b1d17f2c58dd07697781db1c8033193651fb14d4473b091fb6ab43c4` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/compute_ed25519_pubkey.rs | 952 | `c679365a8825299630452cf28daf21f4e6cff1805ca06910bc4ce49300d04a7c` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/compute_keccak256_hash.rs | 916 | `c70f481dcea5eba30a4ae54ea476efec3fb3bf938d15987042aaeac222bbef3d` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/compute_sha256_hash.rs | 896 | `99eece10c8e2379a0d3675f618b6c9192a57ddd98bc0063cc886ab22d526b509` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/decode_ecdsa_curve256_sig.rs | 1407 | `6eae776ff6b8ee070b6d51f70a4b231bf78c2bd0e964c0cae695be06a66b251e` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/host_mem_alloc.rs | 951 | `53bd536e402308f09e0ead2a7825d8a7a88c6da46f0deb55ddce336d6a754a32` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/host_mem_cmp.rs | 957 | `db2b390ce0892f2b450a9707d8f3d54a9fe2438d88f73ae021263dc18b266a3c` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/host_mem_cpy.rs | 821 | `7ab8627489d5882ca2725d3e5872dc5cf3907890341065e5fa9149b121f11316` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/invoke.rs | 2183 | `451a7818021ac77658771411708fe709c328f8d29abb0906720cd4da4fbb069d` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/mod.rs | 983 | `0e319de5bfa8eeafbc2f98d9187c31084ba8ae0755533496d9b3563ee62b3c43` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/num_ops.rs | 1546 | `cf08647785a4ede49183258e305e4520b3db286536bf2a6e71583e76c89be32b` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/prng.rs | 1003 | `fac74f446f916302d6b27d59040ae6c72aa4decbfe766a862f9b0a2dceb75223` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs | 1140 | `21256191032a43cd2584275eebae7e034db553ee6c90c16d6ba5e5e2392eb69a` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/sec1_decode_point_uncompressed.rs | 1155 | `06fda4cc5f09ca513953f45424b1aa5277fb1fa0805e598e63466ea6b45d1863` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/val_deser.rs | 800 | `19b4abd59908d36bc2c1a2d7e05fc67db21df215cf02bcf91ff42d760f18e6d0` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/val_ser.rs | 1385 | `2b3aa6b23feb1d99fdfc267146458eba577e8641124c8673a606fa0cb976b08e` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/verify_ecdsa_secp256r1_sig.rs | 1124 | `8b1e249924c8f329e563122f8e2c1d0e60fbc6c788de70c0dd4e9aeaf8f8b833` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/verify_ed25519_sig.rs | 1079 | `da86df368d3cdc769f57e48a6fd160ba5c7f1dab0a44876587875be1167215bc` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/visit_object.rs | 1056 | `c66e1ae7580a923564f8694f34d3ee9ff4c3de2b768529cf75a9f86e23c9c656` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/vm_ops.rs | 8434 | `1f77d6fc6ff198a85d1871352c92d3eb85ae952d07f496cba0c4b42c7c23cad4` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/cost_types/wasm_insn_exec.rs | 9902 | `2c3bfc08db067c5d0320dfbbb55d477019e282d7c7a4d4c6c1c704b47a6b2983` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/bls12_381.rs | 6378 | `154aed6d61b073065304ff1b68dd8eb3709a82108a7983d23a44cb01cb744ac1` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/decode_secp256r1_sig.rs | 1472 | `2f7bf5f395b05ad7ae9ab37e404eae4c3bfa85d29eaa8d08becfcfef825b0a1e` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs | 1487 | `d5d2bdc6133fc64cdbe0765a2d5ee6069a9cfedb8b03943dff269770d30b88c6` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256r1_recover.rs | 1499 | `2e4920ce9df183016f9bf4765bde45f76b746f34d636b03d21647e8ee7bfb7f3` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/ed25519_scalar_mut.rs | 1353 | `5b0755082fbcd387ee756a4fcb85b19abb7f632aabefddae79063463cd81b480` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/map_ops.rs | 1005 | `5feb978d228ff705dcee86bb90cedaa328dfa196c6fdbbfc48468d6dfbd8cd74` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/mod.rs | 2700 | `cc07f061fc69b5348c5cb1e8dbaaad46f4b06ff7a396245618d954e98d4c77cd` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/read_xdr.rs | 1388 | `476f11215c5a4bdcebe94772688e45f28d96db4f5dfe4da029507cd01d4f3f3f` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/sec1_decode_point_compressed.rs | 1756 | `299089e64c18ca9c4414a6461eaf023cbcfdbdca24db9f55edbf28f922771643` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/vec_ops.rs | 1132 | `8116fc7fe3f8d9259a9a98a719f9a8a67d96e2159db1644fc1e14cf352aaae48` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/experimental/vm_ops.rs | 2196 | `a253e366b149b7583c7e48b3aff4a982fca99e0194b526c5276fcaa81253323a` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/mod.rs | 787 | `d8b4f3f225b31efed2489ac70a610d6a774514944bdbb5645431e9cfef8251e3` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/runner.rs | 4203 | `98f216ef92f42ce6364d6aa13cffcc33a6da9fa344469ebe0b7093614ca71fc7` | 0 |
-| src/rust/soroban/p22/soroban-env-host/src/cost_runner/util.rs | 4774 | `9cbbfe0c50bd607d1d879a9968fdd5ec69ae096faa34216a7bbbe7986e2bc57c` | 0 |
 | src/rust/soroban/p22/soroban-env-host/src/crypto/bls12_381.rs | 32393 | `e5a30609cf9ed9d774b3bff1cf2b74f8bc251f33c9ecdcdd5adf799e11140c20` | 0 |
 | src/rust/soroban/p22/soroban-env-host/src/crypto/mod.rs | 13040 | `ccbe1563db40bf085dacdc7d468d0ac5b3230274e1ac237509c81868c8af8411` | 0 |
 | src/rust/soroban/p22/soroban-env-host/src/e2e_invoke.rs | 33624 | `8b66f124a417ec6f58844d675a5231ba2cd5dbe2f25dd8085b79dcfb32b1f5c0` | 0 |
@@ -6050,96 +6237,21 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/soroban/p22/soroban-simulation/src/simulation.rs | 14279 | `1c49e7268cdddd6f7b2e57eeabc29dc58c0f5bca97a917583651158a8ac8e4f4` | 0 |
 | src/rust/soroban/p22/soroban-simulation/src/snapshot_source.rs | 10988 | `f491f1dc868e10849ad7102d8728f04efed8a015a0fc64d889abd46a79f4eb81` | 0 |
 | src/rust/soroban/p22/soroban-synth-wasm/Cargo.toml | 809 | `716d98debb3338990d4d706eec504fc8dea0bad1f4a52626eae0da6e4ae138be` | 0 |
-| src/rust/soroban/p22/soroban-synth-wasm/src/expr.rs | 3370 | `20abb89282b4fcc30d85aa162b3edf8c49cd59a5d90ebc6bfd6ae6a24eacc3cd` | 0 |
 | src/rust/soroban/p22/soroban-synth-wasm/src/func_emitter.rs | 15938 | `38d2d41444363114390bd9272701b0441a27402584df4983a08e075b7b9440e2` | 0 |
 | src/rust/soroban/p22/soroban-synth-wasm/src/host_funcs.rs | 3101 | `92915e01ca0f79e0254df9d102417c9a14dbb8ad39fa28c3de967b5f20876832` | 0 |
 | src/rust/soroban/p22/soroban-synth-wasm/src/lib.rs | 1130 | `b94fdbd1d86e3438c269123a6f6c9426e0791bf3b60d81d7b0b40dceb9544328` | 0 |
 | src/rust/soroban/p22/soroban-synth-wasm/src/mod_emitter.rs | 16665 | `eaf741f708b56774732766ea18231cc362be46ed44d95fa155e869e211fa59ee` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/Cargo.toml | 241 | `6eef4c0875ef4d266d255a5f5c6bdfee377c1d347b4f7e5418f6ee1134739280` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/src/lib.rs | 7339 | `a5981963857f9c618872d5fa29fa8ee64f6c2e7b291a8190581b9db5b97a99d6` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/Cargo.lock | 40888 | `8d43ccf3f32e2154847ee27407fd3fddd4e7a8fe57e13e6ffa28f9273dfb0070` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/Cargo.toml | 2631 | `9d712d50f54a546e9507d36fe8f0d2f00682383c53343f25436be5392d7c9427` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/add_f32/Cargo.toml | 398 | `57b505c9403f7350323dc9766db9276f9ac37f114ab4b2d6eaefbf0d536fa478` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/add_f32/src/lib.rs | 336 | `099703bd2f3f4088add74ae0d0f900d1cddb16967d483ca76480bd37e5aaa525` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/add_i32/Cargo.toml | 398 | `bf7cbb00090208bb631be314c43a23bd82873a766f44117e95b6d2d5119d05c0` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/add_i32/src/lib.rs | 275 | `609f7db6583e31743bb9b6baa6d7f9f272b3d0f76cc9bc633244bdadc1ae7856` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/alloc/Cargo.toml | 418 | `3481fa592be927a6bc916cfa97a4bbd6fc3882e17e707f5c44d573ab2afb989c` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/alloc/src/lib.rs | 708 | `3ad94be5c06b55ed4639bb79f59be677ae9f8c38884bccb249bade8e7f4ad870` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/auth/Cargo.toml | 401 | `584b31c30ce5b2c0068535098587c2685bc51509257afe979574448724e76910` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/auth/src/lib.rs | 8544 | `2e0064ca991f83c3a00177f052bbc5c053087546ed1e42a944c7af810bb03621` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/complex/Cargo.toml | 382 | `1012d55446546ce1bdd1548f8e09d7ee382b7c543f30b0d45802981774d00f1d` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/complex/src/lib.rs | 1522 | `7fb764db8fd1ff735f0077daa0c0f8fbca952fb621075820dd741321a27b37d0` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/conditional_account/Cargo.toml | 391 | `cd4b7a2986343e3a1dc896dc015aa7ef752d9eb493a2f7ccb2f72c9f30292df4` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/conditional_account/src/lib.rs | 1190 | `8373ab257590bdc0023784bdcd8c465630ca631a1f820b1db1e6fb9b88fbf4ab` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/constructor/Cargo.toml | 336 | `04400d2415e5853165f9065f83cc04e13b46aca4a16e40f324e5fd91db073fda` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/constructor/src/lib.rs | 1058 | `c423ed6d892c0286acc21a9fb78cb7bb159b247dce09c5c9b01b29cdcc246d76` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/constructor_with_result/Cargo.toml | 348 | `4fb215713599effb42c76ea0af475dcdb7d617c5b5740c9fefeba379c3f13e02` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/constructor_with_result/src/lib.rs | 621 | `32a1d47c7d3c10309b7aba51b7ac5138c80adcbed19b0726950c05b8946cf72d` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/constructor_with_return_value/Cargo.toml | 354 | `635d9450eab0b554b978ec65656f52272cd54652d2b6a218a995b8955fb6dbad` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/constructor_with_return_value/src/lib.rs | 234 | `c30ae802d69000e032c778d0558e7a3cd1fc93750e69f617a27d5a281b812522` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/contract_data/Cargo.toml | 426 | `eea0cfb3398a8905b1c749d382010df92150da82a86208562c54c29f26ec44ca` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/contract_data/src/lib.rs | 2543 | `6c0338d09518eb380e996f7ea007f5f50a9f3c6d37b1e2a26913622e71aec0d8` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/contract_sac_transfer/Cargo.toml | 388 | `9b4d6396f0ffd2ed7d6cc30886dc66142ddab1b795a7e2880df933a6867df109` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/contract_sac_transfer/src/lib.rs | 516 | `3ea0c5d8a73c364a635b1c2679bfa610ac657642451bc639f6dc5ff4c16020ba` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/create_contract/Cargo.toml | 406 | `acfd5c14bf5d848c890dbed7d59f09438e497f3fb0b94558c7825395a2f30e93` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/create_contract/src/lib.rs | 419 | `d999ae4431e2cca2ff8500a042c58581208a70775eada7264e8985de95b11138` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/custom_account_context/Cargo.toml | 394 | `30f6797a3894265f91a91dd4553219eb984b3b619fe928c1fc58b083b1c5eeeb` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/custom_account_context/src/lib.rs | 601 | `b657abdf54831ee754ff23623c5de4d0723013371aa201838112bc49df3bfb45` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/delegated_account/Cargo.toml | 389 | `775e8481ca0f918a0b3cecf8f72d3334f9e9ecafa7976cdf73c483b7d6480438` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/delegated_account/src/lib.rs | 868 | `36ad27bafba63f3f84003fc542a5ea676ae40bd5cf95d76532fcbf15f57c64e2` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/deployer/Cargo.toml | 333 | `ffac8815e6d766ee6503c586199ad9e737532fb2986e799c63be683baacdc544` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/deployer/src/lib.rs | 1873 | `ade03dfecc57c2a865c94f0e96203aae80eb6b5a081827a7247768a55fd561cc` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/deployer_with_constructor/Cargo.toml | 350 | `ed79e616e63b073c37083f4b2c06110abfa593f633187a14be2d1bb283190364` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/deployer_with_constructor/src/lib.rs | 5011 | `7648828e97d74ed7ece814fa105f4ad2bbff85acc1e599b62e3d5923a24aea54` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/err/Cargo.toml | 394 | `1199ec7e73ed605a36cec60abcf9e764efa1647a15bb70d752f5e6e7b41fd296` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/err/src/lib.rs | 2881 | `6d421da68d5bcfb4dec07757387e48833cb5f3bbe6ce99dfd8730a08605aed23` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/fannkuch/Cargo.toml | 399 | `671e27d1ef8a0fb4484973c5078c52a733411f1691f3ac81244ba436511d6346` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/fannkuch/src/lib.rs | 2236 | `f8af8a42fd6fc33fde15a97091e4382bba5c851e44210cf3a840f70d8ef81c97` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/fib/Cargo.toml | 394 | `ab3b6ac2010d7fb21193c223de82c9de425ac203ba5dade839346faf4ebe16a9` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/fib/src/lib.rs | 268 | `c957875f4c1b35d053c3b2d746bcf748667913f12e33be6e03d244b537521d84` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/hostile/Cargo.toml | 398 | `2fd054cecd1e274843d7646455d52e12387ffb57d1d5d7b2944e00d3731ba617` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/hostile/src/lib.rs | 3124 | `c2eedf2f69c9f8cefbcf0e12967b76413d1b42e347f6478c221e8b294c6227f9` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/hostile_large_val/Cargo.toml | 400 | `84c37ed639216b8696c0ca335098408978497b3f9b10fd5fc02f0d13eb260dc0` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/hostile_large_val/src/lib.rs | 2553 | `dbf1d00afd9f5f62c0bab4a4e51114fb876585262f8da8af1f030f04031d9a02` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/invoke_contract/Cargo.toml | 406 | `ef18142c281c7be0329a7a73a35bbac9682cedc8ddeb6fc59c7fd97fd346132b` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/invoke_contract/src/lib.rs | 1943 | `331251706eeb7ca4c8f64877b2f4e2176b7195299989a6271db21db3c0a70357` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/linear_memory/Cargo.toml | 388 | `68fcd3be1c41a4d6976d07965387ffcfe8f5245840cb44d0f41737caf7a4a02e` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/linear_memory/src/lib.rs | 2861 | `998f890f085a31c269dee25aa5ac3eef9a62efc4166d2d26377073eab3574a3d` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/loadgen/Cargo.toml | 382 | `ad44b1176d45c730d89e27b0ad3fab9da047ba3c7ca403bebe5578146e3b0db5` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/loadgen/src/lib.rs | 1370 | `44d808454841cb78617330c260c6fe73b5fb13b095c15c88bc117a9787f6c664` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/no_arg_constructor/Cargo.toml | 343 | `377b43e2b9fd73dbe73f71b6a58210f4ff872d9450da339fa7e74cd0525563cc` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/no_arg_constructor/src/lib.rs | 696 | `f49c7035942d9351dde370ed4ea4e00698f76f66f2cee13079ccc0636acdc413` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/recursive_account/Cargo.toml | 375 | `aa8e4f9caf805a878a44d89cc8b4f1023a146ccb235467257b69a9d151d6b939` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/recursive_account/src/lib.rs | 1819 | `99df3ded80c336870ed36935ca34af8306c1644bcc127f8adee9e6cb26ff2a24` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/sac_reentry_account/Cargo.toml | 386 | `90859f5d2e828c0dfae664526a298218c3225f629ace5d27309e1296b55ab7e9` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/sac_reentry_account/src/lib.rs | 1176 | `44c4a73769a6db79991b2b981560e4c62df6a07a5a467550c8995f5333af2164` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/simple_account/Cargo.toml | 389 | `b4146ef0490991bc020fec1529ab9cf7abd8a1e0c9278f57fbd1c214652e3111` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs | 948 | `7c74cf48ea7db5ed1ff209926ba7d98ba4c32127d9e52e229a3c90eedfed4e28` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/sum_i32/Cargo.toml | 398 | `fceccbc33a828ebda7dd4aace444eb8a5b508ed79907b7478dc1ac3fbbe111b1` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/sum_i32/src/lib.rs | 561 | `4b1c69bf2e59646c6202ce0e9e460a7d22eea3490e517ecc4f56cfc8e4b8f49b` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/update/Cargo.toml | 410 | `7e3d997807ffbc354ffd26c1556458e6776aa98dbf978d05256b5e395289f02a` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/update/src/lib.rs | 945 | `d0ae9d5190e0f6251ee7182be9c052e068695ed305c7666caf4b455789c72c93` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/upload_contract/Cargo.toml | 406 | `79f437d05d1eb91269ba587ab4c1f40c5a76b3194864a16f55cb869f45bb5507` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/upload_contract/src/lib.rs | 252 | `5033bb1c628243bdaecc55b1c7676b20b22f73fe4842905b5bb92a1a111061c9` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/vec/Cargo.toml | 378 | `076d8806b4b214776eacf7e39cccb493b2db1b850e006ef73a6c33736ef8da4c` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/vec/src/lib.rs | 346 | `a358381709762177476df8c9dcacdc6406e499b81de7523278f3fbf5212aa7d3` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/write_upgrade_bytes/Cargo.toml | 419 | `dd1b71224963adf1942f76d1646e4740bea337536eb26da0ad22c651dc2bfc25` | 0 |
-| src/rust/soroban/p22/soroban-test-wasms/wasm-workspace/write_upgrade_bytes/src/lib.rs | 1003 | `8a0cc6e5f77713ee726982d933260e90732e70873c0a2bb8cc662ec651472c6d` | 0 |
 | src/rust/soroban/p23/.cargo/config.toml | 6685 | `deaae172a164fb2ba5bfa0e6b3658fc8ef043a348c861936762a8a210c213ca0` | 0 |
 | src/rust/soroban/p23/Cargo.lock | 60639 | `1931574a5d1edfdf4f5331986283e516bc3426b44ef63bbbb369b4823957157e` | 0 |
 | src/rust/soroban/p23/Cargo.toml | 1915 | `17327091d6624d381fed74b83aac32d14dfb7494b1a630743226225b90ae1c69` | 0 |
+| src/rust/soroban/p23/Makefile | 2198 | `8a3295c7d3f0e33c36255c59293f960fc9fa58f3dbda193f44cc75b31e53e3d0` | 0 |
 | src/rust/soroban/p23/rust-toolchain.toml | 369 | `a93034bc4702710436624ddc42e89325be59ebc8e584e7c58b9b6c00fc2d3b2d` | 0 |
-| src/rust/soroban/p23/soroban-bench-utils/Cargo.toml | 787 | `2020e9795c6dc4edfee39f36f1d78cf16b954f69ac16f9cba453485985d4edd3` | 0 |
-| src/rust/soroban/p23/soroban-bench-utils/src/lib.rs | 75 | `4ed9af88c90c8137a175e9b2e583a3076ef13bc4911e133e889aa6f559caeeab` | 0 |
-| src/rust/soroban/p23/soroban-bench-utils/src/rusagev4.rs | 2027 | `e775f766b27fcece33febfaf91e1b2e46b4ff0d7028a326909fd910dd75c7b17` | 0 |
-| src/rust/soroban/p23/soroban-bench-utils/src/tracker.rs | 5923 | `71df7e2a505682276058fba51644bfe0f0d59934c327b9f4bb14ee6d59a6f8b4` | 0 |
 | src/rust/soroban/p23/soroban-builtin-sdk-macros/Cargo.toml | 554 | `828f2414d8e7d7ded5567797a4eae4cd132908234489fc5ef6d327e99fe29d32` | 0 |
 | src/rust/soroban/p23/soroban-builtin-sdk-macros/src/derive_fn.rs | 2815 | `627430878da696e94b872adc29d71390e866277ee7acf6c1b42e7cdd2ccf15a0` | 0 |
 | src/rust/soroban/p23/soroban-builtin-sdk-macros/src/derive_type.rs | 8525 | `459416267127d646b9d105c16c046b210eeb22cd4c482511f268d8396120f215` | 0 |
 | src/rust/soroban/p23/soroban-builtin-sdk-macros/src/lib.rs | 1734 | `7120a6c227f456234536bfef7c7f9d82918a8c89d8c25f3f16eaccc404a79aad` | 0 |
 | src/rust/soroban/p23/soroban-env-common/Cargo.toml | 1564 | `0f5adc80e188724943b19317d9385671b59ca6f14d482a3cf067f4daeab7d89c` | 0 |
 | src/rust/soroban/p23/soroban-env-common/build.rs | 99 | `818b5844721186dd913412974faaff4bb45954e41b2cedeecb4b0a5ddcf90b35` | 0 |
-| src/rust/soroban/p23/soroban-env-common/src/arbitrary.rs | 2047 | `aaebd099ab97097e1ac2482ac4c437c99736f75ca822cfdcec435ccf8b8fb662` | 0 |
 | src/rust/soroban/p23/soroban-env-common/src/bytes.rs | 3066 | `768838872830e2352670e97ad9d9313c24db0efb8854847474739ed33c7c5735` | 0 |
 | src/rust/soroban/p23/soroban-env-common/src/compare.rs | 7475 | `b0a0b3dfa266b7bb4952b7fe2d1919e1a78af240777114484bf82567d72d6704` | 0 |
 | src/rust/soroban/p23/soroban-env-common/src/convert.rs | 19709 | `634ff85286ff9b9272102f06dac071534aff05d5733734a2220967a94dfd5fcb` | 0 |
@@ -6189,41 +6301,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/soroban/p23/soroban-env-host/src/builtin_contracts/stellar_asset_contract/public_types.rs | 1318 | `84834c2fec3c9763ba73d89fdd44db86da9a35400e82401cd5ba04ed03874026` | 0 |
 | src/rust/soroban/p23/soroban-env-host/src/builtin_contracts/stellar_asset_contract/storage_types.rs | 1113 | `655a0cec594b78db2eeccabfe03e27f2ae0537c65729e456b604cbbdb579f298` | 0 |
 | src/rust/soroban/p23/soroban-env-host/src/builtin_contracts/storage_utils.rs | 362 | `216d16572291ac021fd3ee7a0ce6d4b1810f8dbee07fc2791bbf32236a75ed10` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs | 10204 | `965dff98b1d17f2c58dd07697781db1c8033193651fb14d4473b091fb6ab43c4` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/compute_ed25519_pubkey.rs | 952 | `c679365a8825299630452cf28daf21f4e6cff1805ca06910bc4ce49300d04a7c` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/compute_keccak256_hash.rs | 916 | `c70f481dcea5eba30a4ae54ea476efec3fb3bf938d15987042aaeac222bbef3d` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/compute_sha256_hash.rs | 896 | `99eece10c8e2379a0d3675f618b6c9192a57ddd98bc0063cc886ab22d526b509` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/decode_ecdsa_curve256_sig.rs | 1407 | `6eae776ff6b8ee070b6d51f70a4b231bf78c2bd0e964c0cae695be06a66b251e` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/host_mem_alloc.rs | 951 | `53bd536e402308f09e0ead2a7825d8a7a88c6da46f0deb55ddce336d6a754a32` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/host_mem_cmp.rs | 957 | `db2b390ce0892f2b450a9707d8f3d54a9fe2438d88f73ae021263dc18b266a3c` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/host_mem_cpy.rs | 821 | `7ab8627489d5882ca2725d3e5872dc5cf3907890341065e5fa9149b121f11316` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/invoke.rs | 2183 | `451a7818021ac77658771411708fe709c328f8d29abb0906720cd4da4fbb069d` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/mod.rs | 983 | `0e319de5bfa8eeafbc2f98d9187c31084ba8ae0755533496d9b3563ee62b3c43` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/num_ops.rs | 1546 | `cf08647785a4ede49183258e305e4520b3db286536bf2a6e71583e76c89be32b` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/prng.rs | 1003 | `fac74f446f916302d6b27d59040ae6c72aa4decbfe766a862f9b0a2dceb75223` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs | 1140 | `21256191032a43cd2584275eebae7e034db553ee6c90c16d6ba5e5e2392eb69a` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/sec1_decode_point_uncompressed.rs | 1155 | `06fda4cc5f09ca513953f45424b1aa5277fb1fa0805e598e63466ea6b45d1863` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/val_deser.rs | 800 | `19b4abd59908d36bc2c1a2d7e05fc67db21df215cf02bcf91ff42d760f18e6d0` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/val_ser.rs | 1385 | `2b3aa6b23feb1d99fdfc267146458eba577e8641124c8673a606fa0cb976b08e` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/verify_ecdsa_secp256r1_sig.rs | 1124 | `8b1e249924c8f329e563122f8e2c1d0e60fbc6c788de70c0dd4e9aeaf8f8b833` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/verify_ed25519_sig.rs | 1079 | `da86df368d3cdc769f57e48a6fd160ba5c7f1dab0a44876587875be1167215bc` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/visit_object.rs | 1056 | `c66e1ae7580a923564f8694f34d3ee9ff4c3de2b768529cf75a9f86e23c9c656` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/vm_ops.rs | 8989 | `3a7c74abaa9d8e628d3bc586d8b3056218a8a234bd8e4f35857e186cb4fcc135` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/cost_types/wasm_insn_exec.rs | 9902 | `2c3bfc08db067c5d0320dfbbb55d477019e282d7c7a4d4c6c1c704b47a6b2983` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/bls12_381.rs | 6378 | `154aed6d61b073065304ff1b68dd8eb3709a82108a7983d23a44cb01cb744ac1` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/decode_secp256r1_sig.rs | 1472 | `2f7bf5f395b05ad7ae9ab37e404eae4c3bfa85d29eaa8d08becfcfef825b0a1e` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs | 1487 | `d5d2bdc6133fc64cdbe0765a2d5ee6069a9cfedb8b03943dff269770d30b88c6` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256r1_recover.rs | 1499 | `2e4920ce9df183016f9bf4765bde45f76b746f34d636b03d21647e8ee7bfb7f3` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/ed25519_scalar_mut.rs | 1353 | `5b0755082fbcd387ee756a4fcb85b19abb7f632aabefddae79063463cd81b480` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/map_ops.rs | 1005 | `5feb978d228ff705dcee86bb90cedaa328dfa196c6fdbbfc48468d6dfbd8cd74` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/mod.rs | 2700 | `cc07f061fc69b5348c5cb1e8dbaaad46f4b06ff7a396245618d954e98d4c77cd` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/read_xdr.rs | 1388 | `476f11215c5a4bdcebe94772688e45f28d96db4f5dfe4da029507cd01d4f3f3f` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/sec1_decode_point_compressed.rs | 1756 | `299089e64c18ca9c4414a6461eaf023cbcfdbdca24db9f55edbf28f922771643` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/vec_ops.rs | 1132 | `8116fc7fe3f8d9259a9a98a719f9a8a67d96e2159db1644fc1e14cf352aaae48` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/experimental/vm_ops.rs | 2196 | `a253e366b149b7583c7e48b3aff4a982fca99e0194b526c5276fcaa81253323a` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/mod.rs | 787 | `d8b4f3f225b31efed2489ac70a610d6a774514944bdbb5645431e9cfef8251e3` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/runner.rs | 4203 | `98f216ef92f42ce6364d6aa13cffcc33a6da9fa344469ebe0b7093614ca71fc7` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/cost_runner/util.rs | 4774 | `9cbbfe0c50bd607d1d879a9968fdd5ec69ae096faa34216a7bbbe7986e2bc57c` | 0 |
 | src/rust/soroban/p23/soroban-env-host/src/crypto/bls12_381.rs | 32386 | `53570a02f948b812a40b6ebf41054c842020a8c968639867c4a6d96508e4a136` | 0 |
 | src/rust/soroban/p23/soroban-env-host/src/crypto/mod.rs | 13040 | `ccbe1563db40bf085dacdc7d468d0ac5b3230274e1ac237509c81868c8af8411` | 0 |
 | src/rust/soroban/p23/soroban-env-host/src/e2e_invoke.rs | 45273 | `edb371aed251cd24236eb363f4ed427b74c696b105acf0d1fb59c2af80ca7932` | 0 |
@@ -6239,7 +6316,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/soroban/p23/soroban-env-host/src/host/declared_size.rs | 37447 | `983113ec62422a9e1b08b2afbeb55b186622905bef556bde1232872f14750eb9` | 0 |
 | src/rust/soroban/p23/soroban-env-host/src/host/error.rs | 17247 | `5bdd44a03a3285c577b2af97db5d8033f07c565b52bb68ebc98691e8cd5a059d` | 0 |
 | src/rust/soroban/p23/soroban-env-host/src/host/frame.rs | 47758 | `9928337941a5e6023d6f952b06efee2175411d6bab7ecda79b85f1fbc8f4fade` | 0 |
-| src/rust/soroban/p23/soroban-env-host/src/host/invocation_metering.rs | 36975 | `0bca03bce199cd59053e231b52066f3f8ffe6fda7c12a63115624e0dd6363559` | 0 |
 | src/rust/soroban/p23/soroban-env-host/src/host/ledger_info_helper.rs | 1502 | `9144a723b7119e868776cb21260b2f44ce286bc6a6485ada29c6133fc71e33ae` | 0 |
 | src/rust/soroban/p23/soroban-env-host/src/host/lifecycle.rs | 15195 | `cb31f0596303414d26cdea9a170a5478336e789187871dbd2f9256a57645d8ca` | 0 |
 | src/rust/soroban/p23/soroban-env-host/src/host/mem_helper.rs | 18165 | `d178c7f39d95b245e33ae8bef94b381944191c9a899edee4640db6c6d21e77d5` | 0 |
@@ -6276,100 +6352,21 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/soroban/p23/soroban-simulation/src/simulation.rs | 15415 | `7278d70854bd6bed517560045aa282014568533401e5965b8d71813c5f3f40b7` | 0 |
 | src/rust/soroban/p23/soroban-simulation/src/snapshot_source.rs | 9727 | `bb6febacc3e5729108305606c7724931ccc7ef67db9806f2b17f0097810e387c` | 0 |
 | src/rust/soroban/p23/soroban-synth-wasm/Cargo.toml | 809 | `716d98debb3338990d4d706eec504fc8dea0bad1f4a52626eae0da6e4ae138be` | 0 |
-| src/rust/soroban/p23/soroban-synth-wasm/src/expr.rs | 3370 | `20abb89282b4fcc30d85aa162b3edf8c49cd59a5d90ebc6bfd6ae6a24eacc3cd` | 0 |
 | src/rust/soroban/p23/soroban-synth-wasm/src/func_emitter.rs | 15938 | `38d2d41444363114390bd9272701b0441a27402584df4983a08e075b7b9440e2` | 0 |
 | src/rust/soroban/p23/soroban-synth-wasm/src/host_funcs.rs | 3101 | `92915e01ca0f79e0254df9d102417c9a14dbb8ad39fa28c3de967b5f20876832` | 0 |
 | src/rust/soroban/p23/soroban-synth-wasm/src/lib.rs | 1130 | `b94fdbd1d86e3438c269123a6f6c9426e0791bf3b60d81d7b0b40dceb9544328` | 0 |
 | src/rust/soroban/p23/soroban-synth-wasm/src/mod_emitter.rs | 16665 | `eaf741f708b56774732766ea18231cc362be46ed44d95fa155e869e211fa59ee` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/Cargo.toml | 241 | `6eef4c0875ef4d266d255a5f5c6bdfee377c1d347b4f7e5418f6ee1134739280` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/src/lib.rs | 7866 | `af766c96a7fd0327fcb9a16d17ce4b2c62b701a3cbbb52baa5d08147734ff32d` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/Cargo.lock | 42158 | `4cd2fca0c846762ec3ac09e1185ce3e4e5c12774355b2c8bc72d8a6c6043e177` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/Cargo.toml | 2678 | `1bcd62f70b2087b1a7e601f453238ef41ba10b75212678570d3edbc76d3f362f` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/add_f32/Cargo.toml | 309 | `549e4c2516c26da535fbc0adede29e1e326c418737f90a536b6edb4059bd3eb2` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/add_f32/src/lib.rs | 336 | `099703bd2f3f4088add74ae0d0f900d1cddb16967d483ca76480bd37e5aaa525` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/add_i32/Cargo.toml | 309 | `dd8f899b62614dd9aa7b485eb5de3b02b65c0f341c828e7c86fa01c0ef893d9f` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/add_i32/src/lib.rs | 275 | `609f7db6583e31743bb9b6baa6d7f9f272b3d0f76cc9bc633244bdadc1ae7856` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/alloc/Cargo.toml | 329 | `01be473ad078fed7227bf22ed802501063bdc72f25c1e4a53c69972e9c68ee18` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/alloc/src/lib.rs | 708 | `3ad94be5c06b55ed4639bb79f59be677ae9f8c38884bccb249bade8e7f4ad870` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/auth/Cargo.toml | 312 | `f04a346b02d6b304d0b1fe2f724f742545a48ed26bce353fc75d868d47201ba1` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/auth/src/lib.rs | 8544 | `2e0064ca991f83c3a00177f052bbc5c053087546ed1e42a944c7af810bb03621` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/complex/Cargo.toml | 293 | `0067ed9e3a4473fa625554efc2b026ff83ab9211a7ae243dbdb6afebb6fb9245` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/complex/src/lib.rs | 1522 | `7fb764db8fd1ff735f0077daa0c0f8fbca952fb621075820dd741321a27b37d0` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/conditional_account/Cargo.toml | 302 | `9dec27ee4ce2269cb4fcf2b36bf97314ca3e666314f8361e3f352b86e184cc8a` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/conditional_account/src/lib.rs | 1190 | `8373ab257590bdc0023784bdcd8c465630ca631a1f820b1db1e6fb9b88fbf4ab` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/constructor/Cargo.toml | 294 | `ff1e3d8dc9d364c3fe88c5ebd67a52db55b36c761b5bb0827cba0a25ce5bce18` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/constructor/src/lib.rs | 1058 | `c423ed6d892c0286acc21a9fb78cb7bb159b247dce09c5c9b01b29cdcc246d76` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/constructor_with_result/Cargo.toml | 306 | `2e96ef48cc040386131b56ed8a1d555850283e07eaf5087ef8d62abdb5452900` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/constructor_with_result/src/lib.rs | 621 | `32a1d47c7d3c10309b7aba51b7ac5138c80adcbed19b0726950c05b8946cf72d` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/constructor_with_return_value/Cargo.toml | 312 | `59d0b78167d61493e8e991da525ba1e65976a14b7c9ea8b06ad944c19b9b8798` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/constructor_with_return_value/src/lib.rs | 234 | `c30ae802d69000e032c778d0558e7a3cd1fc93750e69f617a27d5a281b812522` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/contract_data/Cargo.toml | 299 | `77083980ef46d4854eb10c3fc40df19e910dcac6df40935a6af45b0eb3d17332` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/contract_data/src/lib.rs | 2543 | `6c0338d09518eb380e996f7ea007f5f50a9f3c6d37b1e2a26913622e71aec0d8` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/contract_sac_transfer/Cargo.toml | 299 | `9e6a1c69f818e4c6a52f70f0340235131b9af4b81faeffed68f4ded27154d277` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/contract_sac_transfer/src/lib.rs | 887 | `c9d6120e84d5feb71885c17c6ff9b2dea7f15c964cae998f7a6e899695954bc2` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/create_contract/Cargo.toml | 317 | `281d6a213ecfeb71d508b60fb9240834123a0c7fb9b83d6690a7ef78625539bb` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/create_contract/src/lib.rs | 419 | `d999ae4431e2cca2ff8500a042c58581208a70775eada7264e8985de95b11138` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/custom_account_context/Cargo.toml | 305 | `92af459b76ad60e3ce347fcdc67aa5a1ad051c49b4adb77f7c67a55589badc64` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/custom_account_context/src/lib.rs | 601 | `b657abdf54831ee754ff23623c5de4d0723013371aa201838112bc49df3bfb45` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/delegated_account/Cargo.toml | 300 | `7908ae88dab514ec6d70894655953384c7da38a7d4f969c6d63ede8e23c6a439` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/delegated_account/src/lib.rs | 868 | `36ad27bafba63f3f84003fc542a5ea676ae40bd5cf95d76532fcbf15f57c64e2` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/deployer/Cargo.toml | 291 | `0a745dea42f11644e128a60ea95b230fc9228d657d1e59bd0505c06e8621d4d8` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/deployer/src/lib.rs | 1873 | `ade03dfecc57c2a865c94f0e96203aae80eb6b5a081827a7247768a55fd561cc` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/deployer_with_constructor/Cargo.toml | 308 | `7cd7dc3819357f91f599199090fd0c56e5ffa2f8e05e631255fb4e22330adce6` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/deployer_with_constructor/src/lib.rs | 5011 | `7648828e97d74ed7ece814fa105f4ad2bbff85acc1e599b62e3d5923a24aea54` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/err/Cargo.toml | 347 | `49a7e63a73faaa259430d07f3f4bfc4248053afd571a89ddad82b8b488e5c8be` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/err/src/lib.rs | 2881 | `6d421da68d5bcfb4dec07757387e48833cb5f3bbe6ce99dfd8730a08605aed23` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/fannkuch/Cargo.toml | 310 | `b6ec9f13152db30ec92fb459ede39594cbc77404f8e176e06baa71b323a11ef0` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/fannkuch/src/lib.rs | 2236 | `f8af8a42fd6fc33fde15a97091e4382bba5c851e44210cf3a840f70d8ef81c97` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/fib/Cargo.toml | 305 | `30b7bf6023952b31b3a9d8cb1df2aa7223149253f8678452726b0d0df58035be` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/fib/src/lib.rs | 268 | `c957875f4c1b35d053c3b2d746bcf748667913f12e33be6e03d244b537521d84` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/hostile/Cargo.toml | 350 | `a828d8f58a569be29dc2f6c64a35953cf15829e6ad1925b69d76d2ff08709752` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/hostile/src/lib.rs | 3124 | `c2eedf2f69c9f8cefbcf0e12967b76413d1b42e347f6478c221e8b294c6227f9` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/hostile_large_val/Cargo.toml | 311 | `1317a69cd05283c9f027d3211fb3b37d9ae9757257a5565ae5b145be0680c8eb` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/hostile_large_val/src/lib.rs | 2553 | `dbf1d00afd9f5f62c0bab4a4e51114fb876585262f8da8af1f030f04031d9a02` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/invoke_contract/Cargo.toml | 317 | `c1f763f78de7b09d9095efac80104d088f6bd41ecc2bd6fb59e345e90c5beb67` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/invoke_contract/src/lib.rs | 1943 | `331251706eeb7ca4c8f64877b2f4e2176b7195299989a6271db21db3c0a70357` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/invoker_auth/Cargo.toml | 320 | `cdcf51951afe17159a5b6297b81e29ecbb785db2b3a654f7378a70a7f62fc726` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/invoker_auth/src/lib.rs | 5921 | `6deed63acc70a7cf0c92f307243454a2ba4b1d2aed10cbafb59ed07207d64b64` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/linear_memory/Cargo.toml | 341 | `907403fc34c319e3f0c99cc42b49584c108d39a846eca72924ac03a49d6a707c` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/linear_memory/src/lib.rs | 2861 | `998f890f085a31c269dee25aa5ac3eef9a62efc4166d2d26377073eab3574a3d` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/loadgen/Cargo.toml | 293 | `54a775e24e6a6b93bd1a91e8a8f67c9ba8a34893ef5dc66b70aa2e4b8c3082b8` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/loadgen/src/lib.rs | 2035 | `9a2077b1af173b0dad443032321f21dce3b6966d0ae88ff2c0043ec6f3859640` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/no_arg_constructor/Cargo.toml | 301 | `cdd661d64e2e9731bdbc49637372195660a1f21304f516af3ec7fc6164fec8c2` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/no_arg_constructor/src/lib.rs | 696 | `f49c7035942d9351dde370ed4ea4e00698f76f66f2cee13079ccc0636acdc413` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/recursive_account/Cargo.toml | 287 | `ba3460e51138adcf00bcd2fe7e59d6dc01a78fa752ead699befae8c3c607ba16` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/recursive_account/src/lib.rs | 1819 | `99df3ded80c336870ed36935ca34af8306c1644bcc127f8adee9e6cb26ff2a24` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/sac_reentry_account/Cargo.toml | 297 | `a8627c01b2129d0dae15ed2f709724cbebcb641ab9f5c66b9893b57e9c7078f4` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/sac_reentry_account/src/lib.rs | 1176 | `44c4a73769a6db79991b2b981560e4c62df6a07a5a467550c8995f5333af2164` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/simple_account/Cargo.toml | 300 | `233daf8057939469264afc3dd17b237b7ef423085d4eea909e79ddf5a41b2cbb` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/simple_account/src/lib.rs | 948 | `7c74cf48ea7db5ed1ff209926ba7d98ba4c32127d9e52e229a3c90eedfed4e28` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/sum_i32/Cargo.toml | 309 | `c37d0a5d2621bb8edb11aaa0a111d4c0d8afa4e1a65df8dfc404136711141d25` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/sum_i32/src/lib.rs | 561 | `4b1c69bf2e59646c6202ce0e9e460a7d22eea3490e517ecc4f56cfc8e4b8f49b` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/try_call_sac/Cargo.toml | 295 | `a8ef3fd8c92173dbc8e0975d0ba005063a495e49bd2be96fec39d73c5c057599` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/try_call_sac/src/lib.rs | 435 | `e469644aac889f9613c96038630e05302321aede066868c0ac67e55f68508c5f` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/update/Cargo.toml | 321 | `add583b889fe9dba5aa81ac0e5aa0a4d1cf11df49c0600e720b71b6c932fc1c2` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/update/src/lib.rs | 945 | `d0ae9d5190e0f6251ee7182be9c052e068695ed305c7666caf4b455789c72c93` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/upload_contract/Cargo.toml | 317 | `521c2d07450d0ca5174ed43df2b01b0e85341b9291813f03476a8aec1db2472d` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/upload_contract/src/lib.rs | 252 | `5033bb1c628243bdaecc55b1c7676b20b22f73fe4842905b5bb92a1a111061c9` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/vec/Cargo.toml | 289 | `8e78cf5495f3569dcb16e392caec5420e0c4e38682a79bee9f24bdf1bd2ef8e3` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/vec/src/lib.rs | 346 | `a358381709762177476df8c9dcacdc6406e499b81de7523278f3fbf5212aa7d3` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/write_upgrade_bytes/Cargo.toml | 330 | `6f5ed7b39a290835d688ae0aa0ae465b065d7b02fc6f758f08e3df5fc090d95c` | 0 |
-| src/rust/soroban/p23/soroban-test-wasms/wasm-workspace/write_upgrade_bytes/src/lib.rs | 1003 | `8a0cc6e5f77713ee726982d933260e90732e70873c0a2bb8cc662ec651472c6d` | 0 |
 | src/rust/soroban/p24/.cargo/config.toml | 6685 | `deaae172a164fb2ba5bfa0e6b3658fc8ef043a348c861936762a8a210c213ca0` | 0 |
 | src/rust/soroban/p24/Cargo.lock | 60847 | `43512be2ad2a5172c3af58a17c7b32f66e29489aeb638d20bb08c939bb777b14` | 0 |
 | src/rust/soroban/p24/Cargo.toml | 1928 | `b8602ad6515c990e743baa7c91b19f4e0d4a03f5dee82081233fe6bc1db2333c` | 0 |
+| src/rust/soroban/p24/Makefile | 2198 | `8a3295c7d3f0e33c36255c59293f960fc9fa58f3dbda193f44cc75b31e53e3d0` | 0 |
 | src/rust/soroban/p24/rust-toolchain.toml | 369 | `a93034bc4702710436624ddc42e89325be59ebc8e584e7c58b9b6c00fc2d3b2d` | 0 |
-| src/rust/soroban/p24/soroban-bench-utils/Cargo.toml | 787 | `2020e9795c6dc4edfee39f36f1d78cf16b954f69ac16f9cba453485985d4edd3` | 0 |
-| src/rust/soroban/p24/soroban-bench-utils/src/lib.rs | 75 | `4ed9af88c90c8137a175e9b2e583a3076ef13bc4911e133e889aa6f559caeeab` | 0 |
-| src/rust/soroban/p24/soroban-bench-utils/src/rusagev4.rs | 2027 | `e775f766b27fcece33febfaf91e1b2e46b4ff0d7028a326909fd910dd75c7b17` | 0 |
-| src/rust/soroban/p24/soroban-bench-utils/src/tracker.rs | 5923 | `71df7e2a505682276058fba51644bfe0f0d59934c327b9f4bb14ee6d59a6f8b4` | 0 |
 | src/rust/soroban/p24/soroban-builtin-sdk-macros/Cargo.toml | 554 | `828f2414d8e7d7ded5567797a4eae4cd132908234489fc5ef6d327e99fe29d32` | 0 |
 | src/rust/soroban/p24/soroban-builtin-sdk-macros/src/derive_fn.rs | 2815 | `627430878da696e94b872adc29d71390e866277ee7acf6c1b42e7cdd2ccf15a0` | 0 |
 | src/rust/soroban/p24/soroban-builtin-sdk-macros/src/derive_type.rs | 8525 | `459416267127d646b9d105c16c046b210eeb22cd4c482511f268d8396120f215` | 0 |
 | src/rust/soroban/p24/soroban-builtin-sdk-macros/src/lib.rs | 1734 | `7120a6c227f456234536bfef7c7f9d82918a8c89d8c25f3f16eaccc404a79aad` | 0 |
 | src/rust/soroban/p24/soroban-env-common/Cargo.toml | 1564 | `0f5adc80e188724943b19317d9385671b59ca6f14d482a3cf067f4daeab7d89c` | 0 |
 | src/rust/soroban/p24/soroban-env-common/build.rs | 99 | `818b5844721186dd913412974faaff4bb45954e41b2cedeecb4b0a5ddcf90b35` | 0 |
-| src/rust/soroban/p24/soroban-env-common/src/arbitrary.rs | 2047 | `aaebd099ab97097e1ac2482ac4c437c99736f75ca822cfdcec435ccf8b8fb662` | 0 |
 | src/rust/soroban/p24/soroban-env-common/src/bytes.rs | 3066 | `768838872830e2352670e97ad9d9313c24db0efb8854847474739ed33c7c5735` | 0 |
 | src/rust/soroban/p24/soroban-env-common/src/compare.rs | 7475 | `b0a0b3dfa266b7bb4952b7fe2d1919e1a78af240777114484bf82567d72d6704` | 0 |
 | src/rust/soroban/p24/soroban-env-common/src/convert.rs | 19709 | `634ff85286ff9b9272102f06dac071534aff05d5733734a2220967a94dfd5fcb` | 0 |
@@ -6419,41 +6416,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/soroban/p24/soroban-env-host/src/builtin_contracts/stellar_asset_contract/public_types.rs | 1318 | `84834c2fec3c9763ba73d89fdd44db86da9a35400e82401cd5ba04ed03874026` | 0 |
 | src/rust/soroban/p24/soroban-env-host/src/builtin_contracts/stellar_asset_contract/storage_types.rs | 1113 | `655a0cec594b78db2eeccabfe03e27f2ae0537c65729e456b604cbbdb579f298` | 0 |
 | src/rust/soroban/p24/soroban-env-host/src/builtin_contracts/storage_utils.rs | 362 | `216d16572291ac021fd3ee7a0ce6d4b1810f8dbee07fc2791bbf32236a75ed10` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/bls12_381.rs | 10204 | `965dff98b1d17f2c58dd07697781db1c8033193651fb14d4473b091fb6ab43c4` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/compute_ed25519_pubkey.rs | 952 | `c679365a8825299630452cf28daf21f4e6cff1805ca06910bc4ce49300d04a7c` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/compute_keccak256_hash.rs | 916 | `c70f481dcea5eba30a4ae54ea476efec3fb3bf938d15987042aaeac222bbef3d` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/compute_sha256_hash.rs | 896 | `99eece10c8e2379a0d3675f618b6c9192a57ddd98bc0063cc886ab22d526b509` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/decode_ecdsa_curve256_sig.rs | 1407 | `6eae776ff6b8ee070b6d51f70a4b231bf78c2bd0e964c0cae695be06a66b251e` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/host_mem_alloc.rs | 951 | `53bd536e402308f09e0ead2a7825d8a7a88c6da46f0deb55ddce336d6a754a32` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/host_mem_cmp.rs | 957 | `db2b390ce0892f2b450a9707d8f3d54a9fe2438d88f73ae021263dc18b266a3c` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/host_mem_cpy.rs | 821 | `7ab8627489d5882ca2725d3e5872dc5cf3907890341065e5fa9149b121f11316` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/invoke.rs | 2183 | `451a7818021ac77658771411708fe709c328f8d29abb0906720cd4da4fbb069d` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/mod.rs | 983 | `0e319de5bfa8eeafbc2f98d9187c31084ba8ae0755533496d9b3563ee62b3c43` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/num_ops.rs | 1546 | `cf08647785a4ede49183258e305e4520b3db286536bf2a6e71583e76c89be32b` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/prng.rs | 1003 | `fac74f446f916302d6b27d59040ae6c72aa4decbfe766a862f9b0a2dceb75223` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/recover_ecdsa_secp256k1_key.rs | 1140 | `21256191032a43cd2584275eebae7e034db553ee6c90c16d6ba5e5e2392eb69a` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/sec1_decode_point_uncompressed.rs | 1155 | `06fda4cc5f09ca513953f45424b1aa5277fb1fa0805e598e63466ea6b45d1863` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/val_deser.rs | 800 | `19b4abd59908d36bc2c1a2d7e05fc67db21df215cf02bcf91ff42d760f18e6d0` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/val_ser.rs | 1385 | `2b3aa6b23feb1d99fdfc267146458eba577e8641124c8673a606fa0cb976b08e` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/verify_ecdsa_secp256r1_sig.rs | 1124 | `8b1e249924c8f329e563122f8e2c1d0e60fbc6c788de70c0dd4e9aeaf8f8b833` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/verify_ed25519_sig.rs | 1079 | `da86df368d3cdc769f57e48a6fd160ba5c7f1dab0a44876587875be1167215bc` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/visit_object.rs | 1056 | `c66e1ae7580a923564f8694f34d3ee9ff4c3de2b768529cf75a9f86e23c9c656` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/vm_ops.rs | 8989 | `3a7c74abaa9d8e628d3bc586d8b3056218a8a234bd8e4f35857e186cb4fcc135` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/cost_types/wasm_insn_exec.rs | 9902 | `2c3bfc08db067c5d0320dfbbb55d477019e282d7c7a4d4c6c1c704b47a6b2983` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/bls12_381.rs | 6378 | `154aed6d61b073065304ff1b68dd8eb3709a82108a7983d23a44cb01cb744ac1` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/decode_secp256r1_sig.rs | 1472 | `2f7bf5f395b05ad7ae9ab37e404eae4c3bfa85d29eaa8d08becfcfef825b0a1e` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256k1_verify.rs | 1487 | `d5d2bdc6133fc64cdbe0765a2d5ee6069a9cfedb8b03943dff269770d30b88c6` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/ecdsa_secp256r1_recover.rs | 1499 | `2e4920ce9df183016f9bf4765bde45f76b746f34d636b03d21647e8ee7bfb7f3` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/ed25519_scalar_mut.rs | 1353 | `5b0755082fbcd387ee756a4fcb85b19abb7f632aabefddae79063463cd81b480` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/map_ops.rs | 1005 | `5feb978d228ff705dcee86bb90cedaa328dfa196c6fdbbfc48468d6dfbd8cd74` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/mod.rs | 2700 | `cc07f061fc69b5348c5cb1e8dbaaad46f4b06ff7a396245618d954e98d4c77cd` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/read_xdr.rs | 1388 | `476f11215c5a4bdcebe94772688e45f28d96db4f5dfe4da029507cd01d4f3f3f` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/sec1_decode_point_compressed.rs | 1756 | `299089e64c18ca9c4414a6461eaf023cbcfdbdca24db9f55edbf28f922771643` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/vec_ops.rs | 1132 | `8116fc7fe3f8d9259a9a98a719f9a8a67d96e2159db1644fc1e14cf352aaae48` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/experimental/vm_ops.rs | 2196 | `a253e366b149b7583c7e48b3aff4a982fca99e0194b526c5276fcaa81253323a` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/mod.rs | 787 | `d8b4f3f225b31efed2489ac70a610d6a774514944bdbb5645431e9cfef8251e3` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/runner.rs | 4203 | `98f216ef92f42ce6364d6aa13cffcc33a6da9fa344469ebe0b7093614ca71fc7` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/cost_runner/util.rs | 4774 | `9cbbfe0c50bd607d1d879a9968fdd5ec69ae096faa34216a7bbbe7986e2bc57c` | 0 |
 | src/rust/soroban/p24/soroban-env-host/src/crypto/bls12_381.rs | 32386 | `53570a02f948b812a40b6ebf41054c842020a8c968639867c4a6d96508e4a136` | 0 |
 | src/rust/soroban/p24/soroban-env-host/src/crypto/mod.rs | 13040 | `ccbe1563db40bf085dacdc7d468d0ac5b3230274e1ac237509c81868c8af8411` | 0 |
 | src/rust/soroban/p24/soroban-env-host/src/e2e_invoke.rs | 45261 | `e136857e26a7fe1fb4e16ad9a5398ab258b736391e5e8b2b9144321237b45a3a` | 0 |
@@ -6469,7 +6431,6 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/soroban/p24/soroban-env-host/src/host/declared_size.rs | 37447 | `983113ec62422a9e1b08b2afbeb55b186622905bef556bde1232872f14750eb9` | 0 |
 | src/rust/soroban/p24/soroban-env-host/src/host/error.rs | 17368 | `6d4fa87584f3dc60588f83ac2bc359f8b89f6ca2b89b6bbfc34a32f854155faa` | 0 |
 | src/rust/soroban/p24/soroban-env-host/src/host/frame.rs | 49700 | `ffe34c0f024f90f29ea4ca8dd8a2f5807542a366cba3aa82068b753795180355` | 0 |
-| src/rust/soroban/p24/soroban-env-host/src/host/invocation_metering.rs | 64160 | `fab3110f0383f4bd4d59f7b3e1caf1fca3e2d7d19ac30d269c2554add78a472d` | 0 |
 | src/rust/soroban/p24/soroban-env-host/src/host/ledger_info_helper.rs | 1502 | `9144a723b7119e868776cb21260b2f44ce286bc6a6485ada29c6133fc71e33ae` | 0 |
 | src/rust/soroban/p24/soroban-env-host/src/host/lifecycle.rs | 15395 | `3016559fe990948f61e4006d4ab1a8e6126ef066c8f546ec22d81051d8f57e21` | 0 |
 | src/rust/soroban/p24/soroban-env-host/src/host/mem_helper.rs | 18165 | `d178c7f39d95b245e33ae8bef94b381944191c9a899edee4640db6c6d21e77d5` | 0 |
@@ -6503,11 +6464,772 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | src/rust/soroban/p24/soroban-simulation/src/lib.rs | 253 | `c554a9c4dc9655d33e65137f3e6b8f1335b256da59ea5460150c8b4e37b3b752` | 0 |
 | src/rust/soroban/p24/soroban-simulation/src/network_config.rs | 6694 | `4c58115a603c918557b85d3693866e0792506648ef32b475449bd48cce5b113b` | 0 |
 | src/rust/soroban/p24/soroban-simulation/src/resources.rs | 12449 | `dbfb46469d7539d86911d8487aaf303b365de52c38fc62e383274b3b4534921c` | 0 |
+| src/rust/soroban/p24/soroban-simulation/src/simulation.rs | 15415 | `7278d70854bd6bed517560045aa282014568533401e5965b8d71813c5f3f40b7` | 0 |
+| src/rust/soroban/p24/soroban-simulation/src/snapshot_source.rs | 9727 | `bb6febacc3e5729108305606c7724931ccc7ef67db9806f2b17f0097810e387c` | 0 |
 | src/rust/soroban/p24/soroban-synth-wasm/Cargo.toml | 809 | `716d98debb3338990d4d706eec504fc8dea0bad1f4a52626eae0da6e4ae138be` | 0 |
-| src/rust/soroban/p24/soroban-synth-wasm/src/expr.rs | 3370 | `20abb89282b4fcc30d85aa162b3edf8c49cd59a5d90ebc6bfd6ae6a24eacc3cd` | 0 |
+| src/rust/soroban/p24/soroban-synth-wasm/src/func_emitter.rs | 15938 | `38d2d41444363114390bd9272701b0441a27402584df4983a08e075b7b9440e2` | 0 |
+| src/rust/soroban/p24/soroban-synth-wasm/src/host_funcs.rs | 3101 | `92915e01ca0f79e0254df9d102417c9a14dbb8ad39fa28c3de967b5f20876832` | 0 |
 | src/rust/soroban/p24/soroban-synth-wasm/src/lib.rs | 1130 | `b94fdbd1d86e3438c269123a6f6c9426e0791bf3b60d81d7b0b40dceb9544328` | 0 |
-| src/rust/soroban/p24/soroban-test-wasms/Cargo.toml | 241 | `6eef4c0875ef4d266d255a5f5c6bdfee377c1d347b4f7e5418f6ee1134739280` | 0 |
-| src/rust/soroban/p24/soroban-test-wasms/wasm-workspace/add_f32/Cargo.toml | 309 | `549e4c2516c26da535fbc0adede29e1e326c418737f90a536b6edb4059bd3eb2` | 0 |
-| src/rust/soroban/p24/soroban-test-wasms/wasm-workspace/add_f32/src/lib.rs | 336 | `099703bd2f3f4088add74ae0d0f900d1cddb16967d483ca76480bd37e5aaa525` | 0 |
-| src/rust/soroban/p24/soroban-test-wasms/wasm-workspace/add_i32/Cargo.toml | 309 | `dd8f899b62614dd9aa7b485eb5de3b02b65c0f341c828e7c86fa01c0ef893d9f` | 0 |
-| src/rust/soroban/p24/soroban-test-wasms/wasm-workspace/constructor_with_return_value/src/lib.rs | 234 | `c30ae802d69000e032c778d0558e7a3cd1fc93750e69f617a27d5a281b812522` | 0 |
+| src/rust/soroban/p24/soroban-synth-wasm/src/mod_emitter.rs | 16665 | `eaf741f708b56774732766ea18231cc362be46ed44d95fa155e869e211fa59ee` | 0 |
+| src/rust/soroban/p25/.cargo/config.toml | 6685 | `deaae172a164fb2ba5bfa0e6b3658fc8ef043a348c861936762a8a210c213ca0` | 0 |
+| src/rust/soroban/p25/Cargo.lock | 61123 | `b320ea0af22bd32273f84b4555d2aa9fccd67c0ccdedc3066ccebd1dc7e3be4c` | 0 |
+| src/rust/soroban/p25/Cargo.toml | 1926 | `4d9063bb39634b65fd7936efd2891021c253bea886c8884ab7979ca3bcc84c6f` | 0 |
+| src/rust/soroban/p25/Makefile | 2198 | `40dee494ef04dab0d9dede513615b71e7401e3f0230957db7a61137564584e16` | 0 |
+| src/rust/soroban/p25/rust-toolchain.toml | 369 | `a93034bc4702710436624ddc42e89325be59ebc8e584e7c58b9b6c00fc2d3b2d` | 0 |
+| src/rust/soroban/p25/soroban-builtin-sdk-macros/Cargo.toml | 554 | `828f2414d8e7d7ded5567797a4eae4cd132908234489fc5ef6d327e99fe29d32` | 0 |
+| src/rust/soroban/p25/soroban-builtin-sdk-macros/src/derive_fn.rs | 2815 | `627430878da696e94b872adc29d71390e866277ee7acf6c1b42e7cdd2ccf15a0` | 0 |
+| src/rust/soroban/p25/soroban-builtin-sdk-macros/src/derive_type.rs | 8525 | `459416267127d646b9d105c16c046b210eeb22cd4c482511f268d8396120f215` | 0 |
+| src/rust/soroban/p25/soroban-builtin-sdk-macros/src/lib.rs | 1734 | `7120a6c227f456234536bfef7c7f9d82918a8c89d8c25f3f16eaccc404a79aad` | 0 |
+| src/rust/soroban/p25/soroban-env-common/Cargo.toml | 1564 | `0f5adc80e188724943b19317d9385671b59ca6f14d482a3cf067f4daeab7d89c` | 0 |
+| src/rust/soroban/p25/soroban-env-common/build.rs | 99 | `818b5844721186dd913412974faaff4bb45954e41b2cedeecb4b0a5ddcf90b35` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/bytes.rs | 3066 | `768838872830e2352670e97ad9d9313c24db0efb8854847474739ed33c7c5735` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/compare.rs | 7475 | `b0a0b3dfa266b7bb4952b7fe2d1919e1a78af240777114484bf82567d72d6704` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/convert.rs | 19709 | `634ff85286ff9b9272102f06dac071534aff05d5733734a2220967a94dfd5fcb` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/env.rs | 17843 | `348641178612a18f24636640b215b16388abe850a50655fecff5788c483d4877` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/error.rs | 15600 | `efd9f516f411d55dd01a22e33f3418068d82c715290382e98a5cba4f58bdc46e` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/hash.rs | 1501 | `15c9e63948d9ce9486581659f1aea95a08eb849416500a0a096f8d9d11ec1350` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/lib.rs | 4160 | `fc0ab41b67c78d08d46944b045f75a5b1259895659dd758599deaf0a402f14ab` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/meta.rs | 3279 | `ad00bc6a90f4226132b19eb969b8a5c58573981630a831454631e43dc0ed558b` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/num.rs | 14398 | `9242b8a3eeb918cbc602ecbb6e185b3d8bc6cacf27bb50d35c7aad767de5ff0c` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/object.rs | 5970 | `b937c641ebab58af9bbbabab00a3351dac36d6937042b6eb1989eb32deb60318` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/option.rs | 907 | `870a61869cabc46e32f50c93605686f4d66f1952bf89f596b8fbfdcaf5deb38e` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/result.rs | 1261 | `d3210db790113cf7950e76c15492358ca9a469159f8dee2c27c2dee91228c4b0` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/storage_type.rs | 1109 | `f6a406da19c791aeb5932a721bcea431eaad9ff0805199025796c6cf40e897c3` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/string.rs | 2036 | `13ec3079a2f66e4affb3ecdeba15134f2941ef05076f544a195736dbd64bf8e9` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/symbol.rs | 21416 | `535b8c4dc64fddc986e76d364ed319405f00e1f95bdf2fed02253fc1ecfab185` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/tuple.rs | 4295 | `fed0d299699f9ad2f429f68199534af4b319cfbc960dfdf488e9dc943fae95ad` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/val.rs | 30832 | `2528884f3114f81144f1a9a2cbdb0f7314ecc50070041c632b3ed75cdae5299b` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/vmcaller_env.rs | 11584 | `a5de9e5baf5b6e2bdf9bed4051b635f22aa795be747a81e76cc816060dc33183` | 0 |
+| src/rust/soroban/p25/soroban-env-common/src/wrapper_macros.rs | 12097 | `0228b5e35382d4dbca4b760f3f6a57d0a7ecbb9ffa897f16d445c82ce6e63e93` | 0 |
+| src/rust/soroban/p25/soroban-env-guest/Cargo.toml | 625 | `65d7195e1ef69e1cba7c6aabd96072fe37482f0b1c7ecaeb17e17cc38b2ab937` | 0 |
+| src/rust/soroban/p25/soroban-env-guest/src/guest.rs | 15156 | `ec9b060d0a83822824afbed9defc5c213d982019960a99ef613283baf851c6a1` | 0 |
+| src/rust/soroban/p25/soroban-env-guest/src/lib.rs | 561 | `b34cdc92dbf3880bd463d0c82b7df5866ac88d74b8bc42d8a9321eb9104dcfdf` | 0 |
+| src/rust/soroban/p25/soroban-env-host/Cargo.toml | 4964 | `84267726ae84a4d2912b3f3540cbefac6038c7e2c74da6d126f0d8bff928a961` | 0 |
+| src/rust/soroban/p25/soroban-env-host/build.rs | 283 | `f90c468c4ab2735a8edeca9f82ca31cf327a27fd8baf47f7417dab8653151005` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/auth.rs | 101200 | `b2383f209b7fd250d9c0b55c455d2bf4c86e8c95a7071e06824bd774b018bfa1` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/bin/main.rs | 1503 | `9a76c921937802ea5e9c4017465e9dd471d2f933e928c4b0d559404ff8672845` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/budget.rs | 59579 | `f55983cdc0753ebea369efd22888a5a875a28a7e363c41484d22bad6b66cc28d` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/budget/dimension.rs | 6966 | `337bdb7857672f68b8e11ef76cf47107372c925930dd2c980e4409110ed613dc` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/budget/limits.rs | 4658 | `0080964f53ec49d2df64306354887cc5565b2628584e64548126a4b95e2eca1e` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/budget/model.rs | 5584 | `b6d99a8a793cd385cdcaaa7cd288d279b5628670ee34b7b83504a0276e982635` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/budget/util.rs | 7363 | `f652719196e0f9a290f6a597839191f89c858821ba2d79a06c9f04d1cf56a083` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/budget/wasmi_helper.rs | 4145 | `c7afc9c4c05a9ee57d0da858369312d9d0ba431bc337d02b98d750cfb4fbe0d0` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts.rs | 560 | `f0bd26290068aff0d567b8e950c3abd9545b9f6fbb50a521001e21f9b3a7ed1e` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/account_contract.rs | 9309 | `370d6ab2b23e6e09199851d2fc77d033292ba49c4c14cc5bb71dad6f4fd6013f` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/base_types.rs | 13559 | `3c4d6c21676ab4b863536f10b7dc41615719161f97f025ce3fa9acfbd041295f` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/common_types.rs | 1225 | `69efad1515dfe980cf07c32fb08ec2697528171de6eaa4be800e7ecde5334dc6` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/contract_error.rs | 914 | `cfddfd3a20809a0c30d5d86f93135936780945aab909918f2e3d3351589310aa` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/invoker_contract_auth.rs | 6544 | `d0a8069c45de5a5cbef488726df63356cd81f09e1e32d23aed4a268bc42811df` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/stellar_asset_contract.rs | 248 | `944142447b113d671f1e47dc8a2d8191ef4ff11167b793f2a4c2f4d72efc8e4f` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/stellar_asset_contract/admin.rs | 704 | `ad70748dab976704bdf5fa87dfe30c0746280a24eb46c36a9c102aeb1f11980d` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/stellar_asset_contract/allowance.rs | 5082 | `533b7dde81bf6e70229d1e297aa1e8d6adb94eafd5ebe75c44c38ae179c9b36f` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/stellar_asset_contract/asset_info.rs | 3092 | `9a0583a6bec016f2822bc357baa2cce81c8e4ad3077fd8d5e2100172c0b22def` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/stellar_asset_contract/balance.rs | 29464 | `ffee339060c5e3857c0cac9708df112686d9af8fa2c4f781a66820f27f734c5c` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/stellar_asset_contract/contract.rs | 13122 | `d7601ef3510ec3d4591f207c4b544b29165ca2b0efc28ddcc22380434f6c491a` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/stellar_asset_contract/event.rs | 4403 | `125cc56ff663883f629520b9ea1fc1978527c61b86867063cd57cba7730b211c` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/stellar_asset_contract/metadata.rs | 6992 | `12ca5219bd19e98b81880a01e5fe99bfffaf1c5d283371bff34961763ac00331` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/stellar_asset_contract/public_types.rs | 1318 | `84834c2fec3c9763ba73d89fdd44db86da9a35400e82401cd5ba04ed03874026` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/stellar_asset_contract/storage_types.rs | 1113 | `655a0cec594b78db2eeccabfe03e27f2ae0537c65729e456b604cbbdb579f298` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/builtin_contracts/storage_utils.rs | 362 | `216d16572291ac021fd3ee7a0ce6d4b1810f8dbee07fc2791bbf32236a75ed10` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/crypto/bls12_381.rs | 31279 | `811578948ec7fa4cb5bc2fbc09312a33c59d0e0eec7829d7239f66633be784fe` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/crypto/bn254.rs | 20885 | `b0d9fcaf83d4a11d99f9dfd844c89ae22f16862341faf6cde573a7c586457567` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/crypto/metered_scalar.rs | 8459 | `b84d9c5e689fd4055ec2de080d3a3c84088943c49d1920bff296d9240f1f833e` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/crypto/mod.rs | 16187 | `bae9d8f1f3a5815731233ae30375bc4f7d5e24a55941533e733a8eccf18bfe7c` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/crypto/poseidon/mod.rs | 915 | `a4fc963a5c1761ea73004b2906789078d4eec801d10f63e11c76930a95742ae7` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/crypto/poseidon/poseidon.rs | 4398 | `5846c5e04d6bf324f3acf731886de138f0b0885d56231ffd5894267a4979b13e` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/crypto/poseidon/poseidon2.rs | 11225 | `7eec27b062ccb41e8953fc87ec3224d52a0bfca881f5073ecb7b10a11b0b12f4` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/crypto/poseidon/poseidon2_params.rs | 4047 | `8ac48f44db5163b8b6e9e18277cc186e40b3e316305635b0feb095dfa2c12e54` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/crypto/poseidon/poseidon_params.rs | 3868 | `77e3c645e54cb8c57ca99bcd7aea67d3fb4d0164bd3842c4561ce4e2b91d752a` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/crypto/poseidon/utils.rs | 1188 | `ad887f21baf85f2221d85818720c5b0705f1b15ca9e4dc52225e38b52685d158` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/e2e_invoke.rs | 45261 | `e136857e26a7fe1fb4e16ad9a5398ab258b736391e5e8b2b9144321237b45a3a` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/events/diagnostic.rs | 5750 | `a66118d5747c50c89b1c7e1fa859b6b43b91f10add59353f274b115e3a171776` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/events/internal.rs | 11050 | `44c6828241d86a89af619d88026b57b38a7915632a8d163716c4afe9ac6743be` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/events/mod.rs | 9660 | `763d64d569ba98e1ebfa0491a263291b8004d170629d6ae6902435ced6c92436` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/events/system_events.rs | 1356 | `126b8da42733be7deea23b239008eeca261828c191862f26be1d759b82422f53` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/fees.rs | 15746 | `b34056e45639409f8f8c541ddaaf6cb938ddfa22e6b803fe1b3c4df55fb38d4e` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host.rs | 138842 | `bf220a96d524ab93d551e15807a8f6bca55de11c0338bc94cd3063d16c633903` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/comparison.rs | 28373 | `573aa99e9e84a6ddf2bc1accec5e37eee08f0aec684bdf51a95345bda7813a55` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/conversion.rs | 25520 | `ac450a2ec6b62ac2a859b6afc17fe4e16b23191738d2a550053d80533aaa3f2d` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/data_helper.rs | 23170 | `3ac29082e2e080b69fb24e2f3aea74b3869f9a9aa31720108608ab1d2fc348af` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/declared_size.rs | 37613 | `8706f3640b1e797dfa4c979a1a70886c57d9400f7f80b583665024ee1efd71d8` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/error.rs | 17368 | `6d4fa87584f3dc60588f83ac2bc359f8b89f6ca2b89b6bbfc34a32f854155faa` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/frame.rs | 51942 | `f7420d4be1f793d6ffb58f91dff709da43865eea5f01ca553a54b2938498a4a9` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/ledger_info_helper.rs | 1502 | `9144a723b7119e868776cb21260b2f44ce286bc6a6485ada29c6133fc71e33ae` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/lifecycle.rs | 15395 | `3016559fe990948f61e4006d4ab1a8e6126ef066c8f546ec22d81051d8f57e21` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/mem_helper.rs | 18165 | `d178c7f39d95b245e33ae8bef94b381944191c9a899edee4640db6c6d21e77d5` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/metered_clone.rs | 25800 | `d67dfb3c72487994873167ecd91efee8678c4d6631629c78e99a508fba8c330d` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/metered_hash.rs | 2482 | `3792f8eea8df5b983fb363b0a282f8e91e3b7dfca5a424484cb5d3e0ae5c056b` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/metered_map.rs | 15359 | `f81c4b76b8487f4f6d849751cd26353bf8778ecf0916266cf2e5fb09fd2e5b5c` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/metered_vector.rs | 14304 | `b872b5c595424df07bd377fa16ba3d5e10d43109bf66fe2420286c9f2bf847ce` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/metered_xdr.rs | 2650 | `22e70db0f290b025fb1e992b230564210a7b315c9ea7dca1e3e28609c64b7a52` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/num.rs | 2933 | `e188fe8582e1ff99f1ed9123e6f30bbd3903c89c6ba3d31644c1d7a3c1e983df` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/prng.rs | 8157 | `eeed1bff44661301241a4bd31c87705cc202eb8efd829763646947091bb6de39` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/trace.rs | 13278 | `9dccf1335c089462ef22bde75e4cce6dd7ecc706d00089484122f5cc8c1f28cb` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/trace/fmt.rs | 7968 | `cd88957494c05f14961fccbd99707a506a08cd246ec6d063ff1fb1a1c252fd7d` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host/validity.rs | 1818 | `b5c6baa004d08a398e6553f5336c5c1dc2ccb099dfdc0ed708ed967147c883d5` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/host_object.rs | 21487 | `1bd3907c903587b2854f7ff05f8326f19a72ed51970e436cb2b8f19f5b6474d1` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/ledger_info.rs | 1348 | `5a7d202b945c0e639624746f926040eb873f640217652d55fb68fbc5acfb1f4c` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/lib.rs | 2180 | `66a4ba6676268b0bcd59c1fb00a29f07e6c19b021e45244932a01a415f0247be` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/macros.rs | 3069 | `40406f573892430b2bdfce358923e0cd47bd06e0c2ab7d472a15f09b9a06b57d` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/storage.rs | 31761 | `c43bc2db5a2101cfc73906bec0345ed07fbbe276ed6ffde7df663a6c631c07ec` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/vm.rs | 20025 | `459a4c1e5805bb10bcd2e0a85ba58cd580e57ed64c49f196a86c1f77fe3a5c4a` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/vm/dispatch.rs | 13789 | `8933ecdb9abc46b7fe06c4428c62559e3a94270721167335ff3f0abfe5ed5e9c` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/vm/fuel_refillable.rs | 2310 | `b8e65b7971534028a2e4f2e865653cee23252a4b750ba5c9da35071b7b1cb110` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/vm/func_info.rs | 6266 | `80fa97bf3e4b23155b0d52e9694d3f3351f2109f61b7a2bdf1df591f4df0d579` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/vm/module_cache.rs | 7540 | `f76b737e4f6a91bc8f7a9b75ac19c08020bc51f8aec27dbcc44e275924c6eab6` | 0 |
+| src/rust/soroban/p25/soroban-env-host/src/vm/parsed_module.rs | 32149 | `e0d8bc44de0a38b4a645cff616dc48b5c47e3ea9b72885da515eff5318b77ded` | 0 |
+| src/rust/soroban/p25/soroban-env-macros/Cargo.toml | 736 | `d833e8b411fd3f88761e5f9cdee0b508b8984887deb703d07fb61c11a427381b` | 0 |
+| src/rust/soroban/p25/soroban-env-macros/src/call_macro_with_all_host_functions.rs | 5468 | `c09e407ee43ff22459be37984b927fee60e24fc649950d0c55f349030a11e52c` | 0 |
+| src/rust/soroban/p25/soroban-env-macros/src/lib.rs | 7835 | `94d13c3f3ab7d78fdbeffe46f364de90ac24a5d82cdbc6411a74c21f7adfc9a3` | 0 |
+| src/rust/soroban/p25/soroban-env-macros/src/path.rs | 561 | `6d186fe3120e11b1deb22d5faa6005b68ded100c76cfde483d729fe8ea15c813` | 0 |
+| src/rust/soroban/p25/soroban-env-macros/src/synth_wasm_expr_type.rs | 12311 | `350dc56852495c24af799b1398a490f31eba313fc273a106a6997c346b96ed0f` | 0 |
+| src/rust/soroban/p25/soroban-simulation/Cargo.toml | 1055 | `f433950b59bf4790021894ef1c16e9aa6750a68e095bdfbbd7d45479713917a5` | 0 |
+| src/rust/soroban/p25/soroban-simulation/src/lib.rs | 253 | `c554a9c4dc9655d33e65137f3e6b8f1335b256da59ea5460150c8b4e37b3b752` | 0 |
+| src/rust/soroban/p25/soroban-simulation/src/network_config.rs | 6694 | `4c58115a603c918557b85d3693866e0792506648ef32b475449bd48cce5b113b` | 0 |
+| src/rust/soroban/p25/soroban-simulation/src/resources.rs | 12449 | `dbfb46469d7539d86911d8487aaf303b365de52c38fc62e383274b3b4534921c` | 0 |
+| src/rust/soroban/p25/soroban-simulation/src/simulation.rs | 15415 | `7278d70854bd6bed517560045aa282014568533401e5965b8d71813c5f3f40b7` | 0 |
+| src/rust/soroban/p25/soroban-simulation/src/snapshot_source.rs | 9727 | `bb6febacc3e5729108305606c7724931ccc7ef67db9806f2b17f0097810e387c` | 0 |
+| src/rust/soroban/p25/soroban-synth-wasm/Cargo.toml | 809 | `716d98debb3338990d4d706eec504fc8dea0bad1f4a52626eae0da6e4ae138be` | 0 |
+| src/rust/soroban/p25/soroban-synth-wasm/src/func_emitter.rs | 15938 | `38d2d41444363114390bd9272701b0441a27402584df4983a08e075b7b9440e2` | 0 |
+| src/rust/soroban/p25/soroban-synth-wasm/src/host_funcs.rs | 3306 | `5e70c2dfd0919f3f262b88e19aaf38b660cde443636533fb8c44bcfc08ba18f5` | 0 |
+| src/rust/soroban/p25/soroban-synth-wasm/src/lib.rs | 1130 | `b94fdbd1d86e3438c269123a6f6c9426e0791bf3b60d81d7b0b40dceb9544328` | 0 |
+| src/rust/soroban/p25/soroban-synth-wasm/src/mod_emitter.rs | 16665 | `eaf741f708b56774732766ea18231cc362be46ed44d95fa155e869e211fa59ee` | 0 |
+| src/rust/soroban/p26/.cargo/config.toml | 6685 | `deaae172a164fb2ba5bfa0e6b3658fc8ef043a348c861936762a8a210c213ca0` | 0 |
+| src/rust/soroban/p26/Cargo.lock | 62351 | `f2e2d0b0b13a44597a7356f8d241d3f2b62ddc726ab31c15cf119bea1bad58c6` | 0 |
+| src/rust/soroban/p26/Cargo.toml | 2150 | `e5ee3d5815bba5194fa50efb443ac3c24fa6e360b5dce5d4f4d9fd203e3b6b57` | 0 |
+| src/rust/soroban/p26/Makefile | 2363 | `0e9bf9932438c8a0e2c6898294a3a95ab7cb2bcfa84c32d2e2b32da17d75fdb6` | 0 |
+| src/rust/soroban/p26/rust-toolchain.toml | 369 | `a93034bc4702710436624ddc42e89325be59ebc8e584e7c58b9b6c00fc2d3b2d` | 0 |
+| src/rust/soroban/p26/soroban-builtin-sdk-macros/Cargo.toml | 554 | `e2e52a67795c6540896ee63bfaf72c0b52ad318e78ca7028a1b02e961d8ff063` | 0 |
+| src/rust/soroban/p26/soroban-builtin-sdk-macros/src/derive_fn.rs | 2815 | `627430878da696e94b872adc29d71390e866277ee7acf6c1b42e7cdd2ccf15a0` | 0 |
+| src/rust/soroban/p26/soroban-builtin-sdk-macros/src/derive_type.rs | 8525 | `459416267127d646b9d105c16c046b210eeb22cd4c482511f268d8396120f215` | 0 |
+| src/rust/soroban/p26/soroban-builtin-sdk-macros/src/lib.rs | 1734 | `7120a6c227f456234536bfef7c7f9d82918a8c89d8c25f3f16eaccc404a79aad` | 0 |
+| src/rust/soroban/p26/soroban-env-common/Cargo.toml | 1521 | `85abb7033d591d77bf0070e7b5e0088b0725a61ef12ff36e239003ac27a4f31b` | 0 |
+| src/rust/soroban/p26/soroban-env-common/build.rs | 99 | `818b5844721186dd913412974faaff4bb45954e41b2cedeecb4b0a5ddcf90b35` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/bytes.rs | 3066 | `768838872830e2352670e97ad9d9313c24db0efb8854847474739ed33c7c5735` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/compare.rs | 7475 | `b0a0b3dfa266b7bb4952b7fe2d1919e1a78af240777114484bf82567d72d6704` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/convert.rs | 19709 | `634ff85286ff9b9272102f06dac071534aff05d5733734a2220967a94dfd5fcb` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/env.rs | 17912 | `14b63290f4fce2c1aa1400fda4755f36c436c0d37cad8ec289638499e58cf0b1` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/error.rs | 15600 | `efd9f516f411d55dd01a22e33f3418068d82c715290382e98a5cba4f58bdc46e` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/hash.rs | 1501 | `15c9e63948d9ce9486581659f1aea95a08eb849416500a0a096f8d9d11ec1350` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/lib.rs | 4192 | `8802ac04e096ebbfca5dc230ade126b694fd8ded57ee029bf3b6adcb18768a72` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/meta.rs | 3279 | `878c74be480c3a6936363f1c8d4398387cd8ba621dfa14d277a44521612d0ee8` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/num.rs | 14398 | `9242b8a3eeb918cbc602ecbb6e185b3d8bc6cacf27bb50d35c7aad767de5ff0c` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/object.rs | 5970 | `b937c641ebab58af9bbbabab00a3351dac36d6937042b6eb1989eb32deb60318` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/option.rs | 907 | `870a61869cabc46e32f50c93605686f4d66f1952bf89f596b8fbfdcaf5deb38e` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/result.rs | 1261 | `d3210db790113cf7950e76c15492358ca9a469159f8dee2c27c2dee91228c4b0` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/storage_type.rs | 1474 | `056d61661c117c628f61dbc1307aa76a72254c69be680d9508f9e5598a977bc0` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/string.rs | 2036 | `13ec3079a2f66e4affb3ecdeba15134f2941ef05076f544a195736dbd64bf8e9` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/symbol.rs | 21416 | `535b8c4dc64fddc986e76d364ed319405f00e1f95bdf2fed02253fc1ecfab185` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/tuple.rs | 4295 | `fed0d299699f9ad2f429f68199534af4b319cfbc960dfdf488e9dc943fae95ad` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/val.rs | 30832 | `2528884f3114f81144f1a9a2cbdb0f7314ecc50070041c632b3ed75cdae5299b` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/vmcaller_env.rs | 11606 | `750ea84b1836498e9cad64dd423f8cd30db4ced4a15d6d14268774873bfaef99` | 0 |
+| src/rust/soroban/p26/soroban-env-common/src/wrapper_macros.rs | 12097 | `0228b5e35382d4dbca4b760f3f6a57d0a7ecbb9ffa897f16d445c82ce6e63e93` | 0 |
+| src/rust/soroban/p26/soroban-env-guest/Cargo.toml | 625 | `65d7195e1ef69e1cba7c6aabd96072fe37482f0b1c7ecaeb17e17cc38b2ab937` | 0 |
+| src/rust/soroban/p26/soroban-env-guest/src/guest.rs | 15200 | `33bb8808db8569fdcede8760b48a271a8735050149f8bade6e8d31236ec88922` | 0 |
+| src/rust/soroban/p26/soroban-env-guest/src/lib.rs | 561 | `b34cdc92dbf3880bd463d0c82b7df5866ac88d74b8bc42d8a9321eb9104dcfdf` | 0 |
+| src/rust/soroban/p26/soroban-env-host/Cargo.toml | 5071 | `4550fd3dcf85639faba8113a467e1a7cf8fc09737368e7dd64d9c71fbf1e0eb1` | 0 |
+| src/rust/soroban/p26/soroban-env-host/build.rs | 283 | `f90c468c4ab2735a8edeca9f82ca31cf327a27fd8baf47f7417dab8653151005` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/auth.rs | 102442 | `3e50ba67f4f8f4c0103e90e17435e9986399e85d677703bcea080c6b9cbdd156` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/bin/main.rs | 1503 | `9a76c921937802ea5e9c4017465e9dd471d2f933e928c4b0d559404ff8672845` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/budget.rs | 60030 | `936a5e77d63381b0febdd4135093d701a2875c3ef0ed0d7793e934b9e78adda1` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/budget/dimension.rs | 6966 | `337bdb7857672f68b8e11ef76cf47107372c925930dd2c980e4409110ed613dc` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/budget/limits.rs | 4658 | `0080964f53ec49d2df64306354887cc5565b2628584e64548126a4b95e2eca1e` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/budget/model.rs | 5668 | `70c47d818a27c286180e758280590839971b0cb071f227d33f96f2e935bcc3c7` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/budget/util.rs | 7363 | `f652719196e0f9a290f6a597839191f89c858821ba2d79a06c9f04d1cf56a083` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/budget/wasmi_helper.rs | 4231 | `34ab84e74d47e1f9d003938c8f203b61f25c01d69bb8e3288951312ef72e4fd0` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts.rs | 560 | `f0bd26290068aff0d567b8e950c3abd9545b9f6fbb50a521001e21f9b3a7ed1e` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/account_contract.rs | 9309 | `370d6ab2b23e6e09199851d2fc77d033292ba49c4c14cc5bb71dad6f4fd6013f` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/base_types.rs | 13559 | `3c4d6c21676ab4b863536f10b7dc41615719161f97f025ce3fa9acfbd041295f` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/common_types.rs | 1225 | `69efad1515dfe980cf07c32fb08ec2697528171de6eaa4be800e7ecde5334dc6` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/contract_error.rs | 1099 | `f763a1979d169c8df77ece0426b40a29686435b9b5da466243de60fd005761db` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/invoker_contract_auth.rs | 6605 | `df147bbfe14c00c81810a580e6ef67da45d62e9c51a42870b351409d9a06eac5` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/stellar_asset_contract.rs | 248 | `944142447b113d671f1e47dc8a2d8191ef4ff11167b793f2a4c2f4d72efc8e4f` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/stellar_asset_contract/admin.rs | 704 | `ad70748dab976704bdf5fa87dfe30c0746280a24eb46c36a9c102aeb1f11980d` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/stellar_asset_contract/allowance.rs | 5082 | `533b7dde81bf6e70229d1e297aa1e8d6adb94eafd5ebe75c44c38ae179c9b36f` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/stellar_asset_contract/asset_info.rs | 3092 | `9a0583a6bec016f2822bc357baa2cce81c8e4ad3077fd8d5e2100172c0b22def` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/stellar_asset_contract/balance.rs | 39345 | `671ea7ffb78b3c59b97ce417fac9cb5b4a6c8af5a592d8d51bd0b8a344108d29` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/stellar_asset_contract/contract.rs | 14110 | `5fe6f53f7da37861501ae6e6205907f3473679a8cabe1eca61759d50210e997a` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/stellar_asset_contract/event.rs | 4403 | `125cc56ff663883f629520b9ea1fc1978527c61b86867063cd57cba7730b211c` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/stellar_asset_contract/metadata.rs | 6992 | `12ca5219bd19e98b81880a01e5fe99bfffaf1c5d283371bff34961763ac00331` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/stellar_asset_contract/public_types.rs | 1318 | `84834c2fec3c9763ba73d89fdd44db86da9a35400e82401cd5ba04ed03874026` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/stellar_asset_contract/storage_types.rs | 1113 | `655a0cec594b78db2eeccabfe03e27f2ae0537c65729e456b604cbbdb579f298` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/builtin_contracts/storage_utils.rs | 362 | `216d16572291ac021fd3ee7a0ce6d4b1810f8dbee07fc2791bbf32236a75ed10` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/crypto/bls12_381.rs | 31382 | `1d75840927326348ef2e75c4e0c8d40106187e942eae5aa6b8a767bd7f4083f2` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/crypto/bn254.rs | 22741 | `91d5f195e217783d883732c31e1ce33c318c553663bfcd299805b88b61c94885` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/crypto/metered_scalar.rs | 8459 | `b84d9c5e689fd4055ec2de080d3a3c84088943c49d1920bff296d9240f1f833e` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/crypto/mod.rs | 16426 | `5446e1a0a53ab30f83b89b632d7022b7551db3645607b5cb402ea0924d5a3281` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/crypto/poseidon/mod.rs | 915 | `a4fc963a5c1761ea73004b2906789078d4eec801d10f63e11c76930a95742ae7` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/crypto/poseidon/poseidon.rs | 4398 | `5846c5e04d6bf324f3acf731886de138f0b0885d56231ffd5894267a4979b13e` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/crypto/poseidon/poseidon2.rs | 11225 | `7eec27b062ccb41e8953fc87ec3224d52a0bfca881f5073ecb7b10a11b0b12f4` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/crypto/poseidon/poseidon2_params.rs | 4126 | `98bcac557941192631a9956940a0eeb632803aa60154fff3929b5b3408309041` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/crypto/poseidon/poseidon_params.rs | 3947 | `ce99825f3854cd3b727ba1256535c2189980a3359beb88c7005c88a91790bb12` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/crypto/poseidon/utils.rs | 1188 | `ad887f21baf85f2221d85818720c5b0705f1b15ca9e4dc52225e38b52685d158` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/e2e_invoke.rs | 45678 | `93d813b0872ca9740324869e84a33632af0484a768fe8bd8429af8129cd76374` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/events/diagnostic.rs | 5750 | `a66118d5747c50c89b1c7e1fa859b6b43b91f10add59353f274b115e3a171776` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/events/internal.rs | 11050 | `44c6828241d86a89af619d88026b57b38a7915632a8d163716c4afe9ac6743be` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/events/mod.rs | 9660 | `763d64d569ba98e1ebfa0491a263291b8004d170629d6ae6902435ced6c92436` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/events/system_events.rs | 1356 | `126b8da42733be7deea23b239008eeca261828c191862f26be1d759b82422f53` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/fees.rs | 15773 | `08017d0c144556974f05c7511887c91bdf4f9650772bd1b7bb630667fb3be46b` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host.rs | 142796 | `48ad90f04b12362639c29fd64e13f5a864d922026387044e73760322647607e8` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/comparison.rs | 29931 | `8684bb0697f08db1262fa52f574d20d7071978e7a82f7d2e4e97b599261a6289` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/conversion.rs | 32150 | `2049db1981a8c3da15a47c74e5ebb62e4424d178d305a1b7cad4ab0914ca30e8` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/data_helper.rs | 24427 | `792be0af74bbd9411270820802804cae697527fdb8261b796d350a288559db29` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/declared_size.rs | 37845 | `5e12d1a211b794431b6f5ff1780ce9d3d6d627d35124877860aeb5dff95b89a0` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/error.rs | 17368 | `6d4fa87584f3dc60588f83ac2bc359f8b89f6ca2b89b6bbfc34a32f854155faa` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/frame.rs | 55521 | `9523dac966434044a19eee9ee2fc007155f984aa362bd1778c36e7a093f00dde` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/ledger_info_helper.rs | 1502 | `9144a723b7119e868776cb21260b2f44ce286bc6a6485ada29c6133fc71e33ae` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/lifecycle.rs | 16451 | `960b04a48aa0a0e4376bcb209a1cd5c9325f430ba70c10a042d67eb1e7f1e9eb` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/mem_helper.rs | 18207 | `96f5a25e96790b2669f85e696d1b858b2e15ee1d481f14835123e6f86c2fd08e` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/metered_clone.rs | 26292 | `81db66ee961424585a85245ef78ffbade42f8a0f6c581f5dadc33b827ff02857` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/metered_hash.rs | 2482 | `3792f8eea8df5b983fb363b0a282f8e91e3b7dfca5a424484cb5d3e0ae5c056b` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/metered_map.rs | 15359 | `f81c4b76b8487f4f6d849751cd26353bf8778ecf0916266cf2e5fb09fd2e5b5c` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/metered_vector.rs | 15101 | `01cb08e2b689a539d06d23518fb7f6507be48677e3b30919cd28151d8dd78da5` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/metered_xdr.rs | 2650 | `22e70db0f290b025fb1e992b230564210a7b315c9ea7dca1e3e28609c64b7a52` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/num.rs | 3676 | `db5c486082fc7c58daba77fb9690801c6e68601b3db7a6a2de9ed04590327d3a` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/prng.rs | 8157 | `eeed1bff44661301241a4bd31c87705cc202eb8efd829763646947091bb6de39` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/trace.rs | 13278 | `9dccf1335c089462ef22bde75e4cce6dd7ecc706d00089484122f5cc8c1f28cb` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/trace/fmt.rs | 7968 | `cd88957494c05f14961fccbd99707a506a08cd246ec6d063ff1fb1a1c252fd7d` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host/validity.rs | 1818 | `b5c6baa004d08a398e6553f5336c5c1dc2ccb099dfdc0ed708ed967147c883d5` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/host_object.rs | 21487 | `1bd3907c903587b2854f7ff05f8326f19a72ed51970e436cb2b8f19f5b6474d1` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/ledger_info.rs | 1348 | `5a7d202b945c0e639624746f926040eb873f640217652d55fb68fbc5acfb1f4c` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/lib.rs | 2206 | `67e1c8854cf1b53dd86b74aeca149ea3882de59e4732cd5bdde5a9f7b76e9cbd` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/macros.rs | 3069 | `40406f573892430b2bdfce358923e0cd47bd06e0c2ab7d472a15f09b9a06b57d` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/storage.rs | 35876 | `2ab854010dcc146b0b863534da590b9c99a5195b2ec737150c61090a970ed85e` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/vm.rs | 20025 | `459a4c1e5805bb10bcd2e0a85ba58cd580e57ed64c49f196a86c1f77fe3a5c4a` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/vm/dispatch.rs | 13869 | `f1ff80e3f9a7f43ba1225f55ffd8ee8ca0ef6f68829ca59e835f98c516d56d97` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/vm/fuel_refillable.rs | 2310 | `b8e65b7971534028a2e4f2e865653cee23252a4b750ba5c9da35071b7b1cb110` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/vm/func_info.rs | 6266 | `80fa97bf3e4b23155b0d52e9694d3f3351f2109f61b7a2bdf1df591f4df0d579` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/vm/module_cache.rs | 7591 | `dbf9a4d2616fa69eb269e7ce493ea9d8a592840779359c66a6478e4dd6a7ab15` | 0 |
+| src/rust/soroban/p26/soroban-env-host/src/vm/parsed_module.rs | 31635 | `9b5e4e218e3a34ea9a7ac05ae98d81c561361f7e5d9dac9e05cd586f0cc95b72` | 0 |
+| src/rust/soroban/p26/soroban-env-macros/Cargo.toml | 710 | `ceca1d0ef5d050e4122b778a6f922ff9638365556a49398cf57192a0029bb858` | 0 |
+| src/rust/soroban/p26/soroban-env-macros/src/call_macro_with_all_host_functions.rs | 5468 | `c09e407ee43ff22459be37984b927fee60e24fc649950d0c55f349030a11e52c` | 0 |
+| src/rust/soroban/p26/soroban-env-macros/src/lib.rs | 7843 | `6bc70cee6d32f24dd8b56b91a63893325073cc927ed38c8dd55586d07a088430` | 0 |
+| src/rust/soroban/p26/soroban-env-macros/src/path.rs | 561 | `6d186fe3120e11b1deb22d5faa6005b68ded100c76cfde483d729fe8ea15c813` | 0 |
+| src/rust/soroban/p26/soroban-env-macros/src/synth_wasm_expr_type.rs | 12311 | `350dc56852495c24af799b1398a490f31eba313fc273a106a6997c346b96ed0f` | 0 |
+| src/rust/soroban/p26/soroban-fuzz-targets/Cargo.toml | 689 | `4ce3d833537971984962edf47587336e2dd802640b9dd3993dd91c4091e45564` | 0 |
+| src/rust/soroban/p26/soroban-fuzz-targets/src/expr.rs | 6631 | `a73a323a5cbdb1bc9e48f233acb5098941c4d786b8882c312fdc0d414e604534` | 0 |
+| src/rust/soroban/p26/soroban-fuzz-targets/src/lib.rs | 1150 | `3515e355cf1166e6786fb8bb3de69fad701890bd02e94272eaf08bb05d34eebf` | 0 |
+| src/rust/soroban/p26/soroban-fuzz-targets/src/wasmi.rs | 4166 | `7466fbb5786c8e457ea19c947f1cff7a74b21ee93a477606b082179c21447115` | 0 |
+| src/rust/soroban/p26/soroban-simulation/Cargo.toml | 1077 | `875837bdd37b6b35dcee1e51161c0a15d3bb465240c689278ac9aa28282370be` | 0 |
+| src/rust/soroban/p26/soroban-simulation/src/lib.rs | 253 | `c554a9c4dc9655d33e65137f3e6b8f1335b256da59ea5460150c8b4e37b3b752` | 0 |
+| src/rust/soroban/p26/soroban-simulation/src/network_config.rs | 7233 | `4f94adec79e4ec265a9b3760de3e2e5e39ce08ccf4ed380406f51e6b31ac1bec` | 0 |
+| src/rust/soroban/p26/soroban-simulation/src/resources.rs | 12449 | `dbfb46469d7539d86911d8487aaf303b365de52c38fc62e383274b3b4534921c` | 0 |
+| src/rust/soroban/p26/soroban-simulation/src/simulation.rs | 15415 | `7278d70854bd6bed517560045aa282014568533401e5965b8d71813c5f3f40b7` | 0 |
+| src/rust/soroban/p26/soroban-simulation/src/snapshot_source.rs | 9727 | `bb6febacc3e5729108305606c7724931ccc7ef67db9806f2b17f0097810e387c` | 0 |
+| src/rust/soroban/p26/soroban-synth-wasm/Cargo.toml | 809 | `4115f43e6325b4964960785e38559d7295734d4eac2ab7cec49fc33bac039ac5` | 0 |
+| src/rust/soroban/p26/soroban-synth-wasm/src/func_emitter.rs | 15938 | `38d2d41444363114390bd9272701b0441a27402584df4983a08e075b7b9440e2` | 0 |
+| src/rust/soroban/p26/soroban-synth-wasm/src/host_funcs.rs | 3306 | `5e70c2dfd0919f3f262b88e19aaf38b660cde443636533fb8c44bcfc08ba18f5` | 0 |
+| src/rust/soroban/p26/soroban-synth-wasm/src/lib.rs | 1130 | `b94fdbd1d86e3438c269123a6f6c9426e0791bf3b60d81d7b0b40dceb9544328` | 0 |
+| src/rust/soroban/p26/soroban-synth-wasm/src/mod_emitter.rs | 16665 | `eaf741f708b56774732766ea18231cc362be46ed44d95fa155e869e211fa59ee` | 0 |
+| src/rust/soroban/p27/.cargo/config.toml | 6685 | `deaae172a164fb2ba5bfa0e6b3658fc8ef043a348c861936762a8a210c213ca0` | 0 |
+| src/rust/soroban/p27/Cargo.lock | 62335 | `e199e6565a0a1e428bdd88e92939597b2730d9e3ae8507d1faa5bbaf0d44fe1c` | 0 |
+| src/rust/soroban/p27/Cargo.toml | 2000 | `7e6b04564e70dc7efd29e740f3776608939ae9f9e80edb6fceab2ef0714a7a72` | 0 |
+| src/rust/soroban/p27/Makefile | 1610 | `73c8ff2762b6490f992546c9914733620bcd680cc91d79af036a1e190b8b31dc` | 0 |
+| src/rust/soroban/p27/rust-toolchain.toml | 369 | `a93034bc4702710436624ddc42e89325be59ebc8e584e7c58b9b6c00fc2d3b2d` | 0 |
+| src/rust/soroban/p27/soroban-builtin-sdk-macros/Cargo.toml | 554 | `e2e52a67795c6540896ee63bfaf72c0b52ad318e78ca7028a1b02e961d8ff063` | 0 |
+| src/rust/soroban/p27/soroban-builtin-sdk-macros/src/derive_fn.rs | 2815 | `627430878da696e94b872adc29d71390e866277ee7acf6c1b42e7cdd2ccf15a0` | 0 |
+| src/rust/soroban/p27/soroban-builtin-sdk-macros/src/derive_type.rs | 8525 | `459416267127d646b9d105c16c046b210eeb22cd4c482511f268d8396120f215` | 0 |
+| src/rust/soroban/p27/soroban-builtin-sdk-macros/src/lib.rs | 1734 | `7120a6c227f456234536bfef7c7f9d82918a8c89d8c25f3f16eaccc404a79aad` | 0 |
+| src/rust/soroban/p27/soroban-env-common/Cargo.toml | 1521 | `765fa43753f49bd5187e0afec856ab1154c732c38e19bed21121d7324a663fff` | 0 |
+| src/rust/soroban/p27/soroban-env-common/build.rs | 99 | `818b5844721186dd913412974faaff4bb45954e41b2cedeecb4b0a5ddcf90b35` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/bytes.rs | 3066 | `768838872830e2352670e97ad9d9313c24db0efb8854847474739ed33c7c5735` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/compare.rs | 7475 | `b0a0b3dfa266b7bb4952b7fe2d1919e1a78af240777114484bf82567d72d6704` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/convert.rs | 19709 | `634ff85286ff9b9272102f06dac071534aff05d5733734a2220967a94dfd5fcb` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/env.rs | 17912 | `14b63290f4fce2c1aa1400fda4755f36c436c0d37cad8ec289638499e58cf0b1` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/error.rs | 15600 | `efd9f516f411d55dd01a22e33f3418068d82c715290382e98a5cba4f58bdc46e` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/hash.rs | 1501 | `15c9e63948d9ce9486581659f1aea95a08eb849416500a0a096f8d9d11ec1350` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/lib.rs | 3997 | `9f9e9d985746767b63b6efc95d59f9a41bc66f4f95a192217de31af45f40f12a` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/meta.rs | 3279 | `816f1e877a4eb94c1b6ace858060cf7e33a20fe91f81325b44ff67088131f734` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/num.rs | 14398 | `9242b8a3eeb918cbc602ecbb6e185b3d8bc6cacf27bb50d35c7aad767de5ff0c` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/object.rs | 5970 | `b937c641ebab58af9bbbabab00a3351dac36d6937042b6eb1989eb32deb60318` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/option.rs | 907 | `870a61869cabc46e32f50c93605686f4d66f1952bf89f596b8fbfdcaf5deb38e` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/result.rs | 1261 | `d3210db790113cf7950e76c15492358ca9a469159f8dee2c27c2dee91228c4b0` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/storage_type.rs | 1474 | `056d61661c117c628f61dbc1307aa76a72254c69be680d9508f9e5598a977bc0` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/string.rs | 2036 | `13ec3079a2f66e4affb3ecdeba15134f2941ef05076f544a195736dbd64bf8e9` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/symbol.rs | 21416 | `535b8c4dc64fddc986e76d364ed319405f00e1f95bdf2fed02253fc1ecfab185` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/tuple.rs | 4295 | `fed0d299699f9ad2f429f68199534af4b319cfbc960dfdf488e9dc943fae95ad` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/val.rs | 30832 | `2528884f3114f81144f1a9a2cbdb0f7314ecc50070041c632b3ed75cdae5299b` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/vmcaller_env.rs | 11606 | `750ea84b1836498e9cad64dd423f8cd30db4ced4a15d6d14268774873bfaef99` | 0 |
+| src/rust/soroban/p27/soroban-env-common/src/wrapper_macros.rs | 12097 | `0228b5e35382d4dbca4b760f3f6a57d0a7ecbb9ffa897f16d445c82ce6e63e93` | 0 |
+| src/rust/soroban/p27/soroban-env-guest/Cargo.toml | 625 | `65d7195e1ef69e1cba7c6aabd96072fe37482f0b1c7ecaeb17e17cc38b2ab937` | 0 |
+| src/rust/soroban/p27/soroban-env-guest/src/guest.rs | 15200 | `33bb8808db8569fdcede8760b48a271a8735050149f8bade6e8d31236ec88922` | 0 |
+| src/rust/soroban/p27/soroban-env-guest/src/lib.rs | 561 | `b34cdc92dbf3880bd463d0c82b7df5866ac88d74b8bc42d8a9321eb9104dcfdf` | 0 |
+| src/rust/soroban/p27/soroban-env-host/Cargo.toml | 4741 | `bd9f9b210168667cb188f3949ddb6e460ef110e4b5476f97a1c8407804f36d50` | 0 |
+| src/rust/soroban/p27/soroban-env-host/build.rs | 283 | `f90c468c4ab2735a8edeca9f82ca31cf327a27fd8baf47f7417dab8653151005` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/auth.rs | 127681 | `0855b78003d26104bb11d11ebaa916c1c0841d59b09c669d5591c4a6f7666fc8` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/bin/main.rs | 1503 | `9a76c921937802ea5e9c4017465e9dd471d2f933e928c4b0d559404ff8672845` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/budget.rs | 60030 | `936a5e77d63381b0febdd4135093d701a2875c3ef0ed0d7793e934b9e78adda1` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/budget/dimension.rs | 6966 | `337bdb7857672f68b8e11ef76cf47107372c925930dd2c980e4409110ed613dc` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/budget/limits.rs | 4658 | `0080964f53ec49d2df64306354887cc5565b2628584e64548126a4b95e2eca1e` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/budget/model.rs | 5668 | `70c47d818a27c286180e758280590839971b0cb071f227d33f96f2e935bcc3c7` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/budget/util.rs | 7363 | `f652719196e0f9a290f6a597839191f89c858821ba2d79a06c9f04d1cf56a083` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/budget/wasmi_helper.rs | 4231 | `34ab84e74d47e1f9d003938c8f203b61f25c01d69bb8e3288951312ef72e4fd0` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts.rs | 560 | `f0bd26290068aff0d567b8e950c3abd9545b9f6fbb50a521001e21f9b3a7ed1e` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/account_contract.rs | 9342 | `b8798646629936aef91294d540551c09a7dac090f877f59d29ed4a48de0c229d` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/base_types.rs | 13910 | `b2c58b80f8d16e72136c8ba04ec8930fd2d22f3d2270b0c59a56398c2b8a60d9` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/common_types.rs | 1225 | `69efad1515dfe980cf07c32fb08ec2697528171de6eaa4be800e7ecde5334dc6` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/contract_error.rs | 1099 | `f763a1979d169c8df77ece0426b40a29686435b9b5da466243de60fd005761db` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/invoker_contract_auth.rs | 6605 | `df147bbfe14c00c81810a580e6ef67da45d62e9c51a42870b351409d9a06eac5` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/stellar_asset_contract.rs | 248 | `944142447b113d671f1e47dc8a2d8191ef4ff11167b793f2a4c2f4d72efc8e4f` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/stellar_asset_contract/admin.rs | 704 | `ad70748dab976704bdf5fa87dfe30c0746280a24eb46c36a9c102aeb1f11980d` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/stellar_asset_contract/allowance.rs | 5082 | `533b7dde81bf6e70229d1e297aa1e8d6adb94eafd5ebe75c44c38ae179c9b36f` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/stellar_asset_contract/asset_info.rs | 3092 | `9a0583a6bec016f2822bc357baa2cce81c8e4ad3077fd8d5e2100172c0b22def` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/stellar_asset_contract/balance.rs | 39345 | `671ea7ffb78b3c59b97ce417fac9cb5b4a6c8af5a592d8d51bd0b8a344108d29` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/stellar_asset_contract/contract.rs | 14110 | `5fe6f53f7da37861501ae6e6205907f3473679a8cabe1eca61759d50210e997a` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/stellar_asset_contract/event.rs | 4403 | `125cc56ff663883f629520b9ea1fc1978527c61b86867063cd57cba7730b211c` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/stellar_asset_contract/metadata.rs | 6992 | `12ca5219bd19e98b81880a01e5fe99bfffaf1c5d283371bff34961763ac00331` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/stellar_asset_contract/public_types.rs | 1318 | `84834c2fec3c9763ba73d89fdd44db86da9a35400e82401cd5ba04ed03874026` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/stellar_asset_contract/storage_types.rs | 1113 | `655a0cec594b78db2eeccabfe03e27f2ae0537c65729e456b604cbbdb579f298` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/builtin_contracts/storage_utils.rs | 362 | `216d16572291ac021fd3ee7a0ce6d4b1810f8dbee07fc2791bbf32236a75ed10` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/crypto/bls12_381.rs | 31382 | `1d75840927326348ef2e75c4e0c8d40106187e942eae5aa6b8a767bd7f4083f2` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/crypto/bn254.rs | 22741 | `91d5f195e217783d883732c31e1ce33c318c553663bfcd299805b88b61c94885` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/crypto/metered_scalar.rs | 8459 | `b84d9c5e689fd4055ec2de080d3a3c84088943c49d1920bff296d9240f1f833e` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/crypto/mod.rs | 16426 | `5446e1a0a53ab30f83b89b632d7022b7551db3645607b5cb402ea0924d5a3281` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/crypto/poseidon/mod.rs | 915 | `a4fc963a5c1761ea73004b2906789078d4eec801d10f63e11c76930a95742ae7` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/crypto/poseidon/poseidon.rs | 4398 | `5846c5e04d6bf324f3acf731886de138f0b0885d56231ffd5894267a4979b13e` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/crypto/poseidon/poseidon2.rs | 11225 | `7eec27b062ccb41e8953fc87ec3224d52a0bfca881f5073ecb7b10a11b0b12f4` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/crypto/poseidon/poseidon2_params.rs | 4126 | `98bcac557941192631a9956940a0eeb632803aa60154fff3929b5b3408309041` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/crypto/poseidon/poseidon_params.rs | 3947 | `ce99825f3854cd3b727ba1256535c2189980a3359beb88c7005c88a91790bb12` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/crypto/poseidon/utils.rs | 1188 | `ad887f21baf85f2221d85818720c5b0705f1b15ca9e4dc52225e38b52685d158` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/e2e_invoke.rs | 48222 | `3d4a4bae0db6357954eda208e87b376511585ae216f251884834c84acfa68e2f` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/events/diagnostic.rs | 5750 | `a66118d5747c50c89b1c7e1fa859b6b43b91f10add59353f274b115e3a171776` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/events/internal.rs | 11050 | `44c6828241d86a89af619d88026b57b38a7915632a8d163716c4afe9ac6743be` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/events/mod.rs | 9660 | `763d64d569ba98e1ebfa0491a263291b8004d170629d6ae6902435ced6c92436` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/events/system_events.rs | 1356 | `126b8da42733be7deea23b239008eeca261828c191862f26be1d759b82422f53` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/fees.rs | 15773 | `08017d0c144556974f05c7511887c91bdf4f9650772bd1b7bb630667fb3be46b` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host.rs | 144766 | `c18f406dd9c9cc971b128a89993f6e11b7a7842a8dd6a0196355a7cceeb38585` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/comparison.rs | 29931 | `8684bb0697f08db1262fa52f574d20d7071978e7a82f7d2e4e97b599261a6289` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/conversion.rs | 32150 | `2049db1981a8c3da15a47c74e5ebb62e4424d178d305a1b7cad4ab0914ca30e8` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/data_helper.rs | 24427 | `792be0af74bbd9411270820802804cae697527fdb8261b796d350a288559db29` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/declared_size.rs | 38674 | `db7bd145cfc70dfe25095d29e40b6af5e6888dbd6e43004561edb7f3143a55f8` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/error.rs | 17368 | `6d4fa87584f3dc60588f83ac2bc359f8b89f6ca2b89b6bbfc34a32f854155faa` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/frame.rs | 55954 | `ab2fc7e7c3038cb3af157b310b95e16aed7ca70e5a6ed924c9e548c7b5a3b418` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/ledger_info_helper.rs | 1502 | `9144a723b7119e868776cb21260b2f44ce286bc6a6485ada29c6133fc71e33ae` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/lifecycle.rs | 16451 | `960b04a48aa0a0e4376bcb209a1cd5c9325f430ba70c10a042d67eb1e7f1e9eb` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/mem_helper.rs | 18207 | `96f5a25e96790b2669f85e696d1b858b2e15ee1d481f14835123e6f86c2fd08e` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/metered_clone.rs | 26323 | `d661ddb2f966d599dbe0684cf6b3a9a7d017dd6f935ba3724c4e48ce6ca0cd51` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/metered_hash.rs | 2482 | `3792f8eea8df5b983fb363b0a282f8e91e3b7dfca5a424484cb5d3e0ae5c056b` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/metered_map.rs | 15359 | `f81c4b76b8487f4f6d849751cd26353bf8778ecf0916266cf2e5fb09fd2e5b5c` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/metered_vector.rs | 15101 | `01cb08e2b689a539d06d23518fb7f6507be48677e3b30919cd28151d8dd78da5` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/metered_xdr.rs | 2650 | `22e70db0f290b025fb1e992b230564210a7b315c9ea7dca1e3e28609c64b7a52` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/num.rs | 3676 | `db5c486082fc7c58daba77fb9690801c6e68601b3db7a6a2de9ed04590327d3a` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/prng.rs | 8157 | `eeed1bff44661301241a4bd31c87705cc202eb8efd829763646947091bb6de39` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/trace.rs | 13278 | `9dccf1335c089462ef22bde75e4cce6dd7ecc706d00089484122f5cc8c1f28cb` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/trace/fmt.rs | 7968 | `cd88957494c05f14961fccbd99707a506a08cd246ec6d063ff1fb1a1c252fd7d` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host/validity.rs | 1818 | `b5c6baa004d08a398e6553f5336c5c1dc2ccb099dfdc0ed708ed967147c883d5` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/host_object.rs | 21487 | `1bd3907c903587b2854f7ff05f8326f19a72ed51970e436cb2b8f19f5b6474d1` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/ledger_info.rs | 1348 | `5a7d202b945c0e639624746f926040eb873f640217652d55fb68fbc5acfb1f4c` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/lib.rs | 2295 | `066328815dd01b7616d29bf56f74cf089c53cac95ae66910b44a56befe931cbb` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/macros.rs | 3069 | `40406f573892430b2bdfce358923e0cd47bd06e0c2ab7d472a15f09b9a06b57d` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/storage.rs | 35876 | `2ab854010dcc146b0b863534da590b9c99a5195b2ec737150c61090a970ed85e` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/vm.rs | 20025 | `459a4c1e5805bb10bcd2e0a85ba58cd580e57ed64c49f196a86c1f77fe3a5c4a` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/vm/dispatch.rs | 13869 | `f1ff80e3f9a7f43ba1225f55ffd8ee8ca0ef6f68829ca59e835f98c516d56d97` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/vm/fuel_refillable.rs | 2310 | `b8e65b7971534028a2e4f2e865653cee23252a4b750ba5c9da35071b7b1cb110` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/vm/func_info.rs | 6266 | `80fa97bf3e4b23155b0d52e9694d3f3351f2109f61b7a2bdf1df591f4df0d579` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/vm/module_cache.rs | 7591 | `dbf9a4d2616fa69eb269e7ce493ea9d8a592840779359c66a6478e4dd6a7ab15` | 0 |
+| src/rust/soroban/p27/soroban-env-host/src/vm/parsed_module.rs | 31635 | `9b5e4e218e3a34ea9a7ac05ae98d81c561361f7e5d9dac9e05cd586f0cc95b72` | 0 |
+| src/rust/soroban/p27/soroban-env-macros/Cargo.toml | 710 | `ceca1d0ef5d050e4122b778a6f922ff9638365556a49398cf57192a0029bb858` | 0 |
+| src/rust/soroban/p27/soroban-env-macros/src/call_macro_with_all_host_functions.rs | 5468 | `c09e407ee43ff22459be37984b927fee60e24fc649950d0c55f349030a11e52c` | 0 |
+| src/rust/soroban/p27/soroban-env-macros/src/lib.rs | 7805 | `3ff0489ff115afdf1feaf9ce1218813b154f449be2c43b350560ab56931a7ee3` | 0 |
+| src/rust/soroban/p27/soroban-env-macros/src/path.rs | 561 | `6d186fe3120e11b1deb22d5faa6005b68ded100c76cfde483d729fe8ea15c813` | 0 |
+| src/rust/soroban/p27/soroban-env-macros/src/synth_wasm_expr_type.rs | 12311 | `350dc56852495c24af799b1398a490f31eba313fc273a106a6997c346b96ed0f` | 0 |
+| src/rust/soroban/p27/soroban-fuzz-targets/Cargo.toml | 689 | `4ce3d833537971984962edf47587336e2dd802640b9dd3993dd91c4091e45564` | 0 |
+| src/rust/soroban/p27/soroban-fuzz-targets/src/expr.rs | 6631 | `a73a323a5cbdb1bc9e48f233acb5098941c4d786b8882c312fdc0d414e604534` | 0 |
+| src/rust/soroban/p27/soroban-fuzz-targets/src/lib.rs | 1150 | `3515e355cf1166e6786fb8bb3de69fad701890bd02e94272eaf08bb05d34eebf` | 0 |
+| src/rust/soroban/p27/soroban-fuzz-targets/src/wasmi.rs | 4166 | `7466fbb5786c8e457ea19c947f1cff7a74b21ee93a477606b082179c21447115` | 0 |
+| src/rust/soroban/p27/soroban-simulation/Cargo.toml | 1077 | `875837bdd37b6b35dcee1e51161c0a15d3bb465240c689278ac9aa28282370be` | 0 |
+| src/rust/soroban/p27/soroban-simulation/src/lib.rs | 253 | `c554a9c4dc9655d33e65137f3e6b8f1335b256da59ea5460150c8b4e37b3b752` | 0 |
+| src/rust/soroban/p27/soroban-simulation/src/network_config.rs | 7233 | `4f94adec79e4ec265a9b3760de3e2e5e39ce08ccf4ed380406f51e6b31ac1bec` | 0 |
+| src/rust/soroban/p27/soroban-simulation/src/resources.rs | 12449 | `dbfb46469d7539d86911d8487aaf303b365de52c38fc62e383274b3b4534921c` | 0 |
+| src/rust/soroban/p27/soroban-simulation/src/simulation.rs | 15415 | `7278d70854bd6bed517560045aa282014568533401e5965b8d71813c5f3f40b7` | 0 |
+| src/rust/soroban/p27/soroban-simulation/src/snapshot_source.rs | 9727 | `bb6febacc3e5729108305606c7724931ccc7ef67db9806f2b17f0097810e387c` | 0 |
+| src/rust/soroban/p27/soroban-synth-wasm/Cargo.toml | 809 | `4115f43e6325b4964960785e38559d7295734d4eac2ab7cec49fc33bac039ac5` | 0 |
+| src/rust/soroban/p27/soroban-synth-wasm/src/func_emitter.rs | 15938 | `38d2d41444363114390bd9272701b0441a27402584df4983a08e075b7b9440e2` | 0 |
+| src/rust/soroban/p27/soroban-synth-wasm/src/host_funcs.rs | 3306 | `5e70c2dfd0919f3f262b88e19aaf38b660cde443636533fb8c44bcfc08ba18f5` | 0 |
+| src/rust/soroban/p27/soroban-synth-wasm/src/lib.rs | 1130 | `b94fdbd1d86e3438c269123a6f6c9426e0791bf3b60d81d7b0b40dceb9544328` | 0 |
+| src/rust/soroban/p27/soroban-synth-wasm/src/mod_emitter.rs | 16360 | `cba054710ff6760889e36d128beeca2f4f94fbf1abacd82094daedafddbf0eec` | 0 |
+| src/rust/soroban/p28/.cargo/config.toml | 6685 | `deaae172a164fb2ba5bfa0e6b3658fc8ef043a348c861936762a8a210c213ca0` | 0 |
+| src/rust/soroban/p28/Cargo.lock | 62617 | `d14b9d47104e9001f2667360aa7f0ea4f7e1d79669f6de6ff7884840cc453242` | 0 |
+| src/rust/soroban/p28/Cargo.toml | 1920 | `fcefa396b4e2868d4d1309c36131c623ad963e7e5beea13176322c5366b9a1a0` | 0 |
+| src/rust/soroban/p28/Makefile | 1610 | `73c8ff2762b6490f992546c9914733620bcd680cc91d79af036a1e190b8b31dc` | 0 |
+| src/rust/soroban/p28/rust-toolchain.toml | 369 | `a93034bc4702710436624ddc42e89325be59ebc8e584e7c58b9b6c00fc2d3b2d` | 0 |
+| src/rust/soroban/p28/soroban-builtin-sdk-macros/Cargo.toml | 554 | `e2e52a67795c6540896ee63bfaf72c0b52ad318e78ca7028a1b02e961d8ff063` | 0 |
+| src/rust/soroban/p28/soroban-builtin-sdk-macros/src/derive_fn.rs | 2815 | `627430878da696e94b872adc29d71390e866277ee7acf6c1b42e7cdd2ccf15a0` | 0 |
+| src/rust/soroban/p28/soroban-builtin-sdk-macros/src/derive_type.rs | 8525 | `459416267127d646b9d105c16c046b210eeb22cd4c482511f268d8396120f215` | 0 |
+| src/rust/soroban/p28/soroban-builtin-sdk-macros/src/lib.rs | 1734 | `7120a6c227f456234536bfef7c7f9d82918a8c89d8c25f3f16eaccc404a79aad` | 0 |
+| src/rust/soroban/p28/soroban-env-common/Cargo.toml | 1521 | `07a820c9c891a409cbe763dfbdb2321d0103fa844ffc2bdefaffaed275a7f2be` | 0 |
+| src/rust/soroban/p28/soroban-env-common/build.rs | 99 | `818b5844721186dd913412974faaff4bb45954e41b2cedeecb4b0a5ddcf90b35` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/bytes.rs | 3066 | `768838872830e2352670e97ad9d9313c24db0efb8854847474739ed33c7c5735` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/compare.rs | 7518 | `a61b9a80f87ee4b47ec8fb731fe2352ab4152941de87c0c3a4d4d032fa2f155e` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/convert.rs | 19786 | `0ec5cb77ee4849bd270ce7ad629c793e921246f7f26e9c5d12bc6f412214b5ab` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/env.rs | 18735 | `d2b81cd30de3099dc714503c6d87904b38d76e5da23a70c33dc9a36e9ead3150` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/error.rs | 15600 | `efd9f516f411d55dd01a22e33f3418068d82c715290382e98a5cba4f58bdc46e` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/hash.rs | 1501 | `15c9e63948d9ce9486581659f1aea95a08eb849416500a0a096f8d9d11ec1350` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/lib.rs | 4018 | `57665754a7a74c76b2f6c90a6f846e45d917eec2b48427f7c606fb8049cf74d2` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/meta.rs | 3279 | `0f6f949a09308873dcfcf25fed27a826fcc256f3b605e304cd4609ade03745c6` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/num.rs | 14398 | `9242b8a3eeb918cbc602ecbb6e185b3d8bc6cacf27bb50d35c7aad767de5ff0c` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/object.rs | 6008 | `8241f6640f0fb0f0fa875fce49490d0fe8247c682a6eeee37391f2d93a4ec8a7` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/option.rs | 907 | `870a61869cabc46e32f50c93605686f4d66f1952bf89f596b8fbfdcaf5deb38e` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/result.rs | 1261 | `d3210db790113cf7950e76c15492358ca9a469159f8dee2c27c2dee91228c4b0` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/storage_type.rs | 1474 | `056d61661c117c628f61dbc1307aa76a72254c69be680d9508f9e5598a977bc0` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/string.rs | 2036 | `13ec3079a2f66e4affb3ecdeba15134f2941ef05076f544a195736dbd64bf8e9` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/symbol.rs | 21593 | `8c11e956065de27f8d67d55eab1fdfacc515d31c57c3e8e30baa5d905d30d68d` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/tuple.rs | 4295 | `fed0d299699f9ad2f429f68199534af4b319cfbc960dfdf488e9dc943fae95ad` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/val.rs | 31320 | `c236111a028b7dcde91dfc1e816ed22f5eabe94b95499d03fccf089a73b6ef8e` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/vmcaller_env.rs | 11627 | `ea4fba3d54f89bdaacb93ba6132955f6b9fb4d78e4d07890adee5cdb6f6da1d8` | 0 |
+| src/rust/soroban/p28/soroban-env-common/src/wrapper_macros.rs | 12097 | `0228b5e35382d4dbca4b760f3f6a57d0a7ecbb9ffa897f16d445c82ce6e63e93` | 0 |
+| src/rust/soroban/p28/soroban-env-guest/Cargo.toml | 625 | `65d7195e1ef69e1cba7c6aabd96072fe37482f0b1c7ecaeb17e17cc38b2ab937` | 0 |
+| src/rust/soroban/p28/soroban-env-guest/src/guest.rs | 16376 | `d837794209e6f0cd20b4ee4de10dd2019417577fab6c6f4866da0397a6add69b` | 0 |
+| src/rust/soroban/p28/soroban-env-guest/src/lib.rs | 561 | `b34cdc92dbf3880bd463d0c82b7df5866ac88d74b8bc42d8a9321eb9104dcfdf` | 0 |
+| src/rust/soroban/p28/soroban-env-host/Cargo.toml | 4741 | `bd9f9b210168667cb188f3949ddb6e460ef110e4b5476f97a1c8407804f36d50` | 0 |
+| src/rust/soroban/p28/soroban-env-host/build.rs | 283 | `f90c468c4ab2735a8edeca9f82ca31cf327a27fd8baf47f7417dab8653151005` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/auth.rs | 129016 | `8307d3aeaf9c1a7c8199d2107714aff9c298ae299475ec4470ad28ead446e91b` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/bin/main.rs | 1615 | `499367447384bdebd2654a72fe3f3f916e523762b2442e1b8417ea7d98d49e9f` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/budget.rs | 61022 | `b341c6f2104379c435358bcdab1c9d6cb26c93cee2b43df872ddd46f3b3abc18` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/budget/dimension.rs | 8056 | `14d8a99a08a0844636e62d66a77e15d9a215929a65bc062777730f88ce532bfe` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/budget/limits.rs | 4658 | `0080964f53ec49d2df64306354887cc5565b2628584e64548126a4b95e2eca1e` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/budget/model.rs | 5668 | `70c47d818a27c286180e758280590839971b0cb071f227d33f96f2e935bcc3c7` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/budget/util.rs | 7351 | `2e16740c47331fe2c88aad6bf3f80ede095f0259e5517cf3ff848a242495a6f9` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/budget/wasmi_helper.rs | 5257 | `72c4869ce8a190b7afb82091692330700c6f43ba984164815d95ca3c1d62b6b3` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts.rs | 560 | `f0bd26290068aff0d567b8e950c3abd9545b9f6fbb50a521001e21f9b3a7ed1e` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/account_contract.rs | 9242 | `7af518b93ec3124d9b38a67a8272e73a7f5af6a5f495e612d08fec87416aad3c` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/base_types.rs | 13910 | `b2c58b80f8d16e72136c8ba04ec8930fd2d22f3d2270b0c59a56398c2b8a60d9` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/common_types.rs | 3474 | `e70a1ef6507838259fba577aefb9add282e7fe108ea4c98fa79d4b4af50f7348` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/contract_error.rs | 1099 | `f763a1979d169c8df77ece0426b40a29686435b9b5da466243de60fd005761db` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/invoker_contract_auth.rs | 6122 | `f3ae7c92ba3f2e9b80cfee73b1b6eba1b3edffbf2c7d92ee1ec649f618617690` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/stellar_asset_contract.rs | 248 | `944142447b113d671f1e47dc8a2d8191ef4ff11167b793f2a4c2f4d72efc8e4f` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/stellar_asset_contract/admin.rs | 704 | `ad70748dab976704bdf5fa87dfe30c0746280a24eb46c36a9c102aeb1f11980d` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/stellar_asset_contract/allowance.rs | 5082 | `533b7dde81bf6e70229d1e297aa1e8d6adb94eafd5ebe75c44c38ae179c9b36f` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/stellar_asset_contract/asset_info.rs | 3092 | `9a0583a6bec016f2822bc357baa2cce81c8e4ad3077fd8d5e2100172c0b22def` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/stellar_asset_contract/balance.rs | 39345 | `671ea7ffb78b3c59b97ce417fac9cb5b4a6c8af5a592d8d51bd0b8a344108d29` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/stellar_asset_contract/contract.rs | 14110 | `5fe6f53f7da37861501ae6e6205907f3473679a8cabe1eca61759d50210e997a` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/stellar_asset_contract/event.rs | 4403 | `125cc56ff663883f629520b9ea1fc1978527c61b86867063cd57cba7730b211c` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/stellar_asset_contract/metadata.rs | 6992 | `12ca5219bd19e98b81880a01e5fe99bfffaf1c5d283371bff34961763ac00331` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/stellar_asset_contract/public_types.rs | 1318 | `84834c2fec3c9763ba73d89fdd44db86da9a35400e82401cd5ba04ed03874026` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/stellar_asset_contract/storage_types.rs | 1113 | `655a0cec594b78db2eeccabfe03e27f2ae0537c65729e456b604cbbdb579f298` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/builtin_contracts/storage_utils.rs | 362 | `216d16572291ac021fd3ee7a0ce6d4b1810f8dbee07fc2791bbf32236a75ed10` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/crypto/bls12_381.rs | 31382 | `1d75840927326348ef2e75c4e0c8d40106187e942eae5aa6b8a767bd7f4083f2` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/crypto/bn254.rs | 22741 | `91d5f195e217783d883732c31e1ce33c318c553663bfcd299805b88b61c94885` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/crypto/metered_scalar.rs | 8459 | `b84d9c5e689fd4055ec2de080d3a3c84088943c49d1920bff296d9240f1f833e` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/crypto/mod.rs | 16426 | `5446e1a0a53ab30f83b89b632d7022b7551db3645607b5cb402ea0924d5a3281` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/crypto/poseidon/mod.rs | 915 | `a4fc963a5c1761ea73004b2906789078d4eec801d10f63e11c76930a95742ae7` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/crypto/poseidon/poseidon.rs | 4398 | `5846c5e04d6bf324f3acf731886de138f0b0885d56231ffd5894267a4979b13e` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/crypto/poseidon/poseidon2.rs | 11225 | `7eec27b062ccb41e8953fc87ec3224d52a0bfca881f5073ecb7b10a11b0b12f4` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/crypto/poseidon/poseidon2_params.rs | 4126 | `98bcac557941192631a9956940a0eeb632803aa60154fff3929b5b3408309041` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/crypto/poseidon/poseidon_params.rs | 3947 | `ce99825f3854cd3b727ba1256535c2189980a3359beb88c7005c88a91790bb12` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/crypto/poseidon/utils.rs | 1188 | `ad887f21baf85f2221d85818720c5b0705f1b15ca9e4dc52225e38b52685d158` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/e2e_invoke.rs | 50421 | `3ae8d07e58e898ec8144c5127bc3435427d45591fd72c04ca6fe747f66ea0de4` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/events/diagnostic.rs | 5750 | `a66118d5747c50c89b1c7e1fa859b6b43b91f10add59353f274b115e3a171776` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/events/internal.rs | 11050 | `44c6828241d86a89af619d88026b57b38a7915632a8d163716c4afe9ac6743be` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/events/mod.rs | 10075 | `3ae49770e3aad7619a83a7df3ce071dd11558baaf53c0ea7966d82d715a5f010` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/events/system_events.rs | 1356 | `126b8da42733be7deea23b239008eeca261828c191862f26be1d759b82422f53` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/fees.rs | 15773 | `08017d0c144556974f05c7511887c91bdf4f9650772bd1b7bb630667fb3be46b` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host.rs | 141622 | `1685453a4f1461e7d306c38e2dc97616a914db312f7210fbe4eb88b358997257` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/comparison.rs | 30570 | `58acd6130f38aa371d8bb78c7780314a1c3afdc05ee6b8fbe9e0ca19f3003382` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/conversion.rs | 33486 | `f37900ebd42eec74d4bed2303c6d031799d42eca21f392ffb66ae376064c3af0` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/data_helper.rs | 43844 | `1a50323e79640a57f10dfba88c8d3eb9f34b76b0cebf5ec9d0fc378830aadb38` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/declared_size.rs | 39152 | `9d4398a093cbe85806ce7b327b8837502c229fde3051ff303176255f822071f0` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/error.rs | 17368 | `6d4fa87584f3dc60588f83ac2bc359f8b89f6ca2b89b6bbfc34a32f854155faa` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/frame.rs | 60087 | `bdf8d2987e43410af2d411d25113a127a796c90273e872d83dd11d4b48b23e38` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/ledger_entry.rs | 5565 | `101f183dfa65ec07d52bb1a96f3656de5121a301bcc96000fd058cefa5b39fbf` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/ledger_info_helper.rs | 1502 | `9144a723b7119e868776cb21260b2f44ce286bc6a6485ada29c6133fc71e33ae` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/lifecycle.rs | 18645 | `9b01150123fb3b8d0048b3dccf4b7be32007852000adee6a6b82ccdae84d9fb9` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/mem_helper.rs | 18356 | `7572dd84a13b22d152005ea55d3ee37ce2293da6d013382114815b8b9ec1e58e` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/metered_clone.rs | 27328 | `e987eab2736380414d73d6d353743c42410751fac027630a9172fd6e812c1469` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/metered_hash.rs | 2482 | `3792f8eea8df5b983fb363b0a282f8e91e3b7dfca5a424484cb5d3e0ae5c056b` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/metered_map.rs | 15359 | `f81c4b76b8487f4f6d849751cd26353bf8778ecf0916266cf2e5fb09fd2e5b5c` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/metered_vector.rs | 15101 | `01cb08e2b689a539d06d23518fb7f6507be48677e3b30919cd28151d8dd78da5` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/metered_xdr.rs | 2650 | `22e70db0f290b025fb1e992b230564210a7b315c9ea7dca1e3e28609c64b7a52` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/num.rs | 3676 | `db5c486082fc7c58daba77fb9690801c6e68601b3db7a6a2de9ed04590327d3a` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/prng.rs | 8157 | `eeed1bff44661301241a4bd31c87705cc202eb8efd829763646947091bb6de39` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/trace.rs | 13358 | `6de79ddfdcc146c188a6f340329d9ec62dfe7cfea46a534b3d8734e487855226` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/trace/fmt.rs | 8072 | `0436f0f15540985f007b728d426470218ea463ed8b1dde23dedee0c08b986b07` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host/validity.rs | 1818 | `b5c6baa004d08a398e6553f5336c5c1dc2ccb099dfdc0ed708ed967147c883d5` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/host_object.rs | 22173 | `8926312be0368c0fe503793a233cfef2782991f84936befd6dfb9844bff93e40` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/ledger_info.rs | 1348 | `5a7d202b945c0e639624746f926040eb873f640217652d55fb68fbc5acfb1f4c` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/lib.rs | 2295 | `066328815dd01b7616d29bf56f74cf089c53cac95ae66910b44a56befe931cbb` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/macros.rs | 3069 | `40406f573892430b2bdfce358923e0cd47bd06e0c2ab7d472a15f09b9a06b57d` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/storage.rs | 39795 | `0a994c02aad9e62b1deb94f4c59d84a1611d138a44a11791e4afeaf75067ba40` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/vm.rs | 20023 | `dcaa075b50bb4aa900ef1dec78a715fcdcb2e189f80d61a85cc03aa9d5676ae0` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/vm/dispatch.rs | 13945 | `6814aed8a87857b728a4a0dcffd959df516bad781875fe874ecc035e232e0eae` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/vm/fuel_refillable.rs | 2310 | `b8e65b7971534028a2e4f2e865653cee23252a4b750ba5c9da35071b7b1cb110` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/vm/func_info.rs | 6266 | `80fa97bf3e4b23155b0d52e9694d3f3351f2109f61b7a2bdf1df591f4df0d579` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/vm/module_cache.rs | 7650 | `409208f92643f4831b9158c81e1176dc3650feb24a6479dbec9a07930a2280c4` | 0 |
+| src/rust/soroban/p28/soroban-env-host/src/vm/parsed_module.rs | 31567 | `983c4a3559e750e808c46145d5823a8c75a7021a69168bf9922cc95e09beab60` | 0 |
+| src/rust/soroban/p28/soroban-env-macros/Cargo.toml | 710 | `ceca1d0ef5d050e4122b778a6f922ff9638365556a49398cf57192a0029bb858` | 0 |
+| src/rust/soroban/p28/soroban-env-macros/src/call_macro_with_all_host_functions.rs | 5468 | `c09e407ee43ff22459be37984b927fee60e24fc649950d0c55f349030a11e52c` | 0 |
+| src/rust/soroban/p28/soroban-env-macros/src/lib.rs | 7805 | `f7d36ac08e8cc27d91e2d683618b31923e4d3e3a4082d8f458105c90c701bc4c` | 0 |
+| src/rust/soroban/p28/soroban-env-macros/src/path.rs | 561 | `6d186fe3120e11b1deb22d5faa6005b68ded100c76cfde483d729fe8ea15c813` | 0 |
+| src/rust/soroban/p28/soroban-env-macros/src/synth_wasm_expr_type.rs | 12311 | `350dc56852495c24af799b1398a490f31eba313fc273a106a6997c346b96ed0f` | 0 |
+| src/rust/soroban/p28/soroban-fuzz-targets/Cargo.toml | 689 | `4ce3d833537971984962edf47587336e2dd802640b9dd3993dd91c4091e45564` | 0 |
+| src/rust/soroban/p28/soroban-fuzz-targets/src/expr.rs | 6631 | `a73a323a5cbdb1bc9e48f233acb5098941c4d786b8882c312fdc0d414e604534` | 0 |
+| src/rust/soroban/p28/soroban-fuzz-targets/src/lib.rs | 1150 | `3515e355cf1166e6786fb8bb3de69fad701890bd02e94272eaf08bb05d34eebf` | 0 |
+| src/rust/soroban/p28/soroban-fuzz-targets/src/wasmi.rs | 4166 | `7466fbb5786c8e457ea19c947f1cff7a74b21ee93a477606b082179c21447115` | 0 |
+| src/rust/soroban/p28/soroban-simulation/Cargo.toml | 1049 | `f12c43a7bfbb5def7e8a3d42c3e6f55f7330b10394367ac789eaef38fa50f58b` | 0 |
+| src/rust/soroban/p28/soroban-simulation/src/lib.rs | 253 | `c554a9c4dc9655d33e65137f3e6b8f1335b256da59ea5460150c8b4e37b3b752` | 0 |
+| src/rust/soroban/p28/soroban-simulation/src/network_config.rs | 7233 | `4f94adec79e4ec265a9b3760de3e2e5e39ce08ccf4ed380406f51e6b31ac1bec` | 0 |
+| src/rust/soroban/p28/soroban-simulation/src/resources.rs | 12456 | `35702ace20e4c6712bb4680ab0b6f651749e8cb56367629e2e3daae07718ba03` | 0 |
+| src/rust/soroban/p28/soroban-simulation/src/simulation.rs | 15415 | `7278d70854bd6bed517560045aa282014568533401e5965b8d71813c5f3f40b7` | 0 |
+| src/rust/soroban/p28/soroban-simulation/src/snapshot_source.rs | 9727 | `bb6febacc3e5729108305606c7724931ccc7ef67db9806f2b17f0097810e387c` | 0 |
+| src/rust/soroban/p28/soroban-synth-wasm/Cargo.toml | 809 | `4115f43e6325b4964960785e38559d7295734d4eac2ab7cec49fc33bac039ac5` | 0 |
+| src/rust/soroban/p28/soroban-synth-wasm/src/func_emitter.rs | 15938 | `38d2d41444363114390bd9272701b0441a27402584df4983a08e075b7b9440e2` | 0 |
+| src/rust/soroban/p28/soroban-synth-wasm/src/host_funcs.rs | 3306 | `5e70c2dfd0919f3f262b88e19aaf38b660cde443636533fb8c44bcfc08ba18f5` | 0 |
+| src/rust/soroban/p28/soroban-synth-wasm/src/lib.rs | 1130 | `b94fdbd1d86e3438c269123a6f6c9426e0791bf3b60d81d7b0b40dceb9544328` | 0 |
+| src/rust/soroban/p28/soroban-synth-wasm/src/mod_emitter.rs | 16360 | `cba054710ff6760889e36d128beeca2f4f94fbf1abacd82094daedafddbf0eec` | 0 |
+| src/rust/soroban/p29/.cargo/config.toml | 6685 | `deaae172a164fb2ba5bfa0e6b3658fc8ef043a348c861936762a8a210c213ca0` | 0 |
+| src/rust/soroban/p29/Cargo.lock | 62617 | `bd5ebe0ff924b28a38526af3b52eb38ce076ae79e255ee3ea3bc8f15f5f9f4c4` | 0 |
+| src/rust/soroban/p29/Cargo.toml | 1920 | `52bbbb9ad071d18417165ce577253334a197de329eeee7e7b868d510bcd3e116` | 0 |
+| src/rust/soroban/p29/Makefile | 1610 | `73c8ff2762b6490f992546c9914733620bcd680cc91d79af036a1e190b8b31dc` | 0 |
+| src/rust/soroban/p29/rust-toolchain.toml | 369 | `a93034bc4702710436624ddc42e89325be59ebc8e584e7c58b9b6c00fc2d3b2d` | 0 |
+| src/rust/soroban/p29/soroban-builtin-sdk-macros/Cargo.toml | 554 | `e2e52a67795c6540896ee63bfaf72c0b52ad318e78ca7028a1b02e961d8ff063` | 0 |
+| src/rust/soroban/p29/soroban-builtin-sdk-macros/src/derive_fn.rs | 2815 | `627430878da696e94b872adc29d71390e866277ee7acf6c1b42e7cdd2ccf15a0` | 0 |
+| src/rust/soroban/p29/soroban-builtin-sdk-macros/src/derive_type.rs | 8525 | `459416267127d646b9d105c16c046b210eeb22cd4c482511f268d8396120f215` | 0 |
+| src/rust/soroban/p29/soroban-builtin-sdk-macros/src/lib.rs | 1734 | `7120a6c227f456234536bfef7c7f9d82918a8c89d8c25f3f16eaccc404a79aad` | 0 |
+| src/rust/soroban/p29/soroban-env-common/Cargo.toml | 1521 | `07a820c9c891a409cbe763dfbdb2321d0103fa844ffc2bdefaffaed275a7f2be` | 0 |
+| src/rust/soroban/p29/soroban-env-common/build.rs | 99 | `818b5844721186dd913412974faaff4bb45954e41b2cedeecb4b0a5ddcf90b35` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/bytes.rs | 3066 | `768838872830e2352670e97ad9d9313c24db0efb8854847474739ed33c7c5735` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/compare.rs | 7518 | `a61b9a80f87ee4b47ec8fb731fe2352ab4152941de87c0c3a4d4d032fa2f155e` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/convert.rs | 19786 | `0ec5cb77ee4849bd270ce7ad629c793e921246f7f26e9c5d12bc6f412214b5ab` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/env.rs | 18735 | `d2b81cd30de3099dc714503c6d87904b38d76e5da23a70c33dc9a36e9ead3150` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/error.rs | 15600 | `efd9f516f411d55dd01a22e33f3418068d82c715290382e98a5cba4f58bdc46e` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/hash.rs | 1501 | `15c9e63948d9ce9486581659f1aea95a08eb849416500a0a096f8d9d11ec1350` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/lib.rs | 4018 | `57665754a7a74c76b2f6c90a6f846e45d917eec2b48427f7c606fb8049cf74d2` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/meta.rs | 3279 | `8990dc7219f89c52821a150112efc9635f2b2e8fda98606ef061147941f412d9` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/num.rs | 14398 | `9242b8a3eeb918cbc602ecbb6e185b3d8bc6cacf27bb50d35c7aad767de5ff0c` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/object.rs | 6008 | `8241f6640f0fb0f0fa875fce49490d0fe8247c682a6eeee37391f2d93a4ec8a7` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/option.rs | 907 | `870a61869cabc46e32f50c93605686f4d66f1952bf89f596b8fbfdcaf5deb38e` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/result.rs | 1261 | `d3210db790113cf7950e76c15492358ca9a469159f8dee2c27c2dee91228c4b0` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/storage_type.rs | 1474 | `056d61661c117c628f61dbc1307aa76a72254c69be680d9508f9e5598a977bc0` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/string.rs | 2036 | `13ec3079a2f66e4affb3ecdeba15134f2941ef05076f544a195736dbd64bf8e9` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/symbol.rs | 21593 | `8c11e956065de27f8d67d55eab1fdfacc515d31c57c3e8e30baa5d905d30d68d` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/tuple.rs | 4295 | `fed0d299699f9ad2f429f68199534af4b319cfbc960dfdf488e9dc943fae95ad` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/val.rs | 31320 | `c236111a028b7dcde91dfc1e816ed22f5eabe94b95499d03fccf089a73b6ef8e` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/vmcaller_env.rs | 11627 | `ea4fba3d54f89bdaacb93ba6132955f6b9fb4d78e4d07890adee5cdb6f6da1d8` | 0 |
+| src/rust/soroban/p29/soroban-env-common/src/wrapper_macros.rs | 12097 | `0228b5e35382d4dbca4b760f3f6a57d0a7ecbb9ffa897f16d445c82ce6e63e93` | 0 |
+| src/rust/soroban/p29/soroban-env-guest/Cargo.toml | 625 | `65d7195e1ef69e1cba7c6aabd96072fe37482f0b1c7ecaeb17e17cc38b2ab937` | 0 |
+| src/rust/soroban/p29/soroban-env-guest/src/guest.rs | 16376 | `d837794209e6f0cd20b4ee4de10dd2019417577fab6c6f4866da0397a6add69b` | 0 |
+| src/rust/soroban/p29/soroban-env-guest/src/lib.rs | 561 | `b34cdc92dbf3880bd463d0c82b7df5866ac88d74b8bc42d8a9321eb9104dcfdf` | 0 |
+| src/rust/soroban/p29/soroban-env-host/Cargo.toml | 4739 | `8fa567372c597ecbc9fe1e30ad8a999cfc96ccac4a92dde77364201ce664ce74` | 0 |
+| src/rust/soroban/p29/soroban-env-host/build.rs | 283 | `f90c468c4ab2735a8edeca9f82ca31cf327a27fd8baf47f7417dab8653151005` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/auth.rs | 129016 | `8307d3aeaf9c1a7c8199d2107714aff9c298ae299475ec4470ad28ead446e91b` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/bin/main.rs | 1615 | `499367447384bdebd2654a72fe3f3f916e523762b2442e1b8417ea7d98d49e9f` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/budget.rs | 61022 | `b341c6f2104379c435358bcdab1c9d6cb26c93cee2b43df872ddd46f3b3abc18` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/budget/dimension.rs | 8056 | `14d8a99a08a0844636e62d66a77e15d9a215929a65bc062777730f88ce532bfe` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/budget/limits.rs | 4658 | `0080964f53ec49d2df64306354887cc5565b2628584e64548126a4b95e2eca1e` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/budget/model.rs | 5668 | `70c47d818a27c286180e758280590839971b0cb071f227d33f96f2e935bcc3c7` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/budget/util.rs | 7351 | `2e16740c47331fe2c88aad6bf3f80ede095f0259e5517cf3ff848a242495a6f9` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/budget/wasmi_helper.rs | 5257 | `72c4869ce8a190b7afb82091692330700c6f43ba984164815d95ca3c1d62b6b3` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts.rs | 560 | `f0bd26290068aff0d567b8e950c3abd9545b9f6fbb50a521001e21f9b3a7ed1e` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/account_contract.rs | 9242 | `7af518b93ec3124d9b38a67a8272e73a7f5af6a5f495e612d08fec87416aad3c` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/base_types.rs | 13910 | `b2c58b80f8d16e72136c8ba04ec8930fd2d22f3d2270b0c59a56398c2b8a60d9` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/common_types.rs | 3474 | `e70a1ef6507838259fba577aefb9add282e7fe108ea4c98fa79d4b4af50f7348` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/contract_error.rs | 1099 | `f763a1979d169c8df77ece0426b40a29686435b9b5da466243de60fd005761db` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/invoker_contract_auth.rs | 6122 | `f3ae7c92ba3f2e9b80cfee73b1b6eba1b3edffbf2c7d92ee1ec649f618617690` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/stellar_asset_contract.rs | 248 | `944142447b113d671f1e47dc8a2d8191ef4ff11167b793f2a4c2f4d72efc8e4f` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/stellar_asset_contract/admin.rs | 704 | `ad70748dab976704bdf5fa87dfe30c0746280a24eb46c36a9c102aeb1f11980d` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/stellar_asset_contract/allowance.rs | 5164 | `9bb65ada40aa4430359eb27a7e77aed2d90d7d7316e48b99dda71540eecb2fe3` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/stellar_asset_contract/asset_info.rs | 3092 | `9a0583a6bec016f2822bc357baa2cce81c8e4ad3077fd8d5e2100172c0b22def` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/stellar_asset_contract/balance.rs | 39345 | `671ea7ffb78b3c59b97ce417fac9cb5b4a6c8af5a592d8d51bd0b8a344108d29` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/stellar_asset_contract/contract.rs | 14110 | `5fe6f53f7da37861501ae6e6205907f3473679a8cabe1eca61759d50210e997a` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/stellar_asset_contract/event.rs | 4403 | `125cc56ff663883f629520b9ea1fc1978527c61b86867063cd57cba7730b211c` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/stellar_asset_contract/metadata.rs | 6992 | `12ca5219bd19e98b81880a01e5fe99bfffaf1c5d283371bff34961763ac00331` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/stellar_asset_contract/public_types.rs | 1318 | `84834c2fec3c9763ba73d89fdd44db86da9a35400e82401cd5ba04ed03874026` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/stellar_asset_contract/storage_types.rs | 1113 | `655a0cec594b78db2eeccabfe03e27f2ae0537c65729e456b604cbbdb579f298` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/builtin_contracts/storage_utils.rs | 362 | `216d16572291ac021fd3ee7a0ce6d4b1810f8dbee07fc2791bbf32236a75ed10` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/crypto/bls12_381.rs | 31382 | `1d75840927326348ef2e75c4e0c8d40106187e942eae5aa6b8a767bd7f4083f2` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/crypto/bn254.rs | 22741 | `91d5f195e217783d883732c31e1ce33c318c553663bfcd299805b88b61c94885` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/crypto/metered_scalar.rs | 8459 | `b84d9c5e689fd4055ec2de080d3a3c84088943c49d1920bff296d9240f1f833e` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/crypto/mod.rs | 16426 | `5446e1a0a53ab30f83b89b632d7022b7551db3645607b5cb402ea0924d5a3281` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/crypto/poseidon/mod.rs | 915 | `a4fc963a5c1761ea73004b2906789078d4eec801d10f63e11c76930a95742ae7` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/crypto/poseidon/poseidon.rs | 4398 | `5846c5e04d6bf324f3acf731886de138f0b0885d56231ffd5894267a4979b13e` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/crypto/poseidon/poseidon2.rs | 11225 | `7eec27b062ccb41e8953fc87ec3224d52a0bfca881f5073ecb7b10a11b0b12f4` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/crypto/poseidon/poseidon2_params.rs | 4126 | `98bcac557941192631a9956940a0eeb632803aa60154fff3929b5b3408309041` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/crypto/poseidon/poseidon_params.rs | 3947 | `ce99825f3854cd3b727ba1256535c2189980a3359beb88c7005c88a91790bb12` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/crypto/poseidon/utils.rs | 1188 | `ad887f21baf85f2221d85818720c5b0705f1b15ca9e4dc52225e38b52685d158` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/e2e_invoke.rs | 50421 | `3ae8d07e58e898ec8144c5127bc3435427d45591fd72c04ca6fe747f66ea0de4` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/events/diagnostic.rs | 5750 | `a66118d5747c50c89b1c7e1fa859b6b43b91f10add59353f274b115e3a171776` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/events/internal.rs | 11050 | `44c6828241d86a89af619d88026b57b38a7915632a8d163716c4afe9ac6743be` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/events/mod.rs | 10075 | `3ae49770e3aad7619a83a7df3ce071dd11558baaf53c0ea7966d82d715a5f010` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/events/system_events.rs | 1356 | `126b8da42733be7deea23b239008eeca261828c191862f26be1d759b82422f53` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/fees.rs | 15773 | `08017d0c144556974f05c7511887c91bdf4f9650772bd1b7bb630667fb3be46b` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host.rs | 141819 | `c1ea964df761be15b32de4842809df069209b4190cb6d53871cc47afed1ddd3c` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/comparison.rs | 30570 | `58acd6130f38aa371d8bb78c7780314a1c3afdc05ee6b8fbe9e0ca19f3003382` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/conversion.rs | 33486 | `f37900ebd42eec74d4bed2303c6d031799d42eca21f392ffb66ae376064c3af0` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/data_helper.rs | 42914 | `24f431604013d735654eec72c0fec8e41ff4dd9b3e353dbc0a641450062fa64b` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/declared_size.rs | 39152 | `9d4398a093cbe85806ce7b327b8837502c229fde3051ff303176255f822071f0` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/error.rs | 17368 | `6d4fa87584f3dc60588f83ac2bc359f8b89f6ca2b89b6bbfc34a32f854155faa` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/frame.rs | 59783 | `55fce1dfc160bdff39bb5ea7d9d57b8a7eb0edcc21d94b253544d7f0645e9221` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/ledger_entry.rs | 5565 | `101f183dfa65ec07d52bb1a96f3656de5121a301bcc96000fd058cefa5b39fbf` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/ledger_info_helper.rs | 1502 | `9144a723b7119e868776cb21260b2f44ce286bc6a6485ada29c6133fc71e33ae` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/lifecycle.rs | 26854 | `e842de9f63a3d3f833d460d52914a361026dfd823dc51c5a82ca46fc5a897ee1` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/mem_helper.rs | 18356 | `7572dd84a13b22d152005ea55d3ee37ce2293da6d013382114815b8b9ec1e58e` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/metered_clone.rs | 27328 | `e987eab2736380414d73d6d353743c42410751fac027630a9172fd6e812c1469` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/metered_hash.rs | 2482 | `3792f8eea8df5b983fb363b0a282f8e91e3b7dfca5a424484cb5d3e0ae5c056b` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/metered_map.rs | 15359 | `f81c4b76b8487f4f6d849751cd26353bf8778ecf0916266cf2e5fb09fd2e5b5c` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/metered_vector.rs | 15101 | `01cb08e2b689a539d06d23518fb7f6507be48677e3b30919cd28151d8dd78da5` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/metered_xdr.rs | 2650 | `22e70db0f290b025fb1e992b230564210a7b315c9ea7dca1e3e28609c64b7a52` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/num.rs | 3676 | `db5c486082fc7c58daba77fb9690801c6e68601b3db7a6a2de9ed04590327d3a` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/prng.rs | 8157 | `eeed1bff44661301241a4bd31c87705cc202eb8efd829763646947091bb6de39` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/trace.rs | 13358 | `6de79ddfdcc146c188a6f340329d9ec62dfe7cfea46a534b3d8734e487855226` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/trace/fmt.rs | 8072 | `0436f0f15540985f007b728d426470218ea463ed8b1dde23dedee0c08b986b07` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host/validity.rs | 1818 | `b5c6baa004d08a398e6553f5336c5c1dc2ccb099dfdc0ed708ed967147c883d5` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/host_object.rs | 22173 | `8926312be0368c0fe503793a233cfef2782991f84936befd6dfb9844bff93e40` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/ledger_info.rs | 1348 | `5a7d202b945c0e639624746f926040eb873f640217652d55fb68fbc5acfb1f4c` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/lib.rs | 2295 | `066328815dd01b7616d29bf56f74cf089c53cac95ae66910b44a56befe931cbb` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/macros.rs | 3069 | `40406f573892430b2bdfce358923e0cd47bd06e0c2ab7d472a15f09b9a06b57d` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/storage.rs | 39421 | `03831101eefc0fa9957ec690152f932aec42b3f9b7282e4a60da813dd756e3aa` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/vm.rs | 20023 | `dcaa075b50bb4aa900ef1dec78a715fcdcb2e189f80d61a85cc03aa9d5676ae0` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/vm/dispatch.rs | 13945 | `6814aed8a87857b728a4a0dcffd959df516bad781875fe874ecc035e232e0eae` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/vm/fuel_refillable.rs | 2310 | `b8e65b7971534028a2e4f2e865653cee23252a4b750ba5c9da35071b7b1cb110` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/vm/func_info.rs | 6266 | `80fa97bf3e4b23155b0d52e9694d3f3351f2109f61b7a2bdf1df591f4df0d579` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/vm/module_cache.rs | 7959 | `240ce8aa32e6723bde86891ba02930d7dc723ffee8af1411c9ae9262ed1fcf0e` | 0 |
+| src/rust/soroban/p29/soroban-env-host/src/vm/parsed_module.rs | 31859 | `67900843e0903d307bbd93696950cc9943a79be6b4e55fd7a9a2fb0795e048ce` | 0 |
+| src/rust/soroban/p29/soroban-env-macros/Cargo.toml | 710 | `ceca1d0ef5d050e4122b778a6f922ff9638365556a49398cf57192a0029bb858` | 0 |
+| src/rust/soroban/p29/soroban-env-macros/src/call_macro_with_all_host_functions.rs | 5468 | `c09e407ee43ff22459be37984b927fee60e24fc649950d0c55f349030a11e52c` | 0 |
+| src/rust/soroban/p29/soroban-env-macros/src/lib.rs | 7805 | `a4676ac4c7e6346d85e9a7573766b380e460e5c450b00ef43472ff22d97478a0` | 0 |
+| src/rust/soroban/p29/soroban-env-macros/src/path.rs | 561 | `6d186fe3120e11b1deb22d5faa6005b68ded100c76cfde483d729fe8ea15c813` | 0 |
+| src/rust/soroban/p29/soroban-env-macros/src/synth_wasm_expr_type.rs | 12311 | `350dc56852495c24af799b1398a490f31eba313fc273a106a6997c346b96ed0f` | 0 |
+| src/rust/soroban/p29/soroban-fuzz-targets/Cargo.toml | 689 | `4ce3d833537971984962edf47587336e2dd802640b9dd3993dd91c4091e45564` | 0 |
+| src/rust/soroban/p29/soroban-fuzz-targets/src/expr.rs | 6631 | `a73a323a5cbdb1bc9e48f233acb5098941c4d786b8882c312fdc0d414e604534` | 0 |
+| src/rust/soroban/p29/soroban-fuzz-targets/src/lib.rs | 1150 | `3515e355cf1166e6786fb8bb3de69fad701890bd02e94272eaf08bb05d34eebf` | 0 |
+| src/rust/soroban/p29/soroban-fuzz-targets/src/wasmi.rs | 4166 | `7466fbb5786c8e457ea19c947f1cff7a74b21ee93a477606b082179c21447115` | 0 |
+| src/rust/soroban/p29/soroban-simulation/Cargo.toml | 1049 | `f12c43a7bfbb5def7e8a3d42c3e6f55f7330b10394367ac789eaef38fa50f58b` | 0 |
+| src/rust/soroban/p29/soroban-simulation/src/lib.rs | 253 | `c554a9c4dc9655d33e65137f3e6b8f1335b256da59ea5460150c8b4e37b3b752` | 0 |
+| src/rust/soroban/p29/soroban-simulation/src/network_config.rs | 7233 | `4f94adec79e4ec265a9b3760de3e2e5e39ce08ccf4ed380406f51e6b31ac1bec` | 0 |
+| src/rust/soroban/p29/soroban-simulation/src/resources.rs | 12456 | `35702ace20e4c6712bb4680ab0b6f651749e8cb56367629e2e3daae07718ba03` | 0 |
+| src/rust/soroban/p29/soroban-simulation/src/simulation.rs | 15415 | `7278d70854bd6bed517560045aa282014568533401e5965b8d71813c5f3f40b7` | 0 |
+| src/rust/soroban/p29/soroban-simulation/src/snapshot_source.rs | 9727 | `bb6febacc3e5729108305606c7724931ccc7ef67db9806f2b17f0097810e387c` | 0 |
+| src/rust/soroban/p29/soroban-synth-wasm/Cargo.toml | 809 | `4115f43e6325b4964960785e38559d7295734d4eac2ab7cec49fc33bac039ac5` | 0 |
+| src/rust/soroban/p29/soroban-synth-wasm/src/func_emitter.rs | 15938 | `38d2d41444363114390bd9272701b0441a27402584df4983a08e075b7b9440e2` | 0 |
+| src/rust/soroban/p29/soroban-synth-wasm/src/host_funcs.rs | 3306 | `5e70c2dfd0919f3f262b88e19aaf38b660cde443636533fb8c44bcfc08ba18f5` | 0 |
+| src/rust/soroban/p29/soroban-synth-wasm/src/lib.rs | 1130 | `b94fdbd1d86e3438c269123a6f6c9426e0791bf3b60d81d7b0b40dceb9544328` | 0 |
+| src/rust/soroban/p29/soroban-synth-wasm/src/mod_emitter.rs | 16360 | `cba054710ff6760889e36d128beeca2f4f94fbf1abacd82094daedafddbf0eec` | 0 |
+| src/rust/soroban/p30/.cargo/config.toml | 6685 | `deaae172a164fb2ba5bfa0e6b3658fc8ef043a348c861936762a8a210c213ca0` | 0 |
+| src/rust/soroban/p30/Cargo.lock | 67012 | `0a92c289e8e92833a3be8d35acc40a6dcbafab608d9c357df94151041255530f` | 0 |
+| src/rust/soroban/p30/Cargo.toml | 1729 | `be1cfd6c31d86933cba863b22ebb52a1130bc779f412c95bda1368aacf93f038` | 0 |
+| src/rust/soroban/p30/Makefile | 1610 | `73c8ff2762b6490f992546c9914733620bcd680cc91d79af036a1e190b8b31dc` | 0 |
+| src/rust/soroban/p30/rust-toolchain.toml | 369 | `a93034bc4702710436624ddc42e89325be59ebc8e584e7c58b9b6c00fc2d3b2d` | 0 |
+| src/rust/soroban/p30/soroban-builtin-sdk-macros/Cargo.toml | 554 | `e2e52a67795c6540896ee63bfaf72c0b52ad318e78ca7028a1b02e961d8ff063` | 0 |
+| src/rust/soroban/p30/soroban-builtin-sdk-macros/src/derive_fn.rs | 2815 | `627430878da696e94b872adc29d71390e866277ee7acf6c1b42e7cdd2ccf15a0` | 0 |
+| src/rust/soroban/p30/soroban-builtin-sdk-macros/src/derive_type.rs | 8525 | `459416267127d646b9d105c16c046b210eeb22cd4c482511f268d8396120f215` | 0 |
+| src/rust/soroban/p30/soroban-builtin-sdk-macros/src/lib.rs | 1734 | `7120a6c227f456234536bfef7c7f9d82918a8c89d8c25f3f16eaccc404a79aad` | 0 |
+| src/rust/soroban/p30/soroban-env-common/Cargo.toml | 1521 | `07a820c9c891a409cbe763dfbdb2321d0103fa844ffc2bdefaffaed275a7f2be` | 0 |
+| src/rust/soroban/p30/soroban-env-common/build.rs | 99 | `818b5844721186dd913412974faaff4bb45954e41b2cedeecb4b0a5ddcf90b35` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/bytes.rs | 3066 | `768838872830e2352670e97ad9d9313c24db0efb8854847474739ed33c7c5735` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/compare.rs | 7518 | `a61b9a80f87ee4b47ec8fb731fe2352ab4152941de87c0c3a4d4d032fa2f155e` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/convert.rs | 19786 | `0ec5cb77ee4849bd270ce7ad629c793e921246f7f26e9c5d12bc6f412214b5ab` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/env.rs | 18735 | `d2b81cd30de3099dc714503c6d87904b38d76e5da23a70c33dc9a36e9ead3150` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/error.rs | 15600 | `efd9f516f411d55dd01a22e33f3418068d82c715290382e98a5cba4f58bdc46e` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/hash.rs | 1501 | `15c9e63948d9ce9486581659f1aea95a08eb849416500a0a096f8d9d11ec1350` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/lib.rs | 4018 | `57665754a7a74c76b2f6c90a6f846e45d917eec2b48427f7c606fb8049cf74d2` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/meta.rs | 3279 | `4cd2287db41b82d68928def2b71ad815c1cf3e3ea5efafe8e4f02b9392001c31` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/num.rs | 14398 | `9242b8a3eeb918cbc602ecbb6e185b3d8bc6cacf27bb50d35c7aad767de5ff0c` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/object.rs | 6008 | `8241f6640f0fb0f0fa875fce49490d0fe8247c682a6eeee37391f2d93a4ec8a7` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/option.rs | 907 | `870a61869cabc46e32f50c93605686f4d66f1952bf89f596b8fbfdcaf5deb38e` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/result.rs | 1261 | `d3210db790113cf7950e76c15492358ca9a469159f8dee2c27c2dee91228c4b0` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/storage_type.rs | 1474 | `056d61661c117c628f61dbc1307aa76a72254c69be680d9508f9e5598a977bc0` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/string.rs | 2036 | `13ec3079a2f66e4affb3ecdeba15134f2941ef05076f544a195736dbd64bf8e9` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/symbol.rs | 21593 | `8c11e956065de27f8d67d55eab1fdfacc515d31c57c3e8e30baa5d905d30d68d` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/tuple.rs | 4295 | `fed0d299699f9ad2f429f68199534af4b319cfbc960dfdf488e9dc943fae95ad` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/val.rs | 31320 | `c236111a028b7dcde91dfc1e816ed22f5eabe94b95499d03fccf089a73b6ef8e` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/vmcaller_env.rs | 11627 | `ea4fba3d54f89bdaacb93ba6132955f6b9fb4d78e4d07890adee5cdb6f6da1d8` | 0 |
+| src/rust/soroban/p30/soroban-env-common/src/wrapper_macros.rs | 12097 | `0228b5e35382d4dbca4b760f3f6a57d0a7ecbb9ffa897f16d445c82ce6e63e93` | 0 |
+| src/rust/soroban/p30/soroban-env-guest/Cargo.toml | 625 | `65d7195e1ef69e1cba7c6aabd96072fe37482f0b1c7ecaeb17e17cc38b2ab937` | 0 |
+| src/rust/soroban/p30/soroban-env-guest/src/guest.rs | 16376 | `d837794209e6f0cd20b4ee4de10dd2019417577fab6c6f4866da0397a6add69b` | 0 |
+| src/rust/soroban/p30/soroban-env-guest/src/lib.rs | 561 | `b34cdc92dbf3880bd463d0c82b7df5866ac88d74b8bc42d8a9321eb9104dcfdf` | 0 |
+| src/rust/soroban/p30/soroban-env-host/Cargo.toml | 5123 | `10866901b8a2f16b1876dd7e80ac5cb1c3b08339c6883f76a83c5cfa72a39e87` | 0 |
+| src/rust/soroban/p30/soroban-env-host/build.rs | 283 | `f90c468c4ab2735a8edeca9f82ca31cf327a27fd8baf47f7417dab8653151005` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/auth.rs | 129016 | `8307d3aeaf9c1a7c8199d2107714aff9c298ae299475ec4470ad28ead446e91b` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/bin/main.rs | 1615 | `499367447384bdebd2654a72fe3f3f916e523762b2442e1b8417ea7d98d49e9f` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/budget.rs | 64867 | `2ce3d7ba5c0c1ad1593a4e76c2ab1b7d88d5aede0501e875dd99902f8346fe80` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/budget/dimension.rs | 8056 | `14d8a99a08a0844636e62d66a77e15d9a215929a65bc062777730f88ce532bfe` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/budget/limits.rs | 4658 | `0080964f53ec49d2df64306354887cc5565b2628584e64548126a4b95e2eca1e` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/budget/model.rs | 5668 | `70c47d818a27c286180e758280590839971b0cb071f227d33f96f2e935bcc3c7` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/budget/util.rs | 7351 | `2e16740c47331fe2c88aad6bf3f80ede095f0259e5517cf3ff848a242495a6f9` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/budget/wasmi_helper.rs | 5257 | `72c4869ce8a190b7afb82091692330700c6f43ba984164815d95ca3c1d62b6b3` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts.rs | 560 | `f0bd26290068aff0d567b8e950c3abd9545b9f6fbb50a521001e21f9b3a7ed1e` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/account_contract.rs | 9242 | `7af518b93ec3124d9b38a67a8272e73a7f5af6a5f495e612d08fec87416aad3c` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/base_types.rs | 14101 | `a66d54af8360d2c950f469f7aceb2a5ebb805e716b94b687dc15f366c0900f7d` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/common_types.rs | 3474 | `e70a1ef6507838259fba577aefb9add282e7fe108ea4c98fa79d4b4af50f7348` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/contract_error.rs | 1099 | `f763a1979d169c8df77ece0426b40a29686435b9b5da466243de60fd005761db` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/invoker_contract_auth.rs | 6122 | `f3ae7c92ba3f2e9b80cfee73b1b6eba1b3edffbf2c7d92ee1ec649f618617690` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/stellar_asset_contract.rs | 248 | `944142447b113d671f1e47dc8a2d8191ef4ff11167b793f2a4c2f4d72efc8e4f` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/stellar_asset_contract/admin.rs | 704 | `ad70748dab976704bdf5fa87dfe30c0746280a24eb46c36a9c102aeb1f11980d` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/stellar_asset_contract/allowance.rs | 5164 | `9bb65ada40aa4430359eb27a7e77aed2d90d7d7316e48b99dda71540eecb2fe3` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/stellar_asset_contract/asset_info.rs | 3092 | `9a0583a6bec016f2822bc357baa2cce81c8e4ad3077fd8d5e2100172c0b22def` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/stellar_asset_contract/balance.rs | 39345 | `671ea7ffb78b3c59b97ce417fac9cb5b4a6c8af5a592d8d51bd0b8a344108d29` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/stellar_asset_contract/contract.rs | 14110 | `5fe6f53f7da37861501ae6e6205907f3473679a8cabe1eca61759d50210e997a` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/stellar_asset_contract/event.rs | 4403 | `125cc56ff663883f629520b9ea1fc1978527c61b86867063cd57cba7730b211c` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/stellar_asset_contract/metadata.rs | 6992 | `12ca5219bd19e98b81880a01e5fe99bfffaf1c5d283371bff34961763ac00331` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/stellar_asset_contract/public_types.rs | 1318 | `84834c2fec3c9763ba73d89fdd44db86da9a35400e82401cd5ba04ed03874026` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/stellar_asset_contract/storage_types.rs | 1113 | `655a0cec594b78db2eeccabfe03e27f2ae0537c65729e456b604cbbdb579f298` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/builtin_contracts/storage_utils.rs | 362 | `216d16572291ac021fd3ee7a0ce6d4b1810f8dbee07fc2791bbf32236a75ed10` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/bls12_381.rs | 31382 | `1d75840927326348ef2e75c4e0c8d40106187e942eae5aa6b8a767bd7f4083f2` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/bn254.rs | 22741 | `91d5f195e217783d883732c31e1ce33c318c553663bfcd299805b88b61c94885` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/metered_scalar.rs | 8459 | `b84d9c5e689fd4055ec2de080d3a3c84088943c49d1920bff296d9240f1f833e` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/ml_dsa.rs | 9649 | `106302dab96ec9e9f99551b8b138a585b99bb86982fac5715ff37b99f18d4201` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/mod.rs | 16449 | `cdfde68a22e3fc0acf01d44d0efd9024c1d46802bc1ebf88c1ca3bdac6994af9` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/poseidon/mod.rs | 915 | `a4fc963a5c1761ea73004b2906789078d4eec801d10f63e11c76930a95742ae7` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/poseidon/poseidon.rs | 4398 | `5846c5e04d6bf324f3acf731886de138f0b0885d56231ffd5894267a4979b13e` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/poseidon/poseidon2.rs | 11235 | `7a56d57770d361a570eb485ee8631268ddeade991566f5383b8f99d715ab926e` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/poseidon/poseidon2_params.rs | 4136 | `6af419d0ef7e91cea5a67c0a158fbe72111a50e3fd46ef9fad2be03528f57c48` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/poseidon/poseidon_params.rs | 3957 | `32820b7efefe8f1e3260f5fd710e5e32f3f6cdc865952cf1584dfb638eb9c5bb` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/crypto/poseidon/utils.rs | 1188 | `ad887f21baf85f2221d85818720c5b0705f1b15ca9e4dc52225e38b52685d158` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/e2e_invoke.rs | 50421 | `3ae8d07e58e898ec8144c5127bc3435427d45591fd72c04ca6fe747f66ea0de4` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/events/diagnostic.rs | 5750 | `a66118d5747c50c89b1c7e1fa859b6b43b91f10add59353f274b115e3a171776` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/events/internal.rs | 11050 | `44c6828241d86a89af619d88026b57b38a7915632a8d163716c4afe9ac6743be` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/events/mod.rs | 10348 | `8e8c489af9b03c9783bc9e396e6bd3fbd9d88b26e53ef345c77756af344ab8fe` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/events/system_events.rs | 1356 | `126b8da42733be7deea23b239008eeca261828c191862f26be1d759b82422f53` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/fees.rs | 15773 | `08017d0c144556974f05c7511887c91bdf4f9650772bd1b7bb630667fb3be46b` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host.rs | 143192 | `29dab11703256fe8fa58cf1f76556540325a8ca55beec6f75b75539d0d74f44e` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/comparison.rs | 30570 | `58acd6130f38aa371d8bb78c7780314a1c3afdc05ee6b8fbe9e0ca19f3003382` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/conversion.rs | 34426 | `bccb03358f834c0558e7b077de23643c2a5cb2bbf13b427612c63c34a59a93f4` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/data_helper.rs | 42914 | `24f431604013d735654eec72c0fec8e41ff4dd9b3e353dbc0a641450062fa64b` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/declared_size.rs | 39159 | `d7dba05a3added5b195a2d3985fe7a6261055e30967cb71ccbedcafe54f91e5e` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/error.rs | 17368 | `6d4fa87584f3dc60588f83ac2bc359f8b89f6ca2b89b6bbfc34a32f854155faa` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/frame.rs | 59783 | `55fce1dfc160bdff39bb5ea7d9d57b8a7eb0edcc21d94b253544d7f0645e9221` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/ledger_entry.rs | 5565 | `101f183dfa65ec07d52bb1a96f3656de5121a301bcc96000fd058cefa5b39fbf` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/ledger_info_helper.rs | 1502 | `9144a723b7119e868776cb21260b2f44ce286bc6a6485ada29c6133fc71e33ae` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/lifecycle.rs | 26854 | `e842de9f63a3d3f833d460d52914a361026dfd823dc51c5a82ca46fc5a897ee1` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/mem_helper.rs | 18356 | `7572dd84a13b22d152005ea55d3ee37ce2293da6d013382114815b8b9ec1e58e` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/metered_clone.rs | 27328 | `e987eab2736380414d73d6d353743c42410751fac027630a9172fd6e812c1469` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/metered_hash.rs | 2482 | `3792f8eea8df5b983fb363b0a282f8e91e3b7dfca5a424484cb5d3e0ae5c056b` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/metered_map.rs | 15359 | `f81c4b76b8487f4f6d849751cd26353bf8778ecf0916266cf2e5fb09fd2e5b5c` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/metered_vector.rs | 15101 | `01cb08e2b689a539d06d23518fb7f6507be48677e3b30919cd28151d8dd78da5` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/metered_xdr.rs | 2650 | `22e70db0f290b025fb1e992b230564210a7b315c9ea7dca1e3e28609c64b7a52` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/num.rs | 3676 | `db5c486082fc7c58daba77fb9690801c6e68601b3db7a6a2de9ed04590327d3a` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/prng.rs | 8157 | `eeed1bff44661301241a4bd31c87705cc202eb8efd829763646947091bb6de39` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/trace.rs | 13358 | `6de79ddfdcc146c188a6f340329d9ec62dfe7cfea46a534b3d8734e487855226` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/trace/fmt.rs | 8072 | `0436f0f15540985f007b728d426470218ea463ed8b1dde23dedee0c08b986b07` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host/validity.rs | 1818 | `b5c6baa004d08a398e6553f5336c5c1dc2ccb099dfdc0ed708ed967147c883d5` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/host_object.rs | 22259 | `f48df34cfd08f6a06c2b6a7e34e227524832648db1999792ff3f656d308e916e` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/ledger_info.rs | 1348 | `5a7d202b945c0e639624746f926040eb873f640217652d55fb68fbc5acfb1f4c` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/lib.rs | 2295 | `066328815dd01b7616d29bf56f74cf089c53cac95ae66910b44a56befe931cbb` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/macros.rs | 3069 | `40406f573892430b2bdfce358923e0cd47bd06e0c2ab7d472a15f09b9a06b57d` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/storage.rs | 39421 | `03831101eefc0fa9957ec690152f932aec42b3f9b7282e4a60da813dd756e3aa` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/vm.rs | 20023 | `dcaa075b50bb4aa900ef1dec78a715fcdcb2e189f80d61a85cc03aa9d5676ae0` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/vm/dispatch.rs | 13945 | `6814aed8a87857b728a4a0dcffd959df516bad781875fe874ecc035e232e0eae` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/vm/fuel_refillable.rs | 2310 | `b8e65b7971534028a2e4f2e865653cee23252a4b750ba5c9da35071b7b1cb110` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/vm/func_info.rs | 6266 | `80fa97bf3e4b23155b0d52e9694d3f3351f2109f61b7a2bdf1df591f4df0d579` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/vm/module_cache.rs | 7959 | `240ce8aa32e6723bde86891ba02930d7dc723ffee8af1411c9ae9262ed1fcf0e` | 0 |
+| src/rust/soroban/p30/soroban-env-host/src/vm/parsed_module.rs | 31859 | `67900843e0903d307bbd93696950cc9943a79be6b4e55fd7a9a2fb0795e048ce` | 0 |
+| src/rust/soroban/p30/soroban-env-macros/Cargo.toml | 710 | `ceca1d0ef5d050e4122b778a6f922ff9638365556a49398cf57192a0029bb858` | 0 |
+| src/rust/soroban/p30/soroban-env-macros/src/call_macro_with_all_host_functions.rs | 5468 | `c09e407ee43ff22459be37984b927fee60e24fc649950d0c55f349030a11e52c` | 0 |
+| src/rust/soroban/p30/soroban-env-macros/src/lib.rs | 7805 | `363a909ad723b7b97b568793f865979d935bebe102b055f9ec88daca1bdf2044` | 0 |
+| src/rust/soroban/p30/soroban-env-macros/src/path.rs | 561 | `6d186fe3120e11b1deb22d5faa6005b68ded100c76cfde483d729fe8ea15c813` | 0 |
+| src/rust/soroban/p30/soroban-env-macros/src/synth_wasm_expr_type.rs | 12311 | `350dc56852495c24af799b1398a490f31eba313fc273a106a6997c346b96ed0f` | 0 |
+| src/rust/soroban/p30/soroban-fuzz-targets/Cargo.toml | 689 | `d30c34a4f158a2ccc57a4a4b9f4437edcd1d42e4cb6bb6e7aabc5e9de08bc906` | 0 |
+| src/rust/soroban/p30/soroban-fuzz-targets/src/expr.rs | 6631 | `a73a323a5cbdb1bc9e48f233acb5098941c4d786b8882c312fdc0d414e604534` | 0 |
+| src/rust/soroban/p30/soroban-fuzz-targets/src/lib.rs | 1150 | `3515e355cf1166e6786fb8bb3de69fad701890bd02e94272eaf08bb05d34eebf` | 0 |
+| src/rust/soroban/p30/soroban-fuzz-targets/src/wasmi.rs | 4166 | `7466fbb5786c8e457ea19c947f1cff7a74b21ee93a477606b082179c21447115` | 0 |
+| src/rust/soroban/p30/soroban-simulation/Cargo.toml | 1049 | `f12c43a7bfbb5def7e8a3d42c3e6f55f7330b10394367ac789eaef38fa50f58b` | 0 |
+| src/rust/soroban/p30/soroban-simulation/src/lib.rs | 253 | `c554a9c4dc9655d33e65137f3e6b8f1335b256da59ea5460150c8b4e37b3b752` | 0 |
+| src/rust/soroban/p30/soroban-simulation/src/network_config.rs | 7233 | `4f94adec79e4ec265a9b3760de3e2e5e39ce08ccf4ed380406f51e6b31ac1bec` | 0 |
+| src/rust/soroban/p30/soroban-simulation/src/resources.rs | 12456 | `35702ace20e4c6712bb4680ab0b6f651749e8cb56367629e2e3daae07718ba03` | 0 |
+| src/rust/soroban/p30/soroban-simulation/src/simulation.rs | 15415 | `7278d70854bd6bed517560045aa282014568533401e5965b8d71813c5f3f40b7` | 0 |
+| src/rust/soroban/p30/soroban-simulation/src/snapshot_source.rs | 9727 | `bb6febacc3e5729108305606c7724931ccc7ef67db9806f2b17f0097810e387c` | 0 |
+| src/rust/soroban/p30/soroban-synth-wasm/Cargo.toml | 809 | `4115f43e6325b4964960785e38559d7295734d4eac2ab7cec49fc33bac039ac5` | 0 |
+| src/rust/soroban/p30/soroban-synth-wasm/src/func_emitter.rs | 15938 | `38d2d41444363114390bd9272701b0441a27402584df4983a08e075b7b9440e2` | 0 |
+| src/rust/soroban/p30/soroban-synth-wasm/src/host_funcs.rs | 3306 | `5e70c2dfd0919f3f262b88e19aaf38b660cde443636533fb8c44bcfc08ba18f5` | 0 |
+| src/rust/soroban/p30/soroban-synth-wasm/src/lib.rs | 1130 | `b94fdbd1d86e3438c269123a6f6c9426e0791bf3b60d81d7b0b40dceb9544328` | 0 |
+| src/rust/soroban/p30/soroban-synth-wasm/src/mod_emitter.rs | 16360 | `cba054710ff6760889e36d128beeca2f4f94fbf1abacd82094daedafddbf0eec` | 0 |

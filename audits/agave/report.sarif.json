@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.44.4",
+          "version": "1.57.0",
           "rules": [
             {
               "id": "DEP-KNOWN-ADVISORY",
@@ -39,7 +39,7 @@
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
               "shortDescription": {
-                "text": "Квантово-уязвимый ElGamal: обёртка ключей и шифрование хранимых данных (1 файл(ов))"
+                "text": "Квантово-уязвимый EC-ElGamal: обёртка ключей и шифрование данных (1 файл(ов))"
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -53,10 +53,10 @@
                 "security-severity": "5.0"
               },
               "fullDescription": {
-                "text": "9 упоминаний ElGamal в 1 файл(ах), например zk-token-sdk/src/encryption/elgamal.rs:88. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование хранимых данных. Ключи или данные, зашифрованные на эти открытые ключи, хранятся: кто скопирует их сейчас, расшифрует, когда появится CRQC («собери сейчас — расшифруй потом»). Оборачивайте ключи ML-KEM или гибридным KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи; для данных, которые уже могли скопировать, нужна отдельная оценка. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
+                "text": "9 упоминаний EC-ElGamal в 1 файл(ах), например zk-token-sdk/src/encryption/elgamal.rs:88. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование данных. Кто скопирует сейчас ключи или данные, зашифрованные на эти открытые ключи, — из хранилища или по пути, — расшифрует их, когда появится CRQC («собери сейчас — расшифруй потом»). Шифруйте на ML-KEM или гибридный KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи, если они есть; для данных, которые уже могли скопировать, нужна отдельная оценка. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
               },
               "help": {
-                "text": "9 упоминаний ElGamal в 1 файл(ах), например zk-token-sdk/src/encryption/elgamal.rs:88. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование хранимых данных. Ключи или данные, зашифрованные на эти открытые ключи, хранятся: кто скопирует их сейчас, расшифрует, когда появится CRQC («собери сейчас — расшифруй потом»). Оборачивайте ключи ML-KEM или гибридным KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи; для данных, которые уже могли скопировать, нужна отдельная оценка. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
+                "text": "9 упоминаний EC-ElGamal в 1 файл(ах), например zk-token-sdk/src/encryption/elgamal.rs:88. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование данных. Кто скопирует сейчас ключи или данные, зашифрованные на эти открытые ключи, — из хранилища или по пути, — расшифрует их, когда появится CRQC («собери сейчас — расшифруй потом»). Шифруйте на ML-KEM или гибридный KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи, если они есть; для данных, которые уже могли скопировать, нужна отдельная оценка. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
@@ -84,6 +84,31 @@
                 "text": "rustls до 0.23 (только ring) в Cargo.toml:289: настроенный обмен ключами (ring) не содержит гибридной группы ML-KEM, например X25519MLKEM768 (RFC 10024), поэтому рукопожатие не может её согласовать. Обновите rustls до 0.23 или новее с провайдером aws-lc-rs и функцией prefer-post-quantum. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Прочитаны только код и манифесты: развёрнутые версии библиотек и настройки вне кода (окружение, флаги запуска) не определялись."
               },
               "helpUri": "https://www.rfc-editor.org/rfc/rfc10024"
+            },
+            {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Размеры подписей и ключей заданы без названия алгоритма: мест — 7"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "3.0"
+              },
+              "fullDescription": {
+                "text": "Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 7, файлов: 5. Уровни: контракты и программы в блокчейне, код. Первое место — sdk/program/src/pubkey.rs:21. В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы. Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта."
+              },
+              "help": {
+                "text": "Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 7, файлов: 5. Уровни: контракты и программы в блокчейне, код. Первое место — sdk/program/src/pubkey.rs:21. В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы. Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
             },
             {
               "id": "DEP-ADVISORY-UNRATED",
@@ -139,7 +164,7 @@
               "id": "DEP-ADVISORY-DEV",
               "name": "DepAdvisoryDev",
               "shortDescription": {
-                "text": "241 бюллетеней в 74 пакет(ах) npm, нужных только для разработки или сборки"
+                "text": "253 бюллетеней в 76 пакет(ах) npm, нужных только для разработки или сборки"
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -153,10 +178,10 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "OSV.dev сообщает 241 бюллетеней (129 с оценкой high или critical) для 74 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (docs/package-lock.json): например, @babel/core@7.12.9 [build]: GHSA-4x5r-pxfx-6jf8; @babel/core@7.19.6 [build]: GHSA-4x5r-pxfx-6jf8; @babel/helpers@7.19.4 [build]: GHSA-968p-4wvh-cqc8; @babel/plugin-transform-modules-systemjs@7.19.6 [build]: GHSA-fv7c-fp4j-7gwp; @babel/runtime@7.19.4 [build]: GHSA-968p-4wvh-cqc8. В доказательстве перечислено 223 из них: отчёт перечисляет не больше 20 бюллетеней на пакет, а на OSV.dev их 23 у axios@0.25.0, 29 у node-forge@1.3.1 и 26 у tar@4.4.19. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в з…"
+                "text": "OSV.dev сообщает 253 бюллетеней (133 с оценкой high или critical) для 76 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (docs/package-lock.json): например, @babel/core@7.12.9 [build]: GHSA-4x5r-pxfx-6jf8; @babel/core@7.19.6 [build]: GHSA-4x5r-pxfx-6jf8; @babel/helpers@7.19.4 [build]: GHSA-968p-4wvh-cqc8; @babel/plugin-transform-modules-systemjs@7.19.6 [build]: GHSA-fv7c-fp4j-7gwp; @babel/runtime@7.19.4 [build]: GHSA-968p-4wvh-cqc8. В доказательстве перечислено 234 из них: отчёт перечисляет не больше 20 бюллетеней на пакет, а на OSV.dev их 24 у axios@0.25.0, 29 у node-forge@1.3.1 и 26 у tar@4.4.19. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в з…"
               },
               "help": {
-                "text": "OSV.dev сообщает 241 бюллетеней (129 с оценкой high или critical) для 74 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (docs/package-lock.json): например, @babel/core@7.12.9 [build]: GHSA-4x5r-pxfx-6jf8; @babel/core@7.19.6 [build]: GHSA-4x5r-pxfx-6jf8; @babel/helpers@7.19.4 [build]: GHSA-968p-4wvh-cqc8; @babel/plugin-transform-modules-systemjs@7.19.6 [build]: GHSA-fv7c-fp4j-7gwp; @babel/runtime@7.19.4 [build]: GHSA-968p-4wvh-cqc8. В доказательстве перечислено 223 из них: отчёт перечисляет не больше 20 бюллетеней на пакет, а на OSV.dev их 23 у axios@0.25.0, 29 у node-forge@1.3.1 и 26 у tar@4.4.19. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
+                "text": "OSV.dev сообщает 253 бюллетеней (133 с оценкой high или critical) для 76 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (docs/package-lock.json): например, @babel/core@7.12.9 [build]: GHSA-4x5r-pxfx-6jf8; @babel/core@7.19.6 [build]: GHSA-4x5r-pxfx-6jf8; @babel/helpers@7.19.4 [build]: GHSA-968p-4wvh-cqc8; @babel/plugin-transform-modules-systemjs@7.19.6 [build]: GHSA-fv7c-fp4j-7gwp; @babel/runtime@7.19.4 [build]: GHSA-968p-4wvh-cqc8. В доказательстве перечислено 234 из них: отчёт перечисляет не больше 20 бюллетеней на пакет, а на OSV.dev их 24 у axios@0.25.0, 29 у node-forge@1.3.1 и 26 у tar@4.4.19. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
               },
               "helpUri": "https://osv.dev/"
             },
@@ -200,7 +225,7 @@
             "qsiFindingKey/v1": "2156fddb2e7f128e54332657b24ea4bf"
           },
           "properties": {
-            "qsiId": "QSI-2026-62190",
+            "qsiId": "QSI-2026-70258",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -218,7 +243,7 @@
             "qsiFindingKey/v1": "1bd37688010739263d283ef5f22ae59a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62191",
+            "qsiId": "QSI-2026-70259",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -236,7 +261,7 @@
             "qsiFindingKey/v1": "de40ffc13ee60bc01ded702b56bf5d7b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62219",
+            "qsiId": "QSI-2026-70287",
             "severity": "high",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -254,7 +279,7 @@
             "qsiFindingKey/v1": "83d164a3f21e7dfa026a2d053eb86e40"
           },
           "properties": {
-            "qsiId": "QSI-2026-62208",
+            "qsiId": "QSI-2026-70276",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -272,7 +297,7 @@
             "qsiFindingKey/v1": "7b933337c3932c612ba7265a74b6227a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62154",
+            "qsiId": "QSI-2026-70222",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -290,7 +315,7 @@
             "qsiFindingKey/v1": "7b933337c3932c612ba7265a74b6227a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62155",
+            "qsiId": "QSI-2026-70223",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -308,7 +333,7 @@
             "qsiFindingKey/v1": "6f42502cb5eeb8f316e35896e0476819"
           },
           "properties": {
-            "qsiId": "QSI-2026-62156",
+            "qsiId": "QSI-2026-70224",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -326,7 +351,7 @@
             "qsiFindingKey/v1": "fccb1b4397447154ed1e60a2b15ea4b2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62158",
+            "qsiId": "QSI-2026-70226",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -344,7 +369,7 @@
             "qsiFindingKey/v1": "926f1a6b627311fa758c7794bd43f15d"
           },
           "properties": {
-            "qsiId": "QSI-2026-62160",
+            "qsiId": "QSI-2026-70228",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -362,7 +387,7 @@
             "qsiFindingKey/v1": "c2c7f55f264ba1c2b08a407506bcb98f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62203",
+            "qsiId": "QSI-2026-70271",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -380,7 +405,7 @@
             "qsiFindingKey/v1": "e1f38e8ffdcdb1df8ded424fe0032ad2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62214",
+            "qsiId": "QSI-2026-70282",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -398,7 +423,7 @@
             "qsiFindingKey/v1": "e670838caa3c6871cbba6c50a36ebda3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62218",
+            "qsiId": "QSI-2026-70286",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -416,7 +441,7 @@
             "qsiFindingKey/v1": "079e87103b17ac0ef927dd10cc682c34"
           },
           "properties": {
-            "qsiId": "QSI-2026-62220",
+            "qsiId": "QSI-2026-70288",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -428,13 +453,13 @@
           "ruleIndex": 1,
           "level": "warning",
           "message": {
-            "text": "Квантово-уязвимый ElGamal: обёртка ключей и шифрование хранимых данных (1 файл(ов))"
+            "text": "Квантово-уязвимый EC-ElGamal: обёртка ключей и шифрование данных (1 файл(ов))"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "0904b31236bfd574348786617dde92ca"
+            "qsiFindingKey/v1": "efdc4d587b2d71d3dce86b3cee0780ad"
           },
           "properties": {
-            "qsiId": "QSI-2026-62142",
+            "qsiId": "QSI-2026-70210",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -452,7 +477,7 @@
             "qsiFindingKey/v1": "7fc21f856bfdeff47991cbd6a67b7748"
           },
           "properties": {
-            "qsiId": "QSI-2026-62135",
+            "qsiId": "QSI-2026-70202",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -470,7 +495,7 @@
             "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
           },
           "properties": {
-            "qsiId": "QSI-2026-62137",
+            "qsiId": "QSI-2026-70204",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -488,7 +513,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62140",
+            "qsiId": "QSI-2026-70207",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -506,7 +531,7 @@
             "qsiFindingKey/v1": "165b56bf80c5202d2b78b049308c9f0c"
           },
           "properties": {
-            "qsiId": "QSI-2026-62141",
+            "qsiId": "QSI-2026-70208",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -524,7 +549,7 @@
             "qsiFindingKey/v1": "4401bcd6c35be444dde0ac6ac85e5fc3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62143",
+            "qsiId": "QSI-2026-70209",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -536,13 +561,13 @@
           "ruleIndex": 1,
           "level": "warning",
           "message": {
-            "text": "Квантово-уязвимый ElGamal: роль не определена (4 файл(ов))"
+            "text": "Квантово-уязвимый EC-ElGamal: роль не определена (4 файл(ов))"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "0bd5c25f34e48d0bbfdf54b444dd5c8a"
+            "qsiFindingKey/v1": "fa34198662ed4654d505a0eac8a789b5"
           },
           "properties": {
-            "qsiId": "QSI-2026-62136",
+            "qsiId": "QSI-2026-70203",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -554,13 +579,13 @@
           "ruleIndex": 1,
           "level": "warning",
           "message": {
-            "text": "Квантово-уязвимый Ed25519: роль не определена (12 файл(ов))"
+            "text": "Квантово-уязвимый Ed25519: роль не определена (14 файл(ов))"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-62138",
+            "qsiId": "QSI-2026-70205",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -578,7 +603,7 @@
             "qsiFindingKey/v1": "b58a222ac9ad4ea99637f155e5fe9d0f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62139",
+            "qsiId": "QSI-2026-70206",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -596,7 +621,7 @@
             "qsiFindingKey/v1": "99a0fc39f9471f2b85ba20b7d5d1f84a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62144",
+            "qsiId": "QSI-2026-70211",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -614,7 +639,7 @@
             "qsiFindingKey/v1": "1ff71c5f47e886ec159cdfdb481fb15d"
           },
           "properties": {
-            "qsiId": "QSI-2026-62161",
+            "qsiId": "QSI-2026-70229",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -632,7 +657,7 @@
             "qsiFindingKey/v1": "e4c33801efb9ac94121b21621343396a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62164",
+            "qsiId": "QSI-2026-70232",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -650,7 +675,7 @@
             "qsiFindingKey/v1": "e4c33801efb9ac94121b21621343396a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62165",
+            "qsiId": "QSI-2026-70233",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -668,7 +693,7 @@
             "qsiFindingKey/v1": "fe9c4ddc901f14f3269d4e44ef7f9fb7"
           },
           "properties": {
-            "qsiId": "QSI-2026-62198",
+            "qsiId": "QSI-2026-70266",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -686,7 +711,7 @@
             "qsiFindingKey/v1": "fe9c4ddc901f14f3269d4e44ef7f9fb7"
           },
           "properties": {
-            "qsiId": "QSI-2026-62200",
+            "qsiId": "QSI-2026-70268",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -704,7 +729,7 @@
             "qsiFindingKey/v1": "2ac8c159371cd6957a4d2f0c1eb519e1"
           },
           "properties": {
-            "qsiId": "QSI-2026-62221",
+            "qsiId": "QSI-2026-70289",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -722,7 +747,7 @@
             "qsiFindingKey/v1": "80bdc6bcfdc19c5bcf7bd5f8f208abff"
           },
           "properties": {
-            "qsiId": "QSI-2026-62245",
+            "qsiId": "QSI-2026-70313",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -740,7 +765,7 @@
             "qsiFindingKey/v1": "2eda64e1c30707135339d8ced1e60af9"
           },
           "properties": {
-            "qsiId": "QSI-2026-62149",
+            "qsiId": "QSI-2026-70217",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -758,7 +783,7 @@
             "qsiFindingKey/v1": "43eeea5cb851368e9dc81a2f2fc1edbd"
           },
           "properties": {
-            "qsiId": "QSI-2026-62184",
+            "qsiId": "QSI-2026-70252",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -776,7 +801,7 @@
             "qsiFindingKey/v1": "de9d6880ad9a2af6ca3b69562ca270b4"
           },
           "properties": {
-            "qsiId": "QSI-2026-62196",
+            "qsiId": "QSI-2026-70264",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -794,7 +819,7 @@
             "qsiFindingKey/v1": "de9d6880ad9a2af6ca3b69562ca270b4"
           },
           "properties": {
-            "qsiId": "QSI-2026-62197",
+            "qsiId": "QSI-2026-70265",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -812,7 +837,7 @@
             "qsiFindingKey/v1": "a625843e4ccee480286593d731d4b2c1"
           },
           "properties": {
-            "qsiId": "QSI-2026-62201",
+            "qsiId": "QSI-2026-70269",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -830,7 +855,7 @@
             "qsiFindingKey/v1": "d4c7cf2a81d03919d11f20e7dc08e38b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62204",
+            "qsiId": "QSI-2026-70272",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -848,7 +873,7 @@
             "qsiFindingKey/v1": "0c214321e3e7ce2b7c0a2531f71801b7"
           },
           "properties": {
-            "qsiId": "QSI-2026-62205",
+            "qsiId": "QSI-2026-70273",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -866,7 +891,7 @@
             "qsiFindingKey/v1": "dd24d41084302c29abc1e0a9f75852d5"
           },
           "properties": {
-            "qsiId": "QSI-2026-62239",
+            "qsiId": "QSI-2026-70307",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -884,10 +909,28 @@
             "qsiFindingKey/v1": "0c05bd849721c5d4e1327e2e0cb83e84"
           },
           "properties": {
-            "qsiId": "QSI-2026-62246",
+            "qsiId": "QSI-2026-70314",
             "severity": "low",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Размеры подписей и ключей заданы без названия алгоритма: мест — 7"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-70212",
+            "severity": "low",
+            "confidence": "medium",
+            "classification": "improvement",
             "security-severity": "3.0"
           }
         },
@@ -902,7 +945,7 @@
             "qsiFindingKey/v1": "adfdacaa53c3495b24ba7e9605f21234"
           },
           "properties": {
-            "qsiId": "QSI-2026-62209",
+            "qsiId": "QSI-2026-70277",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -920,7 +963,7 @@
             "qsiFindingKey/v1": "9c88680942853d4dd027ebd090f613d7"
           },
           "properties": {
-            "qsiId": "QSI-2026-62210",
+            "qsiId": "QSI-2026-70278",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -938,7 +981,7 @@
             "qsiFindingKey/v1": "c4d28076ad96dc58706ae85a13b98936"
           },
           "properties": {
-            "qsiId": "QSI-2026-62222",
+            "qsiId": "QSI-2026-70290",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -956,7 +999,7 @@
             "qsiFindingKey/v1": "c4d28076ad96dc58706ae85a13b98936"
           },
           "properties": {
-            "qsiId": "QSI-2026-62248",
+            "qsiId": "QSI-2026-70316",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -974,7 +1017,7 @@
             "qsiFindingKey/v1": "c65e4355883a374b6cbcb4e457f78ffa"
           },
           "properties": {
-            "qsiId": "QSI-2026-62169",
+            "qsiId": "QSI-2026-70237",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -983,7 +1026,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "h2 0.3.24 затронут RUSTSEC-2026-0258 (без оценки серьёзности) (dependency: crates.io/h2@0.3.24)"
@@ -992,7 +1035,7 @@
             "qsiFindingKey/v1": "39a5d837e386bcefe64c321f97b1e5db"
           },
           "properties": {
-            "qsiId": "QSI-2026-62162",
+            "qsiId": "QSI-2026-70230",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1001,7 +1044,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "im 15.1.0 затронут RUSTSEC-2023-0126 (без оценки серьёзности) (dependency: crates.io/im@15.1.0)"
@@ -1010,7 +1053,7 @@
             "qsiFindingKey/v1": "a9628d49ac341d9670dbb27743707f2f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62166",
+            "qsiId": "QSI-2026-70234",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1019,7 +1062,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "libz-sys 1.1.3 затронут RUSTSEC-2026-0418 (без оценки серьёзности) (dependency: crates.io/libz-sys@1.1.3)"
@@ -1028,7 +1071,7 @@
             "qsiFindingKey/v1": "131155ea58c3e2fbe4aa192d418e1a3b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62171",
+            "qsiId": "QSI-2026-70239",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1037,7 +1080,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "lru 0.7.8 затронут RUSTSEC-2026-0253 (без оценки серьёзности) (dependency: crates.io/lru@0.7.8)"
@@ -1046,7 +1089,7 @@
             "qsiFindingKey/v1": "a99cb340246a5baec640a7f8aa0fb8b1"
           },
           "properties": {
-            "qsiId": "QSI-2026-62172",
+            "qsiId": "QSI-2026-70240",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1055,7 +1098,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "quinn-proto 0.10.6 затронут RUSTSEC-2026-0338 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.10.6)"
@@ -1064,7 +1107,7 @@
             "qsiFindingKey/v1": "d3ca7fccd21f67bd5f8f9561c7543a2c"
           },
           "properties": {
-            "qsiId": "QSI-2026-62192",
+            "qsiId": "QSI-2026-70260",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1073,7 +1116,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "quinn-proto 0.10.6 затронут RUSTSEC-2026-0339 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.10.6)"
@@ -1082,7 +1125,7 @@
             "qsiFindingKey/v1": "654eafedce8c5c17c2ce41da18ded4ea"
           },
           "properties": {
-            "qsiId": "QSI-2026-62193",
+            "qsiId": "QSI-2026-70261",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1091,7 +1134,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "quinn-proto 0.10.6 затронут RUSTSEC-2026-0342 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.10.6)"
@@ -1100,7 +1143,7 @@
             "qsiFindingKey/v1": "39f30a2a3ec7f5404ef71baf0e11c67a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62194",
+            "qsiId": "QSI-2026-70262",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1109,7 +1152,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "quinn-udp 0.4.0 затронут RUSTSEC-2026-0538 (CVE-2026-145181) (без оценки серьёзности) (dependency: crates.io/quinn-udp@0.4.0)"
@@ -1118,7 +1161,7 @@
             "qsiFindingKey/v1": "db6b275072f2fd1b7bec0bbdaad82232"
           },
           "properties": {
-            "qsiId": "QSI-2026-62195",
+            "qsiId": "QSI-2026-70263",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1127,7 +1170,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "rustls-webpki 0.101.7 затронут RUSTSEC-2026-0382 (CVE-2026-111943) (без оценки серьёзности) (dependency: crates.io/rustls-webpki@0.101.7)"
@@ -1136,7 +1179,7 @@
             "qsiFindingKey/v1": "ba8434a29ae02f313b720c0655582a47"
           },
           "properties": {
-            "qsiId": "QSI-2026-62211",
+            "qsiId": "QSI-2026-70279",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1145,7 +1188,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "serde_json 1.0.114 затронут RUSTSEC-2026-0650 (без оценки серьёзности) (dependency: crates.io/serde_json@1.0.114)"
@@ -1154,7 +1197,7 @@
             "qsiFindingKey/v1": "aa64e16edf3b1c649ccc5b08023b50ff"
           },
           "properties": {
-            "qsiId": "QSI-2026-62212",
+            "qsiId": "QSI-2026-70280",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1163,7 +1206,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "serde_json 1.0.114 затронут RUSTSEC-2026-0659 (без оценки серьёзности) (dependency: crates.io/serde_json@1.0.114)"
@@ -1172,7 +1215,7 @@
             "qsiFindingKey/v1": "da97bed576c06da3f947952354765883"
           },
           "properties": {
-            "qsiId": "QSI-2026-62213",
+            "qsiId": "QSI-2026-70281",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1181,7 +1224,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "sized-chunks 0.6.5 затронут RUSTSEC-2026-0255 (без оценки серьёзности) (dependency: crates.io/sized-chunks@0.6.5)"
@@ -1190,7 +1233,7 @@
             "qsiFindingKey/v1": "018daf3521d5ac70bd7d8f6c3a8a8dbd"
           },
           "properties": {
-            "qsiId": "QSI-2026-62216",
+            "qsiId": "QSI-2026-70284",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1199,7 +1242,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "solana_rbpf 0.8.0 затронут RUSTSEC-2026-0191 (без оценки серьёзности) (dependency: crates.io/solana_rbpf@0.8.0)"
@@ -1208,7 +1251,7 @@
             "qsiFindingKey/v1": "b54c8d21bb8b349d200f2b6c94babe5a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62217",
+            "qsiId": "QSI-2026-70285",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1217,7 +1260,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "url 1.7.2 затронут RUSTSEC-2026-0592 (без оценки серьёзности) (dependency: crates.io/url@1.7.2)"
@@ -1226,7 +1269,7 @@
             "qsiFindingKey/v1": "e0b513f89662ae90e9b5a3a3b124563f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62224",
+            "qsiId": "QSI-2026-70292",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1235,7 +1278,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "url 2.5.0 затронут RUSTSEC-2026-0592 (без оценки серьёзности) (dependency: crates.io/url@2.5.0)"
@@ -1244,7 +1287,7 @@
             "qsiFindingKey/v1": "e0b513f89662ae90e9b5a3a3b124563f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62225",
+            "qsiId": "QSI-2026-70293",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1253,7 +1296,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "webpki-roots 0.24.0 затронут RUSTSEC-2026-0381 (CVE-2026-111943) (без оценки серьёзности) (dependency: crates.io/webpki-roots@0.24.0)"
@@ -1262,7 +1305,7 @@
             "qsiFindingKey/v1": "75ea72e743b02165442bef2814615a03"
           },
           "properties": {
-            "qsiId": "QSI-2026-62226",
+            "qsiId": "QSI-2026-70294",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1271,7 +1314,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "webpki-roots 0.25.2 затронут RUSTSEC-2026-0381 (CVE-2026-111943) (без оценки серьёзности) (dependency: crates.io/webpki-roots@0.25.2)"
@@ -1280,7 +1323,7 @@
             "qsiFindingKey/v1": "75ea72e743b02165442bef2814615a03"
           },
           "properties": {
-            "qsiId": "QSI-2026-62227",
+            "qsiId": "QSI-2026-70295",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1289,7 +1332,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "zstd-safe 5.0.1+zstd.1.5.2 затронут RUSTSEC-2026-0395 (без оценки серьёзности) (dependency: crates.io/zstd-safe@5.0.1+zstd.1.5.2)"
@@ -1298,7 +1341,7 @@
             "qsiFindingKey/v1": "64c1fd5f38431b58ce6bc40e7e4e227e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62229",
+            "qsiId": "QSI-2026-70297",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1307,7 +1350,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "zstd-safe 5.0.1+zstd.1.5.2 затронут RUSTSEC-2026-0397 (без оценки серьёзности) (dependency: crates.io/zstd-safe@5.0.1+zstd.1.5.2)"
@@ -1316,7 +1359,7 @@
             "qsiFindingKey/v1": "d382b3b77376d5f430467a2dda781ead"
           },
           "properties": {
-            "qsiId": "QSI-2026-62230",
+            "qsiId": "QSI-2026-70298",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1325,7 +1368,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "zstd-safe 5.0.1+zstd.1.5.2 затронут RUSTSEC-2026-0399 (без оценки серьёзности) (dependency: crates.io/zstd-safe@5.0.1+zstd.1.5.2)"
@@ -1334,7 +1377,7 @@
             "qsiFindingKey/v1": "af7099f6a028cb26db55b7dda7ed86ea"
           },
           "properties": {
-            "qsiId": "QSI-2026-62231",
+            "qsiId": "QSI-2026-70299",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1343,7 +1386,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "zstd-safe 5.0.1+zstd.1.5.2 затронут RUSTSEC-2026-0400 (без оценки серьёзности) (dependency: crates.io/zstd-safe@5.0.1+zstd.1.5.2)"
@@ -1352,7 +1395,7 @@
             "qsiFindingKey/v1": "f9c8da51df1c7bb095d219042d1c82ee"
           },
           "properties": {
-            "qsiId": "QSI-2026-62232",
+            "qsiId": "QSI-2026-70300",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1361,7 +1404,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "zstd-safe 5.0.1+zstd.1.5.2 затронут RUSTSEC-2026-0401 (без оценки серьёзности) (dependency: crates.io/zstd-safe@5.0.1+zstd.1.5.2)"
@@ -1370,7 +1413,7 @@
             "qsiFindingKey/v1": "d6ac7e8d63f0f129f6fc20b7d503cca8"
           },
           "properties": {
-            "qsiId": "QSI-2026-62233",
+            "qsiId": "QSI-2026-70301",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1379,7 +1422,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "zstd-safe 5.0.1+zstd.1.5.2 затронут RUSTSEC-2026-0402 (без оценки серьёзности) (dependency: crates.io/zstd-safe@5.0.1+zstd.1.5.2)"
@@ -1388,7 +1431,7 @@
             "qsiFindingKey/v1": "6f7f35cf9b55ea6dc2311fe171f62a01"
           },
           "properties": {
-            "qsiId": "QSI-2026-62234",
+            "qsiId": "QSI-2026-70302",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1397,7 +1440,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "zstd-safe 5.0.1+zstd.1.5.2 затронут RUSTSEC-2026-0403 (без оценки серьёзности) (dependency: crates.io/zstd-safe@5.0.1+zstd.1.5.2)"
@@ -1406,7 +1449,7 @@
             "qsiFindingKey/v1": "29aeb0f151232cc86bd2fd6047e19579"
           },
           "properties": {
-            "qsiId": "QSI-2026-62235",
+            "qsiId": "QSI-2026-70303",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1415,7 +1458,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "zstd-safe 5.0.1+zstd.1.5.2 затронут RUSTSEC-2026-0404 (без оценки серьёзности) (dependency: crates.io/zstd-safe@5.0.1+zstd.1.5.2)"
@@ -1424,7 +1467,7 @@
             "qsiFindingKey/v1": "93aaa6f71615d11ec32093f39cfdd5ed"
           },
           "properties": {
-            "qsiId": "QSI-2026-62236",
+            "qsiId": "QSI-2026-70304",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1433,7 +1476,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "zstd-safe 5.0.1+zstd.1.5.2 затронут RUSTSEC-2026-0406 (без оценки серьёзности) (dependency: crates.io/zstd-safe@5.0.1+zstd.1.5.2)"
@@ -1442,7 +1485,7 @@
             "qsiFindingKey/v1": "71976817d2bf587b4a2e06fc1dbdab81"
           },
           "properties": {
-            "qsiId": "QSI-2026-62237",
+            "qsiId": "QSI-2026-70305",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1451,7 +1494,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "crossbeam-epoch 0.9.5 затронут RUSTSEC-2026-0204 (без оценки серьёзности) (dependency: crates.io/crossbeam-epoch@0.9.5)"
@@ -1460,7 +1503,7 @@
             "qsiFindingKey/v1": "448a6164ab26507814c597ba435e2257"
           },
           "properties": {
-            "qsiId": "QSI-2026-62238",
+            "qsiId": "QSI-2026-70306",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1469,7 +1512,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "curve25519-dalek 3.2.1 затронут RUSTSEC-2026-0620 (без оценки серьёзности) (dependency: crates.io/curve25519-dalek@3.2.1)"
@@ -1478,7 +1521,7 @@
             "qsiFindingKey/v1": "f282490ece94d59a79ff5c3c532eea4f"
           },
           "properties": {
-            "qsiId": "QSI-2026-62240",
+            "qsiId": "QSI-2026-70308",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1487,7 +1530,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "libz-sys 1.1.5 затронут RUSTSEC-2026-0418 (без оценки серьёзности) (dependency: crates.io/libz-sys@1.1.5)"
@@ -1496,7 +1539,7 @@
             "qsiFindingKey/v1": "131155ea58c3e2fbe4aa192d418e1a3b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62244",
+            "qsiId": "QSI-2026-70312",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1514,7 +1557,7 @@
             "qsiFindingKey/v1": "182506c9252588271e40dc0357072eba"
           },
           "properties": {
-            "qsiId": "QSI-2026-62176",
+            "qsiId": "QSI-2026-70244",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1532,7 +1575,7 @@
             "qsiFindingKey/v1": "03a6f0a6cee994007876d30d23ac7ee2"
           },
           "properties": {
-            "qsiId": "QSI-2026-62177",
+            "qsiId": "QSI-2026-70245",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1550,7 +1593,7 @@
             "qsiFindingKey/v1": "0933c38dbc506192441b5e32db4caefe"
           },
           "properties": {
-            "qsiId": "QSI-2026-62178",
+            "qsiId": "QSI-2026-70246",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1568,7 +1611,7 @@
             "qsiFindingKey/v1": "420f79409eb5af40269803a25708bd3a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62179",
+            "qsiId": "QSI-2026-70247",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1586,7 +1629,7 @@
             "qsiFindingKey/v1": "ebe3fea6258d403ad92ebc5496b5fe3b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62180",
+            "qsiId": "QSI-2026-70248",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1604,7 +1647,7 @@
             "qsiFindingKey/v1": "137148b4c898a24cd968b7d3f677caed"
           },
           "properties": {
-            "qsiId": "QSI-2026-62181",
+            "qsiId": "QSI-2026-70249",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1622,7 +1665,7 @@
             "qsiFindingKey/v1": "614954de2744c90b3a8d646e713bd421"
           },
           "properties": {
-            "qsiId": "QSI-2026-62182",
+            "qsiId": "QSI-2026-70250",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1640,7 +1683,7 @@
             "qsiFindingKey/v1": "85d843ef078c2ac4839dbec13059e31a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62183",
+            "qsiId": "QSI-2026-70251",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1658,7 +1701,7 @@
             "qsiFindingKey/v1": "755363ff9b962e864cbfb3fd9b3ce15e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62185",
+            "qsiId": "QSI-2026-70253",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1676,7 +1719,7 @@
             "qsiFindingKey/v1": "3096cda12577b6c6e8c68fb518737710"
           },
           "properties": {
-            "qsiId": "QSI-2026-62186",
+            "qsiId": "QSI-2026-70254",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1694,7 +1737,7 @@
             "qsiFindingKey/v1": "43f1d1077f87e1aff13d95029d619aac"
           },
           "properties": {
-            "qsiId": "QSI-2026-62202",
+            "qsiId": "QSI-2026-70270",
             "severity": "info",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -1703,7 +1746,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "atty 0.2.14: информационный бюллетень RUSTSEC-2024-0375 (unmaintained) (dependency: crates.io/atty@0.2.14)"
@@ -1712,7 +1755,7 @@
             "qsiFindingKey/v1": "8152cdc99d2b32a001ec096f3ede3e86"
           },
           "properties": {
-            "qsiId": "QSI-2026-62150",
+            "qsiId": "QSI-2026-70218",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1721,7 +1764,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "backoff 0.4.0: информационный бюллетень RUSTSEC-2025-0012 (unmaintained) (dependency: crates.io/backoff@0.4.0)"
@@ -1730,7 +1773,7 @@
             "qsiFindingKey/v1": "2113a1300692ea477f0c7914eda69b25"
           },
           "properties": {
-            "qsiId": "QSI-2026-62151",
+            "qsiId": "QSI-2026-70219",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1739,7 +1782,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "bincode 1.3.3: информационный бюллетень RUSTSEC-2025-0141 (unmaintained) (dependency: crates.io/bincode@1.3.3)"
@@ -1748,7 +1791,7 @@
             "qsiFindingKey/v1": "505630866b8a7ee1ff7ea2c4485a05b3"
           },
           "properties": {
-            "qsiId": "QSI-2026-62152",
+            "qsiId": "QSI-2026-70220",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1757,7 +1800,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "chrono 0.4.34: информационный бюллетень RUSTSEC-2026-0543 (unmaintained) (dependency: crates.io/chrono@0.4.34)"
@@ -1766,7 +1809,7 @@
             "qsiFindingKey/v1": "7439bae337a673be840331b9becf8856"
           },
           "properties": {
-            "qsiId": "QSI-2026-62157",
+            "qsiId": "QSI-2026-70225",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1775,7 +1818,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "derivative 2.2.0: информационный бюллетень RUSTSEC-2024-0388 (unmaintained) (dependency: crates.io/derivative@2.2.0)"
@@ -1784,7 +1827,7 @@
             "qsiFindingKey/v1": "cf55849eb6570f0ec212f967e6196feb"
           },
           "properties": {
-            "qsiId": "QSI-2026-62159",
+            "qsiId": "QSI-2026-70227",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1793,7 +1836,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "humantime 2.1.0: информационный бюллетень RUSTSEC-2026-0542 (unmaintained) (dependency: crates.io/humantime@2.1.0)"
@@ -1802,7 +1845,7 @@
             "qsiFindingKey/v1": "c651e612202a9aa743853aa6459b7ac9"
           },
           "properties": {
-            "qsiId": "QSI-2026-62163",
+            "qsiId": "QSI-2026-70231",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1811,7 +1854,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "im 15.1.0: информационный бюллетень RUSTSEC-2026-0248 (unmaintained) (dependency: crates.io/im@15.1.0)"
@@ -1820,7 +1863,7 @@
             "qsiFindingKey/v1": "581bab7211359c1774fccad6d2da7c47"
           },
           "properties": {
-            "qsiId": "QSI-2026-62167",
+            "qsiId": "QSI-2026-70235",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1829,7 +1872,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "libsecp256k1 0.6.0: информационный бюллетень RUSTSEC-2025-0161 (unmaintained) (dependency: crates.io/libsecp256k1@0.6.0)"
@@ -1838,7 +1881,7 @@
             "qsiFindingKey/v1": "d7ac17c260cd52dfe2551c2a76977625"
           },
           "properties": {
-            "qsiId": "QSI-2026-62170",
+            "qsiId": "QSI-2026-70238",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1847,7 +1890,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "net2 0.2.37: информационный бюллетень RUSTSEC-2020-0016 (unmaintained) (dependency: crates.io/net2@0.2.37)"
@@ -1856,7 +1899,7 @@
             "qsiFindingKey/v1": "638562644cc2c8a210e97efb738ed32b"
           },
           "properties": {
-            "qsiId": "QSI-2026-62174",
+            "qsiId": "QSI-2026-70242",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1865,7 +1908,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "humantime 2.0.1: информационный бюллетень RUSTSEC-2026-0542 (unmaintained) (dependency: crates.io/humantime@2.0.1)"
@@ -1874,7 +1917,7 @@
             "qsiFindingKey/v1": "c651e612202a9aa743853aa6459b7ac9"
           },
           "properties": {
-            "qsiId": "QSI-2026-62241",
+            "qsiId": "QSI-2026-70309",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1883,7 +1926,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "libsecp256k1 0.7.0: информационный бюллетень RUSTSEC-2025-0161 (unmaintained) (dependency: crates.io/libsecp256k1@0.7.0)"
@@ -1892,7 +1935,7 @@
             "qsiFindingKey/v1": "d7ac17c260cd52dfe2551c2a76977625"
           },
           "properties": {
-            "qsiId": "QSI-2026-62243",
+            "qsiId": "QSI-2026-70311",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1901,7 +1944,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "anyhow 1.0.80 затронут RUSTSEC-2026-0190 (без оценки серьёзности) (dependency: crates.io/anyhow@1.0.80)"
@@ -1910,7 +1953,7 @@
             "qsiFindingKey/v1": "1f27145871005f6327f1f0fb577d459e"
           },
           "properties": {
-            "qsiId": "QSI-2026-62148",
+            "qsiId": "QSI-2026-70216",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1919,7 +1962,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "memmap2 0.5.10 затронут RUSTSEC-2026-0186 (без оценки серьёзности) (dependency: crates.io/memmap2@0.5.10)"
@@ -1928,7 +1971,7 @@
             "qsiFindingKey/v1": "d450ea4cefb583e620c3aa89112706ba"
           },
           "properties": {
-            "qsiId": "QSI-2026-62173",
+            "qsiId": "QSI-2026-70241",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1937,7 +1980,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "tokio 1.29.1 затронут RUSTSEC-2026-0386 (без оценки серьёзности) (dependency: crates.io/tokio@1.29.1)"
@@ -1946,7 +1989,7 @@
             "qsiFindingKey/v1": "0f94b12e7ce6cd766918bf059898ddff"
           },
           "properties": {
-            "qsiId": "QSI-2026-62247",
+            "qsiId": "QSI-2026-70315",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1955,16 +1998,16 @@
         },
         {
           "ruleId": "DEP-ADVISORY-DEV",
-          "ruleIndex": 5,
+          "ruleIndex": 6,
           "level": "note",
           "message": {
-            "text": "241 бюллетеней в 74 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
+            "text": "253 бюллетеней в 76 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "aad33e0cc70425cfe168680acf66e760"
           },
           "properties": {
-            "qsiId": "QSI-2026-62249",
+            "qsiId": "QSI-2026-70317",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -1982,7 +2025,7 @@
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 6,
+          "ruleIndex": 7,
           "level": "note",
           "message": {
             "text": "Не обнаружено криптобиблиотек с поддержкой PQC"
@@ -1991,7 +2034,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-62145",
+            "qsiId": "QSI-2026-70213",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -2000,7 +2043,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "adler 1.0.2: информационный бюллетень RUSTSEC-2025-0056 (unmaintained) (dependency: crates.io/adler@1.0.2)"
@@ -2009,7 +2052,7 @@
             "qsiFindingKey/v1": "d5bac48d64a6bf2f66ad3ad87972b471"
           },
           "properties": {
-            "qsiId": "QSI-2026-62146",
+            "qsiId": "QSI-2026-70214",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2018,7 +2061,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "ansi_term 0.11.0: информационный бюллетень RUSTSEC-2021-0139 (unmaintained) (dependency: crates.io/ansi_term@0.11.0)"
@@ -2027,7 +2070,7 @@
             "qsiFindingKey/v1": "665517bdb4ad6562fd552f32d83e32c8"
           },
           "properties": {
-            "qsiId": "QSI-2026-62147",
+            "qsiId": "QSI-2026-70215",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2036,7 +2079,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "bitmaps 2.1.0: информационный бюллетень RUSTSEC-2026-0247 (unmaintained) (dependency: crates.io/bitmaps@2.1.0)"
@@ -2045,7 +2088,7 @@
             "qsiFindingKey/v1": "cd678ee5ed2549029e338d1037efc634"
           },
           "properties": {
-            "qsiId": "QSI-2026-62153",
+            "qsiId": "QSI-2026-70221",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2054,7 +2097,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "instant 0.1.12: информационный бюллетень RUSTSEC-2024-0384 (unmaintained) (dependency: crates.io/instant@0.1.12)"
@@ -2063,7 +2106,7 @@
             "qsiFindingKey/v1": "c38825eb3e0be8d7636b89b1f64b78e5"
           },
           "properties": {
-            "qsiId": "QSI-2026-62168",
+            "qsiId": "QSI-2026-70236",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2072,7 +2115,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "number_prefix 0.4.0: информационный бюллетень RUSTSEC-2025-0119 (unmaintained) (dependency: crates.io/number_prefix@0.4.0)"
@@ -2081,7 +2124,7 @@
             "qsiFindingKey/v1": "16273bfa1ae794b33193c628ce29d01d"
           },
           "properties": {
-            "qsiId": "QSI-2026-62175",
+            "qsiId": "QSI-2026-70243",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2090,7 +2133,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "paste 1.0.9: информационный бюллетень RUSTSEC-2024-0436 (unmaintained) (dependency: crates.io/paste@1.0.9)"
@@ -2099,7 +2142,7 @@
             "qsiFindingKey/v1": "ef7e5c6ed55e34efc3667ce97b8a1309"
           },
           "properties": {
-            "qsiId": "QSI-2026-62187",
+            "qsiId": "QSI-2026-70255",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2108,7 +2151,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "pin-utils 0.1.0: информационный бюллетень RUSTSEC-2026-0441 (unmaintained) (dependency: crates.io/pin-utils@0.1.0)"
@@ -2117,7 +2160,7 @@
             "qsiFindingKey/v1": "0f6b97d0b6d3267281e6db41b755fba8"
           },
           "properties": {
-            "qsiId": "QSI-2026-62188",
+            "qsiId": "QSI-2026-70256",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2126,7 +2169,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "proc-macro-error 1.0.4: информационный бюллетень RUSTSEC-2024-0370 (unmaintained) (dependency: crates.io/proc-macro-error@1.0.4)"
@@ -2135,7 +2178,7 @@
             "qsiFindingKey/v1": "2b6fa4b2f9c2e028a075e66fb8c40d56"
           },
           "properties": {
-            "qsiId": "QSI-2026-62189",
+            "qsiId": "QSI-2026-70257",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2144,7 +2187,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "ring 0.16.20: информационный бюллетень RUSTSEC-2025-0010 (unmaintained) (dependency: crates.io/ring@0.16.20)"
@@ -2153,7 +2196,7 @@
             "qsiFindingKey/v1": "886fe3a4327f85d05a0d9a609263f1dd"
           },
           "properties": {
-            "qsiId": "QSI-2026-62199",
+            "qsiId": "QSI-2026-70267",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2162,7 +2205,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "rustls-pemfile 0.2.1: информационный бюллетень RUSTSEC-2025-0134 (unmaintained) (dependency: crates.io/rustls-pemfile@0.2.1)"
@@ -2171,7 +2214,7 @@
             "qsiFindingKey/v1": "8e847c69df82b32bee45f465b3270533"
           },
           "properties": {
-            "qsiId": "QSI-2026-62206",
+            "qsiId": "QSI-2026-70274",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2180,7 +2223,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "rustls-pemfile 1.0.0: информационный бюллетень RUSTSEC-2025-0134 (unmaintained) (dependency: crates.io/rustls-pemfile@1.0.0)"
@@ -2189,7 +2232,7 @@
             "qsiFindingKey/v1": "8e847c69df82b32bee45f465b3270533"
           },
           "properties": {
-            "qsiId": "QSI-2026-62207",
+            "qsiId": "QSI-2026-70275",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2198,7 +2241,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "sized-chunks 0.6.5: информационный бюллетень RUSTSEC-2026-0251 (unmaintained) (dependency: crates.io/sized-chunks@0.6.5)"
@@ -2207,7 +2250,7 @@
             "qsiFindingKey/v1": "632d54ebbac916a3eb1982a70c96babe"
           },
           "properties": {
-            "qsiId": "QSI-2026-62215",
+            "qsiId": "QSI-2026-70283",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2216,7 +2259,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "unsafe-libyaml 0.2.10: информационный бюллетень RUSTSEC-2024-0449 (unmaintained) (dependency: crates.io/unsafe-libyaml@0.2.10)"
@@ -2225,7 +2268,7 @@
             "qsiFindingKey/v1": "af089dcbba7dfa68eca6e4460004633a"
           },
           "properties": {
-            "qsiId": "QSI-2026-62223",
+            "qsiId": "QSI-2026-70291",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2234,7 +2277,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "yaml-rust 0.4.5: информационный бюллетень RUSTSEC-2024-0320 (unmaintained) (dependency: crates.io/yaml-rust@0.4.5)"
@@ -2243,7 +2286,7 @@
             "qsiFindingKey/v1": "e211f4e363c774fce63143e8a9043b82"
           },
           "properties": {
-            "qsiId": "QSI-2026-62228",
+            "qsiId": "QSI-2026-70296",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2252,7 +2295,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-INFORMATIONAL",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "instant 0.1.9: информационный бюллетень RUSTSEC-2024-0384 (unmaintained) (dependency: crates.io/instant@0.1.9)"
@@ -2261,7 +2304,7 @@
             "qsiFindingKey/v1": "c38825eb3e0be8d7636b89b1f64b78e5"
           },
           "properties": {
-            "qsiId": "QSI-2026-62242",
+            "qsiId": "QSI-2026-70310",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -2270,13 +2313,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/agave @ 7700cb3128c1/5d8d47a3-69ca-4a27-8fa8-d3a821aa93ca"
+        "id": "qsi/agave @ 7700cb3128c1/4f584903-6b71-4486-90d1-0bbbdfc2977e"
       },
       "properties": {
-        "qsiContentSha256": "af0718cdcc70b3f673305b98480e7d23831ae0beb6321adff1b7e54de3dd9645",
+        "qsiContentSha256": "975e296b7cd130839e0ab8cb02bda4099a339a405cdd5384619f5c446e4c34ec",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-12-22T09:11:52.244558+00:00",
+        "qsiGeneratedAt": "2026-12-24T19:38:50.943580+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [
