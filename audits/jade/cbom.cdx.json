@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:28469269-650d-456c-848a-b45a2fb95dc9",
+  "serialNumber": "urn:uuid:25926a76-ff83-4433-81bf-a8dcc3a0fe70",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T09:10:22Z",
+    "timestamp": "2026-12-25T09:09:06Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -35,7 +35,7 @@
       "properties": [
         {
           "name": "qsi:engine_version",
-          "value": "1.57.0"
+          "value": "1.58.1"
         },
         {
           "name": "qsi:permalink_template",
@@ -2211,15 +2211,16 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pycryptodome",
+      "bom-ref": "pkg:pypi/pycryptodome@3.20.0",
       "name": "pycryptodome",
-      "purl": "pkg:pypi/pycryptodome",
+      "version": "3.20.0",
+      "purl": "pkg:pypi/pycryptodome@3.20.0",
       "evidence": {
         "occurrences": [
           {
             "location": "requirements.txt",
             "line": 94,
-            "additionalContext": "requires ==3.20.0 \\"
+            "additionalContext": "requires ==3.20.0"
           }
         ]
       },
@@ -2278,7 +2279,7 @@
         "crypto/key/release-scripts-v2pkdev.pub-l1/public-key-rsa-3072",
         "crypto/key/security.md-l52/openpgp-primary-key-rsa-4096",
         "crypto/key/security.md-l52/openpgp-subkey-rsa-4096",
-        "pkg:pypi/pycryptodome"
+        "pkg:pypi/pycryptodome@3.20.0"
       ]
     },
     {

@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.57.0",
+          "version": "1.58.1",
           "rules": [
             {
               "id": "KEY-QV-PUBLIC",
@@ -34,6 +34,31 @@
                 "text": "Найден открытый ключ RSA 4096-bit (строка 52). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
+              "id": "DEP-KNOWN-ADVISORY",
+              "name": "DepKnownAdvisory",
+              "shortDescription": {
+                "text": "certifi 2026.4.22 затронут GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "dependencies",
+                  "confirmed_vulnerability"
+                ],
+                "security-severity": "5.0"
+              },
+              "fullDescription": {
+                "text": "OSV.dev сообщает GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320) для пакета PyPI certifi версии 2026.4.22: certifi bundles emSign root CAs with compromised intermediate CA keys. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (2026.10.18). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
+              },
+              "help": {
+                "text": "OSV.dev сообщает GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320) для пакета PyPI certifi версии 2026.4.22: certifi bundles emSign root CAs with compromised intermediate CA keys. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (2026.10.18). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-6q48-6c7w-9gw2"
             },
             {
               "id": "CODE-QV-ASYMMETRIC",
@@ -175,7 +200,7 @@
             "qsiFindingKey/v1": "2d44bf907c8f8deae06fb74e8260bfca"
           },
           "properties": {
-            "qsiId": "QSI-2026-71100",
+            "qsiId": "QSI-2026-72853",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -193,7 +218,7 @@
             "qsiFindingKey/v1": "44f022f9d8c7a2019532e85022c0544a"
           },
           "properties": {
-            "qsiId": "QSI-2026-71111",
+            "qsiId": "QSI-2026-72864",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -211,7 +236,7 @@
             "qsiFindingKey/v1": "0634ef92374c448ea28ff13b1f26aa98"
           },
           "properties": {
-            "qsiId": "QSI-2026-71112",
+            "qsiId": "QSI-2026-72865",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -229,7 +254,7 @@
             "qsiFindingKey/v1": "673a3d470585a2d1b3603011e0d345c7"
           },
           "properties": {
-            "qsiId": "QSI-2026-71113",
+            "qsiId": "QSI-2026-72866",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -247,7 +272,7 @@
             "qsiFindingKey/v1": "6d0cbcc52eed3d6d1d2e013c246c36d7"
           },
           "properties": {
-            "qsiId": "QSI-2026-71114",
+            "qsiId": "QSI-2026-72867",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -265,7 +290,7 @@
             "qsiFindingKey/v1": "1db9354e38d72ef657d8ad0ad832be27"
           },
           "properties": {
-            "qsiId": "QSI-2026-71115",
+            "qsiId": "QSI-2026-72868",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -283,7 +308,7 @@
             "qsiFindingKey/v1": "38cac7ac78496d60c427087a942d7a62"
           },
           "properties": {
-            "qsiId": "QSI-2026-71116",
+            "qsiId": "QSI-2026-72869",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -301,7 +326,7 @@
             "qsiFindingKey/v1": "ebd7c67fcaa93d7e59721be8a97f7c23"
           },
           "properties": {
-            "qsiId": "QSI-2026-71117",
+            "qsiId": "QSI-2026-72870",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -309,8 +334,26 @@
           }
         },
         {
-          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleId": "DEP-KNOWN-ADVISORY",
           "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "certifi 2026.4.22 затронут GHSA-6q48-6c7w-9gw2 (CVE-2026-144304, PYSEC-2026-4320) (dependency: PyPI/certifi@2026.4.22)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "b1137c114c5c0c76b2e77eadc7df4738"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72878",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "confirmed_vulnerability",
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "CODE-QV-ASYMMETRIC",
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: проверка прошивки и загрузки (корень доверия) (2 файл(ов))"
@@ -319,7 +362,7 @@
             "qsiFindingKey/v1": "a40c69f2e897406891adf400d5d59cf8"
           },
           "properties": {
-            "qsiId": "QSI-2026-71101",
+            "qsiId": "QSI-2026-72854",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -328,7 +371,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый RSA: проверка прошивки и загрузки (корень доверия) (1 файл(ов))"
@@ -337,7 +380,7 @@
             "qsiFindingKey/v1": "d6bb22fa22789988ae1d9d8914e25a82"
           },
           "properties": {
-            "qsiId": "QSI-2026-71102",
+            "qsiId": "QSI-2026-72855",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -346,7 +389,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDH: обёртка ключей и шифрование данных (3 файл(ов))"
@@ -355,7 +398,7 @@
             "qsiFindingKey/v1": "1fa9c922eb483a5ac90d8375c9759995"
           },
           "properties": {
-            "qsiId": "QSI-2026-71107",
+            "qsiId": "QSI-2026-72860",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -364,7 +407,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: подпись транзакций и сообщений (38 файл(ов))"
@@ -373,7 +416,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-71109",
+            "qsiId": "QSI-2026-72862",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -382,7 +425,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый Schnorr (BIP-340): подпись транзакций и сообщений (8 файл(ов))"
@@ -391,7 +434,7 @@
             "qsiFindingKey/v1": "e4a7477d9ffc12eb0bd0186a2fe1f3a0"
           },
           "properties": {
-            "qsiId": "QSI-2026-71110",
+            "qsiId": "QSI-2026-72863",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -400,7 +443,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый RSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (2 файл(ов))"
@@ -409,7 +452,7 @@
             "qsiFindingKey/v1": "b302032650de6c165e0e74b7d843d367"
           },
           "properties": {
-            "qsiId": "QSI-2026-71103",
+            "qsiId": "QSI-2026-72856",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -418,7 +461,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: аутентификация и идентификация (сертификаты, токены, аттестация устройств) (1 файл(ов))"
@@ -427,7 +470,7 @@
             "qsiFindingKey/v1": "a0ab6acfa522e5871a59de356f7555aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-71104",
+            "qsiId": "QSI-2026-72857",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -436,7 +479,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDH: роль не определена (12 файл(ов))"
@@ -445,7 +488,7 @@
             "qsiFindingKey/v1": "22e492588f5031e09c2045ab9138ee42"
           },
           "properties": {
-            "qsiId": "QSI-2026-71105",
+            "qsiId": "QSI-2026-72858",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -454,7 +497,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: роль не определена (12 файл(ов))"
@@ -463,7 +506,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-71106",
+            "qsiId": "QSI-2026-72859",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -472,7 +515,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый RSA: роль не определена (2 файл(ов))"
@@ -481,7 +524,7 @@
             "qsiFindingKey/v1": "03839e83face834cc2d9cd1a759474aa"
           },
           "properties": {
-            "qsiId": "QSI-2026-71108",
+            "qsiId": "QSI-2026-72861",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -489,8 +532,44 @@
           }
         },
         {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "urllib3 2.7.0 затронут GHSA-gh4c-6fx4-qh6g (CVE-2026-97688, PYSEC-2026-4176) (dependency: PyPI/urllib3@2.7.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "a7655ace66275fecb6f70f333e6ca2b1"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72880",
+            "severity": "low",
+            "confidence": "medium",
+            "classification": "confirmed_vulnerability",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "urllib3 2.7.0 затронут GHSA-vxq7-64xx-v4gw (CVE-2026-97689, PYSEC-2026-4177) (dependency: PyPI/urllib3@2.7.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "26bd5bb57229e9306a7d928ff46c2bb1"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72881",
+            "severity": "low",
+            "confidence": "medium",
+            "classification": "confirmed_vulnerability",
+            "security-severity": "3.0"
+          }
+        },
+        {
           "ruleId": "KEY-PRIVATE-IN-INPUT",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "Закрытый ключ присутствует в tools/fakeprod_attest.pem"
@@ -499,7 +578,7 @@
             "qsiFindingKey/v1": "59a3ce90999c07761680b7a82dddbdf8"
           },
           "properties": {
-            "qsiId": "QSI-2026-71118",
+            "qsiId": "QSI-2026-72871",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_vulnerability",
@@ -520,7 +599,7 @@
         },
         {
           "ruleId": "KEY-PRIVATE-IN-INPUT",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "Закрытый ключ присутствует в tools/fakeprod_v2.pem"
@@ -529,7 +608,7 @@
             "qsiFindingKey/v1": "9681280d7fbe76fc10410a863c955140"
           },
           "properties": {
-            "qsiId": "QSI-2026-71119",
+            "qsiId": "QSI-2026-72872",
             "severity": "info",
             "confidence": "high",
             "classification": "confirmed_vulnerability",
@@ -559,7 +638,7 @@
             "qsiFindingKey/v1": "631111c82958a24ca4eb11ab8ee411e8"
           },
           "properties": {
-            "qsiId": "QSI-2026-71120",
+            "qsiId": "QSI-2026-72873",
             "severity": "info",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -567,8 +646,134 @@
           }
         },
         {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "urllib3 2.7.0 затронут GHSA-8988-9cw3-xx77 (CVE-2026-97687, PYSEC-2026-4175) (dependency: PyPI/urllib3@2.7.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "acfbd97e64523186c99a98de9b095da1"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72879",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "werkzeug 3.1.8 затронут GHSA-g6x2-hccm-hh4m (CVE-2026-102598, PYSEC-2026-4312) (dependency: PyPI/werkzeug@3.1.8)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "63b1d2b8f24bc5b59efd754332fe6410"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72882",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "setuptools 82.0.1 затронут GHSA-h35f-9h28-mq5c (CVE-2026-59890, PYSEC-2026-3447) (dependency: PyPI/setuptools@82.0.1)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "97a59015ffa6737256069f1126223e34"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72883",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "6.1"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "setuptools 82.0.1 затронут GHSA-xmj3-9gf7-h52w (dependency: PyPI/setuptools@82.0.1)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "4e696f2a3252c50a8f641bb0e877d1e4"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72884",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "flask 3.1.0 затронут GHSA-4grg-w6v8-c28g (CVE-2025-47278, PYSEC-2026-1377) (dependency: PyPI/flask@3.1.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "7df860af2a1cde08a554a8e0f22bd803"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72885",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "flask 3.1.0 затронут GHSA-68rp-wp8r-4726 (CVE-2026-27205, PYSEC-2026-2151) (dependency: PyPI/flask@3.1.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "551a73a8362f8a6cc6a7a6e2b63ad35d"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72886",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "python-dotenv 1.1.0 затронут GHSA-mf9w-mj56-hr94 (CVE-2026-28684, PYSEC-2026-2270) (dependency: PyPI/python-dotenv@1.1.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "cc26d962caa1b0b0ec481b7074a34131"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72887",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "6.6"
+          }
+        },
+        {
           "ruleId": "PQ-SIZE-LIMITS",
-          "ruleIndex": 3,
+          "ruleIndex": 4,
           "level": "note",
           "message": {
             "text": "Размеры подписей и ключей заданы без названия алгоритма: мест — 4"
@@ -577,7 +782,7 @@
             "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
           },
           "properties": {
-            "qsiId": "QSI-2026-71123",
+            "qsiId": "QSI-2026-72876",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -586,7 +791,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "note",
           "message": {
             "text": "В стороннем коде в дереве: Квантово-уязвимый Pedersen commitment: пороговая подпись и протоколы MPC (5 файл(ов))"
@@ -595,7 +800,7 @@
             "qsiFindingKey/v1": "4401bcd6c35be444dde0ac6ac85e5fc3"
           },
           "properties": {
-            "qsiId": "QSI-2026-71122",
+            "qsiId": "QSI-2026-72875",
             "severity": "info",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -604,7 +809,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "note",
           "message": {
             "text": "В стороннем коде в дереве: Квантово-уязвимый Schnorr (BIP-340): роль не определена (2 файл(ов))"
@@ -613,7 +818,7 @@
             "qsiFindingKey/v1": "606525f239b63ec48e5f0094cfd33a41"
           },
           "properties": {
-            "qsiId": "QSI-2026-71121",
+            "qsiId": "QSI-2026-72874",
             "severity": "info",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -622,7 +827,7 @@
         },
         {
           "ruleId": "DEP-ADVISORY-DEV",
-          "ruleIndex": 4,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
             "text": "18 бюллетеней в 6 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
@@ -631,7 +836,7 @@
             "qsiFindingKey/v1": "aad33e0cc70425cfe168680acf66e760"
           },
           "properties": {
-            "qsiId": "QSI-2026-71125",
+            "qsiId": "QSI-2026-72888",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -649,7 +854,7 @@
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 5,
+          "ruleIndex": 6,
           "level": "note",
           "message": {
             "text": "Не обнаружено криптобиблиотек с поддержкой PQC"
@@ -658,7 +863,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-71124",
+            "qsiId": "QSI-2026-72877",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -667,13 +872,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/jade @ a59d14c2b397/331d28b5-2d4a-49c8-bf9c-c288a47d681a"
+        "id": "qsi/jade @ a59d14c2b397/5b0b2265-639d-4ea1-8a19-b1f4b94e7bd4"
       },
       "properties": {
-        "qsiContentSha256": "73b101801217fce8ca64255b7a908e8c93666b28e49b4ea9bf4f419445939817",
+        "qsiContentSha256": "090448d4fd31a7d30a9196d3187c3285ca5cbb42f489f73fa849df1abb50fa91",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-12-24T19:53:22.283147+00:00",
+        "qsiGeneratedAt": "2026-12-25T09:08:45.266037+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

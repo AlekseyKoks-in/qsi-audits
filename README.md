@@ -725,6 +725,34 @@ came or went, are in [reports/REISSUE-2026-12-24.md](reports/REISSUE-2026-12-24.
 | `seedsigner` | 1.20.0 | 76 | 9 → **14** | 3 → **8** | 0 / 0 / 2 / 0 / 1 → **0 / 0 / 3 / 0 / 1** | 0 |
 | `canton` | 1.20.0 | 3,315 → **3,310** | 77 → **82** | 37 → **42** | 0 / 0 / 9 / 4 / 4 → **0 / 0 / 10 / 4 / 6** | 0 |
 
+## Correction, 2026-12-25: packages that three reports had not looked up
+
+A report asks the OSV.dev database about every package that the project pins to one version. Three reports here missed some of
+them. The dependency reader took a version that is followed by the hashes of its files (`Pillow==10.3.0` with `--hash=` lines
+below it) for an open range, and it asked about a package that a project installs under a name of its own
+(`npm:@openzeppelin/contracts@4.4.1`) by that name, which the database does not know. Engine 1.58.1 reads both. The three
+bundles were made again with it, at the same commit, language and risk profile, and signed three times. Their inventories
+are the same; only the version of PyCryptodome in `jade` lost a stray backslash that the old reader had left in it.
+
+| codebase | packages asked about, before | after | new advisories | what the code shows |
+|---|---:|---:|---:|---|
+| `jade` | 156 | 187 | 10 | 7 do not apply. 3 concern the tools on the user's computer, not the device: the certificate list of `certifi` 2026.4.22 (medium) and two ways to stall `urllib3` 2.7.0 (low) |
+| `lido-core` | 1,365 | 1,357 | 11 | none applies: the affected parts of OpenZeppelin Contracts 4.4.1 and 5.2.0 are not imported, or the fault ends in the same revert that the contract would make itself |
+| `seedsigner` | 5 | 10 | 56 | none applies: 55 are about Pillow 10.3.0, which here opens only the device's own pictures, camera frames and QR images |
+
+The count for `lido-core` fell because a package that its lock file lists a second time, as a patched copy, is now counted
+once. Each advisory was read next to the code, and the decision stands in the signed report with its reason. In `lido-core`
+the 5 findings about OpenZeppelin Contracts 3.4.0 and openzeppelin-solidity 2.0.0 were read the same way, one of them critical;
+they do not apply either. For Pillow the report lists the 20 most severe advisories and names the total.
+
+The new engine also chooses better which 20 it lists for a package that has more. Until 1.58.1 it took the first ones by
+their id; now the most severe come first. In `lido-core` this concerns `tar` 6.2.1 with its 25 advisories: one rated high
+is now listed instead of a lesser one.
+
+The requirement and npm files of all reports here, 152 in number, were then read with the old and the new reader. In nine
+other codebases the new one names a few more packages. OSV.dev had no advisory for any of them on 25 December, so those
+reports stand as they are.
+
 ## Institutional ledgers and bank-facing platforms
 
 A separate study, kept out of the totals above: Canton, Arc, Hyperledger Fabric and Besu, Corda and the Open Bank
@@ -793,7 +821,8 @@ The engine that reads the code is not published. The CBOM files are, under the M
 covers each of them.
 
 All of them were written again on 25 December 2026 from the stored inventories, and the bundles were signed anew. This
-changed no report. Until then every inventory row was a component of its own, and libraries, certificates and
+changed no report; three were
+corrected the same day for another reason (see below). Until then every inventory row was a component of its own, and libraries, certificates and
 keys were typed as algorithms: the file of `trustwallet-wallet-core` listed ECDSA 192 times.
 
 ## A check any project can run: does your scanner have a word for this cryptography?
@@ -1075,7 +1104,7 @@ that is the most useful message I can get — the two corrections above both beg
 или библиотека с адресом пакета. Места лежат в `evidence.occurrences`. Компонент означает, что код называет алгоритм, а
 не что программа им пользуется. Движок, который читает код, не опубликован; файлы CBOM открыты под лицензией MIT.
 25 декабря 2026 года все они записаны заново из сохранённых инвентарей, а комплекты подписаны заново; отчётов это не
-изменило.
+изменило (три исправлены в тот же день по другой причине, см. ниже).
 
 **Проверка:** `python3 verify.py --self-test`, затем `python3 verify.py`. Зависимостей нет, сети не требуется.
 Проверяльщик заново считает хеши всех файлов, перечисленных в подписи, проверяет подпись Ed25519 над подписанным
@@ -1093,6 +1122,15 @@ NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в �
 по бюллетеням в этих комплектах стало 1 454 вместо 433; инвентаризация не изменилась, кроме одной
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору
 1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). На прежнем пределе остаётся: `audits/nitro`.
+
+**Исправление 25 декабря: непроверенные пакеты.** Отчёт спрашивает базу OSV.dev о каждом пакете, версию которого
+проект закрепил. В трёх отчётах часть таких пакетов была пропущена: чтение не узнавало версию, за которой идут хеши файлов, и
+искало пакет под именем, которое ему дал проект. Комплекты сделаны заново движком 1.58.1 на тех же коммитах, инвентаризации
+те же (в `jade` у версии PyCryptodome исчез лишний обратный слеш). `jade`: 156 → 187 пакетов, 10 новых бюллетеней, из них 3 касаются программ на компьютере
+пользователя (один средний, два низких), остальные не применимы. `seedsigner`: 5 → 10 пакетов, 56 бюллетеней, ни один не
+применим. `lido-core`: добавились OpenZeppelin Contracts 4.4.1 и 5.2.0, 11 бюллетеней, ни один не применим. Каждый
+бюллетень прочитан рядом с кодом, решение с причиной стоит в подписанном отчёте. Остальные отчёты проверены: пропущенных
+пакетов с бюллетенями в них нет. Если у пакета больше 20 бюллетеней, отчёт теперь называет 20 самых тяжёлых, а не первых по номеру.
 
 **Перевыпуск 24 декабря: планы работ без цели.** Каждый отчёт заканчивается планом работ: что переводить, на
 какой алгоритм, в каком порядке. В 62 комплектах этот план был с ошибкой: в

@@ -8,7 +8,7 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.57.0",
+          "version": "1.58.1",
           "rules": [
             {
               "id": "KEY-QV-PUBLIC",
@@ -61,6 +61,31 @@
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
             {
+              "id": "DEP-KNOWN-ADVISORY",
+              "name": "DepKnownAdvisory",
+              "shortDescription": {
+                "text": "setuptools 84.0.0 is affected by GHSA-xmj3-9gf7-h52w"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "dependencies",
+                  "known_vulnerable_component"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "OSV.dev reports GHSA-xmj3-9gf7-h52w for PyPI package setuptools at version 84.0.0: setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation Description. The advisory names no affected functions, so reachability was not determined. Upgrade to a fixed version (84.1.0). Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed."
+              },
+              "help": {
+                "text": "OSV.dev reports GHSA-xmj3-9gf7-h52w for PyPI package setuptools at version 84.0.0: setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation Description. The advisory names no affected functions, so reachability was not determined. Upgrade to a fixed version (84.1.0). Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed."
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-xmj3-9gf7-h52w"
+            },
+            {
               "id": "RNG-WEAK-KEYGEN",
               "name": "RngWeakKeygen",
               "shortDescription": {
@@ -100,7 +125,7 @@
             "qsiFindingKey/v1": "955da9092a51713c056a2bffa9f96e91"
           },
           "properties": {
-            "qsiId": "QSI-2026-71879",
+            "qsiId": "QSI-2026-72692",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -118,7 +143,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-71880",
+            "qsiId": "QSI-2026-72693",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -136,7 +161,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-71881",
+            "qsiId": "QSI-2026-72694",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -144,8 +169,386 @@
           }
         },
         {
-          "ruleId": "RNG-WEAK-KEYGEN",
+          "ruleId": "DEP-KNOWN-ADVISORY",
           "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "setuptools 84.0.0 is affected by GHSA-xmj3-9gf7-h52w (dependency: PyPI/setuptools@84.0.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "4e696f2a3252c50a8f641bb0e877d1e4"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72696",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-332p-7hrc-92wf (CVE-2026-112393) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "be3ea9699a2cb9ada0df02070340c0b8"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72697",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-5x8w-8jj5-q52h (CVE-2026-112398) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "f18affbf00adab2ef26db5196be740b4"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72698",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-8g5g-8vmr-9782 (CVE-2026-112403) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "f7b7a6ad38445de7331e0db196a01525"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72699",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-w889-685w-c8fh (CVE-2026-112900) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "7529c57cfc6cbfa7abbde736ac3ce905"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72700",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-22hg-r758-rrw9 (CVE-2026-112390) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "cdf1beb516b89503fb4c349f8afc7922"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72701",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-27h8-gf7j-v5hc (CVE-2026-112392) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "882e5533970768fa5382afb857f1c853"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72702",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-3j72-p6qg-6xp7 (CVE-2026-96642) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "7e3341b26e60e0016c9f72e5b0da4b18"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72703",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-45hq-cxwh-f6vc (CVE-2026-55379) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "2a3a7217917b78c8a021d5d795bafd9b"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72704",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-58r4-6rv3-gfh8 (CVE-2026-112397) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "d2f53cae45edd50ed8d32776f357b882"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72705",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-5x94-69rx-g8h2 (CVE-2026-54060) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "127a5f0efbdb09a464a07807f90ea203"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72706",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-5xm2-6676-qcp9 (CVE-2026-112399) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "bb07c2515dbbbb4f3a8f12ef695b53e9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72707",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-62p4-gmf7-7g93 (CVE-2026-54058) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "596658c06a6b8bfc5ce74e5f82ccff40"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72708",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-65qm-jvmh-6pqg (CVE-2026-112400) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "cec217a7261f578323a0ffe06e51f2f5"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72709",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-6r8x-57c9-28j4 (CVE-2026-59199) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "a2d32387c24957d0542a557adf48ca55"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72710",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-7mwm-ghpf-9vrm (CVE-2026-112402) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "7e4c144a9bdcf355aabb53bf5cb82295"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72711",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-8v84-f9pq-wr9x (CVE-2026-54059, PYSEC-2026-2253) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "abbad722c98345635e8e767af8e0368a"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72712",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-9hw9-ch79-4vh6 (CVE-2026-59205) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "892b765068308d918a5482df4a67026e"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72713",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-9v9v-9qvf-h2hj (CVE-2026-96644) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "71b24da70a592a07e4f40d846e6e62e6"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72714",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-c6hw-5grf-ff96 (CVE-2026-112404) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "b8eded3b0858417100e97656efd53eda"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72715",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "pillow 10.3.0 is affected by GHSA-cfh3-3jmp-rvhc (CVE-2026-25990, PYSEC-2026-2249) (dependency: PyPI/pillow@10.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "b39f6c3148df426679932543098c482f"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-72716",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "RNG-WEAK-KEYGEN",
+          "ruleIndex": 3,
           "level": "note",
           "message": {
             "text": "Non-cryptographic generator next to key or seed generation in tools/mnemonic.py"
@@ -154,7 +557,7 @@
             "qsiFindingKey/v1": "374e4ccd6278bca8118c7218de2c65d6"
           },
           "properties": {
-            "qsiId": "QSI-2026-71882",
+            "qsiId": "QSI-2026-72695",
             "severity": "info",
             "confidence": "medium",
             "classification": "potential_crypto_risk",
@@ -163,13 +566,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/seedsigner @ ada81cde050e/fc4da8f5-5cd6-4c3b-abe4-25ee193561aa"
+        "id": "qsi/seedsigner @ ada81cde050e/c0a275ff-189b-4dcb-bb17-8197105b519b"
       },
       "properties": {
-        "qsiContentSha256": "b44ade5a9d2d326f428f4ef5ac9e89f1be75d6c54ffe77e8fa38c1fa1cb8da9f",
+        "qsiContentSha256": "01f7dc86e71c6f9d85f73677c690d1f655cee5552a077ffb8ab6b56857e63d6f",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-12-24T20:11:36.850281+00:00",
+        "qsiGeneratedAt": "2026-12-25T09:07:24.473222+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

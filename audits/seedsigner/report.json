@@ -1,8 +1,8 @@
 {
-  "content_sha256": "b44ade5a9d2d326f428f4ef5ac9e89f1be75d6c54ffe77e8fa38c1fa1cb8da9f",
+  "content_sha256": "01f7dc86e71c6f9d85f73677c690d1f655cee5552a077ffb8ab6b56857e63d6f",
   "schema": "qsi.report/1",
   "language": "en",
-  "generated_at": "2026-12-24T20:11:36.850281+00:00",
+  "generated_at": "2026-12-25T09:07:24.473222+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -15,13 +15,13 @@
     "is_demo": false
   },
   "audit": {
-    "id": "fc4da8f5-5cd6-4c3b-abe4-25ee193561aa",
+    "id": "c0a275ff-189b-4dcb-bb17-8197105b519b",
     "mode": "document",
     "title": "Document audit: seedsigner",
     "status": "completed",
-    "engine_version": "1.57.0",
-    "started_at": "2026-12-24T20:11:17.747363+00:00",
-    "finished_at": "2026-12-24T20:11:36.697354+00:00",
+    "engine_version": "1.58.1",
+    "started_at": "2026-12-25T09:06:52.692083+00:00",
+    "finished_at": "2026-12-25T09:07:24.388479+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Crypto exchange, custodian or wallet",
     "parameters": {
@@ -31,7 +31,7 @@
         "src/seedsigner/resources/seedsigner-translations": "https://github.com/SeedSigner/seedsigner-translations.git"
       },
       "triage": {
-        "analyst": "QSI review, 2026-10-29",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
         "decisions": [
           {
             "note": "Correct, and it is the only row of its kind because it is the only place SeedSigner touches the primitive itself: src/seedsigner/helpers/embit_utils.py:10, the wrapper around embit. Everything that signs is embit's, and embit is not in this tree. Three consequences worth stating rather than leaving implied. First, the honest reading of \"1 Shor-breakable row\" is \"this repository delegates its signing\", not \"this device is nearly post-quantum\". Second, the pin is exact and hash-locked (embit==0.8.0 with a sha256 --hash), so the audited exposure is a specific, reproducible artefact rather than a version range — which is what makes the delegation auditable at all, and is the opposite of a criticism. Third, the migration question for SeedSigner is therefore not \"when will SeedSigner adopt a post-quantum signature\" but \"when will embit\", and after that, \"how fast can a hash-locked pin be moved\" — which is a release away, not a redesign. Compare Krux, which pins the same library as a git submodule and so carries the same code inside its own tree: 98 rows and 64 Shor-breakable for the same cryptography, differing only in where it is kept.",
@@ -54,6 +54,22 @@
             "match": {
               "rule": "RNG-WEAK-KEYGEN",
               "asset": "tools/mnemonic.py:keygen"
+            },
+            "decision": "not_applicable"
+          },
+          {
+            "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+            "match": {
+              "rule": "DEP-KNOWN-ADVISORY",
+              "asset": "dependency:PyPI/pillow@10.3.0"
+            },
+            "decision": "not_applicable"
+          },
+          {
+            "note": "Pinned in l10n/requirements-l10n.txt, for the translators' tools. The issue needs an old-format wheel installed on Windows; every file installed from this list is locked by its hash (QSI review, 2026-12-25).",
+            "match": {
+              "rule": "DEP-KNOWN-ADVISORY",
+              "asset": "dependency:PyPI/setuptools@84.0.0"
             },
             "decision": "not_applicable"
           }
@@ -539,7 +555,7 @@
   "coverage": [
     {
       "area": "dependencies",
-      "detail": "l10n/requirements-l10n.txt: 2 dependencies parsed (0 pinned)",
+      "detail": "l10n/requirements-l10n.txt: 2 dependencies parsed (2 pinned)",
       "status": "checked"
     },
     {
@@ -554,7 +570,7 @@
     },
     {
       "area": "dependencies",
-      "detail": "requirements.txt: 6 dependencies parsed (1 pinned)",
+      "detail": "requirements.txt: 6 dependencies parsed (4 pinned)",
       "status": "checked"
     },
     {
@@ -929,8 +945,13 @@
     },
     {
       "area": "osv_advisories",
-      "detail": "5 pinned packages queried at OSV.dev; 0 affected",
+      "detail": "10 pinned packages queried at OSV.dev; 2 affected",
       "status": "checked"
+    },
+    {
+      "area": "osv_advisories",
+      "detail": "PyPI/pillow@10.3.0: 55 advisories at OSV.dev, the 20 most severe are listed as findings; see OSV.dev for the rest",
+      "status": "insufficient_data"
     },
     {
       "area": "bn254",
@@ -945,7 +966,7 @@
       "count": 5,
       "rows": 5,
       "examples": [
-        "l10n/requirements-l10n.txt: 2 dependencies parsed (0 pinned)",
+        "l10n/requirements-l10n.txt: 2 dependencies parsed (2 pinned)",
         "pyproject.toml: 0 dependencies parsed (0 pinned)",
         "requirements-raspi.txt: 4 dependencies parsed (4 pinned)"
       ]
@@ -994,7 +1015,16 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "5 pinned packages queried at OSV.dev; 0 affected"
+        "10 pinned packages queried at OSV.dev; 2 affected"
+      ]
+    },
+    {
+      "area": "osv_advisories",
+      "status": "insufficient_data",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "PyPI/pillow@10.3.0: 55 advisories at OSV.dev, the 20 most severe are listed as findings; see OSV.dev for the rest"
       ]
     },
     {
@@ -1009,12 +1039,26 @@
   ],
   "not_checked": [
     {
+      "area": "osv_advisories",
+      "detail": "PyPI/pillow@10.3.0: 55 advisories at OSV.dev, the 20 most severe are listed as findings; see OSV.dev for the rest",
+      "status": "insufficient_data"
+    },
+    {
       "area": "bn254",
       "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
       "status": "not_checked"
     }
   ],
   "not_checked_grouped": [
+    {
+      "area": "osv_advisories",
+      "status": "insufficient_data",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "PyPI/pillow@10.3.0: 55 advisories at OSV.dev, the 20 most severe are listed as findings; see OSV.dev for the rest"
+      ]
+    },
     {
       "area": "bn254",
       "status": "not_checked",
@@ -1030,7 +1074,7 @@
   "assets": {
     "registered": [],
     "examined_inputs": [
-      "5 pinned packages queried at OSV.dev; 0 affected",
+      "10 pinned packages queried at OSV.dev; 2 affected",
       "key settings with a fallback in the code",
       "l10n/requirements-l10n.txt",
       "pyproject.toml",
@@ -1113,13 +1157,13 @@
   },
   "dismissed": [],
   "triage": {
-    "analyst": "QSI review, 2026-10-29",
+    "analyst": "QSI review, 2026-10-29 to 2026-12-25",
     "counts": {
       "confirmed": 2,
-      "not_applicable": 1,
+      "not_applicable": 22,
       "false_positive": 0
     },
-    "text": "Analyst review: 2 confirmed, 1 not applicable, 0 dismissed as false positives."
+    "text": "Analyst review: 2 confirmed, 22 not applicable, 0 dismissed as false positives."
   },
   "summary": {
     "by_severity": {
@@ -1127,18 +1171,18 @@
       "high": 0,
       "medium": 3,
       "low": 0,
-      "info": 1
+      "info": 22
     },
     "by_classification": {
       "confirmed_vulnerability": 0,
-      "known_vulnerable_component": 0,
+      "known_vulnerable_component": 21,
       "confirmed_misconfiguration": 0,
       "potential_crypto_risk": 1,
       "pq_long_term_risk": 3,
       "improvement": 0,
       "insufficient_data": 0
     },
-    "total": 4,
+    "total": 25,
     "posture_index": 100,
     "pq_vulnerable_share": 57.1,
     "inventory_total": 14,
@@ -1160,8 +1204,8 @@
   },
   "findings": [
     {
-      "id": "8f238e7a-52c0-4393-ad0c-239852911faa",
-      "public_id": "QSI-2026-71879",
+      "id": "1d8cddc6-f073-4f6c-af2e-2c32e3b91582",
+      "public_id": "QSI-2026-72692",
       "rule_id": "KEY-QV-PUBLIC",
       "title": "Quantum-vulnerable RSA key (3072-bit) in seedsigner_pubkey.gpg",
       "description": "A RSA 3072-bit public key was found (line 1).",
@@ -1180,8 +1224,8 @@
       "triage": null,
       "affected_asset": "file:seedsigner_pubkey.gpg#line 1",
       "data_source": "seedsigner_pubkey.gpg",
-      "analyzer": "certificates 1.57.0",
-      "detected_at": "2026-12-24T20:11:36.627098+00:00",
+      "analyzer": "certificates 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.237861+00:00",
       "risk_score": 50.3,
       "risk_breakdown": {
         "mosca": {
@@ -1270,8 +1314,8 @@
           "content": "OpenPGP primary key: algorithm ID 1 (RSA) 3072-bit",
           "content_sha256": "315636b2f7e00661811d8d8feee53223db00c9277ae1194dcaf9d4fb25bf6194",
           "source_sha256": "cb7d694d3c7f3c655d9d2e7a30a45b60fd6d8fb30e37afc53440eb156df9e57a",
-          "collector": "certificates 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.644331+00:00",
+          "collector": "certificates 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.249601+00:00",
           "url": null
         },
         {
@@ -1281,8 +1325,8 @@
           "content": "OpenPGP subkey: algorithm ID 1 (RSA) 3072-bit",
           "content_sha256": "6ccbdce52e43463e8b282489a66bb4553923cec099cc342f213f584e97c81df4",
           "source_sha256": "cb7d694d3c7f3c655d9d2e7a30a45b60fd6d8fb30e37afc53440eb156df9e57a",
-          "collector": "certificates 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.644340+00:00",
+          "collector": "certificates 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.249608+00:00",
           "url": null
         }
       ],
@@ -1320,8 +1364,8 @@
       ]
     },
     {
-      "id": "27732a94-eb94-4729-9ad6-13fc11cf4c63",
-      "public_id": "QSI-2026-71880",
+      "id": "c4100aa2-bcc2-4a21-b752-5c68cd5c2160",
+      "public_id": "QSI-2026-72693",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable ECDSA: transaction and message signing (5 file(s))",
       "description": "11 reference(s) to ECDSA across 5 file(s), e.g. src/seedsigner/helpers/embit_utils.py:10. Role, judged from paths, function names and nearby code: transaction and message signing. A CRQC derives the private key from a public key that is already known (on chain after the first spend, in reused addresses): funds and approvals controlled by these keys need a migration path.",
@@ -1339,14 +1383,14 @@
       "status": "open",
       "triage": {
         "note": "Correct, and it is the only row of its kind because it is the only place SeedSigner touches the primitive itself: src/seedsigner/helpers/embit_utils.py:10, the wrapper around embit. Everything that signs is embit's, and embit is not in this tree. Three consequences worth stating rather than leaving implied. First, the honest reading of \"1 Shor-breakable row\" is \"this repository delegates its signing\", not \"this device is nearly post-quantum\". Second, the pin is exact and hash-locked (embit==0.8.0 with a sha256 --hash), so the audited exposure is a specific, reproducible artefact rather than a version range — which is what makes the delegation auditable at all, and is the opposite of a criticism. Third, the migration question for SeedSigner is therefore not \"when will SeedSigner adopt a post-quantum signature\" but \"when will embit\", and after that, \"how fast can a hash-locked pin be moved\" — which is a release away, not a redesign. Compare Krux, which pins the same library as a git submodule and so carries the same code inside its own tree: 98 rows and 64 Shor-breakable for the same cryptography, differing only in where it is kept.",
-        "analyst": "QSI review, 2026-10-29",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
         "decision": "confirmed",
         "severity_before": "medium"
       },
       "affected_asset": "source-code:ECDSA:transaction_signing",
       "data_source": "src/seedsigner/helpers/embit_utils.py",
-      "analyzer": "source_code 1.57.0",
-      "detected_at": "2026-12-24T20:11:36.639789+00:00",
+      "analyzer": "source_code 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.246157+00:00",
       "risk_score": 41.8,
       "risk_breakdown": {
         "mosca": {
@@ -1442,8 +1486,8 @@
           "content": "    9 | from embit.networks import NETWORKS\n   10 | from embit.util import secp256k1\n   11 | ",
           "content_sha256": "1e5604518dfe3ecc40df631b9df1ab8a9e5e838974ac1c814502658edc7d3fd3",
           "source_sha256": "c087d1932303317654685fd24b3753429964a5b4f63c5d927f1663bc9b18c3d1",
-          "collector": "source_code 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.667796+00:00",
+          "collector": "source_code 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.262983+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/helpers/embit_utils.py#L10"
         },
         {
@@ -1453,8 +1497,8 @@
           "content": "   61 | def get_xpub(seed_bytes, derivation_path: str, embit_network: str = \"main\") -> HDKey:\n   62 |     root = bip32.HDKey.from_seed(seed_bytes, version=NETWORKS[embit_network][\"xprv\"])\n   63 |     xprv = root.derive(derivation_path)",
           "content_sha256": "7bccf53ffb52aa1977fd87babb39927a26946315130bffe9dc7959522a36f631",
           "source_sha256": "c087d1932303317654685fd24b3753429964a5b4f63c5d927f1663bc9b18c3d1",
-          "collector": "source_code 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.667809+00:00",
+          "collector": "source_code 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.262990+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/helpers/embit_utils.py#L62"
         },
         {
@@ -1464,8 +1508,8 @@
           "content": "  201 | \n  202 |     root = bip32.HDKey.from_seed(seed_bytes, version=NETWORKS[embit_network][\"xprv\"])\n  203 |     prv = root.derive(derivation).key",
           "content_sha256": "a86b5987f264392ec6f4ca52fd6644e7518363756ad1407b7d9801dc6e8fa086",
           "source_sha256": "c087d1932303317654685fd24b3753429964a5b4f63c5d927f1663bc9b18c3d1",
-          "collector": "source_code 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.667815+00:00",
+          "collector": "source_code 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.262993+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/helpers/embit_utils.py#L202"
         },
         {
@@ -1475,8 +1519,8 @@
           "content": "  160 |         version = self.seed.detect_version(self.derivation, self.network, self.sig_type)\n  161 |         self.root = bip32.HDKey.from_seed(self.seed.seed_bytes, version=NETWORKS[SettingsConstants.map_network_to_embit(self.network)][\"xprv\"])\n  162 |         self.fingerprint = self.root.child(0).fingerprint",
           "content_sha256": "cde237f088b2d469f22462d4fb8908da27c2d411a259894888ff0977ec210533",
           "source_sha256": "cba66b93b19ed0831e27bec44c49e6e488cf1634f2b82e5c5f3e9cffe9695957",
-          "collector": "source_code 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.667821+00:00",
+          "collector": "source_code 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.262997+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/models/encode_qr.py#L161"
         },
         {
@@ -1486,8 +1530,8 @@
           "content": "  313 |     def _set_root(self):\n  314 |         self.root = bip32.HDKey.from_seed(self.seed.seed_bytes, version=NETWORKS[SettingsConstants.map_network_to_embit(self.network)][\"xprv\"])\n  315 | ",
           "content_sha256": "a8620cc02cd03d32b975980a8254c632a0670028ee0750f453ea0d70556da80b",
           "source_sha256": "3f8cbba4d378aa4f82ac9a1d4c05b5b7017f9b720eb92c38d530f4aab3dafbe3",
-          "collector": "source_code 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.667829+00:00",
+          "collector": "source_code 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.263000+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/models/psbt_parser.py#L314"
         },
         {
@@ -1497,8 +1541,8 @@
           "content": " 1357 |             if derivation_path_obj.fingerprint == b\"\\x00\\x00\\x00\\x00\":\n 1358 |                 root = bip32.HDKey.from_seed(seed.seed_bytes, version=NETWORKS[SettingsConstants.map_network_to_embit(network)][\"xprv\"])\n 1359 |                 try:",
           "content_sha256": "80bd5d736ba5120c6da65381afa0bb6024e0b8a9bfb77de55b6726cfb4935397",
           "source_sha256": "3f8cbba4d378aa4f82ac9a1d4c05b5b7017f9b720eb92c38d530f4aab3dafbe3",
-          "collector": "source_code 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.667836+00:00",
+          "collector": "source_code 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.263003+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/models/psbt_parser.py#L1358"
         },
         {
@@ -1508,8 +1552,8 @@
           "content": "  148 |     def get_fingerprint(self, network: str = SettingsConstants.MAINNET) -> str:\n  149 |         root = bip32.HDKey.from_seed(self.seed_bytes, version=NETWORKS[SettingsConstants.map_network_to_embit(network)][\"xprv\"])\n  150 |         return hexlify(root.child(0).fingerprint).decode('utf-8')",
           "content_sha256": "0b84f1836e29fdc446510bfea313371d90d2c552d5ff8928c1e7da5b7c70ae6b",
           "source_sha256": "4f612eeae59dd972bd9187818c6648a70efe7e258f4d5c81662f9175060a7658",
-          "collector": "source_code 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.667842+00:00",
+          "collector": "source_code 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.263006+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/models/seed.py#L149"
         },
         {
@@ -1519,8 +1563,8 @@
           "content": "  160 |         \"\"\"Derives the seed's nth BIP-85 child mnemonic\"\"\"\n  161 |         root = bip32.HDKey.from_seed(self.seed_bytes, version=NETWORKS[SettingsConstants.map_network_to_embit(network)][\"xprv\"])\n  162 | ",
           "content_sha256": "00a109578f5490e424c39819636752bebfe51ed1026c754b2ab79cfee33eae5d",
           "source_sha256": "4f612eeae59dd972bd9187818c6648a70efe7e258f4d5c81662f9175060a7658",
-          "collector": "source_code 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.667848+00:00",
+          "collector": "source_code 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.263009+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/models/seed.py#L161"
         },
         {
@@ -1530,8 +1574,8 @@
           "content": "  973 |             sig_cnt = PSBTParser.sig_count(psbt)\n  974 |             psbt.sign_with(psbt_parser.root)\n  975 |             trimmed_psbt = PSBTParser.trim(psbt)",
           "content_sha256": "4fc0170b4d12a4ad9ad1c8cf98cf70886fbf8d3df9586100b2c8d270fb39cf8a",
           "source_sha256": "47fff120f41e2710226560d722b70d51a8bee0ece389b9b3567092988b413750",
-          "collector": "source_code 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.667853+00:00",
+          "collector": "source_code 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.263012+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/views/psbt_views.py#L974"
         }
       ],
@@ -1569,8 +1613,8 @@
       ]
     },
     {
-      "id": "21a0daa1-4b2c-49ea-8da0-41dd12a7ce96",
-      "public_id": "QSI-2026-71881",
+      "id": "55fc3d03-f86c-4a47-b613-f83ad5fe951a",
+      "public_id": "QSI-2026-72694",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Quantum-vulnerable ECDSA: role not determined (1 file(s))",
       "description": "1 reference(s) to ECDSA across 1 file(s), e.g. src/seedsigner/views/seed_views.py:930. Role, judged from paths, function names and nearby code: role not determined. The code does not show what the keys protect; review decides the priority.",
@@ -1588,14 +1632,14 @@
       "status": "open",
       "triage": {
         "note": "Correct, and it is the only row of its kind because it is the only place SeedSigner touches the primitive itself: src/seedsigner/helpers/embit_utils.py:10, the wrapper around embit. Everything that signs is embit's, and embit is not in this tree. Three consequences worth stating rather than leaving implied. First, the honest reading of \"1 Shor-breakable row\" is \"this repository delegates its signing\", not \"this device is nearly post-quantum\". Second, the pin is exact and hash-locked (embit==0.8.0 with a sha256 --hash), so the audited exposure is a specific, reproducible artefact rather than a version range — which is what makes the delegation auditable at all, and is the opposite of a criticism. Third, the migration question for SeedSigner is therefore not \"when will SeedSigner adopt a post-quantum signature\" but \"when will embit\", and after that, \"how fast can a hash-locked pin be moved\" — which is a release away, not a redesign. Compare Krux, which pins the same library as a git submodule and so carries the same code inside its own tree: 98 rows and 64 Shor-breakable for the same cryptography, differing only in where it is kept.",
-        "analyst": "QSI review, 2026-10-29",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
         "decision": "confirmed",
         "severity_before": "medium"
       },
       "affected_asset": "source-code:ECDSA:general",
       "data_source": "src/seedsigner/views/seed_views.py",
-      "analyzer": "source_code 1.57.0",
-      "detected_at": "2026-12-24T20:11:36.663143+00:00",
+      "analyzer": "source_code 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.260405+00:00",
       "risk_score": 40.2,
       "risk_breakdown": {
         "mosca": {
@@ -1691,8 +1735,8 @@
           "content": "  929 |                 )\n  930 |                 root = HDKey.from_seed(\n  931 |                     self.seed.seed_bytes,",
           "content_sha256": "671fe51eb00a37658e658a0615a2d5802a02c11502f4bbfe488cbe07976e977a",
           "source_sha256": "4c977bac0dbf3e893b0e58b7fabdf0ab89b141f32717e038de659a097e470d4c",
-          "collector": "source_code 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.687657+00:00",
+          "collector": "source_code 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.273680+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/src/seedsigner/views/seed_views.py#L930"
         }
       ],
@@ -1730,8 +1774,2334 @@
       ]
     },
     {
-      "id": "3195c32e-76dd-4c72-8323-ff47f408bfe7",
-      "public_id": "QSI-2026-71882",
+      "id": "540ab888-b5a3-4939-84ac-c0abcaf7548b",
+      "public_id": "QSI-2026-72696",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "setuptools 84.0.0 is affected by GHSA-xmj3-9gf7-h52w",
+      "description": "OSV.dev reports GHSA-xmj3-9gf7-h52w for PyPI package setuptools at version 84.0.0: setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (84.1.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-xmj3-9gf7-h52w",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Pinned in l10n/requirements-l10n.txt, for the translators' tools. The issue needs an old-format wheel installed on Windows; every file installed from this list is locked by its hash (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "low"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/setuptools@84.0.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.279275+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-xmj3-9gf7-h52w",
+          "url": "https://osv.dev/vulnerability/GHSA-xmj3-9gf7-h52w",
+          "title": "OSV advisory GHSA-xmj3-9gf7-h52w",
+          "status": "modified 2026-10-23T22:00:03.739009766Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-xmj3-9gf7-h52w",
+          "location": "line 17",
+          "content": "{\"id\": \"GHSA-xmj3-9gf7-h52w\", \"aliases\": [], \"modified\": \"2026-10-23T22:00:03.739009766Z\", \"summary\": \"setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:A/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "44a6682e9f91141fddf72661e8dee5d4e7d036a4cef5a380ef28d84b2f40c18f",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.288851+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-xmj3-9gf7-h52w"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade setuptools to a fixed version (84.1.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-xmj3-9gf7-h52w.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "00116b81-e578-4e8d-a143-86f9b002064b",
+      "public_id": "QSI-2026-72697",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-332p-7hrc-92wf (CVE-2026-112393)",
+      "description": "OSV.dev reports GHSA-332p-7hrc-92wf (CVE-2026-112393) for PyPI package pillow at version 10.3.0: Pillow: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-332p-7hrc-92wf",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "critical"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.286625+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-332p-7hrc-92wf",
+          "url": "https://osv.dev/vulnerability/GHSA-332p-7hrc-92wf",
+          "title": "OSV advisory GHSA-332p-7hrc-92wf",
+          "status": "modified 2026-10-26T08:56:07.886625845Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-332p-7hrc-92wf",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-332p-7hrc-92wf\", \"aliases\": [\"BIT-pillow-2026-112393\", \"CVE-2026-112393\"], \"modified\": \"2026-10-26T08:56:07.886625845Z\", \"summary\": \"Pillow: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "97ddd6197909cf7a758174887488c54eb4036f69facefa313ddc0090b0247a34",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.294593+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-332p-7hrc-92wf"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-332p-7hrc-92wf (CVE-2026-112393).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "669ff159-62d4-4cd7-be1b-44461b5559da",
+      "public_id": "QSI-2026-72698",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-5x8w-8jj5-q52h (CVE-2026-112398)",
+      "description": "OSV.dev reports GHSA-5x8w-8jj5-q52h (CVE-2026-112398) for PyPI package pillow at version 10.3.0: Pillow: Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-5x8w-8jj5-q52h",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "critical"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.292747+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-5x8w-8jj5-q52h",
+          "url": "https://osv.dev/vulnerability/GHSA-5x8w-8jj5-q52h",
+          "title": "OSV advisory GHSA-5x8w-8jj5-q52h",
+          "status": "modified 2026-10-28T11:10:48.833199086Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-5x8w-8jj5-q52h",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-5x8w-8jj5-q52h\", \"aliases\": [\"BIT-pillow-2026-112398\", \"CVE-2026-112398\", \"PYSEC-2026-4330\"], \"modified\": \"2026-10-28T11:10:48.833199086Z\", \"summary\": \"Pillow: Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "4d117df165ed86e6217a66c8f849053173193a86cdb0b08154a88f3cab683ec2",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.299726+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-5x8w-8jj5-q52h"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-5x8w-8jj5-q52h (CVE-2026-112398).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "5098cff9-2fff-4c8e-b3b8-591d01fbbd8a",
+      "public_id": "QSI-2026-72699",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-8g5g-8vmr-9782 (CVE-2026-112403)",
+      "description": "OSV.dev reports GHSA-8g5g-8vmr-9782 (CVE-2026-112403) for PyPI package pillow at version 10.3.0: Pillow: Heap buffer overflow in ImagingJpegDecode. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-8g5g-8vmr-9782",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "critical"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.298120+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-8g5g-8vmr-9782",
+          "url": "https://osv.dev/vulnerability/GHSA-8g5g-8vmr-9782",
+          "title": "OSV advisory GHSA-8g5g-8vmr-9782",
+          "status": "modified 2026-10-28T11:10:51.788355157Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-8g5g-8vmr-9782",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-8g5g-8vmr-9782\", \"aliases\": [\"BIT-pillow-2026-112403\", \"CVE-2026-112403\", \"PYSEC-2026-4332\"], \"modified\": \"2026-10-28T11:10:51.788355157Z\", \"summary\": \"Pillow: Heap buffer overflow in ImagingJpegDecode\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "5967ce18176421075699bb045c9fad3a011b9e4f864cf529451d0297e54c65d9",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.305268+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-8g5g-8vmr-9782"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-8g5g-8vmr-9782 (CVE-2026-112403).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "36b1069e-d58b-447e-a0de-d60394f941e3",
+      "public_id": "QSI-2026-72700",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-w889-685w-c8fh (CVE-2026-112900)",
+      "description": "OSV.dev reports GHSA-w889-685w-c8fh (CVE-2026-112900) for PyPI package pillow at version 10.3.0: Pillow: Argument Injection in Ghostscript call, potentially leading into RCE. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-w889-685w-c8fh",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "critical"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.303560+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-w889-685w-c8fh",
+          "url": "https://osv.dev/vulnerability/GHSA-w889-685w-c8fh",
+          "title": "OSV advisory GHSA-w889-685w-c8fh",
+          "status": "modified 2026-10-26T08:55:37.091976147Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-w889-685w-c8fh",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-w889-685w-c8fh\", \"aliases\": [\"BIT-pillow-2026-112900\", \"CVE-2026-112900\"], \"modified\": \"2026-10-26T08:55:37.091976147Z\", \"summary\": \"Pillow: Argument Injection in Ghostscript call, potentially leading into RCE\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "36ed6fba3431a22eaa06f992190729004f626d829414efe95e84f9f3c9204f8e",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.310980+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-w889-685w-c8fh"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-w889-685w-c8fh (CVE-2026-112900).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "b976219a-fa0f-4596-841f-154a33629c59",
+      "public_id": "QSI-2026-72701",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-22hg-r758-rrw9 (CVE-2026-112390)",
+      "description": "OSV.dev reports GHSA-22hg-r758-rrw9 (CVE-2026-112390) for PyPI package pillow at version 10.3.0: Pillow: Infinite loop in MIC n_frames when the embedded TIFF. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-22hg-r758-rrw9",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.309239+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-22hg-r758-rrw9",
+          "url": "https://osv.dev/vulnerability/GHSA-22hg-r758-rrw9",
+          "title": "OSV advisory GHSA-22hg-r758-rrw9",
+          "status": "modified 2026-10-26T08:56:03.565713059Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-22hg-r758-rrw9",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-22hg-r758-rrw9\", \"aliases\": [\"BIT-pillow-2026-112390\", \"CVE-2026-112390\"], \"modified\": \"2026-10-26T08:56:03.565713059Z\", \"summary\": \"Pillow: Infinite loop in MIC n_frames when the embedded TIFF\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "68b612810a25829b2619ced6f4fb8c12428191d9ecb33934944a0c16d167c9d2",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.316544+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-22hg-r758-rrw9"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-22hg-r758-rrw9 (CVE-2026-112390).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "aae17f92-b680-4720-8cd5-ae4be6a27184",
+      "public_id": "QSI-2026-72702",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-27h8-gf7j-v5hc (CVE-2026-112392)",
+      "description": "OSV.dev reports GHSA-27h8-gf7j-v5hc (CVE-2026-112392) for PyPI package pillow at version 10.3.0: Pillow: NULL dereference in ImagingExpand via rank filters on zero-size images. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-27h8-gf7j-v5hc",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.314903+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-27h8-gf7j-v5hc",
+          "url": "https://osv.dev/vulnerability/GHSA-27h8-gf7j-v5hc",
+          "title": "OSV advisory GHSA-27h8-gf7j-v5hc",
+          "status": "modified 2026-10-27T11:10:35.409737764Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-27h8-gf7j-v5hc",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-27h8-gf7j-v5hc\", \"aliases\": [\"BIT-pillow-2026-112392\", \"CVE-2026-112392\", \"PYSEC-2026-4326\"], \"modified\": \"2026-10-27T11:10:35.409737764Z\", \"summary\": \"Pillow: NULL dereference in ImagingExpand via rank filters on zero-size images\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "b7eca3acc20cc5f75918ce662012ebbb995565b85e1424a6c67fdba3229ac6de",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.321263+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-27h8-gf7j-v5hc"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-27h8-gf7j-v5hc (CVE-2026-112392).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "d20a816d-54ea-4f6f-83f9-9eee233a9e25",
+      "public_id": "QSI-2026-72703",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-3j72-p6qg-6xp7 (CVE-2026-96642)",
+      "description": "OSV.dev reports GHSA-3j72-p6qg-6xp7 (CVE-2026-96642) for PyPI package pillow at version 10.3.0: Pillow: TarIO negative size field causes infinite CPU-spin loop. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-3j72-p6qg-6xp7",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.319813+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-3j72-p6qg-6xp7",
+          "url": "https://osv.dev/vulnerability/GHSA-3j72-p6qg-6xp7",
+          "title": "OSV advisory GHSA-3j72-p6qg-6xp7",
+          "status": "modified 2026-10-29T10:55:45.826300321Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-3j72-p6qg-6xp7",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-3j72-p6qg-6xp7\", \"aliases\": [\"BIT-pillow-2026-96642\", \"CVE-2026-96642\", \"PYSEC-2026-4341\"], \"modified\": \"2026-10-29T10:55:45.826300321Z\", \"summary\": \"Pillow: TarIO negative size field causes infinite CPU-spin loop\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "d4e6a2d54f7bee4b854a8dd441227099c772d6ec291a783595dc3318d622de2d",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.326496+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-3j72-p6qg-6xp7"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-3j72-p6qg-6xp7 (CVE-2026-96642).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "ff00ee3e-47d5-4f80-9e64-5b80429e1cc3",
+      "public_id": "QSI-2026-72704",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-45hq-cxwh-f6vc (CVE-2026-55379)",
+      "description": "OSV.dev reports GHSA-45hq-cxwh-f6vc (CVE-2026-55379) for PyPI package pillow at version 10.3.0: Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` — bomb protection bypass via font loading. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (12.3.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-45hq-cxwh-f6vc",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.324615+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "cvss": {
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "base_score": 7.5,
+          "applicability": "technical vulnerability"
+        },
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [
+          {
+            "key": "CVSS31",
+            "url": "https://www.first.org/cvss/v3.1/specification-document",
+            "title": "Common Vulnerability Scoring System v3.1: Specification Document",
+            "status": "final",
+            "publisher": "FIRST"
+          },
+          {
+            "key": "MOSCA2018",
+            "url": "https://doi.org/10.1109/MSP.2018.3761723",
+            "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
+            "status": "peer-reviewed article; source of the x + y > z migration inequality",
+            "publisher": "IEEE"
+          }
+        ],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "cvss_score": 7.5,
+      "references": [
+        {
+          "key": "GHSA-45hq-cxwh-f6vc",
+          "url": "https://osv.dev/vulnerability/GHSA-45hq-cxwh-f6vc",
+          "title": "OSV advisory GHSA-45hq-cxwh-f6vc",
+          "status": "modified 2026-09-10T03:50:51.372929814Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-45hq-cxwh-f6vc",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-45hq-cxwh-f6vc\", \"aliases\": [\"BIT-pillow-2026-55379\", \"CVE-2026-55379\", \"PYSEC-2026-2255\"], \"modified\": \"2026-09-10T03:50:51.372929814Z\", \"summary\": \"Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` — bomb protection bypass via font loading\", \"severity\": [{\"type\": \"CVSS_V3\", \"score\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "861e1b8a1aa035e3c83997f5ca2e040c45a8f92076be056c310bf9c218ff0541",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.331405+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-45hq-cxwh-f6vc"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (12.3.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-45hq-cxwh-f6vc (CVE-2026-55379).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "0ee0938b-7460-4965-87a0-1cf138a64799",
+      "public_id": "QSI-2026-72705",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-58r4-6rv3-gfh8 (CVE-2026-112397)",
+      "description": "OSV.dev reports GHSA-58r4-6rv3-gfh8 (CVE-2026-112397) for PyPI package pillow at version 10.3.0: Pillow: Out-of-bounds access in _imagingmorph on a zero-width image. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-58r4-6rv3-gfh8",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.329772+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-58r4-6rv3-gfh8",
+          "url": "https://osv.dev/vulnerability/GHSA-58r4-6rv3-gfh8",
+          "title": "OSV advisory GHSA-58r4-6rv3-gfh8",
+          "status": "modified 2026-10-28T11:10:53.627071818Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-58r4-6rv3-gfh8",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-58r4-6rv3-gfh8\", \"aliases\": [\"BIT-pillow-2026-112397\", \"CVE-2026-112397\", \"PYSEC-2026-4329\"], \"modified\": \"2026-10-28T11:10:53.627071818Z\", \"summary\": \"Pillow: Out-of-bounds access in _imagingmorph on a zero-width image\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "914e8c36a8f6e09539fb22da742bc0121969f70b40d75660b6a5d3ab9fe73a70",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.336579+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-58r4-6rv3-gfh8"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-58r4-6rv3-gfh8 (CVE-2026-112397).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "03a5bf87-4e91-45db-81bc-9e95daf35819",
+      "public_id": "QSI-2026-72706",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-5x94-69rx-g8h2 (CVE-2026-54060)",
+      "description": "OSV.dev reports GHSA-5x94-69rx-g8h2 (CVE-2026-54060) for PyPI package pillow at version 10.3.0: Pillow: `FontFile.compile()`: `Image.new()` called without `_decompression_bomb_check()`. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (12.3.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-5x94-69rx-g8h2",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.334757+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "cvss": {
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "base_score": 7.5,
+          "applicability": "technical vulnerability"
+        },
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [
+          {
+            "key": "CVSS31",
+            "url": "https://www.first.org/cvss/v3.1/specification-document",
+            "title": "Common Vulnerability Scoring System v3.1: Specification Document",
+            "status": "final",
+            "publisher": "FIRST"
+          },
+          {
+            "key": "MOSCA2018",
+            "url": "https://doi.org/10.1109/MSP.2018.3761723",
+            "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
+            "status": "peer-reviewed article; source of the x + y > z migration inequality",
+            "publisher": "IEEE"
+          }
+        ],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "cvss_score": 7.5,
+      "references": [
+        {
+          "key": "GHSA-5x94-69rx-g8h2",
+          "url": "https://osv.dev/vulnerability/GHSA-5x94-69rx-g8h2",
+          "title": "OSV advisory GHSA-5x94-69rx-g8h2",
+          "status": "modified 2026-09-10T03:51:10.514604451Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-5x94-69rx-g8h2",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-5x94-69rx-g8h2\", \"aliases\": [\"BIT-pillow-2026-54060\", \"CVE-2026-54060\", \"PYSEC-2026-2254\"], \"modified\": \"2026-09-10T03:51:10.514604451Z\", \"summary\": \"Pillow: `FontFile.compile()`: `Image.new()` called without `_decompression_bomb_check()`\", \"severity\": [{\"type\": \"CVSS_V3\", \"score\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "6e89bf91a94da48a22accd3b6248693a0cef023bfe04be1ce5ac203eeb1e99fa",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.341587+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-5x94-69rx-g8h2"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (12.3.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-5x94-69rx-g8h2 (CVE-2026-54060).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "52537a6c-e6dd-4711-8245-4dfc30f6ca4b",
+      "public_id": "QSI-2026-72707",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-5xm2-6676-qcp9 (CVE-2026-112399)",
+      "description": "OSV.dev reports GHSA-5xm2-6676-qcp9 (CVE-2026-112399) for PyPI package pillow at version 10.3.0: Pillow: APNG background disposal allocates full canvas before decompression bomb check. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-5xm2-6676-qcp9",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.339992+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-5xm2-6676-qcp9",
+          "url": "https://osv.dev/vulnerability/GHSA-5xm2-6676-qcp9",
+          "title": "OSV advisory GHSA-5xm2-6676-qcp9",
+          "status": "modified 2026-10-26T08:56:16.789537980Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-5xm2-6676-qcp9",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-5xm2-6676-qcp9\", \"aliases\": [\"BIT-pillow-2026-112399\", \"CVE-2026-112399\"], \"modified\": \"2026-10-26T08:56:16.789537980Z\", \"summary\": \"Pillow: APNG background disposal allocates full canvas before decompression bomb check\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "6dc89e3256c4ca92cb5b4295dd33975af47d8181c0a01c65342e672afea9fbde",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.346175+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-5xm2-6676-qcp9"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-5xm2-6676-qcp9 (CVE-2026-112399).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "5e4ad5af-e616-4f9b-a327-2709b7936acb",
+      "public_id": "QSI-2026-72708",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-62p4-gmf7-7g93 (CVE-2026-54058)",
+      "description": "OSV.dev reports GHSA-62p4-gmf7-7g93 (CVE-2026-54058) for PyPI package pillow at version 10.3.0: Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA files). The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (12.3.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-62p4-gmf7-7g93",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.344721+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-62p4-gmf7-7g93",
+          "url": "https://osv.dev/vulnerability/GHSA-62p4-gmf7-7g93",
+          "title": "OSV advisory GHSA-62p4-gmf7-7g93",
+          "status": "modified 2026-09-10T03:51:10.632149522Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-62p4-gmf7-7g93",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-62p4-gmf7-7g93\", \"aliases\": [\"BIT-pillow-2026-54058\", \"CVE-2026-54058\", \"PYSEC-2026-3493\"], \"modified\": \"2026-09-10T03:51:10.632149522Z\", \"summary\": \"Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA files)\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "9af650027a58ef1942a2359d47de49fb3bf9369e4f621119cbaf432746332c86",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.350755+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-62p4-gmf7-7g93"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (12.3.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-62p4-gmf7-7g93 (CVE-2026-54058).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "5150aa2a-fe2e-41b8-b1d6-6ce4c59ea63a",
+      "public_id": "QSI-2026-72709",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-65qm-jvmh-6pqg (CVE-2026-112400)",
+      "description": "OSV.dev reports GHSA-65qm-jvmh-6pqg (CVE-2026-112400) for PyPI package pillow at version 10.3.0: Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-65qm-jvmh-6pqg",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.349370+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-65qm-jvmh-6pqg",
+          "url": "https://osv.dev/vulnerability/GHSA-65qm-jvmh-6pqg",
+          "title": "OSV advisory GHSA-65qm-jvmh-6pqg",
+          "status": "modified 2026-10-26T08:55:49.781288748Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-65qm-jvmh-6pqg",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-65qm-jvmh-6pqg\", \"aliases\": [\"BIT-pillow-2026-112400\", \"CVE-2026-112400\"], \"modified\": \"2026-10-26T08:55:49.781288748Z\", \"summary\": \"Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "72ca9e707cdcb4fd9ff3e607c16b3a11c0a062015790f17a6131925b7b5b7f40",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.355470+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-65qm-jvmh-6pqg"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-65qm-jvmh-6pqg (CVE-2026-112400).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "2987baa2-7421-4848-9e90-b7e1733d30f2",
+      "public_id": "QSI-2026-72710",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-6r8x-57c9-28j4 (CVE-2026-59199)",
+      "description": "OSV.dev reports GHSA-6r8x-57c9-28j4 (CVE-2026-59199) for PyPI package pillow at version 10.3.0: Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (12.3.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-6r8x-57c9-28j4",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.353688+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "cvss": {
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "base_score": 7.5,
+          "applicability": "technical vulnerability"
+        },
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [
+          {
+            "key": "CVSS31",
+            "url": "https://www.first.org/cvss/v3.1/specification-document",
+            "title": "Common Vulnerability Scoring System v3.1: Specification Document",
+            "status": "final",
+            "publisher": "FIRST"
+          },
+          {
+            "key": "MOSCA2018",
+            "url": "https://doi.org/10.1109/MSP.2018.3761723",
+            "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
+            "status": "peer-reviewed article; source of the x + y > z migration inequality",
+            "publisher": "IEEE"
+          }
+        ],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "cvss_score": 7.5,
+      "references": [
+        {
+          "key": "GHSA-6r8x-57c9-28j4",
+          "url": "https://osv.dev/vulnerability/GHSA-6r8x-57c9-28j4",
+          "title": "OSV advisory GHSA-6r8x-57c9-28j4",
+          "status": "modified 2026-09-10T03:51:10.822199342Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-6r8x-57c9-28j4",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-6r8x-57c9-28j4\", \"aliases\": [\"BIT-pillow-2026-59199\", \"CVE-2026-59199\", \"PYSEC-2026-3451\"], \"modified\": \"2026-09-10T03:51:10.822199342Z\", \"summary\": \"Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow\", \"severity\": [{\"type\": \"CVSS_V3\", \"score\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "26ace1937211b5a44cbe9d6e9848180a4fe03f1ecf34ff5df8fea3d278789883",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.359888+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-6r8x-57c9-28j4"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (12.3.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-6r8x-57c9-28j4 (CVE-2026-59199).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "4b0537b8-26f9-40f6-9377-15e97eba3ec5",
+      "public_id": "QSI-2026-72711",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-7mwm-ghpf-9vrm (CVE-2026-112402)",
+      "description": "OSV.dev reports GHSA-7mwm-ghpf-9vrm (CVE-2026-112402) for PyPI package pillow at version 10.3.0: Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-7mwm-ghpf-9vrm",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.358464+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-7mwm-ghpf-9vrm",
+          "url": "https://osv.dev/vulnerability/GHSA-7mwm-ghpf-9vrm",
+          "title": "OSV advisory GHSA-7mwm-ghpf-9vrm",
+          "status": "modified 2026-10-28T11:10:35.587185673Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-7mwm-ghpf-9vrm",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-7mwm-ghpf-9vrm\", \"aliases\": [\"BIT-pillow-2026-112402\", \"CVE-2026-112402\", \"PYSEC-2026-4331\"], \"modified\": \"2026-10-28T11:10:35.587185673Z\", \"summary\": \"Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "f09d0a6aa4c810c959190bf21e7cfd86c25061565d02c65dbb246b3b9e6376f6",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.365741+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-7mwm-ghpf-9vrm"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-7mwm-ghpf-9vrm (CVE-2026-112402).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "c224e7e8-fe55-48eb-9738-28dbe0e77ef9",
+      "public_id": "QSI-2026-72712",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-8v84-f9pq-wr9x (CVE-2026-54059, PYSEC-2026-2253)",
+      "description": "OSV.dev reports GHSA-8v84-f9pq-wr9x (CVE-2026-54059, PYSEC-2026-2253) for PyPI package pillow at version 10.3.0: Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` — bomb protection bypass via PCF font loading. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (12.3.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-8v84-f9pq-wr9x",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.363727+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "cvss": {
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "base_score": 7.5,
+          "applicability": "technical vulnerability"
+        },
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [
+          {
+            "key": "CVSS31",
+            "url": "https://www.first.org/cvss/v3.1/specification-document",
+            "title": "Common Vulnerability Scoring System v3.1: Specification Document",
+            "status": "final",
+            "publisher": "FIRST"
+          },
+          {
+            "key": "MOSCA2018",
+            "url": "https://doi.org/10.1109/MSP.2018.3761723",
+            "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
+            "status": "peer-reviewed article; source of the x + y > z migration inequality",
+            "publisher": "IEEE"
+          }
+        ],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "cvss_score": 7.5,
+      "references": [
+        {
+          "key": "GHSA-8v84-f9pq-wr9x",
+          "url": "https://osv.dev/vulnerability/GHSA-8v84-f9pq-wr9x",
+          "title": "OSV advisory GHSA-8v84-f9pq-wr9x",
+          "status": "modified 2026-09-10T03:51:11.229114807Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-8v84-f9pq-wr9x",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-8v84-f9pq-wr9x\", \"aliases\": [\"BIT-pillow-2026-54059\", \"CVE-2026-54059\", \"PYSEC-2026-2253\"], \"modified\": \"2026-09-10T03:51:11.229114807Z\", \"summary\": \"Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` — bomb protection bypass via PCF font loading\", \"severity\": [{\"type\": \"CVSS_V3\", \"score\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "929776217f46417e1a46242801b19a6a2515909a3d709e7b0d373f180cd42216",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.370891+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-8v84-f9pq-wr9x"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (12.3.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-8v84-f9pq-wr9x (CVE-2026-54059, PYSEC-2026-2253).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "91fd37aa-2eca-4922-96ac-163ff69e74f4",
+      "public_id": "QSI-2026-72713",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-9hw9-ch79-4vh6 (CVE-2026-59205)",
+      "description": "OSV.dev reports GHSA-9hw9-ch79-4vh6 (CVE-2026-59205) for PyPI package pillow at version 10.3.0: Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (12.3.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-9hw9-ch79-4vh6",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.369078+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "cvss": {
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "base_score": 7.5,
+          "applicability": "technical vulnerability"
+        },
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [
+          {
+            "key": "CVSS31",
+            "url": "https://www.first.org/cvss/v3.1/specification-document",
+            "title": "Common Vulnerability Scoring System v3.1: Specification Document",
+            "status": "final",
+            "publisher": "FIRST"
+          },
+          {
+            "key": "MOSCA2018",
+            "url": "https://doi.org/10.1109/MSP.2018.3761723",
+            "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
+            "status": "peer-reviewed article; source of the x + y > z migration inequality",
+            "publisher": "IEEE"
+          }
+        ],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "cvss_score": 7.5,
+      "references": [
+        {
+          "key": "GHSA-9hw9-ch79-4vh6",
+          "url": "https://osv.dev/vulnerability/GHSA-9hw9-ch79-4vh6",
+          "title": "OSV advisory GHSA-9hw9-ch79-4vh6",
+          "status": "modified 2026-09-10T03:51:11.334365483Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-9hw9-ch79-4vh6",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-9hw9-ch79-4vh6\", \"aliases\": [\"BIT-pillow-2026-59205\", \"CVE-2026-59205\", \"PYSEC-2026-3453\"], \"modified\": \"2026-09-10T03:51:11.334365483Z\", \"summary\": \"Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch\", \"severity\": [{\"type\": \"CVSS_V3\", \"score\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "d7b7fb64f3d14695e16e1ac32bf429e1421675bf07479eb39ca281d7dec4e285",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.375536+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-9hw9-ch79-4vh6"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (12.3.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-9hw9-ch79-4vh6 (CVE-2026-59205).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "42600072-1047-4435-9e18-cbb72cf164a9",
+      "public_id": "QSI-2026-72714",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-9v9v-9qvf-h2hj (CVE-2026-96644)",
+      "description": "OSV.dev reports GHSA-9v9v-9qvf-h2hj (CVE-2026-96644) for PyPI package pillow at version 10.3.0: Pillow: Heap over-read in WMF/EMF rendering via 16-bit dimension truncation (Windows builds). The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-9v9v-9qvf-h2hj",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.374019+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-9v9v-9qvf-h2hj",
+          "url": "https://osv.dev/vulnerability/GHSA-9v9v-9qvf-h2hj",
+          "title": "OSV advisory GHSA-9v9v-9qvf-h2hj",
+          "status": "modified 2026-10-29T10:55:35.129178084Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-9v9v-9qvf-h2hj",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-9v9v-9qvf-h2hj\", \"aliases\": [\"BIT-pillow-2026-96644\", \"CVE-2026-96644\", \"PYSEC-2026-4343\"], \"modified\": \"2026-10-29T10:55:35.129178084Z\", \"summary\": \"Pillow: Heap over-read in WMF/EMF rendering via 16-bit dimension truncation (Windows builds)\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "382ec8dd5bf6ae69c6c6e42fef7d471515b3d8f5a11bf63ad225ecb1acd3b662",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.380535+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-9v9v-9qvf-h2hj"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-9v9v-9qvf-h2hj (CVE-2026-96644).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "0a898011-aac4-413e-9a91-98da77904846",
+      "public_id": "QSI-2026-72715",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-c6hw-5grf-ff96 (CVE-2026-112404)",
+      "description": "OSV.dev reports GHSA-c6hw-5grf-ff96 (CVE-2026-112404) for PyPI package pillow at version 10.3.0: Pillow: OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (13.0.0).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-c6hw-5grf-ff96",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.379024+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-c6hw-5grf-ff96",
+          "url": "https://osv.dev/vulnerability/GHSA-c6hw-5grf-ff96",
+          "title": "OSV advisory GHSA-c6hw-5grf-ff96",
+          "status": "modified 2026-10-26T08:55:55.669563065Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-c6hw-5grf-ff96",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-c6hw-5grf-ff96\", \"aliases\": [\"BIT-pillow-2026-112404\", \"CVE-2026-112404\"], \"modified\": \"2026-10-26T08:55:55.669563065Z\", \"summary\": \"Pillow: OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "d91235c82267ee95dd349f51ac79fd37f11cb93301a4dfae1b855eb6ce8adb53",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.385407+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-c6hw-5grf-ff96"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (13.0.0).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-c6hw-5grf-ff96 (CVE-2026-112404).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "3f2d058c-0e86-4068-9722-bed4d35224f1",
+      "public_id": "QSI-2026-72716",
+      "rule_id": "DEP-KNOWN-ADVISORY",
+      "title": "pillow 10.3.0 is affected by GHSA-cfh3-3jmp-rvhc (CVE-2026-25990, PYSEC-2026-2249)",
+      "description": "OSV.dev reports GHSA-cfh3-3jmp-rvhc (CVE-2026-25990, PYSEC-2026-2249) for PyPI package pillow at version 10.3.0: Pillow affected by out-of-bounds write when loading PSD images. The advisory names no affected functions, so reachability was not determined.",
+      "impact": "Depends on whether the vulnerable code path is reachable in your application.",
+      "recommendation": "Upgrade to a fixed version (12.1.1).",
+      "retest": "Re-run the dependency scan after upgrading.",
+      "limitations": "Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.",
+      "method": "OSV.dev querybatch API lookup of the exact declared version.",
+      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-cfh3-3jmp-rvhc",
+      "category": "dependencies",
+      "classification": "known_vulnerable_component",
+      "severity": "info",
+      "confidence": "medium",
+      "preliminary": false,
+      "status": "open",
+      "triage": {
+        "note": "Read for all advisories of this version at once. The device opens three kinds of picture: its own files from resources/img, the JPEG frame its camera module has just encoded, and the QR image its own qrencode call wrote. Fonts come from its own resources too. No picture or font reaches Pillow from a card, a cable or a network, and the calls the other advisories need (rank filters, ImageMath, ImageMorph, ImageCms, transform, thumbnail, crop or paste far outside the picture, saving TIFF, PDF, TGA or JPEG) are not made. Version 13.0.0 fixes all but one of them, so moving the pin is still good housekeeping (QSI review, 2026-12-25).",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
+        "decision": "not_applicable",
+        "severity_before": "high"
+      },
+      "reachability": "unknown",
+      "affected_asset": "dependency:PyPI/pillow@10.3.0",
+      "data_source": "OSV.dev",
+      "analyzer": "dependencies 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.383853+00:00",
+      "risk_score": 35.2,
+      "risk_breakdown": {
+        "score": 35.2,
+        "factors": {
+          "ease": 1.0,
+          "asset": 0.6,
+          "impact": 0.46,
+          "urgency": 1.0,
+          "exposure": 0.5,
+          "severity": 0.05,
+          "exploitability": 0.5
+        },
+        "profile": "crypto_exchange",
+        "weights": {
+          "asset": 0.1,
+          "impact": 0.2,
+          "urgency": 0.1,
+          "exposure": 0.15,
+          "severity": 0.25,
+          "exploitability": 0.2
+        },
+        "raw_score": 43.95,
+        "references": [],
+        "methodology": "QSI explainable weighted model v1",
+        "contributions": {
+          "ease": 0.0,
+          "asset": 6.0,
+          "impact": 9.2,
+          "urgency": 10.0,
+          "exposure": 7.5,
+          "severity": 1.25,
+          "exploitability": 10.0
+        },
+        "confidence_multiplier": 0.8
+      },
+      "cvss_vector": null,
+      "cvss_score": null,
+      "references": [
+        {
+          "key": "GHSA-cfh3-3jmp-rvhc",
+          "url": "https://osv.dev/vulnerability/GHSA-cfh3-3jmp-rvhc",
+          "title": "OSV advisory GHSA-cfh3-3jmp-rvhc",
+          "status": "modified 2026-09-10T03:50:59.393816085Z",
+          "publisher": "OSV.dev"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "tool_output",
+          "source": "OSV.dev GHSA-cfh3-3jmp-rvhc",
+          "location": "line 19",
+          "content": "{\"id\": \"GHSA-cfh3-3jmp-rvhc\", \"aliases\": [\"BIT-pillow-2026-25990\", \"CVE-2026-25990\", \"PYSEC-2026-2249\"], \"modified\": \"2026-09-10T03:50:59.393816085Z\", \"summary\": \"Pillow affected by out-of-bounds write when loading PSD images\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": true}",
+          "content_sha256": "d7f4ae2836fed448f44e48de9d1e097742ab4a785896e20055be29c42ff44710",
+          "source_sha256": null,
+          "collector": "dependencies 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.402953+00:00",
+          "url": "https://osv.dev/vulnerability/GHSA-cfh3-3jmp-rvhc"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "root_cause",
+          "action": "Upgrade pillow to a fixed version (12.1.1).",
+          "rationale": "Eliminates the root cause described in the finding.",
+          "expected_outcome": "The weakness is no longer present on re-test.",
+          "priority": "P2",
+          "horizon_days": 30,
+          "complexity": "low",
+          "dependencies": "Change window and owner approval.",
+          "side_effects": "Possible API changes.",
+          "pre_tests": "Reproduce the finding using the documented steps.",
+          "post_tests": "Re-run the retest procedure from the finding.",
+          "closure_criteria": "Dependency scan no longer reports GHSA-cfh3-3jmp-rvhc (CVE-2026-25990, PYSEC-2026-2249).",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "817780ef-4a47-4de7-a630-10eaaa7c2cc7",
+      "public_id": "QSI-2026-72695",
       "rule_id": "RNG-WEAK-KEYGEN",
       "title": "Non-cryptographic generator next to key or seed generation in tools/mnemonic.py",
       "description": "'random.randint(' at line 84, within a few lines of 'mnemonic_generation' (4 occurrence(s)).",
@@ -1749,14 +4119,14 @@
       "status": "open",
       "triage": {
         "note": "tools/mnemonic.py is a developer command-line helper for cross-checking a mnemonic made from dice rolls or coin flips; it is not part of the device image (QSI review, 2026-11-23).",
-        "analyst": "QSI review, 2026-10-29",
+        "analyst": "QSI review, 2026-10-29 to 2026-12-25",
         "decision": "not_applicable",
         "severity_before": "high"
       },
       "affected_asset": "tools/mnemonic.py:keygen",
       "data_source": "tools/mnemonic.py",
-      "analyzer": "entropy 1.57.0",
-      "detected_at": "2026-12-24T20:11:36.681777+00:00",
+      "analyzer": "entropy 1.58.1",
+      "detected_at": "2026-12-25T09:07:24.270883+00:00",
       "risk_score": 30.6,
       "risk_breakdown": {
         "score": 30.6,
@@ -1825,8 +4195,8 @@
           "content": "   82 |     if method == 'dice':\n   83 |         if zero_indexed_dice:\n   84 |             entropy = ''.join([str(random.randint(0, 5)) for i in range(mnemonic_generation.DICE__NUM_ROLLS__12WORD if mnemonic_length == 12 else mnemonic_generation.DICE__NUM_ROLLS__24WORD)])\n   85 |         else:\n   86 |             entropy = ''.join([str(random.randint(1, 6)) for i in range(mnemonic_generation.DICE__NUM_ROLLS__12WORD if mnemonic_length == 12 else mnemonic_generation.DICE__NUM_ROLLS__24WORD)])",
           "content_sha256": "81554da16391deb1865464a4df4ebb0a2b7e3b8ad2020319c7c6e0dc836cce93",
           "source_sha256": "92d3059fc0eb86241d4d8839d6c64116423291526d093bb4f1b37fdd95c13f60",
-          "collector": "entropy 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.732474+00:00",
+          "collector": "entropy 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.281320+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/tools/mnemonic.py#L84"
         },
         {
@@ -1836,8 +4206,8 @@
           "content": "   84 |             entropy = ''.join([str(random.randint(0, 5)) for i in range(mnemonic_generation.DICE__NUM_ROLLS__12WORD if mnemonic_length == 12 else mnemonic_generation.DICE__NUM_ROLLS__24WORD)])\n   85 |         else:\n   86 |             entropy = ''.join([str(random.randint(1, 6)) for i in range(mnemonic_generation.DICE__NUM_ROLLS__12WORD if mnemonic_length == 12 else mnemonic_generation.DICE__NUM_ROLLS__24WORD)])\n   87 | \n   88 |     elif method == 'coins':",
           "content_sha256": "1a73f1c331308a7e40d04099df3a3eed3986396f4951026ee1a73b191c8a3444",
           "source_sha256": "92d3059fc0eb86241d4d8839d6c64116423291526d093bb4f1b37fdd95c13f60",
-          "collector": "entropy 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.732492+00:00",
+          "collector": "entropy 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.281327+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/tools/mnemonic.py#L86"
         },
         {
@@ -1847,8 +4217,8 @@
           "content": "   87 | \n   88 |     elif method == 'coins':\n   89 |         entropy = ''.join([str(random.randint(0, 1)) for i in range(128 if mnemonic_length == 12 else 256)])\n   90 | \n   91 |     elif method == 'final_word':",
           "content_sha256": "c781ae848a2442a4d4da68c06d6cebc1b94de618065507f33f9975fe6d87ac02",
           "source_sha256": "92d3059fc0eb86241d4d8839d6c64116423291526d093bb4f1b37fdd95c13f60",
-          "collector": "entropy 1.57.0",
-          "collected_at": "2026-12-24T20:11:36.732502+00:00",
+          "collector": "entropy 1.58.1",
+          "collected_at": "2026-12-25T09:07:24.281330+00:00",
           "url": "https://github.com/SeedSigner/seedsigner/blob/ada81cde050e46c19cb6e3fa73872b73955a138c/tools/mnemonic.py#L89"
         }
       ],
@@ -1892,9 +4262,9 @@
     },
     "assumptions": "Planning assumptions: x for key establishment, x for signatures, y are the defaults of the risk profile “Crypto exchange, custodian or wallet”, not the client's figures; with the client's actual lifetimes the verdict can change.",
     "pq_findings": [
-      "QSI-2026-71879",
-      "QSI-2026-71880",
-      "QSI-2026-71881"
+      "QSI-2026-72692",
+      "QSI-2026-72693",
+      "QSI-2026-72694"
     ],
     "roles": [
       {
@@ -1910,7 +4280,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-71880"
+          "QSI-2026-72693"
         ],
         "files": 5
       },
@@ -1927,7 +4297,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-71881"
+          "QSI-2026-72694"
         ],
         "files": 1
       }
@@ -2285,7 +4655,386 @@
     "readiness": null
   },
   "plan": {
-    "30": [],
+    "30": [
+      {
+        "kind": "root_cause",
+        "action": "Upgrade setuptools to a fixed version (84.1.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-xmj3-9gf7-h52w.",
+        "status": "todo",
+        "finding": "QSI-2026-72696",
+        "finding_title": "setuptools 84.0.0 is affected by GHSA-xmj3-9gf7-h52w",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-332p-7hrc-92wf (CVE-2026-112393).",
+        "status": "todo",
+        "finding": "QSI-2026-72697",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-332p-7hrc-92wf (CVE-2026-112393)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-5x8w-8jj5-q52h (CVE-2026-112398).",
+        "status": "todo",
+        "finding": "QSI-2026-72698",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-5x8w-8jj5-q52h (CVE-2026-112398)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-8g5g-8vmr-9782 (CVE-2026-112403).",
+        "status": "todo",
+        "finding": "QSI-2026-72699",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-8g5g-8vmr-9782 (CVE-2026-112403)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-w889-685w-c8fh (CVE-2026-112900).",
+        "status": "todo",
+        "finding": "QSI-2026-72700",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-w889-685w-c8fh (CVE-2026-112900)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-22hg-r758-rrw9 (CVE-2026-112390).",
+        "status": "todo",
+        "finding": "QSI-2026-72701",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-22hg-r758-rrw9 (CVE-2026-112390)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-27h8-gf7j-v5hc (CVE-2026-112392).",
+        "status": "todo",
+        "finding": "QSI-2026-72702",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-27h8-gf7j-v5hc (CVE-2026-112392)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-3j72-p6qg-6xp7 (CVE-2026-96642).",
+        "status": "todo",
+        "finding": "QSI-2026-72703",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-3j72-p6qg-6xp7 (CVE-2026-96642)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (12.3.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-45hq-cxwh-f6vc (CVE-2026-55379).",
+        "status": "todo",
+        "finding": "QSI-2026-72704",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-45hq-cxwh-f6vc (CVE-2026-55379)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-58r4-6rv3-gfh8 (CVE-2026-112397).",
+        "status": "todo",
+        "finding": "QSI-2026-72705",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-58r4-6rv3-gfh8 (CVE-2026-112397)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (12.3.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-5x94-69rx-g8h2 (CVE-2026-54060).",
+        "status": "todo",
+        "finding": "QSI-2026-72706",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-5x94-69rx-g8h2 (CVE-2026-54060)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-5xm2-6676-qcp9 (CVE-2026-112399).",
+        "status": "todo",
+        "finding": "QSI-2026-72707",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-5xm2-6676-qcp9 (CVE-2026-112399)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (12.3.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-62p4-gmf7-7g93 (CVE-2026-54058).",
+        "status": "todo",
+        "finding": "QSI-2026-72708",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-62p4-gmf7-7g93 (CVE-2026-54058)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-65qm-jvmh-6pqg (CVE-2026-112400).",
+        "status": "todo",
+        "finding": "QSI-2026-72709",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-65qm-jvmh-6pqg (CVE-2026-112400)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (12.3.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-6r8x-57c9-28j4 (CVE-2026-59199).",
+        "status": "todo",
+        "finding": "QSI-2026-72710",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-6r8x-57c9-28j4 (CVE-2026-59199)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-7mwm-ghpf-9vrm (CVE-2026-112402).",
+        "status": "todo",
+        "finding": "QSI-2026-72711",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-7mwm-ghpf-9vrm (CVE-2026-112402)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (12.3.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-8v84-f9pq-wr9x (CVE-2026-54059, PYSEC-2026-2253).",
+        "status": "todo",
+        "finding": "QSI-2026-72712",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-8v84-f9pq-wr9x (CVE-2026-54059, PYSEC-2026-2253)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (12.3.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-9hw9-ch79-4vh6 (CVE-2026-59205).",
+        "status": "todo",
+        "finding": "QSI-2026-72713",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-9hw9-ch79-4vh6 (CVE-2026-59205)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-9v9v-9qvf-h2hj (CVE-2026-96644).",
+        "status": "todo",
+        "finding": "QSI-2026-72714",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-9v9v-9qvf-h2hj (CVE-2026-96644)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (13.0.0).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-c6hw-5grf-ff96 (CVE-2026-112404).",
+        "status": "todo",
+        "finding": "QSI-2026-72715",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-c6hw-5grf-ff96 (CVE-2026-112404)",
+        "severity": "info"
+      },
+      {
+        "kind": "root_cause",
+        "action": "Upgrade pillow to a fixed version (12.1.1).",
+        "rationale": "Eliminates the root cause described in the finding.",
+        "expected_outcome": "The weakness is no longer present on re-test.",
+        "priority": "P2",
+        "horizon_days": 30,
+        "complexity": "low",
+        "dependencies": "Change window and owner approval.",
+        "side_effects": "Possible API changes.",
+        "pre_tests": "Reproduce the finding using the documented steps.",
+        "post_tests": "Re-run the retest procedure from the finding.",
+        "closure_criteria": "Dependency scan no longer reports GHSA-cfh3-3jmp-rvhc (CVE-2026-25990, PYSEC-2026-2249).",
+        "status": "todo",
+        "finding": "QSI-2026-72716",
+        "finding_title": "pillow 10.3.0 is affected by GHSA-cfh3-3jmp-rvhc (CVE-2026-25990, PYSEC-2026-2249)",
+        "severity": "info"
+      }
+    ],
     "60": [],
     "90": [
       {
@@ -2302,7 +5051,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-71879",
+        "finding": "QSI-2026-72692",
         "finding_title": "Quantum-vulnerable RSA key (3072-bit) in seedsigner_pubkey.gpg",
         "severity": "medium"
       },
@@ -2320,7 +5069,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-71880",
+        "finding": "QSI-2026-72693",
         "finding_title": "Quantum-vulnerable ECDSA: transaction and message signing (5 file(s))",
         "severity": "medium"
       },
@@ -2338,7 +5087,7 @@
         "post_tests": "Inventory review signed off by the system owner.",
         "closure_criteria": "Inventory entry with owner, lifetime and target algorithm exists.",
         "status": "todo",
-        "finding": "QSI-2026-71881",
+        "finding": "QSI-2026-72694",
         "finding_title": "Quantum-vulnerable ECDSA: role not determined (1 file(s))",
         "severity": "medium"
       },
@@ -2356,7 +5105,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "A re-audit finds RSA here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-71879",
+        "finding": "QSI-2026-72692",
         "finding_title": "Quantum-vulnerable RSA key (3072-bit) in seedsigner_pubkey.gpg",
         "severity": "medium"
       },
@@ -2374,7 +5123,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-71880",
+        "finding": "QSI-2026-72693",
         "finding_title": "Quantum-vulnerable ECDSA: transaction and message signing (5 file(s))",
         "severity": "medium"
       },
@@ -2392,7 +5141,7 @@
         "post_tests": "Verify the negotiated/used algorithm on the production asset.",
         "closure_criteria": "A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all.",
         "status": "todo",
-        "finding": "QSI-2026-71881",
+        "finding": "QSI-2026-72694",
         "finding_title": "Quantum-vulnerable ECDSA: role not determined (1 file(s))",
         "severity": "medium"
       },
@@ -2410,7 +5159,7 @@
         "post_tests": "Re-scan the source and review the call sites listed in the evidence.",
         "closure_criteria": "Re-scan the source and review the call sites listed in the evidence.",
         "status": "todo",
-        "finding": "QSI-2026-71882",
+        "finding": "QSI-2026-72695",
         "finding_title": "Non-cryptographic generator next to key or seed generation in tools/mnemonic.py",
         "severity": "info"
       }
@@ -2427,7 +5176,7 @@
     },
     {
       "name": "certificates",
-      "version": "1.4.0"
+      "version": "1.5.0"
     },
     {
       "name": "chain_map",
@@ -2443,7 +5192,7 @@
     },
     {
       "name": "dependencies",
-      "version": "1.7.0"
+      "version": "1.8.1"
     },
     {
       "name": "ebics",
@@ -2455,7 +5204,7 @@
     },
     {
       "name": "inventory_document",
-      "version": "1.2.1"
+      "version": "1.3.0"
     },
     {
       "name": "jvm_crypto",
@@ -2523,7 +5272,7 @@
     },
     {
       "name": "qsi-engine",
-      "version": "1.57.0"
+      "version": "1.58.1"
     },
     {
       "name": "OSV.dev API",
@@ -2763,6 +5512,153 @@
       "status": "October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'."
     },
     {
+      "key": "GHSA-22hg-r758-rrw9",
+      "url": "https://osv.dev/vulnerability/GHSA-22hg-r758-rrw9",
+      "title": "OSV advisory GHSA-22hg-r758-rrw9",
+      "status": "modified 2026-10-26T08:56:03.565713059Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-27h8-gf7j-v5hc",
+      "url": "https://osv.dev/vulnerability/GHSA-27h8-gf7j-v5hc",
+      "title": "OSV advisory GHSA-27h8-gf7j-v5hc",
+      "status": "modified 2026-10-27T11:10:35.409737764Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-332p-7hrc-92wf",
+      "url": "https://osv.dev/vulnerability/GHSA-332p-7hrc-92wf",
+      "title": "OSV advisory GHSA-332p-7hrc-92wf",
+      "status": "modified 2026-10-26T08:56:07.886625845Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-3j72-p6qg-6xp7",
+      "url": "https://osv.dev/vulnerability/GHSA-3j72-p6qg-6xp7",
+      "title": "OSV advisory GHSA-3j72-p6qg-6xp7",
+      "status": "modified 2026-10-29T10:55:45.826300321Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-45hq-cxwh-f6vc",
+      "url": "https://osv.dev/vulnerability/GHSA-45hq-cxwh-f6vc",
+      "title": "OSV advisory GHSA-45hq-cxwh-f6vc",
+      "status": "modified 2026-09-10T03:50:51.372929814Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-58r4-6rv3-gfh8",
+      "url": "https://osv.dev/vulnerability/GHSA-58r4-6rv3-gfh8",
+      "title": "OSV advisory GHSA-58r4-6rv3-gfh8",
+      "status": "modified 2026-10-28T11:10:53.627071818Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-5x8w-8jj5-q52h",
+      "url": "https://osv.dev/vulnerability/GHSA-5x8w-8jj5-q52h",
+      "title": "OSV advisory GHSA-5x8w-8jj5-q52h",
+      "status": "modified 2026-10-28T11:10:48.833199086Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-5x94-69rx-g8h2",
+      "url": "https://osv.dev/vulnerability/GHSA-5x94-69rx-g8h2",
+      "title": "OSV advisory GHSA-5x94-69rx-g8h2",
+      "status": "modified 2026-09-10T03:51:10.514604451Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-5xm2-6676-qcp9",
+      "url": "https://osv.dev/vulnerability/GHSA-5xm2-6676-qcp9",
+      "title": "OSV advisory GHSA-5xm2-6676-qcp9",
+      "status": "modified 2026-10-26T08:56:16.789537980Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-62p4-gmf7-7g93",
+      "url": "https://osv.dev/vulnerability/GHSA-62p4-gmf7-7g93",
+      "title": "OSV advisory GHSA-62p4-gmf7-7g93",
+      "status": "modified 2026-09-10T03:51:10.632149522Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-65qm-jvmh-6pqg",
+      "url": "https://osv.dev/vulnerability/GHSA-65qm-jvmh-6pqg",
+      "title": "OSV advisory GHSA-65qm-jvmh-6pqg",
+      "status": "modified 2026-10-26T08:55:49.781288748Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-6r8x-57c9-28j4",
+      "url": "https://osv.dev/vulnerability/GHSA-6r8x-57c9-28j4",
+      "title": "OSV advisory GHSA-6r8x-57c9-28j4",
+      "status": "modified 2026-09-10T03:51:10.822199342Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-7mwm-ghpf-9vrm",
+      "url": "https://osv.dev/vulnerability/GHSA-7mwm-ghpf-9vrm",
+      "title": "OSV advisory GHSA-7mwm-ghpf-9vrm",
+      "status": "modified 2026-10-28T11:10:35.587185673Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-8g5g-8vmr-9782",
+      "url": "https://osv.dev/vulnerability/GHSA-8g5g-8vmr-9782",
+      "title": "OSV advisory GHSA-8g5g-8vmr-9782",
+      "status": "modified 2026-10-28T11:10:51.788355157Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-8v84-f9pq-wr9x",
+      "url": "https://osv.dev/vulnerability/GHSA-8v84-f9pq-wr9x",
+      "title": "OSV advisory GHSA-8v84-f9pq-wr9x",
+      "status": "modified 2026-09-10T03:51:11.229114807Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-9hw9-ch79-4vh6",
+      "url": "https://osv.dev/vulnerability/GHSA-9hw9-ch79-4vh6",
+      "title": "OSV advisory GHSA-9hw9-ch79-4vh6",
+      "status": "modified 2026-09-10T03:51:11.334365483Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-9v9v-9qvf-h2hj",
+      "url": "https://osv.dev/vulnerability/GHSA-9v9v-9qvf-h2hj",
+      "title": "OSV advisory GHSA-9v9v-9qvf-h2hj",
+      "status": "modified 2026-10-29T10:55:35.129178084Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-c6hw-5grf-ff96",
+      "url": "https://osv.dev/vulnerability/GHSA-c6hw-5grf-ff96",
+      "title": "OSV advisory GHSA-c6hw-5grf-ff96",
+      "status": "modified 2026-10-26T08:55:55.669563065Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-cfh3-3jmp-rvhc",
+      "url": "https://osv.dev/vulnerability/GHSA-cfh3-3jmp-rvhc",
+      "title": "OSV advisory GHSA-cfh3-3jmp-rvhc",
+      "status": "modified 2026-09-10T03:50:59.393816085Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-w889-685w-c8fh",
+      "url": "https://osv.dev/vulnerability/GHSA-w889-685w-c8fh",
+      "title": "OSV advisory GHSA-w889-685w-c8fh",
+      "status": "modified 2026-10-26T08:55:37.091976147Z",
+      "publisher": "OSV.dev"
+    },
+    {
+      "key": "GHSA-xmj3-9gf7-h52w",
+      "url": "https://osv.dev/vulnerability/GHSA-xmj3-9gf7-h52w",
+      "title": "OSV advisory GHSA-xmj3-9gf7-h52w",
+      "status": "modified 2026-10-23T22:00:03.739009766Z",
+      "publisher": "OSV.dev"
+    },
+    {
       "key": "SHOR1997",
       "url": "https://doi.org/10.1137/S0097539795293172",
       "title": "P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997)",
@@ -2946,7 +5842,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "3072-bit",
-      "usage": "OpenPGP subkey",
+      "usage": "OpenPGP primary key",
       "library": "",
       "location": "seedsigner_pubkey.gpg (line 1)",
       "quantum_status": "vulnerable_shor",
@@ -2959,7 +5855,7 @@
       "algorithm": "RSA",
       "family": "signature",
       "parameter": "3072-bit",
-      "usage": "OpenPGP primary key",
+      "usage": "OpenPGP subkey",
       "library": "",
       "location": "seedsigner_pubkey.gpg (line 1)",
       "quantum_status": "vulnerable_shor",
