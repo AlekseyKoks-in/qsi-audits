@@ -1,316 +1,92 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:6f67995e-8d78-4fc0-aa84-71b81932bbfd",
+  "serialNumber": "urn:uuid:9f62fedf-912b-4dd7-8dcc-300111201dfd",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T10:24:20Z",
+    "timestamp": "2026-12-25T09:10:13Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "cairo @ 68a61f6c6251"
-    }
+      "bom-ref": "system",
+      "name": "cairo @ 68a61f6c6251",
+      "version": "68a61f6c6251900e0080e09c812ffaeb37fd358e",
+      "purl": "pkg:github/starkware-libs/cairo@68a61f6c6251900e0080e09c812ffaeb37fd358e",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/starkware-libs/cairo"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.20.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "61"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "410cdd6e-5b80-45e0-bee4-28ada1b500c0",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency; PQC: OpenSSL 3.5 implements ML-KEM (incl. X25519MLKEM768), ML-DSA and SLH-DSA (checked with OpenSSL 3.5.5); earlier versions do not."
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "openssl (OpenSSL)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "069c8e12-9c8f-44bd-89f5-43eba9932f99",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ring (ring (Rust))"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4dfd0a64-d1aa-4c42-8251-f17fb27b47c1",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "rustls (rustls)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "81f3ddfc-ebb4-4cc3-ae51-81a54ba61cca",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "starknet-crypto (starknet-rs)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ba781092-5c46-4348-91c3-f82c10379309",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "starknet-curve (starknet-rs)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "91f46639-172c-4ea6-a88a-9d94910637ee",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "Cargo.toml"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency; PQC: OpenSSL 3.5 implements ML-KEM (incl. X25519MLKEM768), ML-DSA and SLH-DSA (checked with OpenSSL 3.5.5); earlier versions do not."
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "openssl (OpenSSL)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "411385b8-1e83-4609-9c08-9e8fa0a04e71",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/bin/starknet-sierra-upgrade-validate/Cargo.toml"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "crates.io dependency; PQC: OpenSSL 3.5 implements ML-KEM (incl. X25519MLKEM768), ML-DSA and SLH-DSA (checked with OpenSSL 3.5.5); earlier versions do not."
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "openssl (OpenSSL)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "09ddcf81-4164-4a3a-b8a3-4a8e46d9159f",
+      "bom-ref": "crypto/algorithm/ecdsa",
       "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/starknet/secp256_trait.cairo",
+            "line": 113,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "corelib/src/starknet/secp256k1.cairo",
+            "line": 10,
+            "additionalContext": "implementation constant: secp256k1 field prime p"
+          },
+          {
+            "location": "corelib/src/starknet/secp256r1.cairo",
+            "line": 11,
+            "additionalContext": "implementation constant: P-256 group order n"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -321,20 +97,90 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "corelib/src/ecdsa.cairo:58"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/ecdsa.cairo#L58"
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
         },
         {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256",
+      "name": "ECDSA-P-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/starknet.cairo",
+            "line": 49,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-runner/src/casm_run/mod.rs",
+            "line": 42,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/modules/starknet/mod.rs",
+            "line": 25,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256.rs",
+            "line": 4,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256r1.rs",
+            "line": 24,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-starknet-classes/src/felt252_serde.rs",
+            "line": 12,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "P-256",
+          "curve": "P-256",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.3.1.7"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
@@ -343,8 +189,125 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/starknet.cairo",
+            "line": 48,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "corelib/src/starknet/eth_signature.cairo",
+            "line": 14,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-runner/src/casm_run/mod.rs",
+            "line": 41,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/modules/starknet/mod.rs",
+            "line": 24,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256.rs",
+            "line": 3,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256k1.rs",
+            "line": 24,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-starknet-classes/src/felt252_serde.rs",
+            "line": 11,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-stark-curve",
+      "name": "ECDSA (STARK curve)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/ecdsa.cairo",
+            "line": 58,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -360,12 +323,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3c6fc059-5b70-4b5b-bf95-ab2b7351103f",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -376,880 +334,60 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "corelib/src/starknet.cairo:48"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/starknet.cairo#L48"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "00a4d70b-7cd0-4ea3-82ed-37391ad1124e",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
-          "name": "qsi:location",
-          "value": "corelib/src/starknet.cairo:49"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/starknet.cairo#L49"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7c617a1f-f8fd-40b7-af7d-fd6733df0261",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/starknet/eth_signature.cairo:14"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/starknet/eth_signature.cairo#L14"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3aae3f9d-dfeb-4daf-98d3-24243e1a1d09",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/starknet/secp256_trait.cairo:113"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/starknet/secp256_trait.cairo#L113"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "bf0f2186-297c-44d4-8f27-ac3db5d23219",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/starknet/secp256k1.cairo:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/starknet/secp256k1.cairo#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 field prime p"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7fa7285c-d83c-45de-a634-bf987b43b09e",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/starknet/secp256r1.cairo:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/starknet/secp256r1.cairo#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: P-256 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cefbd8ec-6258-4899-b8db-c7dd8d6fa76b",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-runner/src/casm_run/mod.rs:41"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-runner/src/casm_run/mod.rs#L41"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "66a996b6-a367-4cee-9beb-4bee44190efb",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-runner/src/casm_run/mod.rs:42"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-runner/src/casm_run/mod.rs#L42"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "299cddfa-702f-42c5-92df-e7d4855d1e01",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/modules/starknet/mod.rs:24"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/modules/starknet/mod.rs#L24"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "030d102e-497a-4587-b98d-1fd07d0e3614",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/modules/starknet/mod.rs:25"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/modules/starknet/mod.rs#L25"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f6b96800-31ec-4079-aabd-cb63355a2121",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256.rs:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256.rs#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "25c53af5-85b7-4eb0-ab0e-02d0b9bed376",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256.rs:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256.rs#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "47967cb3-d4d2-4a39-9bb1-a3a84177ae86",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256k1.rs:24"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256k1.rs#L24"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4601cd19-cc25-4441-8386-de27bb6b3184",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256r1.rs:24"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/modules/starknet/secp256r1.rs#L24"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a55b9752-f28c-43a9-8b6e-0a2ca0f45f29",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-starknet-classes/src/felt252_serde.rs:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-starknet-classes/src/felt252_serde.rs#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6d74cc62-aa96-4c46-bc72-d76364277346",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-starknet-classes/src/felt252_serde.rs:12"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-starknet-classes/src/felt252_serde.rs#L12"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "45d52ecc-1877-4d2a-a538-3266ea5301d8",
+      "bom-ref": "crypto/algorithm/keccak-256",
       "name": "Keccak-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crates/cairo-lang-semantic/src/types.rs",
+            "line": 23,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/ids.rs",
+            "line": 4,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-starknet-classes/src/keccak.rs",
+            "line": 2,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1258,22 +396,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-semantic/src/types.rs:23"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-semantic/src/types.rs#L23"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1282,124 +404,75 @@
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a57f305d-cda8-4c60-9466-3cc41e563cb1",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/ids.rs:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/ids.rs#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "692d480e-f423-46b1-b12e-85284ba82fc8",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-starknet-classes/src/keccak.rs:2"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-starknet-classes/src/keccak.rs#L2"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "98eab239-024d-46f6-a922-a002d4e56bb9",
+      "bom-ref": "crypto/algorithm/pedersen-hash",
       "name": "Pedersen hash",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/hash.cairo",
+            "line": 122,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "corelib/src/pedersen.cairo",
+            "line": 44,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "corelib/src/starknet/storage.cairo",
+            "line": 144,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-runner/src/casm_run/contract_address.rs",
+            "line": 22,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs",
+            "line": 328,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs",
+            "line": 446,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra-to-casm/src/invocations/pedersen.rs",
+            "line": 18,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/modules/pedersen.rs",
+            "line": 26,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1410,396 +483,140 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "corelib/src/hash.cairo:122"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/hash.cairo#L122"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "pedersen-hash"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Pedersen (STARK curve)",
-          "curve": "Pedersen (STARK curve)",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "713792a5-bfc0-4635-ad81-82a2f4ad88ef",
-      "name": "Pedersen hash",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/pedersen.cairo:44"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/pedersen.cairo#L44"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pedersen-hash"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Pedersen (STARK curve)",
-          "curve": "Pedersen (STARK curve)",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5e4cea2f-142f-45f3-adb9-07c7f8537e6d",
-      "name": "Pedersen hash",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/starknet/storage.cairo:144"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/starknet/storage.cairo#L144"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pedersen-hash"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Pedersen (STARK curve)",
-          "curve": "Pedersen (STARK curve)",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "45919790-ecd9-43ea-9537-867e269f3fb2",
-      "name": "Pedersen hash",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-runner/src/casm_run/contract_address.rs:22"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-runner/src/casm_run/contract_address.rs#L22"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pedersen-hash"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Pedersen (STARK curve)",
-          "curve": "Pedersen (STARK curve)",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4eaf32c5-1349-4716-9b24-7911708e2d50",
-      "name": "Pedersen hash",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs:328"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs#L328"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pedersen-hash"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a0da6d6a-884f-48bb-ba8c-acc9e7300c8c",
-      "name": "Pedersen hash",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs:446"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs#L446"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pedersen-hash"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ef35b06f-9dc8-46d8-819c-516ff55c6671",
-      "name": "Pedersen hash",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra-to-casm/src/invocations/pedersen.rs:18"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra-to-casm/src/invocations/pedersen.rs#L18"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pedersen-hash"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1b17eb14-641c-4e80-ac9b-949ec885705e",
-      "name": "Pedersen hash",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/modules/pedersen.rs:26"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/modules/pedersen.rs#L26"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pedersen-hash"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "dce85aa3-577e-4308-bc3b-66e07078c575",
+      "bom-ref": "crypto/algorithm/poseidon",
       "name": "Poseidon",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/lib.cairo",
+            "line": 394,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "corelib/src/poseidon.cairo",
+            "line": 29,
+            "additionalContext": "source code (5 reference(s))"
+          },
+          {
+            "location": "corelib/src/prelude/v2023_01.cairo",
+            "line": 37,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "corelib/src/prelude/v2023_10.cairo",
+            "line": 20,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/bin/get-lowering/src/main.rs",
+            "line": 61,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-executable-plugin/src/lib.rs",
+            "line": 37,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-runnable-utils/src/builder.rs",
+            "line": 13,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-runner/src/lib.rs",
+            "line": 115,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs",
+            "line": 39,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs",
+            "line": 46,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra-to-casm/src/invocations/mod.rs",
+            "line": 60,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra-to-casm/src/invocations/poseidon.rs",
+            "line": 3,
+            "additionalContext": "source code (13 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra-type-size/src/lib.rs",
+            "line": 88,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/core.rs",
+            "line": 45,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/modules/gas.rs",
+            "line": 195,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/modules/mod.rs",
+            "line": 39,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/extensions/modules/poseidon.rs",
+            "line": 15,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-sierra/src/simulation/core.rs",
+            "line": 270,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-starknet-classes/src/casm_contract_class.rs",
+            "line": 15,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "crates/cairo-lang-starknet/src/plugin/consts.rs",
+            "line": 75,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1810,44 +627,51 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "corelib/src/lib.cairo:394"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/lib.cairo#L394"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "poseidon"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/poseidon-stark-field",
+      "name": "Poseidon (STARK field)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/poseidon.cairo",
+            "line": 31,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "corelib/src/starknet/storage_access.cairo",
+            "line": 884,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "hash",
+          "parameterSetIdentifier": "STARK field",
           "cryptoFunctions": [
             "digest"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6f143fa7-00da-4c86-9237-f3868167a66d",
-      "name": "Poseidon",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1858,1006 +682,45 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "corelib/src/poseidon.cairo:29"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/poseidon.cairo#L29"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cfbf5900-dc14-4da1-829c-126686dd6b3b",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/poseidon.cairo:31"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/poseidon.cairo#L31"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Poseidon (STARK field)",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "685c34aa-4307-4318-852a-99c9e8d76fc8",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/prelude/v2023_01.cairo:37"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/prelude/v2023_01.cairo#L37"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "af4c508e-e9aa-49ae-bb2c-8d5b5615a4b3",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/prelude/v2023_10.cairo:20"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/prelude/v2023_10.cairo#L20"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f41ef3be-f215-464e-ae13-71b245f90a12",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/starknet/storage_access.cairo:884"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/corelib/src/starknet/storage_access.cairo#L884"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Poseidon (STARK field)",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c888d000-5e26-4cd4-8fb4-f42c92dc5f66",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/bin/get-lowering/src/main.rs:61"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/bin/get-lowering/src/main.rs#L61"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "07b9de9d-ac8a-440d-9124-3cf480c17d52",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-executable-plugin/src/lib.rs:37"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-executable-plugin/src/lib.rs#L37"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "726f12b9-a1bd-4cf7-b7f5-e1cc57d28625",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-runnable-utils/src/builder.rs:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-runnable-utils/src/builder.rs#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d63adc08-8645-4bce-af64-be72c6ade18b",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-runner/src/lib.rs:115"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-runner/src/lib.rs#L115"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5f843a6e-32d6-4265-8b1f-3d20b6fba8f9",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs:39"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs#L39"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "77e0587d-b958-4f07-abe3-3e6d4934ee5b",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs:46"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs#L46"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2962e25e-1867-48a6-bf14-5c5df8061849",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra-to-casm/src/invocations/mod.rs:60"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra-to-casm/src/invocations/mod.rs#L60"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c0255203-165b-4b7b-b8d4-de5d7efea3c0",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra-to-casm/src/invocations/poseidon.rs:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra-to-casm/src/invocations/poseidon.rs#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (13 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "60d43801-1514-42ae-8ac4-a9545cdbb5e0",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra-type-size/src/lib.rs:88"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra-type-size/src/lib.rs#L88"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e9c91ffd-9f63-4383-93a1-580f216a9d8e",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/core.rs:45"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/core.rs#L45"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "93dd127f-211b-4b2c-82c5-3817fed803e8",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/modules/gas.rs:195"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/modules/gas.rs#L195"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1812cc69-16a5-4cfa-afd2-ea5f8b188eb5",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/modules/mod.rs:39"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/modules/mod.rs#L39"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c0389fc9-3f86-4471-a589-29f1c1eaf4e7",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/extensions/modules/poseidon.rs:15"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/extensions/modules/poseidon.rs#L15"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "aa8f3f8f-f014-412f-adcd-d8885b3b299d",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-sierra/src/simulation/core.rs:270"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-sierra/src/simulation/core.rs#L270"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "99e6bcd3-02d3-4662-81b8-8a5cd052495f",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-starknet-classes/src/casm_contract_class.rs:15"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-starknet-classes/src/casm_contract_class.rs#L15"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "60bdac90-b1f2-4528-af0d-2ed3a08c48e9",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/cairo-lang-starknet/src/plugin/consts.rs:75"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/starkware-libs/cairo/blob/68a61f6c6251900e0080e09c812ffaeb37fd358e/crates/cairo-lang-starknet/src/plugin/consts.rs#L75"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "45c1cf78-9c48-43c6-a12a-9c41ab7790f7",
+      "bom-ref": "crypto/algorithm/sha-2",
       "name": "SHA-2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/sha2_64_core.cairo",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2866,18 +729,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/sha256.cairo"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
         },
         {
           "name": "qsi:source",
@@ -2886,14 +737,39 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/sha256.cairo",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "hash",
           "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
+          "parameterSetIdentifier": "256",
           "cryptoFunctions": [
             "digest"
           ],
@@ -2901,12 +777,7 @@
           "nistQuantumSecurityLevel": 2
         },
         "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "62569b74-0ee9-4baa-9b36-7ffc30135709",
-      "name": "SHA-2",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2917,77 +788,45 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "corelib/src/sha2_64_core.cairo"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "bd4a7b75-afd8-405e-a47d-8bfa9f259522",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "corelib/src/sha384.cairo"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/sha-384",
+      "name": "SHA-384",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/sha384.cairo",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "hash",
           "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-384",
+          "parameterSetIdentifier": "384",
           "cryptoFunctions": [
             "digest"
           ],
@@ -2995,12 +834,7 @@
           "nistQuantumSecurityLevel": 4
         },
         "oid": "2.16.840.1.101.3.4.2.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "97e787f8-f384-4101-8417-b3950814efe2",
-      "name": "SHA-2",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -3011,16 +845,61 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "corelib/src/sha512.cairo"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
+          "name": "qsi:registry_id",
+          "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "cnsa2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
           "value": "low"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-512",
+      "name": "SHA-512",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "corelib/src/sha512.cairo",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
@@ -3029,22 +908,284 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-512",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 256,
-          "nistQuantumSecurityLevel": 5
         },
-        "oid": "2.16.840.1.101.3.4.2.3"
-      }
+        {
+          "name": "qsi:cnsa2",
+          "value": "cnsa2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/openssl",
+      "name": "openssl",
+      "purl": "pkg:cargo/openssl",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Cargo.toml",
+            "additionalContext": "requires 0.10.73"
+          },
+          {
+            "location": "crates/bin/starknet-sierra-upgrade-validate/Cargo.toml",
+            "additionalContext": "requires workspace"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "OpenSSL"
+        },
+        {
+          "name": "qsi:pqc",
+          "value": "PQC: OpenSSL 3.5 implements ML-KEM (incl. X25519MLKEM768), ML-DSA and SLH-DSA (checked with OpenSSL 3.5.5); earlier versions do not."
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/openssl@0.10.81",
+      "name": "openssl",
+      "version": "0.10.81",
+      "purl": "pkg:cargo/openssl@0.10.81",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Cargo.lock"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "OpenSSL"
+        },
+        {
+          "name": "qsi:pqc",
+          "value": "PQC: OpenSSL 3.5 implements ML-KEM (incl. X25519MLKEM768), ML-DSA and SLH-DSA (checked with OpenSSL 3.5.5); earlier versions do not."
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/ring@0.17.14",
+      "name": "ring",
+      "version": "0.17.14",
+      "purl": "pkg:cargo/ring@0.17.14",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Cargo.lock"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "ring (Rust)"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/rustls@0.23.43",
+      "name": "rustls",
+      "version": "0.23.43",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Cargo.lock"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "rustls"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/starknet-crypto@0.8.1",
+      "name": "starknet-crypto",
+      "version": "0.8.1",
+      "purl": "pkg:cargo/starknet-crypto@0.8.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Cargo.lock"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "starknet-rs"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/starknet-curve@0.6.0",
+      "name": "starknet-curve",
+      "version": "0.6.0",
+      "purl": "pkg:cargo/starknet-curve@0.6.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Cargo.lock"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "starknet-rs"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ecdsa-p-256",
+        "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/ecdsa-stark-curve",
+        "crypto/algorithm/keccak-256",
+        "crypto/algorithm/pedersen-hash",
+        "crypto/algorithm/poseidon",
+        "crypto/algorithm/poseidon-stark-field",
+        "crypto/algorithm/sha-2",
+        "crypto/algorithm/sha-256",
+        "crypto/algorithm/sha-384",
+        "crypto/algorithm/sha-512",
+        "pkg:cargo/openssl",
+        "pkg:cargo/openssl@0.10.81",
+        "pkg:cargo/ring@0.17.14",
+        "pkg:cargo/rustls@0.23.43",
+        "pkg:cargo/starknet-crypto@0.8.1",
+        "pkg:cargo/starknet-curve@0.6.0"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
+      ],
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

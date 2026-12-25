@@ -1,29 +1,78 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:138aed1c-1938-47a2-bd95-3bdcf9ea5615",
+  "serialNumber": "urn:uuid:762503d3-9b3c-498c-8665-bbb0fa79ba19",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T20:16:57Z",
+    "timestamp": "2026-12-25T09:10:04Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.57.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "tachyon @ 6cdaebccf147"
-    }
+      "bom-ref": "system",
+      "name": "tachyon @ 6cdaebccf147",
+      "version": "6cdaebccf147c5a013d212f9d7302924a9570626",
+      "purl": "pkg:github/tachyon-zcash/tachyon@6cdaebccf147c5a013d212f9d7302924a9570626",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/tachyon-zcash/tachyon"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.57.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "25"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8700b7f8-35fa-4629-9fbe-b50e4187ba45",
+      "bom-ref": "crypto/algorithm/blake2",
       "name": "BLAKE2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crates/tachyon/src/digest/blake2b.rs",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "BLAKE2",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -32,18 +81,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/digest/blake2b.rs"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
         },
         {
           "name": "qsi:source",
@@ -56,23 +93,33 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "BLAKE2",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "17117934-28b8-4cb8-acb3-c1fb1fd42464",
+      "bom-ref": "crypto/algorithm/pedersen-commitment",
       "name": "Pedersen commitment",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crates/tachyon/src/value.rs",
+            "line": 18,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -81,22 +128,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/value.rs:18"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/value.rs#L18"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -105,20 +136,100 @@
         {
           "name": "qsi:registry_id",
           "value": "pedersen-commitment"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "0a1e06dd-0fdc-4be4-b0f7-6ddf8cf4dafc",
+      "bom-ref": "crypto/algorithm/poseidon",
       "name": "Poseidon",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crates/tachyon/src/digest/mod.rs",
+            "line": 8,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/digest/poseidon.rs",
+            "line": 14,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/fee.rs",
+            "line": 10,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/keys/master.rs",
+            "line": 7,
+            "additionalContext": "source code (11 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/keys/note.rs",
+            "line": 8,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/note.rs",
+            "line": 41,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/primitives/action_digest.rs",
+            "line": 4,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/primitives/anchor.rs",
+            "line": 9,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/primitives/effect.rs",
+            "line": 12,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/stamp/proof/delegation.rs",
+            "line": 17,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/stamp/proof/evidence.rs",
+            "line": 26,
+            "additionalContext": "source code (7 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/stamp/proof/output.rs",
+            "line": 11,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/stamp/proof/qr.rs",
+            "line": 36,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/stamp/proof/stamp.rs",
+            "line": 15,
+            "additionalContext": "source code (7 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -127,22 +238,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/digest/mod.rs:8"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/digest/mod.rs#L8"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -155,736 +250,56 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "60a4c4df-68ee-45f7-87bc-ee678d8adf01",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/digest/poseidon.rs:14"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/digest/poseidon.rs#L14"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b35d27e6-39d4-4596-9ac9-3d145d11fb0a",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/fee.rs:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/fee.rs#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6f63d3d3-e39a-473e-a942-9dff05761492",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/keys/master.rs:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/keys/master.rs#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (11 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d3bb0d9c-a639-41bd-ab11-84429e4f1063",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/keys/note.rs:8"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/keys/note.rs#L8"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "49bb7ef8-1e59-450f-93a6-c167a1c60281",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/note.rs:41"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/note.rs#L41"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e4c2ab9b-ac72-48ed-9378-7f1f5cfe3f96",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/primitives/action_digest.rs:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/primitives/action_digest.rs#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4c6f1a67-7d10-476c-89f9-511cc916d368",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/primitives/anchor.rs:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/primitives/anchor.rs#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cc3c39bc-84a5-4e33-b35a-b0e95ddf7e2b",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/primitives/effect.rs:12"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/primitives/effect.rs#L12"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "59f76ea5-6581-4b04-93cf-9b887bec292f",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/stamp/proof/delegation.rs:17"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/stamp/proof/delegation.rs#L17"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c64125fa-00fb-4965-8406-1f20aae841e3",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/stamp/proof/evidence.rs:26"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/stamp/proof/evidence.rs#L26"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (7 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "22a549ed-0eb9-4e1c-8f73-2a2fb4cc80b6",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/stamp/proof/output.rs:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/stamp/proof/output.rs#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ba36f155-9579-4807-8d53-7320f4f84512",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/stamp/proof/qr.rs:36"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/stamp/proof/qr.rs#L36"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2a3395d5-17a3-41a6-9bf8-4d8315f8517d",
-      "name": "Poseidon",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/stamp/proof/stamp.rs:15"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/stamp/proof/stamp.rs#L15"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (7 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "poseidon"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5a7227e5-0586-494e-8105-5d9ee1187e23",
+      "bom-ref": "crypto/algorithm/reddsa",
       "name": "RedDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/action.rs:267"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/action.rs#L267"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "reddsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crates/tachyon/src/action.rs",
+            "line": 267,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/bundle/mod.rs",
+            "line": 1215,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/keys/private.rs",
+            "line": 95,
+            "additionalContext": "source code (11 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/keys/proof.rs",
+            "line": 60,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/keys/public.rs",
+            "line": 27,
+            "additionalContext": "source code (9 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/reddsa.rs",
+            "line": 7,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/serialization/mod.rs",
+            "line": 79,
+            "additionalContext": "source code (9 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -895,12 +310,7 @@
           ],
           "nistQuantumSecurityLevel": 0
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "58382810-e020-467f-a313-67faa9fd91a1",
-      "name": "RedDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -909,22 +319,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/bundle/mod.rs:1215"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/bundle/mod.rs#L1215"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -937,116 +331,31 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c6de370d-35ac-4833-9abd-2a79ff07e5a5",
-      "name": "RedDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/keys/private.rs:95"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/keys/private.rs#L95"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (11 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "reddsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ee547227-1f06-4494-9cb3-3b6708b88676",
-      "name": "RedDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/keys/private.rs:97"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/keys/private.rs#L97"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "reddsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/reddsa-redpallas",
+      "name": "RedDSA (RedPallas)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crates/tachyon/src/keys/private.rs",
+            "line": 97,
+            "additionalContext": "source code (5 reference(s))"
+          },
+          {
+            "location": "crates/tachyon/src/keys/public.rs",
+            "line": 151,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1061,12 +370,7 @@
           "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 0
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c4c8b51d-f497-43e6-ba73-75351e0d6c9d",
-      "name": "RedDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1075,22 +379,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/keys/proof.rs:60"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/keys/proof.rs#L60"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1103,239 +391,35 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b05e1acf-01fc-4e1a-aeae-f8f4459f198c",
-      "name": "RedDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/keys/public.rs:151"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/keys/public.rs#L151"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "reddsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "parameterSetIdentifier": "RedPallas",
-          "curve": "RedPallas",
-          "ellipticCurve": "other/Pallas",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
+      ]
+    }
+  ],
+  "dependencies": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "2d719be0-1dac-4a7e-871a-4c53d882d56d",
-      "name": "RedDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/keys/public.rs:27"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/keys/public.rs#L27"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (9 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "reddsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/blake2",
+        "crypto/algorithm/pedersen-commitment",
+        "crypto/algorithm/poseidon",
+        "crypto/algorithm/reddsa",
+        "crypto/algorithm/reddsa-redpallas"
+      ]
+    }
+  ],
+  "compositions": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "53c1b70c-d9a0-413b-bc47-5206fb4c31c5",
-      "name": "RedDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/reddsa.rs:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/reddsa.rs#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "reddsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
       ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0aca3500-10f0-4206-bc7f-51ac115daf33",
-      "name": "RedDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crates/tachyon/src/serialization/mod.rs:79"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/tachyon-zcash/tachyon/blob/6cdaebccf147c5a013d212f9d7302924a9570626/crates/tachyon/src/serialization/mod.rs#L79"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (9 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "reddsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

@@ -1,29 +1,84 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:1142c591-1a5e-4bfe-ad62-a30e0aa6dbb7",
+  "serialNumber": "urn:uuid:c5cf0be1-cde9-4feb-b20e-38713cfa6f49",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T20:12:57Z",
+    "timestamp": "2026-12-25T09:10:15Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.57.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "coinbase-cb-mpc-en @ 0b716706f998"
-    }
+      "bom-ref": "system",
+      "name": "coinbase-cb-mpc-en @ 0b716706f998",
+      "version": "0b716706f998633912ee2be9b9bf8909aed66088",
+      "purl": "pkg:github/coinbase/cb-mpc@0b716706f998633912ee2be9b9bf8909aed66088",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/coinbase/cb-mpc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.57.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "109"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "95bd82ac-f790-47d7-81be-80502ef137e2",
+      "bom-ref": "crypto/algorithm/aes-128",
       "name": "AES-128",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/cbmpc/crypto/base.cpp",
+            "line": 124,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.2"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -32,22 +87,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base.cpp:124"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base.cpp#L124"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -64,28 +103,41 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-192",
+      "name": "AES-192",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/cbmpc/crypto/base.cpp",
+            "line": 126,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "block-cipher",
           "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
+          "parameterSetIdentifier": "192",
           "cryptoFunctions": [
             "encrypt",
             "decrypt"
           ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 3
         },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c69c4aae-161f-49a2-9467-ba97647aba18",
-      "name": "AES-192",
+        "oid": "2.16.840.1.101.3.4.1.22"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -94,22 +146,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base.cpp:126"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base.cpp#L126"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -126,28 +162,41 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256",
+      "name": "AES-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/cbmpc/crypto/base.cpp",
+            "line": 128,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "block-cipher",
           "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-192",
+          "parameterSetIdentifier": "256",
           "cryptoFunctions": [
             "encrypt",
             "decrypt"
           ],
-          "classicalSecurityLevel": 192,
-          "nistQuantumSecurityLevel": 3
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
         },
-        "oid": "2.16.840.1.101.3.4.1.22"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b1b48552-e4a4-4aec-92c3-0b92c2114638",
-      "name": "AES-256",
+        "oid": "2.16.840.1.101.3.4.1.42"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -156,22 +205,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base.cpp:128"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base.cpp#L128"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -188,28 +221,36 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-256",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 256,
-          "nistQuantumSecurityLevel": 5
         },
-        "oid": "2.16.840.1.101.3.4.1.42"
-      }
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d02e2389-3ca0-499c-9b13-ab35b13da8f6",
+      "bom-ref": "crypto/algorithm/blake2",
       "name": "BLAKE2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/cbmpc/crypto/base_hash.cpp",
+            "line": 68,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "BLAKE2",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -218,22 +259,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_hash.cpp:68"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_hash.cpp#L68"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -246,23 +271,37 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "BLAKE2",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "960eae28-ba56-48fe-83b4-bd028a2c356a",
+      "bom-ref": "crypto/algorithm/bn254-alt_bn128",
       "name": "BN254 (alt_bn128)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/crypto/base_bn256.h",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_bn256.cpp",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "ellipticCurve": "bn/bn254",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -271,18 +310,6 @@
         {
           "name": "qsi:classical_status",
           "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/base_bn256.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
         },
         {
           "name": "qsi:source",
@@ -295,68 +322,51 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "ellipticCurve": "bn/bn254",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "910e1c09-cf80-4fa5-8faa-9212c604511d",
-      "name": "BN254 (alt_bn128)",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_bn256.cpp"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
         },
         {
           "name": "qsi:confidence",
           "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bn254"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "ellipticCurve": "bn/bn254",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9346f6f5-3888-4547-9a14-932ec649123a",
+      "bom-ref": "crypto/algorithm/ec-elgamal",
       "name": "EC-ElGamal",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/crypto/elgamal.h",
+            "line": 7,
+            "additionalContext": "source code (29 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/zk/zk_elgamal_com.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/crypto/elgamal.cpp",
+            "line": 22,
+            "additionalContext": "source code (18 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/zk/zk_elgamal_com.cpp",
+            "line": 143,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -365,22 +375,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/elgamal.h:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/crypto/elgamal.h#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (29 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -393,182 +387,57 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8e7b8b4e-1d88-4862-a183-87db0896e5d4",
-      "name": "EC-ElGamal",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/zk/zk_elgamal_com.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ec-elgamal"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1884d370-609d-4400-9b39-da26c1fb4a59",
-      "name": "EC-ElGamal",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/elgamal.cpp:22"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/elgamal.cpp#L22"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (18 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ec-elgamal"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c10fd49a-631b-4c4f-9d76-296b83290ba5",
-      "name": "EC-ElGamal",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/zk/zk_elgamal_com.cpp:143"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/zk/zk_elgamal_com.cpp#L143"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ec-elgamal"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "594da2ce-55f6-4f45-8772-e134823864aa",
+      "bom-ref": "crypto/algorithm/ecdh",
       "name": "ECDH",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/protocol/pve_base.h",
+            "line": 213,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/pve_base_pke.cpp",
+            "line": 325,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/pve_batch_ac.cpp",
+            "line": 308,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/pve_batch_single_recipient.cpp",
+            "line": 225,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/pve_internal.h",
+            "line": 154,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -577,22 +446,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/pve_base.h:213"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/pve_base.h#L213"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -609,358 +462,82 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "20909fc8-5e36-4ffb-905c-56597e7fbd49",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/pve_base_pke.cpp:325"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/pve_base_pke.cpp#L325"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ad3f45b3-918c-4c20-8059-74f173463d77",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/pve_batch_ac.cpp:308"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/pve_batch_ac.cpp#L308"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "50421ce8-dc63-40d2-a323-a82a55750170",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/pve_batch_single_recipient.cpp:225"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/pve_batch_single_recipient.cpp#L225"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "df39ab0c-df39-4edf-840b-e115aea955e4",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/pve_internal.h:154"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/pve_internal.h#L154"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "76689769-042a-4919-bd22-757970f4ee8a",
+      "bom-ref": "crypto/algorithm/ecdsa",
       "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/base_ecc.h:17"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/crypto/base_ecc.h#L17"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8048fe43-0e0b-4e74-a912-0e5b04c01439",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/ecdsa_2p.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/protocol/ecdsa_2p.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/protocol/ecdsa_mp.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/protocol/hd_keyset_ecdsa_2p.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include/cbmpc/api/ecdsa_2p.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include/cbmpc/api/ecdsa_mp.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include/cbmpc/api/hd_keyset_ecdsa_2p.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include/cbmpc/c_api/ecdsa_2p.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include/cbmpc/c_api/ecdsa_mp.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/api/ecdsa_mp.cpp",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/api/hd_keyset_ecdsa_2p.cpp",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/c_api/ecdsa_mp.cpp",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_ecc.cpp",
+            "line": 984,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/ecdsa_2p.cpp",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/protocol/ecdsa_mp.cpp",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/protocol/hd_keyset_ecdsa_2p.cpp",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -973,12 +550,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "009db363-ca6f-4252-9a3b-f1090ac358d4",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -987,18 +559,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/ecdsa_mp.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
         },
         {
           "name": "qsi:source",
@@ -1015,188 +575,26 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "098d4867-d839-49e2-b786-b8267b9889d9",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/hd_keyset_ecdsa_2p.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e098559b-b179-4d34-a707-d152381a2c9d",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/api/curve.h:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include/cbmpc/api/curve.h#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "99493da1-8d2c-4b21-a93b-2a8a689a3cda",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/api/curve.h:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include/cbmpc/api/curve.h#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/ecdsa-p-256",
+      "name": "ECDSA-P-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include/cbmpc/api/curve.h",
+            "line": 9,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1213,12 +611,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "632e62b3-e7de-476b-949d-b63f61b4bc2b",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1227,302 +620,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/api/ecdsa_2p.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c010c4ad-b3ef-46fc-96de-c676efa0ab56",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/api/ecdsa_mp.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9315666c-cc39-4529-916d-fe69a840e259",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/api/hd_keyset_ecdsa_2p.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a8d57590-2f2d-4ac0-9c9b-98530d84b643",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/c_api/ecdsa_2p.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "02348e97-cc7b-4c54-8128-0e4dbe9d26a9",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/c_api/ecdsa_mp.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f7e35f3d-4ec6-4e9f-9267-ab1ea91dc8ba",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/curve_util.h:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/curve_util.h#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1538,9 +635,72 @@
         },
         {
           "name": "qsi:itsp40111",
-          "value": "not_listed"
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/crypto/base_ecc.h",
+            "line": 17,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "include/cbmpc/api/curve.h",
+            "line": 10,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/curve_util.h",
+            "line": 13,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/schnorr2pc.cpp",
+            "line": 31,
+            "additionalContext": "source code (5 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/schnorr_mp.cpp",
+            "line": 46,
+            "additionalContext": "source code (10 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/c_api/util.h",
+            "line": 79,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_ecc.cpp",
+            "line": 673,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_ecc_secp256k1.cpp",
+            "line": 5,
+            "additionalContext": "source code (45 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/schnorr_2p.cpp",
+            "line": 82,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/schnorr_mp.cpp",
+            "line": 135,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1557,12 +717,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "caa20d9f-75a1-4309-8238-566b7b323cd2",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1571,134 +726,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/ecdsa_mp.cpp"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "01e46215-4a34-465d-a039-0587a702861b",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/hd_keyset_ecdsa_2p.cpp"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c60e583e-33bc-48b9-83da-54592c7c8424",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/schnorr2pc.cpp:31"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/schnorr2pc.cpp#L31"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1715,698 +742,130 @@
         {
           "name": "qsi:itsp40111",
           "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a3d04830-38d8-4280-802d-13ea0cb309c9",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/schnorr_mp.cpp:46"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/schnorr_mp.cpp#L46"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (10 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "061be769-5082-45d0-8742-1223d48e0723",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/c_api/ecdsa_mp.cpp"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f12df4c1-5305-463a-8f86-5cf5bbafea3b",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/c_api/util.h:79"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/c_api/util.h#L79"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8ce967a0-e74a-4397-809a-e9b0baa1cfb1",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_ecc.cpp:673"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_ecc.cpp#L673"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fa2a0aac-fb1c-4403-86e8-4a2db8dfc519",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_ecc.cpp:984"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_ecc.cpp#L984"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1357ade9-7e05-41cd-b1c6-0d13c918fea8",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_ecc_secp256k1.cpp:5"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_ecc_secp256k1.cpp#L5"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (45 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4b1a3ade-aa59-4626-a22c-eea7112181f0",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/ecdsa_2p.cpp"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "802ac1ab-7ccb-4dc2-bd18-11668d35366a",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/ecdsa_mp.cpp"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4061dbac-0a91-4f0a-8ebe-172070cfa84c",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/hd_keyset_ecdsa_2p.cpp"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a5b1f234-81f3-4bbb-9bad-cc0f3d9dc2a8",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/schnorr_2p.cpp:82"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/schnorr_2p.cpp#L82"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "92df9abd-6d05-4ae6-9a97-9de8c0cd44fb",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/schnorr_mp.cpp:135"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/schnorr_mp.cpp#L135"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3107bba2-a176-453a-b529-c8dfbca09690",
+      "bom-ref": "crypto/algorithm/ed25519",
       "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/crypto/base_eddsa.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/protocol/eddsa.h",
+            "line": 6,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/protocol/hd_keyset_eddsa_2p.h",
+            "line": 26,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "include/cbmpc/api/eddsa_2p.h",
+            "line": 8,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "include/cbmpc/api/eddsa_mp.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include/cbmpc/api/hd_keyset_eddsa_2p.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include/cbmpc/c_api/eddsa_2p.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "include/cbmpc/c_api/eddsa_mp.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/api/eddsa2pc.cpp",
+            "line": 1,
+            "additionalContext": "source code (14 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/eddsa_mp.cpp",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/api/hd_keyset_eddsa_2p.cpp",
+            "line": 23,
+            "additionalContext": "source code (6 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/c_api/eddsa2pc.cpp",
+            "line": 4,
+            "additionalContext": "source code (9 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/c_api/eddsa_mp.cpp",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_ecc.cpp",
+            "line": 420,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_eddsa.cpp",
+            "line": 73,
+            "additionalContext": "source code (24 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/crypto/ec25519_core.cpp",
+            "line": 914,
+            "additionalContext": "implementation constant: edwards25519 curve constant d"
+          },
+          {
+            "location": "src/cbmpc/protocol/eddsa.cpp",
+            "line": 3,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/hd_keyset_eddsa_2p.cpp",
+            "line": 93,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/schnorr_2p.cpp",
+            "line": 126,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/schnorr_mp.cpp",
+            "line": 169,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2415,18 +874,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/base_eddsa.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
         },
         {
           "name": "qsi:source",
@@ -2443,1215 +890,46 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cf48db3a-0ee7-4071-b89f-3d69ed3be5c2",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/eddsa.h:6"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/eddsa.h#L6"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b81ede1e-cd07-4c06-a4ff-67988a47290c",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/hd_keyset_eddsa_2p.h:26"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/hd_keyset_eddsa_2p.h#L26"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "45617156-2c3c-40b9-b22c-c649e70e2d18",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/api/eddsa_2p.h:8"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include/cbmpc/api/eddsa_2p.h#L8"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7e0ee681-e027-4b7e-b57c-950c799dff60",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/api/eddsa_mp.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7117c2e4-6427-4e28-a52a-7686742f41f2",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/api/hd_keyset_eddsa_2p.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b968a051-0018-4367-b988-943cd829f3cf",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/c_api/eddsa_2p.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "757785f6-85c1-4d61-8a46-f7ae9d32ac45",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/c_api/eddsa_mp.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "81cb55d6-646c-41ce-af43-71be2ffe56a5",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/eddsa2pc.cpp:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/eddsa2pc.cpp#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (14 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "853b98a1-24a8-4967-b4e5-9c43bab916f6",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/eddsa_mp.cpp"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "bf85eaae-2d27-4331-ac14-ad56021e8906",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/hd_keyset_eddsa_2p.cpp:23"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/hd_keyset_eddsa_2p.cpp#L23"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "47d688de-3f28-41c7-a4d7-8ef4567b0e4c",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/c_api/eddsa2pc.cpp:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/c_api/eddsa2pc.cpp#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (9 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "51c49c11-bf73-49f4-8021-21575472c8e0",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/c_api/eddsa_mp.cpp"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e7d1f391-3e5d-4a51-8c0e-0720490176bb",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_ecc.cpp:420"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_ecc.cpp#L420"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9704c39c-e04a-4b7f-bb50-ebb1e1832638",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_eddsa.cpp:73"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_eddsa.cpp#L73"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (24 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "94e3cada-7956-48d8-9bc6-25e6147ff859",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/ec25519_core.cpp:914"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/ec25519_core.cpp#L914"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: edwards25519 curve constant d"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c96d4a2e-c69a-4244-8a69-785879715fb9",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/eddsa.cpp:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/eddsa.cpp#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "653261e6-5d93-4703-a6b8-d73edfc4a819",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/hd_keyset_eddsa_2p.cpp:93"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/hd_keyset_eddsa_2p.cpp#L93"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "525b8e02-b41f-43e7-8d07-385fb28b7902",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/schnorr_2p.cpp:126"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/schnorr_2p.cpp#L126"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6fda72a4-4313-48ba-9075-e838058c8a0d",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/schnorr_mp.cpp:169"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/schnorr_mp.cpp#L169"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f180916f-b290-4a2e-8c1d-69260b879647",
+      "bom-ref": "crypto/algorithm/hkdf",
       "name": "HKDF",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/crypto/base_hash.h",
+            "line": 351,
+            "additionalContext": "source code (5 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/crypto/base_pki.h",
+            "line": 57,
+            "additionalContext": "source code (6 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_hash.cpp",
+            "line": 212,
+            "additionalContext": "source code (5 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "HKDF",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -3660,22 +938,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/base_hash.h:351"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/crypto/base_hash.h#L351"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -3692,137 +954,36 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "HKDF",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b395d525-801c-4a44-9e59-75e86b0c17dc",
-      "name": "HKDF",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/base_pki.h:57"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/crypto/base_pki.h#L57"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hkdf"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "HKDF",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "783ddb5d-94ff-460b-afbf-a45d4e5f890a",
-      "name": "HKDF",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_hash.cpp:212"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_hash.cpp#L212"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hkdf"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "HKDF",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8072122d-233c-4ea8-bcee-3536adeb9314",
+      "bom-ref": "crypto/algorithm/hmac",
       "name": "HMAC",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/cbmpc/crypto/base_hash.cpp",
+            "line": 146,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -3831,22 +992,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_hash.cpp:146"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_hash.cpp#L146"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -3863,23 +1008,46 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8bd2379d-f849-4d58-90db-4b76954039bf",
-      "name": "ML-KEM",
+      "bom-ref": "crypto/algorithm/ml-kem-768",
+      "name": "ML-KEM-768",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/crypto/mlkem768.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/crypto/mlkem768.cpp",
+            "line": 8,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "algorithmFamily": "ML-KEM",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.4.2"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -3888,18 +1056,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/mlkem768.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
         },
         {
           "name": "qsi:source",
@@ -3916,92 +1072,107 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "algorithmFamily": "ML-KEM",
-          "parameterSetIdentifier": "ML-KEM-768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 192,
-          "nistQuantumSecurityLevel": 3
-        },
-        "oid": "2.16.840.1.101.3.4.4.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b38a22d2-5876-4f31-8b53-23e1340ee58e",
-      "name": "ML-KEM",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "pqc"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/mlkem768.cpp:8"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/mlkem768.cpp#L8"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ml-kem"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "algorithmFamily": "ML-KEM",
-          "parameterSetIdentifier": "ML-KEM-768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 192,
-          "nistQuantumSecurityLevel": 3
-        },
-        "oid": "2.16.840.1.101.3.4.4.2"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "0bccf821-535b-45b3-8772-ae1f901b15dc",
+      "bom-ref": "crypto/algorithm/paillier",
       "name": "Paillier",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/crypto/base_bn.h",
+            "line": 46,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/crypto/base_paillier.h",
+            "line": 8,
+            "additionalContext": "source code (23 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/protocol/ecdsa_2p.h",
+            "line": 18,
+            "additionalContext": "source code (11 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/protocol/hd_keyset_ecdsa_2p.h",
+            "line": 11,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/zk/zk_paillier.h",
+            "line": 9,
+            "additionalContext": "source code (37 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/zk/zk_pedersen.h",
+            "line": 78,
+            "additionalContext": "source code (16 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/zk/zk_util.h",
+            "line": 39,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/ecdsa2pc.cpp",
+            "line": 29,
+            "additionalContext": "source code (20 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/hd_keyset_ecdsa_2p.cpp",
+            "line": 36,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_paillier.cpp",
+            "line": 11,
+            "additionalContext": "source code (33 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/ecdsa_2p.cpp",
+            "line": 18,
+            "additionalContext": "source code (81 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/hd_keyset_ecdsa_2p.cpp",
+            "line": 25,
+            "additionalContext": "source code (7 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/int_commitment.cpp",
+            "line": 32,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/zk/zk_paillier.cpp",
+            "line": 7,
+            "additionalContext": "source code (77 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/zk/zk_pedersen.cpp",
+            "line": 250,
+            "additionalContext": "source code (33 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4010,22 +1181,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/base_bn.h:46"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/crypto/base_bn.h#L46"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4038,780 +1193,48 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "49091cfa-654d-43cb-b512-7a6d4c77664f",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/base_paillier.h:8"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/crypto/base_paillier.h#L8"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (23 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6392b8f7-d5ed-4558-8bfe-93a4a8e20e21",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/ecdsa_2p.h:18"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/ecdsa_2p.h#L18"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (11 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "91e080ec-8776-4d19-a9a1-1f96d61f0e74",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/hd_keyset_ecdsa_2p.h:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/hd_keyset_ecdsa_2p.h#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cec313f7-9dd2-4b7f-b03a-7a2984aef44f",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/zk/zk_paillier.h:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/zk/zk_paillier.h#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (37 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "152d5e8f-f26f-42db-a186-39bff81c08f4",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/zk/zk_pedersen.h:78"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/zk/zk_pedersen.h#L78"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (16 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "57072151-fdce-4aab-9d07-c0c5321de78b",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/zk/zk_util.h:39"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/zk/zk_util.h#L39"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "78119845-ef07-4268-bb4b-30df3d80826e",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/ecdsa2pc.cpp:29"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/ecdsa2pc.cpp#L29"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (20 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e4738bde-4456-451c-a2fd-0d0b3ddb546d",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/hd_keyset_ecdsa_2p.cpp:36"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/hd_keyset_ecdsa_2p.cpp#L36"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e2871fb4-60ed-4bda-8373-ac3963d36eff",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_paillier.cpp:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_paillier.cpp#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (33 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "87ade600-536e-4f1f-8f8c-28365be32f79",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/ecdsa_2p.cpp:18"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/ecdsa_2p.cpp#L18"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (81 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d4c57fd1-e2d0-4503-8424-565641101763",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/hd_keyset_ecdsa_2p.cpp:25"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/hd_keyset_ecdsa_2p.cpp#L25"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (7 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "caa23445-b942-4cae-9c5d-2eed883b9586",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/int_commitment.cpp:32"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/int_commitment.cpp#L32"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2dc14de0-c6c2-49b4-a7f6-3a5814141cad",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/zk/zk_paillier.cpp:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/zk/zk_paillier.cpp#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (77 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3f1a2909-1b53-4cfd-813c-be3dcadc4a01",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/zk/zk_pedersen.cpp:250"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/zk/zk_pedersen.cpp#L250"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (33 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fd4b3e07-882f-4b85-a463-82b597df398e",
+      "bom-ref": "crypto/algorithm/pedersen-commitment",
       "name": "Pedersen commitment",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/zk/zk_pedersen.h",
+            "line": 8,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/ecdsa_2p.cpp",
+            "line": 28,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/zk/zk_paillier.cpp",
+            "line": 537,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/zk/zk_pedersen.cpp",
+            "line": 6,
+            "additionalContext": "source code (16 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4820,22 +1243,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/zk/zk_pedersen.h:8"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/zk/zk_pedersen.h#L8"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4844,158 +1251,37 @@
         {
           "name": "qsi:registry_id",
           "value": "pedersen-commitment"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "86023b83-96d3-4f45-a55e-0c76581259b7",
-      "name": "Pedersen commitment",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/ecdsa_2p.cpp:28"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/ecdsa_2p.cpp#L28"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pedersen-commitment"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "281f9f8e-6c63-4a91-b50d-2b7363cefabe",
-      "name": "Pedersen commitment",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/zk/zk_paillier.cpp:537"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/zk/zk_paillier.cpp#L537"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pedersen-commitment"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cc6023e5-81ca-45df-a94d-5f06c450b8ae",
-      "name": "Pedersen commitment",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/zk/zk_pedersen.cpp:6"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/zk/zk_pedersen.cpp#L6"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (16 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pedersen-commitment"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6f7edd54-d480-4bf1-9365-2285ae12578d",
+      "bom-ref": "crypto/algorithm/ripemd-160",
       "name": "RIPEMD-160",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/cbmpc/crypto/base_hash.cpp",
+            "line": 70,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "RIPEMD",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 80
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -5004,22 +1290,6 @@
         {
           "name": "qsi:classical_status",
           "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_hash.cpp:70"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_hash.cpp#L70"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -5032,63 +1302,30 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "RIPEMD",
-          "parameterSetIdentifier": "RIPEMD-160",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 80
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3cb6c73a-d367-4648-b0a6-701ba624b0cc",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/base_rsa.h"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
         },
         {
           "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/crypto/base_rsa.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_rsa.cpp",
+            "line": 47,
+            "additionalContext": "source code (6 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -5100,12 +1337,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1d4552c0-79ab-4429-a995-9f253f70a862",
-      "name": "RSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -5114,22 +1346,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_rsa.cpp:47"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_rsa.cpp#L47"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -5146,72 +1362,32 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9dfe131f-9bd4-49e5-8265-45e6875c0f33",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_rsa_oaep.cpp:163"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_rsa_oaep.cpp#L163"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s)); RSAES-OAEP"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsaes-oaep",
+      "name": "RSAES-OAEP",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/cbmpc/crypto/base_rsa_oaep.cpp",
+            "line": 163,
+            "additionalContext": "source code (3 reference(s)); RSAES-OAEP"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "pke",
           "algorithmFamily": "RSAES-OAEP",
+          "padding": "oaep",
           "cryptoFunctions": [
             "encrypt",
             "decrypt"
@@ -5219,12 +1395,120 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
-      }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d28b65f0-fc6a-4bc8-bb3c-0ea574a559f4",
+      "bom-ref": "crypto/algorithm/schnorr-bip-340",
+      "name": "Schnorr (BIP-340)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/crypto/base_ecc.h",
+            "line": 299,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_ecc.cpp",
+            "line": 373,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "schnorr-bip340"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-1",
       "name": "SHA-1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/cbmpc/crypto/base_rsa_oaep.cpp",
+            "line": 86,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-1",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 80
+        },
+        "oid": "1.3.14.3.2.26"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -5233,22 +1517,6 @@
         {
           "name": "qsi:classical_status",
           "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_rsa_oaep.cpp:86"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_rsa_oaep.cpp#L86"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -5265,26 +1533,41 @@
         {
           "name": "qsi:itsp40111",
           "value": "deprecated"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-2",
+      "name": "SHA-2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/zk/fischlin.h",
+            "line": 49,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/crypto/base_hash.cpp",
+            "line": 55,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "hash",
-          "algorithmFamily": "SHA-1",
-          "parameterSetIdentifier": "SHA-1",
+          "algorithmFamily": "SHA-2",
           "cryptoFunctions": [
             "digest"
-          ],
-          "classicalSecurityLevel": 80
-        },
-        "oid": "1.3.14.3.2.26"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5d374a84-7ef4-4bf8-a7d1-4880947ee6b9",
-      "name": "SHA-2",
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -5293,22 +1576,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/zk/fischlin.h:49"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/zk/fischlin.h#L49"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -5325,80 +1592,36 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c21ba8dc-9e3f-4135-a146-e3a76be9496e",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_hash.cpp:55"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_hash.cpp#L55"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7a787883-c728-42f5-a8a6-0242afdfb81b",
+      "bom-ref": "crypto/algorithm/sha-3",
       "name": "SHA-3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/cbmpc/crypto/base_hash.cpp",
+            "line": 63,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-3",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -5407,22 +1630,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_hash.cpp:63"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_hash.cpp#L63"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -5439,133 +1646,98 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-3",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1df89178-b41e-46ca-b954-c6288f600f58",
-      "name": "Schnorr (BIP-340)",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/crypto/base_ecc.h:299"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/crypto/base_ecc.h#L299"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "schnorr-bip340"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "91c749f6-0f1b-4040-bb3a-5144ebb23e2a",
-      "name": "Schnorr (BIP-340)",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/crypto/base_ecc.cpp:373"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/crypto/base_ecc.cpp#L373"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "schnorr-bip340"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fe6d9885-bbdb-447f-8c95-84a6540e6035",
+      "bom-ref": "crypto/algorithm/threshold-ecdsa",
       "name": "Threshold ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "include-internal/cbmpc/internal/protocol/ecdsa_2p.h",
+            "line": 10,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/protocol/ecdsa_mp.h",
+            "line": 9,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "include-internal/cbmpc/internal/protocol/hd_keyset_ecdsa_2p.h",
+            "line": 3,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "include/cbmpc/api/ecdsa_2p.h",
+            "line": 12,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "include/cbmpc/api/ecdsa_mp.h",
+            "line": 15,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/ecdsa2pc.cpp",
+            "line": 1,
+            "additionalContext": "source code (18 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/ecdsa_mp.cpp",
+            "line": 7,
+            "additionalContext": "source code (25 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/api/hd_keyset_ecdsa_2p.cpp",
+            "line": 3,
+            "additionalContext": "source code (7 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/c_api/ecdsa2pc.cpp",
+            "line": 9,
+            "additionalContext": "source code (9 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/c_api/ecdsa_mp.cpp",
+            "line": 9,
+            "additionalContext": "source code (12 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/ecdsa_2p.cpp",
+            "line": 5,
+            "additionalContext": "source code (11 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/ecdsa_mp.cpp",
+            "line": 4,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "src/cbmpc/protocol/hd_keyset_ecdsa_2p.cpp",
+            "line": 25,
+            "additionalContext": "source code (6 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -5574,22 +1746,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/ecdsa_2p.h:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/ecdsa_2p.h#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -5602,680 +1758,54 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1f7eb874-b3bc-4b8a-b870-d1cb672f423c",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/ecdsa_mp.h:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/ecdsa_mp.h#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
+      ]
+    }
+  ],
+  "dependencies": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "3a5ead1a-3284-4eb9-aabd-6adb49d23a4e",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include-internal/cbmpc/internal/protocol/hd_keyset_ecdsa_2p.h:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include-internal/cbmpc/internal/protocol/hd_keyset_ecdsa_2p.h#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/aes-128",
+        "crypto/algorithm/aes-192",
+        "crypto/algorithm/aes-256",
+        "crypto/algorithm/blake2",
+        "crypto/algorithm/bn254-alt_bn128",
+        "crypto/algorithm/ec-elgamal",
+        "crypto/algorithm/ecdh",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ecdsa-p-256",
+        "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/ed25519",
+        "crypto/algorithm/hkdf",
+        "crypto/algorithm/hmac",
+        "crypto/algorithm/ml-kem-768",
+        "crypto/algorithm/paillier",
+        "crypto/algorithm/pedersen-commitment",
+        "crypto/algorithm/ripemd-160",
+        "crypto/algorithm/rsa",
+        "crypto/algorithm/rsaes-oaep",
+        "crypto/algorithm/schnorr-bip-340",
+        "crypto/algorithm/sha-1",
+        "crypto/algorithm/sha-2",
+        "crypto/algorithm/sha-3",
+        "crypto/algorithm/threshold-ecdsa"
+      ]
+    }
+  ],
+  "compositions": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "8f804143-6398-4a3e-a9ea-ee34fab6535b",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/api/ecdsa_2p.h:12"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include/cbmpc/api/ecdsa_2p.h#L12"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
       ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9f50b1fe-3397-4ad3-9cda-340717588bf8",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "include/cbmpc/api/ecdsa_mp.h:15"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/include/cbmpc/api/ecdsa_mp.h#L15"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5a89ade7-43b2-42ef-82d6-3f07b55d29ec",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/ecdsa2pc.cpp:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/ecdsa2pc.cpp#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (18 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "24dd3c08-ddfc-46b2-8d6b-e2ea7eef0be7",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/ecdsa_mp.cpp:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/ecdsa_mp.cpp#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (25 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a3508043-9521-47f2-9bff-de735d98fa10",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/api/hd_keyset_ecdsa_2p.cpp:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/api/hd_keyset_ecdsa_2p.cpp#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (7 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "abd0fb26-d9bc-4ac8-951d-f310df3fbae6",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/c_api/ecdsa2pc.cpp:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/c_api/ecdsa2pc.cpp#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (9 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d3e6ad39-3409-4ca9-82b3-c973615e8a55",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/c_api/ecdsa_mp.cpp:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/c_api/ecdsa_mp.cpp#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (12 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "785547e5-5936-4024-a129-43e47b84b272",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/ecdsa_2p.cpp:5"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/ecdsa_2p.cpp#L5"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (11 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9dcb211e-a494-4dd5-89f8-e3349ece47c2",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/ecdsa_mp.cpp:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/ecdsa_mp.cpp#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b1468d85-f468-4050-ab3f-35320a567b21",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/cbmpc/protocol/hd_keyset_ecdsa_2p.cpp:25"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/coinbase/cb-mpc/blob/0b716706f998633912ee2be9b9bf8909aed66088/src/cbmpc/protocol/hd_keyset_ecdsa_2p.cpp#L25"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

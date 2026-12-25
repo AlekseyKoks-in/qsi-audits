@@ -1,29 +1,94 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:76a42cc3-753b-4522-af34-6552f34810dc",
+  "serialNumber": "urn:uuid:9e6bad0d-6e22-4074-ab87-e3fcd32f4fa0",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T10:28:11Z",
+    "timestamp": "2026-12-25T09:10:17Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "ethers-js @ 3ea4c226dd0b"
-    }
+      "bom-ref": "system",
+      "name": "ethers-js @ 3ea4c226dd0b",
+      "version": "3ea4c226dd0b3a074abf90748de9d11192027f4f",
+      "purl": "pkg:github/ethers-io/ethers.js@3ea4c226dd0b3a074abf90748de9d11192027f4f",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ethers-io/ethers.js"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.20.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "116"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4df04933-9ede-4ad7-972f-733d3399b449",
+      "bom-ref": "crypto/algorithm/aes-128",
       "name": "AES-128",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.commonjs/wallet/json-keystore.js",
+            "line": 39,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.esm/wallet/json-keystore.js",
+            "line": 35,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src.ts/wallet/json-keystore.ts",
+            "line": 75,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.2"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -34,356 +99,50 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/wallet/json-keystore.js:39"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/wallet/json-keystore.js#L39"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "aes-128"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "57c5b66f-2c55-4322-bfbd-c3c52488a31b",
-      "name": "AES-128",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.esm/wallet/json-keystore.js:35"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/wallet/json-keystore.js#L35"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-128"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "79692c95-0008-48c9-b4ca-9a232d396c4e",
-      "name": "AES-128",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/wallet/json-keystore.ts:75"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/wallet/json-keystore.ts#L75"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-128"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fc65a3b0-cde5-4483-a327-6f4e3f6b470e",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package-lock.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2eea628c-7f21-4648-9b70-bd848d8da317",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package-lock.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9cb57330-06bf-47c8-aa9a-96e59521a0e7",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "31812e49-2e2a-473a-9b4f-a2e03dddce76",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3e9dba10-a8c5-4869-a24e-e8b180388c27",
+      "bom-ref": "crypto/algorithm/ecdh",
       "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/signing-key.js:82"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/crypto/signing-key.js#L82"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.commonjs/crypto/signing-key.js",
+            "line": 82,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/crypto/signing-key.js",
+            "line": 79,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/crypto/signing-key.ts",
+            "line": 99,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -394,12 +153,7 @@
           ],
           "nistQuantumSecurityLevel": 0
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b3d9bc23-f17a-4086-86f3-f52d66a7c384",
-      "name": "ECDH",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -410,130 +164,220 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/signing-key.js:79"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/signing-key.js#L79"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "ecdh"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1649f6a0-f08c-4a81-b401-379c2c1518ab",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "parameter"
         },
         {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/signing-key.ts:99"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/signing-key.ts#L99"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "41bb9e89-e687-4d84-bf90-c369f0e2b09e",
+      "bom-ref": "crypto/algorithm/ecdsa",
       "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/constants/numbers.d.ts:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/constants/numbers.d.ts#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.commonjs/constants/numbers.d.ts",
+            "line": 4,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "lib.commonjs/constants/numbers.js",
+            "line": 7,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "lib.commonjs/crypto/signature.js",
+            "line": 13,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "lib.commonjs/providers/abstract-signer.d.ts",
+            "line": 42,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/providers/abstract-signer.js",
+            "line": 244,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/providers/provider-jsonrpc.d.ts",
+            "line": 208,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/providers/provider-jsonrpc.js",
+            "line": 205,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/providers/signer-noncemanager.d.ts",
+            "line": 36,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/providers/signer-noncemanager.js",
+            "line": 73,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/providers/signer.d.ts",
+            "line": 116,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/utils/errors.d.ts",
+            "line": 433,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/wallet/base-wallet.d.ts",
+            "line": 55,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/wallet/base-wallet.js",
+            "line": 108,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/wallet/hdwallet.js",
+            "line": 24,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "lib.esm/constants/numbers.d.ts",
+            "line": 4,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "lib.esm/constants/numbers.js",
+            "line": 4,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "lib.esm/crypto/signature.js",
+            "line": 10,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "lib.esm/providers/abstract-signer.d.ts",
+            "line": 42,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.esm/providers/abstract-signer.js",
+            "line": 240,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.esm/providers/provider-jsonrpc.d.ts",
+            "line": 208,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/providers/provider-jsonrpc.js",
+            "line": 202,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.esm/providers/signer-noncemanager.d.ts",
+            "line": 36,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/providers/signer-noncemanager.js",
+            "line": 70,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.esm/providers/signer.d.ts",
+            "line": 116,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/utils/errors.d.ts",
+            "line": 433,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/wallet/base-wallet.d.ts",
+            "line": 55,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/wallet/base-wallet.js",
+            "line": 105,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/wallet/hdwallet.js",
+            "line": 21,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "src.ts/constants/numbers.ts",
+            "line": 5,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "src.ts/crypto/signature.ts",
+            "line": 21,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          },
+          {
+            "location": "src.ts/providers/abstract-signer.ts",
+            "line": 266,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "src.ts/providers/provider-jsonrpc.ts",
+            "line": 449,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "src.ts/providers/signer-noncemanager.ts",
+            "line": 95,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src.ts/providers/signer.ts",
+            "line": 150,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/utils/errors.ts",
+            "line": 569,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/wallet/base-wallet.ts",
+            "line": 138,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/wallet/hdwallet.ts",
+            "line": 41,
+            "additionalContext": "implementation constant: secp256k1 group order n"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -546,12 +390,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4ab12198-02e6-4e2c-a751-dd55565ac8cf",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -562,134 +401,50 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/constants/numbers.js:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/constants/numbers.js#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.2.840.10045.2.1"
-      }
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "da933806-fa99-4b91-9e71-3e0c8c374bf2",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/signature.js:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/crypto/signature.js#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3ba30868-8ae8-4315-a941-cbfb44f8f75e",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/signing-key.js:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/crypto/signing-key.js#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.commonjs/crypto/signing-key.js",
+            "line": 9,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "lib.esm/crypto/signing-key.js",
+            "line": 6,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "src.ts/crypto/signing-key.ts",
+            "line": 7,
+            "additionalContext": "source code (8 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -706,12 +461,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5d158e6c-4cdd-4592-80aa-b1b083778adc",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -722,1876 +472,92 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/providers/abstract-signer.d.ts:42"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/providers/abstract-signer.d.ts#L42"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9c7f273f-2d2f-43f4-9016-c58bfcbeb7bc",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/providers/abstract-signer.js:244"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/providers/abstract-signer.js#L244"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ef836f8a-6725-46ff-a112-5b752d7ed38b",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/providers/provider-jsonrpc.d.ts:208"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/providers/provider-jsonrpc.d.ts#L208"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "96294f8e-3a8d-4cb9-ad9e-2bedaec0397a",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/providers/provider-jsonrpc.js:205"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/providers/provider-jsonrpc.js#L205"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1e517654-17c3-4342-a0ed-c3183a20f02c",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/providers/signer-noncemanager.d.ts:36"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/providers/signer-noncemanager.d.ts#L36"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "929b91dd-6b38-494d-8b4d-4dbd0190d4f9",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/providers/signer-noncemanager.js:73"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/providers/signer-noncemanager.js#L73"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c77ad68e-bdb1-40b6-9901-024598eceaf1",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/providers/signer.d.ts:116"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/providers/signer.d.ts#L116"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a5c11742-b174-4625-9ff6-eb9da822fc70",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/utils/errors.d.ts:433"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/utils/errors.d.ts#L433"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ac412cc8-82f7-476f-8cb7-0946ebbc012a",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/wallet/base-wallet.d.ts:55"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/wallet/base-wallet.d.ts#L55"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6ec2d3a6-a405-4f96-ac04-d58569dd00c2",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/wallet/base-wallet.js:108"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/wallet/base-wallet.js#L108"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "03a838cf-3993-42cd-ac20-bd49b37ca2d8",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/wallet/hdwallet.js:24"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/wallet/hdwallet.js#L24"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2dd50963-e0d9-4f5d-ad5b-804921a8ed34",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/constants/numbers.d.ts:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/constants/numbers.d.ts#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "85b0fabf-6fb0-4ce2-95a9-0f9dbcf67eef",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/constants/numbers.js:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/constants/numbers.js#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e7c366ae-dcd9-4e12-9a74-a6ce7c345b2c",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/signature.js:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/signature.js#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b2d670aa-f5e0-483e-b47b-13b45bd49cdf",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/signing-key.js:6"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/signing-key.js#L6"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "daa0965a-f6ee-4913-8ce1-b97c2b1fc35e",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/providers/abstract-signer.d.ts:42"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/providers/abstract-signer.d.ts#L42"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ef81a220-e1d3-4499-ad4e-4862503f15b1",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/providers/abstract-signer.js:240"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/providers/abstract-signer.js#L240"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5dc26616-7cc2-46ff-b758-e9bf6b097953",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/providers/provider-jsonrpc.d.ts:208"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/providers/provider-jsonrpc.d.ts#L208"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "59c4c6e8-8f4c-4a52-bd1d-b9727085d0e3",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/providers/provider-jsonrpc.js:202"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/providers/provider-jsonrpc.js#L202"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "108dcb7a-3825-4ff0-b6d2-1487f83e9414",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/providers/signer-noncemanager.d.ts:36"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/providers/signer-noncemanager.d.ts#L36"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8a0c93b8-7fbd-4175-ba99-f5c207e9af52",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/providers/signer-noncemanager.js:70"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/providers/signer-noncemanager.js#L70"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0b8c312b-06d7-4df3-8ee0-93a6c3dff4f7",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/providers/signer.d.ts:116"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/providers/signer.d.ts#L116"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "92050179-60d0-434f-8a88-82e27865c673",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/utils/errors.d.ts:433"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/utils/errors.d.ts#L433"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8a61f6b9-f293-4b0f-9192-a822869234dd",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/wallet/base-wallet.d.ts:55"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/wallet/base-wallet.d.ts#L55"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b048cd74-b89a-4685-b5b3-a5f98449f2bf",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/wallet/base-wallet.js:105"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/wallet/base-wallet.js#L105"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "86dd2aaa-e34c-480a-bdf2-4ee5302892b2",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/wallet/hdwallet.js:21"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/wallet/hdwallet.js#L21"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c5156754-9a6d-4bb2-a1e2-44a7a48fdd92",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/constants/numbers.ts:5"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/constants/numbers.ts#L5"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cebde7d2-f519-451e-a9a8-f70dd5b7f6de",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/signature.ts:21"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/signature.ts#L21"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "98ce8f8c-ee5f-4cf6-8139-5b0d521bade3",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/signing-key.ts:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/signing-key.ts#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c4d1b88f-9933-40aa-ac73-979c1ff9af2c",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/providers/abstract-signer.ts:266"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/providers/abstract-signer.ts#L266"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "171cf175-7831-45b5-8ba5-a0a6d4766ca0",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/providers/provider-jsonrpc.ts:449"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/providers/provider-jsonrpc.ts#L449"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "13fdc8ab-b4e1-401e-88a8-b520769c8c93",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/providers/signer-noncemanager.ts:95"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/providers/signer-noncemanager.ts#L95"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c2438adc-c9b3-42e4-bfc2-ce25f8243fc0",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/providers/signer.ts:150"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/providers/signer.ts#L150"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "654a0175-c5bf-4ec6-8a5f-0700695df408",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/utils/errors.ts:569"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/utils/errors.ts#L569"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9e1e23ed-ef40-4c2f-8816-cd9a0afffed4",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/wallet/base-wallet.ts:138"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/wallet/base-wallet.ts#L138"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4fb79bba-d656-4a51-a36b-6ef233ff60cf",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/wallet/hdwallet.ts:41"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/wallet/hdwallet.ts#L41"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implementation constant: secp256k1 group order n"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f6bb2682-394b-497d-b0a8-0854f3495060",
+      "bom-ref": "crypto/algorithm/hmac",
       "name": "HMAC",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.commonjs/crypto/crypto-browser.d.ts",
+            "line": 12,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/crypto/crypto-browser.js",
+            "line": 33,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/crypto/hmac.d.ts",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "lib.commonjs/crypto/hmac.js",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "lib.esm/crypto/crypto-browser.d.ts",
+            "line": 12,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/crypto/crypto-browser.js",
+            "line": 29,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/crypto/hmac.d.ts",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "lib.esm/crypto/hmac.js",
+            "line": 13,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/crypto/crypto-browser.ts",
+            "line": 43,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/crypto/hmac.ts",
+            "line": 18,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2602,474 +568,180 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/crypto-browser.d.ts:12"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/crypto/crypto-browser.d.ts#L12"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "hmac"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8f069c9c-8f16-4195-ab83-3e8f90a68a7c",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "parameter"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/crypto-browser.js:33"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/crypto/crypto-browser.js#L33"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c4c266fb-5375-4b0e-aab8-6ca78ec1ba0f",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/hmac.d.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1a95bca8-019f-4ea4-a152-4912c130d76c",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/hmac.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f6057fac-4a46-4a03-afbf-976439652fe9",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/crypto-browser.d.ts:12"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/crypto-browser.d.ts#L12"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "38744e1f-ce63-470c-bad2-34f93269f1f0",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/crypto-browser.js:29"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/crypto-browser.js#L29"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "35af580c-2623-4dd6-890a-22a6872fe18a",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/hmac.d.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3d15ae01-f8e4-4aa5-90e4-bfdd30767fe1",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/hmac.js:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/hmac.js#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "47ed4d71-94e3-47ce-9053-68f945845ff0",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/crypto-browser.ts:43"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/crypto-browser.ts#L43"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e0d16e89-e0ce-4a80-a20b-2a3966f2dbd6",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/hmac.ts:18"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/hmac.ts#L18"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "acb63d05-ce61-4f71-a601-006542e5a74a",
+      "bom-ref": "crypto/algorithm/keccak-256",
       "name": "Keccak-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.commonjs/crypto/keccak.d.ts",
+            "line": 29,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/crypto/keccak.js",
+            "line": 13,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.esm/abi/interface.js",
+            "line": 874,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.esm/address/address.js",
+            "line": 15,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/address/contract-address.js",
+            "line": 36,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.esm/crypto/keccak.d.ts",
+            "line": 29,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/crypto/keccak.js",
+            "line": 6,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "lib.esm/hash/authorization.js",
+            "line": 10,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/hash/id.js",
+            "line": 15,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/hash/message.js",
+            "line": 37,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/hash/namehash.js",
+            "line": 63,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/hash/typed-data.js",
+            "line": 103,
+            "additionalContext": "source code (5 reference(s))"
+          },
+          {
+            "location": "lib.esm/transaction/address.js",
+            "line": 16,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/transaction/transaction.js",
+            "line": 934,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib.esm/wallet/json-keystore.js",
+            "line": 47,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src.ts/abi/interface.ts",
+            "line": 1025,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src.ts/address/address.ts",
+            "line": 22,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/address/contract-address.ts",
+            "line": 44,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src.ts/crypto/keccak.ts",
+            "line": 7,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "src.ts/hash/authorization.ts",
+            "line": 23,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/hash/id.ts",
+            "line": 16,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/hash/message.ts",
+            "line": 37,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/hash/namehash.ts",
+            "line": 76,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/hash/typed-data.ts",
+            "line": 170,
+            "additionalContext": "source code (5 reference(s))"
+          },
+          {
+            "location": "src.ts/transaction/address.ts",
+            "line": 19,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/transaction/transaction.ts",
+            "line": 1218,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src.ts/wallet/json-keystore.ts",
+            "line": 90,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -3080,1380 +752,78 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/keccak.d.ts:29"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/crypto/keccak.d.ts#L29"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "978bf7a7-a6ce-465d-a400-b4fba61adb57",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/keccak.js:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/crypto/keccak.js#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d4ac4288-cd0b-4b24-a6ce-fc28b7225fca",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/abi/interface.js:874"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/abi/interface.js#L874"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "46a1bcf4-fcb4-4ebc-a01e-27ea0f534587",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/address/address.js:15"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/address/address.js#L15"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "31180c06-7945-4880-b44f-758a035f10ca",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/address/contract-address.js:36"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/address/contract-address.js#L36"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0a5d43b2-6840-4e5c-93d5-2fc9b078a7e8",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/keccak.d.ts:29"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/keccak.d.ts#L29"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4d15622c-8401-46d7-978f-37c14845c0c7",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/keccak.js:6"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/keccak.js#L6"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a89b4d66-54f1-4de2-92f7-86928ed5c33c",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/hash/authorization.js:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/hash/authorization.js#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3ab62e06-f46c-4990-b1e4-b1e94f3514ea",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/hash/id.js:15"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/hash/id.js#L15"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e7163dc1-47cd-4c9f-a528-be7642b8d9d2",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/hash/message.js:37"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/hash/message.js#L37"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c323b304-45e0-49a0-a075-f8958c21af29",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/hash/namehash.js:63"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/hash/namehash.js#L63"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5460e88c-8215-4681-b0dd-7e6fa211ebae",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/hash/typed-data.js:103"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/hash/typed-data.js#L103"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c442d5ea-a86c-408a-a193-13b9a275f8ce",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/transaction/address.js:16"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/transaction/address.js#L16"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "979ade04-7c29-4599-b63c-63e4e91ddaa3",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/transaction/transaction.js:934"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/transaction/transaction.js#L934"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "48f67dfa-610a-4a6a-9cd5-866fbd3c1261",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/wallet/json-keystore.js:47"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/wallet/json-keystore.js#L47"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3b67dace-1c12-4a3a-8158-c018f432cfa2",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/abi/interface.ts:1025"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/abi/interface.ts#L1025"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b00301b1-c023-4ca8-a57f-9107a50d9c08",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/address/address.ts:22"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/address/address.ts#L22"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6442ac84-4668-4f08-b02f-38feabbe2b5f",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/address/contract-address.ts:44"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/address/contract-address.ts#L44"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "acf21d7d-b6df-4890-9326-2c25363bc8aa",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/keccak.ts:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/keccak.ts#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5d10a06c-ee95-4f10-a01b-0a595813788b",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/hash/authorization.ts:23"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/hash/authorization.ts#L23"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "90a5fab5-8eb2-4729-a16a-336718e5bd55",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/hash/id.ts:16"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/hash/id.ts#L16"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "56858274-094f-4451-bd63-68c6a2793cc3",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/hash/message.ts:37"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/hash/message.ts#L37"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e141756b-6b93-4460-9749-81860d66b956",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/hash/namehash.ts:76"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/hash/namehash.ts#L76"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "76c2d089-f4dc-4916-8ae8-b3555e21c44e",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/hash/typed-data.ts:170"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/hash/typed-data.ts#L170"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8073a925-e9ef-4b5f-ac1a-98465f1d92e9",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/transaction/address.ts:19"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/transaction/address.ts#L19"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b9427e85-12a1-4f5d-9417-1309f03a1f2a",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/transaction/transaction.ts:1218"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/transaction/transaction.ts#L1218"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a6b85ff6-dc0f-4e80-90a2-bfbce2ff9a1f",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/wallet/json-keystore.ts:90"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/wallet/json-keystore.ts#L90"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "988f3d33-a70a-4da6-a6db-289b71b049eb",
+      "bom-ref": "crypto/algorithm/pbkdf2",
       "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/crypto-browser.d.ts:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/crypto/crypto-browser.d.ts#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.commonjs/crypto/crypto-browser.d.ts",
+            "line": 13,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/crypto/crypto-browser.js",
+            "line": 39,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.commonjs/crypto/pbkdf2.d.ts",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "lib.commonjs/crypto/pbkdf2.js",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "lib.esm/crypto/crypto-browser.d.ts",
+            "line": 13,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/crypto/crypto-browser.js",
+            "line": 34,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib.esm/crypto/pbkdf2.d.ts",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "lib.esm/crypto/pbkdf2.js",
+            "line": 12,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/crypto/crypto-browser.ts",
+            "line": 49,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/crypto/pbkdf2.ts",
+            "line": 19,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -4464,12 +834,7 @@
           ]
         },
         "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "95500e0f-56d7-4a43-9c77-ed75026677f8",
-      "name": "PBKDF2",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4480,368 +845,41 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/crypto-browser.js:39"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.commonjs/crypto/crypto-browser.js#L39"
+          "name": "qsi:registry_id",
+          "value": "pbkdf2"
         },
         {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8188680f-2994-48db-8b65-5c96e92dd3af",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/pbkdf2.d.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4dc4f1ae-349e-4d5a-bb28-2e3412106684",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/pbkdf2.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8d412462-2ee7-4478-ae65-2028a4d311d2",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/crypto-browser.d.ts:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/crypto-browser.d.ts#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "604b8e40-f648-4b47-95ba-c43d95173336",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/crypto-browser.js:34"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/crypto-browser.js#L34"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "92fd11ed-2f63-4812-bd03-40510e0984bd",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/pbkdf2.d.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8ab4796a-466b-4932-8099-98d9bb99861f",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/pbkdf2.js:12"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/pbkdf2.js#L12"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ae1c6b70-7c35-493d-9956-29dfe2b36063",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/wallet/json-crowdsale.js:42"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/wallet/json-crowdsale.js#L42"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "key derivation"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/pbkdf2-2000-iterations",
+      "name": "PBKDF2 (2000 iterations)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.esm/wallet/json-crowdsale.js",
+            "line": 42,
+            "additionalContext": "key derivation"
+          },
+          {
+            "location": "src.ts/wallet/json-crowdsale.ts",
+            "line": 58,
+            "additionalContext": "key derivation"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -4853,112 +891,7 @@
           ]
         },
         "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fbc1b936-bf6b-4952-95bf-402938197440",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/crypto-browser.ts:49"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/crypto-browser.ts#L49"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9ce2ff06-28b0-4095-a2ac-5c9fa3f4b6d3",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/pbkdf2.ts:19"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/pbkdf2.ts#L19"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7d3c8ffa-fbe6-486e-8a60-ed64858174d3",
-      "name": "PBKDF2",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4969,20 +902,70 @@
           "value": "legacy"
         },
         {
-          "name": "qsi:location",
-          "value": "src.ts/wallet/json-crowdsale.ts:58"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/wallet/json-crowdsale.ts#L58"
+          "name": "qsi:registry_id",
+          "value": "pbkdf2"
         },
         {
-          "name": "qsi:usage",
-          "value": "key derivation"
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
           "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ripemd-160",
+      "name": "RIPEMD-160",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.commonjs/crypto/ripemd160.d.ts",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "lib.commonjs/crypto/ripemd160.js",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "lib.esm/crypto/ripemd160.d.ts",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "lib.esm/crypto/ripemd160.js",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "src.ts/crypto/ripemd160.ts",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "RIPEMD",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 80
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "classical_weakness"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "legacy"
         },
         {
           "name": "qsi:source",
@@ -4990,291 +973,102 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "pbkdf2"
+          "value": "ripemd-160"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/scrypt",
+      "name": "scrypt",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.commonjs/crypto/scrypt.d.ts",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "lib.commonjs/crypto/scrypt.js",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "lib.esm/crypto/scrypt.d.ts",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "lib.esm/crypto/scrypt.js",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "src.ts/crypto/scrypt.ts",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "parameterSetIdentifier": "2000 iterations",
           "cryptoFunctions": [
             "keyderive"
           ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1fe1a164-14cc-40ec-a143-27153e896927",
-      "name": "RIPEMD-160",
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/ripemd160.d.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ripemd-160"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "RIPEMD",
-          "parameterSetIdentifier": "RIPEMD-160",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 80
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5779ff06-8069-4bfe-8139-7225ebd0a4d2",
-      "name": "RIPEMD-160",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/ripemd160.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ripemd-160"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "RIPEMD",
-          "parameterSetIdentifier": "RIPEMD-160",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 80
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "28c58b8a-1942-43fa-b1bd-4f94c6646f97",
-      "name": "RIPEMD-160",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/ripemd160.d.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ripemd-160"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "RIPEMD",
-          "parameterSetIdentifier": "RIPEMD-160",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 80
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "471d3243-976d-4087-82f4-137e42ccd8e8",
-      "name": "RIPEMD-160",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/ripemd160.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ripemd-160"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "RIPEMD",
-          "parameterSetIdentifier": "RIPEMD-160",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 80
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3ce2a6fc-9b15-47fe-bb76-6c5ce02c27c0",
-      "name": "RIPEMD-160",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/ripemd160.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ripemd-160"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "RIPEMD",
-          "parameterSetIdentifier": "RIPEMD-160",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 80
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "584ae9e6-42c3-4881-96cb-0c0871e2d30a",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "grover_margin"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/sha2.d.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
-          "value": "sha-2"
+          "value": "scrypt"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-2",
+      "name": "SHA-2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.commonjs/crypto/sha2.d.ts",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "lib.commonjs/crypto/sha2.js",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "lib.esm/crypto/sha2.d.ts",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -5284,12 +1078,7 @@
             "digest"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "82893dcd-3c9d-4a14-ae48-c805fee90b33",
-      "name": "SHA-2",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -5300,126 +1089,51 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/sha2.js"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
+          "name": "qsi:registry_id",
+          "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         },
         {
           "name": "qsi:confidence",
           "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b83d9115-d218-4968-afe9-007f9d84a616",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/sha2.d.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.esm/crypto/sha2.js",
+            "line": 4,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/crypto/sha2.ts",
+            "line": 9,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "hash",
           "algorithmFamily": "SHA-2",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3db032b7-b0f8-4f7e-8bf2-a71ae5b28917",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/sha2.js:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/sha2.js#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
+          "parameterSetIdentifier": "256",
           "cryptoFunctions": [
             "digest"
           ],
@@ -5427,118 +1141,7 @@
           "nistQuantumSecurityLevel": 2
         },
         "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a799ea3f-dca5-47d6-8c9b-3e4f5111385c",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/sha2.js:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/lib.esm/crypto/sha2.js#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-512",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 256,
-          "nistQuantumSecurityLevel": 5
-        },
-        "oid": "2.16.840.1.101.3.4.2.3"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cb483cce-a814-4fc2-9a5e-6487525ccc44",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/sha2.ts:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/sha2.ts#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-512",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 256,
-          "nistQuantumSecurityLevel": 5
-        },
-        "oid": "2.16.840.1.101.3.4.2.3"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "61a363e3-0964-4a45-905c-a47711ee5a6b",
-      "name": "SHA-2",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -5549,20 +1152,67 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/sha2.ts:9"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/ethers-io/ethers.js/blob/3ea4c226dd0b3a074abf90748de9d11192027f4f/src.ts/crypto/sha2.ts#L9"
+          "name": "qsi:registry_id",
+          "value": "sha-2"
         },
         {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-512",
+      "name": "SHA-512",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib.esm/crypto/sha2.js",
+            "line": 7,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src.ts/crypto/sha2.ts",
+            "line": 13,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
@@ -5571,242 +1221,133 @@
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
         },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+        {
+          "name": "qsi:cnsa2",
+          "value": "cnsa2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "e7ab7a8e-bf32-4279-bb6b-b3faecbeabe7",
-      "name": "scrypt",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.2.0",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.2.0",
+      "purl": "pkg:npm/%40noble/curves@1.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          },
+          {
+            "location": "package.json"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_margin"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/scrypt.d.ts"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "scrypt"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "639f2689-acf5-41ff-8007-3fae17469d83",
-      "name": "scrypt",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.3.2",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.3.2",
+      "purl": "pkg:npm/%40noble/hashes@1.3.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          },
+          {
+            "location": "package.json"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_margin"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib.commonjs/crypto/scrypt.js"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
+          "name": "qsi:library",
+          "value": "noble-hashes"
         },
         {
           "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "scrypt"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        }
-      }
-    },
+      ]
+    }
+  ],
+  "dependencies": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "cc4d0a53-d1df-4e09-b18a-aa33c9b0e3d6",
-      "name": "scrypt",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/scrypt.d.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "scrypt"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        }
-      }
-    },
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/aes-128",
+        "crypto/algorithm/ecdh",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/hmac",
+        "crypto/algorithm/keccak-256",
+        "crypto/algorithm/pbkdf2",
+        "crypto/algorithm/pbkdf2-2000-iterations",
+        "crypto/algorithm/ripemd-160",
+        "crypto/algorithm/scrypt",
+        "crypto/algorithm/sha-2",
+        "crypto/algorithm/sha-256",
+        "crypto/algorithm/sha-512",
+        "pkg:npm/%40noble/curves@1.2.0",
+        "pkg:npm/%40noble/hashes@1.3.2"
+      ]
+    }
+  ],
+  "compositions": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "4d8a197f-0ac9-419c-95ea-6498df5bda18",
-      "name": "scrypt",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib.esm/crypto/scrypt.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "scrypt"
-        }
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
       ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "db9dd7df-49ce-4a5a-abc6-4f40a3846a1a",
-      "name": "scrypt",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src.ts/crypto/scrypt.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "scrypt"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        }
-      }
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

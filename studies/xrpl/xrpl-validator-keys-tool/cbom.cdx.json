@@ -1,63 +1,69 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:07747beb-b0da-48a8-bf0d-f520f8d3f296",
+  "serialNumber": "urn:uuid:abdbfecb-142c-401e-92a8-7da424a0edda",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T12:29:23Z",
+    "timestamp": "2026-12-25T09:10:22Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "xrpl-validator-keys-tool @ 4c0fb75eec96"
-    }
+      "bom-ref": "system",
+      "name": "xrpl-validator-keys-tool @ 4c0fb75eec96",
+      "version": "4c0fb75eec9601c711645998c904507e87e910ae",
+      "purl": "pkg:github/ripple/validator-keys-tool@4c0fb75eec9601c711645998c904507e87e910ae",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ripple/validator-keys-tool"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.20.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/ripple/validator-keys-tool/blob/4c0fb75eec9601c711645998c904507e87e910ae/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "2"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5a8d114c-177a-4ba0-b1b8-1bddcd42c410",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/ValidatorKeys.h:104"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ripple/validator-keys-tool/blob/4c0fb75eec9601c711645998c904507e87e910ae/src/ValidatorKeys.h#L104"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/ValidatorKeys.h",
+            "line": 104,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -74,12 +80,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5b31bc76-28ad-44ff-9a91-1d25821a33cf",
-      "name": "Ed25519",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -90,36 +91,45 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/ValidatorKeysTool.cpp:64"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/ripple/validator-keys-tool/blob/4c0fb75eec9601c711645998c904507e87e910ae/src/ValidatorKeysTool.cpp#L64"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
-          "value": "ed25519"
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519",
+      "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/ValidatorKeysTool.cpp",
+            "line": 64,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
           "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
           "curve": "Ed25519",
           "ellipticCurve": "other/Ed25519",
           "cryptoFunctions": [
@@ -130,7 +140,57 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.101.112"
-      }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/ed25519"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
+      ],
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

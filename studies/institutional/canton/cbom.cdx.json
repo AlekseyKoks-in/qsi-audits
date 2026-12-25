@@ -1,29 +1,80 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:9e3073b8-e142-4e27-b4ef-5ed7d2c43f34",
+  "serialNumber": "urn:uuid:cbf95206-655c-4d5a-8da1-f7a19898cb80",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T19:46:23Z",
+    "timestamp": "2026-12-25T09:10:06Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.57.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "canton @ 4eab7a047040"
-    }
+      "bom-ref": "system",
+      "name": "canton @ 4eab7a047040",
+      "version": "4eab7a047040bb61798b66abde794c8cb27f7746",
+      "purl": "pkg:github/digital-asset/canton@4eab7a047040bb61798b66abde794c8cb27f7746",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/digital-asset/canton"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.57.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "82"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "44ce40c2-419a-4e20-a78a-72b8f7f38cf9",
-      "name": "AES (size set by the key)",
+      "bom-ref": "crypto/algorithm/aes",
+      "name": "AES",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala",
+            "line": 138,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -32,22 +83,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala:138"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala#L138"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -64,24 +99,130 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-128",
+      "name": "AES-128",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "base/daml-tls/src/main/scala/com/daml/tls/TlsConfig.scala",
+            "line": 30,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala",
+            "line": 78,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala",
+            "line": 101,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoKeyValidation.scala",
+            "line": 75,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala",
+            "line": 509,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala",
+            "line": 245,
+            "additionalContext": "source code (12 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/signer/SyncCryptoSignerWithSessionKeys.scala",
+            "line": 16,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/verifier/SyncCryptoVerifier.scala",
+            "line": 21,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "block-cipher",
           "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
           "cryptoFunctions": [
             "encrypt",
             "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.2"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_reduced"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "aes-128"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/blake2",
+      "name": "BLAKE2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/lib/Blake2b/src/main/java/org/bouncycastle/crypto/digests/canton/Blake2bDigest.java",
+            "line": 130,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "BLAKE2",
+          "cryptoFunctions": [
+            "digest"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f58a5b79-ab03-48ac-8d22-1aa79d0eeca8",
-      "name": "AES-128",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -90,518 +231,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-tls/src/main/scala/com/daml/tls/TlsConfig.scala:30"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-tls/src/main/scala/com/daml/tls/TlsConfig.scala#L30"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-128"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ad3f3f15-9a90-4f4f-ac10-e212c62a5532",
-      "name": "AES-128",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:78"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala#L78"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-128"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3a8db51f-6c53-4102-ae38-e1a8f9fe2bcf",
-      "name": "AES-128",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala:101"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala#L101"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-128"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "66f4a917-afec-446f-8960-a9c681a7c50f",
-      "name": "AES-128",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoKeyValidation.scala:75"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoKeyValidation.scala#L75"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-128"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a692d69b-9934-4c6b-93ce-c0a95b29a408",
-      "name": "AES-128",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala:509"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala#L509"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-128"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "67b9144d-6e89-4252-a891-25fc252fafeb",
-      "name": "AES-128",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala:245"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala#L245"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (12 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-128"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5dcac683-29b5-4a39-9fa7-ee3e429ce969",
-      "name": "AES-128",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/signer/SyncCryptoSignerWithSessionKeys.scala:16"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/signer/SyncCryptoSignerWithSessionKeys.scala#L16"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-128"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9a8da9da-7539-42cd-8e48-a0726985d78b",
-      "name": "AES-128",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/verifier/SyncCryptoVerifier.scala:21"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/verifier/SyncCryptoVerifier.scala#L21"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-128"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d16cdd90-b0f5-4552-b4af-9bb0e48365c9",
-      "name": "BLAKE2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/lib/Blake2b/src/main/java/org/bouncycastle/crypto/digests/canton/Blake2bDigest.java:130"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/lib/Blake2b/src/main/java/org/bouncycastle/crypto/digests/canton/Blake2bDigest.java#L130"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -614,23 +243,36 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/blake3",
+      "name": "BLAKE3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/common/src/main/scala/com/digitalasset/canton/crypto/LtHash16Blake3.scala",
+            "line": 174,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "hash",
-          "algorithmFamily": "BLAKE2",
+          "algorithmFamily": "BLAKE3",
           "cryptoFunctions": [
             "digest"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "55449d66-2efd-481b-a935-18614268b423",
-      "name": "BLAKE3",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -639,22 +281,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/common/src/main/scala/com/digitalasset/canton/crypto/LtHash16Blake3.scala:174"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/common/src/main/scala/com/digitalasset/canton/crypto/LtHash16Blake3.scala#L174"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -667,23 +293,77 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "BLAKE3",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "08e3c31a-4445-4216-a138-4b13df9c64cc",
+      "bom-ref": "crypto/algorithm/ecdh",
       "name": "ECDH",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala",
+            "line": 57,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala",
+            "line": 81,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala",
+            "line": 380,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/kms/aws/AwsKms.scala",
+            "line": 335,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/kms/driver/v1/KmsDriverSpecsConverter.scala",
+            "line": 37,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/kms/gcp/GcpKms.scala",
+            "line": 388,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala",
+            "line": 42,
+            "additionalContext": "source code (14 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JceSecurityProvider.scala",
+            "line": 10,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/kms-driver-api/src/main/scala/com/digitalasset/canton/crypto/kms/driver/api/v1/KmsDriverSpecs.scala",
+            "line": 68,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -692,22 +372,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala:57"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Encryption.scala#L57"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -724,488 +388,79 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a429dd47-e2ca-4bea-869a-b90fc5782048",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala:81"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala#L81"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "93cf63f9-ff9d-461b-b091-6139d5a81937",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala:380"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala#L380"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2058b64d-ac05-4914-88f4-6e41dfa561f7",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/kms/aws/AwsKms.scala:335"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/kms/aws/AwsKms.scala#L335"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f8e430e2-e3c0-4e8c-95fc-1ecc42ea81a8",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/kms/driver/v1/KmsDriverSpecsConverter.scala:37"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/kms/driver/v1/KmsDriverSpecsConverter.scala#L37"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4cd9d678-db5c-449c-b090-4e6e2c141a9d",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/kms/gcp/GcpKms.scala:388"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/kms/gcp/GcpKms.scala#L388"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1266b4a0-0fd9-4fde-9672-633b1fbe4d64",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala:42"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala#L42"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (14 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ad1412e0-b080-4260-9800-0a01ce799390",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JceSecurityProvider.scala:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JceSecurityProvider.scala#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7c017dab-6dc6-4935-9165-0aa9b844bfe3",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/kms-driver-api/src/main/scala/com/digitalasset/canton/crypto/kms/driver/api/v1/KmsDriverSpecs.scala:68"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/kms-driver-api/src/main/scala/com/digitalasset/canton/crypto/kms/driver/api/v1/KmsDriverSpecs.scala#L68"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d1eefde9-fb9e-416e-93bc-18230c59571a",
+      "bom-ref": "crypto/algorithm/ecdsa",
       "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototype.scala",
+            "line": 54,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototypeUtil.scala",
+            "line": 30,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala",
+            "line": 83,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/config/AuthServiceConfig.scala",
+            "line": 164,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoKeyValidation.scala",
+            "line": 196,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala",
+            "line": 1141,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePrivateCrypto.scala",
+            "line": 138,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/daml-lf/data/src/main/scala/com/digitalasset/daml/lf/data/support/crypto/MessageSignatureUtil.scala",
+            "line": 31,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/daml-lf/interpreter/src/main/scala/com/digitalasset/daml/lf/speedy/SBuiltinFun.scala",
+            "line": 820,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1214,22 +469,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototype.scala:54"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototype.scala#L54"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1246,26 +485,58 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256",
+      "name": "ECDSA-P-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala",
+            "line": 100,
+            "additionalContext": "JOSE/JWT alg ES256"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala",
+            "line": 291,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala",
+            "line": 988,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala",
+            "line": 228,
+            "additionalContext": "JOSE/JWT alg ES256"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
           "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "P-256",
+          "curve": "P-256",
+          "ellipticCurve": "nist/P-256",
           "cryptoFunctions": [
             "sign",
             "verify"
           ],
+          "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "09535e11-68fd-420f-99ab-5370506a6c0d",
-      "name": "ECDSA",
+        "oid": "1.2.840.10045.3.1.7"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1274,82 +545,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototypeUtil.scala:30"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/crypto/src/main/scala/com/daml/crypto/MessageSignaturePrototypeUtil.scala#L30"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7af698d7-b48f-4864-b18e-1031dadbc5a2",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:100"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala#L100"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg ES256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1366,30 +561,48 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-384",
+      "name": "ECDSA-P-384",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala",
+            "line": 106,
+            "additionalContext": "JOSE/JWT alg ES384"
+          },
+          {
+            "location": "community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala",
+            "line": 241,
+            "additionalContext": "JOSE/JWT alg ES384"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
           "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "ES256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
+          "parameterSetIdentifier": "P-384",
+          "curve": "P-384",
+          "ellipticCurve": "nist/P-384",
           "cryptoFunctions": [
             "sign",
             "verify"
           ],
-          "classicalSecurityLevel": 128,
+          "classicalSecurityLevel": 192,
           "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3483b85e-eb19-4de3-a599-1afbd75649a1",
-      "name": "ECDSA",
+        "oid": "1.3.132.0.34"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1398,22 +611,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:106"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala#L106"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg ES384"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1430,78 +627,32 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "ES384",
-          "curve": "P-384",
-          "ellipticCurve": "nist/P-384",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 192,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.34"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "de3112c3-3154-4541-8e9f-759ed6d6d61e",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:112"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala#L112"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg ES512"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-521",
+      "name": "ECDSA-P-521",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala",
+            "line": 112,
+            "additionalContext": "JOSE/JWT alg ES512"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
           "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "ES512",
+          "parameterSetIdentifier": "P-521",
           "curve": "P-521",
           "ellipticCurve": "nist/P-521",
           "cryptoFunctions": [
@@ -1512,12 +663,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.132.0.35"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d82e08d9-b915-4331-ae0a-d0d2b768a33b",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1526,202 +672,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala:83"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala#L83"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "26193c3e-b51d-4ce7-a589-03c6d81fe5c3",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/config/AuthServiceConfig.scala:164"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/config/AuthServiceConfig.scala#L164"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "37b55bee-9154-4882-b764-4a0c7bfda8f1",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoKeyValidation.scala:196"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoKeyValidation.scala#L196"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "433f4ab5-0016-4877-a3cf-63bc1ea7fde8",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala:291"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala#L291"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1738,72 +688,36 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "27ecdec0-2171-4ab6-b555-cfe0922e09d3",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala:1010"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala#L1010"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala",
+            "line": 1010,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JceJwks.scala",
+            "line": 156,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/daml-lf/data/src/main/scala/com/digitalasset/daml/lf/data/support/crypto/MessageSignatureUtil.scala",
+            "line": 32,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1820,12 +734,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f12332df-e25f-440d-80fe-36a349a5f6d4",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1834,146 +743,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala:1141"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala#L1141"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4c18b882-1136-44f0-8593-72feaf5d3f15",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala:988"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala#L988"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "25670101-a495-4418-9814-da808e403eb7",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JceJwks.scala:156"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JceJwks.scala#L156"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1990,402 +759,47 @@
         {
           "name": "qsi:itsp40111",
           "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ffc554f8-88bd-4e86-9b12-aac7e2090eb7",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePrivateCrypto.scala:138"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePrivateCrypto.scala#L138"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b9ab80c7-30d9-49ab-9d0c-6d20a9ca8c77",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/daml-lf/data/src/main/scala/com/digitalasset/daml/lf/data/support/crypto/MessageSignatureUtil.scala:31"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/daml-lf/data/src/main/scala/com/digitalasset/daml/lf/data/support/crypto/MessageSignatureUtil.scala#L31"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "08e7ad6c-83d0-408c-81dc-f20294afe41c",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/daml-lf/data/src/main/scala/com/digitalasset/daml/lf/data/support/crypto/MessageSignatureUtil.scala:32"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/daml-lf/data/src/main/scala/com/digitalasset/daml/lf/data/support/crypto/MessageSignatureUtil.scala#L32"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "636fd6e2-75d0-45f7-9a58-904e3b462a04",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/daml-lf/interpreter/src/main/scala/com/digitalasset/daml/lf/speedy/SBuiltinFun.scala:820"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/daml-lf/interpreter/src/main/scala/com/digitalasset/daml/lf/speedy/SBuiltinFun.scala#L820"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "56241536-a195-4e69-95af-174f4679d2e7",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala:228"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala#L228"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg ES256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "ES256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5d4f6174-7a5a-4e34-b2e4-247f6bbbd73e",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala:241"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala#L241"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg ES384"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "cnsa1"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "ES384",
-          "curve": "P-384",
-          "ellipticCurve": "nist/P-384",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 192,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.34"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "23238b59-aad7-4718-b440-58cde67d5a75",
+      "bom-ref": "crypto/algorithm/ed25519",
       "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala",
+            "line": 116,
+            "additionalContext": "JOSE/JWT alg EdDSA"
+          },
+          {
+            "location": "community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala",
+            "line": 215,
+            "additionalContext": "JOSE/JWT alg EdDSA"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2394,22 +808,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:116"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala#L116"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg EdDSA"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -2426,90 +824,37 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "EdDSA",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "70b21a7f-e782-4982-8396-3f18403f10d3",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala:215"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala#L215"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg EdDSA"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "EdDSA",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7220e4e1-ad23-44e9-b074-5b98f3f21b5a",
+      "bom-ref": "crypto/algorithm/gcm-mode",
       "name": "GCM mode",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala",
+            "line": 138,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2518,22 +863,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala:138"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala#L138"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -2546,19 +875,101 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other"
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4871b067-cccb-4c4a-8e0d-313a67bd1886",
+      "bom-ref": "crypto/algorithm/hmac",
       "name": "HMAC",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoApi.scala",
+            "line": 175,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/Hmac.scala",
+            "line": 18,
+            "additionalContext": "source code (28 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/Salt.scala",
+            "line": 45,
+            "additionalContext": "source code (11 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/SynchronizerCryptoPureApi.scala",
+            "line": 136,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala",
+            "line": 16,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "community/common/src/main/scala/com/digitalasset/canton/protocol/ContractIdSuffixer.scala",
+            "line": 6,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/common/src/main/scala/com/digitalasset/canton/protocol/ContractSalt.scala",
+            "line": 46,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/common/src/main/scala/com/digitalasset/canton/protocol/UnicumGenerator.scala",
+            "line": 7,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/common/src/main/scala/com/digitalasset/canton/util/ContractValidator.scala",
+            "line": 9,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/reassignment/UnassignmentRequest.scala",
+            "line": 8,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/submission/NextGenTransactionTreeFactory.scala",
+            "line": 13,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/submission/TransactionConfirmationRequestFactory.scala",
+            "line": 635,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/submission/TransactionTreeFactory.scala",
+            "line": 8,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/validation/ModelConformanceChecker.scala",
+            "line": 13,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2569,20 +980,75 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "base/crypto/src/main/scala/com/daml/crypto/MacPrototype.scala:44"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/crypto/src/main/scala/com/daml/crypto/MacPrototype.scala#L44"
+          "name": "qsi:registry_id",
+          "value": "hmac"
         },
         {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "base/crypto/src/main/scala/com/daml/crypto/MacPrototype.scala",
+            "line": 44,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala",
+            "line": 38,
+            "additionalContext": "JOSE/JWT alg HS256"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/Hmac.scala",
+            "line": 29,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "community/daml-lf/transaction/src/main/scala/com/digitalasset/daml/lf/crypto/Hash.scala",
+            "line": 596,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "parameterSetIdentifier": "SHA-256",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
@@ -2599,1000 +1065,36 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "parameterSetIdentifier": "HMAC-SHA-256",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        },
-        "oid": "1.2.840.113549.2.9"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a548fd5b-ad90-49c2-b500-2da23569dc8f",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:38"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala#L38"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg HS256"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "parameterSetIdentifier": "HS256",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        },
-        "oid": "1.2.840.113549.2.9"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "618c0a22-bad5-45de-a1d0-98a74dd553bb",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoApi.scala:175"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/CryptoApi.scala#L175"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "88678665-276b-46a6-92ac-8386623e153c",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/Hmac.scala:18"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Hmac.scala#L18"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (28 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "19bb8258-3663-4179-8cdb-bed1f8ed0429",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/Hmac.scala:29"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Hmac.scala#L29"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "parameterSetIdentifier": "HMAC-SHA-256",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        },
-        "oid": "1.2.840.113549.2.9"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5a1fafa1-4c05-464a-ae50-a129568d66ba",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/Salt.scala:45"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Salt.scala#L45"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (11 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "de66a8ef-1bf7-439b-afd5-233a3ef2bc8a",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/SynchronizerCryptoPureApi.scala:136"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/SynchronizerCryptoPureApi.scala#L136"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "88401c20-57a3-472f-9d61-8a42f431141a",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala:16"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala#L16"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "dfcaea2c-9f51-43ca-972f-0f9a4bec9ba3",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/common/src/main/scala/com/digitalasset/canton/protocol/ContractIdSuffixer.scala:6"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/common/src/main/scala/com/digitalasset/canton/protocol/ContractIdSuffixer.scala#L6"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0775e9ad-5f95-44a4-8eee-3b5c45964484",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/common/src/main/scala/com/digitalasset/canton/protocol/ContractSalt.scala:46"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/common/src/main/scala/com/digitalasset/canton/protocol/ContractSalt.scala#L46"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "bdaa5dc1-76df-4008-84ba-7da30b7cbaaf",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/common/src/main/scala/com/digitalasset/canton/protocol/UnicumGenerator.scala:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/common/src/main/scala/com/digitalasset/canton/protocol/UnicumGenerator.scala#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "47b5a7c9-4e3a-4f69-af73-20dc7d708d43",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/common/src/main/scala/com/digitalasset/canton/util/ContractValidator.scala:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/common/src/main/scala/com/digitalasset/canton/util/ContractValidator.scala#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ea486018-1f67-4cd4-8574-4a353fe9ca3f",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/daml-lf/transaction/src/main/scala/com/digitalasset/daml/lf/crypto/Hash.scala:596"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/daml-lf/transaction/src/main/scala/com/digitalasset/daml/lf/crypto/Hash.scala#L596"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "parameterSetIdentifier": "HMAC-SHA-256",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        },
-        "oid": "1.2.840.113549.2.9"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "05607ea4-c37f-45b0-b1b3-2e87e8b021d9",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/reassignment/UnassignmentRequest.scala:8"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/reassignment/UnassignmentRequest.scala#L8"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6f68d608-d70c-4cdd-9ff1-1ed46f4fb5f6",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/submission/NextGenTransactionTreeFactory.scala:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/submission/NextGenTransactionTreeFactory.scala#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8f020426-43b3-49fa-a03e-85769b021d80",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/submission/TransactionConfirmationRequestFactory.scala:635"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/submission/TransactionConfirmationRequestFactory.scala#L635"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "10da5386-24c0-4e67-b652-f1eaed19c56f",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/submission/TransactionTreeFactory.scala:8"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/submission/TransactionTreeFactory.scala#L8"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d89e87a3-ed6a-45ae-9cf7-bc92ffce24e3",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/validation/ModelConformanceChecker.scala:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/participant/src/main/scala/com/digitalasset/canton/participant/protocol/validation/ModelConformanceChecker.scala#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "da0e0de0-6ecd-4046-92c6-64ad248af1bf",
+      "bom-ref": "crypto/algorithm/keccak-256",
       "name": "Keccak-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/error/groups/CommandExecutionErrors.scala",
+            "line": 1035,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -3601,22 +1103,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/error/groups/CommandExecutionErrors.scala:1035"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/error/groups/CommandExecutionErrors.scala#L1035"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -3629,24 +1115,46 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5e843a0b-10ce-4dc6-8114-140faa00a425",
-      "name": "ML-DSA",
+      "bom-ref": "crypto/algorithm/ml-dsa-65",
+      "name": "ML-DSA-65",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala",
+            "line": 53,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala",
+            "line": 1020,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ML-DSA",
+          "parameterSetIdentifier": "65",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 3
+        },
+        "oid": "2.16.840.1.101.3.4.3.18"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -3655,22 +1163,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala:53"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/app-base/src/main/scala/com/digitalasset/canton/admin/api/client/data/crypto/Signing.scala#L53"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -3687,52 +1179,64 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ML-DSA",
-          "parameterSetIdentifier": "ML-DSA-65",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 192,
-          "nistQuantumSecurityLevel": 3
-        },
-        "oid": "2.16.840.1.101.3.4.3.18"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4c931913-0076-4d7e-b7e8-162a15ec5f99",
-      "name": "ML-DSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "pqc"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala:1020"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala#L1020"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rs256",
+      "name": "RS256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala",
+            "line": 59,
+            "additionalContext": "JOSE/JWT alg RS256"
+          },
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala",
+            "line": 110,
+            "additionalContext": "JOSE/JWT alg RS256"
+          },
+          {
+            "location": "community/ledger/ledger-api-tools/src/main/scala/com/digitalasset/canton/ledger/api/auth/Main.scala",
+            "line": 123,
+            "additionalContext": "JOSE/JWT alg RS256"
+          },
+          {
+            "location": "scripts/ci/select_rota.py",
+            "line": 184,
+            "additionalContext": "JOSE/JWT alg RS256"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "RS256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
@@ -3740,442 +1244,179 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "ml-dsa"
+          "value": "rsa"
         },
         {
           "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala",
+            "line": 64,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala",
+            "line": 151,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala",
+            "line": 78,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePrivateCrypto.scala",
+            "line": 249,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "scripts/ci/select_rota.py",
+            "line": 194,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-4096",
+      "name": "RSA-4096",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "performance/src/main/console/tls/participant.crt",
+            "line": 1,
+            "additionalContext": "X.509 certificate public key"
+          },
+          {
+            "location": "performance/src/main/console/tls/synchronizer.crt",
+            "line": 1,
+            "additionalContext": "X.509 certificate public key"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "4096",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "certificates"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "cnsa1"
         },
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ML-DSA",
-          "parameterSetIdentifier": "ML-DSA-65",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 192,
-          "nistQuantumSecurityLevel": 3
-        },
-        "oid": "2.16.840.1.101.3.4.3.18"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4d3df1eb-64f1-403c-a901-3b327640b148",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:59"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala#L59"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg RS256"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "RSASSA-PKCS1",
-          "parameterSetIdentifier": "RS256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "5cc6b021-902f-4981-aabb-aa6b792d0651",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala:64"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtSigner.scala#L64"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fbfd7fd8-7fc7-440f-9e58-a9856d80e94c",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala:151"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/JwtVerifier.scala#L151"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f9b99e6d-53c0-4b6e-935d-fa0a363f8d67",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala:110"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala#L110"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg RS256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "RSASSA-PKCS1",
-          "parameterSetIdentifier": "RS256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "89387508-5e29-43e2-8e77-9ef0f200e863",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala:78"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala#L78"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4b538366-7c57-4805-8691-7e3229fd2d12",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePrivateCrypto.scala:249"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePrivateCrypto.scala#L249"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e47d1ebe-3b01-4435-91fd-b15fd857c957",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala:172"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala#L172"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s)); RSAES-OAEP"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/rsaes-oaep",
+      "name": "RSAES-OAEP",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala",
+            "line": 172,
+            "additionalContext": "source code (1 reference(s)); RSAES-OAEP"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "pke",
           "algorithmFamily": "RSAES-OAEP",
+          "padding": "oaep",
           "cryptoFunctions": [
             "encrypt",
             "decrypt"
@@ -4183,12 +1424,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8479851c-13dd-46e3-ae36-55ab7ab14f65",
-      "name": "RSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4197,22 +1433,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/ledger/ledger-api-tools/src/main/scala/com/digitalasset/canton/ledger/api/auth/Main.scala:123"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/ledger/ledger-api-tools/src/main/scala/com/digitalasset/canton/ledger/api/auth/Main.scala#L123"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg RS256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4229,259 +1449,127 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "RSASSA-PKCS1",
-          "parameterSetIdentifier": "RS256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.2.840.113549.1.1.1"
-      }
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "fec61446-0bdd-421e-a141-c08f34bf51b9",
-      "name": "RSA",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/deterministic/encryption/SP800HashDRBGSecureRandom.scala",
+            "line": 90,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "performance/src/main/console/tls/participant.crt",
+            "line": 1,
+            "additionalContext": "certificate signature hash"
+          },
+          {
+            "location": "performance/src/main/console/tls/synchronizer.crt",
+            "line": 1,
+            "additionalContext": "certificate signature hash"
+          },
+          {
+            "location": "project/Z3.scala",
+            "line": 31,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "scripts/ci/collect_flake_evidence.py",
+            "line": 398,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "scripts/ci/select_rota.py",
+            "line": 194,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "grover_reduced"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "performance/src/main/console/tls/participant.crt (line 1) — localhost"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:usage",
-          "value": "X.509 certificate public key"
+          "name": "qsi:registry_id",
+          "value": "sha-2"
         },
         {
-          "name": "qsi:confidence",
-          "value": "high"
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:source",
           "value": "certificates"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "cnsa1"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "parameterSetIdentifier": "4096-bit",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "092b659f-a8e2-4450-924a-5daf1166239c",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "performance/src/main/console/tls/synchronizer.crt (line 1) — localhost"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "X.509 certificate public key"
-        },
-        {
           "name": "qsi:confidence",
           "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "certificates"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "cnsa1"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "parameterSetIdentifier": "4096-bit",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "19e866ff-3a39-4de2-900a-dceb99f82ff6",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "scripts/ci/select_rota.py:184"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/scripts/ci/select_rota.py#L184"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg RS256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/sha-512",
+      "name": "SHA-512",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "community/base/src/main/scala/com/digitalasset/canton/crypto/deterministic/encryption/SP800HashDRBGSecureRandom.scala",
+            "line": 43,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "RSASSA-PKCS1",
-          "parameterSetIdentifier": "RS256",
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "512",
           "cryptoFunctions": [
-            "sign",
-            "verify"
+            "digest"
           ],
-          "nistQuantumSecurityLevel": 0
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
         },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d16a509f-2c31-4b36-b1c5-23b6baf2a169",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "scripts/ci/select_rota.py:194"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/scripts/ci/select_rota.py#L194"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "687a381e-138e-4c6d-a45d-0333b11518ce",
-      "name": "SHA-2",
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4490,22 +1578,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/deterministic/encryption/SP800HashDRBGSecureRandom.scala:43"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/deterministic/encryption/SP800HashDRBGSecureRandom.scala#L43"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4522,108 +1594,53 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-512",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 256,
-          "nistQuantumSecurityLevel": 5
-        },
-        "oid": "2.16.840.1.101.3.4.2.3"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d323bd4b-2b0b-4c15-b6b1-ff2213082b36",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "community/base/src/main/scala/com/digitalasset/canton/crypto/deterministic/encryption/SP800HashDRBGSecureRandom.scala:90"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/community/base/src/main/scala/com/digitalasset/canton/crypto/deterministic/encryption/SP800HashDRBGSecureRandom.scala#L90"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "157ec4ec-84e2-4b26-91d1-85f45cbde1ad",
-      "name": "SHA-2",
+      "bom-ref": "crypto/algorithm/sha256withrsaencryption",
+      "name": "sha256WithRSAEncryption",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "performance/src/main/console/tls/participant.crt",
+            "line": 1,
+            "additionalContext": "certificate signature"
+          },
+          {
+            "location": "performance/src/main/console/tls/synchronizer.crt",
+            "line": 1,
+            "additionalContext": "certificate signature"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "performance/src/main/console/tls/participant.crt (line 1)"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "certificate signature hash"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
         },
         {
           "name": "qsi:source",
@@ -4631,271 +1648,268 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4bfec296-788a-4ce3-a890-4daa55987963",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "performance/src/main/console/tls/synchronizer.crt (line 1)"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "certificate signature hash"
+          "value": "rsa"
         },
         {
           "name": "qsi:confidence",
           "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/performance-src-main-console-tls-participant.crt-l1",
+      "name": "localhost",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "performance/src/main/console/tls/participant.crt",
+            "line": 1,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFormat": "X.509",
+          "subjectName": "localhost",
+          "relatedCryptographicAssets": [
+            {
+              "type": "publicKey",
+              "ref": "crypto/key/performance-src-main-console-tls-participant.crt-l1"
+            },
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/sha256withrsaencryption"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
           "value": "certificates"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
+          "name": "qsi:confidence",
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6477aaf3-7199-47c1-8b92-f6f2169b3c79",
-      "name": "SHA-2",
+      "bom-ref": "crypto/certificate/performance-src-main-console-tls-synchronizer.crt-l1",
+      "name": "localhost",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "performance/src/main/console/tls/synchronizer.crt",
+            "line": 1,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFormat": "X.509",
+          "subjectName": "localhost",
+          "relatedCryptographicAssets": [
+            {
+              "type": "publicKey",
+              "ref": "crypto/key/performance-src-main-console-tls-synchronizer.crt-l1"
+            },
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/sha256withrsaencryption"
+            }
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "project/Z3.scala:31"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/project/Z3.scala#L31"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:source",
+          "value": "certificates"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "09929f9d-b140-4f7f-bffd-cc0c99c62d20",
-      "name": "SHA-2",
+      "bom-ref": "crypto/key/performance-src-main-console-tls-participant.crt-l1",
+      "name": "public key of localhost",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "performance/src/main/console/tls/participant.crt",
+            "line": 1,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 4096,
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-4096"
+            }
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "scripts/ci/collect_flake_evidence.py:398"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/scripts/ci/collect_flake_evidence.py#L398"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:source",
+          "value": "certificates"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b64caf3f-88fe-4039-8d71-1776f3dcf979",
-      "name": "SHA-2",
+      "bom-ref": "crypto/key/performance-src-main-console-tls-synchronizer.crt-l1",
+      "name": "public key of localhost",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "performance/src/main/console/tls/synchronizer.crt",
+            "line": 1,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 4096,
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-4096"
+            }
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "scripts/ci/select_rota.py:194"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/digital-asset/canton/blob/4eab7a047040bb61798b66abde794c8cb27f7746/scripts/ci/select_rota.py#L194"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:source",
+          "value": "certificates"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
+          "value": "high"
         }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/aes",
+        "crypto/algorithm/aes-128",
+        "crypto/algorithm/blake2",
+        "crypto/algorithm/blake3",
+        "crypto/algorithm/ecdh",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ecdsa-p-256",
+        "crypto/algorithm/ecdsa-p-384",
+        "crypto/algorithm/ecdsa-p-521",
+        "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/ed25519",
+        "crypto/algorithm/gcm-mode",
+        "crypto/algorithm/hmac",
+        "crypto/algorithm/hmac-sha-256",
+        "crypto/algorithm/keccak-256",
+        "crypto/algorithm/ml-dsa-65",
+        "crypto/algorithm/rs256",
+        "crypto/algorithm/rsa",
+        "crypto/algorithm/rsaes-oaep",
+        "crypto/algorithm/sha-256",
+        "crypto/algorithm/sha-512",
+        "crypto/certificate/performance-src-main-console-tls-participant.crt-l1",
+        "crypto/certificate/performance-src-main-console-tls-synchronizer.crt-l1"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/performance-src-main-console-tls-participant.crt-l1",
+      "dependsOn": [
+        "crypto/algorithm/sha256withrsaencryption",
+        "crypto/key/performance-src-main-console-tls-participant.crt-l1"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/performance-src-main-console-tls-synchronizer.crt-l1",
+      "dependsOn": [
+        "crypto/algorithm/sha256withrsaencryption",
+        "crypto/key/performance-src-main-console-tls-synchronizer.crt-l1"
+      ]
+    },
+    {
+      "ref": "crypto/key/performance-src-main-console-tls-participant.crt-l1",
+      "dependsOn": [
+        "crypto/algorithm/rsa-4096"
+      ]
+    },
+    {
+      "ref": "crypto/key/performance-src-main-console-tls-synchronizer.crt-l1",
+      "dependsOn": [
+        "crypto/algorithm/rsa-4096"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
       ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

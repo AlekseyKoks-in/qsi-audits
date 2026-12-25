@@ -1,1663 +1,69 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:d92330a0-ed80-43fa-8990-0e9d0364b4ed",
+  "serialNumber": "urn:uuid:64bde604-72d4-4079-9d0f-0b0d4212ac1e",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T10:51:05Z",
+    "timestamp": "2026-12-25T09:10:11Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "metamask-extension @ d2db7ee9a19b"
-    }
+      "bom-ref": "system",
+      "name": "metamask-extension @ d2db7ee9a19b",
+      "version": "d2db7ee9a19b0322105618521370ab690911209f",
+      "purl": "pkg:github/metamask/metamask-extension@d2db7ee9a19b0322105618521370ab690911209f",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/MetaMask/metamask-extension"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.20.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "53"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "03051882-5538-45f1-9af9-0241490c6bdb",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "tweetnacl (TweetNaCl)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a94e6fd9-bf07-47c5-bdcd-b79bd77601ed",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ethers (ethers.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e1ee3247-41fd-4f04-bd30-746c330ea0f5",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fe0fee7d-e326-40c6-bef2-071c578e0913",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1e2b5848-8052-4d22-a93a-834310d0e2a1",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "jsonwebtoken (jsonwebtoken (Node))"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "01619bbe-4910-4127-8843-f24f7547e040",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11356"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11356"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "221a69d9-9585-4c0b-8751-e5491e6e37a9",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11365"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11365"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "930f7b8e-49b4-4de4-9751-9417311c3248",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11374"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11374"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d442a88b-5875-473d-9686-ad0976de5de6",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11383"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11383"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "63aada52-3084-491a-a9d6-03fcd050bb71",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11392"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11392"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7e638f81-0c58-40a0-8c45-b92e6ceee05f",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11401"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11401"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "72bf5827-cef7-450a-9202-1380e89f3629",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11410"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11410"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2fb8b329-d293-4b92-a6e4-5c09f552b505",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11419"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11419"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "aa5667bd-9767-4ada-a394-12bfdba0d044",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11428"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11428"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1fa980f6-a8c5-4dc1-a329-2d6b342c4ee8",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11435"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11435"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "bcebb6ed-615b-45f6-bb0a-a28c5350ba2a",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11442"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11442"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6392b473-2daa-4d5a-bd58-3729b1e92ae5",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11449"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11449"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "02658a97-9c05-49f4-8917-c868d7e9c86a",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11456"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11456"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "343fdaf6-41fa-4006-a77d-e6b02a8608c3",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11463"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11463"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4ac81681-66af-4cdf-84e9-cbfcb9336d6c",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11470"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11470"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "84d1ae63-f562-43bf-9158-3d1d5c63bd84",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11477"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11477"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e4328b73-c79f-4cb1-90fa-55f279a4461b",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:11484"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L11484"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/secp256k1 (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "512bb47c-b6b7-4433-8844-6e9157f52161",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:15868"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L15868"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@solana/web3.js (Solana web3.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fcbf6a91-71e3-426d-9b9f-960e0aff9408",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:21914"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L21914"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "bitcoinjs-lib (bitcoinjs-lib)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8cbb3305-1545-43f8-ad7d-cd31194f1ad7",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:24463"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L24463"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "crypto-js (crypto-js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "22592727-f2d3-49c3-b188-74b5276e6a22",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:26245"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L26245"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "elliptic (elliptic (Node))"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b5f2a4ae-d4c6-4311-bfd8-44a4f50a6421",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:27734"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L27734"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ethers (ethers.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "675159b8-0802-40d9-a8eb-1eb454b18c47",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:27772"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L27772"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ethers (ethers.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7823c28f-d5af-4903-906a-499567a02d31",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:33594"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L33594"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "jose (jose (Node))"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "28250ccd-2347-4d06-af8f-0286f189f66a",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:33601"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L33601"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "jose (jose (Node))"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1c44ef38-e2d6-4ff9-b502-288265940431",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:34070"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L34070"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "jsonwebtoken (jsonwebtoken (Node))"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "bdbae648-5abc-464f-b2ec-06d5f3d439ac",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:43364"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L43364"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ripple-keypairs (xrpl.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fcfff7bf-d63c-4ca1-baa3-bfd69bc2f2ec",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:43994"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L43994"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "secp256k1 (secp256k1 bindings)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8727dfd2-b889-42f0-9e22-854f7a2f4a80",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:44006"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L44006"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "secp256k1 (secp256k1 bindings)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "456fed6c-9563-487c-9969-26cf4d80b716",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:46870"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L46870"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "tweetnacl (TweetNaCl)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "69ed7a24-c7f0-4373-b23c-3fa7df37d3a3",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:49548"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/yarn.lock#L49548"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "xrpl (xrpl.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d029fd0a-fc6b-417f-897e-be26d3b88b2f",
+      "bom-ref": "crypto/algorithm/ecdh",
       "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/scripts/controllers/qr-sync/key-manager.ts:12"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/app/scripts/controllers/qr-sync/key-manager.ts#L12"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/scripts/controllers/qr-sync/key-manager.ts",
+            "line": 12,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1668,12 +74,7 @@
           ],
           "nistQuantumSecurityLevel": 0
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "df753a6d-6174-40cc-976e-42b014b384f0",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1684,30 +85,90 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "app/offscreen/hardware-wallets/ledger-dmk-handler.ts:753"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/app/offscreen/hardware-wallets/ledger-dmk-handler.ts#L753"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
-          "value": "ecdsa"
+          "value": "ecdh"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/offscreen/hardware-wallets/ledger-dmk-handler.ts",
+            "line": 753,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "app/offscreen/hardware-wallets/ledger-router.ts",
+            "line": 59,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "app/offscreen/hardware-wallets/ledger.ts",
+            "line": 372,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "app/offscreen/hardware-wallets/trezor.ts",
+            "line": 113,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "app/scripts/lib/offscreen-bridge/ledger-offscreen-bridge.ts",
+            "line": 187,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "app/scripts/lib/offscreen-bridge/trezor-offscreen-bridge.ts",
+            "line": 136,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "shared/constants/offscreen-communication.ts",
+            "line": 86,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "shared/lib/deep-links/verify.ts",
+            "line": 40,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ui/pages/confirmations/components/confirm/info/info.tsx",
+            "line": 129,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ui/pages/confirmations/components/confirm/title/title.tsx",
+            "line": 141,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "ui/pages/confirmations/utils/confirm.ts",
+            "line": 19,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1720,12 +181,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "55beee6e-2afc-4ee9-9452-07d1342221f2",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1736,394 +192,40 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "app/offscreen/hardware-wallets/ledger-router.ts:59"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/app/offscreen/hardware-wallets/ledger-router.ts#L59"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.2.840.10045.2.1"
-      }
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "57d73752-14dd-4884-8bbc-e9365c037be2",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/offscreen/hardware-wallets/ledger.ts:372"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/app/offscreen/hardware-wallets/ledger.ts#L372"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "067dab12-7601-4ac9-973f-623dbcc82928",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/offscreen/hardware-wallets/trezor.ts:113"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/app/offscreen/hardware-wallets/trezor.ts#L113"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4817df0f-0430-4ad7-b6c7-e6f023fd777c",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/scripts/lib/offscreen-bridge/ledger-offscreen-bridge.ts:187"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/app/scripts/lib/offscreen-bridge/ledger-offscreen-bridge.ts#L187"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3019f3b4-5196-4801-8fd8-4359ac01fcd4",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/scripts/lib/offscreen-bridge/trezor-offscreen-bridge.ts:136"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/app/scripts/lib/offscreen-bridge/trezor-offscreen-bridge.ts#L136"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7fe86ca9-a51b-4018-8e2c-d1d825e24ac4",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "shared/constants/offscreen-communication.ts:86"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/shared/constants/offscreen-communication.ts#L86"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "987feb7f-49c4-4091-8137-ded6457a6ae6",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "shared/lib/deep-links/verify.ts:40"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/shared/lib/deep-links/verify.ts#L40"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8ce94e43-7ee6-40d2-a706-03cdda776d41",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "shared/lib/deep-links/verify.ts:45"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/shared/lib/deep-links/verify.ts#L45"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/ecdsa-p-256",
+      "name": "ECDSA-P-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "shared/lib/deep-links/verify.ts",
+            "line": 45,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -2140,12 +242,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "873f5cd4-5707-4a15-92b8-c4beab09307d",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2156,152 +253,50 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "ui/pages/confirmations/components/confirm/info/info.tsx:129"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/ui/pages/confirmations/components/confirm/info/info.tsx#L129"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f555969d-d7ca-49f0-b251-4f7628a439c4",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
-          "name": "qsi:location",
-          "value": "ui/pages/confirmations/components/confirm/title/title.tsx:141"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/ui/pages/confirmations/components/confirm/title/title.tsx#L141"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b6c79886-dd0b-49ef-997a-2fad7c953195",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ui/pages/confirmations/utils/confirm.ts:19"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/ui/pages/confirmations/utils/confirm.ts#L19"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "dedbeaf7-0272-4455-9026-2226a9de4e38",
+      "bom-ref": "crypto/algorithm/keccak-256",
       "name": "Keccak-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "shared/lib/generate-metametrics-id.ts",
+            "line": 9,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2312,80 +307,36 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "shared/lib/generate-metametrics-id.ts:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/shared/lib/generate-metametrics-id.ts#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "524e6898-36ea-479f-806c-e7f45ed95534",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/scripts/lib/encryptor-factory.ts:33"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/app/scripts/lib/encryptor-factory.ts#L33"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/pbkdf2",
+      "name": "PBKDF2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/scripts/lib/encryptor-factory.ts",
+            "line": 33,
+            "additionalContext": "source code (4 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -2396,12 +347,66 @@
           ]
         },
         "oid": "1.2.840.113549.1.5.12"
-      }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "pbkdf2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "a18d307c-eb50-466c-9240-5d4434be586e",
-      "name": "SHA-2",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "development/webpack/utils/dev-server/setup-background-client.ts",
+            "line": 138,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ui/pages/bridge/utils/cache.ts",
+            "line": 24,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2412,97 +417,1433 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "development/webpack/utils/dev-server/setup-background-client.ts:138"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/development/webpack/utils/dev-server/setup-background-client.ts#L138"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "sha-2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
         },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "0dc06302-434d-4683-8ab9-65ec943c0636",
-      "name": "SHA-2",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves",
+      "group": "@noble",
+      "name": "curves",
+      "purl": "pkg:npm/%40noble/curves",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json",
+            "additionalContext": "requires ^1.9.2"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "ui/pages/bridge/utils/cache.ts:24"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/MetaMask/metamask-extension/blob/d2db7ee9a19b0322105618521370ab690911209f/ui/pages/bridge/utils/cache.ts#L24"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.2.0",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.2.0",
+      "purl": "pkg:npm/%40noble/curves@1.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11356
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
-          "value": "source_code"
+          "value": "dependencies"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.4.2",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.4.2",
+      "purl": "pkg:npm/%40noble/curves@1.4.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11365
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-curves"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.8.0",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.8.0",
+      "purl": "pkg:npm/%40noble/curves@1.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11374
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-curves"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.8.1",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.8.1",
+      "purl": "pkg:npm/%40noble/curves@1.8.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11383
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-curves"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.8.2",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.8.2",
+      "purl": "pkg:npm/%40noble/curves@1.8.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11419
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-curves"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.9.0",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.9.0",
+      "purl": "pkg:npm/%40noble/curves@1.9.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11392
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-curves"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.9.1",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.9.1",
+      "purl": "pkg:npm/%40noble/curves@1.9.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11401
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-curves"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.9.7",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.9.7",
+      "purl": "pkg:npm/%40noble/curves@1.9.7",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11410
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-curves"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes",
+      "group": "@noble",
+      "name": "hashes",
+      "purl": "pkg:npm/%40noble/hashes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json",
+            "additionalContext": "requires ^1.3.3"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-hashes"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.3.2",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.3.2",
+      "purl": "pkg:npm/%40noble/hashes@1.3.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11428
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-hashes"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.3.3",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.3.3",
+      "purl": "pkg:npm/%40noble/hashes@1.3.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11477
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-hashes"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.4.0",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.4.0",
+      "purl": "pkg:npm/%40noble/hashes@1.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11435
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-hashes"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.7.0",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.7.0",
+      "purl": "pkg:npm/%40noble/hashes@1.7.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11442
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-hashes"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.7.1",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.7.1",
+      "purl": "pkg:npm/%40noble/hashes@1.7.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11449
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-hashes"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.7.2",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.7.2",
+      "purl": "pkg:npm/%40noble/hashes@1.7.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11456
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-hashes"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.8.0",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.8.0",
+      "purl": "pkg:npm/%40noble/hashes@1.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11463
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-hashes"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@2.2.0",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "2.2.0",
+      "purl": "pkg:npm/%40noble/hashes@2.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11470
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-hashes"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/secp256k1@1.7.2",
+      "group": "@noble",
+      "name": "secp256k1",
+      "version": "1.7.2",
+      "purl": "pkg:npm/%40noble/secp256k1@1.7.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11484
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-curves"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40solana/web3.js@1.98.2",
+      "group": "@solana",
+      "name": "web3.js",
+      "version": "1.98.2",
+      "purl": "pkg:npm/%40solana/web3.js@1.98.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 15868
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "Solana web3.js"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/bitcoinjs-lib@7.0.1",
+      "name": "bitcoinjs-lib",
+      "version": "7.0.1",
+      "purl": "pkg:npm/bitcoinjs-lib@7.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 21914
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "bitcoinjs-lib"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/crypto-js@4.2.0",
+      "name": "crypto-js",
+      "version": "4.2.0",
+      "purl": "pkg:npm/crypto-js@4.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 24463
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "crypto-js"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/elliptic@6.6.1",
+      "name": "elliptic",
+      "version": "6.6.1",
+      "purl": "pkg:npm/elliptic@6.6.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 26245
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "elliptic (Node)"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ethers",
+      "name": "ethers",
+      "purl": "pkg:npm/ethers",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json",
+            "additionalContext": "requires ^5.7.0"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "ethers.js"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ethers@5.8.0",
+      "name": "ethers",
+      "version": "5.8.0",
+      "purl": "pkg:npm/ethers@5.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 27734
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "ethers.js"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ethers@6.16.0",
+      "name": "ethers",
+      "version": "6.16.0",
+      "purl": "pkg:npm/ethers@6.16.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 27772
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "ethers.js"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jose@5.10.0",
+      "name": "jose",
+      "version": "5.10.0",
+      "purl": "pkg:npm/jose@5.10.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 33594
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "jose (Node)"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jose@6.2.12",
+      "name": "jose",
+      "version": "6.2.12",
+      "purl": "pkg:npm/jose@6.2.12",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 33601
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "jose (Node)"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jsonwebtoken",
+      "name": "jsonwebtoken",
+      "purl": "pkg:npm/jsonwebtoken",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json",
+            "additionalContext": "requires ^9.0.2"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "jsonwebtoken (Node)"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jsonwebtoken@9.0.2",
+      "name": "jsonwebtoken",
+      "version": "9.0.2",
+      "purl": "pkg:npm/jsonwebtoken@9.0.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 34070
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "jsonwebtoken (Node)"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ripple-keypairs@2.0.0",
+      "name": "ripple-keypairs",
+      "version": "2.0.0",
+      "purl": "pkg:npm/ripple-keypairs@2.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 43364
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "xrpl.js"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/secp256k1@4.0.4",
+      "name": "secp256k1",
+      "version": "4.0.4",
+      "purl": "pkg:npm/secp256k1@4.0.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 43994
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "secp256k1 bindings"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/secp256k1@5.0.1",
+      "name": "secp256k1",
+      "version": "5.0.1",
+      "purl": "pkg:npm/secp256k1@5.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 44006
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "secp256k1 bindings"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tweetnacl",
+      "name": "tweetnacl",
+      "purl": "pkg:npm/tweetnacl",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json",
+            "additionalContext": "requires ^1.0.3"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "TweetNaCl"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tweetnacl@1.0.3",
+      "name": "tweetnacl",
+      "version": "1.0.3",
+      "purl": "pkg:npm/tweetnacl@1.0.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 46870
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "TweetNaCl"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/xrpl@4.3.0",
+      "name": "xrpl",
+      "version": "4.3.0",
+      "purl": "pkg:npm/xrpl@4.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 49548
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "xrpl.js"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/ecdh",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ecdsa-p-256",
+        "crypto/algorithm/keccak-256",
+        "crypto/algorithm/pbkdf2",
+        "crypto/algorithm/sha-256",
+        "pkg:npm/%40noble/curves",
+        "pkg:npm/%40noble/curves@1.2.0",
+        "pkg:npm/%40noble/curves@1.4.2",
+        "pkg:npm/%40noble/curves@1.8.0",
+        "pkg:npm/%40noble/curves@1.8.1",
+        "pkg:npm/%40noble/curves@1.8.2",
+        "pkg:npm/%40noble/curves@1.9.0",
+        "pkg:npm/%40noble/curves@1.9.1",
+        "pkg:npm/%40noble/curves@1.9.7",
+        "pkg:npm/%40noble/hashes",
+        "pkg:npm/%40noble/hashes@1.3.2",
+        "pkg:npm/%40noble/hashes@1.3.3",
+        "pkg:npm/%40noble/hashes@1.4.0",
+        "pkg:npm/%40noble/hashes@1.7.0",
+        "pkg:npm/%40noble/hashes@1.7.1",
+        "pkg:npm/%40noble/hashes@1.7.2",
+        "pkg:npm/%40noble/hashes@1.8.0",
+        "pkg:npm/%40noble/hashes@2.2.0",
+        "pkg:npm/%40noble/secp256k1@1.7.2",
+        "pkg:npm/%40solana/web3.js@1.98.2",
+        "pkg:npm/bitcoinjs-lib@7.0.1",
+        "pkg:npm/crypto-js@4.2.0",
+        "pkg:npm/elliptic@6.6.1",
+        "pkg:npm/ethers",
+        "pkg:npm/ethers@5.8.0",
+        "pkg:npm/ethers@6.16.0",
+        "pkg:npm/jose@5.10.0",
+        "pkg:npm/jose@6.2.12",
+        "pkg:npm/jsonwebtoken",
+        "pkg:npm/jsonwebtoken@9.0.2",
+        "pkg:npm/ripple-keypairs@2.0.0",
+        "pkg:npm/secp256k1@4.0.4",
+        "pkg:npm/secp256k1@5.0.1",
+        "pkg:npm/tweetnacl",
+        "pkg:npm/tweetnacl@1.0.3",
+        "pkg:npm/xrpl@4.3.0"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
+      ],
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

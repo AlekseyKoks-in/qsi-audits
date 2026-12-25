@@ -40,9 +40,9 @@ key` or `OpenPGP subkey`, so one filter removes them from any figure here.
 The 874 manifest rows carry no quantum status at all —
 a dependency's name is not an algorithm — which is why they add to the row count and nothing to the Shor count.
 
-Every bundle is pinned to an upstream commit, carries an Ed25519 signature and a CycloneDX CBOM, and was produced
-before anyone paid for it. The point of publishing them is that you do not have to believe any of the numbers
-above.
+Every bundle is pinned to an upstream commit, carries an Ed25519 signature and a CycloneDX CBOM ([what it
+holds](#the-cbom-files)), and was produced before anyone paid for it. The point of publishing them is that you do not
+have to believe any of the numbers above.
 
 ## Check it yourself
 
@@ -69,8 +69,9 @@ names a key whose signature is missing, a signature for another context, a key o
 `public_key_mldsa.pem` that differs from it all fail. `--self-test` runs the built-in verifier on five of NIST's own
 ML-DSA-65 test vectors from the ACVP server (`mldsa65-kat.json`: one valid signature, and ones with a modified
 `z`, hint, commitment and message), and the full set of NIST's ML-DSA-65 verification vectors (30) gives the
-expected answer. Since the re-issue of 22 November (below) every bundle here carries it except `audits/lottery-demo` and `audits/nitro`,
-signed before it existed, which pass on Ed25519 as before. The publisher ML-DSA-65 key is
+expected answer. Every bundle here has carried it since 25 December 2026, when all of them were
+signed anew with their CBOMs (below). In `audits/lottery-demo` and `audits/nitro` it covers the bundle, and so every file in it,
+while the older signature file of the report itself has Ed25519 alone; `verify.py` does not count those two as co-signed. The publisher ML-DSA-65 key is
 `PUBLIC-KEY-MLDSA.pem` at the root, and a bundle co-signed by any other key fails.
 
 On Windows, Git for Windows turns LF into CRLF on checkout by default (`core.autocrlf`). The signatures are over
@@ -770,6 +771,31 @@ and up — and says nothing at all about the 584 secp256k1 rows, a curve NIST ne
 554 rows in families no NIST standard covers, about half of the exposure here (1,138 of 2,239 rows) sits outside NIST's dates.
 The split is section 3 of the same report.
 
+## The CBOM files
+
+Every bundle has a `cbom.cdx.json`: the cryptographic inventory of that audit as a CycloneDX 1.7 CBOM. There are
+**81 files** here, with 2,087 components and 6,763 places in the code.
+
+One component stands for one thing:
+
+- an algorithm with its parameter set (`ECDSA-secp256k1`, `SHA-256`), a protocol, a certificate or a public key, as a
+  `cryptographic-asset`;
+- a crypto library, as a `library` with its package URL. It has a version only when a file pins one.
+
+`evidence.occurrences` lists the places: path, line and what was found there. `metadata.component` names the repository
+and the audited commit. `dependencies` links a certificate to its key, and a key to its algorithm.
+
+Two limits apply. A component means that the code names the algorithm, not that a running program uses it. And
+`compositions` says `unknown`, because a static scan cannot promise a complete list; what a report left out is in its
+`not_checked`.
+
+The engine that reads the code is not published. The CBOM files are, under the MIT licence, and `bundle.sig.json`
+covers each of them.
+
+All of them were written again on 25 December 2026 from the stored inventories, and the bundles were signed anew. This
+changed no report. Until then every inventory row was a component of its own, and libraries, certificates and
+keys were typed as algorithms: the file of `trustwallet-wallet-core` listed ECDSA 192 times.
+
 ## A check any project can run: does your scanner have a word for this cryptography?
 
 An inventory can fail in a way that looks exactly like a clean result. Not a crash and not a parse error: the
@@ -1044,6 +1070,13 @@ that is the most useful message I can get — the two corrections above both beg
 Каждый комплект привязан к коммиту апстрима, несёт подпись Ed25519 и CBOM в формате CycloneDX и сделан до того,
 как кто-либо за это заплатил. Смысл публикации в том, что ни одной цифре выше верить не нужно.
 
+**CBOM.** `cbom.cdx.json` в каждом комплекте — инвентарь этого аудита в формате CycloneDX 1.7. Файлов 81, компонентов в
+них 2 087, мест в коде 6 763. Один компонент — одна вещь: алгоритм с набором параметров, протокол, сертификат, ключ
+или библиотека с адресом пакета. Места лежат в `evidence.occurrences`. Компонент означает, что код называет алгоритм, а
+не что программа им пользуется. Движок, который читает код, не опубликован; файлы CBOM открыты под лицензией MIT.
+25 декабря 2026 года все они записаны заново из сохранённых инвентарей, а комплекты подписаны заново; отчётов это не
+изменило.
+
 **Проверка:** `python3 verify.py --self-test`, затем `python3 verify.py`. Зависимостей нет, сети не требуется.
 Проверяльщик заново считает хеши всех файлов, перечисленных в подписи, проверяет подпись Ed25519 над подписанным
 payload и сверяет ключ каждого комплекта с `PUBLIC-KEY.pem` в корне. Ed25519 реализован в нём дважды —
@@ -1053,8 +1086,9 @@ payload и сверяет ключ каждого комплекта с `PUBLIC-
 
 **Постквантовая соподпись.** Комплекты, подписанные с 13 ноября 2026 года, несут и подпись ML-DSA-65 (FIPS 204)
 над тем же payload; `verify.py` проверяет её встроенной реализацией на чистом Python (сверена со всеми 30 векторами
-NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в корне (`dbd4e297b3213d1d`). После перевыпуска 22 ноября
-соподписаны все комплекты, кроме `audits/lottery-demo` и `audits/nitro`: они подписаны до появления соподписи. Проверка зависимостей по OSV.dev до 12 ноября брала
+NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в корне (`dbd4e297b3213d1d`). С 25 декабря 2026 года, когда
+все комплекты подписаны заново вместе с CBOM, она есть у каждого. У `audits/lottery-demo` и `audits/nitro` она стоит на комплекте
+и так покрывает все его файлы, а прежний файл подписи самого отчёта несёт только Ed25519. Проверка зависимостей по OSV.dev до 12 ноября брала
 не больше 1000 закреплённых пакетов и не говорила об остальных; теперь до 5000, остаток назван в покрытии. Находок
 по бюллетеням в этих комплектах стало 1 454 вместо 433; инвентаризация не изменилась, кроме одной
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору

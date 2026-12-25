@@ -1,29 +1,89 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:793117cc-5d23-4784-ac65-2bdfed731f46",
+  "serialNumber": "urn:uuid:93e3f94b-5578-4ba8-87b4-956e17ce109c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T20:09:50Z",
+    "timestamp": "2026-12-25T09:10:10Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.57.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "bitgo-mpc @ 3c892fd6a388"
-    }
+      "bom-ref": "system",
+      "name": "bitgo-mpc @ 3c892fd6a388",
+      "version": "3c892fd6a388da22a046a8470f0e1f35999e4ed4",
+      "purl": "pkg:github/bitgo/bitgojs@3c892fd6a388da22a046a8470f0e1f35999e4ed4",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BitGo/BitGoJS"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.57.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "99"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6150ddc3-6a44-4535-a44e-76e5077d5123",
+      "bom-ref": "crypto/algorithm/aes-256",
       "name": "AES-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/bitgo/trading/network/decrypt-aes-gcm.ts",
+            "line": 25,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/trading/network/encrypt-aes-gcm.ts",
+            "line": 18,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.42"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -32,22 +92,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/trading/network/decrypt-aes-gcm.ts:25"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/trading/network/decrypt-aes-gcm.ts#L25"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -64,295 +108,36 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-256",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 256,
-          "nistQuantumSecurityLevel": 5
-        },
-        "oid": "2.16.840.1.101.3.4.1.42"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c4db20b9-fe3f-4e15-bae3-227f794c6014",
-      "name": "AES-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/trading/network/encrypt-aes-gcm.ts:18"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/trading/network/encrypt-aes-gcm.ts#L18"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "cnsa2"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-256",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 256,
-          "nistQuantumSecurityLevel": 5
-        },
-        "oid": "2.16.840.1.101.3.4.1.42"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1b5a1f7b-b1b8-4baf-977c-68a6c97866fa",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "secp256k1 (secp256k1 bindings)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "67d1522b-b160-4a21-ba87-9b725153a464",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "tweetnacl (TweetNaCl)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2b4008c2-ce24-42a0-a977-a4bcd1080dad",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "21532eb5-8c0a-4dd8-9a4c-9ba725800e1b",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "secp256k1 (secp256k1 bindings)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "65362045-a2d2-474c-833a-f6647128abc1",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "aa765cd0-d38e-4d6e-a550-74262db20a92",
+      "bom-ref": "crypto/algorithm/ecdh",
       "name": "ECDH",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/bitgo/ecdh.ts",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -361,18 +146,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/ecdh.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
         },
         {
           "name": "qsi:source",
@@ -389,446 +162,40 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6705c603-bef4-4622-8bfc-438edaa3035b",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/baseCoin/secp256k1ExtendedKeyPair.ts:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/baseCoin/secp256k1ExtendedKeyPair.ts#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "20ce2e00-bb12-41f5-bae4-1c19ddbe0d2f",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/mpc/curves/index.ts:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/mpc/curves/index.ts#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "bc20f8fc-168d-4390-9e85-577662bc6743",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2279a443-5f37-43d8-a928-90bedd909a33",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/util/crypto.ts:2"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/util/crypto.ts#L2"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6a885cb4-520a-4667-8442-5db344dac20e",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/bip32util.ts:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/bip32util.ts#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f0e6d2ad-2b09-4c89-b219-0a50fda10783",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/ecdh.ts:16"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/ecdh.ts#L16"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1735a0e8-5321-4f5b-ba00-66c8b7182cf9",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/tss/ecdsa/ecdsa.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
         },
         {
           "name": "qsi:confidence",
           "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/bitgo/tss/ecdsa/ecdsa.ts",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/util.ts",
+            "line": 196,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/wallet/iWallet.ts",
+            "line": 1403,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/wallet/wallet.ts",
+            "line": 2517,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -841,12 +208,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ed03ba0f-11ca-4d5f-b557-14d80ea33b4c",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -855,534 +217,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/opengpgUtils.ts:17"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/opengpgUtils.ts#L17"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f23e0304-4fca-4e0c-b5ca-b9557fb0c083",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/addressVerification.ts:60"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/addressVerification.ts#L60"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "eb5347a1-7413-4bb3-90c0-d877d5e7c9fd",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/base.ts:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/ecdsa/base.ts#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "dafc67ee-beb3-4d3c-a7d5-ecd4d7ec7ce2",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsa.ts:125"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsa.ts#L125"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a2f7413f-962f-4fff-911f-03cc1e732f6b",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaMPCv2.ts:83"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaMPCv2.ts#L83"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e822ba59-9afb-4a51-80db-1e01b609bae0",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaVrfMPCv2.ts:86"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaVrfMPCv2.ts#L86"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "096836a9-acd5-48b4-bf36-896e64e243a1",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/eddsa/eddsa.ts:395"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/eddsa/eddsa.ts#L395"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f40fe8dd-1c9b-4455-a034-851994be8781",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/util.ts:146"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/util.ts#L146"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c89f83fa-ffae-418b-bf71-2d0fe7c4ae7a",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/util.ts:196"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/util.ts#L196"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1399,188 +233,121 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1843302e-6d4d-4f92-9c98-a55c51b1a55a",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/wallet/iWallet.ts:1403"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/wallet/iWallet.ts#L1403"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ca389474-7fac-450c-a904-d5cc212808a7",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/wallet/wallet.ts:2517"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/wallet/wallet.ts#L2517"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "83bf5cf0-c86a-4062-8d49-1fee4eb5bea2",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/coins/ofc.ts:92"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/coins/ofc.ts#L92"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/account-lib/baseCoin/secp256k1ExtendedKeyPair.ts",
+            "line": 1,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/account-lib/mpc/curves/index.ts",
+            "line": 3,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts",
+            "line": 3,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/account-lib/util/crypto.ts",
+            "line": 2,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/bip32util.ts",
+            "line": 1,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/ecdh.ts",
+            "line": 16,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/opengpgUtils.ts",
+            "line": 17,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/addressVerification.ts",
+            "line": 60,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/base.ts",
+            "line": 1,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsa.ts",
+            "line": 125,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaMPCv2.ts",
+            "line": 83,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaVrfMPCv2.ts",
+            "line": 86,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/eddsa/eddsa.ts",
+            "line": 395,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/util.ts",
+            "line": 146,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/coins/ofc.ts",
+            "line": 92,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/curves/index.ts",
+            "line": 4,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/curves/secp256k1.ts",
+            "line": 3,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/curves/secp256k1Bip32HdTree.ts",
+            "line": 4,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/types.ts",
+            "line": 245,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/util.ts",
+            "line": 1,
+            "additionalContext": "source code (4 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1597,12 +364,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e01e3902-fc1a-4f95-a293-6f2e6ab91a07",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1611,22 +373,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/curves/index.ts:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/curves/index.ts#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1643,80 +389,78 @@
         {
           "name": "qsi:itsp40111",
           "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "aed1c0e6-9936-443b-8769-d285b081b6d9",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/curves/secp256k1.ts:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/curves/secp256k1.ts#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519",
+      "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/account-lib/baseCoin/ed25519KeyPair.ts",
+            "line": 16,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/account-lib/baseCoin/index.ts",
+            "line": 6,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/account-lib/mpc/curves/ed25519.ts",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "modules/sdk-core/src/account-lib/mpc/tss/eddsa/eddsa.ts",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "modules/sdk-core/src/account-lib/util/crypto.ts",
+            "line": 148,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/tss/eddsa/eddsa.ts",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/eddsa/eddsa.ts",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/eddsa/eddsaMPCv2.ts",
+            "line": 16,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/curves/ed25519.ts",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/eddsa-mps/util.ts",
+            "line": 3,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/redpallas-mps/util.ts",
+            "line": 3,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
+          "algorithmFamily": "EdDSA",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
           "cryptoFunctions": [
             "sign",
             "verify"
@@ -1724,13 +468,8 @@
           "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5c18dd45-2651-423b-bac9-c2293b71614c",
-      "name": "ECDSA",
+        "oid": "1.3.101.112"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1741,869 +480,54 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/curves/secp256k1Bip32HdTree.ts:4"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/curves/secp256k1Bip32HdTree.ts#L4"
+          "name": "qsi:registry_id",
+          "value": "ed25519"
         },
         {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "085e74a8-02e9-49fa-9366-6b834b48e2d3",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/types.ts:245"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa-dkls/types.ts#L245"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0a77ee0c-cfd0-4d23-8cc0-67f23387d603",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/util.ts:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa-dkls/util.ts#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "54e3bba0-d93f-4bd1-9aae-145b3196e980",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/baseCoin/ed25519KeyPair.ts:16"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/baseCoin/ed25519KeyPair.ts#L16"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c77495b8-388a-4dfe-a39b-611d9a509062",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/baseCoin/index.ts:6"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/baseCoin/index.ts#L6"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ff5afe80-fb85-4ff6-855a-72703c123a3f",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/mpc/curves/ed25519.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0fd7d5b1-17a3-45a5-ac93-7371c845978b",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/mpc/tss/eddsa/eddsa.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ec03f435-ba5d-4d06-ae05-2cb0e24c3eae",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/util/crypto.ts:148"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/util/crypto.ts#L148"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d2abfd73-2e5e-4f9b-a1fa-9c751ca3aea1",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/tss/eddsa/eddsa.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "49d54884-3660-4d38-a3cd-a3e96502c19e",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/eddsa/eddsa.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "765317ae-de9e-4719-9ef7-4a86b2b6d95a",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/eddsa/eddsaMPCv2.ts:16"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/eddsa/eddsaMPCv2.ts#L16"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ed270f13-6be4-482b-8596-4efeb781cf8d",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/curves/ed25519.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "52fb23c1-0f00-4fce-8be5-f9e390e60318",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/eddsa-mps/util.ts:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/eddsa-mps/util.ts#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "62e6474b-8809-46b8-87d5-3d6eeec51457",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/redpallas-mps/util.ts:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/redpallas-mps/util.ts#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4f875181-af80-4f65-85cf-daf0f8ce60fe",
+      "bom-ref": "crypto/algorithm/gcm-mode",
       "name": "GCM mode",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/bitgo/trading/network/decrypt-aes-gcm.ts",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/trading/network/encrypt-aes-gcm.ts",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2612,18 +536,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/trading/network/decrypt-aes-gcm.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
         },
         {
           "name": "qsi:source",
@@ -2636,64 +548,51 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b6ff2868-99fb-4e5d-8d0e-62a55b1a5a19",
-      "name": "GCM mode",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/trading/network/encrypt-aes-gcm.ts"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
         },
         {
           "name": "qsi:confidence",
           "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "mode-gcm"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other"
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "20e34750-f11d-41c0-99bc-dc1ad066b239",
+      "bom-ref": "crypto/algorithm/hmac",
       "name": "HMAC",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/bitgo/webauthn/deriveEnterpriseSalt.ts",
+            "line": 22,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/curves/ed25519Bip32HdTree.ts",
+            "line": 60,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/curves/secp256k1Bip32HdTree.ts",
+            "line": 59,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/shamir/shamir.ts",
+            "line": 53,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2702,22 +601,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/webauthn/deriveEnterpriseSalt.ts:22"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/webauthn/deriveEnterpriseSalt.ts#L22"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -2734,47 +617,110 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "270587d1-5e63-41fd-9412-0a4da4bfe8a1",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/curves/ed25519Bip32HdTree.ts:60"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/curves/ed25519Bip32HdTree.ts#L60"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/paillier",
+      "name": "Paillier",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts",
+            "line": 1,
+            "additionalContext": "source code (14 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/account-lib/mpc/tss/ecdsa/types.ts",
+            "line": 45,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/keychain/iKeychains.ts",
+            "line": 237,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/keychain/keychains.ts",
+            "line": 707,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/keychain/ovcJsonCodec.ts",
+            "line": 14,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/tss/common.ts",
+            "line": 326,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/baseTypes.ts",
+            "line": 135,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsa.ts",
+            "line": 570,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/wallet/wallet.ts",
+            "line": 5261,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa/index.ts",
+            "line": 3,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa/paillierproof.ts",
+            "line": 40,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa/rangeproof.ts",
+            "line": 7,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa/types.ts",
+            "line": 120,
+            "additionalContext": "source code (6 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/util.ts",
+            "line": 1,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
@@ -2782,89 +728,43 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "hmac"
+          "value": "paillier"
         },
         {
           "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d6b9359c-e243-4840-a70e-ebce50cc35b9",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/curves/secp256k1Bip32HdTree.ts:59"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/curves/secp256k1Bip32HdTree.ts#L59"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "value": "outside"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "bb6d6249-83cf-4981-9361-f3f4d7cbbe1b",
-      "name": "HMAC",
+      "bom-ref": "crypto/algorithm/pbkdf2-200000-iterations",
+      "name": "PBKDF2 (200000 iterations)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/bitgo/trading/network/utils.ts",
+            "line": 41,
+            "additionalContext": "key derivation"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "PBKDF2",
+          "parameterSetIdentifier": "200000 iterations",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        },
+        "oid": "1.2.840.113549.1.5.12"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2873,79 +773,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/shamir/shamir.ts:53"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/shamir/shamir.ts#L53"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "22da0e48-77ca-453d-a54d-3f586cbf5b2f",
-      "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/trading/network/utils.ts:41"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/trading/network/utils.ts#L41"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "key derivation"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
         },
         {
           "name": "qsi:source",
@@ -2958,999 +785,31 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "PBKDF2",
-          "parameterSetIdentifier": "200000 iterations",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        },
-        "oid": "1.2.840.113549.1.5.12"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "27caf1d0-b915-4423-869b-11f3b4b76540",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (14 reference(s))"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "0a4ae13c-670a-433c-9220-eeba41a5333e",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/mpc/tss/ecdsa/types.ts:45"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/mpc/tss/ecdsa/types.ts#L45"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1b5a74d0-d9e3-4878-8a57-8a47ea976da4",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/keychain/iKeychains.ts:237"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/keychain/iKeychains.ts#L237"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9cdb6465-c740-4456-9829-e97b11594a1b",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/keychain/keychains.ts:707"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/keychain/keychains.ts#L707"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0aaded4e-39fa-4e57-aa6f-52ab1395c6ef",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/keychain/ovcJsonCodec.ts:14"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/keychain/ovcJsonCodec.ts#L14"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5138abca-8c86-4ff9-b737-7bd7e8cfadf2",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/tss/common.ts:326"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/tss/common.ts#L326"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "97e967f4-f7ea-4c33-bfc6-a089147aacc4",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/baseTypes.ts:135"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/baseTypes.ts#L135"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9492061b-04fd-4ee0-a93f-8ec56ec14d4f",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsa.ts:570"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsa.ts#L570"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ba8da0db-bb7c-401b-bdfc-97be997278c4",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/wallet/wallet.ts:5261"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/wallet/wallet.ts#L5261"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1308f87d-3d53-4f76-b6b6-29517cc32993",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa/index.ts:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa/index.ts#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "092413f7-63eb-4239-b328-098f7a145ead",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa/paillierproof.ts:40"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa/paillierproof.ts#L40"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2684476a-665b-480e-b123-fad1d986910c",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa/rangeproof.ts:7"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa/rangeproof.ts#L7"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c5a8e750-61bb-44ce-8436-96612191641a",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa/types.ts:120"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa/types.ts#L120"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1d796aeb-b876-493b-8f24-6e5f739997eb",
-      "name": "Paillier",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/util.ts:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/util.ts#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "paillier"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5979e286-885b-44ba-8b2d-ecd78e9b7c89",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/trading/network/decrypt-rsa.ts:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/trading/network/decrypt-rsa.ts#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s)); RSAES-OAEP"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "algorithmFamily": "RSAES-OAEP",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a880dcc6-a61f-4e53-bc4f-3de375953acc",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/trading/network/encrypt-rsa-browser.ts:33"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/trading/network/encrypt-rsa-browser.ts#L33"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s)); RSAES-OAEP"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "algorithmFamily": "RSAES-OAEP",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "33895356-0647-42fe-bf02-899057ba7b06",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/trading/network/encrypt-rsa.ts:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/trading/network/encrypt-rsa.ts#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s)); RSAES-OAEP"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "pke",
-          "algorithmFamily": "RSAES-OAEP",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "be9bd8bb-921e-4e9c-969a-049681e5cd2d",
-      "name": "RedDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/baseTSSUtils.ts:192"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/baseTSSUtils.ts#L192"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "reddsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/reddsa-redpallas",
+      "name": "RedDSA (RedPallas)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/baseTSSUtils.ts",
+            "line": 192,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/redpallas/redpallasMPCv2KeyGenSender.ts",
+            "line": 38,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -3965,12 +824,7 @@
           "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 0
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a522dbf6-6baf-49ba-b698-283a05f24053",
-      "name": "RedDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -3979,22 +833,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/redpallas/redpallasMPCv2KeyGenSender.ts:38"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/redpallas/redpallasMPCv2KeyGenSender.ts#L38"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4007,28 +845,148 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "parameterSetIdentifier": "RedPallas",
-          "curve": "RedPallas",
-          "ellipticCurve": "other/Pallas",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "79b58036-5e00-4eec-914d-322346795a4b",
-      "name": "SHA-2",
+      "bom-ref": "crypto/algorithm/rsaes-oaep",
+      "name": "RSAES-OAEP",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/bitgo/trading/network/decrypt-rsa.ts",
+            "line": 11,
+            "additionalContext": "source code (2 reference(s)); RSAES-OAEP"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/trading/network/encrypt-rsa-browser.ts",
+            "line": 33,
+            "additionalContext": "source code (2 reference(s)); RSAES-OAEP"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/trading/network/encrypt-rsa.ts",
+            "line": 11,
+            "additionalContext": "source code (2 reference(s)); RSAES-OAEP"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "algorithmFamily": "RSAES-OAEP",
+          "padding": "oaep",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts",
+            "line": 178,
+            "additionalContext": "source code (6 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/baseCoin/baseCoin.ts",
+            "line": 533,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/hashCommitment.ts",
+            "line": 29,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/schnorrProof.ts",
+            "line": 49,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/types.ts",
+            "line": 254,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/util.ts",
+            "line": 70,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa/rangeproof.ts",
+            "line": 133,
+            "additionalContext": "source code (6 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa/zkVProof.ts",
+            "line": 58,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/util.ts",
+            "line": 158,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4037,22 +995,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts:178"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts#L178"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4069,27 +1011,50 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-512",
+      "name": "SHA-512",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts",
+            "line": 95,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/account-lib/mpc/tss/eddsa/eddsa.ts",
+            "line": 86,
+            "additionalContext": "source code (5 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/safe/derivableEd25519Pub.ts",
+            "line": 78,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "hash",
           "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
+          "parameterSetIdentifier": "512",
           "cryptoFunctions": [
             "digest"
           ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
         },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "abfd7de1-a6ed-481c-bb72-829027fbf701",
-      "name": "SHA-2",
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4098,22 +1063,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts:95"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/mpc/tss/ecdsa/ecdsa.ts#L95"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4130,637 +1079,113 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-512",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 256,
-          "nistQuantumSecurityLevel": 5
-        },
-        "oid": "2.16.840.1.101.3.4.2.3"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b8f76ce2-0abc-48a4-b9b3-58c7d8890f6a",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/mpc/tss/eddsa/eddsa.ts:86"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/mpc/tss/eddsa/eddsa.ts#L86"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "cnsa2"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-512",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 256,
-          "nistQuantumSecurityLevel": 5
-        },
-        "oid": "2.16.840.1.101.3.4.2.3"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "69759524-e79b-49fd-b5d6-6a21ac380f9b",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/baseCoin/baseCoin.ts:533"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/baseCoin/baseCoin.ts#L533"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4d143086-1029-4e72-bd84-b21d13c002b0",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/safe/derivableEd25519Pub.ts:78"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/safe/derivableEd25519Pub.ts#L78"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "cnsa2"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-512",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 256,
-          "nistQuantumSecurityLevel": 5
-        },
-        "oid": "2.16.840.1.101.3.4.2.3"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3b5c1c3d-4bb1-45ae-a28d-0fa3b8652d87",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/hashCommitment.ts:29"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/hashCommitment.ts#L29"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9c161866-f6d8-49bc-9cd4-2dd518c9bc5e",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/schnorrProof.ts:49"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/schnorrProof.ts#L49"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d803ba41-39d2-426a-9be0-a920eb1fae45",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/types.ts:254"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa-dkls/types.ts#L254"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c490b9b1-4e4d-4947-a7fc-4d599641fed8",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/util.ts:70"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa-dkls/util.ts#L70"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "07abd28b-23cc-49e7-accd-a0ac5bc6d024",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa/rangeproof.ts:133"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa/rangeproof.ts#L133"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "63601829-6cbe-4c40-bacc-d2ef4f06b627",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa/zkVProof.ts:58"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa/zkVProof.ts#L58"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9e627cdd-3d9b-4ff8-978a-7d9e09ec45ec",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/util.ts:158"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/util.ts#L158"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b52a99eb-b3ac-4435-8b0d-ccadca96c959",
+      "bom-ref": "crypto/algorithm/threshold-ecdsa",
       "name": "Threshold ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/src/account-lib/mpc/util.ts",
+            "line": 9,
+            "additionalContext": "source code (6 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/baseCoin/iBaseCoin.ts",
+            "line": 9,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/keychain/keychains.ts",
+            "line": 585,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/pendingApproval/pendingApproval.ts",
+            "line": 25,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/tss/ecdsa/ecdsaMPCv2.ts",
+            "line": 3,
+            "additionalContext": "source code (19 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/SMC/utils.ts",
+            "line": 17,
+            "additionalContext": "source code (7 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaMPCv2.ts",
+            "line": 2,
+            "additionalContext": "source code (85 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaMPCv2KeyGenSender.ts",
+            "line": 10,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaVrfMPCv2.ts",
+            "line": 1,
+            "additionalContext": "source code (55 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/wallet/iWallets.ts",
+            "line": 2,
+            "additionalContext": "source code (14 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/wallet/wallet.ts",
+            "line": 57,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/bitgo/wallet/wallets.ts",
+            "line": 1911,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "modules/sdk-core/src/index.ts",
+            "line": 10,
+            "additionalContext": "source code (7 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/dkg.ts",
+            "line": 18,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/dsg.ts",
+            "line": 9,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/index.ts",
+            "line": 1,
+            "additionalContext": "source code (5 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4769,22 +1194,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/account-lib/mpc/util.ts:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/account-lib/mpc/util.ts#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4797,850 +1206,46 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d1fe8dee-b349-49e0-b8fa-170ba1b23087",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/baseCoin/iBaseCoin.ts:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/baseCoin/iBaseCoin.ts#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7baccc8e-e588-48ca-bb69-97e883ff981c",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/keychain/keychains.ts:585"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/keychain/keychains.ts#L585"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "edbf4c37-0bb6-4c0e-bd55-bd80523fcacc",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/pendingApproval/pendingApproval.ts:25"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/pendingApproval/pendingApproval.ts#L25"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c1a6d620-1128-47e0-b7a8-c59ffed367b8",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/tss/ecdsa/ecdsaMPCv2.ts:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/tss/ecdsa/ecdsaMPCv2.ts#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (19 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d37d5581-fe76-499c-87e8-7365feaa24a8",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/SMC/utils.ts:17"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/ecdsa/SMC/utils.ts#L17"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (7 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2d8c9063-d945-4bc7-8030-7b57fff5619c",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaMPCv2.ts:2"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaMPCv2.ts#L2"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (85 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ffe30e1d-b4d3-47e8-81f4-8a73ebfe1ab6",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaMPCv2KeyGenSender.ts:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaMPCv2KeyGenSender.ts#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "986a0439-e6d4-49ce-8b8d-d5a9978141b5",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaVrfMPCv2.ts:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/utils/tss/ecdsa/ecdsaVrfMPCv2.ts#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (55 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e9ae07fc-1a73-4102-83ac-897e7909432d",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/wallet/iWallets.ts:2"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/wallet/iWallets.ts#L2"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (14 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b46d256a-2ad3-47a9-8554-8f8c4809b86d",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/wallet/wallet.ts:57"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/wallet/wallet.ts#L57"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "310cee6e-62a5-4576-a8a5-da5bae1a965b",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/bitgo/wallet/wallets.ts:1911"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/bitgo/wallet/wallets.ts#L1911"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "46202a7b-b117-4e38-a823-f5db801c224d",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-core/src/index.ts:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-core/src/index.ts#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (7 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "295452d4-5b16-4d44-a08e-b0baf4b1bf9d",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/dkg.ts:18"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa-dkls/dkg.ts#L18"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b4765454-ace3-4af5-8670-4c3f371e821b",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/dsg.ts:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa-dkls/dsg.ts#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5b6094d7-608c-42bd-b532-6c7fe8d6ccb2",
-      "name": "Threshold ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/ecdsa-dkls/index.ts:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/ecdsa-dkls/index.ts#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "threshold-ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e091aa6a-a84a-41b4-ac95-b86a973ada79",
+      "bom-ref": "crypto/algorithm/x25519",
       "name": "X25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/eddsa-mps/util.ts",
+            "line": 3,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/src/tss/redpallas-mps/util.ts",
+            "line": 3,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "curve": "X25519",
+          "ellipticCurve": "other/Curve25519",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -5649,22 +1254,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/eddsa-mps/util.ts:3"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/eddsa-mps/util.ts#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -5681,87 +1270,163 @@
         {
           "name": "qsi:itsp40111",
           "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.3.101.110"
-      }
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "e09e0027-eb33-4d5e-8da8-666824f5a9ba",
-      "name": "X25519",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.8.1",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.8.1",
+      "purl": "pkg:npm/%40noble/curves@1.8.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/package.json"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/package.json"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "modules/sdk-lib-mpc/src/tss/redpallas-mps/util.ts:3"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/BitGo/BitGoJS/blob/3c892fd6a388da22a046a8470f0e1f35999e4ed4/modules/sdk-lib-mpc/src/tss/redpallas-mps/util.ts#L3"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/secp256k1@5.0.1",
+      "name": "secp256k1",
+      "version": "5.0.1",
+      "purl": "pkg:npm/secp256k1@5.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/package.json"
+          },
+          {
+            "location": "modules/sdk-lib-mpc/package.json"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
-          "value": "source_code"
+          "value": "dependencies"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "x25519"
+          "name": "qsi:library",
+          "value": "secp256k1 bindings"
         },
         {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
+          "name": "qsi:confidence",
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tweetnacl",
+      "name": "tweetnacl",
+      "purl": "pkg:npm/tweetnacl",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "modules/sdk-core/package.json",
+            "additionalContext": "requires ^1.0.3"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
         },
-        "oid": "1.3.101.110"
-      }
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "TweetNaCl"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/aes-256",
+        "crypto/algorithm/ecdh",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/ed25519",
+        "crypto/algorithm/gcm-mode",
+        "crypto/algorithm/hmac",
+        "crypto/algorithm/paillier",
+        "crypto/algorithm/pbkdf2-200000-iterations",
+        "crypto/algorithm/reddsa-redpallas",
+        "crypto/algorithm/rsaes-oaep",
+        "crypto/algorithm/sha-256",
+        "crypto/algorithm/sha-512",
+        "crypto/algorithm/threshold-ecdsa",
+        "crypto/algorithm/x25519",
+        "pkg:npm/%40noble/curves@1.8.1",
+        "pkg:npm/secp256k1@5.0.1",
+        "pkg:npm/tweetnacl"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
+      ],
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

@@ -1,29 +1,93 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:dff85c25-74ca-4db0-95be-fa36274dfa35",
+  "serialNumber": "urn:uuid:400716f3-1404-471b-b7dc-7bf7fe12a390",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T19:57:01Z",
+    "timestamp": "2026-12-25T09:10:07Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.57.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "lido-core @ 2bd532298d85"
-    }
+      "bom-ref": "system",
+      "name": "lido-core @ 2bd532298d85",
+      "version": "2bd532298d85cdf520169fdc0c5fb0cc9baf03c3",
+      "purl": "pkg:github/lidofinance/core@2bd532298d85cdf520169fdc0c5fb0cc9baf03c3",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/lidofinance/core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.57.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "74"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "be93ae7c-79c2-47c3-8839-df2118b733a4",
+      "bom-ref": "crypto/algorithm/bls12-381",
       "name": "BLS12-381",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "contracts/0.8.25/CLValidatorVerifier.sol",
+            "line": 8,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/common/lib/BLS.sol",
+            "line": 17,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "lib/pdg.ts",
+            "line": 4,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "lib/protocol/helpers/vaults.ts",
+            "line": 23,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "algorithmFamily": "BLS",
+          "ellipticCurve": "bls/BLS12-381",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -32,22 +96,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "contracts/0.8.25/CLValidatorVerifier.sol:8"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/CLValidatorVerifier.sol#L8"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -60,1471 +108,48 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4160b1ba-90c5-4a4e-8acc-54ca3e0531d2",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "contracts/common/lib/BLS.sol:17"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/lib/BLS.sol#L17"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0592b5ab-333f-433b-b3e2-1c5fb60b672c",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib/pdg.ts:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/pdg.ts#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0c7f22b4-7489-42dd-b8b4-1fdc98d4082e",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib/protocol/helpers/vaults.ts:23"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/protocol/helpers/vaults.ts#L23"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7baa626c-dc08-4869-8a79-46496863e414",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ethers (ethers.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9531d867-e7d1-4add-b7cd-2ece2b85e3c7",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "poetry.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "PyPI dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "pycryptodome (PyCryptodome)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "80e5857f-33ca-479c-8d13-cfcd178309ce",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "poetry.lock"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "PyPI dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "web3 (web3)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0c413b3a-7c27-4551-ad1c-c34c1384e418",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:10758"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L10758"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "secp256k1 (secp256k1 bindings)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "369259c3-4c83-4f69-8bb6-fbe0e4f19791",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:12026"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L12026"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "tweetnacl (TweetNaCl)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "825b60c8-0ca5-494f-baf2-e7defde5e100",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:12033"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L12033"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "tweetnacl (TweetNaCl)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3c3206ae-ff02-4a05-a673-fdce0465f679",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:12500"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L12500"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "web3 (web3)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d9d270c8-c083-4e75-8005-f2f4672cb6b6",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:12512"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L12512"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "web3 (web3)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ca72cf50-fb41-4392-b57e-dd9f4b89a49b",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:12525"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L12525"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "web3 (web3)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "28166643-ab3c-4eeb-94b0-0a95eede2622",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1466"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1466"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/ciphers (noble-ciphers)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a79bacf9-8a08-4277-b348-9948c427f87b",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1473"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1473"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/ciphers (noble-ciphers)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "bf893dc9-797c-428f-b471-3fcb94de4346",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1480"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1480"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "dda25db0-762e-4afc-b8b6-af2e232ba5e5",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1489"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1489"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "60d4598a-443b-43ab-85c4-68f33f6032dc",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1498"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1498"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "dcec6e22-7f7a-4a6e-8f50-e72fca450cf7",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1507"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1507"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fb9851c7-1b65-4f17-bd9d-7d4af32f2edb",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1516"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1516"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "040050a8-75e8-475c-983f-fe228e051f58",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1525"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1525"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1fdf4dfc-d9f2-41c8-b5a4-3dc62d2c3527",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1532"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1532"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "da9ee2ec-d29c-4466-9625-c10eeea22a87",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1539"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1539"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6fe704bf-b371-4ff3-8bcc-207cb794f24e",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1546"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1546"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "40583700-38ee-4521-8b04-e0aa2cfd3182",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1553"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1553"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4c478260-2f20-4c87-9aab-732b9d45d867",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1560"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1560"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "317b8dca-9a0d-4f3d-a5f8-c5b578d95309",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1567"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1567"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/secp256k1 (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6f7f11fe-bee6-430c-a4a6-c031316e6c2d",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:1574"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L1574"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/secp256k1 (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9825d9f9-df77-4db2-8da4-c5401f47912b",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:4895"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L4895"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "crypto-js (crypto-js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "df9a6cd7-f4d9-43c1-908f-69e260655c98",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:5236"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L5236"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "elliptic (elliptic (Node))"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "91c84a3c-d2cb-4d8f-b962-bebd3aac105d",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:6046"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L6046"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ethers (ethers.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d5971b47-509c-4b62-93fe-ab17b91b3401",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:6061"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L6061"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ethers (ethers.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "987cda24-b81c-463e-8c2a-8f2c4ead763f",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "yarn.lock:6099"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/yarn.lock#L6099"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "ethers (ethers.js)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5fcb089e-1d61-4abf-926a-34d597d0945e",
+      "bom-ref": "crypto/algorithm/ecdsa",
       "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lib/ec.ts",
+            "line": 10,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib/eips/eip712.ts",
+            "line": 41,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1535,24 +160,8 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/common/lib/ECDSA.sol:40"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/lib/ECDSA.sol#L40"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "on-chain signature verification (ecrecover)"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
           "name": "qsi:source",
-          "value": "solidity"
+          "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
@@ -1565,8 +174,101 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "contracts/common/lib/SignatureUtils.sol",
+            "line": 55,
+            "additionalContext": "on-chain signature verification (secp256k1, library call)"
+          },
+          {
+            "location": "lib/address.ts",
+            "line": 6,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "lib/ec.ts",
+            "line": 6,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "secp256k1",
+          "curve": "secp256k1",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.0.10"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "solidity"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1-ecrecover",
+      "name": "ECDSA – secp256k1 (ecrecover)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "contracts/common/lib/ECDSA.sol",
+            "line": 40,
+            "additionalContext": "on-chain signature verification (ecrecover)"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1580,12 +282,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "73d17bd6-7bf8-43ed-83c8-a79e1bcffbe6",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1596,20 +293,228 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/common/lib/SignatureUtils.sol:55"
+          "name": "qsi:source",
+          "value": "solidity"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/lib/SignatureUtils.sol#L55"
+          "name": "qsi:registry_id",
+          "value": "ecdsa"
         },
         {
-          "name": "qsi:usage",
-          "value": "on-chain signature verification (secp256k1, library call)"
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         },
         {
           "name": "qsi:confidence",
           "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/keccak-256",
+      "name": "Keccak-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "contracts/0.4.24/nos/NodeOperatorsRegistry.sol",
+            "line": 360,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.4.24/template/LidoTemplate.sol",
+            "line": 183,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.25/consolidation/ConsolidationBus.sol",
+            "line": 166,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.25/consolidation/ConsolidationGateway.sol",
+            "line": 97,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.25/consolidation/ConsolidationMigrator.sol",
+            "line": 118,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.25/sr/SRLib.sol",
+            "line": 60,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.25/sr/SRStorage.sol",
+            "line": 14,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.25/sr/StakingRouter.sol",
+            "line": 46,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.25/utils/PausableUntilWithRoles.sol",
+            "line": 20,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.25/vaults/VaultHub.sol",
+            "line": 121,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.25/vaults/dashboard/Permissions.sol",
+            "line": 35,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.9/TriggerableWithdrawalsGateway.sol",
+            "line": 82,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.9/WithdrawalQueueBase.sol",
+            "line": 28,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.9/oracle/AccountingOracle.sol",
+            "line": 105,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.9/oracle/BaseOracle.sol",
+            "line": 75,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.9/oracle/HashConsensus.sol",
+            "line": 173,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.9/oracle/ValidatorsExitBus.sol",
+            "line": 228,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.9/oracle/ValidatorsExitBusOracle.sol",
+            "line": 34,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.9/utils/PausableUntil.sol",
+            "line": 12,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/0.8.9/utils/Versioned.sol",
+            "line": 24,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/common/utils/PausableUntil.sol",
+            "line": 17,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/upgrade/EDFUpgradeTemplate.sol",
+            "line": 43,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/upgrade/EDFUpgradeVoteScript.sol",
+            "line": 29,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/upgrade/UpgradeTemplate.sol",
+            "line": 63,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/upgrade/UpgradeTemporaryAdmin.sol",
+            "line": 20,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/upgrade/UpgradeVoteScript.sol",
+            "line": 63,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "contracts/upgrade/utils/OmnibusBase.sol",
+            "line": 116,
+            "additionalContext": "smart contract"
+          },
+          {
+            "location": "lib/keccak.ts",
+            "line": 4,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib/oracle.ts",
+            "line": 88,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib/protocol/helpers/accounting.ts",
+            "line": 1153,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "lib/protocol/helpers/cmv2.ts",
+            "line": 155,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "lib/protocol/helpers/consolidation.ts",
+            "line": 144,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "scripts/upgrade/steps/0912-edf-deploy-upgrade-template.ts",
+            "line": 80,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "scripts/utils/edf-upgrade.ts",
+            "line": 233,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "scripts/utils/execution-delegation-framework.ts",
+            "line": 87,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_reduced"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
@@ -1617,2172 +522,1124 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "ecdsa"
+          "value": "keccak-256"
         },
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8d2e98ce-38aa-4eab-b0c3-a65b58e2e8dc",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib/address.ts:6"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/address.ts#L6"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "8f780524-51d5-41c0-9f8b-083f198f6a4e",
-      "name": "ECDSA",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/ciphers@1.2.1",
+      "group": "@noble",
+      "name": "ciphers",
+      "version": "1.2.1",
+      "purl": "pkg:npm/%40noble/ciphers@1.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1466
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib/ec.ts:10"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/ec.ts#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:library",
+          "value": "noble-ciphers"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "ab31ed00-50a3-4062-9a6d-10e1e80314aa",
-      "name": "ECDSA",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/ciphers@1.3.0",
+      "group": "@noble",
+      "name": "ciphers",
+      "version": "1.3.0",
+      "purl": "pkg:npm/%40noble/ciphers@1.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1473
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib/ec.ts:6"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/ec.ts#L6"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:library",
+          "value": "noble-ciphers"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "940a547f-af2b-4b6e-9de8-0f4078fcabb0",
-      "name": "ECDSA",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.2.0",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.2.0",
+      "purl": "pkg:npm/%40noble/curves@1.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1480
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "lib/eips/eip712.ts:41"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/eips/eip712.ts#L41"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "239d4c8a-4449-4a3b-af65-8fe9a7b9d229",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.4.2",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.4.2",
+      "purl": "pkg:npm/%40noble/curves@1.4.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1489
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.4.24/nos/NodeOperatorsRegistry.sol:360"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.4.24/nos/NodeOperatorsRegistry.sol#L360"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "15d7cccb-dc16-4eb0-9608-5f3b6836e280",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.8.1",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.8.1",
+      "purl": "pkg:npm/%40noble/curves@1.8.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1498
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.4.24/template/LidoTemplate.sol:183"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.4.24/template/LidoTemplate.sol#L183"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "81616e74-cd5d-424a-beff-f241a6794613",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.8.2",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.8.2",
+      "purl": "pkg:npm/%40noble/curves@1.8.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1516
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.25/consolidation/ConsolidationBus.sol:166"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/consolidation/ConsolidationBus.sol#L166"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "023d166b-6504-4835-8ed9-7e938d467bac",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@1.9.2",
+      "group": "@noble",
+      "name": "curves",
+      "version": "1.9.2",
+      "purl": "pkg:npm/%40noble/curves@1.9.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1507
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.25/consolidation/ConsolidationGateway.sol:97"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/consolidation/ConsolidationGateway.sol#L97"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "0cc22c6d-9bca-40ce-9a70-b9a78fd2d889",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.2.0",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.2.0",
+      "purl": "pkg:npm/%40noble/hashes@1.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1525
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.25/consolidation/ConsolidationMigrator.sol:118"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/consolidation/ConsolidationMigrator.sol#L118"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-hashes"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "30160ae2-5bbc-430c-9cbc-d139f84edbc7",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.3.2",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.3.2",
+      "purl": "pkg:npm/%40noble/hashes@1.3.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1532
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.25/sr/SRLib.sol:60"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/sr/SRLib.sol#L60"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-hashes"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "8d951841-c181-4c56-bc61-ff31b6b3314a",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.4.0",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.4.0",
+      "purl": "pkg:npm/%40noble/hashes@1.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1539
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.25/sr/SRStorage.sol:14"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/sr/SRStorage.sol#L14"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-hashes"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "9149f286-3402-4937-beec-c3109248bee6",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.7.1",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.7.1",
+      "purl": "pkg:npm/%40noble/hashes@1.7.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1546
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.25/sr/StakingRouter.sol:46"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/sr/StakingRouter.sol#L46"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-hashes"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "4567bd57-6640-4b22-847f-41df022c2f85",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.7.2",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.7.2",
+      "purl": "pkg:npm/%40noble/hashes@1.7.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1553
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.25/utils/PausableUntilWithRoles.sol:20"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/utils/PausableUntilWithRoles.sol#L20"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-hashes"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "3cc004c9-5d35-4986-bf32-cc533ad55aa1",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@1.8.0",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "1.8.0",
+      "purl": "pkg:npm/%40noble/hashes@1.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1560
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.25/vaults/VaultHub.sol:121"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/vaults/VaultHub.sol#L121"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-hashes"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "e79f58b6-8f82-4b91-97ad-4c2ca7ce1250",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/secp256k1@1.7.1",
+      "group": "@noble",
+      "name": "secp256k1",
+      "version": "1.7.1",
+      "purl": "pkg:npm/%40noble/secp256k1@1.7.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1567
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.25/vaults/dashboard/Permissions.sol:35"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.25/vaults/dashboard/Permissions.sol#L35"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "8078792e-39fa-4262-b648-df0469869e20",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/secp256k1@1.7.2",
+      "group": "@noble",
+      "name": "secp256k1",
+      "version": "1.7.2",
+      "purl": "pkg:npm/%40noble/secp256k1@1.7.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 1574
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.9/TriggerableWithdrawalsGateway.sol:82"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.9/TriggerableWithdrawalsGateway.sol#L82"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "7d987e0c-aecf-4334-b91a-57dfea8b586e",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/crypto-js@3.3.0",
+      "name": "crypto-js",
+      "version": "3.3.0",
+      "purl": "pkg:npm/crypto-js@3.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 4895
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.9/WithdrawalQueueBase.sol:28"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.9/WithdrawalQueueBase.sol#L28"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "crypto-js"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "8b6567fb-2411-4f34-9a73-3f67b2a9b9f0",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/elliptic@6.6.1",
+      "name": "elliptic",
+      "version": "6.6.1",
+      "purl": "pkg:npm/elliptic@6.6.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 5236
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.9/oracle/AccountingOracle.sol:105"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.9/oracle/AccountingOracle.sol#L105"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "elliptic (Node)"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "9f6e9bfc-bb27-4e3d-ac5c-15eaee6213c1",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/ethers@5.8.0",
+      "name": "ethers",
+      "version": "5.8.0",
+      "purl": "pkg:npm/ethers@5.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 6061
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.9/oracle/BaseOracle.sol:75"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.9/oracle/BaseOracle.sol#L75"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "ethers.js"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "426c956d-1803-4739-bb26-4fb2282033e2",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/ethers@6.13.6",
+      "name": "ethers",
+      "version": "6.13.6",
+      "purl": "pkg:npm/ethers@6.13.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 6099
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.9/oracle/HashConsensus.sol:173"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.9/oracle/HashConsensus.sol#L173"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "ethers.js"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "611cc646-bbbc-4516-bffe-eaa05daba5e4",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/ethers@6.14.4",
+      "name": "ethers",
+      "version": "6.14.4",
+      "purl": "pkg:npm/ethers@6.14.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json"
+          },
+          {
+            "location": "yarn.lock",
+            "line": 6046
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.9/oracle/ValidatorsExitBus.sol:228"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.9/oracle/ValidatorsExitBus.sol#L228"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "ethers.js"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "f26bc090-4254-4896-8dbc-2c7cfc2dc57a",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/secp256k1@4.0.4",
+      "name": "secp256k1",
+      "version": "4.0.4",
+      "purl": "pkg:npm/secp256k1@4.0.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 10758
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.9/oracle/ValidatorsExitBusOracle.sol:34"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.9/oracle/ValidatorsExitBusOracle.sol#L34"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "secp256k1 bindings"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "7f3eac35-e0de-4ad1-ac43-23b1d6113ac0",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/tweetnacl@0.14.5",
+      "name": "tweetnacl",
+      "version": "0.14.5",
+      "purl": "pkg:npm/tweetnacl@0.14.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 12026
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.9/utils/PausableUntil.sol:12"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.9/utils/PausableUntil.sol#L12"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "TweetNaCl"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "46655e4b-fcf5-41de-9a55-28128ae82057",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/tweetnacl@1.0.3",
+      "name": "tweetnacl",
+      "version": "1.0.3",
+      "purl": "pkg:npm/tweetnacl@1.0.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 12033
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/0.8.9/utils/Versioned.sol:24"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/0.8.9/utils/Versioned.sol#L24"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "TweetNaCl"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "51c79fc2-83b3-4206-9844-5b54b9cd69d2",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/web3@0.16.0",
+      "name": "web3",
+      "version": "0.16.0",
+      "purl": "pkg:npm/web3@0.16.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 12500
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/common/utils/PausableUntil.sol:17"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/common/utils/PausableUntil.sol#L17"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "web3"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "38d97d6d-8df8-426e-9bb6-db40bd24d0ee",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/web3@0.18.4",
+      "name": "web3",
+      "version": "0.18.4",
+      "purl": "pkg:npm/web3@0.18.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 12512
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/upgrade/EDFUpgradeTemplate.sol:43"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/upgrade/EDFUpgradeTemplate.sol#L43"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "web3"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "7926d8d0-eb7b-4e4f-bd66-25af5fb02a35",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:npm/web3@0.20.7",
+      "name": "web3",
+      "version": "0.20.7",
+      "purl": "pkg:npm/web3@0.20.7",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 12525
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/upgrade/EDFUpgradeVoteScript.sol:29"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/upgrade/EDFUpgradeVoteScript.sol#L29"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "web3"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "ef09fe74-cea5-453c-ba42-2f63df98983a",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycryptodome@3.20.0",
+      "name": "pycryptodome",
+      "version": "3.20.0",
+      "purl": "pkg:pypi/pycryptodome@3.20.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "poetry.lock"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/upgrade/UpgradeTemplate.sol:63"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/upgrade/UpgradeTemplate.sol#L63"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "PyCryptodome"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "e3df4aad-7652-4a45-a7f8-467b1c6d4c77",
-      "name": "Keccak-256",
+      "type": "library",
+      "bom-ref": "pkg:pypi/web3@6.20.3",
+      "name": "web3",
+      "version": "6.20.3",
+      "purl": "pkg:pypi/web3@6.20.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "poetry.lock"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "contracts/upgrade/UpgradeTemporaryAdmin.sol:20"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/upgrade/UpgradeTemporaryAdmin.sol#L20"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
+          "name": "qsi:library",
+          "value": "web3"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
+      ]
+    }
+  ],
+  "dependencies": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "a5cb270f-b15e-4360-973a-e2c62818ffea",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "contracts/upgrade/UpgradeVoteScript.sol:63"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/upgrade/UpgradeVoteScript.sol#L63"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/bls12-381",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/ecdsa-secp256k1-ecrecover",
+        "crypto/algorithm/keccak-256",
+        "pkg:npm/%40noble/ciphers@1.2.1",
+        "pkg:npm/%40noble/ciphers@1.3.0",
+        "pkg:npm/%40noble/curves@1.2.0",
+        "pkg:npm/%40noble/curves@1.4.2",
+        "pkg:npm/%40noble/curves@1.8.1",
+        "pkg:npm/%40noble/curves@1.8.2",
+        "pkg:npm/%40noble/curves@1.9.2",
+        "pkg:npm/%40noble/hashes@1.2.0",
+        "pkg:npm/%40noble/hashes@1.3.2",
+        "pkg:npm/%40noble/hashes@1.4.0",
+        "pkg:npm/%40noble/hashes@1.7.1",
+        "pkg:npm/%40noble/hashes@1.7.2",
+        "pkg:npm/%40noble/hashes@1.8.0",
+        "pkg:npm/%40noble/secp256k1@1.7.1",
+        "pkg:npm/%40noble/secp256k1@1.7.2",
+        "pkg:npm/crypto-js@3.3.0",
+        "pkg:npm/elliptic@6.6.1",
+        "pkg:npm/ethers@5.8.0",
+        "pkg:npm/ethers@6.13.6",
+        "pkg:npm/ethers@6.14.4",
+        "pkg:npm/secp256k1@4.0.4",
+        "pkg:npm/tweetnacl@0.14.5",
+        "pkg:npm/tweetnacl@1.0.3",
+        "pkg:npm/web3@0.16.0",
+        "pkg:npm/web3@0.18.4",
+        "pkg:npm/web3@0.20.7",
+        "pkg:pypi/pycryptodome@3.20.0",
+        "pkg:pypi/web3@6.20.3"
+      ]
+    }
+  ],
+  "compositions": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "21f3e64b-021d-464a-ba29-34e16528bea8",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "contracts/upgrade/utils/OmnibusBase.sol:116"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/contracts/upgrade/utils/OmnibusBase.sol#L116"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "solidity"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
       ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "662a1d8e-2d89-4351-af15-73ac4b456ce4",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib/keccak.ts:4"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/keccak.ts#L4"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "15a7d99b-89a1-4307-b4ee-8dce2c5e304b",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib/oracle.ts:88"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/oracle.ts#L88"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4b2ef28e-d1d6-4d07-aa59-bdc2c6a01c97",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib/protocol/helpers/accounting.ts:1153"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/protocol/helpers/accounting.ts#L1153"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4eb1ec67-4b06-4860-95d5-f186f651cc03",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib/protocol/helpers/cmv2.ts:155"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/protocol/helpers/cmv2.ts#L155"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "92ae69fe-11af-4aef-8569-eb970b09ce7f",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "lib/protocol/helpers/consolidation.ts:144"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/lib/protocol/helpers/consolidation.ts#L144"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3158d16b-e8e4-4f48-be62-6838c425f6c9",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "scripts/upgrade/steps/0912-edf-deploy-upgrade-template.ts:80"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/scripts/upgrade/steps/0912-edf-deploy-upgrade-template.ts#L80"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2b79e7ed-358b-4924-9623-e5db758cfbfb",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "scripts/utils/edf-upgrade.ts:233"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/scripts/utils/edf-upgrade.ts#L233"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6f030da8-81e4-422e-b7e6-cf0b00c34834",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "scripts/utils/execution-delegation-framework.ts:87"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/lidofinance/core/blob/2bd532298d85cdf520169fdc0c5fb0cc9baf03c3/scripts/utils/execution-delegation-framework.ts#L87"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

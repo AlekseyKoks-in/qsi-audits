@@ -1,63 +1,69 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:e2de6076-4e27-48f2-8b58-e2c1747704ff",
+  "serialNumber": "urn:uuid:af2c6c01-9e14-4b21-9e13-a6a55f6f7596",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T10:44:56Z",
+    "timestamp": "2026-12-25T09:10:10Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "matrix-js-sdk @ 61b08bd037a3"
-    }
+      "bom-ref": "system",
+      "name": "matrix-js-sdk @ 61b08bd037a3",
+      "version": "61b08bd037a3b987f267e2e8ac47002c75d59d85",
+      "purl": "pkg:github/matrix-org/matrix-js-sdk@61b08bd037a3b987f267e2e8ac47002c75d59d85",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/matrix-org/matrix-js-sdk"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.20.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/matrix-org/matrix-js-sdk/blob/61b08bd037a3b987f267e2e8ac47002c75d59d85/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "6"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b82e356a-5268-40ba-a220-c926257673ae",
+      "bom-ref": "crypto/algorithm/ecdh",
       "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/rendezvous/channels/MSC4108SecureChannel.ts:109"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/matrix-org/matrix-js-sdk/blob/61b08bd037a3b987f267e2e8ac47002c75d59d85/src/rendezvous/channels/MSC4108SecureChannel.ts#L109"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/rendezvous/channels/MSC4108SecureChannel.ts",
+            "line": 109,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -68,36 +74,15 @@
           ],
           "nistQuantumSecurityLevel": 0
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "31368e07-35f6-4073-b84f-7fc6c7e128c0",
-      "name": "HKDF",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_margin"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/utils/internal/deriveKeys.ts:29"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/matrix-org/matrix-js-sdk/blob/61b08bd037a3b987f267e2e8ac47002c75d59d85/src/utils/internal/deriveKeys.ts#L29"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -105,9 +90,35 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "hkdf"
+          "value": "ecdh"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hkdf",
+      "name": "HKDF",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/utils/internal/deriveKeys.ts",
+            "line": 29,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -117,12 +128,7 @@
             "keyderive"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a24152ef-e301-4ee4-ab30-b00e253686e1",
-      "name": "HMAC",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -133,30 +139,50 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/utils/decryptAESSecretStorageItem.ts:39"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/matrix-org/matrix-js-sdk/blob/61b08bd037a3b987f267e2e8ac47002c75d59d85/src/utils/decryptAESSecretStorageItem.ts#L39"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
-          "value": "hmac"
+          "value": "hkdf"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "conditional"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac",
+      "name": "HMAC",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/utils/decryptAESSecretStorageItem.ts",
+            "line": 39,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/utils/encryptAESSecretStorageItem.ts",
+            "line": 66,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/utils/internal/deriveKeys.ts",
+            "line": 54,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -166,12 +192,7 @@
             "tag"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c2615538-9c00-4984-96f8-347c0abb9516",
-      "name": "HMAC",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -182,128 +203,40 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/utils/encryptAESSecretStorageItem.ts:66"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/matrix-org/matrix-js-sdk/blob/61b08bd037a3b987f267e2e8ac47002c75d59d85/src/utils/encryptAESSecretStorageItem.ts#L66"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "hmac"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cdca06b6-0f2b-45da-a900-1fb590768dd5",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "parameter"
         },
         {
-          "name": "qsi:location",
-          "value": "src/utils/internal/deriveKeys.ts:54"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/matrix-org/matrix-js-sdk/blob/61b08bd037a3b987f267e2e8ac47002c75d59d85/src/utils/internal/deriveKeys.ts#L54"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "parameter"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "29e4fa2b-80e5-4d25-ac2c-f9ae0247cba0",
+      "bom-ref": "crypto/algorithm/pbkdf2",
       "name": "PBKDF2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto-api/key-passphrase.ts:41"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/matrix-org/matrix-js-sdk/blob/61b08bd037a3b987f267e2e8ac47002c75d59d85/src/crypto-api/key-passphrase.ts#L41"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pbkdf2"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto-api/key-passphrase.ts",
+            "line": 41,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -314,7 +247,55 @@
           ]
         },
         "oid": "1.2.840.113549.1.5.12"
-      }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "pbkdf2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/ecdh",
+        "crypto/algorithm/hkdf",
+        "crypto/algorithm/hmac",
+        "crypto/algorithm/pbkdf2"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
+      ],
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

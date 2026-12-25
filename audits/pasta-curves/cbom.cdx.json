@@ -1,109 +1,73 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:ff979760-52e3-4b86-a373-fed4c529d820",
+  "serialNumber": "urn:uuid:f65fcfb8-1663-4a13-a659-62461d5ff5ff",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T19:21:03Z",
+    "timestamp": "2026-12-25T09:10:17Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.57.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "pasta-curves @ e3c0f0246f56"
-    }
+      "bom-ref": "system",
+      "name": "pasta-curves @ e3c0f0246f56",
+      "version": "e3c0f0246f56d351f1a94ff0a74c8d201dbf87d9",
+      "purl": "pkg:github/zcash/pasta_curves@e3c0f0246f56d351f1a94ff0a74c8d201dbf87d9",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/zcash/pasta_curves"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.57.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/zcash/pasta_curves/blob/e3c0f0246f56d351f1a94ff0a74c8d201dbf87d9/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "7"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "55f1f231-4e2f-42af-ab1e-5980a958b136",
-      "name": "Pasta curves (Pallas/Vesta)",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/curves.rs:1066"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/zcash/pasta_curves/blob/e3c0f0246f56d351f1a94ff0a74c8d201dbf87d9/src/curves.rs#L1066"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pasta-curves"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3d43e0b8-4fcc-40ea-9dd8-9ddd8287898a",
-      "name": "Pasta curves (Pallas/Vesta)",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/lib.rs:45"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/zcash/pasta_curves/blob/e3c0f0246f56d351f1a94ff0a74c8d201dbf87d9/src/lib.rs#L45"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pasta-curves"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/pasta-curves-pallas",
+      "name": "Pasta curves (Pallas)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/lib.rs",
+            "line": 45,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/pallas.rs",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -114,12 +78,7 @@
           "classicalSecurityLevel": 126,
           "nistQuantumSecurityLevel": 0
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "bb2e6abd-d5ff-41d4-bfd1-aa8cea5f165c",
-      "name": "Pasta curves (Pallas/Vesta)",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -130,20 +89,57 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/lib.rs:46"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/zcash/pasta_curves/blob/e3c0f0246f56d351f1a94ff0a74c8d201dbf87d9/src/lib.rs#L46"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:registry_id",
+          "value": "pasta-curves"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/pasta-curves-pallas-vesta",
+      "name": "Pasta curves (Pallas/Vesta)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/curves.rs",
+            "line": 1066,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "src/pallas.rs",
+            "line": 27,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "src/vesta.rs",
+            "line": 21,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
@@ -152,8 +148,30 @@
         {
           "name": "qsi:registry_id",
           "value": "pasta-curves"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/pasta-curves-vesta",
+      "name": "Pasta curves (Vesta)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/lib.rs",
+            "line": 46,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/vesta.rs",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -164,12 +182,7 @@
           "classicalSecurityLevel": 126,
           "nistQuantumSecurityLevel": 0
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8a75fbec-c559-46cd-96b1-49c41efa6feb",
-      "name": "Pasta curves (Pallas/Vesta)",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -178,18 +191,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/pallas.rs"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
         },
         {
           "name": "qsi:source",
@@ -198,157 +199,33 @@
         {
           "name": "qsi:registry_id",
           "value": "pasta-curves"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "parameterSetIdentifier": "Pallas",
-          "curve": "Pallas",
-          "ellipticCurve": "other/Pallas",
-          "classicalSecurityLevel": 126,
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6f7bab88-ff58-4a75-9d26-badc0cea7720",
-      "name": "Pasta curves (Pallas/Vesta)",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/pallas.rs:27"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/zcash/pasta_curves/blob/e3c0f0246f56d351f1a94ff0a74c8d201dbf87d9/src/pallas.rs#L27"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pasta-curves"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
+      ]
+    }
+  ],
+  "dependencies": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "bf411a67-69b6-40f5-97bd-429f41f0c8e7",
-      "name": "Pasta curves (Pallas/Vesta)",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/vesta.rs"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pasta-curves"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "parameterSetIdentifier": "Vesta",
-          "curve": "Vesta",
-          "ellipticCurve": "other/Vesta",
-          "classicalSecurityLevel": 126,
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/pasta-curves-pallas",
+        "crypto/algorithm/pasta-curves-pallas-vesta",
+        "crypto/algorithm/pasta-curves-vesta"
+      ]
+    }
+  ],
+  "compositions": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "827e3d26-4995-413a-934a-6e57302aea6c",
-      "name": "Pasta curves (Pallas/Vesta)",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/vesta.rs:21"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/zcash/pasta_curves/blob/e3c0f0246f56d351f1a94ff0a74c8d201dbf87d9/src/vesta.rs#L21"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "pasta-curves"
-        }
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
       ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

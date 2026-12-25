@@ -1,112 +1,129 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:db23e791-2359-4c97-b5c4-10fffaec0f9b",
+  "serialNumber": "urn:uuid:7e7f59ac-8a8f-4bce-ab3b-3e2bf49d5d89",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T19:51:44Z",
+    "timestamp": "2026-12-25T09:10:10Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.57.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "obp-api @ 6a4a13ef079f"
-    }
+      "bom-ref": "system",
+      "name": "obp-api @ 6a4a13ef079f",
+      "version": "6a4a13ef079fa33707f4ee3dba1e600570ed34b4",
+      "purl": "pkg:github/openbankproject/obp-api@6a4a13ef079fa33707f4ee3dba1e600570ed34b4",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/OpenBankProject/OBP-API"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.57.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "34"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7f290b2b-f4da-46e7-900d-7c652373b508",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/pom.xml"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "Maven dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "com.nimbusds:nimbus-jose-jwt (Nimbus JOSE+JWT)"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/bcrypt",
+      "name": "bcrypt",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/bankconnectors/LocalMappedConnector.scala",
+            "line": 414,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/consent/MappedConsent.scala",
+            "line": 229,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/transactionChallenge/MappedChallengeProvider.scala",
+            "line": 128,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "unknown"
+          "primitive": "kdf",
+          "algorithmFamily": "bcrypt",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "98b1211c-dad6-4c31-b813-c09b2625da85",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "grover_margin"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/bankconnectors/ethereum/DecodeRawTx.scala:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/bankconnectors/ethereum/DecodeRawTx.scala#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "Ethereum and EVM chains transaction signatures (per-chain code)"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
-          "value": "chain_map"
+          "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "bcrypt"
         },
         {
           "name": "qsi:itsp40111",
           "value": "not_listed"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/bankconnectors/ethereum/DecodeRawTx.scala",
+            "line": 1,
+            "additionalContext": "Ethereum and EVM chains transaction signatures (per-chain code)"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -123,12 +140,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8ca1b3c4-20fa-41bc-8176-1b8d54460308",
-      "name": "Ed25519",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -139,28 +151,12 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/bankconnectors/cardano/CardanoConnector_vJun2025.scala:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/bankconnectors/cardano/CardanoConnector_vJun2025.scala#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "Cardano transaction signatures (per-chain code)"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "chain_map"
         },
         {
           "name": "qsi:registry_id",
-          "value": "ed25519"
+          "value": "ecdsa"
         },
         {
           "name": "qsi:cnsa2",
@@ -168,9 +164,27 @@
         },
         {
           "name": "qsi:itsp40111",
-          "value": "recommended"
+          "value": "not_listed"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519-bip32-ed25519",
+      "name": "Ed25519 (BIP32-Ed25519)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/bankconnectors/cardano/CardanoConnector_vJun2025.scala",
+            "line": 1,
+            "additionalContext": "Cardano transaction signatures (per-chain code)"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -187,158 +201,23 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5220ebf0-a185-4740-9c99-1a350a4db08f",
-      "name": "HMAC",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_margin"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/GatewayLogin.scala:132"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/GatewayLogin.scala#L132"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
-          "value": "source_code"
+          "value": "chain_map"
         },
         {
           "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "64a209bb-6d51-4460-80f0-01fa28db17f0",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/dauth.scala:120"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/dauth.scala#L120"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c6db92d6-4d4d-4ea9-9f4a-4525b6282d0d",
-      "name": "HMAC",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/CertificateUtil.scala:179"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/CertificateUtil.scala#L179"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg HS256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hmac"
+          "value": "ed25519"
         },
         {
           "name": "qsi:cnsa2",
@@ -347,25 +226,102 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac",
+      "name": "HMAC",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/api/GatewayLogin.scala",
+            "line": 132,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/dauth.scala",
+            "line": 120,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "mac",
           "algorithmFamily": "HMAC",
-          "parameterSetIdentifier": "HS256",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "hmac"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/api/util/CertificateUtil.scala",
+            "line": 179,
+            "additionalContext": "JOSE/JWT alg HS256"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/Glossary.scala",
+            "line": 2970,
+            "additionalContext": "JOSE/JWT alg HS256"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "parameterSetIdentifier": "SHA-256",
           "cryptoFunctions": [
             "tag"
           ]
         },
         "oid": "1.2.840.113549.2.9"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b609c75b-56fe-4c24-a3bc-89146d1628ab",
-      "name": "HMAC",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -374,22 +330,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/Glossary.scala:2970"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/Glossary.scala#L2970"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg HS256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -406,186 +346,53 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "parameterSetIdentifier": "HS256",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        },
-        "oid": "1.2.840.113549.2.9"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fc448ad4-9ad9-48e7-8744-fd6d3f5b70a2",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/resources/props/sample.props.template (line 2027) — app.example.com"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "X.509 certificate public key"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "certificates"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "parameterSetIdentifier": "2048-bit",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 112,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d5b7f665-0866-4a1a-8661-04cc0bc3c173",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala (line 3040) — app.example.com"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "X.509 certificate public key"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "certificates"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "parameterSetIdentifier": "2048-bit",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 112,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3ecfbaed-f6ce-453c-9d94-5dd82274a443",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala:95"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala#L95"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s)); RSASSA-PKCS1"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rs256",
+      "name": "RS256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/api/util/Glossary.scala",
+            "line": 3097,
+            "additionalContext": "JOSE/JWT alg RS256"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/JwsUtil.scala",
+            "line": 255,
+            "additionalContext": "JOSE/JWT alg RS256"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/JwtUtil.scala",
+            "line": 259,
+            "additionalContext": "JOSE/JWT alg RS256"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/RSAUtil.scala",
+            "line": 70,
+            "additionalContext": "JOSE/JWT alg RS256"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/messageoutbox/WebhookOutbox.scala",
+            "line": 111,
+            "additionalContext": "JOSE/JWT alg RS256"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
           "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "RS256",
+          "padding": "pkcs1v15",
           "cryptoFunctions": [
             "sign",
             "verify"
@@ -593,12 +400,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ad800c68-f1b8-4f12-a2d5-996c41658d06",
-      "name": "RSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -607,22 +409,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/CertificateUtil.scala:232"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/CertificateUtil.scala#L232"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg RSA-OAEP-256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -639,14 +425,96 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/resources/props/sample.props.template",
+            "line": 2027,
+            "additionalContext": "X.509 certificate public key"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala",
+            "line": 3040,
+            "additionalContext": "X.509 certificate public key"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "certificates"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-oaep-256",
+      "name": "RSA-OAEP-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/api/util/CertificateUtil.scala",
+            "line": 232,
+            "additionalContext": "JOSE/JWT alg RSA-OAEP-256"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "pke",
           "algorithmFamily": "RSAES-OAEP",
           "parameterSetIdentifier": "RSA-OAEP-256",
+          "padding": "oaep",
           "cryptoFunctions": [
             "encrypt",
             "decrypt"
@@ -654,12 +522,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3b95ecb4-a52d-4187-a8aa-80399bd37a0c",
-      "name": "RSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -668,22 +531,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/Glossary.scala:3097"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/Glossary.scala#L3097"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg RS256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -700,196 +547,32 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "RSASSA-PKCS1",
-          "parameterSetIdentifier": "RS256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8e34ed2b-ea90-4911-b2d1-fa1a2d0b0f62",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/JwsUtil.scala:255"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/JwsUtil.scala#L255"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg RS256"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "RSASSA-PKCS1",
-          "parameterSetIdentifier": "RS256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8ef08df9-745b-4416-950e-2550b5325223",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/JwtUtil.scala:259"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/JwtUtil.scala#L259"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg RS256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "RSASSA-PKCS1",
-          "parameterSetIdentifier": "RS256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "459917e8-f9fa-423d-bc22-22eb165eaa39",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/RSAUtil.scala:44"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/RSAUtil.scala#L44"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s)); RSAES-OAEP, RSASSA-PKCS1"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/rsaes-oaep",
+      "name": "RSAES-OAEP",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/api/util/RSAUtil.scala",
+            "line": 44,
+            "additionalContext": "source code (2 reference(s)); RSAES-OAEP, RSASSA-PKCS1"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "pke",
           "algorithmFamily": "RSAES-OAEP",
+          "padding": "oaep",
           "cryptoFunctions": [
             "encrypt",
             "decrypt"
@@ -897,12 +580,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "598ad6a4-4700-443e-8573-54117bcf9a1f",
-      "name": "RSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -911,22 +589,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/RSAUtil.scala:70"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/RSAUtil.scala#L70"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg RS256"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -943,14 +605,37 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsassa-pkcs1",
+      "name": "RSASSA-PKCS1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala",
+            "line": 95,
+            "additionalContext": "source code (3 reference(s)); RSASSA-PKCS1"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/SelfSignedCertificateUtil.scala",
+            "line": 68,
+            "additionalContext": "source code (2 reference(s)); RSASSA-PKCS1"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
           "algorithmFamily": "RSASSA-PKCS1",
-          "parameterSetIdentifier": "RS256",
+          "padding": "pkcs1v15",
           "cryptoFunctions": [
             "sign",
             "verify"
@@ -958,12 +643,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3edcef22-f912-4ce0-8917-7a481fccd99d",
-      "name": "RSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -972,22 +652,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/SelfSignedCertificateUtil.scala:68"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/SelfSignedCertificateUtil.scala#L68"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s)); RSASSA-PKCS1"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1004,87 +668,100 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "RSASSA-PKCS1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "698d0885-d6f1-45ad-b427-e97c2464d959",
-      "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/messageoutbox/WebhookOutbox.scala:111"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/messageoutbox/WebhookOutbox.scala#L111"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "JOSE/JWT alg RS256"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "RSASSA-PKCS1",
-          "parameterSetIdentifier": "RS256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.113549.1.1.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "78129ce0-4a56-4ff0-bf2f-e54c05dfa092",
-      "name": "SHA-2",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/resources/props/sample.props.template",
+            "line": 2027,
+            "additionalContext": "certificate signature hash"
+          },
+          {
+            "location": "obp-api/src/main/scala/bootstrap/http4s/Http4sMtls.scala",
+            "line": 118,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala",
+            "line": 3040,
+            "additionalContext": "certificate signature hash"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/dynamic/entity/projection/ProjectionNaming.scala",
+            "line": 44,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/APIUtil.scala",
+            "line": 3339,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/AuthRateLimiter.scala",
+            "line": 123,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala",
+            "line": 74,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/HashUtil.scala",
+            "line": 39,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/TokenBinding.scala",
+            "line": 88,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/util/http4s/IdempotencyMiddleware.scala",
+            "line": 308,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/v7_0_0/Http4s700.scala",
+            "line": 3092,
+            "additionalContext": "source code (1 reference(s)); confidence medium"
+          },
+          {
+            "location": "scripts/check_lift_http4s_resource_doc_parity.py",
+            "line": 557,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "scripts/resource_doc_baseline/export_and_verify.py",
+            "line": 88,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1093,18 +770,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/resources/props/sample.props.template (line 2027)"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "certificate signature hash"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
         },
         {
           "name": "qsi:source",
@@ -1121,108 +786,57 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "57926c5c-960c-4a2e-8271-e1a4c793de5e",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/bootstrap/http4s/Http4sMtls.scala:118"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/bootstrap/http4s/Http4sMtls.scala#L118"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
+          "name": "qsi:confidence",
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8acc6a0c-3542-4ec9-a560-54edb741c9ee",
-      "name": "SHA-2",
+      "bom-ref": "crypto/algorithm/sha256withrsaencryption",
+      "name": "sha256WithRSAEncryption",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/resources/props/sample.props.template",
+            "line": 2027,
+            "additionalContext": "certificate signature"
+          },
+          {
+            "location": "obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala",
+            "line": 3040,
+            "additionalContext": "certificate signature"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala (line 3040)"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "certificate signature hash"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
         },
         {
           "name": "qsi:source",
@@ -1230,800 +844,295 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "eb81a679-3eb9-42c2-aaf4-118b3e522a94",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/dynamic/entity/projection/ProjectionNaming.scala:44"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/dynamic/entity/projection/ProjectionNaming.scala#L44"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "value": "rsa"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "434ee8ed-79e6-4f3d-bc0e-608ff9ba84fc",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/APIUtil.scala:3339"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/APIUtil.scala#L3339"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
+      "bom-ref": "crypto/certificate/obp-api-src-main-resources-props-sample.props.template-l2027",
+      "name": "app.example.com",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/resources/props/sample.props.template",
+            "line": 2027,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
       "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "83104f25-7d10-4281-bbfc-145895a9e5ac",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/AuthRateLimiter.scala:123"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/AuthRateLimiter.scala#L123"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2bca823f-0b4d-4658-bf66-74d7544a3810",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala:74"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/BerlinGroupSigning.scala#L74"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f10c4e76-0029-4c40-8dff-54e2a92afdc2",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/HashUtil.scala:39"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/HashUtil.scala#L39"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "60e7f32a-f8a1-4dfb-8dd8-84422df7531f",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/TokenBinding.scala:88"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/TokenBinding.scala#L88"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6682904e-96b1-42ec-8f72-0f976ac51ba0",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/util/http4s/IdempotencyMiddleware.scala:308"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/util/http4s/IdempotencyMiddleware.scala#L308"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e0aeee8f-7340-42bf-bc57-a599d10b8750",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/api/v7_0_0/Http4s700.scala:3092"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/api/v7_0_0/Http4s700.scala#L3092"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c556dd66-6380-4827-b1d5-36ff80e6768b",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "scripts/check_lift_http4s_resource_doc_parity.py:557"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/scripts/check_lift_http4s_resource_doc_parity.py#L557"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "dfa1e971-62a2-4942-afe4-7936d1f63ea8",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "scripts/resource_doc_baseline/export_and_verify.py:88"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/scripts/resource_doc_baseline/export_and_verify.py#L88"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "097986f8-3d8e-4a6a-a7c2-5d0d0a56aed5",
-      "name": "bcrypt",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/bankconnectors/LocalMappedConnector.scala:414"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/bankconnectors/LocalMappedConnector.scala#L414"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bcrypt"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "bcrypt",
-          "cryptoFunctions": [
-            "keyderive"
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFormat": "X.509",
+          "subjectName": "app.example.com",
+          "relatedCryptographicAssets": [
+            {
+              "type": "publicKey",
+              "ref": "crypto/key/obp-api-src-main-resources-props-sample.props.template-l2027"
+            },
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/sha256withrsaencryption"
+            }
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "141cacec-33ed-4783-b2a7-49b96b8024cd",
-      "name": "bcrypt",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_margin"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/consent/MappedConsent.scala:229"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/consent/MappedConsent.scala#L229"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:source",
+          "value": "certificates"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bcrypt"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "bcrypt",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b70edb99-7da5-4f00-9b6e-9851e63ddd38",
-      "name": "bcrypt",
+      "bom-ref": "crypto/certificate/obp-api-src-main-scala-code-api-resourcedocs1_4_0-swaggerdefinitionsjson.scala-l3040",
+      "name": "app.example.com",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala",
+            "line": 3040,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFormat": "X.509",
+          "subjectName": "app.example.com",
+          "relatedCryptographicAssets": [
+            {
+              "type": "publicKey",
+              "ref": "crypto/key/obp-api-src-main-scala-code-api-resourcedocs1_4_0-swaggerdefinitionsjson.scala-l3040"
+            },
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/sha256withrsaencryption"
+            }
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_margin"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "obp-api/src/main/scala/code/transactionChallenge/MappedChallengeProvider.scala:128"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/OpenBankProject/OBP-API/blob/6a4a13ef079fa33707f4ee3dba1e600570ed34b4/obp-api/src/main/scala/code/transactionChallenge/MappedChallengeProvider.scala#L128"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:source",
+          "value": "certificates"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/obp-api-src-main-resources-props-sample.props.template-l2027",
+      "name": "public key of app.example.com",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/resources/props/sample.props.template",
+            "line": 2027,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048,
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
         },
         {
           "name": "qsi:source",
-          "value": "source_code"
+          "value": "certificates"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "bcrypt"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
+          "name": "qsi:confidence",
+          "value": "high"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/obp-api-src-main-scala-code-api-resourcedocs1_4_0-swaggerdefinitionsjson.scala-l3040",
+      "name": "public key of app.example.com",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/src/main/scala/code/api/ResourceDocs1_4_0/SwaggerDefinitionsJSON.scala",
+            "line": 3040,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
       "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "bcrypt",
-          "cryptoFunctions": [
-            "keyderive"
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048,
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
           ]
         }
-      }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "certificates"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.5",
+      "group": "com.nimbusds",
+      "name": "nimbus-jose-jwt",
+      "version": "10.5",
+      "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "obp-api/pom.xml"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "Nimbus JOSE+JWT"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/bcrypt",
+        "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/ed25519-bip32-ed25519",
+        "crypto/algorithm/hmac",
+        "crypto/algorithm/hmac-sha-256",
+        "crypto/algorithm/rs256",
+        "crypto/algorithm/rsa-oaep-256",
+        "crypto/algorithm/rsaes-oaep",
+        "crypto/algorithm/rsassa-pkcs1",
+        "crypto/algorithm/sha-256",
+        "crypto/certificate/obp-api-src-main-resources-props-sample.props.template-l2027",
+        "crypto/certificate/obp-api-src-main-scala-code-api-resourcedocs1_4_0-swaggerdefinitionsjson.scala-l3040",
+        "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.5"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/obp-api-src-main-resources-props-sample.props.template-l2027",
+      "dependsOn": [
+        "crypto/algorithm/sha256withrsaencryption",
+        "crypto/key/obp-api-src-main-resources-props-sample.props.template-l2027"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/obp-api-src-main-scala-code-api-resourcedocs1_4_0-swaggerdefinitionsjson.scala-l3040",
+      "dependsOn": [
+        "crypto/algorithm/sha256withrsaencryption",
+        "crypto/key/obp-api-src-main-scala-code-api-resourcedocs1_4_0-swaggerdefinitionsjson.scala-l3040"
+      ]
+    },
+    {
+      "ref": "crypto/key/obp-api-src-main-resources-props-sample.props.template-l2027",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/key/obp-api-src-main-scala-code-api-resourcedocs1_4_0-swaggerdefinitionsjson.scala-l3040",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
+      ],
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

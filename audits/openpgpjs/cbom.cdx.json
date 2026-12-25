@@ -1,63 +1,74 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:f285b4e6-12c3-4d14-b910-214c94a1997f",
+  "serialNumber": "urn:uuid:48404547-a2a6-4fac-9bb1-3980cd8865bc",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T10:58:19Z",
+    "timestamp": "2026-12-25T09:10:15Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.20.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "openpgpjs @ 8bc35df48879"
-    }
+      "bom-ref": "system",
+      "name": "openpgpjs @ 8bc35df48879",
+      "version": "8bc35df4887933a3b2661e3741b33ba5f347b935",
+      "purl": "pkg:github/openpgpjs/openpgpjs@8bc35df4887933a3b2661e3741b33ba5f347b935",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/openpgpjs/openpgpjs"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.20.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "62"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "8d8faff1-22d5-43b8-931b-86d129911700",
+      "bom-ref": "crypto/algorithm/3des",
       "name": "3DES",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cipher/index.js:16"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/cipher/index.js#L16"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "3des"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/cipher/index.js",
+            "line": 16,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "src/message.js",
+            "line": 217,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -68,12 +79,7 @@
             "decrypt"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2c930cf9-793a-4b3b-a755-dde7558cdfa1",
-      "name": "3DES",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -84,76 +90,39 @@
           "value": "deprecated"
         },
         {
-          "name": "qsi:location",
-          "value": "src/message.js:217"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/message.js#L217"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "3des"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "disallowed"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "3DES",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1b831e5d-7cbc-485f-b9d8-c4c23e7ddcdc",
+      "bom-ref": "crypto/algorithm/argon2",
       "name": "Argon2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/type/s2k/argon2.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "argon2"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/type/s2k/argon2.js",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -162,443 +131,7 @@
             "keyderive"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "83d0bca5-eaf8-43f8-81c2-0901775ce118",
-      "name": "Blowfish",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cipher/blowfish.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "blowfish"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "Blowfish",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "efd2959f-8a61-4290-943b-509e83dad11a",
-      "name": "Blowfish",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cipher/index.js:14"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/cipher/index.js#L14"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "blowfish"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "Blowfish",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "107919d6-e063-4b59-8c8f-8bc9bbd3605a",
-      "name": "CAST5",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cipher/cast5.js:600"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/cipher/cast5.js#L600"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "cast5"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "CAST5",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "78b5ce1e-31cd-4c8c-aa8d-8cc7984f8400",
-      "name": "CAST5",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cipher/index.js:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/cipher/index.js#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "cast5"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "CAST5",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "febc9478-75a6-4566-92fa-36700f2412d2",
-      "name": "CAST5",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cipherMode/cfb.js:40"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/cipherMode/cfb.js#L40"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "cast5"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "CAST5",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "34a81c26-91c6-4477-a2b0-4f979809286b",
-      "name": "CAST5",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "classical_weakness"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/message.js:218"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/message.js#L218"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "cast5"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "CAST5",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "58fdc657-bf7a-418f-88e4-87433889ed3a",
-      "name": "CBC mode",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cipherMode/cfb.js:170"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/cipherMode/cfb.js#L170"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "mode-cbc"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "20e26ec0-beee-4f91-a011-03b3681f117b",
-      "name": "CBC mode",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cmac.js:87"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/cmac.js#L87"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "mode-cbc"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "37ffc3e7-c8df-4ebe-9b81-2e9f4e0a5cdf",
-      "name": "CFB mode",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cipherMode/cfb.js:42"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/cipherMode/cfb.js#L42"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "mode-cfb"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ecdea044-1d41-4bbd-a03d-72bbc48c9ba2",
-      "name": "CMAC",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -609,16 +142,59 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/cmac.js"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
+          "name": "qsi:registry_id",
+          "value": "argon2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         },
         {
           "name": "qsi:confidence",
           "value": "low"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/blowfish",
+      "name": "Blowfish",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/cipher/blowfish.js",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/crypto/cipher/index.js",
+            "line": 14,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "Blowfish",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "classical_weakness"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "legacy"
         },
         {
           "name": "qsi:source",
@@ -626,9 +202,207 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "cmac"
+          "value": "blowfish"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/cast5",
+      "name": "CAST5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/cipher/cast5.js",
+            "line": 600,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "src/crypto/cipher/index.js",
+            "line": 13,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "src/crypto/cipherMode/cfb.js",
+            "line": 40,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/message.js",
+            "line": 218,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "CAST5",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "classical_weakness"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "legacy"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "cast5"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "disallowed"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/cbc-mode",
+      "name": "CBC mode",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/cipherMode/cfb.js",
+            "line": 170,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/crypto/cmac.js",
+            "line": 87,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "mode": "cbc",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "mode-cbc"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/cfb-mode",
+      "name": "CFB mode",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/cipherMode/cfb.js",
+            "line": 42,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "mode": "cfb",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "mode-cfb"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/cmac",
+      "name": "CMAC",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/cmac.js",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -638,176 +412,62 @@
             "tag"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "84df581b-fe6b-4278-b9f6-7801e3544536",
-      "name": "Crypto library",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "not_applicable"
+          "value": "grover_margin"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "package-lock.json"
+          "name": "qsi:source",
+          "value": "source_code"
         },
         {
-          "name": "qsi:usage",
-          "value": "npm dependency"
+          "name": "qsi:registry_id",
+          "value": "cmac"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
+          "value": "low"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "7536581c-882b-4eb1-920a-d71b400826b6",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package-lock.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1198f1c2-65d9-481a-87b5-837ce88fd988",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/curves (noble-curves)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7e7adb02-3c35-443a-bf36-fd473ec73628",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/hashes (noble-hashes)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "40152c58-04f0-41cb-9473-9d7b49f04536",
+      "bom-ref": "crypto/algorithm/des",
       "name": "DES",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/cipher/des.js",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "DES",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 56
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -818,74 +478,35 @@
           "value": "broken"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/cipher/des.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "des"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "DES",
-          "parameterSetIdentifier": "DES",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 56
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "19d446bf-0e8c-42bf-89ea-f256713a6198",
-      "name": "DSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/dsa.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
           "name": "qsi:confidence",
           "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "dsa"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/dsa",
+      "name": "DSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/public_key/dsa.js",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -898,12 +519,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10040.4.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "08939760-238e-4dbc-b295-d0ebde7eb0ae",
-      "name": "ECDH",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -911,23 +527,7 @@
         },
         {
           "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/ecdh.js:249"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/elliptic/ecdh.js#L249"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
+          "value": "deprecated"
         },
         {
           "name": "qsi:source",
@@ -935,155 +535,53 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "ecdh"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2553aa76-daab-4b10-bbc3-31c03e9887b1",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "dsa"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/ecdh_x.js:69"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/elliptic/ecdh_x.js#L69"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (8 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cba52055-0f89-4d5d-aaa0-c0cca366ba62",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/oid_curves.js:324"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/elliptic/oid_curves.js#L324"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "19b69665-a967-4357-8465-6ac95874b089",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/type/ecdh_symkey.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
+          "name": "qsi:itsp40111",
+          "value": "deprecated"
         },
         {
           "name": "qsi:confidence",
           "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh",
+      "name": "ECDH",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/public_key/elliptic/ecdh.js",
+            "line": 249,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/elliptic/ecdh_x.js",
+            "line": 69,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/elliptic/oid_curves.js",
+            "line": 324,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/type/ecdh_symkey.js",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/type/ecdh_x_symkey.js",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1094,12 +592,7 @@
           ],
           "nistQuantumSecurityLevel": 0
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ba226ed3-6c4a-4e1e-bce4-8a5f1eb4c5e0",
-      "name": "ECDH",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1110,128 +603,48 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/type/ecdh_x_symkey.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "ecdh"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "0b104016-d045-4308-af4e-fb505ba6c811",
+      "bom-ref": "crypto/algorithm/ecdsa",
       "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/config.ts:369"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/config.ts#L369"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "86541a74-952c-4210-8450-75bef67a071a",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/ecdsa.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/public_key/elliptic/ecdsa.js",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/crypto/public_key/elliptic/oid_curves.js",
+            "line": 311,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/post_quantum/signature/ecc_dsa.js",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1244,12 +657,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8c70827a-8a12-43a3-86bd-bd71c924e96a",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1260,194 +668,40 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/noble_curves.js:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/elliptic/noble_curves.js#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.3.132.0.10"
-      }
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "74bf4c65-25e2-49ba-85cb-7710122b695f",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/oid_curves.js:311"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/elliptic/oid_curves.js#L311"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6672e84b-5d9d-405a-ad1b-e2c1bd710d35",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/oid_curves.js:41"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/elliptic/oid_curves.js#L41"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "848d207b-6815-4bae-b52e-72f716f76372",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/oid_curves.js:42"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/elliptic/oid_curves.js#L42"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
+      "bom-ref": "crypto/algorithm/ecdsa-p-256",
+      "name": "ECDSA-P-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/public_key/elliptic/oid_curves.js",
+            "line": 42,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1464,12 +718,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9c3e26bf-874e-474d-8c60-6199c0ae5533",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1478,18 +727,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/post_quantum/signature/ecc_dsa.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
         },
         {
           "name": "qsi:source",
@@ -1498,60 +735,64 @@
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7697f3da-338b-419d-9e7e-4930010a4807",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
-          "name": "qsi:location",
-          "value": "src/enums.d.ts:113"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/enums.d.ts#L113"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/config.ts",
+            "line": 369,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/elliptic/noble_curves.js",
+            "line": 10,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/elliptic/oid_curves.js",
+            "line": 41,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "src/enums.d.ts",
+            "line": 113,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/enums.js",
+            "line": 32,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/index.d.ts",
+            "line": 677,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/type/oid.js",
+            "line": 43,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1568,12 +809,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b183bad5-b849-46a2-9b14-043935946e87",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1584,194 +820,43 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/enums.js:32"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/enums.js#L32"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c1c457f7-5794-41fb-9eba-cded1a9442a1",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
-          "name": "qsi:location",
-          "value": "src/index.d.ts:677"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/index.d.ts#L677"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "169281e7-3c4c-4e6a-9dc7-a6748abdeeba",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/type/oid.js:43"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/type/oid.js#L43"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "014cd9f9-3b30-48d2-858c-1c0d55b459bd",
+      "bom-ref": "crypto/algorithm/ed25519",
       "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/eddsa.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/public_key/elliptic/eddsa.js",
+            "additionalContext": "implemented in a file of this name"
+          },
+          {
+            "location": "src/crypto/public_key/elliptic/eddsa_legacy.js",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1787,12 +872,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3cee68dc-ed3a-4d2b-a8df-14183868969f",
-      "name": "Ed25519",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1803,77 +883,39 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/eddsa_legacy.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "ed25519"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.3.101.112"
-      }
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "1407c10f-6eeb-46d0-8874-86cf24ca03c0",
+      "bom-ref": "crypto/algorithm/elgamal",
       "name": "ElGamal",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elgamal.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "elgamal"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/public_key/elgamal.js",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1885,12 +927,58 @@
           ],
           "nistQuantumSecurityLevel": 0
         }
-      }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "deprecated"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "elgamal"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "fb71ec30-dc89-4197-bfd7-f99f6c880ad9",
+      "bom-ref": "crypto/algorithm/gcm-mode",
       "name": "GCM mode",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/cipherMode/gcm.js",
+            "line": 36,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1901,75 +989,36 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/cipherMode/gcm.js:36"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/cipherMode/gcm.js#L36"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "mode-gcm"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "13024dd4-a650-4f10-b60a-ca49c7d99d26",
-      "name": "HKDF",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/hkdf.js:15"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/hkdf.js#L15"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "hkdf"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hkdf",
+      "name": "HKDF",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/hkdf.js",
+            "line": 15,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1979,12 +1028,7 @@
             "keyderive"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "eea466d8-976e-49d4-9eeb-aa4f35ef4bf5",
-      "name": "HMAC",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1995,30 +1039,40 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/aes_kw.js:47"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/aes_kw.js#L47"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
-          "value": "hmac"
+          "value": "hkdf"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "conditional"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac",
+      "name": "HMAC",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/aes_kw.js",
+            "line": 47,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -2028,36 +1082,15 @@
             "tag"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c4d9103a-fdf0-4105-880b-9d7ff612bf59",
-      "name": "IDEA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "classical_weakness"
+          "value": "grover_margin"
         },
         {
           "name": "qsi:classical_status",
-          "value": "legacy"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cipherMode/cfb.js:38"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/cipherMode/cfb.js#L38"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
+          "value": "ok"
         },
         {
           "name": "qsi:source",
@@ -2065,9 +1098,35 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "idea"
+          "value": "hmac"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/idea",
+      "name": "IDEA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/cipherMode/cfb.js",
+            "line": 38,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -2078,36 +1137,15 @@
             "decrypt"
           ]
         }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0ef75bfb-9c33-48f4-86ca-0b6ee2e4e4d9",
-      "name": "ML-DSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "pqc"
+          "value": "classical_weakness"
         },
         {
           "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/post_quantum/noble_post_quantum.ts:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/post_quantum/noble_post_quantum.ts#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
+          "value": "legacy"
         },
         {
           "name": "qsi:source",
@@ -2115,15 +1153,42 @@
         },
         {
           "name": "qsi:registry_id",
-          "value": "ml-dsa"
+          "value": "idea"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-dsa-65",
+      "name": "ML-DSA-65",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/public_key/post_quantum/noble_post_quantum.ts",
+            "line": 10,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/post_quantum/signature/ml_dsa.js",
+            "line": 30,
+            "additionalContext": "source code (6 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
           "algorithmFamily": "ML-DSA",
-          "parameterSetIdentifier": "ML-DSA-65",
+          "parameterSetIdentifier": "65",
           "cryptoFunctions": [
             "sign",
             "verify"
@@ -2132,12 +1197,7 @@
           "nistQuantumSecurityLevel": 3
         },
         "oid": "2.16.840.1.101.3.4.3.18"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8707ef21-d8b0-4a9b-a2cd-07830dac9a0d",
-      "name": "ML-DSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2146,22 +1206,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/post_quantum/signature/ml_dsa.js:30"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/post_quantum/signature/ml_dsa.js#L30"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -2170,68 +1214,45 @@
         {
           "name": "qsi:registry_id",
           "value": "ml-dsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ML-DSA",
-          "parameterSetIdentifier": "ML-DSA-65",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 192,
-          "nistQuantumSecurityLevel": 3
-        },
-        "oid": "2.16.840.1.101.3.4.3.18"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cc0bd102-fa18-47a6-862e-6c516d8c1e57",
-      "name": "ML-KEM",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "pqc"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/post_quantum/kem/ml_kem.js:30"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/post_quantum/kem/ml_kem.js#L30"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ml-kem"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-kem-768",
+      "name": "ML-KEM-768",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/public_key/post_quantum/kem/ml_kem.js",
+            "line": 30,
+            "additionalContext": "source code (6 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/post_quantum/noble_post_quantum.ts",
+            "line": 9,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "kem",
           "algorithmFamily": "ML-KEM",
-          "parameterSetIdentifier": "ML-KEM-768",
+          "parameterSetIdentifier": "768",
           "cryptoFunctions": [
             "keygen",
             "encapsulate",
@@ -2241,12 +1262,7 @@
           "nistQuantumSecurityLevel": 3
         },
         "oid": "2.16.840.1.101.3.4.4.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8b56481f-0da3-47b4-a89e-ce1a2806b6a6",
-      "name": "ML-KEM",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2255,22 +1271,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/post_quantum/noble_post_quantum.ts:9"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/post_quantum/noble_post_quantum.ts#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -2279,182 +1279,38 @@
         {
           "name": "qsi:registry_id",
           "value": "ml-kem"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "algorithmFamily": "ML-KEM",
-          "parameterSetIdentifier": "ML-KEM-768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 192,
-          "nistQuantumSecurityLevel": 3
-        },
-        "oid": "2.16.840.1.101.3.4.4.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8ce33365-4ce3-46cc-b55b-0a376121a852",
-      "name": "OpenPGP",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
         },
         {
-          "name": "qsi:classical_status",
-          "value": "ok"
+          "name": "qsi:cnsa2",
+          "value": "outside"
         },
         {
-          "name": "qsi:location",
-          "value": "src/openpgp.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
+          "name": "qsi:itsp40111",
+          "value": "recommended"
         },
         {
           "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "openpgp"
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "protocol",
-        "protocolProperties": {
-          "type": "other"
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9d12d7ba-97bf-4256-af8d-7f08a1e5a3a2",
-      "name": "PQC library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "pqc"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package-lock.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/post-quantum (noble post-quantum)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6acedcab-0fec-4c73-af1f-655c225f495c",
-      "name": "PQC library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "pqc"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "package.json"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "npm dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "@noble/post-quantum (noble post-quantum)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b4cf504e-5620-459a-9dd5-da3f55b158ad",
+      "bom-ref": "crypto/algorithm/rsa",
       "name": "RSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/pkcs1.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "rsa"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/pkcs1.js",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "src/crypto/public_key/rsa.js",
+            "line": 162,
+            "additionalContext": "source code (4 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -2466,12 +1322,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ef0f7650-909f-4530-9d4c-230fa488b103",
-      "name": "RSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2482,77 +1333,39 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/rsa.js:162"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/rsa.js#L162"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "rsa"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.2.840.113549.1.1.1"
-      }
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "77137420-7f92-4b1c-a555-b660ffbd44e6",
+      "bom-ref": "crypto/algorithm/twofish",
       "name": "Twofish",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/crypto/cipher/twofish.js"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "implemented in a file of this name"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "twofish"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/cipher/twofish.js",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -2563,12 +1376,107 @@
             "decrypt"
           ]
         }
-      }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_reduced"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "twofish"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "f0e41d30-4ff6-4ee6-b412-3ba962a08bcb",
+      "bom-ref": "crypto/algorithm/x25519",
       "name": "X25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/crypto/crypto.js",
+            "line": 67,
+            "additionalContext": "source code (12 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/elliptic/ecdh.js",
+            "line": 92,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/elliptic/ecdh_x.js",
+            "line": 16,
+            "additionalContext": "source code (21 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/elliptic/oid_curves.js",
+            "line": 189,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/crypto/public_key/post_quantum/kem/ecc_kem.js",
+            "line": 9,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "src/enums.d.ts",
+            "line": 77,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "src/enums.js",
+            "line": 93,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/key/helper.js",
+            "line": 425,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "src/message.js",
+            "line": 367,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/packet/public_key_encrypted_session_key.js",
+            "line": 27,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "curve": "X25519",
+          "ellipticCurve": "other/Curve25519",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2579,541 +1487,338 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/crypto.js:67"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/crypto.js#L67"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (12 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
           "value": "x25519"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.3.101.110"
-      }
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "not_listed"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "bceff2e2-dfbe-4f57-a58e-1abd9492f85e",
-      "name": "X25519",
+      "bom-ref": "crypto/protocol/openpgp",
+      "name": "OpenPGP",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/openpgp.js",
+            "additionalContext": "implemented in a file of this name"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other"
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/ecdh.js:92"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/elliptic/ecdh.js#L92"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
-          "value": "x25519"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
+          "value": "openpgp"
         },
-        "oid": "1.3.101.110"
-      }
+        {
+          "name": "qsi:confidence",
+          "value": "low"
+        }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "aa8cbae8-e34e-4511-b2de-b7c02f997772",
-      "name": "X25519",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves",
+      "group": "@noble",
+      "name": "curves",
+      "purl": "pkg:npm/%40noble/curves",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json",
+            "additionalContext": "requires ^2.4.0"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/ecdh_x.js:16"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/elliptic/ecdh_x.js#L16"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (21 reference(s))"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.110"
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "a3934871-c9cc-476a-9dbb-99417ba94a2e",
-      "name": "X25519",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@2.4.0",
+      "group": "@noble",
+      "name": "curves",
+      "version": "2.4.0",
+      "purl": "pkg:npm/%40noble/curves@2.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/elliptic/oid_curves.js:189"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/elliptic/oid_curves.js#L189"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:library",
+          "value": "noble-curves"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.110"
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "de4f03b5-66e2-44b6-a395-9903988ee874",
-      "name": "X25519",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes",
+      "group": "@noble",
+      "name": "hashes",
+      "purl": "pkg:npm/%40noble/hashes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json",
+            "additionalContext": "requires ^2.4.0"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/crypto/public_key/post_quantum/kem/ecc_kem.js:9"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/crypto/public_key/post_quantum/kem/ecc_kem.js#L9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
+          "name": "qsi:library",
+          "value": "noble-hashes"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.110"
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "957fcd01-cfa6-40fd-8911-8e49e82e33e4",
-      "name": "X25519",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/hashes@2.4.0",
+      "group": "@noble",
+      "name": "hashes",
+      "version": "2.4.0",
+      "purl": "pkg:npm/%40noble/hashes@2.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/enums.d.ts:77"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/enums.d.ts#L77"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
+          "name": "qsi:library",
+          "value": "noble-hashes"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.110"
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "cf6d022e-dca2-4f01-86f9-dc382a5f4dac",
-      "name": "X25519",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/post-quantum",
+      "group": "@noble",
+      "name": "post-quantum",
+      "purl": "pkg:npm/%40noble/post-quantum",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json",
+            "additionalContext": "requires ^0.7.1"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "pqc"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/enums.js:93"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/enums.js#L93"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "name": "qsi:library",
+          "value": "noble post-quantum"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.110"
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "4a24a420-b909-443e-a893-c1faa07bf8c0",
-      "name": "X25519",
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/post-quantum@0.7.1",
+      "group": "@noble",
+      "name": "post-quantum",
+      "version": "0.7.1",
+      "purl": "pkg:npm/%40noble/post-quantum@0.7.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
+          "value": "pqc"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "src/key/helper.js:425"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/key/helper.js#L425"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
+          "name": "qsi:library",
+          "value": "noble post-quantum"
         },
         {
           "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.110"
-      }
-    },
+      ]
+    }
+  ],
+  "dependencies": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "84962ea9-4167-4900-b71d-e6eb2a654381",
-      "name": "X25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/message.js:367"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/message.js#L367"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.110"
-      }
-    },
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/3des",
+        "crypto/algorithm/argon2",
+        "crypto/algorithm/blowfish",
+        "crypto/algorithm/cast5",
+        "crypto/algorithm/cbc-mode",
+        "crypto/algorithm/cfb-mode",
+        "crypto/algorithm/cmac",
+        "crypto/algorithm/des",
+        "crypto/algorithm/dsa",
+        "crypto/algorithm/ecdh",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ecdsa-p-256",
+        "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/ed25519",
+        "crypto/algorithm/elgamal",
+        "crypto/algorithm/gcm-mode",
+        "crypto/algorithm/hkdf",
+        "crypto/algorithm/hmac",
+        "crypto/algorithm/idea",
+        "crypto/algorithm/ml-dsa-65",
+        "crypto/algorithm/ml-kem-768",
+        "crypto/algorithm/rsa",
+        "crypto/algorithm/twofish",
+        "crypto/algorithm/x25519",
+        "crypto/protocol/openpgp",
+        "pkg:npm/%40noble/curves",
+        "pkg:npm/%40noble/curves@2.4.0",
+        "pkg:npm/%40noble/hashes",
+        "pkg:npm/%40noble/hashes@2.4.0",
+        "pkg:npm/%40noble/post-quantum",
+        "pkg:npm/%40noble/post-quantum@0.7.1"
+      ]
+    }
+  ],
+  "compositions": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "e98bf330-8939-4f19-9c71-6d15f26d4f2d",
-      "name": "X25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "src/packet/public_key_encrypted_session_key.js:27"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/openpgpjs/openpgpjs/blob/8bc35df4887933a3b2661e3741b33ba5f347b935/src/packet/public_key_encrypted_session_key.js#L27"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519"
-        }
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
       ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "parameterSetIdentifier": "X25519",
-          "curve": "X25519",
-          "ellipticCurve": "other/Curve25519",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.110"
-      }
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

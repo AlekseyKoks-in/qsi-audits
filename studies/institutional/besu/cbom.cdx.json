@@ -1,29 +1,90 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:09885558-23f5-4b47-b213-1f3abce71570",
+  "serialNumber": "urn:uuid:d753c138-7001-4648-b9a6-9305e1d6c293",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T19:37:34Z",
+    "timestamp": "2026-12-25T09:10:05Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.57.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "besu @ 1f1ebc2573e1"
-    }
+      "bom-ref": "system",
+      "name": "besu @ 1f1ebc2573e1",
+      "version": "1f1ebc2573e187a1339887fbc2a859f095029f21",
+      "purl": "pkg:github/besu-eth/besu@1f1ebc2573e187a1339887fbc2a859f095029f21",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/besu-eth/besu"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.57.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "80"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c0b15793-53c6-4937-ba2d-45185247b575",
-      "name": "AES (size set by the key)",
+      "bom-ref": "crypto/algorithm/aes",
+      "name": "AES",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/transport/SharedDiscoveryDemuxHandler.java",
+            "line": 81,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java",
+            "line": 111,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 75,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -32,22 +93,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/transport/SharedDiscoveryDemuxHandler.java:81"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/transport/SharedDiscoveryDemuxHandler.java#L81"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -64,24 +109,36 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "4d98a05a-cd9e-43a8-9c68-077f511f3b0d",
-      "name": "AES (size set by the key)",
+      "bom-ref": "crypto/algorithm/bcrypt",
+      "name": "bcrypt",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/subcommands/PasswordSubCommand.java",
+            "line": 95,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "bcrypt",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -92,112 +149,95 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java:111"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java#L111"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "source_code"
         },
         {
           "name": "qsi:registry_id",
-          "value": "aes"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
+          "value": "bcrypt"
         },
         {
           "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ]
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2024a1af-2516-47e6-a53e-7c8e30b51d6a",
-      "name": "AES (size set by the key)",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java:75"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java#L75"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
+          "value": "not_listed"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "aes"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d799c7b9-0f21-4663-b6be-ec8946770056",
+      "bom-ref": "crypto/algorithm/bls12-381",
       "name": "BLS12-381",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "datatypes/src/main/java/org/hyperledger/besu/datatypes/Address.java",
+            "line": 71,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/gascalculator/OsakaGasCalculator.java",
+            "line": 17,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/gascalculator/PragueGasCalculator.java",
+            "line": 17,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G1AddPrecompiledContract.java",
+            "line": 31,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G1MultiExpPrecompiledContract.java",
+            "line": 36,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G2AddPrecompiledContract.java",
+            "line": 31,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G2MultiExpPrecompiledContract.java",
+            "line": 36,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12MapFp2ToG2PrecompiledContract.java",
+            "line": 32,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12MapFpToG1PrecompiledContract.java",
+            "line": 32,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12PairingPrecompiledContract.java",
+            "line": 36,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/MainnetPrecompiledContracts.java",
+            "line": 170,
+            "additionalContext": "source code (4 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "algorithmFamily": "BLS",
+          "ellipticCurve": "bls/BLS12-381",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -206,22 +246,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "datatypes/src/main/java/org/hyperledger/besu/datatypes/Address.java:71"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/datatypes/src/main/java/org/hyperledger/besu/datatypes/Address.java#L71"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -234,542 +258,34 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "df733a63-6fd5-4eb2-9bbe-83c6b93a90d1",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/gascalculator/OsakaGasCalculator.java:17"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/gascalculator/OsakaGasCalculator.java#L17"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "c0837c2e-20e8-4642-bd06-c402645c2d52",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/gascalculator/PragueGasCalculator.java:17"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/gascalculator/PragueGasCalculator.java#L17"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8db44bed-408b-452c-bfd3-3465c1efa6d2",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G1AddPrecompiledContract.java:31"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G1AddPrecompiledContract.java#L31"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "430af941-4851-494a-b82e-510aafaf021a",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G1MultiExpPrecompiledContract.java:36"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G1MultiExpPrecompiledContract.java#L36"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b87b7388-d591-4a05-8bb8-92edfcca0758",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G2AddPrecompiledContract.java:31"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G2AddPrecompiledContract.java#L31"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "64ddb773-1e68-4672-96dd-dc1306befc5a",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G2MultiExpPrecompiledContract.java:36"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12G2MultiExpPrecompiledContract.java#L36"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3dbc5b97-13fc-4150-8585-b4ec0ec42291",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12MapFp2ToG2PrecompiledContract.java:32"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12MapFp2ToG2PrecompiledContract.java#L32"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2088932a-67b1-4074-885a-a0a48256d542",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12MapFpToG1PrecompiledContract.java:32"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12MapFpToG1PrecompiledContract.java#L32"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "39ab5622-5536-46b3-92d7-f7e23e95f014",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12PairingPrecompiledContract.java:36"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/BLS12PairingPrecompiledContract.java#L36"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1ffe8fca-0df0-4c4c-a405-92f83a9e3c52",
-      "name": "BLS12-381",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/MainnetPrecompiledContracts.java:170"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/MainnetPrecompiledContracts.java#L170"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bls12-381"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "algorithmFamily": "BLS",
-          "ellipticCurve": "bls/BLS12-381",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cb54743e-570b-4220-9911-af85d8169cd1",
+      "bom-ref": "crypto/algorithm/bn254-alt_bn128",
       "name": "BN254 (alt_bn128)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java",
+            "line": 66,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "ellipticCurve": "bn/bn254",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -778,22 +294,6 @@
         {
           "name": "qsi:classical_status",
           "value": "deprecated"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java:66"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java#L66"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -806,21 +306,47 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other",
-          "ellipticCurve": "bn/bn254",
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "88a78f4d-2e91-49e6-ba2f-78277ace63bd",
+      "bom-ref": "crypto/algorithm/ctr-mode",
       "name": "CTR mode",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/transport/SharedDiscoveryDemuxHandler.java",
+            "line": 81,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java",
+            "line": 119,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 75,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "mode": "ctr",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -829,22 +355,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/transport/SharedDiscoveryDemuxHandler.java:81"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/transport/SharedDiscoveryDemuxHandler.java#L81"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -857,117 +367,57 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "13213b79-c410-4227-9caa-e94ffc53f18c",
-      "name": "CTR mode",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java:119"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java#L119"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "mode-ctr"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other"
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "6f61f08f-bb60-4895-a2b5-e6220e9c433c",
-      "name": "CTR mode",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java:75"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java#L75"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "mode-ctr"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "other"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cf43e7e7-29c5-4668-8b1d-e671c2e79204",
+      "bom-ref": "crypto/algorithm/ecdh",
       "name": "ECDH",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/AbstractSECP256.java",
+            "line": 171,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java",
+            "line": 93,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crypto/plugin-api/src/main/java/org/hyperledger/besu/plugin/services/securitymodule/SecurityModule.java",
+            "line": 75,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crypto/services/src/main/java/org/hyperledger/besu/cryptoservices/KeyPairSecurityModule.java",
+            "line": 87,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java",
+            "line": 174,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -976,22 +426,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/AbstractSECP256.java:171"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/AbstractSECP256.java#L171"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1008,746 +442,36 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6019c0d3-443e-48c5-9abf-fb3ee947d838",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java:93"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java#L93"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ce5efaca-7d7e-4733-900c-039d9b295cc6",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/plugin-api/src/main/java/org/hyperledger/besu/plugin/services/securitymodule/SecurityModule.java:75"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/plugin-api/src/main/java/org/hyperledger/besu/plugin/services/securitymodule/SecurityModule.java#L75"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3d6ba5bc-a2b0-4eb7-815f-524f3a2c5438",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/services/src/main/java/org/hyperledger/besu/cryptoservices/KeyPairSecurityModule.java:87"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/services/src/main/java/org/hyperledger/besu/cryptoservices/KeyPairSecurityModule.java#L87"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0bc0c71e-e519-4e6e-a863-dc370f019158",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java:174"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java#L174"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2188fd56-c187-4981-b6ff-8f07aec8d3ac",
+      "bom-ref": "crypto/algorithm/ecdsa",
       "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java:1546"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java#L1546"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "47ed3e94-0b8a-46d8-b6c5-d4b1453f39a9",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java:45"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java#L45"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "bdc1ab63-47f2-4f15-b0d0-9f6586bbc7d1",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java:54"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java#L54"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ef7b2a88-3ee4-4201-904b-73f6cf9c4869",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/src/main/java/org/hyperledger/besu/cli/options/NativeLibraryOptions.java:63"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/app/src/main/java/org/hyperledger/besu/cli/options/NativeLibraryOptions.java#L63"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4ea3afed-c5b2-4dbd-95d7-cea3b4fbaa54",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/src/main/java/org/hyperledger/besu/cli/options/P2PDiscoveryOptions.java:91"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/app/src/main/java/org/hyperledger/besu/cli/options/P2PDiscoveryOptions.java#L91"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "012f8fc5-db86-4e7b-a162-b3254aae3479",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/build.gradle:55"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/build.gradle#L55"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "86f5c66e-cb55-4ad0-9d1f-a96997d7e30a",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/build.gradle:56"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/build.gradle#L56"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "971e7ece-9910-47fa-a80f-e8f76fc0b006",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/AbstractSECP256.java:376"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/AbstractSECP256.java#L376"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/AbstractSECP256.java",
+            "line": 376,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java",
+            "line": 213,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java",
+            "line": 142,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1760,12 +484,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e4cd6959-03e9-4f4a-b4d9-f42670fda566",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1774,86 +493,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java:18"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java#L18"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (9 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "11c9db80-06de-41ed-8b2c-e2381a41164a",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java:213"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java#L213"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1870,68 +509,61 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6a02c4ef-d312-4a5c-ba87-aec367efc3a5",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256R1.java:17"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256R1.java#L17"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256",
+      "name": "ECDSA-P-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java",
+            "line": 1546,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java",
+            "line": 54,
+            "additionalContext": "source code (5 reference(s))"
+          },
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/options/NativeLibraryOptions.java",
+            "line": 63,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crypto/algorithms/build.gradle",
+            "line": 56,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256R1.java",
+            "line": 17,
+            "additionalContext": "source code (6 reference(s))"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java",
+            "line": 30,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/P256VerifyPrecompiledContract.java",
+            "line": 45,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "platform/build.gradle",
+            "line": 177,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -1948,12 +580,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4e8e55a0-79fa-4f1a-9bb5-099043f432db",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1962,22 +589,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java:27"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java#L27"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1993,9 +604,77 @@
         },
         {
           "name": "qsi:itsp40111",
-          "value": "not_listed"
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java",
+            "line": 45,
+            "additionalContext": "source code (5 reference(s))"
+          },
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/options/P2PDiscoveryOptions.java",
+            "line": 91,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crypto/algorithms/build.gradle",
+            "line": 55,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java",
+            "line": 18,
+            "additionalContext": "source code (9 reference(s))"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java",
+            "line": 27,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/build.gradle",
+            "line": 1,
+            "additionalContext": "Ethereum and EVM chains transaction signatures (per-chain code)"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java",
+            "line": 285,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/dns/EthereumNodeRecord.java",
+            "line": 104,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "evm/build.gradle",
+            "line": 53,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java",
+            "line": 24,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "platform/build.gradle",
+            "line": 176,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -2012,12 +691,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "fd64490c-bd5c-4bea-a72f-e4c33092262c",
-      "name": "ECDSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2026,22 +700,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java:30"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java#L30"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -2057,603 +715,41 @@
         },
         {
           "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ab9360a3-668d-4507-a211-a2b777cc5521",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/build.gradle:1"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/build.gradle#L1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "Ethereum and EVM chains transaction signatures (per-chain code)"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
+          "value": "not_listed"
         },
         {
           "name": "qsi:source",
           "value": "chain_map"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "55e91ce8-a4a1-493e-b3b2-a8cf8cbaf039",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java:285"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java#L285"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "2c9c01c5-79a2-4ce2-b71f-7bfda6c049ad",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/dns/EthereumNodeRecord.java:104"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/dns/EthereumNodeRecord.java#L104"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "1f96e41c-3007-4dc1-a2c3-4d269774cf2c",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/build.gradle:53"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/build.gradle#L53"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "67994bb0-870d-4179-8b87-7d33fd7528c5",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java:142"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java#L142"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6318e646-7dee-472b-b207-38095a07402c",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java:24"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java#L24"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "92468468-4b3b-4378-80d5-f70254a690cb",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/P256VerifyPrecompiledContract.java:45"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/P256VerifyPrecompiledContract.java#L45"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cfa1904b-a802-4fad-a02d-903d0387fbf0",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "platform/build.gradle:176"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/platform/build.gradle#L176"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256k1",
-          "curve": "secp256k1",
-          "ellipticCurve": "secg/secp256k1",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.132.0.10"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "dd0b2af2-2770-4e91-b08d-3fed7eb9c3a3",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "platform/build.gradle:177"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/platform/build.gradle#L177"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "P-256",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "02939f00-8604-487f-a66d-ad3510bf8649",
+      "bom-ref": "crypto/algorithm/hmac",
       "name": "HMAC",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 73,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2662,22 +758,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java:73"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java#L73"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -2694,23 +774,171 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "mac",
-          "algorithmFamily": "HMAC",
-          "cryptoFunctions": [
-            "tag"
-          ]
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "919d8755-bb8c-4fd0-a9ba-6efb7538c585",
+      "bom-ref": "crypto/algorithm/keccak-256",
       "name": "Keccak-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/Hash.java",
+            "line": 94,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "datatypes/src/main/java/org/hyperledger/besu/datatypes/Address.java",
+            "line": 158,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "datatypes/src/main/java/org/hyperledger/besu/datatypes/Hash.java",
+            "line": 80,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "datatypes/src/main/java/org/hyperledger/besu/datatypes/LogsBloomFilter.java",
+            "line": 236,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/Web3Sha3.java",
+            "line": 62,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/SyncBlockBody.java",
+            "line": 135,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/Transaction.java",
+            "line": 857,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/BodyValidation.java",
+            "line": 122,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/inclusionlist/InclusionListTransactions.java",
+            "line": 70,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/NodeRecordManager.java",
+            "line": 520,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/PeerTable.java",
+            "line": 64,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/packet/PacketFactory.java",
+            "line": 97,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/CompositePeerDiscoveryAgentFactory.java",
+            "line": 125,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/dns/DNSResolver.java",
+            "line": 305,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/peers/DefaultPeerId.java",
+            "line": 43,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/peers/PeerId.java",
+            "line": 35,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/HandshakeSecrets.java",
+            "line": 48,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java",
+            "line": 229,
+            "additionalContext": "source code (6 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/InitiatorHandshakeMessageV4.java",
+            "line": 85,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/MerkleTrie.java",
+            "line": 35,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/patricia/BranchNode.java",
+            "line": 163,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/patricia/ExtensionNode.java",
+            "line": 148,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/patricia/LeafNode.java",
+            "line": 144,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/operation/Create2Operation.java",
+            "line": 64,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/operation/Keccak256Operation.java",
+            "line": 50,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java",
+            "line": 147,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/v2/operation/Create2OperationV2.java",
+            "line": 61,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "evm/src/main/java/org/hyperledger/besu/evm/v2/operation/Keccak256OperationV2.java",
+            "line": 52,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -2719,22 +947,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/Hash.java:94"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/Hash.java#L94"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -2747,1482 +959,38 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "261fb2e5-e4aa-4b47-9bcc-c557fe2c6767",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "datatypes/src/main/java/org/hyperledger/besu/datatypes/Address.java:158"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/datatypes/src/main/java/org/hyperledger/besu/datatypes/Address.java#L158"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "dc083afb-df3c-4dcd-9ff0-ba642b3efd56",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "datatypes/src/main/java/org/hyperledger/besu/datatypes/Hash.java:80"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/datatypes/src/main/java/org/hyperledger/besu/datatypes/Hash.java#L80"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3f6fddc3-7bfa-4666-bd06-91fc4eada9ba",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "datatypes/src/main/java/org/hyperledger/besu/datatypes/LogsBloomFilter.java:236"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/datatypes/src/main/java/org/hyperledger/besu/datatypes/LogsBloomFilter.java#L236"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cc8de987-1e3e-4f10-b16c-6d2f89fd4324",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/Web3Sha3.java:62"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/Web3Sha3.java#L62"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3e95caff-1189-4fa9-a2e9-803865d109e8",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/SyncBlockBody.java:135"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/SyncBlockBody.java#L135"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a5d4faf8-8ce8-4e7c-bcc4-5e00cf5ccc8c",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/Transaction.java:857"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/Transaction.java#L857"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b96cb97a-ab82-41e1-b47a-2d270ef12b8a",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/BodyValidation.java:122"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/BodyValidation.java#L122"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "5dc9439c-3603-478d-a2f8-99c62d3657da",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/inclusionlist/InclusionListTransactions.java:70"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/inclusionlist/InclusionListTransactions.java#L70"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "a5d7e6c6-658b-47b4-9f16-cbd733c34682",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/NodeRecordManager.java:520"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/NodeRecordManager.java#L520"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4f2e6ddf-6d01-4acf-989c-e1b4c0c8694e",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/PeerTable.java:64"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/PeerTable.java#L64"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ffdaa184-b153-4320-823a-3e00540ee21d",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/packet/PacketFactory.java:97"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/packet/PacketFactory.java#L97"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (4 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "34481e02-8f43-4a5f-bc68-fad6e222d514",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/CompositePeerDiscoveryAgentFactory.java:125"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/CompositePeerDiscoveryAgentFactory.java#L125"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e7b6b083-e6d0-4afd-9e3d-17e3ba43a303",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/dns/DNSResolver.java:305"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/dns/DNSResolver.java#L305"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "22430661-bb68-49ec-b0b9-f51946002287",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/peers/DefaultPeerId.java:43"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/peers/DefaultPeerId.java#L43"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c7e0e724-f804-4d09-b9c9-17f579394192",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/peers/PeerId.java:35"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/peers/PeerId.java#L35"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "ee5eaa58-5667-4f07-935c-dc7d8272a3de",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/HandshakeSecrets.java:48"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/HandshakeSecrets.java#L48"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6d308c11-4ae2-4d63-8cfe-bcef90db5d6a",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java:229"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java#L229"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (6 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7c777227-c92f-433b-8f48-55286dc526dd",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/InitiatorHandshakeMessageV4.java:85"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/InitiatorHandshakeMessageV4.java#L85"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "95b38ec8-0a83-4158-a77e-bfd2ee9bee89",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/MerkleTrie.java:35"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/MerkleTrie.java#L35"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c52c7b01-7a0d-4e03-b17d-42dc76413b9a",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/patricia/BranchNode.java:163"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/patricia/BranchNode.java#L163"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c1095f3b-44e6-4fb8-83c2-38b37e9b6749",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/patricia/ExtensionNode.java:148"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/patricia/ExtensionNode.java#L148"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "7ba19b68-4469-4b77-853c-7685269ec963",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/patricia/LeafNode.java:144"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/trie/src/main/java/org/hyperledger/besu/ethereum/trie/patricia/LeafNode.java#L144"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "85842e44-c0ce-4d4d-b129-0dc17a552931",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/operation/Create2Operation.java:64"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/operation/Create2Operation.java#L64"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f182e46a-7a28-4777-b0c6-757b6d26f8f3",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/operation/Keccak256Operation.java:50"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/operation/Keccak256Operation.java#L50"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6f0cbe49-ed91-418a-97f2-ed3881aa70eb",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java:147"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java#L147"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "c3f7c460-987b-4873-a153-8555c4917d37",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/v2/operation/Create2OperationV2.java:61"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/v2/operation/Create2OperationV2.java#L61"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "6ba2dfba-e895-4cbe-8e5b-c15f2aeab4ab",
-      "name": "Keccak-256",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "evm/src/main/java/org/hyperledger/besu/evm/v2/operation/Keccak256OperationV2.java:52"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/evm/src/main/java/org/hyperledger/besu/evm/v2/operation/Keccak256OperationV2.java#L52"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "keccak-256"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "69f421e3-7d05-42d0-a4d5-51edeaed6597",
+      "bom-ref": "crypto/algorithm/rsa",
       "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java",
+            "line": 107,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4231,22 +999,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java:107"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java#L107"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "key generation"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
         },
         {
           "name": "qsi:source",
@@ -4258,18 +1010,36 @@
         },
         {
           "name": "qsi:cnsa2",
-          "value": "outside"
+          "value": "parameter"
         },
         {
           "name": "qsi:itsp40111",
-          "value": "recommended"
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java",
+            "line": 107,
+            "additionalContext": "key generation"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
-          "parameterSetIdentifier": "2048-bit",
+          "parameterSetIdentifier": "2048",
           "cryptoFunctions": [
             "sign",
             "verify"
@@ -4278,12 +1048,7 @@
           "nistQuantumSecurityLevel": 0
         },
         "oid": "1.2.840.113549.1.1.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "aac04b49-4201-43f4-9fd3-319bd07e0ee6",
-      "name": "RSA",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4292,22 +1057,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java:107"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java#L107"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4319,30 +1068,55 @@
         },
         {
           "name": "qsi:cnsa2",
-          "value": "parameter"
+          "value": "outside"
         },
         {
           "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
+          "value": "recommended"
         },
-        "oid": "1.2.840.113549.1.1.1"
-      }
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "9c9d84ec-bae8-42bd-80e4-07f0818a46bb",
-      "name": "SHA-2",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java",
+            "line": 118,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/MainnetBlobsValidator.java",
+            "line": 247,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 71,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -4351,22 +1125,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java:118"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java#L118"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -4383,197 +1141,44 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "510cba85-2374-4c2a-b792-b1211686cef3",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/MainnetBlobsValidator.java:247"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/MainnetBlobsValidator.java#L247"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
+      ]
+    }
+  ],
+  "dependencies": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "5bc035f7-9e74-4b1b-ae3c-040afb05ede5",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java:71"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java#L71"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/aes",
+        "crypto/algorithm/bcrypt",
+        "crypto/algorithm/bls12-381",
+        "crypto/algorithm/bn254-alt_bn128",
+        "crypto/algorithm/ctr-mode",
+        "crypto/algorithm/ecdh",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ecdsa-p-256",
+        "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/hmac",
+        "crypto/algorithm/keccak-256",
+        "crypto/algorithm/rsa",
+        "crypto/algorithm/rsa-2048",
+        "crypto/algorithm/sha-256"
+      ]
+    }
+  ],
+  "compositions": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "7157a47f-0612-4a09-b4c5-215dae6c4f11",
-      "name": "bcrypt",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_margin"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "app/src/main/java/org/hyperledger/besu/cli/subcommands/PasswordSubCommand.java:95"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/besu-eth/besu/blob/1f1ebc2573e187a1339887fbc2a859f095029f21/app/src/main/java/org/hyperledger/besu/cli/subcommands/PasswordSubCommand.java#L95"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "bcrypt"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "not_listed"
-        }
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
       ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kdf",
-          "algorithmFamily": "bcrypt",
-          "cryptoFunctions": [
-            "keyderive"
-          ]
-        }
-      }
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

@@ -1,29 +1,84 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:907e04ab-d033-42ce-b701-91e02eb771f8",
+  "serialNumber": "urn:uuid:bad597ff-0a70-4b49-9a8f-7acba8f8428f",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T19:54:30Z",
+    "timestamp": "2026-12-25T09:10:09Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.57.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "hyperledger-fabric @ 13ef9e5ee594"
-    }
+      "bom-ref": "system",
+      "name": "hyperledger-fabric @ 13ef9e5ee594",
+      "version": "13ef9e5ee59466b152c8fe65b3a095234de671f7",
+      "purl": "pkg:github/hyperledger/fabric@13ef9e5ee59466b152c8fe65b3a095234de671f7",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/hyperledger/fabric"
+        }
+      ],
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.57.0"
+        },
+        {
+          "name": "qsi:permalink_template",
+          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/{location}#L{line}"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "46"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "0fc2ad62-9a00-4967-8f5c-384988bc98b2",
+      "bom-ref": "crypto/algorithm/aes-128",
       "name": "AES-128",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "internal/pkg/comm/config.go",
+            "line": 48,
+            "additionalContext": "source code (3 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.2"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -32,22 +87,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/pkg/comm/config.go:48"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/pkg/comm/config.go#L48"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -64,163 +103,42 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "block-cipher",
-          "algorithmFamily": "AES",
-          "parameterSetIdentifier": "AES-128",
-          "cryptoFunctions": [
-            "encrypt",
-            "decrypt"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 1
-        },
-        "oid": "2.16.840.1.101.3.4.1.2"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "be56d17f-267a-4367-b130-8e405c199f4c",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "go.mod:108"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/go.mod#L108"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "Go dependency"
         },
         {
           "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "golang.org/x/crypto (Go x/crypto)"
+          "value": "medium"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "b8da9fbf-b88f-4fa2-b0a6-e66b0aa7500a",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "go.mod:23"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/go.mod#L23"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "Go dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "github.com/miekg/pkcs11 (PKCS#11 bindings (HSM access))"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "07e50dd4-932a-4ff2-a786-6f24c03b99d7",
-      "name": "Crypto library",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "tools/go.mod:265"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/tools/go.mod#L265"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "Go dependency"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "golang.org/x/crypto (Go x/crypto)"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "unknown"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "2a89e554-d245-41df-86cf-c351200d6027",
+      "bom-ref": "crypto/algorithm/ecdh",
       "name": "ECDH",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "common/crypto/tlsgen/key.go",
+            "line": 125,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "internal/cryptogen/ca/ca.go",
+            "line": 176,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -229,22 +147,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "common/crypto/tlsgen/key.go:125"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/common/crypto/tlsgen/key.go#L125"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -261,82 +163,84 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "e10213cb-5161-4423-9b93-21bd296fdfcc",
-      "name": "ECDH",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/cryptogen/ca/ca.go:176"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/cryptogen/ca/ca.go#L176"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdh"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "key-agree",
-          "algorithmFamily": "ECDH",
-          "cryptoFunctions": [
-            "keygen"
-          ],
-          "nistQuantumSecurityLevel": 0
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "52ac07eb-29d3-499f-81a4-c6ecd5bf9e90",
+      "bom-ref": "crypto/algorithm/ecdsa",
       "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cmd/common/signer/signer.go",
+            "line": 11,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "common/crypto/sanitize.go",
+            "line": 10,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "common/crypto/tlsgen/key.go",
+            "line": 11,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "integration/nwo/signingid.go",
+            "line": 10,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "integration/pkcs11/p11key.go",
+            "line": 11,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "internal/cryptogen/ca/ca.go",
+            "line": 10,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "internal/cryptogen/csp/csp.go",
+            "line": 10,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "internal/cryptogen/msp/msp.go",
+            "line": 10,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "msp/cert.go",
+            "line": 21,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "orderer/common/cluster/util.go",
+            "line": 12,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -345,22 +249,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "cmd/common/signer/signer.go:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/cmd/common/signer/signer.go#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -377,86 +265,48 @@
         {
           "name": "qsi:itsp40111",
           "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "d7700b24-1964-490f-a83e-daebfa355a5a",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "common/crypto/sanitize.go:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/common/crypto/sanitize.go#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256",
+      "name": "ECDSA-P-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sampleconfig/msp/cacerts/cacert.pem",
+            "line": 1,
+            "additionalContext": "X.509 certificate public key"
+          },
+          {
+            "location": "sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem",
+            "line": 1,
+            "additionalContext": "X.509 certificate public key"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
           "algorithmFamily": "ECDSA",
+          "parameterSetIdentifier": "P-256",
+          "curve": "P-256",
+          "ellipticCurve": "nist/P-256",
           "cryptoFunctions": [
             "sign",
             "verify"
           ],
+          "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "41c1028b-dcf8-4e3a-9f83-ad904047ecab",
-      "name": "ECDSA",
+        "oid": "1.2.840.10045.3.1.7"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -465,498 +315,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "common/crypto/tlsgen/key.go:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/common/crypto/tlsgen/key.go#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "841fa80c-6019-41ac-a830-2a7bad33c414",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "integration/nwo/signingid.go:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/integration/nwo/signingid.go#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "18171f3f-5d65-4638-842c-fe7a32adafeb",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "integration/pkcs11/p11key.go:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/integration/pkcs11/p11key.go#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4a695b1f-c954-4703-be86-6c32cdef76a4",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/cryptogen/ca/ca.go:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/cryptogen/ca/ca.go#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0b1e1655-a10b-45b7-9252-c17abf1691c5",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/cryptogen/csp/csp.go:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/cryptogen/csp/csp.go#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "57b833fa-b193-4cfe-8849-9d4407997b85",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/cryptogen/msp/msp.go:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/cryptogen/msp/msp.go#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9fff0375-783a-438b-bbcf-150e930bf570",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "msp/cert.go:21"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/msp/cert.go#L21"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "072a5f4b-3508-4c89-9486-ddc0f5871ed4",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "orderer/common/cluster/util.go:12"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/orderer/common/cluster/util.go#L12"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ecdsa"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.2.840.10045.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9adba642-0732-41f3-894a-407b7a5d66db",
-      "name": "ECDSA",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "sampleconfig/msp/cacerts/cacert.pem (line 1) — ca.org1.example.com"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "X.509 certificate public key"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
         },
         {
           "name": "qsi:source",
@@ -973,30 +331,44 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-with-sha256",
+      "name": "ecdsa-with-SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sampleconfig/msp/cacerts/cacert.pem",
+            "line": 1,
+            "additionalContext": "certificate signature"
+          },
+          {
+            "location": "sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem",
+            "line": 1,
+            "additionalContext": "certificate signature"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
           "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256r1",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
           "cryptoFunctions": [
             "sign",
             "verify"
           ],
-          "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "32e837a5-013c-4ebf-b690-8741e35c521d",
-      "name": "ECDSA",
+        "oid": "1.2.840.10045.4.3.2"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1005,18 +377,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem (line 1) — Org2-child1"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "X.509 certificate public key"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
         },
         {
           "name": "qsi:source",
@@ -1027,22 +387,41 @@
           "value": "ecdsa"
         },
         {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
+          "name": "qsi:confidence",
+          "value": "high"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519",
+      "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cmd/common/signer/signer.go",
+            "line": 103,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "integration/nwo/signingid.go",
+            "line": 72,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "internal/cryptogen/csp/csp.go",
+            "line": 87,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
-          "algorithmFamily": "ECDSA",
-          "parameterSetIdentifier": "secp256r1",
-          "curve": "P-256",
-          "ellipticCurve": "nist/P-256",
+          "algorithmFamily": "EdDSA",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
           "cryptoFunctions": [
             "sign",
             "verify"
@@ -1050,13 +429,8 @@
           "classicalSecurityLevel": 128,
           "nistQuantumSecurityLevel": 0
         },
-        "oid": "1.2.840.10045.3.1.7"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "8c6b10b6-6a72-4b32-baa1-008603921d24",
-      "name": "Ed25519",
+        "oid": "1.3.101.112"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1065,22 +439,6 @@
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "cmd/common/signer/signer.go:103"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/cmd/common/signer/signer.go#L103"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1097,158 +455,37 @@
         {
           "name": "qsi:itsp40111",
           "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "07a6dff1-cd71-45b5-9319-f00378ed7def",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "integration/nwo/signingid.go:72"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/integration/nwo/signingid.go#L72"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (1 reference(s))"
         },
         {
           "name": "qsi:confidence",
           "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "ced11324-6ba9-47c7-a8d1-5b8ce309c574",
-      "name": "Ed25519",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "vulnerable_shor"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/cryptogen/csp/csp.go:87"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/cryptogen/csp/csp.go#L87"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "ed25519"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "algorithmFamily": "EdDSA",
-          "parameterSetIdentifier": "Ed25519",
-          "curve": "Ed25519",
-          "ellipticCurve": "other/Ed25519",
-          "cryptoFunctions": [
-            "sign",
-            "verify"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 0
-        },
-        "oid": "1.3.101.112"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "055f87b4-3ce9-4f32-87e7-78fda409978c",
+      "bom-ref": "crypto/algorithm/md5",
       "name": "MD5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "common/deliverclient/orderers/connection.go",
+            "line": 11,
+            "additionalContext": "source code (2 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "MD5",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -1257,22 +494,6 @@
         {
           "name": "qsi:classical_status",
           "value": "broken"
-        },
-        {
-          "name": "qsi:location",
-          "value": "common/deliverclient/orderers/connection.go:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/common/deliverclient/orderers/connection.go#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
         },
         {
           "name": "qsi:source",
@@ -1285,1511 +506,564 @@
         {
           "name": "qsi:cnsa2",
           "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
-      ],
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "common/crypto/tlsgen/key.go",
+            "line": 14,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "common/deliverclient/orderers/connection.go",
+            "line": 12,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "common/ledger/blkstorage/blkstoragetest/blkstoragetest.go",
+            "line": 10,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "common/util/net.go",
+            "line": 11,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "core/endorser/msgvalidation.go",
+            "line": 10,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "integration/nwo/signingid.go",
+            "line": 13,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "internal/cryptogen/ca/ca.go",
+            "line": 13,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "orderer/common/cluster/util.go",
+            "line": 14,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "orderer/consensus/etcdraft/node.go",
+            "line": 11,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "orderer/consensus/smartbft/util.go",
+            "line": 11,
+            "additionalContext": "source code (5 reference(s)); confidence medium"
+          },
+          {
+            "location": "protoutil/blockutils.go",
+            "line": 11,
+            "additionalContext": "source code (3 reference(s)); confidence medium"
+          },
+          {
+            "location": "protoutil/proputils.go",
+            "line": 10,
+            "additionalContext": "source code (2 reference(s)); confidence medium"
+          },
+          {
+            "location": "protoutil/txutils.go",
+            "line": 11,
+            "additionalContext": "source code (3 reference(s)); confidence medium"
+          },
+          {
+            "location": "sampleconfig/msp/cacerts/cacert.pem",
+            "line": 1,
+            "additionalContext": "certificate signature hash"
+          },
+          {
+            "location": "sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem",
+            "line": 1,
+            "additionalContext": "certificate signature hash"
+          }
+        ]
+      },
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "hash",
-          "algorithmFamily": "MD5",
+          "algorithmFamily": "SHA-2",
+          "parameterSetIdentifier": "256",
           "cryptoFunctions": [
             "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_reduced"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:source",
+          "value": "certificates"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519mlkem768",
+      "name": "X25519MLKEM768",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "common/fabhttp/tls.go",
+            "line": 43,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "gossip/util/grpc.go",
+            "line": 58,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "integration/nwo/network.go",
+            "line": 1448,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "integration/nwo/operational_client.go",
+            "line": 49,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "internal/osnadmin/httpclient.go",
+            "line": 17,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "internal/pkg/comm/config.go",
+            "line": 226,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "internal/pkg/comm/connection.go",
+            "line": 72,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "internal/pkg/comm/creds.go",
+            "line": 72,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "internal/pkg/comm/server.go",
+            "line": 89,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "hybrid"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "tls_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "x25519mlkem768"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "conditional"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "unconfirmed"
+        },
+        {
+          "name": "qsi:itsp40062",
+          "value": "tls_group:deferred"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/sampleconfig-msp-cacerts-cacert.pem-l1",
+      "name": "ca.org1.example.com",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sampleconfig/msp/cacerts/cacert.pem",
+            "line": 1,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFormat": "X.509",
+          "subjectName": "ca.org1.example.com",
+          "relatedCryptographicAssets": [
+            {
+              "type": "publicKey",
+              "ref": "crypto/key/sampleconfig-msp-cacerts-cacert.pem-l1"
+            },
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ecdsa-with-sha256"
+            }
           ]
-        },
-        "oid": "1.2.840.113549.2.5"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "962fa105-1d29-41ea-977e-6036444a0cd0",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "common/crypto/tlsgen/key.go:14"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/common/crypto/tlsgen/key.go#L14"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "bc7924b2-c0ba-4de5-b288-e2346be5fe5c",
-      "name": "SHA-2",
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "common/deliverclient/orderers/connection.go:12"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/common/deliverclient/orderers/connection.go#L12"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "afe17077-2dff-4de7-90b6-1a98825b7275",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "common/ledger/blkstorage/blkstoragetest/blkstoragetest.go:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/common/ledger/blkstorage/blkstoragetest/blkstoragetest.go#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "3373574c-1eb9-47dc-8a56-3526f570f265",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "common/util/net.go:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/common/util/net.go#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "34cde6d7-d69e-4179-a060-dd49497c24d3",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "core/endorser/msgvalidation.go:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/core/endorser/msgvalidation.go#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "abfd7f86-55c9-4347-bb81-214a4cced2b8",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "integration/nwo/signingid.go:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/integration/nwo/signingid.go#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "59cdd13f-d2d2-466a-8bcb-7f638c36e827",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/cryptogen/ca/ca.go:13"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/cryptogen/ca/ca.go#L13"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b7b9cc59-919b-4a25-8f47-d713fbd4ac1e",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "orderer/common/cluster/util.go:14"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/orderer/common/cluster/util.go#L14"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "b3e8c23e-70b5-4b8e-ab13-d8b7f4406c1f",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "orderer/consensus/etcdraft/node.go:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/orderer/consensus/etcdraft/node.go#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "76400b44-b59b-4e2a-8ea6-d97d16ac3fd0",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "orderer/consensus/smartbft/util.go:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/orderer/consensus/smartbft/util.go#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (5 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "9bdd419d-41d5-4f5b-94f5-a9abd92a0e34",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "protoutil/blockutils.go:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/protoutil/blockutils.go#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "f17b95d7-da97-4c4b-b431-53a20ea15f96",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "protoutil/proputils.go:10"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/protoutil/proputils.go#L10"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (2 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "0ead438b-e9b6-4652-9729-3f180fb122fd",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "protoutil/txutils.go:11"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/protoutil/txutils.go#L11"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "source code (3 reference(s))"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "4e2ccb41-a636-465e-ad13-bcc54ba61ee0",
-      "name": "SHA-2",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "sampleconfig/msp/cacerts/cacert.pem (line 1)"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "certificate signature hash"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
         },
         {
           "name": "qsi:source",
           "value": "certificates"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
+          "name": "qsi:confidence",
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "68b51a6d-4fda-448a-87a9-3ca93800aa47",
-      "name": "SHA-2",
+      "bom-ref": "crypto/certificate/sampleconfig-msp-tlsintermediatecerts-tlsintermediate.pem-l1",
+      "name": "Org2-child1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem",
+            "line": 1,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFormat": "X.509",
+          "subjectName": "Org2-child1",
+          "relatedCryptographicAssets": [
+            {
+              "type": "publicKey",
+              "ref": "crypto/key/sampleconfig-msp-tlsintermediatecerts-tlsintermediate.pem-l1"
+            },
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ecdsa-with-sha256"
+            }
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "grover_reduced"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem (line 1)"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "certificate signature hash"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
         },
         {
           "name": "qsi:source",
           "value": "certificates"
         },
         {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "outside"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "recommended"
+          "name": "qsi:confidence",
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "parameterSetIdentifier": "SHA-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 2
-        },
-        "oid": "2.16.840.1.101.3.4.2.1"
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "f1261403-b2a2-4553-8a2f-68ba2fe4019b",
-      "name": "X25519MLKEM768",
+      "bom-ref": "crypto/key/sampleconfig-msp-cacerts-cacert.pem-l1",
+      "name": "public key of ca.org1.example.com",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sampleconfig/msp/cacerts/cacert.pem",
+            "line": 1,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ecdsa-p-256"
+            }
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "hybrid"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "common/fabhttp/tls.go:43"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/common/fabhttp/tls.go#L43"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          "name": "qsi:source",
+          "value": "certificates"
         },
         {
           "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "tls_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519mlkem768"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "unconfirmed"
-        },
-        {
-          "name": "qsi:itsp40062",
-          "value": "tls_group:deferred"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "parameterSetIdentifier": "X25519MLKEM768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 3
-        }
-      }
+      ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "d2b1b8c6-2fd9-4ec7-960a-324fad5c580c",
-      "name": "X25519MLKEM768",
+      "bom-ref": "crypto/key/sampleconfig-msp-tlsintermediatecerts-tlsintermediate.pem-l1",
+      "name": "public key of Org2-child1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sampleconfig/msp/tlsintermediatecerts/tlsintermediate.pem",
+            "line": 1,
+            "additionalContext": "X.509 certificate"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/ecdsa-p-256"
+            }
+          ]
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "hybrid"
+          "value": "vulnerable_shor"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "gossip/util/grpc.go:58"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/gossip/util/grpc.go#L58"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          "name": "qsi:source",
+          "value": "certificates"
         },
         {
           "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "tls_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519mlkem768"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "unconfirmed"
-        },
-        {
-          "name": "qsi:itsp40062",
-          "value": "tls_group:deferred"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "parameterSetIdentifier": "X25519MLKEM768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 3
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "bf328198-5ee6-46cd-9b6b-a4d0817eca22",
-      "name": "X25519MLKEM768",
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/miekg/pkcs11@v1.1.2",
+      "name": "github.com/miekg/pkcs11",
+      "version": "v1.1.2",
+      "purl": "pkg:golang/github.com/miekg/pkcs11@v1.1.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 23
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "hybrid"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "integration/nwo/network.go:1448"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/integration/nwo/network.go#L1448"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          "name": "qsi:library",
+          "value": "PKCS#11 bindings (HSM access)"
         },
         {
           "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "tls_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519mlkem768"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "unconfirmed"
-        },
-        {
-          "name": "qsi:itsp40062",
-          "value": "tls_group:deferred"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "parameterSetIdentifier": "X25519MLKEM768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 3
-        }
-      }
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "4714795e-1de9-405d-a8cf-3470d26be808",
-      "name": "X25519MLKEM768",
+      "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "name": "golang.org/x/crypto",
+      "version": "v0.58.0",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod",
+            "line": 108
+          },
+          {
+            "location": "tools/go.mod",
+            "line": 265
+          }
+        ]
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
-          "value": "hybrid"
+          "value": "not_applicable"
         },
         {
           "name": "qsi:classical_status",
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "integration/nwo/operational_client.go:49"
+          "name": "qsi:source",
+          "value": "dependencies"
         },
         {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/integration/nwo/operational_client.go#L49"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          "name": "qsi:library",
+          "value": "Go x/crypto"
         },
         {
           "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "tls_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519mlkem768"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "unconfirmed"
-        },
-        {
-          "name": "qsi:itsp40062",
-          "value": "tls_group:deferred"
+          "value": "high"
         }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "parameterSetIdentifier": "X25519MLKEM768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 3
-        }
-      }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/aes-128",
+        "crypto/algorithm/ecdh",
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/ed25519",
+        "crypto/algorithm/md5",
+        "crypto/algorithm/sha-256",
+        "crypto/algorithm/x25519mlkem768",
+        "crypto/certificate/sampleconfig-msp-cacerts-cacert.pem-l1",
+        "crypto/certificate/sampleconfig-msp-tlsintermediatecerts-tlsintermediate.pem-l1",
+        "pkg:golang/github.com/miekg/pkcs11@v1.1.2",
+        "pkg:golang/golang.org/x/crypto@v0.58.0"
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "1455642e-7d44-4d7f-9603-446571adcdce",
-      "name": "X25519MLKEM768",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "hybrid"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/osnadmin/httpclient.go:17"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/osnadmin/httpclient.go#L17"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "tls_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519mlkem768"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "unconfirmed"
-        },
-        {
-          "name": "qsi:itsp40062",
-          "value": "tls_group:deferred"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "parameterSetIdentifier": "X25519MLKEM768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 3
-        }
-      }
+      "ref": "crypto/certificate/sampleconfig-msp-cacerts-cacert.pem-l1",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa-with-sha256",
+        "crypto/key/sampleconfig-msp-cacerts-cacert.pem-l1"
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "8fa330c1-6281-46fe-bb4f-edf542dfeaee",
-      "name": "X25519MLKEM768",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "hybrid"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/pkg/comm/config.go:226"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/pkg/comm/config.go#L226"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "tls_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519mlkem768"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "unconfirmed"
-        },
-        {
-          "name": "qsi:itsp40062",
-          "value": "tls_group:deferred"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "parameterSetIdentifier": "X25519MLKEM768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 3
-        }
-      }
+      "ref": "crypto/certificate/sampleconfig-msp-tlsintermediatecerts-tlsintermediate.pem-l1",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa-with-sha256",
+        "crypto/key/sampleconfig-msp-tlsintermediatecerts-tlsintermediate.pem-l1"
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "d5f53b2c-408c-4b99-a3ae-cf381874edd4",
-      "name": "X25519MLKEM768",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "hybrid"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/pkg/comm/connection.go:72"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/pkg/comm/connection.go#L72"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "tls_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519mlkem768"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "unconfirmed"
-        },
-        {
-          "name": "qsi:itsp40062",
-          "value": "tls_group:deferred"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "parameterSetIdentifier": "X25519MLKEM768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 3
-        }
-      }
+      "ref": "crypto/key/sampleconfig-msp-cacerts-cacert.pem-l1",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa-p-256"
+      ]
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "e26839ab-29ad-4ddd-915f-23afc42002cf",
-      "name": "X25519MLKEM768",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "hybrid"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/pkg/comm/creds.go:72"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/pkg/comm/creds.go#L72"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "tls_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519mlkem768"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "unconfirmed"
-        },
-        {
-          "name": "qsi:itsp40062",
-          "value": "tls_group:deferred"
-        }
-      ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "parameterSetIdentifier": "X25519MLKEM768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 3
-        }
-      }
-    },
+      "ref": "crypto/key/sampleconfig-msp-tlsintermediatecerts-tlsintermediate.pem-l1",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa-p-256"
+      ]
+    }
+  ],
+  "compositions": [
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "96ccd506-2b42-4fe4-a444-f73b92e92d2c",
-      "name": "X25519MLKEM768",
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "hybrid"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:location",
-          "value": "internal/pkg/comm/server.go:89"
-        },
-        {
-          "name": "qsi:url",
-          "value": "https://github.com/hyperledger/fabric/blob/13ef9e5ee59466b152c8fe65b3a095234de671f7/internal/pkg/comm/server.go#L89"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        },
-        {
-          "name": "qsi:source",
-          "value": "tls_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "x25519mlkem768"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "conditional"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "unconfirmed"
-        },
-        {
-          "name": "qsi:itsp40062",
-          "value": "tls_group:deferred"
-        }
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
       ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "kem",
-          "parameterSetIdentifier": "X25519MLKEM768",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "classicalSecurityLevel": 128,
-          "nistQuantumSecurityLevel": 3
-        }
-      }
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }

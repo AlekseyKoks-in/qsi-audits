@@ -1,29 +1,62 @@
 {
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
-  "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e654a5fd-5a3c-4612-a20e-e459feafd8a3",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:73b8682b-e3bc-4468-a482-0848e64c2568",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-10-21T18:06:40Z",
+    "timestamp": "2026-12-25T09:10:09Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.2.0"
+          "version": "1.58.1"
         }
       ]
     },
     "component": {
       "type": "application",
-      "name": "lottery-demo"
-    }
+      "bom-ref": "system",
+      "name": "lottery-demo",
+      "properties": [
+        {
+          "name": "qsi:engine_version",
+          "value": "1.2.0"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qsi:inventory_rows",
+        "value": "1"
+      }
+    ]
   },
   "components": [
     {
       "type": "cryptographic-asset",
-      "bom-ref": "16562f9c-bc92-452a-bc26-9f3e4ed7bf20",
+      "bom-ref": "crypto/algorithm/keccak-256",
       "name": "Keccak-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "Lottery.sol",
+            "line": 9,
+            "additionalContext": "smart contract"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128
+        }
+      },
       "properties": [
         {
           "name": "qsi:quantum_status",
@@ -34,37 +67,41 @@
           "value": "ok"
         },
         {
-          "name": "qsi:location",
-          "value": "Lottery.sol:9"
-        },
-        {
-          "name": "qsi:usage",
-          "value": "smart contract"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "medium"
-        },
-        {
           "name": "qsi:source",
           "value": "solidity"
         },
         {
           "name": "qsi:registry_id",
           "value": "keccak-256"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
         }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "system",
+      "dependsOn": [
+        "crypto/algorithm/keccak-256"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "unknown",
+      "assemblies": [
+        "system"
       ],
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "parameterSetIdentifier": "Keccak-256",
-          "cryptoFunctions": [
-            "digest"
-          ],
-          "classicalSecurityLevel": 128
-        }
-      }
+      "dependencies": [
+        "system"
+      ]
     }
   ]
 }
