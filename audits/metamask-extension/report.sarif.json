@@ -8,13 +8,13 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.59.1",
           "rules": [
             {
               "id": "DEP-KNOWN-ADVISORY",
               "name": "DepKnownAdvisory",
               "shortDescription": {
-                "text": "bitcoinjs-lib 7.0.1 затронут GHSA-8vv3-6qpc-gpw6 (CVE-2026-107846)"
+                "text": "zod 3.25.76 затронут GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404)"
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -25,15 +25,40 @@
                   "dependencies",
                   "known_vulnerable_component"
                 ],
-                "security-severity": "9.5"
+                "security-severity": "7.5"
               },
               "fullDescription": {
-                "text": "OSV.dev сообщает GHSA-8vv3-6qpc-gpw6 (CVE-2026-107846) для пакета npm bitcoinjs-lib версии 7.0.1: bitcoinjs-lib: Undetected merkle node duplication in block root computation validates a forged transaction list. Ни один исходный файл продукта не импортирует bitcoinjs-lib: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (5.2.1, 6.1.8, 7.0.2). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
+                "text": "OSV.dev сообщает GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404) для пакета npm zod версии 3.25.76: Zod can exhaust memory while validating oversized constrained collections. Ни один исходный файл продукта не импортирует zod: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (4.6.6). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
               },
               "help": {
-                "text": "OSV.dev сообщает GHSA-8vv3-6qpc-gpw6 (CVE-2026-107846) для пакета npm bitcoinjs-lib версии 7.0.1: bitcoinjs-lib: Undetected merkle node duplication in block root computation validates a forged transaction list. Ни один исходный файл продукта не импортирует bitcoinjs-lib: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (5.2.1, 6.1.8, 7.0.2). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
+                "text": "OSV.dev сообщает GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404) для пакета npm zod версии 3.25.76: Zod can exhaust memory while validating oversized constrained collections. Ни один исходный файл продукта не импортирует zod: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (4.6.6). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
               },
-              "helpUri": "https://osv.dev/vulnerability/GHSA-8vv3-6qpc-gpw6"
+              "helpUri": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5"
+            },
+            {
+              "id": "KEY-QV-PUBLIC",
+              "name": "KeyQvPublic",
+              "shortDescription": {
+                "text": "Квантово-уязвимый ключ RSA (2048-bit) в development/webpack/utils/constants.ts"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "post_quantum",
+                  "pq_long_term_risk"
+                ],
+                "security-severity": "5.0"
+              },
+              "fullDescription": {
+                "text": "Найден открытый ключ RSA 2048-bit (строка 22). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
+              },
+              "help": {
+                "text": "Найден открытый ключ RSA 2048-bit (строка 22). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) там, где это подпись, или ML-KEM (FIPS 203) там, где это шифрование, — в гибридной форме, где это поддерживает экосистема. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
+              },
+              "helpUri": "https://doi.org/10.1137/S0097539795293172"
             },
             {
               "id": "CODE-QV-ASYMMETRIC",
@@ -86,10 +111,35 @@
               "helpUri": "https://csrc.nist.gov/pubs/sp/800/90/a/r1/final"
             },
             {
+              "id": "PQ-SIZE-LIMITS",
+              "name": "PqSizeLimits",
+              "shortDescription": {
+                "text": "Размеры подписей и ключей заданы без названия алгоритма: мест — 1"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "source_code",
+                  "improvement"
+                ],
+                "security-severity": "1.0"
+              },
+              "fullDescription": {
+                "text": "Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 1, файлов: 1. Уровни: код. Первое место — shared/constants/verification.ts:7. В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы. Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта."
+              },
+              "help": {
+                "text": "Мест, где подпись или открытый ключ имеют постоянный классический размер (подпись — 64 или 65 байт, ключ — от 32 до 65), а алгоритм не назван: 1, файлов: 1. Уровни: код. Первое место — shared/constants/verification.ts:7. В контрактах принимайте подпись одним значением bytes и оставляйте проверку счёту или зарегистрированному проверяющему контракту (ERC-1271, ERC-7913). В базах и интерфейсах храните рядом с каждой подписью и каждым ключом название алгоритма, а предел длины задайте под самую большую схему, которую готовы принять. В коде берите длину по идентификатору алгоритма. Того же просят цели Circle от декабря 2026 года: проверка, которая принимает любой одобренный алгоритм, ключи и подписи с указанием схемы. Размер, который вычисляется во время работы или хранится в настройках, не виден. Размеры, заданные протоколом самой сети, меняются вместе с протоколом, а не по решению проекта."
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/fips/204/final"
+            },
+            {
               "id": "DEP-ADVISORY-DEV",
               "name": "DepAdvisoryDev",
               "shortDescription": {
-                "text": "47 бюллетеней в 9 пакет(ах) npm, нужных только для разработки или сборки"
+                "text": "236 бюллетеней в 62 пакет(ах) npm, нужных только для разработки или сборки"
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -103,10 +153,10 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "OSV.dev сообщает 47 бюллетеней (29 с оценкой high или critical) для 9 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (development/generate-attributions/yarn.lock): например, brace-expansion@1.1.11 [dev]: GHSA-3jxr-9vmj-r5cp, GHSA-6j4f-fj2g-mc7p, GHSA-f886-m6hf-6m8v, GHSA-mh99-v99m-4gvg, GHSA-q2hr-2g5m-vwhr, GHSA-qhr7-859c-m2p7, GHSA-rgw5-rvv9-x895, GHSA-v6h2-p8h4-qcjw; brace-expansion@2.0.1 [dev]: GHSA-3jxr-9vmj-r5cp, GHSA-6j4f-fj2g-mc7p, GHSA-f886-m6hf-6m8v, GHSA-mh99-v99m-4gvg, GHSA-q2hr-2g5m-vwhr, GHSA-qhr7-859c-m2p7, GHSA-rgw5-rvv9-x895, GHSA-v6h2-p8h4-qcjw; cross-spawn@7.0.3 [dev]: GHSA-3xgq-45jj-v275; glob@10.4.1 [dev]: GHSA-3g3m-2fjr-6pw4, GHSA-5j98-mcp5-4vw2; ip-address@9.0.5 [dev]: GHSA-h3mg-xc3c-68pw, GHSA-j6r3-76f7-8jcv, GHSA-mwp4-54f8-5fhr, GHSA-rpw4-54j3-4h4q, GHSA-rxp7-6hxx-x8q5, GHSA-v2v4-37r5-5v8g. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэ…"
+                "text": "OSV.dev сообщает 236 бюллетеней (113 с оценкой high или critical) для 62 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (development/generate-attributions/yarn.lock, yarn.lock): например, @hono/node-server@2.1.1 [dev]: GHSA-jpvv-r467-5p4w, GHSA-qv5m-9pm6-hqp3, GHSA-rmxm-3fg6-px4f; @opentelemetry/instrumentation-http@0.211.0 [dev]: GHSA-3v2p-hm54-8qcq; @tootallnate/once@1.1.2 [dev]: GHSA-vpq2-c234-7xj6; @tootallnate/once@2.0.0 [dev]: GHSA-vpq2-c234-7xj6; @vitest/mocker@3.2.4 [dev]: GHSA-82fw-gwwq-j7x9, GHSA-qxg6-89mg-rqv8. В доказательстве перечислено 200 из них: отчёт перечисляет не больше 20 бюллетеней на пакет, а на OSV.dev их 48 у electron@23.3.0, 25 у tar@6.2.1 и 23 у tar@7.5.22. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, importers в pnpm-lock.yaml и [dev-dependencies]/[build-dependencies] через граф файла блокировки, а для yarn.lock, который область не записывает, — package.json через тот же граф), поэтому в поставляе…"
               },
               "help": {
-                "text": "OSV.dev сообщает 47 бюллетеней (29 с оценкой high или critical) для 9 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (development/generate-attributions/yarn.lock): например, brace-expansion@1.1.11 [dev]: GHSA-3jxr-9vmj-r5cp, GHSA-6j4f-fj2g-mc7p, GHSA-f886-m6hf-6m8v, GHSA-mh99-v99m-4gvg, GHSA-q2hr-2g5m-vwhr, GHSA-qhr7-859c-m2p7, GHSA-rgw5-rvv9-x895, GHSA-v6h2-p8h4-qcjw; brace-expansion@2.0.1 [dev]: GHSA-3jxr-9vmj-r5cp, GHSA-6j4f-fj2g-mc7p, GHSA-f886-m6hf-6m8v, GHSA-mh99-v99m-4gvg, GHSA-q2hr-2g5m-vwhr, GHSA-qhr7-859c-m2p7, GHSA-rgw5-rvv9-x895, GHSA-v6h2-p8h4-qcjw; cross-spawn@7.0.3 [dev]: GHSA-3xgq-45jj-v275; glob@10.4.1 [dev]: GHSA-3g3m-2fjr-6pw4, GHSA-5j98-mcp5-4vw2; ip-address@9.0.5 [dev]: GHSA-h3mg-xc3c-68pw, GHSA-j6r3-76f7-8jcv, GHSA-mwp4-54f8-5fhr, GHSA-rpw4-54j3-4h4q, GHSA-rxp7-6hxx-x8q5, GHSA-v2v4-37r5-5v8g. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
+                "text": "OSV.dev сообщает 236 бюллетеней (113 с оценкой high или critical) для 62 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (development/generate-attributions/yarn.lock, yarn.lock): например, @hono/node-server@2.1.1 [dev]: GHSA-jpvv-r467-5p4w, GHSA-qv5m-9pm6-hqp3, GHSA-rmxm-3fg6-px4f; @opentelemetry/instrumentation-http@0.211.0 [dev]: GHSA-3v2p-hm54-8qcq; @tootallnate/once@1.1.2 [dev]: GHSA-vpq2-c234-7xj6; @tootallnate/once@2.0.0 [dev]: GHSA-vpq2-c234-7xj6; @vitest/mocker@3.2.4 [dev]: GHSA-82fw-gwwq-j7x9, GHSA-qxg6-89mg-rqv8. В доказательстве перечислено 200 из них: отчёт перечисляет не больше 20 бюллетеней на пакет, а на OSV.dev их 48 у electron@23.3.0, 25 у tar@6.2.1 и 23 у tar@7.5.22. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, importers в pnpm-lock.yaml и [dev-dependencies]/[build-dependencies] через граф файла блокировки, а для yarn.lock, который область не записывает, — package.json через тот же граф), поэтому в поставляемый продукт они не входят. Сюда же отнесены пакеты, нужные только примерам и тестовым проектам рабочего пространства pnpm. Пакет из devDependencies, который подключает собственный код проекта и который сборщик (webpack, Vite, esbuild и подобные) включает в продукт, сюда не входит: он поставляется, и его бюллетени стоят в отчёте по одному. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов, а для npm ещё и из собственного кода проекта; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального. Меньше оно бывает, только если сборка кладёт пакет разработки в продукт без подключения, которое QSI видит в коде, или без сборщика, названного в манифестах."
               },
               "helpUri": "https://osv.dev/"
             },
@@ -128,10 +178,10 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "В 4 манифестах зависимостей QSI нашёл криптобиблиотеки (@noble/curves, @noble/hashes, @noble/secp256k1, @solana/web3.js, bitcoinjs-lib, crypto-js, elliptic, ethers, jose, jsonwebtoken, ripple-keypairs, secp256k1, tweetnacl, xrpl), но ни одной из списка поддерживающих PQC. Определите источник поддержки PQC (TLS-терминатор, KMS/HSM, обновление библиотек). Отсутствие доказательств не является доказательством отсутствия: системные библиотеки и транзитивные зависимости могут не указываться."
+                "text": "В 4 манифестах зависимостей QSI нашёл криптобиблиотеки (@noble/ciphers, @noble/curves, @noble/hashes, @noble/secp256k1, @solana/web3.js, bitcoinjs-lib, crypto-js, elliptic, ethers, jose, jsonwebtoken, ripple-keypairs, secp256k1, tweetnacl, xrpl), но ни одной из списка поддерживающих PQC. Определите источник поддержки PQC (TLS-терминатор, KMS/HSM, обновление библиотек). Отсутствие доказательств не является доказательством отсутствия: системные библиотеки и транзитивные зависимости могут не указываться."
               },
               "help": {
-                "text": "В 4 манифестах зависимостей QSI нашёл криптобиблиотеки (@noble/curves, @noble/hashes, @noble/secp256k1, @solana/web3.js, bitcoinjs-lib, crypto-js, elliptic, ethers, jose, jsonwebtoken, ripple-keypairs, secp256k1, tweetnacl, xrpl), но ни одной из списка поддерживающих PQC. Определите источник поддержки PQC (TLS-терминатор, KMS/HSM, обновление библиотек). Отсутствие доказательств не является доказательством отсутствия: системные библиотеки и транзитивные зависимости могут не указываться."
+                "text": "В 4 манифестах зависимостей QSI нашёл криптобиблиотеки (@noble/ciphers, @noble/curves, @noble/hashes, @noble/secp256k1, @solana/web3.js, bitcoinjs-lib, crypto-js, elliptic, ethers, jose, jsonwebtoken, ripple-keypairs, secp256k1, tweetnacl, xrpl), но ни одной из списка поддерживающих PQC. Определите источник поддержки PQC (TLS-терминатор, KMS/HSM, обновление библиотек). Отсутствие доказательств не является доказательством отсутствия: системные библиотеки и транзитивные зависимости могут не указываться."
               },
               "helpUri": "https://csrc.nist.gov/pubs/fips/203/final"
             }
@@ -144,553 +194,13 @@
           "ruleIndex": 0,
           "level": "error",
           "message": {
-            "text": "bitcoinjs-lib 7.0.1 затронут GHSA-8vv3-6qpc-gpw6 (CVE-2026-107846) (dependency: npm/bitcoinjs-lib@7.0.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "1ae7c3a43d379f482753f474aaad9d13"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48207",
-            "severity": "critical",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "9.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "nanoid 2.1.11 затронут GHSA-xwg4-73v4-xw9w (CVE-2026-73086) (dependency: npm/nanoid@2.1.11)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "38f2ecd7f7649f563e8616af4662d451"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48263",
-            "severity": "high",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.4"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "postcss 7.0.39 затронут GHSA-6g55-p6wh-862q (CVE-2026-45623) (dependency: npm/postcss@7.0.39)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "9cb07c899bcbf397a9e41ff040a18d97"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48264",
-            "severity": "high",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "postcss 7.0.39 затронут GHSA-r28c-9q8g-f849 (CVE-2026-73646) (dependency: npm/postcss@7.0.39)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "6a58854a13e31dfce1d9f31c28fdb624"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48268",
-            "severity": "high",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "uuid 11.0.3 затронут GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988) (dependency: npm/uuid@11.0.3)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "92b03968a4e7444fed6a04caabf905d3"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48281",
-            "severity": "high",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "uuid 3.2.1 затронут GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988) (dependency: npm/uuid@3.2.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "92b03968a4e7444fed6a04caabf905d3"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48282",
-            "severity": "high",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "uuid 8.3.2 затронут GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988) (dependency: npm/uuid@8.3.2)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "92b03968a4e7444fed6a04caabf905d3"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48283",
-            "severity": "high",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "uuid 3.4.0 затронут GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988) (dependency: npm/uuid@3.4.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "92b03968a4e7444fed6a04caabf905d3"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48284",
-            "severity": "high",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "uuid 9.0.1 затронут GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988) (dependency: npm/uuid@9.0.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "92b03968a4e7444fed6a04caabf905d3"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48285",
-            "severity": "high",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "basic-ftp 5.3.1 затронут GHSA-c475-qrg2-pj4r (CVE-2026-102990) (dependency: npm/basic-ftp@5.3.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "4438b0a17faf1297bd33270577fba123"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48204",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "bigint-buffer 1.1.5 затронут GHSA-3gc7-fjrx-p6mg (CVE-2025-3194) (dependency: npm/bigint-buffer@1.1.5)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "53226f36c7c7c384cbb79e2b31b4abbd"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48206",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "body-parser 1.20.6 затронут GHSA-27r3-jxmh-p828 (CVE-2026-111181) (dependency: npm/body-parser@1.20.6)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "f7e8c4679956e2618817ee2208769add"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48208",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "body-parser 2.3.0 затронут GHSA-27r3-jxmh-p828 (CVE-2026-111181) (dependency: npm/body-parser@2.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "f7e8c4679956e2618817ee2208769add"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48209",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "braces 2.3.2 затронут GHSA-grv7-fg5c-xmjg (CVE-2024-4068) (dependency: npm/braces@2.3.2)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "eb3c52dd6a09d65c02ec48c8d154911b"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48210",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "decode-uri-component 0.2.2 затронут GHSA-qr28-fpjm-wq7f (CVE-2026-118664) (dependency: npm/decode-uri-component@0.2.2)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "065ca2199bd4f7980b357f092030581d"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48212",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-532v-xpq5-8h95 (CVE-2026-34774) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "476e5f21bc4e414d5e6dbff7d063c700"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48219",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "8.1"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-8337-3p73-46f4 (CVE-2026-34771) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "312016cde91e8cc34206a57cb13b2a39"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48225",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-9f4c-93c8-jc8g (CVE-2026-70608) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "566fcf58230881e6ec79c8f9eaaad0bf"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48229",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.2"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-9qh4-3jw8-366w (CVE-2026-102676) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "ac893175732a4608402ed2aa32cc96b2"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48231",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "8.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-9wfr-w7mm-pc7f (CVE-2026-34769) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "6953243edcdc12ab8bb07cc11805c52f"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48233",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.7"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "extract-zip 2.0.1 затронут GHSA-7pqw-9j4j-h8q3 (CVE-2026-19693) (dependency: npm/extract-zip@2.0.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "9b686eb340342f22b1b357843e0e21b6"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48235",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "8.1"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "extract-zip 2.0.1 затронут GHSA-jmr9-qjv8-65gv (CVE-2026-56876) (dependency: npm/extract-zip@2.0.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "a958a786e323635d735bd0092eaf29cc"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48236",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "8.1"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "ip 1.1.8 затронут GHSA-2p57-rm9w-gvfp (CVE-2024-29415) (dependency: npm/ip@1.1.8)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "1f6d09708caf6406d8c95b0b6d3e2f37"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48252",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "8.1"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "joi 17.13.8 затронут GHSA-4528-x5fx-h6hg (CVE-2026-118772) (dependency: npm/joi@17.13.8)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "e5fc7fb305d695f4bd646a38bd44d3d3"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48254",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "joi 18.2.9 затронут GHSA-4528-x5fx-h6hg (CVE-2026-118772) (dependency: npm/joi@18.2.9)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "e5fc7fb305d695f4bd646a38bd44d3d3"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48255",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "undici 7.30.0 затронут GHSA-2m5v-pch6-74hx (CVE-2026-109383) (dependency: npm/undici@7.30.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "7bdffbe6d1e957f01b13bd54158d627b"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48273",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.4"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "undici 7.30.0 затронут GHSA-4w7w-5xrc-9h26 (CVE-2026-109829) (dependency: npm/undici@7.30.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "9fc9a9d3c10cc50ab9d398c0a1b5573c"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48275",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.4"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "undici 7.30.0 затронут GHSA-qrxm-fqhp-jwvm (CVE-2026-87018) (dependency: npm/undici@7.30.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "569f88ac5a95073354780369d2fe6ac7"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48279",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "undici 7.30.0 затронут GHSA-xjj6-f33q-929c (CVE-2026-109869) (dependency: npm/undici@7.30.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "84ae338a2b32878da2f742931bf773d1"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48280",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "zod 3.22.4 затронут GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404) (dependency: npm/zod@3.22.4)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "f7870d5ee9f6d9b339c4edcb18794bf0"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48286",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
             "text": "zod 3.25.76 затронут GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404) (dependency: npm/zod@3.25.76)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "f7870d5ee9f6d9b339c4edcb18794bf0"
           },
           "properties": {
-            "qsiId": "QSI-2026-48287",
+            "qsiId": "QSI-2026-76507",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -708,7 +218,7 @@
             "qsiFindingKey/v1": "f7870d5ee9f6d9b339c4edcb18794bf0"
           },
           "properties": {
-            "qsiId": "QSI-2026-48288",
+            "qsiId": "QSI-2026-76508",
             "severity": "high",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -716,110 +226,20 @@
           }
         },
         {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
+          "ruleId": "KEY-QV-PUBLIC",
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
-            "text": "micromatch 3.1.10 затронут GHSA-952p-6rrq-rcjv (CVE-2024-4067) (dependency: npm/micromatch@3.1.10)"
+            "text": "Квантово-уязвимый ключ RSA (2048-bit) в development/webpack/utils/constants.ts"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "278004409886b0e29aa1301036c38fac"
+            "qsiFindingKey/v1": "4b59406488ef71d3305a974b2bd0e48d"
           },
           "properties": {
-            "qsiId": "QSI-2026-48256",
+            "qsiId": "QSI-2026-76471",
             "severity": "medium",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "nanoid 2.1.11 затронут GHSA-28wg-ghj8-5hjv (CVE-2026-67214) (dependency: npm/nanoid@2.1.11)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "38ef32b07e21512bbfbe67c902643433"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48260",
-            "severity": "medium",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "nanoid 2.1.11 затронут GHSA-2v37-7h3g-55p8 (CVE-2026-67213) (dependency: npm/nanoid@2.1.11)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "30eef0d00165dad99db9de5a438de47b"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48261",
-            "severity": "medium",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "nanoid 2.1.11 затронут GHSA-mwcw-c2x4-8c55 (CVE-2024-55565) (dependency: npm/nanoid@2.1.11)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "b57de76043f1a8565a7c3555ef44dd66"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48262",
-            "severity": "medium",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "4.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "postcss 7.0.39 затронут GHSA-7fh5-64p2-3v2j (CVE-2023-44270) (dependency: npm/postcss@7.0.39)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "388567477c23b9a32172268f8895d5f0"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48265",
-            "severity": "medium",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "postcss 7.0.39 затронут GHSA-fxqj-rqcc-2cmp (CVE-2026-69153) (dependency: npm/postcss@7.0.39)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "e484872bd828d721ad011861bff33b17"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48266",
-            "severity": "medium",
-            "confidence": "medium",
-            "classification": "known_vulnerable_component",
+            "confidence": "high",
+            "classification": "pq_long_term_risk",
             "security-severity": "5.0"
           }
         },
@@ -828,22 +248,94 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "postcss 7.0.39 затронут GHSA-qx2v-qp2m-jg93 (CVE-2026-41305) (dependency: npm/postcss@7.0.39)"
+            "text": "cron-parser 4.6.0 затронут GHSA-r9w7-75q6-r884 (CVE-2026-137058) (dependency: npm/cron-parser@4.6.0)"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "1d9cd2c573b6f083c2ac3422959c9643"
+            "qsiFindingKey/v1": "c1ff578ea2fd778e618ce35e69cd5835"
           },
           "properties": {
-            "qsiId": "QSI-2026-48267",
+            "qsiId": "QSI-2026-76478",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
-            "security-severity": "6.1"
+            "security-severity": "5.3"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "semver 7.7.2 затронут GHSA-rfgr-cjwv-66j6 (CVE-2026-137201) (dependency: npm/semver@7.7.2)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "f2cad4aaea0555cc541c5e840a957f9c"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76491",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "6.2"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "semver 7.7.3 затронут GHSA-rfgr-cjwv-66j6 (CVE-2026-137201) (dependency: npm/semver@7.7.3)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "f2cad4aaea0555cc541c5e840a957f9c"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76492",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "6.2"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "semver 6.3.1 затронут GHSA-rfgr-cjwv-66j6 (CVE-2026-137201) (dependency: npm/semver@6.3.1)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "f2cad4aaea0555cc541c5e840a957f9c"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76493",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "6.2"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "semver 7.8.5 затронут GHSA-rfgr-cjwv-66j6 (CVE-2026-137201) (dependency: npm/semver@7.8.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "f2cad4aaea0555cc541c5e840a957f9c"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76494",
+            "severity": "medium",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "6.2"
           }
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: подпись транзакций и сообщений (1 файл(ов))"
@@ -852,7 +344,7 @@
             "qsiFindingKey/v1": "b0ce23c355b8aec47fc055e507bcd95e"
           },
           "properties": {
-            "qsiId": "QSI-2026-48191",
+            "qsiId": "QSI-2026-76469",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -861,7 +353,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDSA: роль не определена (10 файл(ов))"
@@ -870,7 +362,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-48189",
+            "qsiId": "QSI-2026-76467",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -879,7 +371,7 @@
         },
         {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 2,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDH: роль не определена (1 файл(ов))"
@@ -888,7 +380,7 @@
             "qsiFindingKey/v1": "22e492588f5031e09c2045ab9138ee42"
           },
           "properties": {
-            "qsiId": "QSI-2026-48190",
+            "qsiId": "QSI-2026-76468",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -900,395 +392,17 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "@hono/node-server 2.1.1 затронут GHSA-jpvv-r467-5p4w (CVE-2026-126210) (dependency: npm/@hono/node-server@2.1.1)"
+            "text": "axios 1.20.0 затронут GHSA-26pv-57r2-4g6r (CVE-2026-144616) (dependency: npm/axios@1.20.0)"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "9d09bf44c31e545708f5310ce2ce9097"
+            "qsiFindingKey/v1": "20314ff7648215c3c8f33e81b387a159"
           },
           "properties": {
-            "qsiId": "QSI-2026-48195",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "@hono/node-server 2.1.1 затронут GHSA-qv5m-9pm6-hqp3 (CVE-2026-126343) (dependency: npm/@hono/node-server@2.1.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "3c4c4a47796ae80284f5d853fbbf2fe8"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48196",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "@hono/node-server 2.1.1 затронут GHSA-rmxm-3fg6-px4f (CVE-2026-118663) (dependency: npm/@hono/node-server@2.1.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "5ac1fea07d82083f211ab2c659abe677"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48197",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "@opentelemetry/instrumentation-http 0.211.0 затронут GHSA-3v2p-hm54-8qcq (CVE-2026-128080) (dependency: npm/@opentelemetry/instrumentation-http@0.211.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "31dcc490deeb386ca0eef93fda8d3730"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48198",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.8"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "@vitest/mocker 3.2.4 затронут GHSA-82fw-gwwq-j7x9 (CVE-2026-84373) (dependency: npm/@vitest/mocker@3.2.4)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "8c0ad04b01abe33dd5a4109aef7bea45"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48201",
+            "qsiId": "QSI-2026-76475",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
             "security-severity": "5.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "@vitest/mocker 3.2.4 затронут GHSA-qxg6-89mg-rqv8 (CVE-2026-112949) (dependency: npm/@vitest/mocker@3.2.4)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "3b3c667d0e1caddf856644afd1f79091"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48202",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "4.7"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "basic-ftp 5.3.1 затронут GHSA-5pm8-86m8-9m6r (CVE-2026-126345) (dependency: npm/basic-ftp@5.3.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "d0316e7d21e4b9a569cf80901c1cdc81"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48203",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "basic-ftp 5.3.1 затронут GHSA-r4jh-29pc-gfqr (CVE-2026-126346) (dependency: npm/basic-ftp@5.3.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "93ebe7ba3e197e386bd1f4279a22fe9a"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48205",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "color-string 0.3.0 затронут GHSA-257v-vj4p-3w2h (CVE-2021-29060) (dependency: npm/color-string@0.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "0a46c969ae7692551da02171c4626340"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48211",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "decode-uri-component 0.2.2 затронут GHSA-vcc3-ghjq-m6fr (CVE-2026-45822) (dependency: npm/decode-uri-component@0.2.2)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "8dd20972694b628973ce2dbb1b313f71"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48213",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.0"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-2p8c-gr87-2676 (CVE-2026-113796) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "e749297f33f280ff2b594f4741713e5e"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48214",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "4.2"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-3c8v-cfp5-9885 (CVE-2026-34776) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "fbe8288dc7ffc0a39bb19236fd6fac55"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48215",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-4f78-qhmw-8j8m (CVE-2026-70609) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "84cdf2bb98b4ca68acc5caf7875acc69"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48217",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.7"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-4p4r-m79c-wq3v (CVE-2026-34767) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "0fea769d9ed155d490fe23dde9eeb90c"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48218",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-5c9j-mhmv-5xgx (CVE-2026-70603) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "ba087bcc6347e70ad22099dabe7da8f7"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48220",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "6.0"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-5rqw-r77c-jp79 (CVE-2026-34779) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "2a8d3810bed13e9eb9a66137c79999ce"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48221",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "6.5"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-6r2x-8pq8-9489 (CVE-2024-46993) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "e31696e06235c5973262485c722393e0"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48222",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.0"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-7m48-wc93-9g85 (CVE-2023-44402) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "1091c8ac9f4fe59c8ec5974a58df9a6d"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48223",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "6.1"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-7x97-j373-85x5 (CVE-2023-39956) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "da310014739c42c47753a81c28f55918"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48224",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "6.1"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-997q-gvvc-jwmx (CVE-2026-114121) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "d144af503d091b7f54c917746e57396b"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48228",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.4"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-9pf5-hg6p-4pwp (CVE-2026-70599) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "f0b6ec5333dbffbd97395072be5a7819"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48230",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-9w97-2464-8783 (CVE-2026-34772) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "aa8cc3bc206cb4baaefcfa1f910e77cd"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48232",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.8"
           }
         },
         {
@@ -1302,7 +416,7 @@
             "qsiFindingKey/v1": "84a7ab124d4db916ee85eea8154bac57"
           },
           "properties": {
-            "qsiId": "QSI-2026-48234",
+            "qsiId": "QSI-2026-76481",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1314,17 +428,17 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "fast-uri 3.1.8 затронут GHSA-w74x-v6f9-j3xg (CVE-2026-110306) (dependency: npm/fast-uri@3.1.8)"
+            "text": "fast-xml-parser 5.7.3 затронут GHSA-7cfw-w2rf-f3jc (CVE-2026-141469) (dependency: npm/fast-xml-parser@5.7.3)"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "cb07144a7faeb4977dc1ccbd8f5f67de"
+            "qsiFindingKey/v1": "24a4a9ebda7be0cafaf834fa6312472a"
           },
           "properties": {
-            "qsiId": "QSI-2026-48238",
+            "qsiId": "QSI-2026-76483",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
-            "security-severity": "6.1"
+            "security-severity": "5.3"
           }
         },
         {
@@ -1332,49 +446,13 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "fast-uri 3.1.8 затронут GHSA-wjr9-j795-jxcr (CVE-2026-110180) (dependency: npm/fast-uri@3.1.8)"
+            "text": "protobufjs 7.6.5 затронут GHSA-vr58-973w-rrxh (CVE-2026-137194) (dependency: npm/protobufjs@7.6.5)"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "2a588f34d80f70307f829bf6cb6872dd"
+            "qsiFindingKey/v1": "26d0eaf483a17fa9befc9421152aff31"
           },
           "properties": {
-            "qsiId": "QSI-2026-48239",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "4.8"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "follow-redirects 1.16.1 затронут GHSA-mrwp-f3q8-3g9p (CVE-2026-116689) (dependency: npm/follow-redirects@1.16.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "83276b96c27acd81b8ecfc5ec24f807a"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48242",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "glob 10.5.0 затронут GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773) (dependency: npm/glob@10.5.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "e7af3d5d95ea203247df4ecd54432acd"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48243",
+            "qsiId": "QSI-2026-76486",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1386,215 +464,17 @@
           "ruleIndex": 0,
           "level": "warning",
           "message": {
-            "text": "glob 13.0.6 затронут GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773) (dependency: npm/glob@13.0.6)"
+            "text": "react-router 6.30.6 затронут GHSA-7m2v-44vx-v55w (CVE-2026-139997) (dependency: npm/react-router@6.30.6)"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "e7af3d5d95ea203247df4ecd54432acd"
+            "qsiFindingKey/v1": "9018b7f604608e0da0d6ec980695bae9"
           },
           "properties": {
-            "qsiId": "QSI-2026-48244",
+            "qsiId": "QSI-2026-76488",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
             "security-severity": "5.0"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "got 6.7.1 затронут GHSA-pfrx-2q88-qq97 (CVE-2022-33987) (dependency: npm/got@6.7.1)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "4a93257799a978f4c2f2901d98da869c"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48245",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "got 9.6.0 затронут GHSA-pfrx-2q88-qq97 (CVE-2022-33987) (dependency: npm/got@9.6.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "4a93257799a978f4c2f2901d98da869c"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48246",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "hono 4.13.13 затронут GHSA-46wx-v44x-9hh2 (CVE-2026-126355) (dependency: npm/hono@4.13.13)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "ace3ff1da61ea36ebf1144f2250731b8"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48248",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "hono 4.13.13 затронут GHSA-4h7h-rv7c-7m2v (CVE-2026-126356) (dependency: npm/hono@4.13.13)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "d07921960887da95fab72d4d8b37ff4b"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48249",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "hono 4.13.13 затронут GHSA-4m76-xfj5-7975 (CVE-2026-126357) (dependency: npm/hono@4.13.13)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "380f00ffc304950a0efccc778372878d"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48250",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "hono 4.13.13 затронут GHSA-h7mg-cq63-vhpq (CVE-2026-126358) (dependency: npm/hono@4.13.13)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "89b0117fa5bcc1061b6756671ad8307a"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48251",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "minimatch 10.2.6 затронут GHSA-g3hv-75wg-m249 (CVE-2026-118764) (dependency: npm/minimatch@10.2.6)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "45341742a21e85e68351e63550edd0db"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48257",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.0"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "minimatch 7.4.9 затронут GHSA-g3hv-75wg-m249 (CVE-2026-118764) (dependency: npm/minimatch@7.4.9)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "45341742a21e85e68351e63550edd0db"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48258",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.0"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "minimatch 9.0.9 затронут GHSA-g3hv-75wg-m249 (CVE-2026-118764) (dependency: npm/minimatch@9.0.9)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "45341742a21e85e68351e63550edd0db"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48259",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.0"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "qs 6.16.0 затронут GHSA-6pq8-jhm2-2vcw (CVE-2026-110816) (dependency: npm/qs@6.16.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "156b25f742ea6e412aca32e75ea63ea3"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48269",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "react-router 6.30.6 затронут GHSA-337j-9hxr-rhxg (CVE-2026-53666) (dependency: npm/react-router@6.30.6)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "2e0b030704e94a77ea4219f7cccf4798"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48270",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "6.1"
           }
         },
         {
@@ -1608,7 +488,7 @@
             "qsiFindingKey/v1": "6574df6188ac97981b5b8a7703fac52c"
           },
           "properties": {
-            "qsiId": "QSI-2026-48271",
+            "qsiId": "QSI-2026-76489",
             "severity": "medium",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1616,80 +496,8 @@
           }
         },
         {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "undici 7.30.0 затронут GHSA-4qv8-2p9j-2685 (CVE-2026-109924) (dependency: npm/undici@7.30.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "dc8a3b4381582f7ca9e0a04d6a61f3b9"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48274",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "undici 7.30.0 затронут GHSA-55wc-3pg8-jfw6 (CVE-2026-87029) (dependency: npm/undici@7.30.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "399aced54289841396a961e1f0ad3cc6"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48276",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "undici 7.30.0 затронут GHSA-9fm3-97px-rjf6 (CVE-2026-109932) (dependency: npm/undici@7.30.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "28eb2fe4fbeee74df366ab31937b063d"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48277",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "undici 7.30.0 затронут GHSA-f72v-6w45-q472 (CVE-2026-109841) (dependency: npm/undici@7.30.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "6d6a81c06eea2509f12340dbbaf54bdf"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48278",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.9"
-          }
-        },
-        {
           "ruleId": "CODE-INSECURE-RANDOM",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "warning",
           "message": {
             "text": "Некриптографический ГСЧ рядом с чувствительными идентификаторами в app/scripts/sidepanel/background.ts"
@@ -1698,7 +506,7 @@
             "qsiFindingKey/v1": "0d27436c70e7a7d5b37400a1c8f0defd"
           },
           "properties": {
-            "qsiId": "QSI-2026-48192",
+            "qsiId": "QSI-2026-76470",
             "severity": "medium",
             "confidence": "low",
             "classification": "potential_crypto_risk",
@@ -1719,7 +527,7 @@
         },
         {
           "ruleId": "CODE-INSECURE-RANDOM",
-          "ruleIndex": 2,
+          "ruleIndex": 3,
           "level": "warning",
           "message": {
             "text": "Некриптографический ГСЧ рядом с чувствительными идентификаторами в shared/lib/delegation/delegation.ts"
@@ -1728,7 +536,7 @@
             "qsiFindingKey/v1": "62f76521e650665909baa01a656c8f65"
           },
           "properties": {
-            "qsiId": "QSI-2026-48193",
+            "qsiId": "QSI-2026-76472",
             "severity": "medium",
             "confidence": "low",
             "classification": "potential_crypto_risk",
@@ -1752,139 +560,13 @@
           "ruleIndex": 0,
           "level": "note",
           "message": {
-            "text": "@tootallnate/once 1.1.2 затронут GHSA-vpq2-c234-7xj6 (CVE-2026-3449) (dependency: npm/@tootallnate/once@1.1.2)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "3b4983fbb82f4b5e3041efade943d0cf"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48199",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "note",
-          "message": {
-            "text": "@tootallnate/once 2.0.0 затронут GHSA-vpq2-c234-7xj6 (CVE-2026-3449) (dependency: npm/@tootallnate/once@2.0.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "3b4983fbb82f4b5e3041efade943d0cf"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48200",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "note",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-3qxv-5xgr-q7w9 (CVE-2026-114122) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "15c603bffdb29a848a3dba33e0126ff8"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48216",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.9"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "note",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-9899-m83m-qhpj (CVE-2026-34766) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "0e65e44b758111c133c80944c37f6583"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48226",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.3"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "note",
-          "message": {
-            "text": "electron 23.3.0 затронут GHSA-98mx-cjp9-gchm (CVE-2026-113797) (dependency: npm/electron@23.3.0)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "eb5a90723dd53b024cd735fb62c08e1e"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48227",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.1"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "note",
-          "message": {
-            "text": "fast-uri 3.1.8 затронут GHSA-333x-w4r6-6crp (CVE-2026-110725) (dependency: npm/fast-uri@3.1.8)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "e11c4dd85b502f6788535ca5ffc4a878"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48237",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.7"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "note",
-          "message": {
-            "text": "fast-uri 3.1.8 затронут GHSA-xhq7-xmqj-769h (CVE-2026-110095) (dependency: npm/fast-uri@3.1.8)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "e7cbfff98eecf7aacf2ee6c13efb7a4f"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48240",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.7"
-          }
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "note",
-          "message": {
             "text": "fast-xml-parser 5.7.3 затронут GHSA-474x-hrwr-fgx4 (CVE-2026-126066) (dependency: npm/fast-xml-parser@5.7.3)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "d568b473afbb2aed875d0bbca52add13"
           },
           "properties": {
-            "qsiId": "QSI-2026-48241",
+            "qsiId": "QSI-2026-76482",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1896,17 +578,17 @@
           "ruleIndex": 0,
           "level": "note",
           "message": {
-            "text": "hono 4.13.13 затронут GHSA-3gg2-335m-rxc6 (CVE-2026-126359) (dependency: npm/hono@4.13.13)"
+            "text": "protobufjs 7.6.5 затронут GHSA-85hq-9rm8-3w8q (CVE-2026-137193) (dependency: npm/protobufjs@7.6.5)"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "21a3926f3ed43ae1c80d53842f018de4"
+            "qsiFindingKey/v1": "c44a7111ecc590105df6339b30874c7c"
           },
           "properties": {
-            "qsiId": "QSI-2026-48247",
+            "qsiId": "QSI-2026-76485",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
-            "security-severity": "3.4"
+            "security-severity": "3.7"
           }
         },
         {
@@ -1914,17 +596,17 @@
           "ruleIndex": 0,
           "level": "note",
           "message": {
-            "text": "ip 1.1.8 затронут GHSA-78xj-cgh5-2h22 (CVE-2023-42282) (dependency: npm/ip@1.1.8)"
+            "text": "dompurify 3.4.17 затронут GHSA-hrxw-jjj6-2g2j (CVE-2026-144292) (dependency: npm/dompurify@3.4.17)"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "9210b6f1db59759dbe97634324badcb4"
+            "qsiFindingKey/v1": "554042b59da19ddc388238bc14dc18c6"
           },
           "properties": {
-            "qsiId": "QSI-2026-48253",
-            "severity": "low",
-            "confidence": "low",
+            "qsiId": "QSI-2026-76479",
+            "severity": "info",
+            "confidence": "medium",
             "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
+            "security-severity": "1.0"
           }
         },
         {
@@ -1932,31 +614,355 @@
           "ruleIndex": 0,
           "level": "note",
           "message": {
-            "text": "serialize-javascript 7.0.5 затронут GHSA-m5mm-p8h7-m29v (CVE-2026-115754, CVE-2026-115897) (dependency: npm/serialize-javascript@7.0.5)"
+            "text": "dompurify 3.4.17 затронут GHSA-qm7q-q8h9-jg8q (CVE-2026-140391) (dependency: npm/dompurify@3.4.17)"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "ea7a7100367ab3684c77769adaa042b1"
+            "qsiFindingKey/v1": "010ff67906bbfb00bc1311856e675b30"
           },
           "properties": {
-            "qsiId": "QSI-2026-48272",
-            "severity": "low",
+            "qsiId": "QSI-2026-76480",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "6.1"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "uuid 11.0.3 затронут GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988) (dependency: npm/uuid@11.0.3)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "92b03968a4e7444fed6a04caabf905d3"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76495",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "uuid 8.3.2 затронут GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988) (dependency: npm/uuid@8.3.2)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "92b03968a4e7444fed6a04caabf905d3"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76496",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "uuid 9.0.1 затронут GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988) (dependency: npm/uuid@9.0.1)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "92b03968a4e7444fed6a04caabf905d3"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76497",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "ws 8.21.0 затронут GHSA-37g9-w4hg-h9qr (CVE-2026-140009) (dependency: npm/ws@8.21.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "5a6769456a576fb129f733ba595107dc"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76506",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "PQ-SIZE-LIMITS",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "Размеры подписей и ключей заданы без названия алгоритма: мест — 1"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76473",
+            "severity": "info",
+            "confidence": "medium",
+            "classification": "improvement",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "axios 1.20.0 затронут GHSA-6746-99mh-37fc (CVE-2026-139876) (dependency: npm/axios@1.20.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "ab5c02f7d36cef22f5f3ba93d33a9433"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76476",
+            "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "color-string 0.3.0 затронут GHSA-257v-vj4p-3w2h (CVE-2021-29060) (dependency: npm/color-string@0.3.0)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "0a46c969ae7692551da02171c4626340"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76477",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "5.3"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "follow-redirects 1.16.1 затронут GHSA-mrwp-f3q8-3g9p (CVE-2026-116689) (dependency: npm/follow-redirects@1.16.1)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "83276b96c27acd81b8ecfc5ec24f807a"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76484",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "5.9"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "react-router 6.30.6 затронут GHSA-337j-9hxr-rhxg (CVE-2026-53666) (dependency: npm/react-router@6.30.6)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "2e0b030704e94a77ea4219f7cccf4798"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76487",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "6.1"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "react-router 6.30.6 затронут GHSA-x8j4-g9rr-8j87 (CVE-2026-139998) (dependency: npm/react-router@6.30.6)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "4652e7c1fb2e73212552146d77a94b00"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76490",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "websocket-driver 0.7.5 затронут GHSA-7487-9gcw-9w8w (CVE-2026-140001) (dependency: npm/websocket-driver@0.7.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "acc1b47d47df2f2f27c0e539a9cf7d89"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76498",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "websocket-driver 0.7.5 затронут GHSA-9g4r-f5gq-qjrr (CVE-2026-140005) (dependency: npm/websocket-driver@0.7.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "a21ae0d852cd683a04fc49694b8f348d"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76499",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "websocket-driver 0.7.5 затронут GHSA-c4gv-fww2-jp3r (CVE-2026-140003) (dependency: npm/websocket-driver@0.7.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "63a3d08002bd7ee4a5d6a67dcfb40861"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76500",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "websocket-driver 0.7.5 затронут GHSA-j7r2-xppq-m353 (CVE-2026-140000) (dependency: npm/websocket-driver@0.7.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "8b3bc3ba539ca4dc631231cc4a3a4155"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76501",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "websocket-driver 0.7.5 затронут GHSA-mxfr-rg9v-vp3c (CVE-2026-144303) (dependency: npm/websocket-driver@0.7.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "29240b6f614240e9895abc1cfdfdc9a3"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76502",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "websocket-driver 0.7.5 затронут GHSA-pgmr-8h6h-x8vv (CVE-2026-144302) (dependency: npm/websocket-driver@0.7.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "1a38f51b6864724574422d0937a38d89"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76503",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "websocket-driver 0.7.5 затронут GHSA-v36f-rjg3-3v46 (CVE-2026-140004) (dependency: npm/websocket-driver@0.7.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "a5d3fb5b9f5933d743dff92c42be319d"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76504",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "9.1"
+          }
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "websocket-driver 0.7.5 затронут GHSA-v674-7268-hvqh (CVE-2026-140002) (dependency: npm/websocket-driver@0.7.5)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "004712302745e15946e598cf137e0e58"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-76505",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
           }
         },
         {
           "ruleId": "DEP-ADVISORY-DEV",
-          "ruleIndex": 3,
+          "ruleIndex": 5,
           "level": "note",
           "message": {
-            "text": "47 бюллетеней в 9 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
+            "text": "236 бюллетеней в 62 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "aad33e0cc70425cfe168680acf66e760"
           },
           "properties": {
-            "qsiId": "QSI-2026-48289",
+            "qsiId": "QSI-2026-76509",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -1974,7 +980,7 @@
         },
         {
           "ruleId": "DEP-NO-PQC-LIBRARY",
-          "ruleIndex": 4,
+          "ruleIndex": 6,
           "level": "note",
           "message": {
             "text": "Не обнаружено криптобиблиотек с поддержкой PQC"
@@ -1983,7 +989,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-48194",
+            "qsiId": "QSI-2026-76474",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -1992,13 +998,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/metamask-extension @ d2db7ee9a19b/66bfd635-4d84-46ab-a395-1d1274193fa0"
+        "id": "qsi/metamask-extension @ d2db7ee9a19b/020fea30-3d79-4e4c-8905-79f9efb721e3"
       },
       "properties": {
-        "qsiContentSha256": "4baa2ac86ec45a3aa4817275d70bd135e0aadd3848d576a3fa796dd45470cea3",
+        "qsiContentSha256": "f74bc05c1936247956f83428224aaf19f0ac284a3b464a46e0f57cb0288e382e",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T10:50:03.743140+00:00",
+        "qsiGeneratedAt": "2026-12-25T13:28:03.611594+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

@@ -1,8 +1,8 @@
 {
-  "content_sha256": "3dd170854bf1954aa80ce093e4b55d2c9d6de64a400e2a729027a4f928c729d1",
+  "content_sha256": "e58d01a71b69d7c6abd06397054f39d78e066cb083943c5ece6fb1e219b38483",
   "schema": "qsi.report/1",
   "language": "ru",
-  "generated_at": "2026-11-24T10:44:50.523355+00:00",
+  "generated_at": "2026-12-25T13:21:30.131198+00:00",
   "report_version": 1,
   "organization": {
     "name": "QSI"
@@ -11,23 +11,26 @@
     "id": "244af096-41a7-4fbd-99e4-a0ecbf208a26",
     "name": "matrix-js-sdk @ 61b08bd037a3",
     "client_name": "Matrix.org Foundation",
-    "description": "Static review of the source tree matrix-js-sdk at 61b08bd037a3b987f267e2e8ac47002c75d59d85. 240 files analysed; of 489 files, 196 are test, fuzzing, benchmark or example code and were left out, 53 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .editorconfig, .git-blame-ignore-revs, .github/CODEOWNERS, .github/FUNDING.yml, .github/PULL_REQUEST_TEMPLATE.md. 33 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.",
+    "description": "Static review of the source tree matrix-js-sdk at 61b08bd037a3b987f267e2e8ac47002c75d59d85. 240 files analysed; of 489 files, 196 are test, fuzzing, benchmark or example code and were left out, 53 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .husky/pre-commit, .github/FUNDING.yml, diff-cover.toml, .github/renovate.json, .lintstagedrc. 33 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.",
     "is_demo": false
   },
   "audit": {
-    "id": "e0613326-61bd-4d7a-90ed-fc038bb8791b",
+    "id": "97c72de4-98e2-4ef3-9a02-71e7450781b0",
     "mode": "document",
     "title": "Document audit: matrix-js-sdk",
     "status": "completed",
-    "engine_version": "1.20.0",
-    "started_at": "2026-11-24T10:44:24.957596+00:00",
-    "finished_at": "2026-11-24T10:44:50.439762+00:00",
+    "engine_version": "1.59.1",
+    "started_at": "2026-12-25T13:20:17.739669+00:00",
+    "finished_at": "2026-12-25T13:21:29.951243+00:00",
     "risk_profile": "crypto_exchange",
     "risk_profile_name": "Криптобиржа, кастодиан или кошелёк",
     "parameters": {
       "ref": "61b08bd037a3b987f267e2e8ac47002c75d59d85",
       "language": "ru",
       "repo_url": "https://github.com/matrix-org/matrix-js-sdk",
+      "withheld": [
+        "bn254"
+      ],
       "osv_lookup": true,
       "public_review": true,
       "mosca_defaults": [
@@ -1487,17 +1490,17 @@
   "coverage": [
     {
       "area": "source_code",
-      "detail": "babel.config.cjs: 33 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "babel.config.cjs: 33 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "knip.ts: 45 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "knip.ts: 45 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "dependencies",
-      "detail": "package.json: 49 dependencies parsed (3 pinned)",
+      "detail": "package.json: 49 dependencies parsed (5 pinned)",
       "status": "checked"
     },
     {
@@ -1507,437 +1510,437 @@
     },
     {
       "area": "source_code",
-      "detail": "scripts/changelog_head.py: 18 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "scripts/changelog_head.py: 18 lines scanned with 34 rule patterns and 547 registry patterns; 3 lines in docstrings ignored",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "scripts/release/merge-release-notes.cjs: 164 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "scripts/release/merge-release-notes.cjs: 164 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/AESEncryptedSecretStoragePayload.ts: 29 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/AESEncryptedSecretStoragePayload.ts: 29 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/IIdentityServerProvider.ts: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/IIdentityServerProvider.ts: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/PushRules.ts: 205 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/PushRules.ts: 205 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/another-json.d.ts: 19 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/another-json.d.ts: 19 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/auth.ts: 246 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/auth.ts: 246 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/beacon.ts: 140 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/beacon.ts: 140 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/common.ts: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/common.ts: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/crypto.ts: 67 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/crypto.ts: 67 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/event.ts: 486 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/event.ts: 486 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/events.ts: 119 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/events.ts: 119 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/extensible_events.ts: 146 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/extensible_events.ts: 146 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/global.d.ts: 67 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/global.d.ts: 67 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/json.ts: 25 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/json.ts: 25 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/local_notifications.ts: 19 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/local_notifications.ts: 19 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/location.ts: 92 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/location.ts: 92 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/matrix-sdk-crypto-wasm.d.ts: 41 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/matrix-sdk-crypto-wasm.d.ts: 41 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/media.ts: 245 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/media.ts: 245 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/membership.ts: 57 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/membership.ts: 57 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/partials.ts: 101 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/partials.ts: 101 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/polls.ts: 120 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/polls.ts: 120 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/read_receipts.ts: 61 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/read_receipts.ts: 61 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/registration.ts: 102 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/registration.ts: 102 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/requests.ts: 342 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/requests.ts: 342 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/retention.ts: 16 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/retention.ts: 16 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/search.ts: 117 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/search.ts: 117 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/signed.ts: 25 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/signed.ts: 25 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/spaces.ts: 35 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/spaces.ts: 35 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/state_events.ts: 153 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/state_events.ts: 153 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/synapse.ts: 38 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/synapse.ts: 38 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/sync.ts: 27 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/sync.ts: 27 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/threepids.ts: 29 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/threepids.ts: 29 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/topic.ts: 69 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/topic.ts: 69 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/type-guards.ts: 126 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/type-guards.ts: 126 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/@types/uia.ts: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/@types/uia.ts: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/NamespacedValue.ts: 121 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/NamespacedValue.ts: 121 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ReEmitter.ts: 93 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ReEmitter.ts: 93 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/ToDeviceMessageQueue.ts: 154 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/ToDeviceMessageQueue.ts: 154 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/autodiscovery.ts: 505 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/autodiscovery.ts: 505 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/base64.ts: 86 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/base64.ts: 86 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/browser-index.ts: 44 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/browser-index.ts: 44 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/capabilityPoller.ts: 108 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/capabilityPoller.ts: 108 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/client.ts: 9293 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/client.ts: 9293 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common-crypto/CryptoBackend.ts: 329 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common-crypto/CryptoBackend.ts: 329 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/common-crypto/key-passphrase.ts: 42 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/common-crypto/key-passphrase.ts: 42 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/content-helpers.ts: 298 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/content-helpers.ts: 298 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/content-repo.ts: 122 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/content-repo.ts: 122 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto-api/CryptoEvent.ts: 152 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto-api/CryptoEvent.ts: 152 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto-api/CryptoEventHandlerMap.ts: 42 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto-api/CryptoEventHandlerMap.ts: 42 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto-api/index.ts: 1416 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto-api/index.ts: 1416 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto-api/key-passphrase.ts: 58 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto-api/key-passphrase.ts: 58 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto-api/keybackup.ts: 121 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto-api/keybackup.ts: 121 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto-api/recovery-key.ts: 69 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto-api/recovery-key.ts: 69 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto-api/verification.ts: 400 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto-api/verification.ts: 400 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto/store/base.ts: 381 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto/store/base.ts: 381 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto/store/indexeddb-crypto-store-backend.ts: 656 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto/store/indexeddb-crypto-store-backend.ts: 656 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto/store/indexeddb-crypto-store.ts: 553 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto/store/indexeddb-crypto-store.ts: 553 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto/store/localStorage-crypto-store.ts: 408 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto/store/localStorage-crypto-store.ts: 408 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/crypto/store/memory-crypto-store.ts: 326 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/crypto/store/memory-crypto-store.ts: 326 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/digest.ts: 34 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/digest.ts: 34 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/embedded.ts: 997 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/embedded.ts: 997 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/errors.ts: 88 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/errors.ts: 88 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/event-mapper.ts: 88 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/event-mapper.ts: 88 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/extensible_events_v1/ExtensibleEvent.ts: 58 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/extensible_events_v1/ExtensibleEvent.ts: 58 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/extensible_events_v1/InvalidEventError.ts: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/extensible_events_v1/InvalidEventError.ts: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/extensible_events_v1/MessageEvent.ts: 143 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/extensible_events_v1/MessageEvent.ts: 143 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/extensible_events_v1/PollEndEvent.ts: 97 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/extensible_events_v1/PollEndEvent.ts: 97 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/extensible_events_v1/PollResponseEvent.ts: 148 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/extensible_events_v1/PollResponseEvent.ts: 148 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/extensible_events_v1/PollStartEvent.ts: 207 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/extensible_events_v1/PollStartEvent.ts: 207 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/extensible_events_v1/utilities.ts: 35 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/extensible_events_v1/utilities.ts: 35 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/feature.ts: 85 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/feature.ts: 85 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/filter-component.ts: 209 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/filter-component.ts: 209 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/filter.ts: 268 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/filter.ts: 268 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/http-api/errors.ts: 277 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/http-api/errors.ts: 277 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/http-api/fetch.ts: 367 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/http-api/fetch.ts: 367 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/http-api/index.ts: 172 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/http-api/index.ts: 172 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/http-api/interface.ts: 249 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/http-api/interface.ts: 249 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/http-api/logging.ts: 46 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/http-api/logging.ts: 46 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/http-api/method.ts: 25 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/http-api/method.ts: 25 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/http-api/prefix.ts: 48 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/http-api/prefix.ts: 48 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/http-api/refresh.ts: 274 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/http-api/refresh.ts: 274 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/http-api/utils.ts: 212 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/http-api/utils.ts: 212 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/index.ts: 25 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/index.ts: 25 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/indexeddb-helpers.ts: 50 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/indexeddb-helpers.ts: 50 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/indexeddb-worker.ts: 24 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/indexeddb-worker.ts: 24 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/interactive-auth.ts: 706 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/interactive-auth.ts: 706 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
@@ -1947,7 +1950,7 @@
     },
     {
       "area": "source_code",
-      "detail": "src/logger.ts: 277 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/logger.ts: 277 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
@@ -1957,747 +1960,747 @@
     },
     {
       "area": "source_code",
-      "detail": "src/matrix.ts: 175 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrix.ts: 175 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/CallMembership.ts: 446 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/CallMembership.ts: 446 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/EncryptionManager.ts: 62 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/EncryptionManager.ts: 62 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/IKeyTransport.ts: 63 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/IKeyTransport.ts: 63 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/IMembershipManager.ts: 113 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/IMembershipManager.ts: 113 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/LivekitTransport.ts: 194 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/LivekitTransport.ts: 194 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/MatrixRTCSession.ts: 1053 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/MatrixRTCSession.ts: 1053 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/MatrixRTCSessionManager.ts: 189 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/MatrixRTCSessionManager.ts: 189 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/MembershipManager.ts: 1388 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/MembershipManager.ts: 1388 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/MembershipManagerActionScheduler.ts: 138 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/MembershipManagerActionScheduler.ts: 138 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/RTCEncryptionManager.ts: 522 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/RTCEncryptionManager.ts: 522 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/ToDeviceKeyTransport.ts: 220 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/ToDeviceKeyTransport.ts: 220 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/index.ts: 35 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/index.ts: 35 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/membershipData/common.ts: 42 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/membershipData/common.ts: 42 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/membershipData/index.ts: 25 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/membershipData/index.ts: 25 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/membershipData/rtc.ts: 192 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/membershipData/rtc.ts: 192 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/membershipData/session.ts: 158 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/membershipData/session.ts: 158 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/types.ts: 619 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/types.ts: 619 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/matrixrtc/utils.ts: 122 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/matrixrtc/utils.ts: 122 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/MSC3089Branch.ts: 272 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/MSC3089Branch.ts: 272 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/MSC3089TreeSpace.ts: 565 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/MSC3089TreeSpace.ts: 565 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/ToDeviceMessage.ts: 38 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/ToDeviceMessage.ts: 38 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/beacon.ts: 213 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/beacon.ts: 213 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/compare-event-ordering.ts: 139 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/compare-event-ordering.ts: 139 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/device.ts: 85 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/device.ts: 85 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/event-context.ts: 110 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/event-context.ts: 110 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/event-status.ts: 39 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/event-status.ts: 39 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/event-timeline-set.ts: 977 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/event-timeline-set.ts: 977 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/event-timeline.ts: 461 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/event-timeline.ts: 461 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/event.ts: 1815 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/event.ts: 1815 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/invites-ignorer-types.ts: 58 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/invites-ignorer-types.ts: 58 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/invites-ignorer.ts: 341 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/invites-ignorer.ts: 341 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/poll.ts: 285 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/poll.ts: 285 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/profile-keys.ts: 33 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/profile-keys.ts: 33 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/read-receipt.ts: 422 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/read-receipt.ts: 422 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/related-relations.ts: 39 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/related-relations.ts: 39 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/relations-container.ts: 185 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/relations-container.ts: 185 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/relations.ts: 392 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/relations.ts: 392 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/room-member.ts: 486 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/room-member.ts: 486 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/room-receipts.ts: 483 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/room-receipts.ts: 483 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/room-retention.ts: 230 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/room-retention.ts: 230 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/room-state.ts: 1227 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/room-state.ts: 1227 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/room-sticky-events.ts: 443 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/room-sticky-events.ts: 443 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/room-summary.ts: 78 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/room-summary.ts: 78 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/room.ts: 4087 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/room.ts: 4087 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/search-result.ts: 57 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/search-result.ts: 57 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/thread.ts: 1004 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/thread.ts: 1004 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/typed-event-emitter.ts: 246 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/typed-event-emitter.ts: 246 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/models/user.ts: 308 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/models/user.ts: 308 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/oauth/authorize.ts: 295 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/oauth/authorize.ts: 295 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/oauth/discover.ts: 102 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/oauth/discover.ts: 102 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/oauth/error.ts: 103 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/oauth/error.ts: 103 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/oauth/fetch.ts: 56 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/oauth/fetch.ts: 56 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/oauth/index.ts: 375 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/oauth/index.ts: 375 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/oauth/register.ts: 166 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/oauth/register.ts: 166 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/oauth/tokenRefresher.ts: 101 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/oauth/tokenRefresher.ts: 101 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pollingCachedValue.ts: 184 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/pollingCachedValue.ts: 184 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/pushprocessor.ts: 856 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/pushprocessor.ts: 856 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/randomstring.ts: 103 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/randomstring.ts: 103 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/realtime-callbacks.ts: 190 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/realtime-callbacks.ts: 190 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/receipt-accumulator.ts: 194 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/receipt-accumulator.ts: 194 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/MSC4108SignInWithQR.ts: 555 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/MSC4108SignInWithQR.ts: 555 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/RendezvousChannel.ts: 48 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/RendezvousChannel.ts: 48 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/RendezvousCode.ts: 25 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/RendezvousCode.ts: 25 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/RendezvousError.ts: 26 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/RendezvousError.ts: 26 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/RendezvousFailureReason.ts: 49 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/RendezvousFailureReason.ts: 49 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/RendezvousIntent.ts: 20 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/RendezvousIntent.ts: 20 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/RendezvousTransport.ts: 58 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/RendezvousTransport.ts: 58 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/SignInWithQRFlow.ts: 117 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/SignInWithQRFlow.ts: 117 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/channels/MSC4108SecureChannel.ts: 278 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/channels/MSC4108SecureChannel.ts: 278 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/channels/index.ts: 17 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/channels/index.ts: 17 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/index.ts: 141 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/index.ts: 141 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/transports/MSC4108RendezvousSession.ts: 271 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/transports/MSC4108RendezvousSession.ts: 271 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rendezvous/transports/index.ts: 17 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rendezvous/transports/index.ts: 17 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/retentionPolicy.ts: 65 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/retentionPolicy.ts: 65 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/room-hierarchy.ts: 152 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/room-hierarchy.ts: 152 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/room-summary-api.ts: 114 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/room-summary-api.ts: 114 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rtcTransportsCachedValue.ts: 40 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rtcTransportsCachedValue.ts: 40 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/CrossSigningIdentity.ts: 195 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/CrossSigningIdentity.ts: 195 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/DehydratedDeviceManager.ts: 422 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/DehydratedDeviceManager.ts: 422 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/KeyClaimManager.ts: 86 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/KeyClaimManager.ts: 86 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/OutgoingRequestProcessor.ts: 232 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/OutgoingRequestProcessor.ts: 232 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/OutgoingRequestsManager.ts: 170 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/OutgoingRequestsManager.ts: 170 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/PerSessionKeyBackupDownloader.ts: 501 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/PerSessionKeyBackupDownloader.ts: 501 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/RoomEncryptor.ts: 362 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/RoomEncryptor.ts: 362 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/backup.ts: 1021 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/backup.ts: 1021 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/constants.ts: 18 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/constants.ts: 18 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/device-converter.ts: 129 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/device-converter.ts: 129 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/index.ts: 303 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/index.ts: 303 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/libolm_migration.ts: 537 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/libolm_migration.ts: 537 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/rust-crypto.ts: 2629 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/rust-crypto.ts: 2629 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/secret-storage.ts: 60 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/secret-storage.ts: 60 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/rust-crypto/verification.ts: 833 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/rust-crypto/verification.ts: 833 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/scheduler.ts: 306 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/scheduler.ts: 306 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/secret-storage.ts: 691 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/secret-storage.ts: 691 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/serverCapabilities.ts: 87 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/serverCapabilities.ts: 87 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/service-types.ts: 20 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/service-types.ts: 20 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/sliding-sync-sdk.ts: 1125 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/sliding-sync-sdk.ts: 1125 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/sliding-sync.ts: 705 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/sliding-sync.ts: 705 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/store/index.ts: 288 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/store/index.ts: 288 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/store/indexeddb-backend.ts: 45 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/store/indexeddb-backend.ts: 45 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/store/indexeddb-local-backend.ts: 652 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/store/indexeddb-local-backend.ts: 652 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/store/indexeddb-remote-backend.ts: 244 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/store/indexeddb-remote-backend.ts: 244 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/store/indexeddb-store-worker.ts: 167 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/store/indexeddb-store-worker.ts: 167 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/store/indexeddb.ts: 420 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/store/indexeddb.ts: 420 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/store/local-storage-events-emitter.ts: 46 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/store/local-storage-events-emitter.ts: 46 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/store/memory.ts: 463 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/store/memory.ts: 463 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/store/stub.ts: 295 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/store/stub.ts: 295 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/sync-accumulator.ts: 839 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/sync-accumulator.ts: 839 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/sync.ts: 2104 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/sync.ts: 2104 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/testing.ts: 212 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/testing.ts: 212 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/thread-utils.ts: 31 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/thread-utils.ts: 31 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/timeline-window.ts: 533 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/timeline-window.ts: 533 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/types.ts: 59 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/types.ts: 59 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/utils.ts: 786 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/utils.ts: 786 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/utils/decryptAESSecretStorageItem.ts: 54 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/utils/decryptAESSecretStorageItem.ts: 54 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/utils/encryptAESSecretStorageItem.ts: 73 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/utils/encryptAESSecretStorageItem.ts: 73 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/utils/internal/deriveKeys.ts: 62 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/utils/internal/deriveKeys.ts: 62 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/utils/roomVersion.ts: 35 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/utils/roomVersion.ts: 35 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/version-support.ts: 50 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/version-support.ts: 50 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/audioContext.ts: 44 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/audioContext.ts: 44 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/call.ts: 3060 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/call.ts: 3060 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/callEventHandler.ts: 425 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/callEventHandler.ts: 425 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/callEventTypes.ts: 96 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/callEventTypes.ts: 96 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/callFeed.ts: 364 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/callFeed.ts: 364 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/groupCall.ts: 1729 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/groupCall.ts: 1729 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/groupCallEventHandler.ts: 234 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/groupCallEventHandler.ts: 234 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/mediaHandler.ts: 501 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/mediaHandler.ts: 501 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/callFeedStatsReporter.ts: 91 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/callFeedStatsReporter.ts: 91 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/callStatsReportGatherer.ts: 219 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/callStatsReportGatherer.ts: 219 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/callStatsReportSummary.ts: 30 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/callStatsReportSummary.ts: 30 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/connectionStats.ts: 47 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/connectionStats.ts: 47 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/connectionStatsBuilder.ts: 28 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/connectionStatsBuilder.ts: 28 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/connectionStatsReportBuilder.ts: 140 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/connectionStatsReportBuilder.ts: 140 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/groupCallStats.ts: 93 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/groupCallStats.ts: 93 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/media/mediaSsrcHandler.ts: 57 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/media/mediaSsrcHandler.ts: 57 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/media/mediaTrackHandler.ts: 70 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/media/mediaTrackHandler.ts: 70 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/media/mediaTrackStats.ts: 176 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/media/mediaTrackStats.ts: 176 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/media/mediaTrackStatsHandler.ts: 90 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/media/mediaTrackStatsHandler.ts: 90 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/statsReport.ts: 133 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/statsReport.ts: 133 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/statsReportEmitter.ts: 49 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/statsReportEmitter.ts: 49 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/summaryStatsReportGatherer.ts: 148 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/summaryStatsReportGatherer.ts: 148 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/trackStatsBuilder.ts: 207 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/trackStatsBuilder.ts: 207 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/transportStats.ts: 26 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/transportStats.ts: 26 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/transportStatsBuilder.ts: 48 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/transportStatsBuilder.ts: 48 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/webrtc/stats/valueFormatter.ts: 27 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/webrtc/stats/valueFormatter.ts: 27 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "src/wellKnownCachedValue.ts: 34 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "src/wellKnownCachedValue.ts: 34 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "source_code",
-      "detail": "vitest.config.ts: 64 lines scanned with 17 rule patterns and 340 registry patterns",
+      "detail": "vitest.config.ts: 64 lines scanned with 34 rule patterns and 547 registry patterns",
       "status": "checked"
     },
     {
       "area": "entropy",
-      "detail": "random-number generation: 238 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
+      "detail": "random-number generation: 238 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)",
       "status": "checked"
     },
     {
@@ -2707,8 +2710,13 @@
     },
     {
       "area": "osv_advisories",
-      "detail": "487 pinned packages queried at OSV.dev; 5 affected (1 of them only in development or build dependencies)",
+      "detail": "487 pinned packages queried at OSV.dev; 7 affected (7 of them only in development or build dependencies)",
       "status": "checked"
+    },
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
     }
   ],
   "coverage_grouped": [
@@ -2718,9 +2726,9 @@
       "count": 238,
       "rows": 238,
       "examples": [
-        "babel.config.cjs: 33 lines scanned with 17 rule patterns and 340 registry patterns",
-        "knip.ts: 45 lines scanned with 17 rule patterns and 340 registry patterns",
-        "scripts/changelog_head.py: 18 lines scanned with 17 rule patterns and 340 registry patterns"
+        "babel.config.cjs: 33 lines scanned with 34 rule patterns and 547 registry patterns",
+        "knip.ts: 45 lines scanned with 34 rule patterns and 547 registry patterns",
+        "scripts/changelog_head.py: 18 lines scanned with 34 rule patterns and 547 registry patterns; 3 lines in docstrings ignored"
       ]
     },
     {
@@ -2729,7 +2737,7 @@
       "count": 2,
       "rows": 2,
       "examples": [
-        "package.json: 49 dependencies parsed (3 pinned)",
+        "package.json: 49 dependencies parsed (5 pinned)",
         "pnpm-lock.yaml: 487 dependencies parsed (487 pinned)"
       ]
     },
@@ -2749,7 +2757,7 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "random-number generation: 238 code files read with 0 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
+        "random-number generation: 238 code files read with 0 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s)"
       ]
     },
     {
@@ -2767,18 +2775,43 @@
       "count": 1,
       "rows": 1,
       "examples": [
-        "487 pinned packages queried at OSV.dev; 5 affected (1 of them only in development or build dependencies)"
+        "487 pinned packages queried at OSV.dev; 7 affected (7 of them only in development or build dependencies)"
+      ]
+    },
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
       ]
     }
   ],
-  "not_checked": [],
-  "not_checked_grouped": [],
+  "not_checked": [
+    {
+      "area": "bn254",
+      "detail": "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request",
+      "status": "not_checked"
+    }
+  ],
+  "not_checked_grouped": [
+    {
+      "area": "bn254",
+      "status": "not_checked",
+      "count": 1,
+      "rows": 1,
+      "examples": [
+        "the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request"
+      ]
+    }
+  ],
   "compact_at": 30,
   "authorization": null,
   "assets": {
     "registered": [],
     "examined_inputs": [
-      "487 pinned packages queried at OSV.dev; 5 affected (1 of them only in development or build dependencies)",
+      "487 pinned packages queried at OSV.dev; 7 affected (7 of them only in development or build dependencies)",
       "babel.config.cjs",
       "key settings with a fallback in the code",
       "knip.ts",
@@ -3028,281 +3061,39 @@
   "summary": {
     "by_severity": {
       "critical": 0,
-      "high": 2,
-      "medium": 3,
-      "low": 1,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
       "info": 1
     },
     "by_classification": {
       "confirmed_vulnerability": 0,
-      "known_vulnerable_component": 5,
+      "known_vulnerable_component": 0,
       "confirmed_misconfiguration": 0,
       "potential_crypto_risk": 0,
       "pq_long_term_risk": 1,
       "improvement": 1,
       "insufficient_data": 0
     },
-    "total": 7,
-    "posture_index": 64,
-    "pq_vulnerable_share": 16.7,
-    "inventory_total": 6,
+    "total": 2,
+    "posture_index": 100,
+    "pq_vulnerable_share": 11.1,
+    "inventory_total": 9,
     "inventory_by_quantum_status": {
-      "grover_margin": 5,
+      "grover_margin": 8,
       "vulnerable_shor": 1
     },
     "inventory_by_origin": {
       "own": {
-        "total": 6,
+        "total": 9,
         "vulnerable_shor": 1
       }
     }
   },
   "findings": [
     {
-      "id": "695dafce-88df-47fd-9440-2aaa627324f4",
-      "public_id": "QSI-2026-48184",
-      "rule_id": "DEP-KNOWN-ADVISORY",
-      "title": "markdown-it 14.3.2 затронут GHSA-gfr2-rv44-r23c (CVE-2026-111758)",
-      "description": "OSV.dev сообщает GHSA-gfr2-rv44-r23c (CVE-2026-111758) для пакета npm markdown-it версии 14.3.2: markdown-it: Quadratic-time rendering of a single multi-line link reference definition with default options (regression since 14.0). Ни один исходный файл продукта не импортирует markdown-it: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.",
-      "impact": "Зависит от достижимости уязвимого кода в вашем приложении.",
-      "recommendation": "Обновите до исправленной версии (14.3.3, 15.0.3).",
-      "retest": "Повторите сканирование зависимостей после обновления.",
-      "limitations": "Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.",
-      "method": "Запрос OSV.dev querybatch для точной объявленной версии.",
-      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-gfr2-rv44-r23c",
-      "category": "dependencies",
-      "classification": "known_vulnerable_component",
-      "severity": "high",
-      "confidence": "low",
-      "preliminary": false,
-      "status": "open",
-      "triage": null,
-      "reachability": "via_dependencies",
-      "affected_asset": "dependency:npm/markdown-it@14.3.2",
-      "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:44:50.406876+00:00",
-      "risk_score": 37.6,
-      "risk_breakdown": {
-        "cvss": {
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-          "base_score": 7.5,
-          "applicability": "technical vulnerability"
-        },
-        "score": 37.6,
-        "factors": {
-          "ease": 1.0,
-          "asset": 0.6,
-          "impact": 0.46,
-          "urgency": 1.0,
-          "exposure": 0.5,
-          "severity": 0.8,
-          "exploitability": 0.5
-        },
-        "profile": "crypto_exchange",
-        "weights": {
-          "asset": 0.1,
-          "impact": 0.2,
-          "urgency": 0.1,
-          "exposure": 0.15,
-          "severity": 0.25,
-          "exploitability": 0.2
-        },
-        "raw_score": 62.7,
-        "references": [
-          {
-            "key": "CVSS31",
-            "url": "https://www.first.org/cvss/v3.1/specification-document",
-            "title": "Common Vulnerability Scoring System v3.1: Specification Document",
-            "status": "final",
-            "publisher": "FIRST"
-          },
-          {
-            "key": "MOSCA2018",
-            "url": "https://doi.org/10.1109/MSP.2018.3761723",
-            "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
-            "status": "peer-reviewed article; source of the x + y > z migration inequality",
-            "publisher": "IEEE"
-          }
-        ],
-        "methodology": "QSI explainable weighted model v1",
-        "contributions": {
-          "ease": 0.0,
-          "asset": 6.0,
-          "impact": 9.2,
-          "urgency": 10.0,
-          "exposure": 7.5,
-          "severity": 20.0,
-          "exploitability": 10.0
-        },
-        "confidence_multiplier": 0.6
-      },
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-      "cvss_score": 7.5,
-      "references": [
-        {
-          "key": "GHSA-gfr2-rv44-r23c",
-          "url": "https://osv.dev/vulnerability/GHSA-gfr2-rv44-r23c",
-          "title": "OSV advisory GHSA-gfr2-rv44-r23c",
-          "status": "modified 2026-10-20T20:45:05.953469039Z",
-          "publisher": "OSV.dev"
-        }
-      ],
-      "evidence": [
-        {
-          "kind": "tool_output",
-          "source": "OSV.dev GHSA-gfr2-rv44-r23c",
-          "location": "manifest",
-          "content": "{\"id\": \"GHSA-gfr2-rv44-r23c\", \"aliases\": [\"CVE-2026-111758\"], \"modified\": \"2026-10-20T20:45:05.953469039Z\", \"summary\": \"markdown-it: Quadratic-time rendering of a single multi-line link reference definition with default options (regression since 14.0)\", \"severity\": [{\"type\": \"CVSS_V3\", \"score\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"}], \"declared_in_manifest\": false}",
-          "content_sha256": "b0f56e1087570043d40ebe490125d4879ff93876350edee5858cf5249d19c659",
-          "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:44:50.416778+00:00",
-          "url": "https://osv.dev/vulnerability/GHSA-gfr2-rv44-r23c"
-        }
-      ],
-      "remediation": [
-        {
-          "kind": "root_cause",
-          "action": "Обновите markdown-it до исправленной версии (14.3.3, 15.0.3).",
-          "rationale": "Устраняет первопричину, описанную в находке.",
-          "expected_outcome": "При повторной проверке слабость не обнаруживается.",
-          "priority": "P2",
-          "horizon_days": 30,
-          "complexity": "low",
-          "dependencies": "Окно изменений и согласование владельца.",
-          "side_effects": "Возможны изменения API.",
-          "pre_tests": "Воспроизведите находку по описанным шагам.",
-          "post_tests": "Выполните процедуру повторной проверки из находки.",
-          "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-gfr2-rv44-r23c (CVE-2026-111758).",
-          "status": "todo"
-        }
-      ]
-    },
-    {
-      "id": "7eb93ac9-3b12-461a-afaf-427de6ee55de",
-      "public_id": "QSI-2026-48187",
-      "rule_id": "DEP-KNOWN-ADVISORY",
-      "title": "zod 4.6.5 затронут GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404)",
-      "description": "OSV.dev сообщает GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404) для пакета npm zod версии 4.6.5: Zod can exhaust memory while validating oversized constrained collections. Ни один исходный файл продукта не импортирует zod: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.",
-      "impact": "Зависит от достижимости уязвимого кода в вашем приложении.",
-      "recommendation": "Обновите до исправленной версии (4.6.6).",
-      "retest": "Повторите сканирование зависимостей после обновления.",
-      "limitations": "Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.",
-      "method": "Запрос OSV.dev querybatch для точной объявленной версии.",
-      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-mrhx-c7xc-m3w5",
-      "category": "dependencies",
-      "classification": "known_vulnerable_component",
-      "severity": "high",
-      "confidence": "low",
-      "preliminary": false,
-      "status": "open",
-      "triage": null,
-      "reachability": "via_dependencies",
-      "affected_asset": "dependency:npm/zod@4.6.5",
-      "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:44:50.427403+00:00",
-      "risk_score": 37.6,
-      "risk_breakdown": {
-        "cvss": {
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-          "base_score": 7.5,
-          "applicability": "technical vulnerability"
-        },
-        "score": 37.6,
-        "factors": {
-          "ease": 1.0,
-          "asset": 0.6,
-          "impact": 0.46,
-          "urgency": 1.0,
-          "exposure": 0.5,
-          "severity": 0.8,
-          "exploitability": 0.5
-        },
-        "profile": "crypto_exchange",
-        "weights": {
-          "asset": 0.1,
-          "impact": 0.2,
-          "urgency": 0.1,
-          "exposure": 0.15,
-          "severity": 0.25,
-          "exploitability": 0.2
-        },
-        "raw_score": 62.7,
-        "references": [
-          {
-            "key": "CVSS31",
-            "url": "https://www.first.org/cvss/v3.1/specification-document",
-            "title": "Common Vulnerability Scoring System v3.1: Specification Document",
-            "status": "final",
-            "publisher": "FIRST"
-          },
-          {
-            "key": "MOSCA2018",
-            "url": "https://doi.org/10.1109/MSP.2018.3761723",
-            "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
-            "status": "peer-reviewed article; source of the x + y > z migration inequality",
-            "publisher": "IEEE"
-          }
-        ],
-        "methodology": "QSI explainable weighted model v1",
-        "contributions": {
-          "ease": 0.0,
-          "asset": 6.0,
-          "impact": 9.2,
-          "urgency": 10.0,
-          "exposure": 7.5,
-          "severity": 20.0,
-          "exploitability": 10.0
-        },
-        "confidence_multiplier": 0.6
-      },
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-      "cvss_score": 7.5,
-      "references": [
-        {
-          "key": "GHSA-mrhx-c7xc-m3w5",
-          "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5",
-          "title": "OSV advisory GHSA-mrhx-c7xc-m3w5",
-          "status": "modified 2026-10-23T18:30:09.376405885Z",
-          "publisher": "OSV.dev"
-        }
-      ],
-      "evidence": [
-        {
-          "kind": "tool_output",
-          "source": "OSV.dev GHSA-mrhx-c7xc-m3w5",
-          "location": "manifest",
-          "content": "{\"id\": \"GHSA-mrhx-c7xc-m3w5\", \"aliases\": [\"CVE-2023-54404\"], \"modified\": \"2026-10-23T18:30:09.376405885Z\", \"summary\": \"Zod can exhaust memory while validating oversized constrained collections\", \"severity\": [{\"type\": \"CVSS_V3\", \"score\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"}, {\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": false}",
-          "content_sha256": "a49e02cfde3c6444146081879a6e65025dde29e8aca8c1e27449299070b2de78",
-          "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:44:50.436046+00:00",
-          "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5"
-        }
-      ],
-      "remediation": [
-        {
-          "kind": "root_cause",
-          "action": "Обновите zod до исправленной версии (4.6.6).",
-          "rationale": "Устраняет первопричину, описанную в находке.",
-          "expected_outcome": "При повторной проверке слабость не обнаруживается.",
-          "priority": "P2",
-          "horizon_days": 30,
-          "complexity": "low",
-          "dependencies": "Окно изменений и согласование владельца.",
-          "side_effects": "Возможны изменения API.",
-          "pre_tests": "Воспроизведите находку по описанным шагам.",
-          "post_tests": "Выполните процедуру повторной проверки из находки.",
-          "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404).",
-          "status": "todo"
-        }
-      ]
-    },
-    {
-      "id": "7f2136d8-7db5-4845-b03f-cc427de22a99",
-      "public_id": "QSI-2026-48182",
+      "id": "b4a31e14-4e96-4f5d-a7b5-85cb42c7b329",
+      "public_id": "QSI-2026-75456",
       "rule_id": "CODE-QV-ASYMMETRIC",
       "title": "Квантово-уязвимый ECDH: обмен ключами в канале (TLS, Noise, рукопожатия) (1 файл(ов))",
       "description": "2 упоминаний ECDH в 1 файл(ах), например src/rendezvous/channels/MSC4108SecureChannel.ts:109. Роль по путям, именам функций и соседнему коду: обмен ключами в канале (TLS, Noise, рукопожатия). Трафик под этим обменом ключами можно записать сейчас и расшифровать позже; гибридный обмен сохраняет классические гарантии и добавляет постквантовые.",
@@ -3321,8 +3112,8 @@
       "triage": null,
       "affected_asset": "source-code:ECDH:channel",
       "data_source": "src/rendezvous/channels/MSC4108SecureChannel.ts",
-      "analyzer": "source_code 1.20.0",
-      "detected_at": "2026-11-24T10:44:50.387023+00:00",
+      "analyzer": "source_code 1.59.1",
+      "detected_at": "2026-12-25T13:21:29.910578+00:00",
       "risk_score": 35.6,
       "risk_breakdown": {
         "mosca": {
@@ -3418,8 +3209,8 @@
           "content": "  108 |              Nonce := 0\n  109 |              SH := ECDH(Ss, Gp)\n  110 |              EncKey := HKDF_SHA256(SH, \"MATRIX_QR_CODE_LOGIN|\" || Gp || \"|\" || Sp, 0, 32)",
           "content_sha256": "6b0afe39c4b8782fe2c057524dbf28e4c5d12981ba44c92d874936f156a63ec7",
           "source_sha256": "99cb0cdd4a82c41e00eead904cf0a000034110973af769842541a89ab98db64c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:44:50.397731+00:00",
+          "collector": "source_code 1.59.1",
+          "collected_at": "2026-12-25T13:21:29.932498+00:00",
           "url": "https://github.com/matrix-org/matrix-js-sdk/blob/61b08bd037a3b987f267e2e8ac47002c75d59d85/src/rendezvous/channels/MSC4108SecureChannel.ts#L109"
         },
         {
@@ -3429,15 +3220,15 @@
           "content": "  157 |             (TaggedCiphertext, Sp) := Unpack(LoginInitiateMessage)\n  158 |             SH := ECDH(Gs, Sp)\n  159 |             EncKey := HKDF_SHA256(SH, \"MATRIX_QR_CODE_LOGIN|\" || Gp || \"|\" || Sp, 0, 32)",
           "content_sha256": "66f212ef044f2d1d30441468f096f6c543825f8fb6cd4691236b10021cebfe58",
           "source_sha256": "99cb0cdd4a82c41e00eead904cf0a000034110973af769842541a89ab98db64c",
-          "collector": "source_code 1.20.0",
-          "collected_at": "2026-11-24T10:44:50.397741+00:00",
+          "collector": "source_code 1.59.1",
+          "collected_at": "2026-12-25T13:21:29.932516+00:00",
           "url": "https://github.com/matrix-org/matrix-js-sdk/blob/61b08bd037a3b987f267e2e8ac47002c75d59d85/src/rendezvous/channels/MSC4108SecureChannel.ts#L158"
         }
       ],
       "remediation": [
         {
           "kind": "mitigation",
-          "action": "Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+          "action": "Внесите ECDH (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
           "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
           "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
           "priority": "P3",
@@ -3452,7 +3243,7 @@
         },
         {
           "kind": "root_cause",
-          "action": "Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+          "action": "Запланируйте переход с ECDH на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
           "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
           "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
           "priority": "P4",
@@ -3462,345 +3253,22 @@
           "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
           "pre_tests": "Тесты совместимости на стенде.",
           "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-          "closure_criteria": "Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы.",
+          "closure_criteria": "Повторный аудит находит здесь ECDH только вместе с постквантовым алгоритмом или не находит вовсе.",
           "status": "todo"
         }
       ]
     },
     {
-      "id": "32d419b8-a411-4564-be0d-4d1ad8f2d0cd",
-      "public_id": "QSI-2026-48183",
-      "rule_id": "DEP-KNOWN-ADVISORY",
-      "title": "glob 13.0.6 затронут GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773)",
-      "description": "OSV.dev сообщает GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773) для пакета npm glob версии 13.0.6: Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal. Ни один исходный файл продукта не импортирует glob: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.",
-      "impact": "Зависит от достижимости уязвимого кода в вашем приложении.",
-      "recommendation": "Обновите до исправленной версии (14.0.2).",
-      "retest": "Повторите сканирование зависимостей после обновления.",
-      "limitations": "Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.",
-      "method": "Запрос OSV.dev querybatch для точной объявленной версии.",
-      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-3g3m-2fjr-6pw4",
-      "category": "dependencies",
-      "classification": "known_vulnerable_component",
-      "severity": "medium",
-      "confidence": "low",
-      "preliminary": false,
-      "status": "open",
-      "triage": null,
-      "reachability": "via_dependencies",
-      "affected_asset": "dependency:npm/glob@13.0.6",
-      "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:44:50.394681+00:00",
-      "risk_score": 33.1,
-      "risk_breakdown": {
-        "score": 33.1,
-        "factors": {
-          "ease": 1.0,
-          "asset": 0.6,
-          "impact": 0.46,
-          "urgency": 1.0,
-          "exposure": 0.5,
-          "severity": 0.5,
-          "exploitability": 0.5
-        },
-        "profile": "crypto_exchange",
-        "weights": {
-          "asset": 0.1,
-          "impact": 0.2,
-          "urgency": 0.1,
-          "exposure": 0.15,
-          "severity": 0.25,
-          "exploitability": 0.2
-        },
-        "raw_score": 55.2,
-        "references": [],
-        "methodology": "QSI explainable weighted model v1",
-        "contributions": {
-          "ease": 0.0,
-          "asset": 6.0,
-          "impact": 9.2,
-          "urgency": 10.0,
-          "exposure": 7.5,
-          "severity": 12.5,
-          "exploitability": 10.0
-        },
-        "confidence_multiplier": 0.6
-      },
-      "cvss_vector": null,
-      "cvss_score": null,
-      "references": [
-        {
-          "key": "GHSA-3g3m-2fjr-6pw4",
-          "url": "https://osv.dev/vulnerability/GHSA-3g3m-2fjr-6pw4",
-          "title": "OSV advisory GHSA-3g3m-2fjr-6pw4",
-          "status": "modified 2026-10-30T23:15:04.503965732Z",
-          "publisher": "OSV.dev"
-        }
-      ],
-      "evidence": [
-        {
-          "kind": "tool_output",
-          "source": "OSV.dev GHSA-3g3m-2fjr-6pw4",
-          "location": "manifest",
-          "content": "{\"id\": \"GHSA-3g3m-2fjr-6pw4\", \"aliases\": [\"CVE-2026-118773\"], \"modified\": \"2026-10-30T23:15:04.503965732Z\", \"summary\": \"Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": false}",
-          "content_sha256": "11e82fad921f8ab71fe7cdf71c7992fc9705fcb2eaeb1d475b40f8cff97152c6",
-          "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:44:50.409537+00:00",
-          "url": "https://osv.dev/vulnerability/GHSA-3g3m-2fjr-6pw4"
-        }
-      ],
-      "remediation": [
-        {
-          "kind": "root_cause",
-          "action": "Обновите glob до исправленной версии (14.0.2).",
-          "rationale": "Устраняет первопричину, описанную в находке.",
-          "expected_outcome": "При повторной проверке слабость не обнаруживается.",
-          "priority": "P2",
-          "horizon_days": 30,
-          "complexity": "low",
-          "dependencies": "Окно изменений и согласование владельца.",
-          "side_effects": "Возможны изменения API.",
-          "pre_tests": "Воспроизведите находку по описанным шагам.",
-          "post_tests": "Выполните процедуру повторной проверки из находки.",
-          "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773).",
-          "status": "todo"
-        }
-      ]
-    },
-    {
-      "id": "89e091ec-f1df-47b6-a282-8c2cd74641e5",
-      "public_id": "QSI-2026-48186",
-      "rule_id": "DEP-KNOWN-ADVISORY",
-      "title": "minimatch 10.2.6 затронут GHSA-g3hv-75wg-m249 (CVE-2026-118764)",
-      "description": "OSV.dev сообщает GHSA-g3hv-75wg-m249 (CVE-2026-118764) для пакета npm minimatch версии 10.2.6: minimatch has potential denial of service via globparts amplification. Ни один исходный файл продукта не импортирует minimatch: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.",
-      "impact": "Зависит от достижимости уязвимого кода в вашем приложении.",
-      "recommendation": "Обновите до исправленной версии (11.0.1).",
-      "retest": "Повторите сканирование зависимостей после обновления.",
-      "limitations": "Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.",
-      "method": "Запрос OSV.dev querybatch для точной объявленной версии.",
-      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-g3hv-75wg-m249",
-      "category": "dependencies",
-      "classification": "known_vulnerable_component",
-      "severity": "medium",
-      "confidence": "low",
-      "preliminary": false,
-      "status": "open",
-      "triage": null,
-      "reachability": "via_dependencies",
-      "affected_asset": "dependency:npm/minimatch@10.2.6",
-      "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:44:50.420791+00:00",
-      "risk_score": 33.1,
-      "risk_breakdown": {
-        "score": 33.1,
-        "factors": {
-          "ease": 1.0,
-          "asset": 0.6,
-          "impact": 0.46,
-          "urgency": 1.0,
-          "exposure": 0.5,
-          "severity": 0.5,
-          "exploitability": 0.5
-        },
-        "profile": "crypto_exchange",
-        "weights": {
-          "asset": 0.1,
-          "impact": 0.2,
-          "urgency": 0.1,
-          "exposure": 0.15,
-          "severity": 0.25,
-          "exploitability": 0.2
-        },
-        "raw_score": 55.2,
-        "references": [],
-        "methodology": "QSI explainable weighted model v1",
-        "contributions": {
-          "ease": 0.0,
-          "asset": 6.0,
-          "impact": 9.2,
-          "urgency": 10.0,
-          "exposure": 7.5,
-          "severity": 12.5,
-          "exploitability": 10.0
-        },
-        "confidence_multiplier": 0.6
-      },
-      "cvss_vector": null,
-      "cvss_score": null,
-      "references": [
-        {
-          "key": "GHSA-g3hv-75wg-m249",
-          "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249",
-          "title": "OSV advisory GHSA-g3hv-75wg-m249",
-          "status": "modified 2026-11-04T17:01:25.850114200Z",
-          "publisher": "OSV.dev"
-        }
-      ],
-      "evidence": [
-        {
-          "kind": "tool_output",
-          "source": "OSV.dev GHSA-g3hv-75wg-m249",
-          "location": "manifest",
-          "content": "{\"id\": \"GHSA-g3hv-75wg-m249\", \"aliases\": [\"CVE-2026-118764\"], \"modified\": \"2026-11-04T17:01:25.850114200Z\", \"summary\": \"minimatch has potential denial of service via globparts amplification\", \"severity\": [{\"type\": \"CVSS_V4\", \"score\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N\"}], \"declared_in_manifest\": false}",
-          "content_sha256": "3a2de0ffc2f9af01774aed03eec898dd2779c85ad398dc716c8b11637e9de14c",
-          "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:44:50.429509+00:00",
-          "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249"
-        }
-      ],
-      "remediation": [
-        {
-          "kind": "root_cause",
-          "action": "Обновите minimatch до исправленной версии (11.0.1).",
-          "rationale": "Устраняет первопричину, описанную в находке.",
-          "expected_outcome": "При повторной проверке слабость не обнаруживается.",
-          "priority": "P2",
-          "horizon_days": 30,
-          "complexity": "low",
-          "dependencies": "Окно изменений и согласование владельца.",
-          "side_effects": "Возможны изменения API.",
-          "pre_tests": "Воспроизведите находку по описанным шагам.",
-          "post_tests": "Выполните процедуру повторной проверки из находки.",
-          "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-g3hv-75wg-m249 (CVE-2026-118764).",
-          "status": "todo"
-        }
-      ]
-    },
-    {
-      "id": "e7541abd-d2b0-4358-bf2f-526168730b06",
-      "public_id": "QSI-2026-48185",
-      "rule_id": "DEP-KNOWN-ADVISORY",
-      "title": "markdown-it 14.3.2 затронут GHSA-vfgh-jcmw-g37q (CVE-2026-111766)",
-      "description": "OSV.dev сообщает GHSA-vfgh-jcmw-g37q (CVE-2026-111766) для пакета npm markdown-it версии 14.3.2: markdown-it: Quadratic-time denial of service in inline HTML parsing with html enabled. Ни один исходный файл продукта не импортирует markdown-it: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.",
-      "impact": "Зависит от достижимости уязвимого кода в вашем приложении.",
-      "recommendation": "Обновите до исправленной версии (14.3.3, 15.0.3).",
-      "retest": "Повторите сканирование зависимостей после обновления.",
-      "limitations": "Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.",
-      "method": "Запрос OSV.dev querybatch для точной объявленной версии.",
-      "repro": "curl -s https://api.osv.dev/v1/vulns/GHSA-vfgh-jcmw-g37q",
-      "category": "dependencies",
-      "classification": "known_vulnerable_component",
-      "severity": "low",
-      "confidence": "low",
-      "preliminary": false,
-      "status": "open",
-      "triage": null,
-      "reachability": "via_dependencies",
-      "affected_asset": "dependency:npm/markdown-it@14.3.2",
-      "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:44:50.414638+00:00",
-      "risk_score": 29.4,
-      "risk_breakdown": {
-        "cvss": {
-          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
-          "base_score": 3.7,
-          "applicability": "technical vulnerability"
-        },
-        "score": 29.4,
-        "factors": {
-          "ease": 1.0,
-          "asset": 0.6,
-          "impact": 0.46,
-          "urgency": 1.0,
-          "exposure": 0.5,
-          "severity": 0.25,
-          "exploitability": 0.5
-        },
-        "profile": "crypto_exchange",
-        "weights": {
-          "asset": 0.1,
-          "impact": 0.2,
-          "urgency": 0.1,
-          "exposure": 0.15,
-          "severity": 0.25,
-          "exploitability": 0.2
-        },
-        "raw_score": 48.95,
-        "references": [
-          {
-            "key": "CVSS31",
-            "url": "https://www.first.org/cvss/v3.1/specification-document",
-            "title": "Common Vulnerability Scoring System v3.1: Specification Document",
-            "status": "final",
-            "publisher": "FIRST"
-          },
-          {
-            "key": "MOSCA2018",
-            "url": "https://doi.org/10.1109/MSP.2018.3761723",
-            "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
-            "status": "peer-reviewed article; source of the x + y > z migration inequality",
-            "publisher": "IEEE"
-          }
-        ],
-        "methodology": "QSI explainable weighted model v1",
-        "contributions": {
-          "ease": 0.0,
-          "asset": 6.0,
-          "impact": 9.2,
-          "urgency": 10.0,
-          "exposure": 7.5,
-          "severity": 6.25,
-          "exploitability": 10.0
-        },
-        "confidence_multiplier": 0.6
-      },
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
-      "cvss_score": 3.7,
-      "references": [
-        {
-          "key": "GHSA-vfgh-jcmw-g37q",
-          "url": "https://osv.dev/vulnerability/GHSA-vfgh-jcmw-g37q",
-          "title": "OSV advisory GHSA-vfgh-jcmw-g37q",
-          "status": "modified 2026-10-20T20:15:05.220039200Z",
-          "publisher": "OSV.dev"
-        }
-      ],
-      "evidence": [
-        {
-          "kind": "tool_output",
-          "source": "OSV.dev GHSA-vfgh-jcmw-g37q",
-          "location": "manifest",
-          "content": "{\"id\": \"GHSA-vfgh-jcmw-g37q\", \"aliases\": [\"CVE-2026-111766\"], \"modified\": \"2026-10-20T20:15:05.220039200Z\", \"summary\": \"markdown-it: Quadratic-time denial of service in inline HTML parsing with html enabled\", \"severity\": [{\"type\": \"CVSS_V3\", \"score\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L\"}], \"declared_in_manifest\": false}",
-          "content_sha256": "beb06991ca4608c3fb72076c861f838df0f3ab50c9407b3e6769fc5e7ad6c3e4",
-          "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:44:50.422801+00:00",
-          "url": "https://osv.dev/vulnerability/GHSA-vfgh-jcmw-g37q"
-        }
-      ],
-      "remediation": [
-        {
-          "kind": "root_cause",
-          "action": "Обновите markdown-it до исправленной версии (14.3.3, 15.0.3).",
-          "rationale": "Устраняет первопричину, описанную в находке.",
-          "expected_outcome": "При повторной проверке слабость не обнаруживается.",
-          "priority": "P2",
-          "horizon_days": 30,
-          "complexity": "low",
-          "dependencies": "Окно изменений и согласование владельца.",
-          "side_effects": "Возможны изменения API.",
-          "pre_tests": "Воспроизведите находку по описанным шагам.",
-          "post_tests": "Выполните процедуру повторной проверки из находки.",
-          "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-vfgh-jcmw-g37q (CVE-2026-111766).",
-          "status": "todo"
-        }
-      ]
-    },
-    {
-      "id": "32da8ad4-77dc-4352-88f0-cfb4a5ce8bbb",
-      "public_id": "QSI-2026-48188",
+      "id": "141938ca-b266-4498-812b-5f6875c02063",
+      "public_id": "QSI-2026-75457",
       "rule_id": "DEP-ADVISORY-DEV",
-      "title": "1 бюллетеней в 1 пакет(ах) npm, нужных только для разработки или сборки",
-      "description": "OSV.dev сообщает 1 бюллетеней (1 с оценкой high или critical) для 1 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (pnpm-lock.yaml): например, happy-dom@21.0.3 [dev]: GHSA-834v-8h66-3h79. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят.",
+      "title": "10 бюллетеней в 7 пакет(ах) npm, нужных только для разработки или сборки",
+      "description": "OSV.dev сообщает 10 бюллетеней (5 с оценкой high или critical) для 7 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (pnpm-lock.yaml): например, glob@13.0.6 [dev]: GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c; happy-dom@21.0.3 [dev]: GHSA-834v-8h66-3h79; markdown-it@14.3.2 [dev]: GHSA-gfr2-rv44-r23c, GHSA-vfgh-jcmw-g37q; minimatch@10.2.6 [dev]: GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249; vite@8.3.3 [dev]: GHSA-p4f5-76q4-ffq7. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, importers в pnpm-lock.yaml и [dev-dependencies]/[build-dependencies] через граф файла блокировки, а для yarn.lock, который область не записывает, — package.json через тот же граф), поэтому в поставляемый продукт они не входят. Сюда же отнесены пакеты, нужные только примерам и тестовым проектам рабочего пространства pnpm. Пакет из devDependencies, который подключает собственный код проекта и который сборщик (webpack, Vite, esbuild и подобные) включает в продукт, сюда не входит: он поставляется, и его бюллетени стоят в отчёте по одному.",
       "impact": "Пользователей продукта они не затрагивают. Они могут влиять на машины разработчиков и CI (цепочка поставки): скомпрометированный или уязвимый инструмент способен изменить сборку.",
       "recommendation": "Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты.",
       "retest": "Повторите сканирование зависимостей после обновления.",
-      "limitations": "Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше.",
-      "method": "Запрос OSV.dev querybatch по точным версиям; область применения — из devDependencies, флагов dev в package-lock.json, разделов importers в pnpm, графа Cargo.lock от таблиц Cargo.toml и — для yarn.lock, который область не записывает вовсе — графа файла блокировки, пройденного от package.json. Если рабочее требование в файле блокировки разрешить не удалось, файл остаётся без классификации, чтобы пакет не был отложен в сторону по ошибке.",
+      "limitations": "Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов, а для npm ещё и из собственного кода проекта; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального. Меньше оно бывает, только если сборка кладёт пакет разработки в продукт без подключения, которое QSI видит в коде, или без сборщика, названного в манифестах.",
+      "method": "Запрос OSV.dev querybatch по точным версиям; область применения — из devDependencies, подключений в собственном коде проекта, флагов dev в package-lock.json, графа pnpm-lock.yaml от его importers, графа Cargo.lock от таблиц Cargo.toml и — для yarn.lock, который область не записывает вовсе — графа файла блокировки, пройденного от package.json с учётом \"resolutions\". Если рабочее требование в файле блокировки разрешить не удалось, файл остаётся без классификации, чтобы пакет не был отложен в сторону по ошибке.",
       "repro": "Найдите пакеты из доказательства на https://osv.dev и проверьте их область применения в pnpm-lock.yaml.",
       "category": "dependencies",
       "classification": "improvement",
@@ -3811,8 +3279,8 @@
       "triage": null,
       "affected_asset": "dependencies:npm:non-runtime",
       "data_source": "OSV.dev",
-      "analyzer": "dependencies 1.20.0",
-      "detected_at": "2026-11-24T10:44:50.434017+00:00",
+      "analyzer": "dependencies 1.59.1",
+      "detected_at": "2026-12-25T13:21:29.925982+00:00",
       "risk_score": 15.5,
       "risk_breakdown": {
         "score": 15.5,
@@ -3864,11 +3332,11 @@
           "kind": "tool_output",
           "source": "OSV.dev (npm)",
           "location": "pnpm-lock.yaml",
-          "content": "happy-dom@21.0.3 [dev]: GHSA-834v-8h66-3h79",
-          "content_sha256": "740af9fc707d62bb061ed54085924e55fa634b368786e710aa6e924e366f8307",
+          "content": "glob@13.0.6 [dev]: GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c\nhappy-dom@21.0.3 [dev]: GHSA-834v-8h66-3h79\nmarkdown-it@14.3.2 [dev]: GHSA-gfr2-rv44-r23c, GHSA-vfgh-jcmw-g37q\nminimatch@10.2.6 [dev]: GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249\nvite@8.3.3 [dev]: GHSA-p4f5-76q4-ffq7\nws@8.22.0 [dev]: GHSA-37g9-w4hg-h9qr\nzod@4.6.5 [dev]: GHSA-mrhx-c7xc-m3w5",
+          "content_sha256": "8e5821d55581f8fce15bc2361de300e0f1962a3ff52166681093734d62230f15",
           "source_sha256": null,
-          "collector": "dependencies 1.20.0",
-          "collected_at": "2026-11-24T10:44:50.453854+00:00",
+          "collector": "dependencies 1.59.1",
+          "collected_at": "2026-12-25T13:21:29.982403+00:00",
           "url": "https://osv.dev/"
         }
       ],
@@ -3912,7 +3380,7 @@
     },
     "assumptions": "Допущения планирования: x для обмена ключами, x для подписей, y — значения по умолчанию профиля риска «Криптобиржа, кастодиан или кошелёк», а не данные клиента; с фактическими сроками клиента вывод может измениться.",
     "pq_findings": [
-      "QSI-2026-48182"
+      "QSI-2026-75456"
     ],
     "roles": [
       {
@@ -3928,7 +3396,7 @@
           }
         ],
         "findings": [
-          "QSI-2026-48182"
+          "QSI-2026-75456"
         ],
         "files": 1
       }
@@ -3975,6 +3443,10 @@
         "model_label": "Q1: квантовые вычисления офлайн, классический доступ к жертве",
         "affected": [
           {
+            "algorithm": "AES (size set by the key)",
+            "rows": 3
+          },
+          {
             "algorithm": "HKDF",
             "rows": 1
           },
@@ -3998,6 +3470,208 @@
         ]
       }
     ],
+    "cnsa2": {
+      "verdict": "Пока не CNSA 2.0. Строки инвентаризации: нужно проверить набор параметров — 7.",
+      "counts": {
+        "cnsa2": 0,
+        "conditional": 1,
+        "cnsa1": 0,
+        "outside": 0,
+        "parameter": 7
+      },
+      "groups": [
+        {
+          "key": "conditional",
+          "label": "Допустим при условии",
+          "items": [
+            {
+              "algorithm": "HKDF",
+              "parameter": "",
+              "registry_id": "hkdf",
+              "rows": 1,
+              "expects": "только на SHA-384 или SHA-512",
+              "nsa": "Only over SHA-384 or SHA-512: NSA's TLS 1.3 profile requires HKDF with SHA-384, its S/MIME profile HKDF with SHA-384 or SHA-512."
+            }
+          ]
+        },
+        {
+          "key": "parameter",
+          "label": "Зависит от набора параметров",
+          "items": [
+            {
+              "algorithm": "AES (size set by the key)",
+              "parameter": "",
+              "registry_id": "aes",
+              "rows": 3,
+              "expects": "AES-256",
+              "nsa": "CNSA 2.0 requires 256-bit AES keys; here the key decides the size."
+            },
+            {
+              "algorithm": "HMAC",
+              "parameter": "",
+              "registry_id": "hmac",
+              "rows": 3,
+              "expects": "HMAC на SHA-384 или SHA-512",
+              "nsa": "CNSA 2.0 lists hash functions, not MACs; NSA's own profiles build HMAC and HKDF only on SHA-384 or SHA-512 (HKDF-SHA384 in TLS 1.3)."
+            },
+            {
+              "algorithm": "ECDH",
+              "parameter": "",
+              "registry_id": "ecdh",
+              "rows": 1,
+              "expects": "P-384: только CNSA 1.0; CNSA 2.0: ML-KEM-1024",
+              "nsa": "CNSA 1.0 only, and over P-384 only. CNSA 2.0 replaces it with ML-KEM-1024."
+            }
+          ]
+        }
+      ],
+      "apart": "Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 1; строк библиотек — 0: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0.",
+      "not_assessed": 1,
+      "libraries": 0,
+      "unresolved": 0,
+      "advisory": {
+        "title": "Названо в рекомендации АНБ от 2 декабря 2026",
+        "rows": 0,
+        "lead": "В инвентаризации нет строк тех видов, что названы в рекомендации.",
+        "items": [],
+        "note": "Ни один алгоритм АНБ сломанным не называет. Специалисты читают перечень как предупреждение о 256-битных эллиптических кривых (P-256, Curve25519/Ed25519); временной мерой рекомендация оставляет RSA от 3072 бит и P-384 и разрешает гибриды по RFC 10024. Другие схемы на тех же кривых (Schnorr BIP-340, FROST, sr25519) не названы и здесь не считаются, хотя опираются на тот же дискретный логарифм.",
+        "sources": [
+          "NSA-CSA-PQC-2026",
+          "VALSORDA-NSA-2026"
+        ]
+      },
+      "note": "CNSA 2.0 обязателен для систем национальной безопасности США и, через NIAP, для продуктов, которые для них оцениваются; для остальных это самый строгий публичный профиль. Перечень закрыт: алгоритм, которого в наборе нет, в него не входит. Это взгляд на инвентаризацию, а не заключение о соответствии: отвечает ли конфигурация TLS или SSH профилям АНБ (только TLS 1.3, единственная группа ML-KEM-1024, ML-DSA-87, без early data; для SSH — mlkem1024-sha384 и ssh-mldsa-87) и прошли ли реализации валидацию, проверяется отдельно. FAQ АНБ добавляет: криптовалюты, как правило, не относятся к системам национальной безопасности — их сообщества сами оценивают риски и решают, следовать ли публичным рекомендациям АНБ.",
+      "timeline": [
+        {
+          "when": "2025",
+          "what": "Подпись ПО и прошивок; браузеры, серверы и облачные сервисы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "2026",
+          "what": "Сетевое оборудование (VPN, маршрутизаторы): поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "13 окт. 2026",
+          "what": "FAQ CNSA 2.0, версия 2.2: повторяет сроки CNSS Policy 15; хеш-подписи сужены до одноуровневых LMS и XMSS; SLH-DSA, HashML-DSA и SHA-3 общего назначения не допускаются; FN-DSA добавлять не будут.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2 дек. 2026",
+          "what": "Рекомендация «Immediate Actions to Push Toward Post-Quantum»: ускорить переход сейчас; отметить DSA, кривые кроме P-384/P-521, EdDSA, устаревшие группы DH и спаривания; гибрид по RFC 10024, где нужен; корни — RSA от 3072 бит или P-384; CNSA 1.0 как временная мера.",
+          "sources": [
+            "NSA-CSA-PQC-2026"
+          ]
+        },
+        {
+          "when": "1 янв. 2027",
+          "what": "Новые закупки для систем национальной безопасности — только с CNSA 2.0, если не оговорено иное; ни одного нового продукта с зашитым корнем доверия на квантово-уязвимом примитиве; NIAP принимает на оценку только продукты, соответствующие хотя бы CNSA 1.0.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ",
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2027",
+          "what": "Операционные системы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "конец 2027",
+          "what": "NIAP, по ожиданию АНБ, начнёт архивировать сертификаты частично квантово-стойких и квантово-уязвимых продуктов; продукты с архивными сертификатами для систем нацбезопасности больше не годятся.",
+          "sources": [
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "1 янв. 2028",
+          "what": "NIAP принимает на оценку только продукты, у которых CNSA 2.0 во всех криптографических функциях.",
+          "sources": [
+            "NIAP-PL33"
+          ]
+        },
+        {
+          "when": "2030",
+          "what": "Подпись ПО и прошивок, сетевое оборудование: только CNSA 2.0; специализированное оборудование: поддерживать и предпочитать (рекомендация 2022 г.).",
+          "sources": [
+            "CNSA2"
+          ]
+        },
+        {
+          "when": "31 дек. 2030",
+          "what": "Оборудование и сервисы систем нацбезопасности, не поддерживающие CNSA 2.0, выводятся из эксплуатации, если нет исключения; шифрование, по ожиданию АНБ, становится квантово-стойким по умолчанию. Указ 14412: постквантовое установление ключей в федеральных гражданских системах из перечня.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "31 дек. 2031",
+          "what": "CNSA 2.0 обязателен, если не оговорено иное: полная квантовая стойкость систем нацбезопасности. Указ 14412: полная квантовая стойкость, включая подписи, в федеральных гражданских системах из перечня.",
+          "sources": [
+            "CNSSP15",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2033",
+          "what": "Рекомендация 2022 г.: браузеры, серверы, облачные сервисы, ОС и специализированное оборудование — только CNSA 2.0; собственные приложения и унаследованное оборудование обновлены или заменены. CNSS Policy 15 теперь требует полного перехода к 31.12.2031.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        },
+        {
+          "when": "2035",
+          "what": "Все системы национальной безопасности устойчивы к квантовым атакам (NSM-10); АНБ рассчитывает успеть заметно раньше.",
+          "sources": [
+            "CNSA2",
+            "CNSA2-FAQ"
+          ]
+        }
+      ],
+      "sources": [
+        "CNSA2",
+        "CNSA2-FAQ",
+        "CNSSP15",
+        "NSA-CNSA2-TLS",
+        "NSA-CNSA2-SSH",
+        "NSA-CNSA2-PKIX",
+        "NIAP-PL33",
+        "NSA-CSA-PQC-2026",
+        "NSA-PR-PQC-2026",
+        "VALSORDA-NSA-2026"
+      ]
+    },
+    "itsp40062": {
+      "title": "ITSP.40.062 Киберцентра Канады: настройки сетевых протоколов",
+      "verdict": "В исходных данных нет настроек TLS, SSH или IPsec, поэтому ITSP.40.062 не применялся.",
+      "counts": {
+        "recommended": 0,
+        "sufficient": 0,
+        "phase_out": 0,
+        "not_listed": 0,
+        "do_not_use": 0,
+        "deferred": 0
+      },
+      "total": 0,
+      "protocols": [],
+      "note": "ITSP.40.062 — руководство Киберцентра Канады по настройке TLS, IPsec и SSH для информации UNCLASSIFIED, PROTECTED A и PROTECTED B; его перечни называют настройки, соответствующие ITSP.40.111. Раздел 9 откладывает постквантовые настройки до готовности стандартов протоколов, поэтому постквантовые и гибридные настройки помечены «документ откладывает», а не «нет в перечне». Для TLS 1.3 такой стандарт уже есть: RFC 10024 (август 2026) описывает X25519MLKEM768, SecP256r1MLKEM768 и SecP384r1MLKEM1024. Строки шифров из ключевых слов OpenSSL (HIGH, ECDHE+AESGCM) раскрываются по-разному в разных версиях OpenSSL и не оцениваются; их перечисляют заметки о покрытии.",
+      "sources": [
+        "CCCS-ITSP-40-062",
+        "RFC10024"
+      ]
+    },
     "crqc_basis": {
       "likelihood": [
         {
@@ -4032,103 +3706,12 @@
     "readiness": null
   },
   "plan": {
-    "30": [
-      {
-        "kind": "root_cause",
-        "action": "Обновите markdown-it до исправленной версии (14.3.3, 15.0.3).",
-        "rationale": "Устраняет первопричину, описанную в находке.",
-        "expected_outcome": "При повторной проверке слабость не обнаруживается.",
-        "priority": "P2",
-        "horizon_days": 30,
-        "complexity": "low",
-        "dependencies": "Окно изменений и согласование владельца.",
-        "side_effects": "Возможны изменения API.",
-        "pre_tests": "Воспроизведите находку по описанным шагам.",
-        "post_tests": "Выполните процедуру повторной проверки из находки.",
-        "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-gfr2-rv44-r23c (CVE-2026-111758).",
-        "status": "todo",
-        "finding": "QSI-2026-48184",
-        "finding_title": "markdown-it 14.3.2 затронут GHSA-gfr2-rv44-r23c (CVE-2026-111758)",
-        "severity": "high"
-      },
-      {
-        "kind": "root_cause",
-        "action": "Обновите zod до исправленной версии (4.6.6).",
-        "rationale": "Устраняет первопричину, описанную в находке.",
-        "expected_outcome": "При повторной проверке слабость не обнаруживается.",
-        "priority": "P2",
-        "horizon_days": 30,
-        "complexity": "low",
-        "dependencies": "Окно изменений и согласование владельца.",
-        "side_effects": "Возможны изменения API.",
-        "pre_tests": "Воспроизведите находку по описанным шагам.",
-        "post_tests": "Выполните процедуру повторной проверки из находки.",
-        "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404).",
-        "status": "todo",
-        "finding": "QSI-2026-48187",
-        "finding_title": "zod 4.6.5 затронут GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404)",
-        "severity": "high"
-      },
-      {
-        "kind": "root_cause",
-        "action": "Обновите glob до исправленной версии (14.0.2).",
-        "rationale": "Устраняет первопричину, описанную в находке.",
-        "expected_outcome": "При повторной проверке слабость не обнаруживается.",
-        "priority": "P2",
-        "horizon_days": 30,
-        "complexity": "low",
-        "dependencies": "Окно изменений и согласование владельца.",
-        "side_effects": "Возможны изменения API.",
-        "pre_tests": "Воспроизведите находку по описанным шагам.",
-        "post_tests": "Выполните процедуру повторной проверки из находки.",
-        "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773).",
-        "status": "todo",
-        "finding": "QSI-2026-48183",
-        "finding_title": "glob 13.0.6 затронут GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773)",
-        "severity": "medium"
-      },
-      {
-        "kind": "root_cause",
-        "action": "Обновите minimatch до исправленной версии (11.0.1).",
-        "rationale": "Устраняет первопричину, описанную в находке.",
-        "expected_outcome": "При повторной проверке слабость не обнаруживается.",
-        "priority": "P2",
-        "horizon_days": 30,
-        "complexity": "low",
-        "dependencies": "Окно изменений и согласование владельца.",
-        "side_effects": "Возможны изменения API.",
-        "pre_tests": "Воспроизведите находку по описанным шагам.",
-        "post_tests": "Выполните процедуру повторной проверки из находки.",
-        "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-g3hv-75wg-m249 (CVE-2026-118764).",
-        "status": "todo",
-        "finding": "QSI-2026-48186",
-        "finding_title": "minimatch 10.2.6 затронут GHSA-g3hv-75wg-m249 (CVE-2026-118764)",
-        "severity": "medium"
-      },
-      {
-        "kind": "root_cause",
-        "action": "Обновите markdown-it до исправленной версии (14.3.3, 15.0.3).",
-        "rationale": "Устраняет первопричину, описанную в находке.",
-        "expected_outcome": "При повторной проверке слабость не обнаруживается.",
-        "priority": "P2",
-        "horizon_days": 30,
-        "complexity": "low",
-        "dependencies": "Окно изменений и согласование владельца.",
-        "side_effects": "Возможны изменения API.",
-        "pre_tests": "Воспроизведите находку по описанным шагам.",
-        "post_tests": "Выполните процедуру повторной проверки из находки.",
-        "closure_criteria": "Сканирование зависимостей больше не сообщает GHSA-vfgh-jcmw-g37q (CVE-2026-111766).",
-        "status": "todo",
-        "finding": "QSI-2026-48185",
-        "finding_title": "markdown-it 14.3.2 затронут GHSA-vfgh-jcmw-g37q (CVE-2026-111766)",
-        "severity": "low"
-      }
-    ],
+    "30": [],
     "60": [],
     "90": [
       {
         "kind": "mitigation",
-        "action": "Внесите использования ECDH в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
+        "action": "Внесите ECDH (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры).",
         "rationale": "Без понимания, где и зачем используется алгоритм, миграцию невозможно спланировать.",
         "expected_outcome": "У каждого использования есть владелец, срок жизни и путь миграции.",
         "priority": "P3",
@@ -4140,13 +3723,13 @@
         "post_tests": "Инвентаризация согласована владельцем системы.",
         "closure_criteria": "Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом.",
         "status": "todo",
-        "finding": "QSI-2026-48182",
+        "finding": "QSI-2026-75456",
         "finding_title": "Квантово-уязвимый ECDH: обмен ключами в канале (TLS, Noise, рукопожатия) (1 файл(ов))",
         "severity": "medium"
       },
       {
         "kind": "root_cause",
-        "action": "Запланируйте миграцию ECDH на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов.",
+        "action": "Запланируйте переход с ECDH на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов.",
         "rationale": "Устраняет зависимость от квантово-уязвимого примитива с открытым ключом.",
         "expected_outcome": "Актив использует стандартизированный NIST постквантовый или гибридный алгоритм.",
         "priority": "P4",
@@ -4156,9 +3739,9 @@
         "side_effects": "Больший размер ключей/подписей, возможное влияние на производительность и совместимость.",
         "pre_tests": "Тесты совместимости на стенде.",
         "post_tests": "Проверьте фактически используемый алгоритм на рабочем активе.",
-        "closure_criteria": "Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы.",
+        "closure_criteria": "Повторный аудит находит здесь ECDH только вместе с постквантовым алгоритмом или не находит вовсе.",
         "status": "todo",
-        "finding": "QSI-2026-48182",
+        "finding": "QSI-2026-75456",
         "finding_title": "Квантово-уязвимый ECDH: обмен ключами в канале (TLS, Noise, рукопожатия) (1 файл(ов))",
         "severity": "medium"
       },
@@ -4176,8 +3759,8 @@
         "post_tests": "Выполните процедуру повторной проверки из находки.",
         "closure_criteria": "Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы.",
         "status": "todo",
-        "finding": "QSI-2026-48188",
-        "finding_title": "1 бюллетеней в 1 пакет(ах) npm, нужных только для разработки или сборки",
+        "finding": "QSI-2026-75457",
+        "finding_title": "10 бюллетеней в 7 пакет(ах) npm, нужных только для разработки или сборки",
         "severity": "info"
       }
     ]
@@ -4185,34 +3768,46 @@
   "tools": [
     {
       "name": "blockchain",
-      "version": "1.0.0"
+      "version": "1.0.1"
+    },
+    {
+      "name": "bn254",
+      "version": "1.0.2"
     },
     {
       "name": "certificates",
-      "version": "1.2.0"
+      "version": "1.5.0"
     },
     {
       "name": "chain_map",
-      "version": "1.0.0"
+      "version": "1.2.5"
     },
     {
       "name": "configs",
-      "version": "1.1.0"
+      "version": "1.3.0"
     },
     {
       "name": "crediting",
-      "version": "1.4.0"
+      "version": "1.5.2"
     },
     {
       "name": "dependencies",
-      "version": "1.6.0"
+      "version": "1.9.1"
+    },
+    {
+      "name": "ebics",
+      "version": "1.1.0"
     },
     {
       "name": "hndl",
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "inventory_document",
+      "version": "1.3.0"
+    },
+    {
+      "name": "jvm_crypto",
       "version": "1.1.0"
     },
     {
@@ -4224,36 +3819,60 @@
       "version": "1.0.0"
     },
     {
-      "name": "solidity",
-      "version": "1.8.1"
-    },
-    {
-      "name": "source_code",
-      "version": "1.11.0"
-    },
-    {
-      "name": "tls_code",
+      "name": "pq_diversity",
       "version": "1.1.0"
     },
     {
-      "name": "tls_live",
+      "name": "reserve_keys",
       "version": "1.0.0"
+    },
+    {
+      "name": "size_limits",
+      "version": "1.1.0"
+    },
+    {
+      "name": "solidity",
+      "version": "1.12.3"
+    },
+    {
+      "name": "source_code",
+      "version": "1.27.0"
+    },
+    {
+      "name": "tls_code",
+      "version": "1.2.0"
+    },
+    {
+      "name": "tls_live",
+      "version": "1.1.0"
+    },
+    {
+      "name": "token_control",
+      "version": "1.1.0"
     },
     {
       "name": "ton_contracts",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "name": "validator_keys",
-      "version": "1.2.0"
+      "version": "1.5.0"
     },
     {
       "name": "wallet_login",
       "version": "1.0.0"
     },
     {
+      "name": "withdrawal_contracts",
+      "version": "1.0.0"
+    },
+    {
+      "name": "zk_params",
+      "version": "1.0.0"
+    },
+    {
       "name": "qsi-engine",
-      "version": "1.20.0"
+      "version": "1.59.1"
     },
     {
       "name": "OSV.dev API",
@@ -4261,6 +3880,20 @@
     }
   ],
   "references": [
+    {
+      "key": "NSA-CNSA2-SSH",
+      "title": "A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication."
+    },
+    {
+      "key": "NSA-CNSA2-TLS",
+      "title": "A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+      "status": "Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant."
+    },
     {
       "key": "CFS2026",
       "title": "C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280)",
@@ -4276,6 +3909,13 @@
       "status": "peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space"
     },
     {
+      "key": "CNSSP15",
+      "title": "CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025)",
+      "publisher": "Committee on National Security Systems",
+      "url": "https://www.cnss.gov/CNSS/issuances/Policies.cfm",
+      "status": "national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI."
+    },
+    {
       "key": "CVSS31",
       "title": "Common Vulnerability Scoring System v3.1: Specification Document",
       "publisher": "FIRST",
@@ -4288,6 +3928,13 @@
       "publisher": "arXiv",
       "url": "https://arxiv.org/abs/2306.08585",
       "status": "preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions"
+    },
+    {
+      "key": "VALSORDA-NSA-2026",
+      "title": "F. Valsorda — What to Make of the NSA Advisory",
+      "publisher": "words.filippo.io",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "status": "expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms"
     },
     {
       "key": "FIPS203",
@@ -4339,6 +3986,13 @@
       "status": "preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer"
     },
     {
+      "key": "NSA-CNSA2-PKIX",
+      "title": "M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08)",
+      "publisher": "IETF Internet-Draft by NSA's Center for Cybersecurity Standards",
+      "url": "https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/",
+      "status": "Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted."
+    },
+    {
       "key": "MOSCA2018",
       "title": "M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018)",
       "publisher": "IEEE",
@@ -4351,6 +4005,13 @@
       "publisher": "IACR / arXiv",
       "url": "https://arxiv.org/abs/1706.06752",
       "status": "peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates"
+    },
+    {
+      "key": "NIAP-PL33",
+      "title": "NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations",
+      "publisher": "National Information Assurance Partnership (NIAP)",
+      "url": "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf",
+      "status": "as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01)"
     },
     {
       "key": "NISTIR8547",
@@ -4367,39 +4028,32 @@
       "status": "security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96"
     },
     {
-      "key": "GHSA-3g3m-2fjr-6pw4",
-      "url": "https://osv.dev/vulnerability/GHSA-3g3m-2fjr-6pw4",
-      "title": "OSV advisory GHSA-3g3m-2fjr-6pw4",
-      "status": "modified 2026-10-30T23:15:04.503965732Z",
-      "publisher": "OSV.dev"
+      "key": "CNSA2",
+      "title": "NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+      "status": "cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.'"
     },
     {
-      "key": "GHSA-g3hv-75wg-m249",
-      "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249",
-      "title": "OSV advisory GHSA-g3hv-75wg-m249",
-      "status": "modified 2026-11-04T17:01:25.850114200Z",
-      "publisher": "OSV.dev"
+      "key": "NSA-CSA-PQC-2026",
+      "title": "NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "status": "cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused)."
     },
     {
-      "key": "GHSA-gfr2-rv44-r23c",
-      "url": "https://osv.dev/vulnerability/GHSA-gfr2-rv44-r23c",
-      "title": "OSV advisory GHSA-gfr2-rv44-r23c",
-      "status": "modified 2026-10-20T20:45:05.953469039Z",
-      "publisher": "OSV.dev"
+      "key": "NSA-PR-PQC-2026",
+      "title": "NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "NSA",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "status": "press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement"
     },
     {
-      "key": "GHSA-mrhx-c7xc-m3w5",
-      "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5",
-      "title": "OSV advisory GHSA-mrhx-c7xc-m3w5",
-      "status": "modified 2026-10-23T18:30:09.376405885Z",
-      "publisher": "OSV.dev"
-    },
-    {
-      "key": "GHSA-vfgh-jcmw-g37q",
-      "url": "https://osv.dev/vulnerability/GHSA-vfgh-jcmw-g37q",
-      "title": "OSV advisory GHSA-vfgh-jcmw-g37q",
-      "status": "modified 2026-10-20T20:15:05.220039200Z",
-      "publisher": "OSV.dev"
+      "key": "CNSA2-FAQ",
+      "title": "NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194)",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+      "status": "October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'."
     },
     {
       "key": "OSV-DEV",
@@ -4432,6 +4086,45 @@
   ],
   "references_reviewed": "2026-10-13",
   "inventory": [
+    {
+      "algorithm": "AES (size set by the key)",
+      "family": "symmetric",
+      "parameter": "",
+      "usage": "source code (1 reference(s))",
+      "library": "",
+      "location": "src/utils/decryptAESSecretStorageItem.ts:45",
+      "quantum_status": "grover_margin",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 1,
+      "origin": "own"
+    },
+    {
+      "algorithm": "AES (size set by the key)",
+      "family": "symmetric",
+      "parameter": "",
+      "usage": "source code (1 reference(s))",
+      "library": "",
+      "location": "src/utils/encryptAESSecretStorageItem.ts:58",
+      "quantum_status": "grover_margin",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 1,
+      "origin": "own"
+    },
+    {
+      "algorithm": "AES (size set by the key)",
+      "family": "symmetric",
+      "parameter": "",
+      "usage": "source code (1 reference(s))",
+      "library": "",
+      "location": "src/utils/internal/deriveKeys.ts:45",
+      "quantum_status": "grover_margin",
+      "classical_status": "ok",
+      "confidence": "medium",
+      "occurrences": 1,
+      "origin": "own"
+    },
     {
       "algorithm": "HKDF",
       "family": "kdf",
@@ -4512,6 +4205,20 @@
     }
   ],
   "inventory_grouped": [
+    {
+      "algorithm": "AES (size set by the key)",
+      "parameter": "",
+      "library": "",
+      "quantum_status": "grover_margin",
+      "classical_status": "ok",
+      "count": 3,
+      "rows": 3,
+      "examples": [
+        "src/utils/decryptAESSecretStorageItem.ts:45",
+        "src/utils/encryptAESSecretStorageItem.ts:58",
+        "src/utils/internal/deriveKeys.ts:45"
+      ]
+    },
     {
       "algorithm": "HKDF",
       "parameter": "",

@@ -2,8 +2,8 @@
 
 61 audit bundles over **53 codebases**: a machine-readable inventory of every cryptographic
 primitive the scanner found, what it is used for, and what a quantum computer does to it. Across those codebases
-**4,431 inventory rows**, of which **2,239 fall to Shor's algorithm**, **30 are post-quantum** and
-**13 are hybrid** (post-quantum combined with classical), from **31,339 parsed files**. Those last two
+**4,500 inventory rows**, of which **2,288 fall to Shor's algorithm**, **30 are post-quantum** and
+**13 are hybrid** (post-quantum combined with classical), from **31,341 parsed files**. Those last two
 are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum", which was
 the two added together.
 
@@ -14,18 +14,18 @@ table to read before quoting any other number in this repository.
 
 | what the row rests on | rows | Shor-breakable |
 |---|---:|---:|
-| a line of source code | 2,519 | 1,664 |
-| name of a dependency in a manifest | 874 | 0 |
+| a line of source code | 2,551 | 1,686 |
+| name of a dependency in a manifest | 884 | 0 |
 | name of a source file (low confidence) | 409 | 155 |
-| the chain a wallet supports | 189 | 189 |
+| the chain a wallet supports | 214 | 214 |
 | a deployed smart contract | 121 | 3 |
 | OpenPGP key committed to the repository | 119 | 119 |
 | other | 103 | 59 |
-| a certificate or key file | 97 | 50 |
+| a certificate or key file | 99 | 52 |
 
 Two things in that table are worth saying out loud rather than leaving for a careful reader to notice.
 
-**155 of the 2,239 Shor-breakable rows rest on the name of a source file**, not on a line of
+**155 of the 2,288 Shor-breakable rows rest on the name of a source file**, not on a line of
 code. That signal exists because `trezor-firmware/crypto/pbkdf2.c` *defines* PBKDF2 instead of calling it, so no
 call-site pattern reaches it and the inventory missed it entirely — a file named after an algorithm is the project
 telling you what is in it. It is still weaker evidence than a call, the reports mark it `confidence: low`, and a
@@ -37,7 +37,7 @@ inventory, because a quantum computer forges a release signature as readily as a
 saw only the Shor total would take them for implemented cryptography. Every one carries `usage: OpenPGP primary
 key` or `OpenPGP subkey`, so one filter removes them from any figure here.
 
-The 874 manifest rows carry no quantum status at all —
+The 884 manifest rows carry no quantum status at all —
 a dependency's name is not an algorithm — which is why they add to the row count and nothing to the Shor count.
 
 Every bundle is pinned to an upstream commit, carries an Ed25519 signature and a CycloneDX CBOM ([what it
@@ -753,6 +753,39 @@ The requirement and npm files of all reports here, 152 in number, were then read
 other codebases the new one names a few more packages. OSV.dev had no advisory for any of them on 25 December, so those
 reports stand as they are.
 
+## Correction, 2026-12-25: developers' tools listed as vulnerable packages of a product
+
+A report lists the published advisories of every package that ships with a product one by one. Packages that only the
+developers run, such as test runners and linters, go into one summary. Eight reports here mixed the two:
+**459 of the 1,248 advisories** they listed for the products, 13 rated critical and 190 high, belong to tools and test projects
+that no user receives. In `matrix-js-sdk` that was all 5.
+
+The fault was in the reading of two kinds of lock files. A `yarn.lock` lost the distinction as a whole when the project had
+replaced one version through `resolutions`, and in its older format for everything that a package requires as optional, as in
+`scroll`. A `pnpm-lock.yaml` kept it only for the packages that a manifest names. Engine 1.59.1 follows both files from
+every package of the project. It also looks at what a bundler packs: a library that `package.json` files under
+`devDependencies` stays in the product's list when the project's own code imports it. Two such libraries had been put into the
+summary and are listed now: `i18next` 23.4.1 in `rabby` and `fabric` 4.6.0 in `signal-desktop`.
+
+| codebase | advisories listed for the product, before | of them, of tools | after | set aside with a reason | open: critical | high | medium | low |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `lido-core` | 107 | 46 | 61 | 61 | 0 | 0 | 0 | 0 |
+| `matrix-js-sdk` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `metamask-extension` | 94 | 83 | 34 | 19 | 0 | 2 | 11 | 2 |
+| `noir` | 43 | 26 | 17 | 8 | 0 | 0 | 1 | 8 |
+| `rabby` | 341 | 97 | 268 | 163 | 0 | 42 | 59 | 4 |
+| `reown-appkit` | 393 | 117 | 335 | 302 | 0 | 13 | 18 | 2 |
+| `scroll` | 228 | 52 | 176 | 106 | 0 | 2 | 11 | 57 |
+| `signal-desktop` | 37 | 33 | 30 | 29 | 0 | 1 | 0 | 0 |
+
+*Set aside* means that the advisory was read next to the code at the audited commit and does not apply, or, for the Go programs
+of `scroll`, that they do not call the vulnerable function or are not built for the platform it concerns. The reason stands in
+the signed report. An *open* one says that a version in the lock file has a published advisory and that nothing written here
+rules it out. It does not say that the product can be attacked. Advisories without a rating count as low. The data are those
+of OSV.dev on 25 December, so some advisories are newer than the reports they replace.
+
+All reports here were compared with the lock files of their commits. No other one mixes the two.
+
 ## Institutional ledgers and bank-facing platforms
 
 A separate study, kept out of the totals above: Canton, Arc, Hyperledger Fabric and Besu, Corda and the Open Bank
@@ -784,7 +817,7 @@ These bundles use two of those three methods and **declare the third**: live net
 19 March 2027, so nobody can claim conformance to them yet.
 
 The memorandum's algorithm table names seven quantum-vulnerable algorithms and then adds "Other non-PQC
-Asymmetric Algorithms". Measured here, **38% of the 2,239 Shor-breakable rows fall only under
+Asymmetric Algorithms". Measured here, **38% of the 2,288 Shor-breakable rows fall only under
 that catch-all**, across 19 distinct algorithms, the largest being Ed25519 — which the memorandum never
 names. A tool built from the seven named algorithms finds RSA and ECDSA and misses the cryptography modern
 systems are actually built from. The full mapping, and the one gap this exercise found in my own registry (MQV,
@@ -794,15 +827,15 @@ the seventh named algorithm, which had no entry), are in
 
 On 27 October 2026 NIST published **IR 8547 in final form**, stricter than its 2024 draft: ECDSA, EdDSA, RSA and
 Diffie-Hellman are now deprecated after 2030 at every key size, not only at 112 bits. Measured here, that puts a
-2030 milestone on **349 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
-and up — and says nothing at all about the 584 secp256k1 rows, a curve NIST never approved; with the
-554 rows in families no NIST standard covers, about half of the exposure here (1,138 of 2,239 rows) sits outside NIST's dates.
+2030 milestone on **355 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
+and up — and says nothing at all about the 608 secp256k1 rows, a curve NIST never approved; with the
+558 rows in families no NIST standard covers, about half of the exposure here (1,166 of 2,288 rows) sits outside NIST's dates.
 The split is section 3 of the same report.
 
 ## The CBOM files
 
 Every bundle has a `cbom.cdx.json`: the cryptographic inventory of that audit as a CycloneDX 1.7 CBOM. There are
-**81 files** here, with 2,087 components and 6,763 places in the code.
+**81 files** here, with 2,108 components and 6,820 places in the code.
 
 One component stands for one thing:
 
@@ -821,8 +854,8 @@ The engine that reads the code is not published. The CBOM files are, under the M
 covers each of them.
 
 All of them were written again on 25 December 2026 from the stored inventories, and the bundles were signed anew. This
-changed no report; three were
-corrected the same day for another reason (see below). Until then every inventory row was a component of its own, and libraries, certificates and
+changed no report; 10 were
+corrected since for other reasons (see below). Until then every inventory row was a component of its own, and libraries, certificates and
 keys were typed as algorithms: the file of `trustwallet-wallet-core` listed ECDSA 192 times.
 
 ## A check any project can run: does your scanner have a word for this cryptography?
@@ -992,6 +1025,7 @@ none.
 | `foundry` | Foundry (Paradigm) | `7f0a409a5c20` | 759 | 128 | 47 | 0 |
 | `trezor-firmware` | SatoshiLabs (Trezor) | `72489948b3c4` | 413 | 122 | 72 | 9 |
 | `bitwarden-sdk` | Bitwarden | `25b6c8c3860a` | 1625 | 120 | 13 | 5 |
+| `reown-appkit` | Reown (ex-WalletConnect) | `8f9f39f1dfe0` | 1246 | 117 | 61 | 0 |
 | `ethers-js` | ethers.js project | `3ea4c226dd0b` | 759 | 116 | 43 | 0 |
 | `libwally-core` | Blockstream (libwally) | `374df231d054` | 256 | 110 | 86 | 0 |
 | `coinbase-cb-mpc` | Coinbase | `0b716706f998` | 174 | 109 | 94 | 2 |
@@ -1003,18 +1037,17 @@ none.
 | `aave-v3-origin` | Aave DAO | `8305565ae342` | 571 | 95 | 11 | 0 |
 | `embit` | embit (SeedSigner, Krux) | `2b375a33bd89` | 141 | 95 | 72 | 0 |
 | `fireblocks-mpc-lib` | Fireblocks | `00ae08b7f1bd` | 123 | 93 | 89 | 0 |
+| `rabby` | Rabby Wallet (DeBank) | `663c0e80e9f6` | 1696 | 84 | 37 | 0 |
 | `zingolib` | Zingo Labs | `81d799775f11` | 201 | 82 | 3 | 1 |
 | `lido-core` | Lido | `2bd532298d85` | 267 | 74 | 10 | 0 |
-| `rabby` | Rabby Wallet (DeBank) | `663c0e80e9f6` | 1695 | 72 | 30 | 0 |
 | `noir` | Aztec / Noir | `5c98fecd3fe6` | 782 | 71 | 7 | 0 |
-| `reown-appkit` | Reown (ex-WalletConnect) | `8f9f39f1dfe0` | 1246 | 71 | 20 | 0 |
 | `orchard` | Electric Coin Company (Zcash) | `616a669df8c9` | 46 | 64 | 40 | 0 |
 | `halo2` | Electric Coin Company (Zcash) | `3442dd33754a` | 99 | 62 | 44 | 0 |
 | `openpgpjs` | OpenPGP.js project | `8bc35df48879` | 108 | 62 | 32 | 6 |
 | `cairo` | StarkWare | `68a61f6c6251` | 673 | 61 | 25 | 0 |
+| `metamask-extension` | MetaMask (Consensys) | `d2db7ee9a19b` | 4856 | 60 | 14 | 0 |
 | `sapling-crypto` | Electric Coin Company (Zcash) | `88a7946b4a30` | 37 | 56 | 39 | 0 |
 | `frost` | Zcash Foundation | `0966bd1529aa` | 60 | 53 | 30 | 0 |
-| `metamask-extension` | MetaMask (Consensys) | `d2db7ee9a19b` | 4856 | 53 | 13 | 0 |
 | `rust-bitcoin` | rust-bitcoin | `f127ba2ae14e` | 125 | 49 | 26 | 0 |
 | `rust-secp256k1` | rust-secp256k1 | `fe8b3bec962f` | 124 | 49 | 48 | 0 |
 | `zcash-android-wallet-sdk` | Electric Coin Company (Zcash) | `a95780ac00e0` | 317 | 48 | 7 | 0 |
@@ -1022,17 +1055,17 @@ none.
 | `rage` | str4d (rage / age encryption) | `b5b68c4f4f7e` | 54 | 43 | 13 | 3 |
 | `secp256k1` | Bitcoin Core (libsecp256k1) | `1b4181f93f7a` | 96 | 40 | 39 | 0 |
 | `safe-smart-account` | Safe | `247b8ce3bdbf` | 74 | 31 | 3 | 0 |
-| `signal-desktop` | Signal Messenger | `17502b9d1a9e` | 2198 | 28 | 5 | 4 |
+| `signal-desktop` | Signal Messenger | `17502b9d1a9e` | 2199 | 29 | 5 | 4 |
 | `tachyon` | Tachyon (Zcash) | `6cdaebccf147` | 58 | 25 | 10 | 0 |
 | `bdk-wallet` | Bitcoin Dev Kit (bdk_wallet) | `09c677305139` | 28 | 14 | 11 | 0 |
 | `seedsigner` | SeedSigner | `ada81cde050e` | 76 | 14 | 8 | 0 |
 | `rustcrypto-rsa` | RustCrypto project | `f96c4b5d629a` | 35 | 11 | 6 | 0 |
 | `sigstore-js` | Sigstore project | `769a53d87132` | 181 | 11 | 4 | 0 |
 | `lightwalletd` | Electric Coin Company (Zcash) | `4abfe9cd7b9b` | 35 | 9 | 3 | 0 |
+| `matrix-js-sdk` | Matrix.org Foundation | `61b08bd037a3` | 240 | 9 | 1 | 0 |
 | `reddsa` | Zcash Foundation | `04e973bcf8d4` | 15 | 9 | 4 | 0 |
 | `zodl-android` | Zodl (ex-Zashi, ECC) | `229dd3bff749` | 1597 | 8 | 3 | 0 |
 | `pasta-curves` | Electric Coin Company (Zcash) | `e3c0f0246f56` | 36 | 7 | 7 | 0 |
-| `matrix-js-sdk` | Matrix.org Foundation | `61b08bd037a3` | 240 | 6 | 1 | 0 |
 | `bdk` | Bitcoin Dev Kit | `f2528da88b10` | 44 | 1 | 1 | 0 |
 | `lottery-demo` | Демо-клиент | — | 1 | 1 | 0 | 0 |
 
@@ -1093,18 +1126,18 @@ that is the most useful message I can get — the two corrections above both beg
 
 Подписанные комплекты аудита (61) по **53 кодовым базам**: машиночитаемая инвентаризация
 криптографических примитивов — какой алгоритм, где, для чего, и что с ним делает квантовый компьютер. Всего
-**4 431 строка инвентаризации**, из них **2 239 ломает алгоритм Шора**, и **30 уже
-постквантовых**; разобрано **31 339 файлов**.
+**4 500 строк инвентаризации**, из них **2 288 ломает алгоритм Шора**, и **30 уже
+постквантовых**; разобрано **31 341 файл**.
 
 Каждый комплект привязан к коммиту апстрима, несёт подпись Ed25519 и CBOM в формате CycloneDX и сделан до того,
 как кто-либо за это заплатил. Смысл публикации в том, что ни одной цифре выше верить не нужно.
 
 **CBOM.** `cbom.cdx.json` в каждом комплекте — инвентарь этого аудита в формате CycloneDX 1.7. Файлов 81, компонентов в
-них 2 087, мест в коде 6 763. Один компонент — одна вещь: алгоритм с набором параметров, протокол, сертификат, ключ
+них 2 108, мест в коде 6 820. Один компонент — одна вещь: алгоритм с набором параметров, протокол, сертификат, ключ
 или библиотека с адресом пакета. Места лежат в `evidence.occurrences`. Компонент означает, что код называет алгоритм, а
 не что программа им пользуется. Движок, который читает код, не опубликован; файлы CBOM открыты под лицензией MIT.
 25 декабря 2026 года все они записаны заново из сохранённых инвентарей, а комплекты подписаны заново; отчётов это не
-изменило (три исправлены в тот же день по другой причине, см. ниже).
+изменило (10 исправлены позже по другим причинам, см. ниже).
 
 **Проверка:** `python3 verify.py --self-test`, затем `python3 verify.py`. Зависимостей нет, сети не требуется.
 Проверяльщик заново считает хеши всех файлов, перечисленных в подписи, проверяет подпись Ed25519 над подписанным
@@ -1122,6 +1155,17 @@ NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в �
 по бюллетеням в этих комплектах стало 1 454 вместо 433; инвентаризация не изменилась, кроме одной
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору
 1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). На прежнем пределе остаётся: `audits/nitro`.
+
+**Исправление 25 декабря: инструменты разработчиков среди уязвимых пакетов продукта.** Бюллетени пакетов, которые
+поставляются с продуктом, отчёт перечисляет по одному, а бюллетени инструментов разработки — одной сводкой. В восьми отчётах они
+были смешаны: 459 из 1248 бюллетеней, перечисленных как проблемы продуктов (13 критических, 190 высоких), относятся к инструментам
+и тестовым проектам, которых пользователь не получает. В `matrix-js-sdk` это были все 5. Причина — чтение `yarn.lock` и `pnpm-lock.yaml`; движок
+1.59.1 проходит эти файлы от каждого пакета проекта и учитывает, что включает в продукт сборщик: так в список вернулись `i18next`
+23.4.1 в `rabby` и `fabric` 4.6.0 в `signal-desktop`. Каждый отчёт сделан на том же коммите. Отложенный бюллетень не применим: он
+прочитан рядом с кодом, а программы на Go в `scroll` не вызывают уязвимую функцию или не собираются для её платформы; причина стоит
+в подписанном отчёте. Открытый означает, что для версии из lock-файла есть опубликованный бюллетень и здесь он ничем не
+опровергнут; он не означает, что продукт можно атаковать. Таблица — в английском разделе. Остальные отчёты сверены с lock-файлами своих коммитов: такого
+смешения в них нет.
 
 **Исправление 25 декабря: непроверенные пакеты.** Отчёт спрашивает базу OSV.dev о каждом пакете, версию которого
 проект закрепил. В трёх отчётах часть таких пакетов была пропущена: чтение не узнавало версию, за которой идут хеши файлов, и

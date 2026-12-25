@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:e8118d3a-b115-4bcf-adfa-94d027c5466d",
+  "serialNumber": "urn:uuid:5dfe4471-c3b9-48b5-b0ef-c4401a034d57",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T09:10:21Z",
+    "timestamp": "2026-12-25T13:34:16Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -16,7 +16,7 @@
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.58.1"
+          "version": "1.59.1"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "properties": [
         {
           "name": "qsi:engine_version",
-          "value": "1.20.0"
+          "value": "1.59.1"
         },
         {
           "name": "qsi:permalink_template",
@@ -46,7 +46,7 @@
     "properties": [
       {
         "name": "qsi:inventory_rows",
-        "value": "71"
+        "value": "117"
       }
     ]
   },
@@ -231,8 +231,33 @@
             "additionalContext": "source code (1 reference(s))"
           },
           {
+            "location": "apps/browser-extension/src/core/TronProvider.ts",
+            "line": 48,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "apps/browser-extension/src/core/transport.ts",
+            "line": 74,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "apps/laboratory/src/components/Bitcoin/BitcoinSendTransferTest.tsx",
+            "line": 1,
+            "additionalContext": "Bitcoin transaction signatures (per-chain code)"
+          },
+          {
+            "location": "apps/laboratory/src/components/Tron/TronSendTransactionTest.tsx",
+            "line": 1,
+            "additionalContext": "Tron transaction signatures (per-chain code)"
+          },
+          {
             "location": "apps/laboratory/src/components/Wagmi/WagmiRequestPermissionsAsyncTest.tsx",
             "line": 75,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "apps/laboratory/src/context/LocalEcdsaKeyContext.tsx",
+            "line": 43,
             "additionalContext": "source code (1 reference(s))"
           },
           {
@@ -241,9 +266,59 @@
             "additionalContext": "source code (1 reference(s))"
           },
           {
+            "location": "apps/laboratory/src/utils/ERC7715Utils.ts",
+            "line": 158,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
             "location": "apps/laboratory/src/utils/EncodingUtils.ts",
             "line": 10,
             "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "apps/laboratory/src/utils/SignatureUtil.ts",
+            "line": 26,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "packages/adapters/bitcoin/package.json",
+            "line": 2,
+            "additionalContext": "Bitcoin transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/adapters/polkadot/package.json",
+            "line": 2,
+            "additionalContext": "Polkadot and Substrate chains transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/adapters/tron/package.json",
+            "line": 2,
+            "additionalContext": "Tron transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/adapters/tron/src/connectors/ReownTronAdapter.ts",
+            "line": 146,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "packages/adapters/wagmi/src/client.ts",
+            "line": 437,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "packages/appkit-utils/src/bitcoin/BitcoinConstantsUtil.ts",
+            "line": 1,
+            "additionalContext": "Bitcoin transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/appkit-utils/src/tron/TronTypesUtil.ts",
+            "line": 1,
+            "additionalContext": "Tron transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/appkit/src/networks/tron/index.ts",
+            "line": 1,
+            "additionalContext": "Tron transaction signatures (per-chain code)"
           },
           {
             "location": "packages/experimental/src/smart-session/controllers/SmartSessionsController.ts",
@@ -264,6 +339,21 @@
             "location": "packages/experimental/src/smart-session/utils/TypeUtils.ts",
             "line": 2,
             "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "packages/siwe/core/helpers/index.ts",
+            "line": 36,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "packages/siwx/src/verifiers/EIP155Verifier.ts",
+            "line": 29,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "packages/siwx/src/verifiers/TronVerifier.ts",
+            "line": 27,
+            "additionalContext": "source code (2 reference(s))"
           }
         ]
       },
@@ -308,6 +398,164 @@
         {
           "name": "qsi:itsp40111",
           "value": "not_listed"
+        },
+        {
+          "name": "qsi:source",
+          "value": "chain_map"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519",
+      "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "apps/browser-extension/src/core/SolanaProvider.ts",
+            "line": 12,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "apps/browser-extension/src/core/TonProvider.ts",
+            "line": 22,
+            "additionalContext": "source code (8 reference(s))"
+          },
+          {
+            "location": "apps/browser-extension/src/pages/Home/index.tsx",
+            "line": 27,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "apps/laboratory/src/components/Solana/SolanaAddressTest.tsx",
+            "line": 1,
+            "additionalContext": "Solana transaction signatures (per-chain code)"
+          },
+          {
+            "location": "apps/laboratory/src/components/Solana/SolanaWriteContractTest.tsx",
+            "line": 42,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "apps/laboratory/src/components/Stellar/StellarSignMessageTest.tsx",
+            "line": 1,
+            "additionalContext": "Stellar transaction signatures (per-chain code)"
+          },
+          {
+            "location": "apps/laboratory/src/components/Ton/TonSendMessageTest.tsx",
+            "line": 1,
+            "additionalContext": "TON transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/adapters/polkadot/package.json",
+            "line": 2,
+            "additionalContext": "Polkadot and Substrate chains transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/adapters/solana/package.json",
+            "line": 2,
+            "additionalContext": "Solana transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/adapters/stellar/package.json",
+            "line": 2,
+            "additionalContext": "Stellar transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/adapters/ton/package.json",
+            "line": 2,
+            "additionalContext": "TON transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/appkit-utils/src/solana/SolanaConstantsUtil.ts",
+            "line": 1,
+            "additionalContext": "Solana transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/appkit-utils/src/stellar/StellarTypesUtil.ts",
+            "line": 1,
+            "additionalContext": "Stellar transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/appkit-utils/src/ton/TonTypesUtil.ts",
+            "line": 1,
+            "additionalContext": "TON transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/appkit/src/networks/solana/index.ts",
+            "line": 1,
+            "additionalContext": "Solana transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/appkit/src/networks/stellar/index.ts",
+            "line": 1,
+            "additionalContext": "Stellar transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/appkit/src/networks/ton/index.ts",
+            "line": 1,
+            "additionalContext": "TON transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/siwx/src/verifiers/SolanaVerifier.ts",
+            "line": 21,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "packages/siwx/src/verifiers/StellarVerifier.ts",
+            "line": 51,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "curve": "Ed25519",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "ed25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:source",
+          "value": "chain_map"
         },
         {
           "name": "qsi:confidence",
@@ -367,6 +615,57 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/pbkdf2",
+      "name": "PBKDF2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "apps/browser-extension/src/core/BitcoinProvider.ts",
+            "line": 31,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "PBKDF2",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        },
+        "oid": "1.2.840.113549.1.5.12"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "pbkdf2"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "crypto/algorithm/poseidon",
       "name": "Poseidon",
       "evidence": {
@@ -403,6 +702,69 @@
         {
           "name": "qsi:registry_id",
           "value": "poseidon"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/schnorr-bip-340-secp256k1-taproot",
+      "name": "Schnorr (BIP-340) – secp256k1, Taproot",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "apps/laboratory/src/components/Bitcoin/BitcoinSendTransferTest.tsx",
+            "line": 1,
+            "additionalContext": "Bitcoin transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/adapters/bitcoin/package.json",
+            "line": 2,
+            "additionalContext": "Bitcoin transaction signatures (per-chain code)"
+          },
+          {
+            "location": "packages/appkit-utils/src/bitcoin/BitcoinConstantsUtil.ts",
+            "line": 1,
+            "additionalContext": "Bitcoin transaction signatures (per-chain code)"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "secp256k1, Taproot",
+          "ellipticCurve": "secg/secp256k1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "chain_map"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "schnorr-bip340"
         },
         {
           "name": "qsi:cnsa2",
@@ -469,6 +831,168 @@
         {
           "name": "qsi:confidence",
           "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sr25519",
+      "name": "sr25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "packages/adapters/polkadot/package.json",
+            "line": 2,
+            "additionalContext": "Polkadot and Substrate chains transaction signatures (per-chain code)"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "chain_map"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "sr25519"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/ciphers@1.2.1",
+      "group": "@noble",
+      "name": "ciphers",
+      "version": "1.2.1",
+      "purl": "pkg:npm/%40noble/ciphers@1.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pnpm-lock.yaml"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-ciphers"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/ciphers@1.3.0",
+      "group": "@noble",
+      "name": "ciphers",
+      "version": "1.3.0",
+      "purl": "pkg:npm/%40noble/ciphers@1.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pnpm-lock.yaml"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-ciphers"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/ciphers@2.4.0",
+      "group": "@noble",
+      "name": "ciphers",
+      "version": "2.4.0",
+      "purl": "pkg:npm/%40noble/ciphers@2.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pnpm-lock.yaml"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-ciphers"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
         }
       ]
     },
@@ -1433,6 +1957,9 @@
       "evidence": {
         "occurrences": [
           {
+            "location": "apps/laboratory/package.json"
+          },
+          {
             "location": "pnpm-lock.yaml"
           }
         ]
@@ -1801,9 +2328,16 @@
         "crypto/algorithm/ecdsa",
         "crypto/algorithm/ecdsa-p-256",
         "crypto/algorithm/ecdsa-secp256k1",
+        "crypto/algorithm/ed25519",
         "crypto/algorithm/keccak-256",
+        "crypto/algorithm/pbkdf2",
         "crypto/algorithm/poseidon",
+        "crypto/algorithm/schnorr-bip-340-secp256k1-taproot",
         "crypto/algorithm/sha-256",
+        "crypto/algorithm/sr25519",
+        "pkg:npm/%40noble/ciphers@1.2.1",
+        "pkg:npm/%40noble/ciphers@1.3.0",
+        "pkg:npm/%40noble/ciphers@2.4.0",
         "pkg:npm/%40noble/curves@1.2.0",
         "pkg:npm/%40noble/curves@1.4.2",
         "pkg:npm/%40noble/curves@1.8.0",

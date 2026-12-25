@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:148348b2-8097-4ff3-a8fd-6cb9a7db58c9",
+  "serialNumber": "urn:uuid:06a36619-86d4-4a35-b9ff-093441c3b74f",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T09:10:30Z",
+    "timestamp": "2026-12-25T13:25:17Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -16,7 +16,7 @@
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.58.1"
+          "version": "1.59.1"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "properties": [
         {
           "name": "qsi:engine_version",
-          "value": "1.20.0"
+          "value": "1.59.1"
         },
         {
           "name": "qsi:permalink_template",
@@ -46,11 +46,66 @@
     "properties": [
       {
         "name": "qsi:inventory_rows",
-        "value": "28"
+        "value": "29"
       }
     ]
   },
   "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes",
+      "name": "AES",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sticker-creator/src/util/crypto.ts",
+            "line": 189,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "aes"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
     {
       "type": "cryptographic-asset",
       "bom-ref": "crypto/algorithm/aes-256",
@@ -632,6 +687,7 @@
     {
       "ref": "system",
       "dependsOn": [
+        "crypto/algorithm/aes",
         "crypto/algorithm/aes-256",
         "crypto/algorithm/cbc-mode",
         "crypto/algorithm/hkdf",

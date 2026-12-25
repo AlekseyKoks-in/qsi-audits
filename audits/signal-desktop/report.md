@@ -4,34 +4,34 @@
 | | |
 |---|---|
 | Организация | QSI |
-| Дата отчёта | 2026-11-24 11:25 UTC |
+| Дата отчёта | 2026-12-25 13:24 UTC |
 | Версия отчёта | 1 |
-| Запуск аудита | 0fcf75cd-1f8b-45e3-928e-7efc0a030b21 (Документальный аудит) |
-| Версия анализатора | qsi-engine 1.20.0 |
+| Запуск аудита | bec295d9-ef6f-47dd-882b-1f01b6fd2bc5 (Документальный аудит) |
+| Версия анализатора | qsi-engine 1.59.1 |
 | Профиль риска | Криптобиржа, кастодиан или кошелёк |
-| SHA-256 содержимого | `435c1ba319928a3ce0b0c42b8cd1309a9cec47966f4a876a8e0d40d465da3f63` |
-| Ключ подписи (отпечаток SHA-256 ключа Ed25519, затем ML-DSA-65, если он подписывает вместе с ним; подпись — отдельный файл report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a` |
+| SHA-256 содержимого | `f510985b14d363d9d7bd86560d925294001a9f17d38e2a3852f4f1d41aa40524` |
+| Ключ подписи (отпечаток SHA-256 ключа Ed25519, затем ML-DSA-65, если он подписывает вместе с ним; подпись — отдельный файл report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > Отчёт содержит результаты автоматизированного и документального анализа в указанных границах. Он не является юридическим заключением, сертификацией или подтверждением соответствия какому-либо стандарту.
 
 ## 1. Резюме для руководства
 
-- Критическая: **1**
-- Высокая: **17**
-- Средняя: **18**
-- Низкая: **3**
-- Информационная: **2**
+- Критическая: **0**
+- Высокая: **1**
+- Средняя: **2**
+- Низкая: **0**
+- Информационная: **32**
 
 - Подтверждённая техническая уязвимость: 0
-- Известная уязвимая версия компонента: 37
+- Известная уязвимая версия компонента: 30
 - Подтверждённая ошибка конфигурации: 1
 - Потенциальный криптографический риск: 0
 - Долгосрочный постквантовый риск: 2
-- Рекомендация по улучшению: 1
+- Рекомендация по улучшению: 2
 - Недостаточность данных: 0
 
 Неравенство Моски (x + y > z): x = 10, y = 5, z = 8 → при этом сценарии миграция завершится слишком поздно. _z — плановое допущение профиля риска, а не прогноз. Публично известного криптографически значимого квантового компьютера сегодня не существует._
 
-Проверка аналитика: подтверждено — 0, не применимо — 1, отклонено как ложные срабатывания — 0.
+Проверка аналитика: подтверждено — 0, не применимо — 30, отклонено как ложные срабатывания — 0.
 
 **Постквантовая зрелость: Уровень 2 из 4 — постквантовое используется вне критичных путей.** Следующий шаг: Распространите постквантовую защиту на критичные роли, которые остаются классическими, начиная с того, что можно записать уже сегодня (обёрнутые ключи, обмен ключами в канале).
 
@@ -41,79 +41,49 @@
 
 Репозиторий: <https://github.com/signalapp/Signal-Desktop> @ `17502b9d1a9e34af689f31508c4ac4ccee5b5cb7` — ссылки в доказательствах открывают строки на этом коммите.
 
-2198 файлов, всего 13936847 байт, редактирований: 7; список SHA-256 по файлам — в приложении C.
+2199 файлов, всего 14061133 байт, редактирований: 7; список SHA-256 по файлам — в приложении C.
 
 ## 3. Методология
 
 | Область | Статус | Количество | Примеры |
 |---|---|---|---|
-| source_code | проверено | 2174 | .babelrc.mjs: 24 lines scanned with 17 rule patterns and 340 registry patterns; .oxlint/plugin.mjs: 41 lines scanned with 17 rule patterns and 340 registry patterns; .oxlint/rules/enforceArrayBuffer.mjs: 48 lines scanned with 17 rule patterns and 340 registry patterns |
+| source_code | проверено | 2174 | .babelrc.mjs: 24 lines scanned with 34 rule patterns and 547 registry patterns; .oxlint/plugin.mjs: 41 lines scanned with 34 rule patterns and 547 registry patterns; .oxlint/rules/enforceArrayBuffer.mjs: 48 lines scanned with 34 rule patterns and 547 registry patterns |
 | certificates | ошибка (не проверено) | 1 | config/default.json line 23: certificate could not be parsed (ValueError) |
 | certificates_and_keys | проверено | 1 | config/default.json: certificates/keys parsed |
-| dependencies | проверено | 9 | danger/package.json: 5 dependencies parsed (5 pinned); danger/pnpm-lock.yaml: 133 dependencies parsed (133 pinned); package.json: 224 dependencies parsed (217 pinned) |
+| dependencies | проверено | 9 | danger/package.json: 5 dependencies parsed (5 pinned); danger/pnpm-lock.yaml: 133 dependencies parsed (133 pinned); package.json: 224 dependencies parsed (219 pinned) |
 | secrets | проверено | 2 | ts/textsecure/WebAPI.preload.ts: 5 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name); ts/types/SealedSender.std.ts: 1 redacted value(s) not reported (comments, test modules, fixture declarations, placeholders, values the source annotates as published, or hex values not bound to a secret name) |
-| entropy | проверено | 1 | random-number generation: 2174 code files read with 1 macro definitions from the tree; 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
+| entropy | проверено | 1 | random-number generation: 2174 code files read with 1 macro definitions from the tree and 0 build file(s); 0 ineffective guard(s), 0 weak random-bytes provider(s), 0 weak key-generation site(s) |
 | key_storage | проверено | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
-| osv_advisories | проверено | 1 | 2291 pinned packages queried at OSV.dev; 21 affected (3 of them only in development or build dependencies) |
+| osv_advisories | проверено | 1 | 2291 pinned packages queried at OSV.dev; 39 affected (30 of them only in development or build dependencies) |
+| osv_advisories | Недостаточность данных | 1 | npm/tar@7.5.22: 23 advisories at OSV.dev, the 20 most severe are listed as findings; see OSV.dev for the rest |
+| bn254 | не проверено | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Длинные списки здесь сгруппированы; полный список по файлам — в JSON-версии отчёта, подписанной тем же ключом._
 
 ## 4. Проверенные и непроверенные активы
 
 - certificates — ошибка (не проверено): config/default.json line 23: certificate could not be parsed (ValueError)
+- osv_advisories — Недостаточность данных: npm/tar@7.5.22: 23 advisories at OSV.dev, the 20 most severe are listed as findings; see OSV.dev for the rest
+- bn254 — не проверено: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 5. Краткое описание архитектуры
 
-Static review of the source tree signal-desktop at 17502b9d1a9e34af689f31508c4ac4ccee5b5cb7. 2198 files analysed; of 4499 files, 1040 are test, fuzzing, benchmark or example code and were left out, 1261 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: .changeset/config.json, .changeset/lemon-carrots-refuse.md, .changeset/vast-lies-ask.md, .gitattributes, .github/FUNDING.yml. 81 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
+Static review of the source tree signal-desktop at 17502b9d1a9e34af689f31508c4ac4ccee5b5cb7. 2199 files analysed; of 4499 files, 1040 are test, fuzzing, benchmark or example code and were left out, 1260 are not read by any analyzer, 0 exceed the per-file limit and 0 did not fit the total limit. Files no analyzer reads include: patches/.prettierignore, packages/types/.gitignore, .nvmrc, _locales/ro-RO/mas-title.txt, .gitattributes. 81 files in build-output or dependency-cache directories (.git, .hg, .venv, __pycache__, build, dist, node_modules, target, vendor, venv) were not read. No requests were sent to the owner's systems.
 
 ## 6. Общая оценка состояния безопасности
 
-- Ориентировочный индекс состояния: **0** / 100 — _Рассчитан по находкам в области проверки (подтверждённые и потенциальные проблемы, взвешенные по серьёзности). Ориентировочный; не сравним между аудитами с разной областью._
-- Доля квантово-уязвимых элементов инвентаризации: 17.9%
+- Ориентировочный индекс состояния: **88** / 100 — _Рассчитан по находкам в области проверки (подтверждённые и потенциальные проблемы, взвешенные по серьёзности). Ориентировочный; не сравним между аудитами с разной областью._
+- Доля квантово-уязвимых элементов инвентаризации: 17.2%
 
 ## 7. Подробное описание находок
 
-### QSI-2026-49527 — @storybook/core 8.6.18 затронут GHSA-f2ph-cmg5-wxc8 (CVE-2026-114125)
-
-- Серьёзность: **Критическая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/@storybook/core@8.6.18`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 40.6 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-f2ph-cmg5-wxc8 (CVE-2026-114125) для пакета npm @storybook/core версии 8.6.18: Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites. Ни один исходный файл продукта не импортирует @storybook/core: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-f2ph-cmg5-wxc8
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-f2ph-cmg5-wxc8](https://osv.dev/vulnerability/GHSA-f2ph-cmg5-wxc8) · manifest · SHA-256 92de84a398faba971f897dfefaa92fd81e9492196c28c9310b7b387367a423ef_
-
-```
-{"id": "GHSA-f2ph-cmg5-wxc8", "aliases": ["CVE-2026-114125"], "modified": "2026-10-21T17:35:19.889160714Z", "summary": "Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (8.6.19).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49520 — zod 4.3.6 затронут GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404)
+### QSI-2026-75896 — zod 4.3.6 затронут GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404)
 
 - Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
 - Затронутый актив: `dependency:npm/zod@4.3.6`
 - Источник данных: OSV.dev
 - Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
 - Балл приоритета: 50.2 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -141,561 +111,17 @@ _tool_output · [OSV.dev GHSA-mrhx-c7xc-m3w5](https://osv.dev/vulnerability/GHSA
 
 **Повторная проверка.** Повторите сканирование зависимостей после обновления.
 
-### QSI-2026-49555 — uuid 13.0.0 затронут GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
-- Затронутый актив: `dependency:npm/uuid@13.0.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 50.2 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N`)
-
-OSV.dev сообщает GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988) для пакета npm uuid версии 13.0.0: uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-w5hq-g745-h8pq
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-w5hq-g745-h8pq](https://osv.dev/vulnerability/GHSA-w5hq-g745-h8pq) · manifest · SHA-256 7bad665555315bb9d1a092179d7dc6dfbd531087a606bf3b7adbe68f189a1210_
-
-```
-{"id": "GHSA-w5hq-g745-h8pq", "aliases": ["CVE-2026-41907", "CVE-2026-41988"], "modified": "2026-09-10T03:51:03.663336650Z", "summary": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"}], "declared_in_manifest": true}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (11.1.1, 12.0.1, 13.0.1).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49556 — zod 3.25.76 затронут GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
-- Затронутый актив: `dependency:npm/zod@3.25.76`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 50.2 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404) для пакета npm zod версии 3.25.76: Zod can exhaust memory while validating oversized constrained collections. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-mrhx-c7xc-m3w5
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-mrhx-c7xc-m3w5](https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5) · manifest · SHA-256 fbd5f5d9c08d5ea6e57797966cf6931e9dccbb3e46859554eba6ad6e73820f9d_
-
-```
-{"id": "GHSA-mrhx-c7xc-m3w5", "aliases": ["CVE-2023-54404"], "modified": "2026-10-23T18:30:09.376405885Z", "summary": "Zod can exhaust memory while validating oversized constrained collections", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": true}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (4.6.6).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49522 — undici 6.29.0 затронут GHSA-2m5v-pch6-74hx (CVE-2026-109383)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@6.29.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: 7.4 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`)
-
-OSV.dev сообщает GHSA-2m5v-pch6-74hx (CVE-2026-109383) для пакета npm undici версии 6.29.0: undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-2m5v-pch6-74hx
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-2m5v-pch6-74hx](https://osv.dev/vulnerability/GHSA-2m5v-pch6-74hx) · manifest · SHA-256 19e2f924907f2ce4ed8291ce8090db4b0a3c4d3641b23ef551ecbdd3dbfd6d4e_
-
-```
-{"id": "GHSA-2m5v-pch6-74hx", "aliases": ["CVE-2026-109383"], "modified": "2026-10-27T19:15:22.407771210Z", "summary": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.29.1, 7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49525 — undici 6.29.0 затронут GHSA-qrxm-fqhp-jwvm (CVE-2026-87018)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@6.29.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-qrxm-fqhp-jwvm (CVE-2026-87018) для пакета npm undici версии 6.29.0: undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-qrxm-fqhp-jwvm
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-qrxm-fqhp-jwvm](https://osv.dev/vulnerability/GHSA-qrxm-fqhp-jwvm) · manifest · SHA-256 9e812022c75ee0daa805570ce3c7fd7af5aa9523895bf6543828e4f354d52e36_
-
-```
-{"id": "GHSA-qrxm-fqhp-jwvm", "aliases": ["CVE-2026-87018"], "modified": "2026-10-27T19:15:22.403573595Z", "summary": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.29.1, 7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49526 — undici 6.29.0 затронут GHSA-xjj6-f33q-929c (CVE-2026-109869)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@6.29.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-xjj6-f33q-929c (CVE-2026-109869) для пакета npm undici версии 6.29.0: undici vulnerable to Denial of Service via unhandled error on excessive content-encodings. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-xjj6-f33q-929c
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-xjj6-f33q-929c](https://osv.dev/vulnerability/GHSA-xjj6-f33q-929c) · manifest · SHA-256 98da2a0ccc8faf78e8cda82e772dd00dfecd0503ce078459f6a1363e331ac198_
-
-```
-{"id": "GHSA-xjj6-f33q-929c", "aliases": ["CVE-2026-109869"], "modified": "2026-10-23T22:30:05.007687918Z", "summary": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.29.1, 7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49528 — @storybook/core 8.6.18 затронут GHSA-px85-f4q5-jh77 (CVE-2026-114126)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/@storybook/core@8.6.18`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-px85-f4q5-jh77 (CVE-2026-114126) для пакета npm @storybook/core версии 8.6.18: Storybook dev server vulnerable to code injection from the local network. Ни один исходный файл продукта не импортирует @storybook/core: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-px85-f4q5-jh77
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-px85-f4q5-jh77](https://osv.dev/vulnerability/GHSA-px85-f4q5-jh77) · manifest · SHA-256 ca9572e93e0a3ad41e56d349820ff80eb5e275b89e55d7b8dd80a943aca43ff7_
-
-```
-{"id": "GHSA-px85-f4q5-jh77", "aliases": ["CVE-2026-114126"], "modified": "2026-10-22T16:45:03.723842082Z", "summary": "Storybook dev server vulnerable to code injection from the local network", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (8.6.19).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49529 — app-builder-lib 26.11.1 затронут GHSA-7g7r-gx96-252g (CVE-2026-54672)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/app-builder-lib@26.11.1`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: 7.8 (`CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`)
-
-OSV.dev сообщает GHSA-7g7r-gx96-252g (CVE-2026-54672) для пакета npm app-builder-lib версии 26.11.1: electron-updater: Uncontrolled search path elements within `AppImage` built by `app-builder-lib`. Ни один исходный файл продукта не импортирует app-builder-lib: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-7g7r-gx96-252g
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-7g7r-gx96-252g](https://osv.dev/vulnerability/GHSA-7g7r-gx96-252g) · manifest · SHA-256 81625e03245e0d576ae889a1eb5bbb5f3107af5a1c2ad1f30af4be19d5e57c9c_
-
-```
-{"id": "GHSA-7g7r-gx96-252g", "aliases": ["CVE-2026-54672"], "modified": "2026-07-24T14:15:41.360907768Z", "summary": "electron-updater: Uncontrolled search path elements within `AppImage` built by `app-builder-lib`", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (26.15.0).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49534 — follow-redirects 1.16.0 затронут GHSA-8r9p-f939-6h3c (CVE-2026-111755)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/follow-redirects@1.16.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-8r9p-f939-6h3c (CVE-2026-111755) для пакета npm follow-redirects версии 1.16.0: follow-redirects sensitiveHeaders regex escaping can expose credential headers. Ни один исходный файл продукта не импортирует follow-redirects: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-8r9p-f939-6h3c
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-8r9p-f939-6h3c](https://osv.dev/vulnerability/GHSA-8r9p-f939-6h3c) · manifest · SHA-256 89169b3efc44805cfe8cc21ab00335b58dc2b9e6061249a8499f1353f4331bac_
-
-```
-{"id": "GHSA-8r9p-f939-6h3c", "aliases": ["CVE-2026-111755"], "modified": "2026-10-20T18:00:04.701467015Z", "summary": "follow-redirects sensitiveHeaders regex escaping can expose credential headers", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (1.16.1).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49536 — follow-redirects 1.16.0 затронут GHSA-q3jh-wrc6-jgq8 (CVE-2026-111756)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/follow-redirects@1.16.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-q3jh-wrc6-jgq8 (CVE-2026-111756) для пакета npm follow-redirects версии 1.16.0: follow-redirects array-form headers bypass cross-origin credential stripping. Ни один исходный файл продукта не импортирует follow-redirects: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-q3jh-wrc6-jgq8
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-q3jh-wrc6-jgq8](https://osv.dev/vulnerability/GHSA-q3jh-wrc6-jgq8) · manifest · SHA-256 a49357097a97dd470a4090947305e00f1730ce88ae9cd876d5170eebf9fc740e_
-
-```
-{"id": "GHSA-q3jh-wrc6-jgq8", "aliases": ["CVE-2026-111756"], "modified": "2026-10-20T18:15:04.527852751Z", "summary": "follow-redirects array-form headers bypass cross-origin credential stripping", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (1.16.1).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49539 — joi 17.13.8 затронут GHSA-4528-x5fx-h6hg (CVE-2026-118772)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/joi@17.13.8`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-4528-x5fx-h6hg (CVE-2026-118772) для пакета npm joi версии 17.13.8: joi: quadratic-time split in `string().email({ multiple: true })` allows denial of service. Ни один исходный файл продукта не импортирует joi: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-4528-x5fx-h6hg
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-4528-x5fx-h6hg](https://osv.dev/vulnerability/GHSA-4528-x5fx-h6hg) · manifest · SHA-256 4aef2b2a1c6c905edee25121ce1b46b184b61a5d4491f6d463f54f4280462282_
-
-```
-{"id": "GHSA-4528-x5fx-h6hg", "aliases": ["CVE-2026-118772"], "modified": "2026-10-30T23:15:07.273035332Z", "summary": "joi: quadratic-time split in `string().email({ multiple: true })` allows denial of service", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (17.13.9, 18.3.1).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49540 — joi 18.2.9 затронут GHSA-4528-x5fx-h6hg (CVE-2026-118772)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/joi@18.2.9`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-4528-x5fx-h6hg (CVE-2026-118772) для пакета npm joi версии 18.2.9: joi: quadratic-time split in `string().email({ multiple: true })` allows denial of service. Ни один исходный файл продукта не импортирует joi: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-4528-x5fx-h6hg
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-4528-x5fx-h6hg](https://osv.dev/vulnerability/GHSA-4528-x5fx-h6hg) · manifest · SHA-256 4aef2b2a1c6c905edee25121ce1b46b184b61a5d4491f6d463f54f4280462282_
-
-```
-{"id": "GHSA-4528-x5fx-h6hg", "aliases": ["CVE-2026-118772"], "modified": "2026-10-30T23:15:07.273035332Z", "summary": "joi: quadratic-time split in `string().email({ multiple: true })` allows denial of service", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (17.13.9, 18.3.1).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49541 — launch-editor 2.14.1 затронут GHSA-587h-7wmj-h5pm (CVE-2026-112942)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/launch-editor@2.14.1`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-587h-7wmj-h5pm (CVE-2026-112942) для пакета npm launch-editor версии 2.14.1: launch-editor: `fs.existsSync()` existence check can be bypassed on Windows. Ни один исходный файл продукта не импортирует launch-editor: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-587h-7wmj-h5pm
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-587h-7wmj-h5pm](https://osv.dev/vulnerability/GHSA-587h-7wmj-h5pm) · manifest · SHA-256 7e3c1bffda05d38861db4dffc17014ef852188319b294e31fcb5bf61dc283331_
-
-```
-{"id": "GHSA-587h-7wmj-h5pm", "aliases": ["CVE-2026-112942"], "modified": "2026-10-20T20:00:04.608979840Z", "summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (2.14.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49547 — undici 7.30.0 затронут GHSA-2m5v-pch6-74hx (CVE-2026-109383)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@7.30.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: 7.4 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`)
-
-OSV.dev сообщает GHSA-2m5v-pch6-74hx (CVE-2026-109383) для пакета npm undici версии 7.30.0: undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-2m5v-pch6-74hx
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-2m5v-pch6-74hx](https://osv.dev/vulnerability/GHSA-2m5v-pch6-74hx) · manifest · SHA-256 19e2f924907f2ce4ed8291ce8090db4b0a3c4d3641b23ef551ecbdd3dbfd6d4e_
-
-```
-{"id": "GHSA-2m5v-pch6-74hx", "aliases": ["CVE-2026-109383"], "modified": "2026-10-27T19:15:22.407771210Z", "summary": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.29.1, 7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49549 — undici 7.30.0 затронут GHSA-4w7w-5xrc-9h26 (CVE-2026-109829)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@7.30.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: 7.4 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`)
-
-OSV.dev сообщает GHSA-4w7w-5xrc-9h26 (CVE-2026-109829) для пакета npm undici версии 7.30.0: undici vulnerable to cache poisoning and cross-user disclosure via cross-origin redirects. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-4w7w-5xrc-9h26
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-4w7w-5xrc-9h26](https://osv.dev/vulnerability/GHSA-4w7w-5xrc-9h26) · manifest · SHA-256 d3d81dfb4674a69bed88fb9178650ec188cc52826f54ca4179e0c8d6627485d8_
-
-```
-{"id": "GHSA-4w7w-5xrc-9h26", "aliases": ["CVE-2026-109829"], "modified": "2026-10-27T19:15:22.403656345Z", "summary": "undici vulnerable to cache poisoning and cross-user disclosure via cross-origin redirects", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49553 — undici 7.30.0 затронут GHSA-qrxm-fqhp-jwvm (CVE-2026-87018)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@7.30.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-qrxm-fqhp-jwvm (CVE-2026-87018) для пакета npm undici версии 7.30.0: undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-qrxm-fqhp-jwvm
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-qrxm-fqhp-jwvm](https://osv.dev/vulnerability/GHSA-qrxm-fqhp-jwvm) · manifest · SHA-256 9e812022c75ee0daa805570ce3c7fd7af5aa9523895bf6543828e4f354d52e36_
-
-```
-{"id": "GHSA-qrxm-fqhp-jwvm", "aliases": ["CVE-2026-87018"], "modified": "2026-10-27T19:15:22.403573595Z", "summary": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.29.1, 7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49554 — undici 7.30.0 затронут GHSA-xjj6-f33q-929c (CVE-2026-109869)
-
-- Серьёзность: **Высокая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@7.30.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 37.6 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-xjj6-f33q-929c (CVE-2026-109869) для пакета npm undici версии 7.30.0: undici vulnerable to Denial of Service via unhandled error on excessive content-encodings. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-xjj6-f33q-929c
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-xjj6-f33q-929c](https://osv.dev/vulnerability/GHSA-xjj6-f33q-929c) · manifest · SHA-256 98da2a0ccc8faf78e8cda82e772dd00dfecd0503ce078459f6a1363e331ac198_
-
-```
-{"id": "GHSA-xjj6-f33q-929c", "aliases": ["CVE-2026-109869"], "modified": "2026-10-23T22:30:05.007687918Z", "summary": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.29.1, 7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49519 — Квантово-уязвимый X25519: обёртка ключей и шифрование хранимых данных (2 файл(ов))
+### QSI-2026-75894 — Квантово-уязвимый X25519: обёртка ключей и шифрование данных (2 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:X25519:key_wrapping`
 - Источник данных: ts/textsecure/MessageReceiver.preload.ts
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:25 UTC
+- Анализатор: source_code 1.59.1 · 2026-12-25 13:24 UTC
 - Балл приоритета: 36.9 / 100
 - CVSS v3.1: неприменимо
 
-2 упоминаний X25519 в 2 файл(ах), например ts/textsecure/MessageReceiver.preload.ts:1380. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование хранимых данных. Ключи или данные, зашифрованные на эти открытые ключи, хранятся: кто скопирует их сейчас, расшифрует, когда появится CRQC («собери сейчас — расшифруй потом»).
+2 упоминаний X25519 в 2 файл(ах), например ts/textsecure/MessageReceiver.preload.ts:1380. Роль по путям, именам функций и соседнему коду: обёртка ключей и шифрование данных. Кто скопирует сейчас ключи или данные, зашифрованные на эти открытые ключи, — из хранилища или по пути, — расшифрует их, когда появится CRQC («собери сейчас — расшифруй потом»).
 
 **Возможные последствия.** Долгосрочный риск зависит от назначения: подписи (подлинность до миграции) или обмен ключами/шифрование (ретроспективная расшифровка записанных данных).
 
@@ -725,17 +151,17 @@ _file_excerpt · [ts/textsecure/OutgoingMessage.preload.ts](https://github.com/s
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Оборачивайте ключи ML-KEM или гибридным KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи; для данных, которые уже могли скопировать, нужна отдельная оценка.
+**Рекомендация.** Шифруйте на ML-KEM или гибридный KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи, если они есть; для данных, которые уже могли скопировать, нужна отдельная оценка.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49517 — Квантово-уязвимый X25519: роль не определена (3 файл(ов))
+### QSI-2026-75892 — Квантово-уязвимый X25519: роль не определена (3 файл(ов))
 
 - Серьёзность: **Средняя** · Классификация: Долгосрочный постквантовый риск · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `source-code:X25519:general`
 - Источник данных: ts/Curve.node.ts
 - Метод обнаружения: Сопоставление регулярных выражений с криптографическими API; роль определяется по словам в путях, именам охватывающих функций и строкам рядом с совпадениями.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:25 UTC
+- Анализатор: source_code 1.59.1 · 2026-12-25 13:24 UTC
 - Балл приоритета: 34.2 / 100
 - CVSS v3.1: неприменимо
 
@@ -809,664 +235,18 @@ _file_excerpt · [ts/textsecure/getKeysForServiceId.preload.ts](https://github.c
 
 **Ограничения проверки.** Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня. Эвристическое сопоставление шаблонов в исходном тексте без анализа потоков данных. Контекст использования (влияет ли на безопасность) требует ручного подтверждения; находка предварительная.
 
-**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
+**Рекомендация.** Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости.
 
 **Повторная проверка.** Повторите инвентаризацию после рефакторинга.
 
-### QSI-2026-49521 — qs 6.16.0 затронут GHSA-6pq8-jhm2-2vcw (CVE-2026-110816)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/qs@6.16.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L`)
-
-OSV.dev сообщает GHSA-6pq8-jhm2-2vcw (CVE-2026-110816) для пакета npm qs версии 6.16.0: qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS). Ни один исходный файл продукта не импортирует qs: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-6pq8-jhm2-2vcw
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-6pq8-jhm2-2vcw](https://osv.dev/vulnerability/GHSA-6pq8-jhm2-2vcw) · manifest · SHA-256 4fd7af689173b0c3abc4f3e9006070e7de778a692b621288cc277cd4bcb7ab05_
-
-```
-{"id": "GHSA-6pq8-jhm2-2vcw", "aliases": ["CVE-2026-110816"], "modified": "2026-10-27T16:15:05.324423680Z", "summary": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.16.1).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49523 — undici 6.29.0 затронут GHSA-4qv8-2p9j-2685 (CVE-2026-109924)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@6.29.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-4qv8-2p9j-2685 (CVE-2026-109924) для пакета npm undici версии 6.29.0: undici vulnerable to Denial of Service via unbounded memory in the EventSource parser. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-4qv8-2p9j-2685
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-4qv8-2p9j-2685](https://osv.dev/vulnerability/GHSA-4qv8-2p9j-2685) · manifest · SHA-256 e5622217ce8fee7d0f9d0c69334e0892afdc8d1b893f742d4e2027eeec4a9894_
-
-```
-{"id": "GHSA-4qv8-2p9j-2685", "aliases": ["CVE-2026-109924"], "modified": "2026-10-23T22:30:04.104974737Z", "summary": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.29.1, 7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49524 — undici 6.29.0 затронут GHSA-9fm3-97px-rjf6 (CVE-2026-109932)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@6.29.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-9fm3-97px-rjf6 (CVE-2026-109932) для пакета npm undici версии 6.29.0: undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-9fm3-97px-rjf6
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-9fm3-97px-rjf6](https://osv.dev/vulnerability/GHSA-9fm3-97px-rjf6) · manifest · SHA-256 ec1f6601eb756d4048c59aceff106702f6512b7dea2377ff744bf7d42c4d4f79_
-
-```
-{"id": "GHSA-9fm3-97px-rjf6", "aliases": ["CVE-2026-109932"], "modified": "2026-10-27T19:15:22.400702743Z", "summary": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.29.1, 7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49531 — fast-uri 3.1.8 затронут GHSA-w74x-v6f9-j3xg (CVE-2026-110306)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/fast-uri@3.1.8`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: 6.1 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N`)
-
-OSV.dev сообщает GHSA-w74x-v6f9-j3xg (CVE-2026-110306) для пакета npm fast-uri версии 3.1.8: fast-uri vulnerable to URI scheme spoofing via percent-encoded scheme decoding. Ни один исходный файл продукта не импортирует fast-uri: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-w74x-v6f9-j3xg
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-w74x-v6f9-j3xg](https://osv.dev/vulnerability/GHSA-w74x-v6f9-j3xg) · manifest · SHA-256 404f9f8fc34f194e0a1c7b5c4845de2734e078c031a30657717efca78e8445a0_
-
-```
-{"id": "GHSA-w74x-v6f9-j3xg", "aliases": ["CVE-2026-110306"], "modified": "2026-10-23T21:45:04.896137439Z", "summary": "fast-uri vulnerable to URI scheme spoofing via percent-encoded scheme decoding", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (2.4.8, 3.1.9, 4.2.3).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49532 — fast-uri 3.1.8 затронут GHSA-wjr9-j795-jxcr (CVE-2026-110180)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/fast-uri@3.1.8`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: 4.8 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N`)
-
-OSV.dev сообщает GHSA-wjr9-j795-jxcr (CVE-2026-110180) для пакета npm fast-uri версии 3.1.8: fast-uri vulnerable to host confusion via unchecked WHATWG host canonicalization. Ни один исходный файл продукта не импортирует fast-uri: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-wjr9-j795-jxcr
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-wjr9-j795-jxcr](https://osv.dev/vulnerability/GHSA-wjr9-j795-jxcr) · manifest · SHA-256 031f3942eaac45b29603294c9b66e38213b8f68faeb9fcfb31737ebbe3227385_
-
-```
-{"id": "GHSA-wjr9-j795-jxcr", "aliases": ["CVE-2026-110180"], "modified": "2026-10-23T21:45:04.892054666Z", "summary": "fast-uri vulnerable to host confusion via unchecked WHATWG host canonicalization", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (2.4.8, 3.1.9, 4.2.3).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49535 — follow-redirects 1.16.0 затронут GHSA-mrwp-f3q8-3g9p (CVE-2026-116689)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/follow-redirects@1.16.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N`)
-
-OSV.dev сообщает GHSA-mrwp-f3q8-3g9p (CVE-2026-116689) для пакета npm follow-redirects версии 1.16.0: follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects. Ни один исходный файл продукта не импортирует follow-redirects: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-mrwp-f3q8-3g9p
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-mrwp-f3q8-3g9p](https://osv.dev/vulnerability/GHSA-mrwp-f3q8-3g9p) · manifest · SHA-256 af8446d8f715885889208b651be09e17440f5a9c074ef28639f4279fa2680375_
-
-```
-{"id": "GHSA-mrwp-f3q8-3g9p", "aliases": ["CVE-2026-116689"], "modified": "2026-10-30T23:15:06.315251750Z", "summary": "follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (1.16.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49537 — glob 10.5.0 затронут GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/glob@10.5.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773) для пакета npm glob версии 10.5.0: Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal. Ни один исходный файл продукта не импортирует glob: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-3g3m-2fjr-6pw4
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-3g3m-2fjr-6pw4](https://osv.dev/vulnerability/GHSA-3g3m-2fjr-6pw4) · manifest · SHA-256 11e82fad921f8ab71fe7cdf71c7992fc9705fcb2eaeb1d475b40f8cff97152c6_
-
-```
-{"id": "GHSA-3g3m-2fjr-6pw4", "aliases": ["CVE-2026-118773"], "modified": "2026-10-30T23:15:04.503965732Z", "summary": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (14.0.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49538 — ip-address 10.7.3 затронут GHSA-rxp7-6hxx-x8q5 (CVE-2026-111997)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/ip-address@10.7.3`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-rxp7-6hxx-x8q5 (CVE-2026-111997) для пакета npm ip-address версии 10.7.3: ip-address: Address6 matches a zone identifier in quadratic time ahead of its length limit, allowing a single long string to stall the process. Ни один исходный файл продукта не импортирует ip-address: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-rxp7-6hxx-x8q5
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-rxp7-6hxx-x8q5](https://osv.dev/vulnerability/GHSA-rxp7-6hxx-x8q5) · manifest · SHA-256 7dc8c20c8ae73d58d9b3ae97df00f6c5b5020d9aba1bf5eaa5bb382651e4fb20_
-
-```
-{"id": "GHSA-rxp7-6hxx-x8q5", "aliases": ["CVE-2026-111997"], "modified": "2026-10-22T16:30:30.129356757Z", "summary": "ip-address: Address6 matches a zone identifier in quadratic time ahead of its length limit, allowing a single long string to stall the process", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (10.7.4).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49542 — launch-editor 2.14.1 затронут GHSA-698v-4r3x-3vcv (CVE-2026-112943)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/launch-editor@2.14.1`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-698v-4r3x-3vcv (CVE-2026-112943) для пакета npm launch-editor версии 2.14.1: launch-editor: escapeCmdArgs() omits % escaping on Windows. Ни один исходный файл продукта не импортирует launch-editor: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-698v-4r3x-3vcv
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-698v-4r3x-3vcv](https://osv.dev/vulnerability/GHSA-698v-4r3x-3vcv) · manifest · SHA-256 bd0ef5f89eae3b8ca03b2e6ae82859ba89c4ff7cad8cd9b55c50c2a26b6f761f_
-
-```
-{"id": "GHSA-698v-4r3x-3vcv", "aliases": ["CVE-2026-112943"], "modified": "2026-10-20T18:45:09.467993691Z", "summary": "launch-editor: escapeCmdArgs() omits % escaping on Windows", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (2.14.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49543 — launch-editor 2.14.1 затронут GHSA-r825-w8mm-5pxw (CVE-2026-112944)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/launch-editor@2.14.1`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-r825-w8mm-5pxw (CVE-2026-112944) для пакета npm launch-editor версии 2.14.1: launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors. Ни один исходный файл продукта не импортирует launch-editor: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-r825-w8mm-5pxw
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-r825-w8mm-5pxw](https://osv.dev/vulnerability/GHSA-r825-w8mm-5pxw) · manifest · SHA-256 bd976d1572a5017706332685a4e800f8fe7cdb0b5cb83149f2ae7fe01fdfb917_
-
-```
-{"id": "GHSA-r825-w8mm-5pxw", "aliases": ["CVE-2026-112944"], "modified": "2026-10-20T20:00:04.608907013Z", "summary": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (2.14.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49544 — minimatch 10.2.4 затронут GHSA-g3hv-75wg-m249 (CVE-2026-118764)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/minimatch@10.2.4`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-g3hv-75wg-m249 (CVE-2026-118764) для пакета npm minimatch версии 10.2.4: minimatch has potential denial of service via globparts amplification. Ни один исходный файл продукта не импортирует minimatch: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-g3hv-75wg-m249
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-g3hv-75wg-m249](https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249) · manifest · SHA-256 3a2de0ffc2f9af01774aed03eec898dd2779c85ad398dc716c8b11637e9de14c_
-
-```
-{"id": "GHSA-g3hv-75wg-m249", "aliases": ["CVE-2026-118764"], "modified": "2026-11-04T17:01:25.850114200Z", "summary": "minimatch has potential denial of service via globparts amplification", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (11.0.1).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49545 — minimatch 9.0.9 затронут GHSA-g3hv-75wg-m249 (CVE-2026-118764)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/minimatch@9.0.9`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-g3hv-75wg-m249 (CVE-2026-118764) для пакета npm minimatch версии 9.0.9: minimatch has potential denial of service via globparts amplification. Ни один исходный файл продукта не импортирует minimatch: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-g3hv-75wg-m249
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-g3hv-75wg-m249](https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249) · manifest · SHA-256 3a2de0ffc2f9af01774aed03eec898dd2779c85ad398dc716c8b11637e9de14c_
-
-```
-{"id": "GHSA-g3hv-75wg-m249", "aliases": ["CVE-2026-118764"], "modified": "2026-11-04T17:01:25.850114200Z", "summary": "minimatch has potential denial of service via globparts amplification", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (11.0.1).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49548 — undici 7.30.0 затронут GHSA-4qv8-2p9j-2685 (CVE-2026-109924)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@7.30.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-4qv8-2p9j-2685 (CVE-2026-109924) для пакета npm undici версии 7.30.0: undici vulnerable to Denial of Service via unbounded memory in the EventSource parser. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-4qv8-2p9j-2685
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-4qv8-2p9j-2685](https://osv.dev/vulnerability/GHSA-4qv8-2p9j-2685) · manifest · SHA-256 e5622217ce8fee7d0f9d0c69334e0892afdc8d1b893f742d4e2027eeec4a9894_
-
-```
-{"id": "GHSA-4qv8-2p9j-2685", "aliases": ["CVE-2026-109924"], "modified": "2026-10-23T22:30:04.104974737Z", "summary": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.29.1, 7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49550 — undici 7.30.0 затронут GHSA-55wc-3pg8-jfw6 (CVE-2026-87029)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@7.30.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-55wc-3pg8-jfw6 (CVE-2026-87029) для пакета npm undici версии 7.30.0: undici vulnerable to Denial of Service via unhandled exception in the decompress interceptor. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-55wc-3pg8-jfw6
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-55wc-3pg8-jfw6](https://osv.dev/vulnerability/GHSA-55wc-3pg8-jfw6) · manifest · SHA-256 8025f3efc43255b1cd620859f9095367acc16e323fce11dc23864e0c31c9a4d0_
-
-```
-{"id": "GHSA-55wc-3pg8-jfw6", "aliases": ["CVE-2026-87029"], "modified": "2026-10-27T19:15:22.392692308Z", "summary": "undici vulnerable to Denial of Service via unhandled exception in the decompress interceptor", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49551 — undici 7.30.0 затронут GHSA-9fm3-97px-rjf6 (CVE-2026-109932)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@7.30.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev сообщает GHSA-9fm3-97px-rjf6 (CVE-2026-109932) для пакета npm undici версии 7.30.0: undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-9fm3-97px-rjf6
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-9fm3-97px-rjf6](https://osv.dev/vulnerability/GHSA-9fm3-97px-rjf6) · manifest · SHA-256 ec1f6601eb756d4048c59aceff106702f6512b7dea2377ff744bf7d42c4d4f79_
-
-```
-{"id": "GHSA-9fm3-97px-rjf6", "aliases": ["CVE-2026-109932"], "modified": "2026-10-27T19:15:22.400702743Z", "summary": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (6.29.1, 7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49552 — undici 7.30.0 затронут GHSA-f72v-6w45-q472 (CVE-2026-109841)
-
-- Серьёзность: **Средняя** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/undici@7.30.0`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 33.1 / 100
-- CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N`)
-
-OSV.dev сообщает GHSA-f72v-6w45-q472 (CVE-2026-109841) для пакета npm undici версии 7.30.0: undici vulnerable to Subresource Integrity bypass via non-lowercase algorithm tokens. Ни один исходный файл продукта не импортирует undici: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-f72v-6w45-q472
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-f72v-6w45-q472](https://osv.dev/vulnerability/GHSA-f72v-6w45-q472) · manifest · SHA-256 5119f747c8ac67cfbbf86308ca3b640b05f6fcd822b79ebd68487bb3b9f56776_
-
-```
-{"id": "GHSA-f72v-6w45-q472", "aliases": ["CVE-2026-109841"], "modified": "2026-10-23T22:30:04.094314933Z", "summary": "undici vulnerable to Subresource Integrity bypass via non-lowercase algorithm tokens", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (7.30.1, 8.12.2).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49530 — fast-uri 3.1.8 затронут GHSA-333x-w4r6-6crp (CVE-2026-110725)
-
-- Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/fast-uri@3.1.8`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 29.4 / 100
-- CVSS v3.1: 3.7 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N`)
-
-OSV.dev сообщает GHSA-333x-w4r6-6crp (CVE-2026-110725) для пакета npm fast-uri версии 3.1.8: fast-uri vulnerable to scheme injection via an unescaped first-segment colon in suffix references. Ни один исходный файл продукта не импортирует fast-uri: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-333x-w4r6-6crp
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-333x-w4r6-6crp](https://osv.dev/vulnerability/GHSA-333x-w4r6-6crp) · manifest · SHA-256 6b101a7e543b1671f801e89f36f4e91883617c18c6fc8bc2a5c46fbb908e95e1_
-
-```
-{"id": "GHSA-333x-w4r6-6crp", "aliases": ["CVE-2026-110725"], "modified": "2026-10-23T21:45:04.900311356Z", "summary": "fast-uri vulnerable to scheme injection via an unescaped first-segment colon in suffix references", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (2.4.8, 3.1.9, 4.2.3).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49533 — fast-uri 3.1.8 затронут GHSA-xhq7-xmqj-769h (CVE-2026-110095)
-
-- Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/fast-uri@3.1.8`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 29.4 / 100
-- CVSS v3.1: 3.7 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N`)
-
-OSV.dev сообщает GHSA-xhq7-xmqj-769h (CVE-2026-110095) для пакета npm fast-uri версии 3.1.8: fast-uri vulnerable to improper path equivalence in relative reference normalization. Ни один исходный файл продукта не импортирует fast-uri: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-xhq7-xmqj-769h
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-xhq7-xmqj-769h](https://osv.dev/vulnerability/GHSA-xhq7-xmqj-769h) · manifest · SHA-256 af7b800da5118ac0d97b39c3e314d8f20673a8e423d5cb878835c168f7823cbf_
-
-```
-{"id": "GHSA-xhq7-xmqj-769h", "aliases": ["CVE-2026-110095"], "modified": "2026-10-23T21:45:04.902389903Z", "summary": "fast-uri vulnerable to improper path equivalence in relative reference normalization", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (2.4.8, 3.1.9, 4.2.3).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49546 — serialize-javascript 7.1.2 затронут GHSA-m5mm-p8h7-m29v (CVE-2026-115754, CVE-2026-115897)
-
-- Серьёзность: **Низкая** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
-- Затронутый актив: `dependency:npm/serialize-javascript@7.1.2`
-- Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
-- Балл приоритета: 29.4 / 100
-- CVSS v3.1: неприменимо
-
-OSV.dev сообщает GHSA-m5mm-p8h7-m29v (CVE-2026-115754, CVE-2026-115897) для пакета npm serialize-javascript версии 7.1.2: Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the end of a serialized function body. Ни один исходный файл продукта не импортирует serialize-javascript: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
-
-**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
-
-**Шаги воспроизведения.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-m5mm-p8h7-m29v
-```
-
-**Подтверждающие доказательства.**
-
-_tool_output · [OSV.dev GHSA-m5mm-p8h7-m29v](https://osv.dev/vulnerability/GHSA-m5mm-p8h7-m29v) · manifest · SHA-256 e7f6db3b49a9c46327df12e03a8ffba6868037b57adb2cc00ac17f4294d32190_
-
-```
-{"id": "GHSA-m5mm-p8h7-m29v", "aliases": ["CVE-2026-115754", "CVE-2026-115897"], "modified": "2026-10-24T02:55:55.507718062Z", "summary": "Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the end of a serialized function body", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N"}], "declared_in_manifest": false}
-```
-
-**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
-
-**Рекомендация.** Обновите до исправленной версии (7.1.3).
-
-**Повторная проверка.** Повторите сканирование зависимостей после обновления.
-
-### QSI-2026-49518 — Возможный секрет в коде ts/state/smart/fun/giphy.preload.ts
+### QSI-2026-75893 — Возможный секрет в коде ts/state/smart/fun/giphy.preload.ts
 
 - Серьёзность: **Информационная** · Классификация: Подтверждённая ошибка конфигурации · Уверенность: Средняя
-> **Проверка аналитика (QSI review, 2026-11-24): не применимо к этому коду.** The Giphy API key of the GIF picker, a client key that ships in every copy of the application by design. It only lets a client query Giphy; it gives no access to messages, keys or accounts. The value is not quoted here. _автоматическая серьёзность: Высокая._
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The Giphy API key of the GIF picker, a client key that ships in every copy of the application by design. It only lets a client query Giphy; it gives no access to messages, keys or accounts. The value is not quoted here. _автоматическая серьёзность: Высокая._
 - Затронутый актив: `file:ts/state/smart/fun/giphy.preload.ts`
 - Источник данных: ts/state/smart/fun/giphy.preload.ts
 - Метод обнаружения: Сопоставление регулярных выражений с API конкретного языка.
-- Анализатор: source_code 1.20.0 · 2026-11-24 11:25 UTC
+- Анализатор: source_code 1.59.1 · 2026-12-25 13:24 UTC
 - Балл приоритета: 40.4 / 100
 - CVSS v3.1: неприменимо
 
@@ -1494,37 +274,1131 @@ _file_excerpt · [ts/state/smart/fun/giphy.preload.ts](https://github.com/signal
 
 **Повторная проверка.** Повторно просканируйте код и проверьте места вызова из доказательства.
 
-### QSI-2026-49557 — 9 бюллетеней в 3 пакет(ах) npm, нужных только для разработки или сборки
+### QSI-2026-75895 — semver 7.7.4 затронут GHSA-rfgr-cjwv-66j6 (CVE-2026-137201)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisory concerns parsing a version range from an untrusted source. The application calls parse, compare, gt, gte, lt, lte and coerce, which read single versions, and @signalapp/types calls valid (QSI review, 2026-12-25). _автоматическая серьёзность: Средняя._
+- Затронутый актив: `dependency:npm/semver@7.7.4`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 35.2 / 100
+- CVSS v3.1: 6.2 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
+
+OSV.dev сообщает GHSA-rfgr-cjwv-66j6 (CVE-2026-137201) для пакета npm semver версии 7.7.4: node-semver has Regular Expression Denial of Service (ReDoS) in range parsing. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-rfgr-cjwv-66j6
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-rfgr-cjwv-66j6](https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6) · manifest · SHA-256 4b799f5abd07835277bdbc05f818e0ce54fdd74b686381407bbf6f6863d4f5a5_
+
+```
+{"id": "GHSA-rfgr-cjwv-66j6", "aliases": ["CVE-2026-137201"], "modified": "2026-12-15T21:30:07.545424294Z", "summary": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": true}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (5.7.3, 6.3.2, 7.8.6).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75898 — fabric 4.6.0 затронут GHSA-hfvx-25r5-qc3w (CVE-2026-27013)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The flaw is in toSVG(), the export of a drawing as SVG. The media editor never calls it: it renders to a canvas (ts/components/MediaEditor.dom.tsx:916) and keeps its undo history with toDatalessJSON() (ts/mediaEditor/useFabricHistory.dom.ts:225) (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/fabric@4.6.0`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 35.2 / 100
+- CVSS v3.1: 7.6 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:L`)
+
+OSV.dev сообщает GHSA-hfvx-25r5-qc3w (CVE-2026-27013) для пакета npm fabric версии 4.6.0: Fabric.js Affected by Stored XSS via SVG Export. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-hfvx-25r5-qc3w
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-hfvx-25r5-qc3w](https://osv.dev/vulnerability/GHSA-hfvx-25r5-qc3w) · manifest · SHA-256 0d8ccbb9f5c788ea55b1f5fe1ec8cb225bc81c082e58086cada2d4e6e6a80e0f_
+
+```
+{"id": "GHSA-hfvx-25r5-qc3w", "aliases": ["CVE-2026-27013"], "modified": "2026-02-22T23:24:35.168357Z", "summary": "Fabric.js Affected by Stored XSS via SVG Export", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:L"}], "declared_in_manifest": true}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (7.2.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75899 — fabric 4.6.0 затронут GHSA-w22m-hvvm-xmwx (CVE-2026-44311)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The flaw is in toSVG(), the export of a drawing as SVG. The media editor never calls it: it renders to a canvas (ts/components/MediaEditor.dom.tsx:916) and keeps its undo history with toDatalessJSON() (ts/mediaEditor/useFabricHistory.dom.ts:225) (QSI review, 2026-12-25). _автоматическая серьёзность: Средняя._
+- Затронутый актив: `dependency:npm/fabric@4.6.0`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 35.2 / 100
+- CVSS v3.1: 5.4 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N`)
+
+OSV.dev сообщает GHSA-w22m-hvvm-xmwx (CVE-2026-44311) для пакета npm fabric версии 4.6.0: Fabric.js improper escaping in fabric.Gradient colorStops leads to XSS in SVG serialization. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-w22m-hvvm-xmwx
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-w22m-hvvm-xmwx](https://osv.dev/vulnerability/GHSA-w22m-hvvm-xmwx) · manifest · SHA-256 34d767e5af53cd70b408b77e4670a2a9f83e6a197205a33193ce336d234c18c9_
+
+```
+{"id": "GHSA-w22m-hvvm-xmwx", "aliases": ["CVE-2026-44311"], "modified": "2026-07-18T17:30:29.159820837Z", "summary": "Fabric.js improper escaping in fabric.Gradient colorStops leads to XSS in SVG serialization", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"}], "declared_in_manifest": true}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (7.4.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75903 — semver 6.3.1 затронут GHSA-rfgr-cjwv-66j6 (CVE-2026-137201)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** Only @babel/core brings this version. It is a compiler that runs when the application is built; the source names it in comments that give a type, and nothing of it is loaded at runtime (QSI review, 2026-12-25). _автоматическая серьёзность: Средняя._
+- Затронутый актив: `dependency:npm/semver@6.3.1`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 35.2 / 100
+- CVSS v3.1: 6.2 (`CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
+
+OSV.dev сообщает GHSA-rfgr-cjwv-66j6 (CVE-2026-137201) для пакета npm semver версии 6.3.1: node-semver has Regular Expression Denial of Service (ReDoS) in range parsing. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-rfgr-cjwv-66j6
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-rfgr-cjwv-66j6](https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6) · manifest · SHA-256 4b799f5abd07835277bdbc05f818e0ce54fdd74b686381407bbf6f6863d4f5a5_
+
+```
+{"id": "GHSA-rfgr-cjwv-66j6", "aliases": ["CVE-2026-137201"], "modified": "2026-12-15T21:30:07.545424294Z", "summary": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": true}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (5.7.3, 6.3.2, 7.8.6).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75924 — uuid 13.0.0 затронут GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Средняя
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisory concerns v3(), v5() and v6() when the caller hands them an output buffer. The application and @signalapp/types call only v1(), v4() and v7() (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/uuid@13.0.0`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 35.2 / 100
+- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N`)
+
+OSV.dev сообщает GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988) для пакета npm uuid версии 13.0.0: uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-w5hq-g745-h8pq
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-w5hq-g745-h8pq](https://osv.dev/vulnerability/GHSA-w5hq-g745-h8pq) · manifest · SHA-256 7bad665555315bb9d1a092179d7dc6dfbd531087a606bf3b7adbe68f189a1210_
+
+```
+{"id": "GHSA-w5hq-g745-h8pq", "aliases": ["CVE-2026-41907", "CVE-2026-41988"], "modified": "2026-09-10T03:51:03.663336650Z", "summary": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"}], "declared_in_manifest": true}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (11.1.1, 12.0.1, 13.0.1).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75897 — qs 6.16.0 затронут GHSA-6pq8-jhm2-2vcw (CVE-2026-110816)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisory concerns stringify() with arrayFormat "comma". Only the package url 0.11.4 brings qs here, and it asks for "repeat" (url.js:438) (QSI review, 2026-12-25). _автоматическая серьёзность: Средняя._
+- Затронутый актив: `dependency:npm/qs@6.16.0`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L`)
+
+OSV.dev сообщает GHSA-6pq8-jhm2-2vcw (CVE-2026-110816) для пакета npm qs версии 6.16.0: qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS). Ни один исходный файл продукта не импортирует qs: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-6pq8-jhm2-2vcw
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-6pq8-jhm2-2vcw](https://osv.dev/vulnerability/GHSA-6pq8-jhm2-2vcw) · manifest · SHA-256 4fd7af689173b0c3abc4f3e9006070e7de778a692b621288cc277cd4bcb7ab05_
+
+```
+{"id": "GHSA-6pq8-jhm2-2vcw", "aliases": ["CVE-2026-110816"], "modified": "2026-10-27T16:15:05.324423680Z", "summary": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"}, {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (6.16.1).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75900 — ip-address 10.7.3 затронут GHSA-rxp7-6hxx-x8q5 (CVE-2026-111997)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisory needs a string with many "%" signs and a line break. Only socks 2.8.4 uses the package, for connections through a proxy, and it builds an Address6 only from text that Node.js has already accepted as an IPv6 address (build/common/helpers.js:152) or from the 16 bytes of an answer (QSI review, 2026-12-25). _автоматическая серьёзность: Средняя._
+- Затронутый актив: `dependency:npm/ip-address@10.7.3`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-rxp7-6hxx-x8q5 (CVE-2026-111997) для пакета npm ip-address версии 10.7.3: ip-address: Address6 matches a zone identifier in quadratic time ahead of its length limit, allowing a single long string to stall the process. Ни один исходный файл продукта не импортирует ip-address: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-rxp7-6hxx-x8q5
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-rxp7-6hxx-x8q5](https://osv.dev/vulnerability/GHSA-rxp7-6hxx-x8q5) · manifest · SHA-256 7dc8c20c8ae73d58d9b3ae97df00f6c5b5020d9aba1bf5eaa5bb382651e4fb20_
+
+```
+{"id": "GHSA-rxp7-6hxx-x8q5", "aliases": ["CVE-2026-111997"], "modified": "2026-10-22T16:30:30.129356757Z", "summary": "ip-address: Address6 matches a zone identifier in quadratic time ahead of its length limit, allowing a single long string to stall the process", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (10.7.4).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75901 — react-router 7.18.4 затронут GHSA-2rq8-3rm6-2w8f (CVE-2026-139995)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisory concerns applications in Framework or RSC mode, which render on a server. react-router belongs to the sticker creator, a page that builds its routes in the browser with createMemoryRouter (sticker-creator/src/main.tsx:20) (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/react-router@7.18.4`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
+
+OSV.dev сообщает GHSA-2rq8-3rm6-2w8f (CVE-2026-139995) для пакета npm react-router версии 7.18.4: React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering. Ни один исходный файл продукта не импортирует react-router: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-2rq8-3rm6-2w8f
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-2rq8-3rm6-2w8f](https://osv.dev/vulnerability/GHSA-2rq8-3rm6-2w8f) · manifest · SHA-256 ad79fa33220c788588e8ce948cd7ade2a1648cfd4c74f65936e6bae86b5f8941_
+
+```
+{"id": "GHSA-2rq8-3rm6-2w8f", "aliases": ["CVE-2026-139995"], "modified": "2026-12-01T03:00:03.844980580Z", "summary": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (7.18.5, 8.5.1).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75902 — react-router 7.18.4 затронут GHSA-qhgm-jj2j-75wj (CVE-2026-139996)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisory concerns applications in Framework or RSC mode, which render on a server. react-router belongs to the sticker creator, a page that builds its routes in the browser with createMemoryRouter (sticker-creator/src/main.tsx:20) (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/react-router@7.18.4`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: 7.4 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N`)
+
+OSV.dev сообщает GHSA-qhgm-jj2j-75wj (CVE-2026-139996) для пакета npm react-router версии 7.18.4: React Router: Prototype Pollution via Vendored turbo-stream Deserializer. Ни один исходный файл продукта не импортирует react-router: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-qhgm-jj2j-75wj
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-qhgm-jj2j-75wj](https://osv.dev/vulnerability/GHSA-qhgm-jj2j-75wj) · manifest · SHA-256 7464f1299d777fbfc8d47e4912d2edd3e58472293801d1f608b23247e1cf7ff1_
+
+```
+{"id": "GHSA-qhgm-jj2j-75wj", "aliases": ["CVE-2026-139996"], "modified": "2026-12-01T02:45:04.346367085Z", "summary": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (7.18.5, 8.5.1).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75904 — tar 7.5.22 затронут GHSA-25mm-r35j-6hgm (CVE-2026-140252)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-25mm-r35j-6hgm (CVE-2026-140252) для пакета npm tar версии 7.5.22: node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance). Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-25mm-r35j-6hgm
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-25mm-r35j-6hgm](https://osv.dev/vulnerability/GHSA-25mm-r35j-6hgm) · manifest · SHA-256 72d247f55923558721da09b84be36ae539c47b376df10840ae9119f9bf49fbb7_
+
+```
+{"id": "GHSA-25mm-r35j-6hgm", "aliases": ["CVE-2026-140252"], "modified": "2026-12-01T19:45:12.860725013Z", "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75905 — tar 7.5.22 затронут GHSA-343g-5v7x-x325 (CVE-2026-140118)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-343g-5v7x-x325 (CVE-2026-140118) для пакета npm tar версии 7.5.22: node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-343g-5v7x-x325
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-343g-5v7x-x325](https://osv.dev/vulnerability/GHSA-343g-5v7x-x325) · manifest · SHA-256 21a2a7eb1f72c9c70d18dfccaaa0e6e8ffed5a614e4ef1a9d19048ec9fb26dad_
+
+```
+{"id": "GHSA-343g-5v7x-x325", "aliases": ["CVE-2026-140118"], "modified": "2026-12-07T15:45:09.449093368Z", "summary": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75906 — tar 7.5.22 затронут GHSA-3wwj-8j6r-q339 (CVE-2026-140250)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-3wwj-8j6r-q339 (CVE-2026-140250) для пакета npm tar версии 7.5.22: node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5). Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-3wwj-8j6r-q339
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-3wwj-8j6r-q339](https://osv.dev/vulnerability/GHSA-3wwj-8j6r-q339) · manifest · SHA-256 7411d3cc3bd3e37fa03e2220818bdb4b60e40d0e8dfc271c9c0178755f400039_
+
+```
+{"id": "GHSA-3wwj-8j6r-q339", "aliases": ["CVE-2026-140250"], "modified": "2026-12-02T01:45:50.627948823Z", "summary": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75907 — tar 7.5.22 затронут GHSA-4pf9-5fpx-xmr6 (CVE-2026-140249)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-4pf9-5fpx-xmr6 (CVE-2026-140249) для пакета npm tar версии 7.5.22: node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-4pf9-5fpx-xmr6
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-4pf9-5fpx-xmr6](https://osv.dev/vulnerability/GHSA-4pf9-5fpx-xmr6) · manifest · SHA-256 8da0ee8bf2021f04184632f4e407a8e88ef1e91d4fa06b8bccfcd2a38c510ed2_
+
+```
+{"id": "GHSA-4pf9-5fpx-xmr6", "aliases": ["CVE-2026-140249"], "modified": "2026-12-02T01:45:49.665652623Z", "summary": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75908 — tar 7.5.22 затронут GHSA-5qxq-cgm8-6j7r (CVE-2026-140119)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-5qxq-cgm8-6j7r (CVE-2026-140119) для пакета npm tar версии 7.5.22: node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-5qxq-cgm8-6j7r
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-5qxq-cgm8-6j7r](https://osv.dev/vulnerability/GHSA-5qxq-cgm8-6j7r) · manifest · SHA-256 985cdd27edd40f032b0abceb0e04e81e2419a581ef72ac382278279e23316b9f_
+
+```
+{"id": "GHSA-5qxq-cgm8-6j7r", "aliases": ["CVE-2026-140119"], "modified": "2026-12-07T15:45:09.446620826Z", "summary": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75909 — tar 7.5.22 затронут GHSA-6wwr-g865-f46r (CVE-2026-140248)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-6wwr-g865-f46r (CVE-2026-140248) для пакета npm tar версии 7.5.22: node-tar: Nested symlink target can escape node-tar extraction root. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-6wwr-g865-f46r
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-6wwr-g865-f46r](https://osv.dev/vulnerability/GHSA-6wwr-g865-f46r) · manifest · SHA-256 82383a35f03d0ba38a264174a63c48572a210adca890b6100fc5fa213db7e4b0_
+
+```
+{"id": "GHSA-6wwr-g865-f46r", "aliases": ["CVE-2026-140248"], "modified": "2026-12-02T01:45:49.561022478Z", "summary": "node-tar: Nested symlink target can escape node-tar extraction root", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75910 — tar 7.5.22 затронут GHSA-72fp-85cc-g945 (CVE-2026-140241)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-72fp-85cc-g945 (CVE-2026-140241) для пакета npm tar версии 7.5.22: node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-72fp-85cc-g945
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-72fp-85cc-g945](https://osv.dev/vulnerability/GHSA-72fp-85cc-g945) · manifest · SHA-256 6c1a23dcef25eed077c073a0ebbbcf230260c41db1eae8fa7f5c2e2b1bd1bfd7_
+
+```
+{"id": "GHSA-72fp-85cc-g945", "aliases": ["CVE-2026-140241"], "modified": "2026-12-02T01:45:49.560272768Z", "summary": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75911 — tar 7.5.22 затронут GHSA-7c32-79xj-j3jp (CVE-2026-140240)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-7c32-79xj-j3jp (CVE-2026-140240) для пакета npm tar версии 7.5.22: node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-7c32-79xj-j3jp
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-7c32-79xj-j3jp](https://osv.dev/vulnerability/GHSA-7c32-79xj-j3jp) · manifest · SHA-256 c7d1842b06b8d57b09e254adc4ce1e633635e65eef8f81a1682a8083467a1cae_
+
+```
+{"id": "GHSA-7c32-79xj-j3jp", "aliases": ["CVE-2026-140240"], "modified": "2026-12-02T01:45:50.015916451Z", "summary": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.2).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75912 — tar 7.5.22 затронут GHSA-9239-v992-p74f (CVE-2026-140229)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-9239-v992-p74f (CVE-2026-140229) для пакета npm tar версии 7.5.22: node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-9239-v992-p74f
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-9239-v992-p74f](https://osv.dev/vulnerability/GHSA-9239-v992-p74f) · manifest · SHA-256 6983a51c93942dd32047741f0b42a2d8cd5415dc574f03060a7aa97a7aba3b74_
+
+```
+{"id": "GHSA-9239-v992-p74f", "aliases": ["CVE-2026-140229"], "modified": "2026-12-05T18:48:25.160105754Z", "summary": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75913 — tar 7.5.22 затронут GHSA-98v3-7xjr-fg83 (CVE-2026-140251)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-98v3-7xjr-fg83 (CVE-2026-140251) для пакета npm tar версии 7.5.22: node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-98v3-7xjr-fg83
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-98v3-7xjr-fg83](https://osv.dev/vulnerability/GHSA-98v3-7xjr-fg83) · manifest · SHA-256 7132daaf7953be66ec23130648547d34c6950c7289d7ab09e6d0891221a54100_
+
+```
+{"id": "GHSA-98v3-7xjr-fg83", "aliases": ["CVE-2026-140251"], "modified": "2026-12-02T01:45:49.916508138Z", "summary": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75914 — tar 7.5.22 затронут GHSA-9hmx-4f52-v64x (CVE-2026-140231)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-9hmx-4f52-v64x (CVE-2026-140231) для пакета npm tar версии 7.5.22: node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-9hmx-4f52-v64x
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-9hmx-4f52-v64x](https://osv.dev/vulnerability/GHSA-9hmx-4f52-v64x) · manifest · SHA-256 32630588c3f2f865d963dfe0ee5b54a2c6c03af57c0bb0c55d81d6201b0d9dd2_
+
+```
+{"id": "GHSA-9hmx-4f52-v64x", "aliases": ["CVE-2026-140231"], "modified": "2026-12-02T18:45:12.088525524Z", "summary": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75915 — tar 7.5.22 затронут GHSA-ffhw-4r4q-5cwv (CVE-2026-140239)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-ffhw-4r4q-5cwv (CVE-2026-140239) для пакета npm tar версии 7.5.22: node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-ffhw-4r4q-5cwv
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-ffhw-4r4q-5cwv](https://osv.dev/vulnerability/GHSA-ffhw-4r4q-5cwv) · manifest · SHA-256 f3c4522ef4d37241c6dfb278e7f7de0b4a2435df46555bd2725f3539ba17b473_
+
+```
+{"id": "GHSA-ffhw-4r4q-5cwv", "aliases": ["CVE-2026-140239"], "modified": "2026-12-02T01:45:50.622427386Z", "summary": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75916 — tar 7.5.22 затронут GHSA-gvrf-jx37-rjv5 (CVE-2026-140247)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-gvrf-jx37-rjv5 (CVE-2026-140247) для пакета npm tar версии 7.5.22: node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-gvrf-jx37-rjv5
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-gvrf-jx37-rjv5](https://osv.dev/vulnerability/GHSA-gvrf-jx37-rjv5) · manifest · SHA-256 5fcbf8fe5545323f74548f94a5272f8f8651efc941359efa788ee71419150549_
+
+```
+{"id": "GHSA-gvrf-jx37-rjv5", "aliases": ["CVE-2026-140247"], "modified": "2026-12-02T01:45:50.373833873Z", "summary": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75917 — tar 7.5.22 затронут GHSA-hqgx-p3r3-2cfg (CVE-2026-140246)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-hqgx-p3r3-2cfg (CVE-2026-140246) для пакета npm tar версии 7.5.22: node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-hqgx-p3r3-2cfg
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-hqgx-p3r3-2cfg](https://osv.dev/vulnerability/GHSA-hqgx-p3r3-2cfg) · manifest · SHA-256 06c83f58e77d40d8a7dc8830d0da18612a975ec37673e0c4462d0db023af3ed0_
+
+```
+{"id": "GHSA-hqgx-p3r3-2cfg", "aliases": ["CVE-2026-140246"], "modified": "2026-12-02T01:45:49.511568175Z", "summary": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75918 — tar 7.5.22 затронут GHSA-jmj2-9c5q-vw73 (CVE-2026-140245)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-jmj2-9c5q-vw73 (CVE-2026-140245) для пакета npm tar версии 7.5.22: node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-jmj2-9c5q-vw73
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-jmj2-9c5q-vw73](https://osv.dev/vulnerability/GHSA-jmj2-9c5q-vw73) · manifest · SHA-256 fa959b7d4dcaf4245e2c6057cfeb513adff0114c41eb5d256c9af9c7005a1811_
+
+```
+{"id": "GHSA-jmj2-9c5q-vw73", "aliases": ["CVE-2026-140245"], "modified": "2026-12-02T01:45:50.777856678Z", "summary": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75919 — tar 7.5.22 затронут GHSA-mhqm-9wj8-w7r4 (CVE-2026-140244)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-mhqm-9wj8-w7r4 (CVE-2026-140244) для пакета npm tar версии 7.5.22: node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check). Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-mhqm-9wj8-w7r4
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-mhqm-9wj8-w7r4](https://osv.dev/vulnerability/GHSA-mhqm-9wj8-w7r4) · manifest · SHA-256 0751418b2902785362f5bbcdf105ea19f7b86183a271dd0622fc87773ef3e0cc_
+
+```
+{"id": "GHSA-mhqm-9wj8-w7r4", "aliases": ["CVE-2026-140244"], "modified": "2026-12-02T01:45:50.782426899Z", "summary": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75920 — tar 7.5.22 затронут GHSA-mpg7-vg3p-wc3m (CVE-2026-140238)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-mpg7-vg3p-wc3m (CVE-2026-140238) для пакета npm tar версии 7.5.22: node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows). Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-mpg7-vg3p-wc3m
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-mpg7-vg3p-wc3m](https://osv.dev/vulnerability/GHSA-mpg7-vg3p-wc3m) · manifest · SHA-256 7b6670c0533cb5fd8c0bd9f235a50800f20228114b5930ed5ddc6372a3e95e1a_
+
+```
+{"id": "GHSA-mpg7-vg3p-wc3m", "aliases": ["CVE-2026-140238"], "modified": "2026-12-02T01:45:50.774107334Z", "summary": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75921 — tar 7.5.22 затронут GHSA-ph3c-p786-j4rp (CVE-2026-140242)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-ph3c-p786-j4rp (CVE-2026-140242) для пакета npm tar версии 7.5.22: node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-ph3c-p786-j4rp
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-ph3c-p786-j4rp](https://osv.dev/vulnerability/GHSA-ph3c-p786-j4rp) · manifest · SHA-256 33b93bf0da3649c7a41804f0a241c29751bc67a6e2c6be22f626c038295a14b3_
+
+```
+{"id": "GHSA-ph3c-p786-j4rp", "aliases": ["CVE-2026-140242"], "modified": "2026-12-02T01:45:51.636926715Z", "summary": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (7.5.24).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75922 — tar 7.5.22 затронут GHSA-qv2w-fc3h-pm27 (CVE-2026-140236)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-qv2w-fc3h-pm27 (CVE-2026-140236) для пакета npm tar версии 7.5.22: node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-qv2w-fc3h-pm27
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-qv2w-fc3h-pm27](https://osv.dev/vulnerability/GHSA-qv2w-fc3h-pm27) · manifest · SHA-256 609a42660a6f2a912c95c0f2170525bba0632509f0c2774a9aa85b2aebd771f1_
+
+```
+{"id": "GHSA-qv2w-fc3h-pm27", "aliases": ["CVE-2026-140236"], "modified": "2026-12-02T01:45:51.640327306Z", "summary": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75923 — tar 7.5.22 затронут GHSA-rgjp-p5j7-w36x (CVE-2026-140235)
+
+- Серьёзность: **Информационная** · Классификация: Известная уязвимая версия компонента · Уверенность: Низкая
+> **Проверка аналитика (QSI review, 2026-11-24 and 2026-12-25): не применимо к этому коду.** The advisories need an archive that an attacker made. Only @signalapp/ringrtc 2.72.1 brings tar at runtime, for its install script (scripts/fetch-prebuild.js): it downloads the prebuilt library and compares its SHA-256 with the value in its own package.json before it unpacks the archive. The application does not load tar (QSI review, 2026-12-25). _автоматическая серьёзность: Высокая._
+- Затронутый актив: `dependency:npm/tar@7.5.22`
+- Источник данных: OSV.dev
+- Метод обнаружения: Запрос OSV.dev querybatch для точной объявленной версии.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 26.4 / 100
+- CVSS v3.1: неприменимо
+
+OSV.dev сообщает GHSA-rgjp-p5j7-w36x (CVE-2026-140235) для пакета npm tar версии 7.5.22: node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection. Ни один исходный файл продукта не импортирует tar: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена.
+
+**Возможные последствия.** Зависит от достижимости уязвимого кода в вашем приложении.
+
+**Шаги воспроизведения.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-rgjp-p5j7-w36x
+```
+
+**Подтверждающие доказательства.**
+
+_tool_output · [OSV.dev GHSA-rgjp-p5j7-w36x](https://osv.dev/vulnerability/GHSA-rgjp-p5j7-w36x) · manifest · SHA-256 b02cf7157f62f8956c791055657a0e50bdebf28e217a9f313666ed0d2a5373d4_
+
+```
+{"id": "GHSA-rgjp-p5j7-w36x", "aliases": ["CVE-2026-140235"], "modified": "2026-12-02T01:45:31.472509437Z", "summary": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Ограничения проверки.** Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются.
+
+**Рекомендация.** Обновите до исправленной версии (8.0.0).
+
+**Повторная проверка.** Повторите сканирование зависимостей после обновления.
+
+### QSI-2026-75926 — Одно постквантовое основание для обмена ключами: только структурированные решётки
+
+- Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Средняя
+- Затронутый актив: `tree:pq-foundations:key-establishment`
+- Источник данных: ts/Curve.node.ts
+- Метод обнаружения: Реестр алгоритмов даёт каждому постквантовому алгоритму инвентаря его назначение и математическое основание; гибрид учитывается по постквантовому компоненту.
+- Анализатор: source_code 1.59.1 · 2026-12-25 13:24 UTC
+- Балл приоритета: 24.8 / 100
+- CVSS v3.1: неприменимо
+
+Постквантовые алгоритмы, которые код применяет для обмена ключами (ML-KEM; первый — ts/Curve.node.ts:66, файлов: 4), все основаны на структурированных (модульных или NTRU) решётках. 30 ноября 2026 CIRG оценила новый квантовый алгоритм для некоторых задач на модульных решётках, найденный Anthropic: против нынешних параметров он далёк от практики, но ожидается его улучшение. CIRG рекомендует гибриды из схем на разных математических основаниях и системы, в которых схему можно быстро заменить.
+
+**Возможные последствия.** Атак на используемые параметры не известно. Если структурированные решётки ослабнут, вся постквантовая защита обмена ключами здесь ослабнет разом; гибрид с X25519 или ECDH прикрывает это лишь до появления квантового компьютера.
+
+**Шаги воспроизведения.**
+
+```
+Откройте ts/Curve.node.ts:66 и проверьте приведённые строки; остальные файлы перечислены в доказательствах.
+```
+
+**Подтверждающие доказательства.**
+
+_file_excerpt · [ts/Curve.node.ts](https://github.com/signalapp/Signal-Desktop/blob/17502b9d1a9e34af689f31508c4ac4ccee5b5cb7/ts/Curve.node.ts#L66) · line 66 · SHA-256 c48363b2510a50d5276d367472b940fdc9a1062e27c911d5cebb9ab51ecba0c3_
+
+```
+   66 | const keyPair = client.KEMKeyPair.generate();
+```
+
+_file_excerpt · [ts/SignalProtocolStore.preload.ts](https://github.com/signalapp/Signal-Desktop/blob/17502b9d1a9e34af689f31508c4ac4ccee5b5cb7/ts/SignalProtocolStore.preload.ts#L416) · line 416 · SHA-256 eb03d5e77944ee075776bec6a12830fb98e86839ebcca6a6f4f5348d39f94f30_
+
+```
+  416 | const item = KyberPreKeyRecord.deserialize(entry.fromDB.data);
+```
+
+_file_excerpt · [ts/sql/migrations/1470-kyber-triple.std.ts](https://github.com/signalapp/Signal-Desktop/blob/17502b9d1a9e34af689f31508c4ac4ccee5b5cb7/ts/sql/migrations/1470-kyber-triple.std.ts#L0) · line 0 · SHA-256 fd85deb6ad87bef8c3031919164cba0ebead6adabe9e64ffb05b7fbe28edc530_
+
+```
+    0 | ts/sql/migrations/1470-kyber-triple.std.ts
+```
+
+_file_excerpt · [ts/sql/migrations/85-add-kyber-keys.std.ts](https://github.com/signalapp/Signal-Desktop/blob/17502b9d1a9e34af689f31508c4ac4ccee5b5cb7/ts/sql/migrations/85-add-kyber-keys.std.ts#L0) · line 0 · SHA-256 8a096cf47b9f17d56457eba5ae7685a39eb597cafe9c9ad5d31cdbfa16179ddc_
+
+```
+    0 | ts/sql/migrations/85-add-kyber-keys.std.ts
+```
+
+**Ограничения проверки.** Обмен ключами и подписи оцениваются раздельно: второе основание в одном не закрывает другое. Читается по алгоритмам, которые применяет исходный код, а не по именам групп и ключей TLS или SSH (все стандартные гибриды там основаны на ML-KEM или ML-DSA), умолчаниям инструментов или коду самой постквантовой библиотеки (каталог, названный по алгоритму, вендоренная копия); собственный модуль проекта, названный по алгоритму, учитывается. Схема, применяемая только в части системы, которую аудит не видел, не учитывается.
+
+**Рекомендация.** Продолжайте переход. Где приложение позволяет, сочетайте ML-KEM с KEM на другом основании: на кодах (HQC, Classic McEliece) или на неструктурированных решётках (FrodoKEM). Выбирайте наибольший набор параметров, который выдерживает каждое применение, и держите выбор алгоритма в настройках, чтобы схему можно было заменить.
+
+**Повторная проверка.** Повторите аудит после изменения.
+
+### QSI-2026-75925 — 76 бюллетеней в 30 пакет(ах) npm, нужных только для разработки или сборки
 
 - Серьёзность: **Информационная** · Классификация: Рекомендация по улучшению · Уверенность: Средняя · _предварительно — требует дополнительной проверки_
 - Затронутый актив: `dependencies:npm:non-runtime`
 - Источник данных: OSV.dev
-- Метод обнаружения: Запрос OSV.dev querybatch по точным версиям; область применения — из devDependencies, флагов dev в package-lock.json, разделов importers в pnpm, графа Cargo.lock от таблиц Cargo.toml и — для yarn.lock, который область не записывает вовсе — графа файла блокировки, пройденного от package.json. Если рабочее требование в файле блокировки разрешить не удалось, файл остаётся без классификации, чтобы пакет не был отложен в сторону по ошибке.
-- Анализатор: dependencies 1.20.0 · 2026-11-24 11:25 UTC
+- Метод обнаружения: Запрос OSV.dev querybatch по точным версиям; область применения — из devDependencies, подключений в собственном коде проекта, флагов dev в package-lock.json, графа pnpm-lock.yaml от его importers, графа Cargo.lock от таблиц Cargo.toml и — для yarn.lock, который область не записывает вовсе — графа файла блокировки, пройденного от package.json с учётом "resolutions". Если рабочее требование в файле блокировки разрешить не удалось, файл остаётся без классификации, чтобы пакет не был отложен в сторону по ошибке.
+- Анализатор: dependencies 1.59.1 · 2026-12-25 13:24 UTC
 - Балл приоритета: 15.5 / 100
 - CVSS v3.1: неприменимо
 
-OSV.dev сообщает 9 бюллетеней (4 с оценкой high или critical) для 3 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (package.json, pnpm-lock.yaml): например, fabric@4.6.0 [dev]: GHSA-hfvx-25r5-qc3w, GHSA-w22m-hvvm-xmwx; storybook@8.6.18 [dev]: GHSA-f2ph-cmg5-wxc8, GHSA-px85-f4q5-jh77; vite@8.0.16 [dev]: GHSA-587h-7wmj-h5pm, GHSA-698v-4r3x-3vcv, GHSA-9jrq-w75r-8gcw, GHSA-r825-w8mm-5pxw, GHSA-rq7h-c2jc-7f22. Манифесты помечают их так (devDependencies, "dev": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят.
+OSV.dev сообщает 76 бюллетеней (32 с оценкой high или critical) для 30 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (danger/pnpm-lock.yaml, package.json, pnpm-lock.yaml): например, @storybook/core@8.6.18 [dev]: GHSA-f2ph-cmg5-wxc8, GHSA-px85-f4q5-jh77; app-builder-lib@26.11.1 [dev]: GHSA-7g7r-gx96-252g; axios@1.20.0 [dev]: GHSA-26pv-57r2-4g6r, GHSA-6746-99mh-37fc; cross-spawn@7.0.6 [dev]: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f; css-what@6.2.2 [dev]: GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff. Собственный код проекта (не тесты и не сценарии сборки) подключает semver@5.7.2, semver@7.8.5 и zod@3.25.76. Сборщик в манифестах не назван; если сборка копирует такой пакет в продукт, его бюллетени относятся к продукту. Манифесты помечают их так (devDependencies, "dev": true в package-lock.json, importers в pnpm-lock.yaml и [dev-dependencies]/[build-dependencies] через граф файла блокировки, а для yarn.lock, который область не записывает, — package.json через тот же граф), поэтому в поставляемый продукт они не входят. Сюда же отнесены пакеты, нужные только примерам и тестовым проектам рабочего пространства pnpm. Пакет из devDependencies, который подключает собственный код проекта и который сборщик (webpack, Vite, esbuild и подобные) включает в продукт, сюда не входит: он поставляется, и его бюллетени стоят в отчёте по одному.
 
 **Возможные последствия.** Пользователей продукта они не затрагивают. Они могут влиять на машины разработчиков и CI (цепочка поставки): скомпрометированный или уязвимый инструмент способен изменить сборку.
 
 **Шаги воспроизведения.**
 
 ```
-Найдите пакеты из доказательства на https://osv.dev и проверьте их область применения в package.json, pnpm-lock.yaml.
+Найдите пакеты из доказательства на https://osv.dev и проверьте их область применения в danger/pnpm-lock.yaml, package.json, pnpm-lock.yaml.
 ```
 
 **Подтверждающие доказательства.**
 
-_tool_output · [OSV.dev (npm)](https://osv.dev/) · package.json · SHA-256 b682b65be8b3d8e6cb014eb3b82c08e9f1301e01c65f2358009e8df66b79c914_
+_tool_output · [OSV.dev (npm)](https://osv.dev/) · danger/pnpm-lock.yaml · SHA-256 dd66c198a10d561674ef0989c7631ffae3899b05b5ab466fe1e34f4984579abd_
 
 ```
-fabric@4.6.0 [dev]: GHSA-hfvx-25r5-qc3w, GHSA-w22m-hvvm-xmwx
+@storybook/core@8.6.18 [dev]: GHSA-f2ph-cmg5-wxc8, GHSA-px85-f4q5-jh77
+app-builder-lib@26.11.1 [dev]: GHSA-7g7r-gx96-252g
+axios@1.20.0 [dev]: GHSA-26pv-57r2-4g6r, GHSA-6746-99mh-37fc
+cross-spawn@7.0.6 [dev]: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f
+css-what@6.2.2 [dev]: GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff
+css-what@7.0.0 [dev]: GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff
+domutils@1.7.0 [dev]: GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp
+domutils@2.8.0 [dev]: GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj, GHSA-67qx-9g9r-35qr, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp
+domutils@3.2.2 [dev]: GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj, GHSA-67qx-9g9r-35qr, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w
+fast-uri@3.1.8 [dev]: GHSA-333x-w4r6-6crp, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h
+follow-redirects@1.16.0 [dev]: GHSA-8r9p-f939-6h3c, GHSA-mrwp-f3q8-3g9p, GHSA-q3jh-wrc6-jgq8
+glob@10.5.0 [dev]: GHSA-3g3m-2fjr-6pw4
+joi@17.13.8 [dev]: GHSA-4528-x5fx-h6hg
+joi@18.2.9 [dev]: GHSA-4528-x5fx-h6hg
+launch-editor@2.14.1 [dev]: GHSA-587h-7wmj-h5pm, GHSA-698v-4r3x-3vcv, GHSA-r825-w8mm-5pxw
+minimatch@10.2.4 [dev]: GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249
+minimatch@9.0.9 [dev]: GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249
+plist@5.0.0 [dev]: GHSA-rwwr-mcmf-whxp
+postcss-selector-parser@7.1.6 [dev]: GHSA-67xj-gfww-g738
+semver@5.7.2 [dev, imported]: GHSA-rfgr-cjwv-66j6
+semver@7.8.5 [dev, imported]: GHSA-rfgr-cjwv-66j6
+serialize-javascript@7.1.2 [dev]: GHSA-m5mm-p8h7-m29v
 storybook@8.6.18 [dev]: GHSA-f2ph-cmg5-wxc8, GHSA-px85-f4q5-jh77
-vite@8.0.16 [dev]: GHSA-587h-7wmj-h5pm, GHSA-698v-4r3x-3vcv, GHSA-9jrq-w75r-8gcw, GHSA-r825-w8mm-5pxw, GHSA-rq7h-c2jc-7f22
+terser@5.51.2 [dev]: GHSA-6jpm-p5cq-9q44
+undici@6.29.0 [dev]: GHSA-2m5v-pch6-74hx, GHSA-4qv8-2p9j-2685, GHSA-9fm3-97px-rjf6, GHSA-qrxm-fqhp-jwvm, GHSA-xjj6-f33q-929c
+undici@7.30.0 [dev]: GHSA-2m5v-pch6-74hx, GHSA-4qv8-2p9j-2685, GHSA-4w7w-5xrc-9h26, GHSA-55wc-3pg8-jfw6, GHSA-9fm3-97px-rjf6, GHSA-f72v-6w45-q472, GHSA-qrxm-fqhp-jwvm, GHSA-xjj6-f33q-929c
+unzipper@0.12.3 [dev]: GHSA-2756-j7rr-9464
+vite@8.0.16 [dev]: GHSA-587h-7wmj-h5pm, GHSA-698v-4r3x-3vcv, GHSA-9jrq-w75r-8gcw, GHSA-p4f5-76q4-ffq7, GHSA-r825-w8mm-5pxw, GHSA-rq7h-c2jc-7f22
+ws@8.21.0 [dev]: GHSA-37g9-w4hg-h9qr
+zod@3.25.76 [dev, imported]: GHSA-mrhx-c7xc-m3w5
 ```
 
-**Ограничения проверки.** Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше.
+**Ограничения проверки.** Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов, а для npm ещё и из собственного кода проекта; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального. Меньше оно бывает, только если сборка кладёт пакет разработки в продукт без подключения, которое QSI видит в коде, или без сборщика, названного в манифестах.
 
 **Рекомендация.** Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты.
 
@@ -1558,7 +1432,7 @@ _Допущения планирования: x для обмена ключам
 - Используется: ML-KEM — ts/SignalProtocolStore.preload.ts
 - Есть, но не подключено: ML-KEM — ts/sql/migrations/1470-kyber-triple.std.ts
 - Есть, но не подключено: ML-KEM — ts/sql/migrations/85-add-kyber-keys.std.ts
-- Только классика — обёртка ключей и шифрование хранимых данных: X25519 (2 файл(ов))
+- Только классика — обёртка ключей и шифрование данных: X25519 (2 файл(ов))
 
 **Следующий шаг:** Распространите постквантовую защиту на критичные роли, которые остаются классическими, начиная с того, что можно записать уже сегодня (обёрнутые ключи, обмен ключами в канале).
 
@@ -1568,8 +1442,8 @@ _Уровни: 0 — нет; 1 — есть, но не подключено; 2 �
 
 | Роль | Алгоритмы (файлы) | ID | Первый шаг |
 |---|---|---|---|
-| **обёртка ключей и шифрование хранимых данных** | X25519 (2) | QSI-2026-49519 | Оборачивайте ключи ML-KEM или гибридным KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи; для данных, которые уже могли скопировать, нужна отдельная оценка |
-| **роль не определена** | X25519 (3) | QSI-2026-49517 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости |
+| **обёртка ключей и шифрование данных** | X25519 (2) | QSI-2026-75894 | Шифруйте на ML-KEM или гибридный KEM (X25519 + ML-KEM-768) и переоберните хранимые ключи, если они есть; для данных, которые уже могли скопировать, нужна отдельная оценка |
+| **роль не определена** | X25519 (3) | QSI-2026-75892 | Классифицируйте каждое использование, зафиксируйте сроки жизни данных и запланируйте миграцию на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; введите уровень абстракции для криптогибкости |
 
 _Роль определяется по путям файлов, именам функций и коду вокруг совпадений; проверка её подтверждает. Сначала — ключи корня доверия и обёрнутые ключи: их трудно заменить или можно записать уже сегодня._
 Анкета готовности для проекта не заполнялась.
@@ -1579,11 +1453,61 @@ _Роль определяется по путям файлов, именам ф
 | Квантовый алгоритм | Действие | Модель атаки | Алгоритмы из инвентаризации (строк) | Что это значит для аудита |
 |---|---|---|---|---|
 | Алгоритм Шора — дискретный логарифм на эллиптических кривых | взламывает | Q1 | X25519 (5) | Ключи на эллиптических кривых, по оценкам, падут раньше ключей RSA сопоставимой классической стойкости. В блокчейнах первыми под угрозой монеты, чей открытый ключ уже опубликован (повторно используемые адреса, выходы pay-to-public-key и Taproot); планируйте переход на постквантовые подписи и до этого избегайте повторного использования ключей. |
-| Алгоритм Гровера — поиск ключа и прообразов | ослабляет (более длинные ключи восстанавливают запас) | Q1 | AES-256 (3), HKDF (1), HMAC (5), SHA-2 (7) | Не взлом. Ключи 256 бит (AES-256, ChaCha20) сохраняют хороший запас; AES-128 соответствует категории 1 NIST, но некоторые регуляторы требуют 256-битных ключей в квантово-устойчивых системах (см. запись AES-128). Для долгоживущих данных предпочитайте 256-битные ключи; 256-битные хеши для стойкости к прообразам менять не нужно. |
+| Алгоритм Гровера — поиск ключа и прообразов | ослабляет (более длинные ключи восстанавливают запас) | Q1 | AES (size set by the key) (1), AES-256 (3), HKDF (1), HMAC (5), SHA-2 (7) | Не взлом. Ключи 256 бит (AES-256, ChaCha20) сохраняют хороший запас; AES-128 соответствует категории 1 NIST, но некоторые регуляторы требуют 256-битных ключей в квантово-устойчивых системах (см. запись AES-128). Для долгоживущих данных предпочитайте 256-битные ключи; 256-битные хеши для стойкости к прообразам менять не нужно. |
 | Брассар–Хойер–Тапп — поиск коллизий | ослабляет (более длинные ключи восстанавливают запас) | Q1 | SHA-2 (7) | 256-битные хеши (SHA-256, SHA3-256) остаются достаточными по стойкости к коллизиям; 160-битные хеши слабы уже классически (коллизии SHA-1 практичны). Где нужны категории NIST 4–5, используйте хеши на 384/512 бит. |
 | Квантовое решетчатое просеивание | учтено в стандартных параметрах | Q1 | ML-KEM (4) | Для ML-KEM и ML-DSA в стандартных наборах параметров ничего менять не нужно. Заявление 2024 года о полиномиальном квантовом алгоритме для LWE отозвано после обнаружения ошибки (см. заявления). |
 
 _Действие: взламывает — алгоритм нужно заменить; ослабляет — более длинные ключи или выходы восстанавливают запас; учтено в стандартных параметрах — при стандартных наборах действий не требуется; только при суперпозиционных запросах — к обычному применению неприменимо._
+
+
+### CNSA 2.0 АНБ и эта инвентаризация
+
+**Пока не CNSA 2.0. Строки инвентаризации: вне набора — 6; нужно проверить набор параметров — 10.**
+
+| Алгоритм (набор параметров) | Строк | Что требует CNSA 2.0 |
+|---|---|---|
+| **Входит в CNSA 2.0** | | |
+| SHA-2 (SHA-512) | 6 | входит в набор |
+| AES-256 | 3 | входит в набор |
+| **Допустим при условии** | | |
+| HKDF | 1 | только на SHA-384 или SHA-512 |
+| **Не входит в CNSA 2.0** | | |
+| X25519 | 5 | ML-KEM-1024 |
+| SHA-2 (SHA-256) | 1 | SHA-384 или SHA-512 |
+| **Зависит от набора параметров** | | |
+| HMAC | 5 | HMAC на SHA-384 или SHA-512 |
+| ML-KEM | 4 | в CNSA 2.0: ML-KEM-1024 |
+| AES (size set by the key) | 1 | AES-256 |
+
+_Не оценивались: строк видов, для которых в наборе нет алгоритма (режимы, хеширование паролей, протоколы, форматы, системы доказательств), — 1; строк библиотек — 2: CNSA 2.0 оценивает алгоритмы, а не пакеты; строк, не сопоставленных с реестром, — 0._
+
+**Названо в рекомендации АНБ от 2 декабря 2026.** Рекомендация просит отметить в инвентаризации, в частности, DSA, эллиптические кривые, кроме P-384 и P-521, для ECDH и ECDSA, EdDSA, устаревшие группы Диффи — Хеллмана и криптографию на спариваниях. Строк инвентаризации этих видов: 5.
+
+| Алгоритм (набор параметров) | Строк |
+|---|---|
+| X25519 — ECDH или ECDSA на кривой, кроме P-384 и P-521 | 5 |
+
+_Ни один алгоритм АНБ сломанным не называет. Специалисты читают перечень как предупреждение о 256-битных эллиптических кривых (P-256, Curve25519/Ed25519); временной мерой рекомендация оставляет RSA от 3072 бит и P-384 и разрешает гибриды по RFC 10024. Другие схемы на тех же кривых (Schnorr BIP-340, FROST, sr25519) не названы и здесь не считаются, хотя опираются на тот же дискретный логарифм._
+
+**Сроки АНБ**
+
+| Когда | Что | Источники |
+|---|---|---|
+| 2025 | Подпись ПО и прошивок; браузеры, серверы и облачные сервисы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.). | CNSA2 |
+| 2026 | Сетевое оборудование (VPN, маршрутизаторы): поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.). | CNSA2 |
+| 13 окт. 2026 | FAQ CNSA 2.0, версия 2.2: повторяет сроки CNSS Policy 15; хеш-подписи сужены до одноуровневых LMS и XMSS; SLH-DSA, HashML-DSA и SHA-3 общего назначения не допускаются; FN-DSA добавлять не будут. | CNSA2-FAQ |
+| 2 дек. 2026 | Рекомендация «Immediate Actions to Push Toward Post-Quantum»: ускорить переход сейчас; отметить DSA, кривые кроме P-384/P-521, EdDSA, устаревшие группы DH и спаривания; гибрид по RFC 10024, где нужен; корни — RSA от 3072 бит или P-384; CNSA 1.0 как временная мера. | NSA-CSA-PQC-2026 |
+| 1 янв. 2027 | Новые закупки для систем национальной безопасности — только с CNSA 2.0, если не оговорено иное; ни одного нового продукта с зашитым корнем доверия на квантово-уязвимом примитиве; NIAP принимает на оценку только продукты, соответствующие хотя бы CNSA 1.0. | CNSSP15, CNSA2-FAQ, NIAP-PL33 |
+| 2027 | Операционные системы: поддерживать CNSA 2.0 и предпочитать его (рекомендация 2022 г.). | CNSA2 |
+| конец 2027 | NIAP, по ожиданию АНБ, начнёт архивировать сертификаты частично квантово-стойких и квантово-уязвимых продуктов; продукты с архивными сертификатами для систем нацбезопасности больше не годятся. | CNSA2-FAQ |
+| 1 янв. 2028 | NIAP принимает на оценку только продукты, у которых CNSA 2.0 во всех криптографических функциях. | NIAP-PL33 |
+| 2030 | Подпись ПО и прошивок, сетевое оборудование: только CNSA 2.0; специализированное оборудование: поддерживать и предпочитать (рекомендация 2022 г.). | CNSA2 |
+| 31 дек. 2030 | Оборудование и сервисы систем нацбезопасности, не поддерживающие CNSA 2.0, выводятся из эксплуатации, если нет исключения; шифрование, по ожиданию АНБ, становится квантово-стойким по умолчанию. Указ 14412: постквантовое установление ключей в федеральных гражданских системах из перечня. | CNSSP15, CNSA2-FAQ |
+| 31 дек. 2031 | CNSA 2.0 обязателен, если не оговорено иное: полная квантовая стойкость систем нацбезопасности. Указ 14412: полная квантовая стойкость, включая подписи, в федеральных гражданских системах из перечня. | CNSSP15, CNSA2-FAQ |
+| 2033 | Рекомендация 2022 г.: браузеры, серверы, облачные сервисы, ОС и специализированное оборудование — только CNSA 2.0; собственные приложения и унаследованное оборудование обновлены или заменены. CNSS Policy 15 теперь требует полного перехода к 31.12.2031. | CNSA2, CNSA2-FAQ |
+| 2035 | Все системы национальной безопасности устойчивы к квантовым атакам (NSM-10); АНБ рассчитывает успеть заметно раньше. | CNSA2, CNSA2-FAQ |
+
+_CNSA 2.0 обязателен для систем национальной безопасности США и, через NIAP, для продуктов, которые для них оцениваются; для остальных это самый строгий публичный профиль. Перечень закрыт: алгоритм, которого в наборе нет, в него не входит. Это взгляд на инвентаризацию, а не заключение о соответствии: отвечает ли конфигурация TLS или SSH профилям АНБ (только TLS 1.3, единственная группа ML-KEM-1024, ML-DSA-87, без early data; для SSH — mlkem1024-sha384 и ssh-mldsa-87) и прошли ли реализации валидацию, проверяется отдельно. FAQ АНБ добавляет: криптовалюты, как правило, не относятся к системам национальной безопасности — их сообщества сами оценивают риски и решают, следовать ли публичным рекомендациям АНБ._
 
 
 ## 9. Ограничения и допущения
@@ -1591,6 +1515,8 @@ _Действие: взламывает — алгоритм нужно заме
 - Отчёт содержит результаты автоматизированного и документального анализа в указанных границах. Он не является юридическим заключением, сертификацией или подтверждением соответствия какому-либо стандарту.
 - z — плановое допущение профиля риска, а не прогноз. Публично известного криптографически значимого квантового компьютера сегодня не существует.
 - certificates: config/default.json line 23: certificate could not be parsed (ValueError)
+- osv_advisories: npm/tar@7.5.22: 23 advisories at OSV.dev, the 20 most severe are listed as findings; see OSV.dev for the rest
+- bn254: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request
 
 ## 10. План устранения проблем / Приоритеты на 30, 60 и 90 дней
 
@@ -1598,44 +1524,37 @@ _Действие: взламывает — алгоритм нужно заме
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P1 | QSI-2026-49518 | Замените и удалите секреты из ts/state/smart/fun/giphy.preload.ts. | устранение первопричины | Сканер секретов ничего не находит; старые значения отозваны. |
-| P2 | QSI-2026-49527 | Обновите @storybook/core до исправленной версии (8.6.19). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-f2ph-cmg5-wxc8 (CVE-2026-114125). |
-| P2 | QSI-2026-49520 | Обновите zod до исправленной версии (4.6.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404). |
-| P2 | QSI-2026-49555 | Обновите uuid до исправленной версии (11.1.1, 12.0.1, 13.0.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988). |
-| P2 | QSI-2026-49556 | Обновите zod до исправленной версии (4.6.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404). |
-| P2 | QSI-2026-49522 | Обновите undici до исправленной версии (6.29.1, 7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-2m5v-pch6-74hx (CVE-2026-109383). |
-| P2 | QSI-2026-49525 | Обновите undici до исправленной версии (6.29.1, 7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-qrxm-fqhp-jwvm (CVE-2026-87018). |
-| P2 | QSI-2026-49526 | Обновите undici до исправленной версии (6.29.1, 7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-xjj6-f33q-929c (CVE-2026-109869). |
-| P2 | QSI-2026-49528 | Обновите @storybook/core до исправленной версии (8.6.19). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-px85-f4q5-jh77 (CVE-2026-114126). |
-| P2 | QSI-2026-49529 | Обновите app-builder-lib до исправленной версии (26.15.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-7g7r-gx96-252g (CVE-2026-54672). |
-| P2 | QSI-2026-49534 | Обновите follow-redirects до исправленной версии (1.16.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-8r9p-f939-6h3c (CVE-2026-111755). |
-| P2 | QSI-2026-49536 | Обновите follow-redirects до исправленной версии (1.16.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-q3jh-wrc6-jgq8 (CVE-2026-111756). |
-| P2 | QSI-2026-49539 | Обновите joi до исправленной версии (17.13.9, 18.3.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-4528-x5fx-h6hg (CVE-2026-118772). |
-| P2 | QSI-2026-49540 | Обновите joi до исправленной версии (17.13.9, 18.3.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-4528-x5fx-h6hg (CVE-2026-118772). |
-| P2 | QSI-2026-49541 | Обновите launch-editor до исправленной версии (2.14.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-587h-7wmj-h5pm (CVE-2026-112942). |
-| P2 | QSI-2026-49547 | Обновите undici до исправленной версии (6.29.1, 7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-2m5v-pch6-74hx (CVE-2026-109383). |
-| P2 | QSI-2026-49549 | Обновите undici до исправленной версии (7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-4w7w-5xrc-9h26 (CVE-2026-109829). |
-| P2 | QSI-2026-49553 | Обновите undici до исправленной версии (6.29.1, 7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-qrxm-fqhp-jwvm (CVE-2026-87018). |
-| P2 | QSI-2026-49554 | Обновите undici до исправленной версии (6.29.1, 7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-xjj6-f33q-929c (CVE-2026-109869). |
-| P2 | QSI-2026-49521 | Обновите qs до исправленной версии (6.16.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-6pq8-jhm2-2vcw (CVE-2026-110816). |
-| P2 | QSI-2026-49523 | Обновите undici до исправленной версии (6.29.1, 7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-4qv8-2p9j-2685 (CVE-2026-109924). |
-| P2 | QSI-2026-49524 | Обновите undici до исправленной версии (6.29.1, 7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-9fm3-97px-rjf6 (CVE-2026-109932). |
-| P2 | QSI-2026-49531 | Обновите fast-uri до исправленной версии (2.4.8, 3.1.9, 4.2.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-w74x-v6f9-j3xg (CVE-2026-110306). |
-| P2 | QSI-2026-49532 | Обновите fast-uri до исправленной версии (2.4.8, 3.1.9, 4.2.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-wjr9-j795-jxcr (CVE-2026-110180). |
-| P2 | QSI-2026-49535 | Обновите follow-redirects до исправленной версии (1.16.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-mrwp-f3q8-3g9p (CVE-2026-116689). |
-| P2 | QSI-2026-49537 | Обновите glob до исправленной версии (14.0.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773). |
-| P2 | QSI-2026-49538 | Обновите ip-address до исправленной версии (10.7.4). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-rxp7-6hxx-x8q5 (CVE-2026-111997). |
-| P2 | QSI-2026-49542 | Обновите launch-editor до исправленной версии (2.14.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-698v-4r3x-3vcv (CVE-2026-112943). |
-| P2 | QSI-2026-49543 | Обновите launch-editor до исправленной версии (2.14.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-r825-w8mm-5pxw (CVE-2026-112944). |
-| P2 | QSI-2026-49544 | Обновите minimatch до исправленной версии (11.0.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-g3hv-75wg-m249 (CVE-2026-118764). |
-| P2 | QSI-2026-49545 | Обновите minimatch до исправленной версии (11.0.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-g3hv-75wg-m249 (CVE-2026-118764). |
-| P2 | QSI-2026-49548 | Обновите undici до исправленной версии (6.29.1, 7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-4qv8-2p9j-2685 (CVE-2026-109924). |
-| P2 | QSI-2026-49550 | Обновите undici до исправленной версии (7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-55wc-3pg8-jfw6 (CVE-2026-87029). |
-| P2 | QSI-2026-49551 | Обновите undici до исправленной версии (6.29.1, 7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-9fm3-97px-rjf6 (CVE-2026-109932). |
-| P2 | QSI-2026-49552 | Обновите undici до исправленной версии (7.30.1, 8.12.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-f72v-6w45-q472 (CVE-2026-109841). |
-| P2 | QSI-2026-49530 | Обновите fast-uri до исправленной версии (2.4.8, 3.1.9, 4.2.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-333x-w4r6-6crp (CVE-2026-110725). |
-| P2 | QSI-2026-49533 | Обновите fast-uri до исправленной версии (2.4.8, 3.1.9, 4.2.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-xhq7-xmqj-769h (CVE-2026-110095). |
-| P2 | QSI-2026-49546 | Обновите serialize-javascript до исправленной версии (7.1.3). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-m5mm-p8h7-m29v (CVE-2026-115754, CVE-2026-115897). |
+| P1 | QSI-2026-75893 | Замените и удалите секреты из ts/state/smart/fun/giphy.preload.ts. | устранение первопричины | Сканер секретов ничего не находит; старые значения отозваны. |
+| P2 | QSI-2026-75896 | Обновите zod до исправленной версии (4.6.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404). |
+| P2 | QSI-2026-75895 | Обновите semver до исправленной версии (5.7.3, 6.3.2, 7.8.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-rfgr-cjwv-66j6 (CVE-2026-137201). |
+| P2 | QSI-2026-75898 | Обновите fabric до исправленной версии (7.2.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-hfvx-25r5-qc3w (CVE-2026-27013). |
+| P2 | QSI-2026-75899 | Обновите fabric до исправленной версии (7.4.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-w22m-hvvm-xmwx (CVE-2026-44311). |
+| P2 | QSI-2026-75903 | Обновите semver до исправленной версии (5.7.3, 6.3.2, 7.8.6). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-rfgr-cjwv-66j6 (CVE-2026-137201). |
+| P2 | QSI-2026-75924 | Обновите uuid до исправленной версии (11.1.1, 12.0.1, 13.0.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-w5hq-g745-h8pq (CVE-2026-41907, CVE-2026-41988). |
+| P2 | QSI-2026-75897 | Обновите qs до исправленной версии (6.16.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-6pq8-jhm2-2vcw (CVE-2026-110816). |
+| P2 | QSI-2026-75900 | Обновите ip-address до исправленной версии (10.7.4). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-rxp7-6hxx-x8q5 (CVE-2026-111997). |
+| P2 | QSI-2026-75901 | Обновите react-router до исправленной версии (7.18.5, 8.5.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-2rq8-3rm6-2w8f (CVE-2026-139995). |
+| P2 | QSI-2026-75902 | Обновите react-router до исправленной версии (7.18.5, 8.5.1). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-qhgm-jj2j-75wj (CVE-2026-139996). |
+| P2 | QSI-2026-75904 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-25mm-r35j-6hgm (CVE-2026-140252). |
+| P2 | QSI-2026-75905 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-343g-5v7x-x325 (CVE-2026-140118). |
+| P2 | QSI-2026-75906 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-3wwj-8j6r-q339 (CVE-2026-140250). |
+| P2 | QSI-2026-75907 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-4pf9-5fpx-xmr6 (CVE-2026-140249). |
+| P2 | QSI-2026-75908 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-5qxq-cgm8-6j7r (CVE-2026-140119). |
+| P2 | QSI-2026-75909 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-6wwr-g865-f46r (CVE-2026-140248). |
+| P2 | QSI-2026-75910 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-72fp-85cc-g945 (CVE-2026-140241). |
+| P2 | QSI-2026-75911 | Обновите tar до исправленной версии (8.0.2). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-7c32-79xj-j3jp (CVE-2026-140240). |
+| P2 | QSI-2026-75912 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-9239-v992-p74f (CVE-2026-140229). |
+| P2 | QSI-2026-75913 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-98v3-7xjr-fg83 (CVE-2026-140251). |
+| P2 | QSI-2026-75914 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-9hmx-4f52-v64x (CVE-2026-140231). |
+| P2 | QSI-2026-75915 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-ffhw-4r4q-5cwv (CVE-2026-140239). |
+| P2 | QSI-2026-75916 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-gvrf-jx37-rjv5 (CVE-2026-140247). |
+| P2 | QSI-2026-75917 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-hqgx-p3r3-2cfg (CVE-2026-140246). |
+| P2 | QSI-2026-75918 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-jmj2-9c5q-vw73 (CVE-2026-140245). |
+| P2 | QSI-2026-75919 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-mhqm-9wj8-w7r4 (CVE-2026-140244). |
+| P2 | QSI-2026-75920 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-mpg7-vg3p-wc3m (CVE-2026-140238). |
+| P2 | QSI-2026-75921 | Обновите tar до исправленной версии (7.5.24). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-ph3c-p786-j4rp (CVE-2026-140242). |
+| P2 | QSI-2026-75922 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-qv2w-fc3h-pm27 (CVE-2026-140236). |
+| P2 | QSI-2026-75923 | Обновите tar до исправленной версии (8.0.0). | устранение первопричины | Сканирование зависимостей больше не сообщает GHSA-rgjp-p5j7-w36x (CVE-2026-140235). |
 ### 60 дн.
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
@@ -1644,98 +1563,126 @@ _Действие: взламывает — алгоритм нужно заме
 
 | Приоритет | ID | Действие | Тип | Условие закрытия |
 |---|---|---|---|---|
-| P3 | QSI-2026-49519 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P3 | QSI-2026-49517 | Внесите использования X25519 в source code в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
-| P4 | QSI-2026-49519 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-49517 | Запланируйте миграцию X25519 на Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH (или гибридную схему) после появления поддержки в библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит показывает использование Гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH или гибридной схемы. |
-| P4 | QSI-2026-49557 | Обновите зависимости разработки и сборки из доказательства. | устранение первопричины | Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы. |
+| P3 | QSI-2026-75894 | Внесите X25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P3 | QSI-2026-75892 | Внесите X25519 (исходный код) в криптографическую инвентаризацию с владельцем и оценкой срока жизни данных; обеспечьте криптографическую гибкость (идентификаторы алгоритмов, конфигурируемые провайдеры). | краткосрочное снижение риска | Существует запись инвентаризации с владельцем, сроком жизни и целевым алгоритмом. |
+| P4 | QSI-2026-75894 | Запланируйте переход с X25519 на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь X25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-75892 | Запланируйте переход с X25519 на гибридное установление ключей с ML-KEM (FIPS 203), например X25519MLKEM768 в TLS 1.3 или mlkem768x25519-sha256 в SSH; срок зависит от поддержки в ваших библиотеках, протоколах и у контрагентов. | устранение первопричины | Повторный аудит находит здесь X25519 только вместе с постквантовым алгоритмом или не находит вовсе. |
+| P4 | QSI-2026-75925 | Обновите зависимости разработки и сборки из доказательства. | устранение первопричины | Сканирование не сообщает бюллетеней для пакетов инструментов, либо оставшиеся зафиксированы. |
+### 365 дн.
+
+| Приоритет | ID | Действие | Тип | Условие закрытия |
+|---|---|---|---|---|
+| P4 | QSI-2026-75926 | Запланируйте второе постквантовое основание для обмена ключами (применения перечислены в доказательствах). | устранение первопричины | Инвентарь показывает для обмена ключами постквантовые алгоритмы хотя бы двух оснований, либо записано, почему достаточно одного. |
 
 ## 11. Использованные инструменты
 
-- blockchain 1.0.0
-- certificates 1.2.0
-- chain_map 1.0.0
-- configs 1.1.0
-- crediting 1.4.0
-- dependencies 1.6.0
-- hndl 1.0.0
-- inventory_document 1.1.0
+- blockchain 1.0.1
+- bn254 1.0.2
+- certificates 1.5.0
+- chain_map 1.2.5
+- configs 1.3.0
+- crediting 1.5.2
+- dependencies 1.9.1
+- ebics 1.1.0
+- hndl 1.1.1
+- inventory_document 1.3.0
+- jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
-- solidity 1.8.1
-- source_code 1.11.0
-- tls_code 1.1.0
-- tls_live 1.0.0
-- ton_contracts 1.0.0
-- validator_keys 1.2.0
+- pq_diversity 1.1.0
+- reserve_keys 1.0.0
+- size_limits 1.1.0
+- solidity 1.12.3
+- source_code 1.27.0
+- tls_code 1.2.0
+- tls_live 1.1.0
+- token_control 1.1.0
+- ton_contracts 1.0.1
+- validator_keys 1.5.0
 - wallet_login 1.0.0
-- qsi-engine 1.20.0
+- withdrawal_contracts 1.0.0
+- zk_params 1.0.0
+- qsi-engine 1.59.1
 - OSV.dev API v1
 
 ## 12. Источники и нормативные документы
 
-1. A. Becker, L. Ducas, N. Gama, T. Laarhoven — New directions in nearest neighbor searching with applications to lattice sieving (SODA 2016; IACR ePrint 2015/1128) — IACR ePrint. <https://eprint.iacr.org/2015/1128> (peer-reviewed article: classical sieving in 2^{0.292n + o(n)})
-2. A. Chailloux, J. Loyer — Lattice sieving via quantum random walks (ASIACRYPT 2021; IACR ePrint 2021/570) — IACR ePrint. <https://eprint.iacr.org/2021/570> (peer-reviewed article: 2^{0.2570d + o(d)}, previously 2^{0.2653d + o(d)} (Laarhoven))
-3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-4. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-5. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-6. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
-7. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-8. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-9. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-10. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-11. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-12. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-13. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-14. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-15. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-16. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-17. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-18. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-19. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-20. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-21. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-22. OSV advisory GHSA-2m5v-pch6-74hx — OSV.dev. <https://osv.dev/vulnerability/GHSA-2m5v-pch6-74hx> (modified 2026-10-27T19:15:22.407771210Z)
-23. OSV advisory GHSA-333x-w4r6-6crp — OSV.dev. <https://osv.dev/vulnerability/GHSA-333x-w4r6-6crp> (modified 2026-10-23T21:45:04.900311356Z)
-24. OSV advisory GHSA-3g3m-2fjr-6pw4 — OSV.dev. <https://osv.dev/vulnerability/GHSA-3g3m-2fjr-6pw4> (modified 2026-10-30T23:15:04.503965732Z)
-25. OSV advisory GHSA-4528-x5fx-h6hg — OSV.dev. <https://osv.dev/vulnerability/GHSA-4528-x5fx-h6hg> (modified 2026-10-30T23:15:07.273035332Z)
-26. OSV advisory GHSA-4qv8-2p9j-2685 — OSV.dev. <https://osv.dev/vulnerability/GHSA-4qv8-2p9j-2685> (modified 2026-10-23T22:30:04.104974737Z)
-27. OSV advisory GHSA-4w7w-5xrc-9h26 — OSV.dev. <https://osv.dev/vulnerability/GHSA-4w7w-5xrc-9h26> (modified 2026-10-27T19:15:22.403656345Z)
-28. OSV advisory GHSA-55wc-3pg8-jfw6 — OSV.dev. <https://osv.dev/vulnerability/GHSA-55wc-3pg8-jfw6> (modified 2026-10-27T19:15:22.392692308Z)
-29. OSV advisory GHSA-587h-7wmj-h5pm — OSV.dev. <https://osv.dev/vulnerability/GHSA-587h-7wmj-h5pm> (modified 2026-10-20T20:00:04.608979840Z)
-30. OSV advisory GHSA-698v-4r3x-3vcv — OSV.dev. <https://osv.dev/vulnerability/GHSA-698v-4r3x-3vcv> (modified 2026-10-20T18:45:09.467993691Z)
-31. OSV advisory GHSA-6pq8-jhm2-2vcw — OSV.dev. <https://osv.dev/vulnerability/GHSA-6pq8-jhm2-2vcw> (modified 2026-10-27T16:15:05.324423680Z)
-32. OSV advisory GHSA-7g7r-gx96-252g — OSV.dev. <https://osv.dev/vulnerability/GHSA-7g7r-gx96-252g> (modified 2026-07-24T14:15:41.360907768Z)
-33. OSV advisory GHSA-8r9p-f939-6h3c — OSV.dev. <https://osv.dev/vulnerability/GHSA-8r9p-f939-6h3c> (modified 2026-10-20T18:00:04.701467015Z)
-34. OSV advisory GHSA-9fm3-97px-rjf6 — OSV.dev. <https://osv.dev/vulnerability/GHSA-9fm3-97px-rjf6> (modified 2026-10-27T19:15:22.400702743Z)
-35. OSV advisory GHSA-f2ph-cmg5-wxc8 — OSV.dev. <https://osv.dev/vulnerability/GHSA-f2ph-cmg5-wxc8> (modified 2026-10-21T17:35:19.889160714Z)
-36. OSV advisory GHSA-f72v-6w45-q472 — OSV.dev. <https://osv.dev/vulnerability/GHSA-f72v-6w45-q472> (modified 2026-10-23T22:30:04.094314933Z)
-37. OSV advisory GHSA-g3hv-75wg-m249 — OSV.dev. <https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249> (modified 2026-11-04T17:01:25.850114200Z)
-38. OSV advisory GHSA-m5mm-p8h7-m29v — OSV.dev. <https://osv.dev/vulnerability/GHSA-m5mm-p8h7-m29v> (modified 2026-10-24T02:55:55.507718062Z)
-39. OSV advisory GHSA-mrhx-c7xc-m3w5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5> (modified 2026-10-23T18:30:09.376405885Z)
-40. OSV advisory GHSA-mrwp-f3q8-3g9p — OSV.dev. <https://osv.dev/vulnerability/GHSA-mrwp-f3q8-3g9p> (modified 2026-10-30T23:15:06.315251750Z)
-41. OSV advisory GHSA-px85-f4q5-jh77 — OSV.dev. <https://osv.dev/vulnerability/GHSA-px85-f4q5-jh77> (modified 2026-10-22T16:45:03.723842082Z)
-42. OSV advisory GHSA-q3jh-wrc6-jgq8 — OSV.dev. <https://osv.dev/vulnerability/GHSA-q3jh-wrc6-jgq8> (modified 2026-10-20T18:15:04.527852751Z)
-43. OSV advisory GHSA-qrxm-fqhp-jwvm — OSV.dev. <https://osv.dev/vulnerability/GHSA-qrxm-fqhp-jwvm> (modified 2026-10-27T19:15:22.403573595Z)
-44. OSV advisory GHSA-r825-w8mm-5pxw — OSV.dev. <https://osv.dev/vulnerability/GHSA-r825-w8mm-5pxw> (modified 2026-10-20T20:00:04.608907013Z)
-45. OSV advisory GHSA-rxp7-6hxx-x8q5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-rxp7-6hxx-x8q5> (modified 2026-10-22T16:30:30.129356757Z)
-46. OSV advisory GHSA-w5hq-g745-h8pq — OSV.dev. <https://osv.dev/vulnerability/GHSA-w5hq-g745-h8pq> (modified 2026-09-10T03:51:03.663336650Z)
-47. OSV advisory GHSA-w74x-v6f9-j3xg — OSV.dev. <https://osv.dev/vulnerability/GHSA-w74x-v6f9-j3xg> (modified 2026-10-23T21:45:04.896137439Z)
-48. OSV advisory GHSA-wjr9-j795-jxcr — OSV.dev. <https://osv.dev/vulnerability/GHSA-wjr9-j795-jxcr> (modified 2026-10-23T21:45:04.892054666Z)
-49. OSV advisory GHSA-xhq7-xmqj-769h — OSV.dev. <https://osv.dev/vulnerability/GHSA-xhq7-xmqj-769h> (modified 2026-10-23T21:45:04.902389903Z)
-50. OSV advisory GHSA-xjj6-f33q-929c — OSV.dev. <https://osv.dev/vulnerability/GHSA-xjj6-f33q-929c> (modified 2026-10-23T22:30:05.007687918Z)
-51. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
-52. OWASP Application Security Verification Standard — OWASP. <https://owasp.org/www-project-application-security-verification-standard/> (living standard — check the project page for the current version)
-53. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-54. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-55. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
+2. A. Becker, L. Ducas, N. Gama, T. Laarhoven — New directions in nearest neighbor searching with applications to lattice sieving (SODA 2016; IACR ePrint 2015/1128) — IACR ePrint. <https://eprint.iacr.org/2015/1128> (peer-reviewed article: classical sieving in 2^{0.292n + o(n)})
+3. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
+4. A. Chailloux, J. Loyer — Lattice sieving via quantum random walks (ASIACRYPT 2021; IACR ePrint 2021/570) — IACR ePrint. <https://eprint.iacr.org/2021/570> (peer-reviewed article: 2^{0.2570d + o(d)}, previously 2^{0.2653d + o(d)} (Laarhoven))
+5. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
+6. Anthropic — Four papers on lattices: a Lean 4 formalization (formal-math/lattices) — Anthropic. <https://github.com/anthropics/formal-math/tree/main/lattices> (research artifact (2026-11-30, read 2026-12-01): quasi-polynomial quantum algorithms for integral and module lattices, including search Module-LWE for every fixed rank as the ring degree grows; stated as not practical for the ML-KEM and ML-DSA parameter sets)
+7. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+8. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+9. CIRG — Initial Assessment of Anthropic's Findings on Lattice Cryptography (statement 1) — Cryptography Incident Review Group. <https://cirg.org/statements/1/> (statement (2026-11-30, read 2026-12-01): a quantum quasi-polynomial-time attack on some module-lattice problems is asymptotic and far costlier than known attacks on ML-KEM and ML-DSA; no classical improvement and no quantum improvement on unstructured lattices; recommends continuing the migration, the highest security level each application supports, hybrids of different mathematical foundations, agility, and standardising more diverse public-key designs)
+10. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+11. CRYSTALS-Kyber — Algorithm Specifications and Supporting Documentation (round 3, 2021-08-04) — CRYSTALS team. <https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf> (NIST round-3 submission: core-SVP cost 2^{0.292β} classical, 2^{0.265β} quantum; Kyber768 166 quantum bits)
+12. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+13. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+14. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+15. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+16. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+17. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+18. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+19. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+20. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+21. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+22. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+23. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
+24. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+25. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+26. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+27. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+28. NIST IR 8545 — Status Report on the Fourth Round of the NIST PQC Standardization Process — NIST. <https://csrc.nist.gov/pubs/ir/8545/final> (final (March 2025): HQC selected; BIKE and Classic McEliece no longer under consideration in the current process)
+29. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+30. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+31. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+32. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+33. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+34. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+35. OSV advisory GHSA-25mm-r35j-6hgm — OSV.dev. <https://osv.dev/vulnerability/GHSA-25mm-r35j-6hgm> (modified 2026-12-01T19:45:12.860725013Z)
+36. OSV advisory GHSA-2rq8-3rm6-2w8f — OSV.dev. <https://osv.dev/vulnerability/GHSA-2rq8-3rm6-2w8f> (modified 2026-12-01T03:00:03.844980580Z)
+37. OSV advisory GHSA-343g-5v7x-x325 — OSV.dev. <https://osv.dev/vulnerability/GHSA-343g-5v7x-x325> (modified 2026-12-07T15:45:09.449093368Z)
+38. OSV advisory GHSA-3wwj-8j6r-q339 — OSV.dev. <https://osv.dev/vulnerability/GHSA-3wwj-8j6r-q339> (modified 2026-12-02T01:45:50.627948823Z)
+39. OSV advisory GHSA-4pf9-5fpx-xmr6 — OSV.dev. <https://osv.dev/vulnerability/GHSA-4pf9-5fpx-xmr6> (modified 2026-12-02T01:45:49.665652623Z)
+40. OSV advisory GHSA-5qxq-cgm8-6j7r — OSV.dev. <https://osv.dev/vulnerability/GHSA-5qxq-cgm8-6j7r> (modified 2026-12-07T15:45:09.446620826Z)
+41. OSV advisory GHSA-6pq8-jhm2-2vcw — OSV.dev. <https://osv.dev/vulnerability/GHSA-6pq8-jhm2-2vcw> (modified 2026-10-27T16:15:05.324423680Z)
+42. OSV advisory GHSA-6wwr-g865-f46r — OSV.dev. <https://osv.dev/vulnerability/GHSA-6wwr-g865-f46r> (modified 2026-12-02T01:45:49.561022478Z)
+43. OSV advisory GHSA-72fp-85cc-g945 — OSV.dev. <https://osv.dev/vulnerability/GHSA-72fp-85cc-g945> (modified 2026-12-02T01:45:49.560272768Z)
+44. OSV advisory GHSA-7c32-79xj-j3jp — OSV.dev. <https://osv.dev/vulnerability/GHSA-7c32-79xj-j3jp> (modified 2026-12-02T01:45:50.015916451Z)
+45. OSV advisory GHSA-9239-v992-p74f — OSV.dev. <https://osv.dev/vulnerability/GHSA-9239-v992-p74f> (modified 2026-12-05T18:48:25.160105754Z)
+46. OSV advisory GHSA-98v3-7xjr-fg83 — OSV.dev. <https://osv.dev/vulnerability/GHSA-98v3-7xjr-fg83> (modified 2026-12-02T01:45:49.916508138Z)
+47. OSV advisory GHSA-9hmx-4f52-v64x — OSV.dev. <https://osv.dev/vulnerability/GHSA-9hmx-4f52-v64x> (modified 2026-12-02T18:45:12.088525524Z)
+48. OSV advisory GHSA-ffhw-4r4q-5cwv — OSV.dev. <https://osv.dev/vulnerability/GHSA-ffhw-4r4q-5cwv> (modified 2026-12-02T01:45:50.622427386Z)
+49. OSV advisory GHSA-gvrf-jx37-rjv5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-gvrf-jx37-rjv5> (modified 2026-12-02T01:45:50.373833873Z)
+50. OSV advisory GHSA-hfvx-25r5-qc3w — OSV.dev. <https://osv.dev/vulnerability/GHSA-hfvx-25r5-qc3w> (modified 2026-02-22T23:24:35.168357Z)
+51. OSV advisory GHSA-hqgx-p3r3-2cfg — OSV.dev. <https://osv.dev/vulnerability/GHSA-hqgx-p3r3-2cfg> (modified 2026-12-02T01:45:49.511568175Z)
+52. OSV advisory GHSA-jmj2-9c5q-vw73 — OSV.dev. <https://osv.dev/vulnerability/GHSA-jmj2-9c5q-vw73> (modified 2026-12-02T01:45:50.777856678Z)
+53. OSV advisory GHSA-mhqm-9wj8-w7r4 — OSV.dev. <https://osv.dev/vulnerability/GHSA-mhqm-9wj8-w7r4> (modified 2026-12-02T01:45:50.782426899Z)
+54. OSV advisory GHSA-mpg7-vg3p-wc3m — OSV.dev. <https://osv.dev/vulnerability/GHSA-mpg7-vg3p-wc3m> (modified 2026-12-02T01:45:50.774107334Z)
+55. OSV advisory GHSA-mrhx-c7xc-m3w5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5> (modified 2026-10-23T18:30:09.376405885Z)
+56. OSV advisory GHSA-ph3c-p786-j4rp — OSV.dev. <https://osv.dev/vulnerability/GHSA-ph3c-p786-j4rp> (modified 2026-12-02T01:45:51.636926715Z)
+57. OSV advisory GHSA-qhgm-jj2j-75wj — OSV.dev. <https://osv.dev/vulnerability/GHSA-qhgm-jj2j-75wj> (modified 2026-12-01T02:45:04.346367085Z)
+58. OSV advisory GHSA-qv2w-fc3h-pm27 — OSV.dev. <https://osv.dev/vulnerability/GHSA-qv2w-fc3h-pm27> (modified 2026-12-02T01:45:51.640327306Z)
+59. OSV advisory GHSA-rfgr-cjwv-66j6 — OSV.dev. <https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6> (modified 2026-12-15T21:30:07.545424294Z)
+60. OSV advisory GHSA-rgjp-p5j7-w36x — OSV.dev. <https://osv.dev/vulnerability/GHSA-rgjp-p5j7-w36x> (modified 2026-12-02T01:45:31.472509437Z)
+61. OSV advisory GHSA-rxp7-6hxx-x8q5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-rxp7-6hxx-x8q5> (modified 2026-10-22T16:30:30.129356757Z)
+62. OSV advisory GHSA-w22m-hvvm-xmwx — OSV.dev. <https://osv.dev/vulnerability/GHSA-w22m-hvvm-xmwx> (modified 2026-07-18T17:30:29.159820837Z)
+63. OSV advisory GHSA-w5hq-g745-h8pq — OSV.dev. <https://osv.dev/vulnerability/GHSA-w5hq-g745-h8pq> (modified 2026-09-10T03:51:03.663336650Z)
+64. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
+65. OWASP Application Security Verification Standard — OWASP. <https://owasp.org/www-project-application-security-verification-standard/> (living standard — check the project page for the current version)
+66. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+67. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+68. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
 
 ## Приложения: Криптографическая инвентаризация
 
-По происхождению: манифесты зависимостей 2 (0 уязвимы для алгоритма Шора) · собственный код 26 (5 уязвимы для алгоритма Шора).
+По происхождению: манифесты зависимостей 2 (0 уязвимы для алгоритма Шора) · собственный код 27 (5 уязвимы для алгоритма Шора).
 
 | Алгоритм | Параметр | Библиотека | Расположение | Квантовый статус | Классический статус |
 |---|---|---|---|---|---|
+| AES (size set by the key) |  |  | sticker-creator/src/util/crypto.ts:189 | сниженный запас (Гровер), одобрен | допустимо |
 | AES-256 | AES-256 |  | ts/Crypto.node.ts:437 | сниженный запас (Гровер), одобрен | допустимо |
 | AES-256 | AES-256 |  | ts/context/Crypto.node.ts:46 | сниженный запас (Гровер), одобрен | допустимо |
 | AES-256 | AES-256 |  | ts/types/Crypto.std.ts:12 | сниженный запас (Гровер), одобрен | допустимо |
@@ -1791,6 +1738,7 @@ _Действие: взламывает — алгоритм нужно заме
 | .oxlint/rules/utils/getReferenceType.mjs | 542 | `225fcf486fc5cc34a4e89974372d8171c64a04b87c8c1742ff918d6abc59d322` | 0 |
 | .oxlint/test-setup.mjs | 223 | `d198444dbdb8e9dcaf59d360d3b6f0479597b93980a326ddd7675944f6650d1a` | 0 |
 | .oxlint/utils/classNames.mjs | 11920 | `cdef1acf7b54292f7ea262fd64ffdb2151fd383aaa0f8303ad85a39674f9efa3` | 0 |
+| .oxlintrc.json | 124286 | `fe5c222ba20cf0da58096cee18faf65d91c2f89fa0e405a4139ee054bc7a5dbf` | 0 |
 | .pnpmfile.mjs | 6616 | `052bab912c50d3c3ecdbbc5dad34211b08d4f4bd702c07acd1883166da491c0f` | 0 |
 | .prettierrc.mjs | 407 | `d279e77498d940f45a3dc0814832a93bddc775d81f5a2db95d6d3eb5d735e289` | 0 |
 | .stylelintrc.mjs | 1710 | `54fdac854cf25b8d6f0b1211a365babba545141d7fd6fccb9a6b8ffe984662fa` | 0 |

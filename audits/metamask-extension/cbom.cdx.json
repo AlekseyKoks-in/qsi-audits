@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:64bde604-72d4-4079-9d0f-0b0d4212ac1e",
+  "serialNumber": "urn:uuid:6b211a8a-d39e-496f-9037-12bf4d9101de",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T09:10:11Z",
+    "timestamp": "2026-12-25T13:28:52Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -16,7 +16,7 @@
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.58.1"
+          "version": "1.59.1"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "properties": [
         {
           "name": "qsi:engine_version",
-          "value": "1.20.0"
+          "value": "1.59.1"
         },
         {
           "name": "qsi:permalink_template",
@@ -46,7 +46,7 @@
     "properties": [
       {
         "name": "qsi:inventory_rows",
-        "value": "53"
+        "value": "60"
       }
     ]
   },
@@ -377,6 +377,118 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "development/webpack/utils/constants.ts",
+            "line": 22,
+            "additionalContext": "public key in the code"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "certificates"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "rsa"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-2",
+      "name": "SHA-2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/scripts/migrations/105.ts",
+            "line": 3,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_reduced"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "sha-2"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "crypto/algorithm/sha-256",
       "name": "SHA-256",
       "evidence": {
@@ -384,6 +496,16 @@
           {
             "location": "development/webpack/utils/dev-server/setup-background-client.ts",
             "line": 138,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "shared/lib/multichain/addresses/tron.ts",
+            "line": 10,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "ui/components/app/snaps/snap-ui-renderer/utils.ts",
+            "line": 4,
             "additionalContext": "source code (1 reference(s))"
           },
           {
@@ -435,6 +557,164 @@
         {
           "name": "qsi:confidence",
           "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/development-webpack-utils-constants.ts-l22/public-key-in-the-code-rsa-2048",
+      "name": "public key in the code (RSA-2048)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "development/webpack/utils/constants.ts",
+            "line": 22,
+            "additionalContext": "public key in the code; 2 keys"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048,
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "crypto/algorithm/rsa-2048"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "vulnerable_shor"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "certificates"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/ciphers",
+      "group": "@noble",
+      "name": "ciphers",
+      "purl": "pkg:npm/%40noble/ciphers",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json",
+            "additionalContext": "requires ^1.3.0"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-ciphers"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/ciphers@1.2.1",
+      "group": "@noble",
+      "name": "ciphers",
+      "version": "1.2.1",
+      "purl": "pkg:npm/%40noble/ciphers@1.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11342
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-ciphers"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/ciphers@1.3.0",
+      "group": "@noble",
+      "name": "ciphers",
+      "version": "1.3.0",
+      "purl": "pkg:npm/%40noble/ciphers@1.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "yarn.lock",
+            "line": 11349
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "dependencies"
+        },
+        {
+          "name": "qsi:library",
+          "value": "noble-ciphers"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "high"
         }
       ]
     },
@@ -1795,7 +2075,12 @@
         "crypto/algorithm/ecdsa-p-256",
         "crypto/algorithm/keccak-256",
         "crypto/algorithm/pbkdf2",
+        "crypto/algorithm/sha-2",
         "crypto/algorithm/sha-256",
+        "crypto/key/development-webpack-utils-constants.ts-l22/public-key-in-the-code-rsa-2048",
+        "pkg:npm/%40noble/ciphers",
+        "pkg:npm/%40noble/ciphers@1.2.1",
+        "pkg:npm/%40noble/ciphers@1.3.0",
         "pkg:npm/%40noble/curves",
         "pkg:npm/%40noble/curves@1.2.0",
         "pkg:npm/%40noble/curves@1.4.2",
@@ -1832,6 +2117,12 @@
         "pkg:npm/tweetnacl",
         "pkg:npm/tweetnacl@1.0.3",
         "pkg:npm/xrpl@4.3.0"
+      ]
+    },
+    {
+      "ref": "crypto/key/development-webpack-utils-constants.ts-l22/public-key-in-the-code-rsa-2048",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
       ]
     }
   ],

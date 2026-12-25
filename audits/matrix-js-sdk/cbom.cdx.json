@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:af2c6c01-9e14-4b21-9e13-a6a55f6f7596",
+  "serialNumber": "urn:uuid:4af3d0ff-1c37-460c-9e45-1520033159a8",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T09:10:10Z",
+    "timestamp": "2026-12-25T13:21:43Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -16,7 +16,7 @@
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.58.1"
+          "version": "1.59.1"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "properties": [
         {
           "name": "qsi:engine_version",
-          "value": "1.20.0"
+          "value": "1.59.1"
         },
         {
           "name": "qsi:permalink_template",
@@ -46,11 +46,76 @@
     "properties": [
       {
         "name": "qsi:inventory_rows",
-        "value": "6"
+        "value": "9"
       }
     ]
   },
   "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes",
+      "name": "AES",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/utils/decryptAESSecretStorageItem.ts",
+            "line": 45,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/utils/encryptAESSecretStorageItem.ts",
+            "line": 58,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "src/utils/internal/deriveKeys.ts",
+            "line": 45,
+            "additionalContext": "source code (1 reference(s))"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "aes"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "parameter"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
     {
       "type": "cryptographic-asset",
       "bom-ref": "crypto/algorithm/ecdh",
@@ -280,6 +345,7 @@
     {
       "ref": "system",
       "dependsOn": [
+        "crypto/algorithm/aes",
         "crypto/algorithm/ecdh",
         "crypto/algorithm/hkdf",
         "crypto/algorithm/hmac",

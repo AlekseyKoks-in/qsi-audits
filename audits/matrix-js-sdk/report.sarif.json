@@ -8,33 +8,8 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.20.0",
+          "version": "1.59.1",
           "rules": [
-            {
-              "id": "DEP-KNOWN-ADVISORY",
-              "name": "DepKnownAdvisory",
-              "shortDescription": {
-                "text": "markdown-it 14.3.2 затронут GHSA-gfr2-rv44-r23c (CVE-2026-111758)"
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "security",
-                  "dependencies",
-                  "known_vulnerable_component"
-                ],
-                "security-severity": "7.5"
-              },
-              "fullDescription": {
-                "text": "OSV.dev сообщает GHSA-gfr2-rv44-r23c (CVE-2026-111758) для пакета npm markdown-it версии 14.3.2: markdown-it: Quadratic-time rendering of a single multi-line link reference definition with default options (regression since 14.0). Ни один исходный файл продукта не импортирует markdown-it: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (14.3.3, 15.0.3). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослежив…"
-              },
-              "help": {
-                "text": "OSV.dev сообщает GHSA-gfr2-rv44-r23c (CVE-2026-111758) для пакета npm markdown-it версии 14.3.2: markdown-it: Quadratic-time rendering of a single multi-line link reference definition with default options (regression since 14.0). Ни один исходный файл продукта не импортирует markdown-it: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (14.3.3, 15.0.3). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
-              },
-              "helpUri": "https://osv.dev/vulnerability/GHSA-gfr2-rv44-r23c"
-            },
             {
               "id": "CODE-QV-ASYMMETRIC",
               "name": "CodeQvAsymmetric",
@@ -64,7 +39,7 @@
               "id": "DEP-ADVISORY-DEV",
               "name": "DepAdvisoryDev",
               "shortDescription": {
-                "text": "1 бюллетеней в 1 пакет(ах) npm, нужных только для разработки или сборки"
+                "text": "10 бюллетеней в 7 пакет(ах) npm, нужных только для разработки или сборки"
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -78,10 +53,10 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "OSV.dev сообщает 1 бюллетеней (1 с оценкой high или critical) для 1 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (pnpm-lock.yaml): например, happy-dom@21.0.3 [dev]: GHSA-834v-8h66-3h79. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
+                "text": "OSV.dev сообщает 10 бюллетеней (5 с оценкой high или critical) для 7 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (pnpm-lock.yaml): например, glob@13.0.6 [dev]: GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c; happy-dom@21.0.3 [dev]: GHSA-834v-8h66-3h79; markdown-it@14.3.2 [dev]: GHSA-gfr2-rv44-r23c, GHSA-vfgh-jcmw-g37q; minimatch@10.2.6 [dev]: GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249; vite@8.3.3 [dev]: GHSA-p4f5-76q4-ffq7. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, importers в pnpm-lock.yaml и [dev-dependencies]/[build-dependencies] через граф файла блокировки, а для yarn.lock, который область не записывает, — package.json через тот же граф), поэтому в поставляемый продукт они не входят. Сюда же отнесены пакеты, нужные только примерам и тестовым проектам рабочего пространства pnpm. Пакет из devDependencies, который подключает собственный код проекта и который сборщик (webpack, Vite, esbuild и подобные) включает в продукт, сюда…"
               },
               "help": {
-                "text": "OSV.dev сообщает 1 бюллетеней (1 с оценкой high или critical) для 1 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (pnpm-lock.yaml): например, happy-dom@21.0.3 [dev]: GHSA-834v-8h66-3h79. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
+                "text": "OSV.dev сообщает 10 бюллетеней (5 с оценкой high или critical) для 7 пакет(ов) npm, которые подтягивают только инструменты разработки или сборки (pnpm-lock.yaml): например, glob@13.0.6 [dev]: GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c; happy-dom@21.0.3 [dev]: GHSA-834v-8h66-3h79; markdown-it@14.3.2 [dev]: GHSA-gfr2-rv44-r23c, GHSA-vfgh-jcmw-g37q; minimatch@10.2.6 [dev]: GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249; vite@8.3.3 [dev]: GHSA-p4f5-76q4-ffq7. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, importers в pnpm-lock.yaml и [dev-dependencies]/[build-dependencies] через граф файла блокировки, а для yarn.lock, который область не записывает, — package.json через тот же граф), поэтому в поставляемый продукт они не входят. Сюда же отнесены пакеты, нужные только примерам и тестовым проектам рабочего пространства pnpm. Пакет из devDependencies, который подключает собственный код проекта и который сборщик (webpack, Vite, esbuild и подобные) включает в продукт, сюда не входит: он поставляется, и его бюллетени стоят в отчёте по одному. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов, а для npm ещё и из собственного кода проекта; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального. Меньше оно бывает, только если сборка кладёт пакет разработки в продукт без подключения, которое QSI видит в коде, или без сборщика, названного в манифестах."
               },
               "helpUri": "https://osv.dev/"
             }
@@ -90,62 +65,8 @@
       },
       "results": [
         {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "markdown-it 14.3.2 затронут GHSA-gfr2-rv44-r23c (CVE-2026-111758) (dependency: npm/markdown-it@14.3.2)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "947e04d7f733036f7c8eb3c415e38833"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48184",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pnpm-lock.yaml"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "zod 4.6.5 затронут GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404) (dependency: npm/zod@4.6.5)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "f7870d5ee9f6d9b339c4edcb18794bf0"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48187",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pnpm-lock.yaml"
-                }
-              }
-            }
-          ]
-        },
-        {
           "ruleId": "CODE-QV-ASYMMETRIC",
-          "ruleIndex": 1,
+          "ruleIndex": 0,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ECDH: обмен ключами в канале (TLS, Noise, рукопожатия) (1 файл(ов))"
@@ -154,7 +75,7 @@
             "qsiFindingKey/v1": "a485bc45a5405282aba6af2ba5891438"
           },
           "properties": {
-            "qsiId": "QSI-2026-48182",
+            "qsiId": "QSI-2026-75456",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -162,98 +83,17 @@
           }
         },
         {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "glob 13.0.6 затронут GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773) (dependency: npm/glob@13.0.6)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "e7af3d5d95ea203247df4ecd54432acd"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48183",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.0"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pnpm-lock.yaml"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "warning",
-          "message": {
-            "text": "minimatch 10.2.6 затронут GHSA-g3hv-75wg-m249 (CVE-2026-118764) (dependency: npm/minimatch@10.2.6)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "45341742a21e85e68351e63550edd0db"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48186",
-            "severity": "medium",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "5.0"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pnpm-lock.yaml"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "note",
-          "message": {
-            "text": "markdown-it 14.3.2 затронут GHSA-vfgh-jcmw-g37q (CVE-2026-111766) (dependency: npm/markdown-it@14.3.2)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "b0aa12c201eb807b5b56f469cb17df97"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-48185",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.7"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pnpm-lock.yaml"
-                }
-              }
-            }
-          ]
-        },
-        {
           "ruleId": "DEP-ADVISORY-DEV",
-          "ruleIndex": 2,
+          "ruleIndex": 1,
           "level": "note",
           "message": {
-            "text": "1 бюллетеней в 1 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
+            "text": "10 бюллетеней в 7 пакет(ах) npm, нужных только для разработки или сборки (dependencies: npm:non-runtime)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "aad33e0cc70425cfe168680acf66e760"
           },
           "properties": {
-            "qsiId": "QSI-2026-48188",
+            "qsiId": "QSI-2026-75457",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -271,13 +111,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/matrix-js-sdk @ 61b08bd037a3/e0613326-61bd-4d7a-90ed-fc038bb8791b"
+        "id": "qsi/matrix-js-sdk @ 61b08bd037a3/97c72de4-98e2-4ef3-9a02-71e7450781b0"
       },
       "properties": {
-        "qsiContentSha256": "3dd170854bf1954aa80ce093e4b55d2c9d6de64a400e2a729027a4f928c729d1",
+        "qsiContentSha256": "e58d01a71b69d7c6abd06397054f39d78e066cb083943c5ece6fb1e219b38483",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-11-24T10:44:50.523355+00:00",
+        "qsiGeneratedAt": "2026-12-25T13:21:30.131198+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

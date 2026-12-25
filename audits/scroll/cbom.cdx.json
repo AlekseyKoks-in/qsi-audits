@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:5741e8af-91b1-4a93-ae2e-b56f467a5a73",
+  "serialNumber": "urn:uuid:38990c7f-344b-43fa-b686-cc6e2c8b1130",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T09:10:27Z",
+    "timestamp": "2026-12-25T13:27:24Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -16,7 +16,7 @@
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.58.1"
+          "version": "1.59.1"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "properties": [
         {
           "name": "qsi:engine_version",
-          "value": "1.57.0"
+          "value": "1.59.1"
         },
         {
           "name": "qsi:permalink_template",
