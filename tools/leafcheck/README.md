@@ -33,7 +33,8 @@ python3 leafcheck.py /path/to/validators /path/to/backup /path/to/exports
 
 Put everything that belongs to the same keys on the command line: it can only compare what it sees. The full report is
 for you. It names files, slots and epochs; a block slot leads to the validator that proposed there, and some clients put
-a public key into a file name.
+a public key into a file name. Its last section, "Not read", names what was there and was not compared: look at it before
+you trust an empty report.
 
 ```
 python3 leafcheck.py --counts /path/to/validators /path/to/backup
@@ -90,10 +91,10 @@ allows.
 
 ## Formats
 
-| File | Defined by | Status on 23 December 2026 |
+| File | Defined by | Status on 25 December 2026 |
 |---|---|---|
 | Slashing-protection export, interchange version 5 | EIP-3076 | last call |
-| `slashing_protection.sqlite` | Lighthouse's source code | in use |
+| `slashing_protection.sqlite` | the source code of Lighthouse, and of Grandine with tables of its own | in use |
 | `slashing_protection.sqlite3` | Nimbus's source code | in use |
 | `slashprotection/<key>.yml` | Teku's source code | in use |
 | `slashing-protection/0x<key>.yaml` | Prysm's source code, minimal store | in use |
@@ -101,7 +102,7 @@ allows.
 | Keystore version 5, `"scheme": "leanxmss"` | ERC-8519 | draft |
 | Keystore version 5, `scheme` and `state` objects | EIP-8310 | draft |
 | Signing history, interchange version 6 | EIP-8559 | draft |
-| Handover file of tz-eth-signer, under its own field names | source code of v0.5.0-rc.1 | pre-release |
+| Handover file of tz-eth-signer, under its own field names | source code of v0.5.0-rc.1, files of v0.5.0-rc.3 | pre-release |
 | Registration request: calldata in hexadecimal, in a Safe batch, a Foundry broadcast, a multiSend or Multicall3 call, JSON, CSV or text | EIP-8483 | draft, contracts not deployed |
 
 Both keystore drafts call themselves version 5. `leafcheck` tells them apart by the type of `scheme`.
@@ -111,8 +112,10 @@ Both keystore drafts call themselves version 5. `leafcheck` tells them apart by 
 - See a copy on another host.
 - Read a database that a client has open or did not close. It is named and skipped: stop the client, or export the
   history.
-- Read the databases of Prysm's full store, Lodestar and Web3Signer. Export the history (EIP-3076) and compare the
-  exports.
+- Read the databases of Prysm's full store, Lodestar, Web3Signer (PostgreSQL) and Dirk (Badger). They are named under
+  "Not read", a server's data folder and a `pg_dump` file alike: export the history (EIP-3076) and compare the exports.
+- Look into a folder that it may not list, or follow a link to another folder. The first is named under "Not read"; put
+  the folder a link leads to on the command line.
 - Look into an archive, an encrypted file or a repository of Borg or restic. They are named under "Not read": unpack a
   copy and compare that.
 - Ask the chain. Whether a validator exists, has begun to exit, has been slashed or belongs to the sender of a request is
@@ -131,6 +134,9 @@ The clients' records are built from the tables and fields in their source code, 
 leanXMSS files are the test vector ERC-8519 publishes and files built from the drafts and from tz-eth-signer's source
 code. The draft's registration contracts are not deployed, so `test_requests` runs them: a small EVM executes the bytecode
 the draft prints (`eip8483.json`), and for 23 calls what `leafcheck` calls refused must be what the contract reverts on.
+
+The part that names PostgreSQL was also tried on the real thing: a server of version 16 with the tables that Web3Signer
+creates, its data folder and what `pg_dump` and `pg_dumpall` write.
 
 The comparison of slashing-protection histories was also run over the 38 shared examples Ethereum clients use to test
 their imports (eth-clients/slashing-protection-interchange-tests). It accuses no history that the examples call sound.

@@ -943,7 +943,8 @@ the tool to what git actually does with `update = none`.
 - **Today's BLS keys.** A client avoids slashing by its own record of what a key has signed. Any copy of that record is
   out of date after the next attestation, and a signer restored from it may sign a second message for the same slot or
   epoch. The tool says which copy is behind and by how much, and shows signatures that contradict each other. It reads
-  the exports all clients make (EIP-3076) and the own records of Lighthouse, Nimbus, Teku and Prysm's minimal store.
+  the exports all clients make (EIP-3076) and the own records of Lighthouse, Nimbus, Teku, Grandine and
+  Prysm's minimal store, and names the databases it does not open, such as the PostgreSQL behind Web3Signer.
 - **The leanXMSS keys drafted to replace them.** Such a key signs once at each leaf of a tree; two different messages on
   one leaf can make its signatures forgeable. The tool finds a second keystore, an old export or a run on a test network
   that a signer cannot see by itself.

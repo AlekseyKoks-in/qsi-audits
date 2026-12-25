@@ -23,20 +23,21 @@ with each other, with the keystores and with the signing histories.
 One file, Python 3.9 or later, standard library only. It opens files for reading, never asks for a password, decrypts
 nothing, writes nothing and opens no network connection. Exit code: 0 nothing found, 1 something found, 2 not run.
 
-Formats, as they stood on 23 December 2026 (the first five are drafts or a pre-release and may change):
+Formats, as they stood on 25 December 2026 (the first five are drafts or a pre-release and may change):
 
 * EIP-8483: calldata of 2,394, 2,352 or 128 bytes in hexadecimal, wherever it is written: a Safe batch, a Foundry
   broadcast, a multiSend or Multicall3 call, JSON, CSV or plain text
 * ERC-8519: keystore version 5 with "scheme": "leanxmss"; network and role in the path m/5326/3600/<chain>/<role>/<n>
 * EIP-8310: also keystore version 5, but scheme and state are objects; leaf ranges reserved for signers that share a key
 * EIP-8559: signing history, interchange version 6, with the leaf ranges each key has used
-* tz-eth-signer v0.5.0-rc.1: its handover file, which records the same for one key under field names of its own
+* tz-eth-signer v0.5.0-rc.1 to rc.3: its handover file, which records the same for one key under its own field names
 * EIP-3076: signing history of BLS keys, interchange version 5, the slashing-protection export of today's clients
 * ERC-2335: keystore version 4, a BLS key
-* the clients' own signing records: slashing_protection.sqlite of Lighthouse, slashing_protection.sqlite3 of Nimbus, the
-  folder slashprotection of Teku and slashing-protection of Prysm's minimal store. A database that a client has open is
-  named, not read; so are archives, encrypted files, Borg and restic repositories and the databases of Lodestar and of
-  Prysm's full store
+* the clients' own signing records: slashing_protection.sqlite of Lighthouse and of Grandine, slashing_protection.sqlite3
+  of Nimbus, the folder slashprotection of Teku and slashing-protection of Prysm's minimal store. A database that a
+  client has open is named, not read; so are archives, encrypted files, Borg and restic repositories, the databases of
+  Lodestar and of Prysm's full store, those of PostgreSQL and Badger, where the signers Web3Signer and Dirk keep their
+  records, and folders that cannot be listed
 
 SPDX-License-Identifier: MIT
 """
@@ -58,7 +59,7 @@ from itertools import groupby
 from pathlib import Path
 from typing import Any
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 SIZE_MAX = 256 * 1024 * 1024  # a larger file is named, not read
 SQLITE = b"SQLite format 3\0"
 # What may hold keys and histories but is not opened here. Backups are mostly kept like this, and silence about them would
@@ -69,9 +70,14 @@ CLOSED = {
     "encrypted files": "What is inside was not compared",
     "databases of Lodestar": "Export the history (EIP-3076) and run again",
     "databases of Prysm's full store": "Export the history (EIP-3076) and run again",
+    "PostgreSQL databases": "What is inside was not compared. If Web3Signer keeps its history there, export it (EIP-3076: "
+                            "web3signer eth2 ... export --to=FILE) and run again",
+    "Badger databases": "What is inside was not compared. If Dirk keeps its history there, stop it, export the history "
+                        "(EIP-3076: dirk --export-slashing-protection) and run again",
 }
 ARCHIVES = (b"\x1f\x8b", b"PK\x03\x04", b"\xfd7zXZ\0", b"\x28\xb5\x2f\xfd", b"BZh", b"7z\xbc\xaf\x27\x1c")  # gzip, zip, xz, zstd, bzip2, 7z
 ENCRYPTED = (b"age-encryption.org/", b"-----BEGIN AGE ENCRYPTED FILE-----", b"-----BEGIN PGP MESSAGE-----")
+_DUMP = re.compile(rb"PGDMP|--\r?\n-- PostgreSQL database ")  # how the files of pg_dump and pg_dumpall begin
 
 
 LEAF_MAX = 2**32 - 1
@@ -1047,11 +1053,13 @@ class Found:
     base: str = ""  # the folder that file names start from, "" for whole paths
 
 
-def walk(tops: list[str]) -> Iterable[str]:
+def walk(tops: list[str], refused: Callable[[OSError], None]) -> Iterable[str]:
+    """``refused`` hears of every folder that cannot be listed: a database server keeps its own closed to other users."""
     for top in tops:
         if os.path.isfile(top):
             yield top
-        for folder, dirs, names in os.walk(top):  # does not follow links to directories
+            continue
+        for folder, dirs, names in os.walk(top, onerror=refused):  # does not follow links to directories
             dirs.sort()
             yield from (os.path.join(folder, n) for n in sorted(names))
 
@@ -1076,6 +1084,12 @@ def closed(path: str, start: bytes) -> str:
         return "databases of Lodestar"
     if name == "validator.db" and start[16:20] == b"\xed\xda\x0c\xed":  # the mark of a Bolt database
         return "databases of Prysm's full store"
+    if _DUMP.match(start) or (name == "PG_VERSION" and not os.path.isfile(os.path.join(folder, "..", "..", name))):
+        return "PostgreSQL databases"  # a server's data folder counts once: each base/<number> in it has a PG_VERSION too
+    if name == "MANIFEST" and start.startswith(b"Bdgr"):
+        return "Badger databases"
+    if re.fullmatch(r"\d+\.dat\.\w+", name) and os.path.isfile(os.path.join(folder, "toc.dat")):
+        return ""  # one table of a pg_dump folder, for which toc.dat is named
     if start.startswith(ENCRYPTED) or name.lower().endswith((".age", ".gpg", ".pgp")):
         return "encrypted files"
     if (start.startswith(ARCHIVES) or start[257:262] == b"ustar") and not name.lower().endswith((".jar", ".war", ".whl", ".docx", ".xlsx", ".pptx", ".odt", ".ods")):
@@ -1086,8 +1100,15 @@ def closed(path: str, start: bytes) -> str:
 def read(tops: list[str]) -> Found:
     f = Found(base=shared_folder(tops))
     seen: set[tuple[int, int]] = set()  # a hard link is one file, not a copy
-    for path in walk(tops):
-        name = (os.path.relpath(path, f.base) if f.base else path).replace(os.sep, "/")
+
+    def named(path: str) -> str:
+        return (os.path.relpath(path, f.base) if f.base else path).replace(os.sep, "/")
+
+    def refused(e: OSError) -> None:
+        f.unread.append(f"{named(e.filename)}: {e.strerror or 'cannot be listed'}. What is in this folder was not compared")
+
+    for path in walk(tops, refused):
+        name = named(path)
         try:
             if os.path.islink(path) or not os.path.isfile(path):
                 continue
@@ -1122,7 +1143,7 @@ def read(tops: list[str]) -> Found:
 
 
 def database(path: str, name: str) -> tuple[list[History], str]:
-    """The signing record of Lighthouse or Nimbus: SQLite files with the same three tables. Or why it was not read. The file is
+    """The signing record of Lighthouse, Nimbus or Grandine, each three tables of SQLite. Or why it was not read. The file is
     opened as it lies on the disk, without locks and without writing, so what a client keeps beside it would be missed."""
     try:
         with open(path + "-journal", "rb") as fh:
@@ -1137,18 +1158,24 @@ def database(path: str, name: str) -> tuple[list[History], str]:
         return [], f"this database cannot be opened ({e})"
     try:
         tables = {table for (table,) in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
-        if not {"validators", "signed_blocks", "signed_attestations"} <= tables:
-            return [], ""
-        nimbus = "metadata" in tables  # Lighthouse does not note the network
+        if grandine := {"validators", "block_proposals", "attestation_proposals"} <= tables:
+            proposals, attestations, column = "block_proposals", "attestation_proposals", "pubkey"
+        elif {"validators", "signed_blocks", "signed_attestations"} <= tables:
+            proposals, attestations, column = "signed_blocks", "signed_attestations", "public_key"
+        else:
+            ours = "slashing" in os.path.basename(path).lower()
+            return [], "a signing database with tables this tool does not know. Export its history (EIP-3076)" if ours else ""
+        nimbus = "metadata" in tables  # the other two do not note the network
         root = _hex(next(iter(db.execute("SELECT genesis_validators_root FROM metadata")), ("",))[0]) if nimbus else ""
         blocks: dict[int, list[tuple[int, str]]] = defaultdict(list)
         votes: dict[int, list[tuple[int, int, str]]] = defaultdict(list)
-        for validator, slot, signed in db.execute("SELECT validator_id, slot, signing_root FROM signed_blocks"):
+        for validator, slot, signed in db.execute(f"SELECT validator_id, slot, signing_root FROM {proposals}"):
             blocks[validator].append((slot, _hex(signed)))
-        for validator, source, target, signed in db.execute("SELECT validator_id, source_epoch, target_epoch, signing_root FROM signed_attestations"):
+        for validator, source, target, signed in db.execute(f"SELECT validator_id, source_epoch, target_epoch, signing_root FROM {attestations}"):
             votes[validator].append((source, target, _hex(signed)))
-        return [History(name, _hex(key), i, root, False, blocks=tuple(blocks[i]), votes=tuple(votes[i]), client="Nimbus" if nimbus else "Lighthouse")
-                for i, key in db.execute("SELECT id, public_key FROM validators")], ""
+        client = "Grandine" if grandine else "Nimbus" if nimbus else "Lighthouse"
+        return [History(name, _hex(key), i, root, False, blocks=tuple(blocks[i]), votes=tuple(votes[i]), client=client)
+                for i, key in db.execute(f"SELECT id, {column} FROM validators")], ""
     except (sqlite3.Error, TypeError) as e:
         return [], f"this signing database cannot be read ({e})"
     finally:

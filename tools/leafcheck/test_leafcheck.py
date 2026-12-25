@@ -5,6 +5,7 @@ SHA-256 of a counter: shaped like a key, belonging to nobody.
 """
 
 import contextlib
+import errno
 import gzip
 import hashlib
 import io
@@ -14,6 +15,7 @@ import re
 import sqlite3
 import tempfile
 import unittest
+from unittest import mock
 
 import leafcheck
 
@@ -76,21 +78,35 @@ def signed(blocks=(), votes=(), *keys, root=MAINNET):
 
 def database(blocks=(), votes=(), *keys, client="Lighthouse", root=MAINNET, beside=()):
     """The signing record of a client, with the tables its source creates: sigp/lighthouse slashing_database.rs keeps the key as text and
-    no network, status-im/nimbus-eth2 slashing_protection_v2.nim keeps bytes. ``beside``: files next to it, by ending."""
+    no network, status-im/nimbus-eth2 slashing_protection_v2.nim keeps bytes, grandinetech/grandine slashing_protection/migrations has names
+    of its own, no network and NULL for a root it does not know. ``beside``: files next to it, by ending."""
+    unknown = None if client == "Grandine" else bytes(32)
+
     def create(path):
         db = sqlite3.connect(path)
-        db.executescript("CREATE TABLE validators (id INTEGER PRIMARY KEY, public_key BLOB NOT NULL UNIQUE);"
-                         "CREATE TABLE signed_blocks (validator_id INTEGER NOT NULL, slot INTEGER NOT NULL, signing_root BLOB NOT NULL);"
-                         "CREATE TABLE signed_attestations (validator_id INTEGER, source_epoch INTEGER NOT NULL, target_epoch INTEGER NOT NULL,"
-                         " signing_root BLOB NOT NULL);")
+        if client == "Grandine":
+            db.executescript("PRAGMA journal_mode = WAL;"
+                             "CREATE TABLE validators (id INTEGER PRIMARY KEY NOT NULL, pubkey BLOB NOT NULL, UNIQUE (pubkey));"
+                             "CREATE TABLE block_proposals (id INTEGER PRIMARY KEY NOT NULL, validator_id INTEGER NOT NULL, slot INTEGER NOT NULL,"
+                             " signing_root BLOB, UNIQUE (validator_id, slot));"
+                             "CREATE TABLE attestation_proposals (id INTEGER PRIMARY KEY NOT NULL, validator_id INTEGER NOT NULL,"
+                             " source_epoch INTEGER NOT NULL, target_epoch INTEGER NOT NULL, signing_root BLOB, UNIQUE (validator_id, target_epoch));"
+                             "CREATE TABLE slashing_protection_meta (id TEXT PRIMARY KEY NOT NULL, value BLOB);")
+        else:
+            db.executescript("CREATE TABLE validators (id INTEGER PRIMARY KEY, public_key BLOB NOT NULL UNIQUE);"
+                             "CREATE TABLE signed_blocks (validator_id INTEGER NOT NULL, slot INTEGER NOT NULL, signing_root BLOB NOT NULL);"
+                             "CREATE TABLE signed_attestations (validator_id INTEGER, source_epoch INTEGER NOT NULL, target_epoch INTEGER NOT NULL,"
+                             " signing_root BLOB NOT NULL);")
+        proposals, attestations = ("block_proposals", "attestation_proposals") if client == "Grandine" else ("signed_blocks", "signed_attestations")
         if client == "Nimbus":
             db.execute("CREATE TABLE metadata (slashing_db_version INTEGER, genesis_validators_root BLOB NOT NULL)")
             db.execute("INSERT INTO metadata VALUES (2, ?)", (bytes.fromhex(root[2:]),))
         for i, key in enumerate(keys or (hexes(3, 96),), 1):
-            db.execute("INSERT INTO validators VALUES (?, ?)", (i, bytes.fromhex(key) if client == "Nimbus" else "0x" + key))
-            db.executemany(f"INSERT INTO signed_blocks VALUES ({i}, ?, ?)", [(s, bytes.fromhex(hexes(400 + m)) if m else bytes(32)) for s, m in blocks])
-            db.executemany(f"INSERT INTO signed_attestations VALUES ({i}, ?, ?, ?)",
-                           [(s, t, bytes.fromhex(hexes(400 + m)) if m else bytes(32)) for s, t, m in votes])
+            db.execute("INSERT INTO validators VALUES (?, ?)", (i, "0x" + key if client == "Lighthouse" else bytes.fromhex(key)))
+            db.executemany(f"INSERT INTO {proposals} (validator_id, slot, signing_root) VALUES ({i}, ?, ?)",
+                           [(s, bytes.fromhex(hexes(400 + m)) if m else unknown) for s, m in blocks])
+            db.executemany(f"INSERT INTO {attestations} (validator_id, source_epoch, target_epoch, signing_root) VALUES ({i}, ?, ?, ?)",
+                           [(s, t, bytes.fromhex(hexes(400 + m)) if m else unknown) for s, t, m in votes])
         db.commit()
         db.close()
         for ending, content in beside:
@@ -226,6 +242,12 @@ class LeafcheckTest(unittest.TestCase):
             ("two databases of Nimbus", {"b/slashing_protection.sqlite3": database(*old, client="Nimbus"),
                                          "h/slashing_protection.sqlite3": database(*new, client="Nimbus")}, ["bls_old"]),
             ("a move from Lighthouse to Nimbus", {"b/s.sqlite": database(*new), "h/s.sqlite3": database(*new, client="Nimbus")}, []),
+            ("two databases of Grandine", {"b/slashing_protection.sqlite": database(*old, client="Grandine"),
+                                           "h/slashing_protection.sqlite": database(*new, client="Grandine")}, ["bls_old"]),
+            ("a move from Lighthouse to Grandine", {"b/slashing_protection.sqlite": database(*new), "h/slashing_protection.sqlite": database(*new, client="Grandine")}, []),
+            ("Grandine's last marks, without what was signed", {"b/s.sqlite": database([(900, 0)], [(28, 29, 0)], client="Grandine"), "h/s.sqlite": database(*new)}, []),
+            ("a Grandine host that signed another block", {"b/s.sqlite": database([(900, 5)], [(28, 29, 3)], client="Grandine"), "h/s.sqlite": database(*new)},
+             ["signed_twice"]),
             ("a database and an old export", {"e/old.json": signed(*old), "h/s.sqlite": database(*new)}, ["bls_old"]),
             ("a database and an export that contradicts it", {"e/x.json": signed([(900, 5)], [(28, 29, 3)]), "h/s.sqlite": database(*new)}, ["signed_twice"]),
             ("a folder of Teku and a database", {f"t/slashprotection/{key}.yml": teku(100, 8, 9), "h/s.sqlite": database(*new)}, ["bls_old"]),
@@ -241,6 +263,14 @@ class LeafcheckTest(unittest.TestCase):
                 found = json.loads(out)
                 self.assertEqual(([f["kind"] for f in found["findings"]], code, found["not_read"]), (expected, 1 if expected else 0, []))
                 self.assertFalse(re.search("[0-9a-f]{40}", out), "a key in the report")
+
+    def test_a_signing_database_with_other_tables_is_named(self):
+        def tables(path):
+            db = sqlite3.connect(path)
+            db.execute("CREATE TABLE validators (id INTEGER)")
+            db.close()
+        out = json.loads(self.run_on({"h/slashing_protection.sqlite": tables, "h/other.sqlite": tables}, "--json")[1])
+        self.assertEqual(out["not_read"], ["h/slashing_protection.sqlite: a signing database with tables this tool does not know. Export its history (EIP-3076)"])
 
     def test_a_database_in_use_is_named_and_not_read(self):
         new = [(900, 2)], [(28, 29, 3)]
@@ -306,19 +336,47 @@ class LeafcheckTest(unittest.TestCase):
                  "lodestar/validator-db/CURRENT": "MANIFEST-000002\n", "geth/chaindata/CURRENT": "MANIFEST-000002\n",
                  "prysm/validator.db": raw(bytes(16) + bytes.fromhex("edda0ced") + bytes(40)), "other/validator.db": raw(bytes(60)),
                  "borg/config": "[repository]\nsegments_per_dir = 1000\n", "borg/data/0": "", "git/config": "[core]\n", "git/data/0": "",
-                 **{f"restic/{d}/0": "" for d in ("data", "index", "keys", "snapshots")}, "restic/config": raw(b"\x07\x91\0\x15")}
+                 **{f"restic/{d}/0": "" for d in ("data", "index", "keys", "snapshots")}, "restic/config": raw(b"\x07\x91\0\x15"),
+                 # Web3Signer's record: the data folder of the server, with a PG_VERSION for each database too, and what pg_dump writes.
+                 "w3s/pgdata/PG_VERSION": "17\n", "w3s/pgdata/base/5/PG_VERSION": "17\n", "w3s/pgdata/base/16384/PG_VERSION": "17\n",
+                 "w3s/pgdata/global/pg_control": raw(bytes(90)), "w3s/a.dump": raw(b"PGDMP\x01\x10\0\x04"), "w3s/b.sql": "--\n-- PostgreSQL database dump\n--\n\n",
+                 "w3s/c.sql": raw(b"--\r\n-- PostgreSQL database cluster dump\r\n--\r\n"), "w3s/d/toc.dat": raw(b"PGDMP\x01\x10\0\x04"),
+                 "w3s/d/3412.dat.gz": raw(gzip.compress(b"1\t900\n")), "w3s/notes.sql": "-- how the PostgreSQL database dump is made\n",
+                 "dirk/protection/MANIFEST": raw(b"Bdgr\0\0\0\x08"), "java/META-INF/MANIFEST": "Manifest-Version: 1.0\n"}
         code, out = self.run_on(files)
         self.assertEqual(code, 0)
         self.assertIn("No validator keystores, signing histories or registration requests found here.", out)
         for line in ("archives: 3 (backup/daily.tar.gz, backup/host.tar, backup/keys.zip). Unpack them and run again",
                      "repositories of Borg or restic: 2 (borg/config, restic/config). Restore a snapshot", "encrypted files: 2 (offline/keys.age, offline/keys.txt).",
                      "databases of Lodestar: 1 (lodestar/validator-db/CURRENT). Export the history (EIP-3076)",
-                     "databases of Prysm's full store: 1 (prysm/validator.db). Export the history (EIP-3076)"):
+                     "databases of Prysm's full store: 1 (prysm/validator.db). Export the history (EIP-3076)",
+                     "PostgreSQL databases: 5 (w3s/a.dump, w3s/b.sql, w3s/c.sql, w3s/d/toc.dat, w3s/pgdata/PG_VERSION). What is inside was not compared. If Web3Signer",
+                     "Badger databases: 1 (dirk/protection/MANIFEST). What is inside was not compared. If Dirk"):
             self.assertIn(line, out)
         shared = self.run_on(files, "--counts")[1]
         self.assertEqual(json.loads(shared)["not_opened"], {"archives": 3, "repositories of Borg or restic": 2, "encrypted files": 2,
-                                                             "databases of Lodestar": 1, "databases of Prysm's full store": 1})
+                                                             "databases of Lodestar": 1, "databases of Prysm's full store": 1,
+                                                             "PostgreSQL databases": 5, "Badger databases": 1})
         self.assertNotIn("backup", shared)
+
+    def test_a_folder_that_cannot_be_listed_is_named(self):
+        """PostgreSQL closes its data folder to every other user, also in a backup that keeps the owners."""
+        listed = os.scandir
+
+        def scandir(path):
+            if os.path.basename(path) == "pgdata":
+                raise PermissionError(errno.EACCES, "Permission denied", path)
+            return listed(path)
+        with tempfile.TemporaryDirectory() as top:
+            os.mkdir(os.path.join(top, "pgdata"))
+            path = os.path.join(top, "k.json")
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(bls(3), fh)
+            with mock.patch("os.scandir", scandir):
+                found = leafcheck.read([top])
+            self.assertEqual((len(found.bls), found.unread), (1, ["pgdata: Permission denied. What is in this folder was not compared"]))
+            found = leafcheck.read([path])  # a file by itself is no folder that cannot be listed
+            self.assertEqual((len(found.bls), found.unread), (1, []))
 
     def test_a_missing_directory_is_an_error(self):
         with contextlib.redirect_stderr(io.StringIO()):
