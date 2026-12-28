@@ -25,8 +25,9 @@ nothing, writes nothing and opens no network connection. Exit code: 0 nothing fo
 
 Formats, as they stood on 28 December 2026 (the first five are drafts or a pre-release and may change):
 
-* EIP-8483: calldata of 2,394, 2,352 or 128 bytes in hexadecimal, wherever it is written: a Safe batch, a Foundry
-  broadcast, a multiSend or Multicall3 call, JSON, CSV or plain text
+* EIP-8483 as changed on 26 December 2026, and as it was before for the developer networks that still have those
+  contracts: calldata of 2,394, 2,352 or 128 bytes in hexadecimal, wherever it is written: the pq_registration_data file
+  of ethstaker-deposit-cli, a Safe batch, a Foundry broadcast, a multiSend or Multicall3 call, JSON, CSV or plain text
 * ERC-8519: keystore version 5 with "scheme": "leanxmss"; network and role in the path m/5326/3600/<chain>/<role>/<n>
 * EIP-8310: also keystore version 5, but scheme and state are objects; leaf ranges reserved for signers that share a key
 * EIP-8559: signing history, interchange version 6, with the leaf ranges each key has used
@@ -65,7 +66,7 @@ from operator import itemgetter
 from pathlib import Path
 from typing import Any
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 SIZE_MAX = 256 * 1024 * 1024  # a larger file is named, not read, unless it is a database or a dump, which is read row by row
 # What may hold keys and histories but is not opened here. Backups are mostly kept like this, and silence about them would
 # look like an answer.
@@ -100,8 +101,8 @@ ROLES = {"0": "validator", "1": "builder"}
 RECORD_FIELD = "lastSignedAttestationSourceEpoch"  # both clients write it, with or without a value
 _RECORD = re.compile(r'(?m)^(genesisValidatorsRoot|la(?:st|test)SignedBlockSlot|lastSignedAttestation(?:Source|Target)Epoch)'
                      r':[ \t]*"?(\w+)"?[ \t]*\r?$')
-# The leanXMSS key that ERC-8519 stores and that the registration contract of EIP-8483 verifies (ethereum/lean-xmss at
-# 627950c): one tree of height 32, 80 hash chains of length 4, target sum 160.
+# The leanXMSS key that ERC-8519 stores and that the registration contract of EIP-8483 verifies (ethereum/lean-xmss at its
+# tag v0.2): one tree of height 32, 80 hash chains of length 4, target sum 160.
 REGISTERED = {"tree_height": 32, "dimension": 80, "winternitz_w": 4, "target_sum": 160}
 REGISTERED_TEXT = "h=32, v=80, w=4, T=160"
 
@@ -1004,17 +1005,26 @@ def _signed(raw: bytes) -> str:
 
 # --- registration requests (EIP-8483) --------------------------------------------------------------------------
 
-VALIDATORS = "8874c93c00294137fc7f76089058d1cdf40a8483"
-BUILDERS = "b02e5e352e1abbd14ebb6968110cac90270b8483"
+VALIDATORS = "49712d0f0eb49256e45299f9b50f1df6080a8483"
+BUILDERS = "6314e499445033fc9cd5facdde35275e550b8483"
+# The two of them in the draft from 18 to 26 December 2026: one domain for both kinds of proof, the threshold's two bytes
+# the other way round, and a fee.
+FORMER = {"8874c93c00294137fc7f76089058d1cdf40a8483": VALIDATORS, "b02e5e352e1abbd14ebb6968110cac90270b8483": BUILDERS}
+FORMER_FEE = 5 * 10**14  # wei; what comes above it stays in the contract
+CONTRACTS = frozenset({VALIDATORS, BUILDERS, *FORMER})
 VALIDATOR, BUILDER, CONSOLIDATION = "validator", "builder", "consolidation"
 # BLS key 48 and key data 80, threshold 2, proof 2,264; BLS key 48, leanXMSS key 40, proof; source 48, zeros 32, target 48.
 LENGTHS = {2394: VALIDATOR, 2352: BUILDER, 128: CONSOLIDATION}
 _DIGITS = {2 * n for n in LENGTHS}
-SWEEP_MIN, SWEEP_MAX = 32, 2048  # ETH; the fork replaces anything else by the validator's maximum (izar/fork.md)
+SWEEP_MIN, SWEEP_MAX = 32, 8192  # ETH; the fork replaces anything else by the validator's maximum (izar/fork.md),
+KEPT = 2048  # which is this with 0x02 credentials and 32 with 0x01
 
 _RUN = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{256,}")
-_CONTRACT = re.compile(f"{VALIDATORS}|{BUILDERS}")
+_CONTRACT = re.compile("|".join(sorted(CONTRACTS)))
+_ADDRESS = re.compile(r"[0-9a-f]{40}")
 _HEXADECIMAL = re.compile(r"(?:0x)?((?:[0-9a-fA-F]{2})+)")
+_SIZE = re.compile("(?:" + "|".join(f"{n:04x}" for n in LENGTHS) + ")(?=[89ab])")  # the end of a word before a BLS key
+_DATA_KEYS = ("data", "input", "calldata", "callData")
 _CHAIN_KEYS = ("chainId", "chain_id", "chainID", "chain", "network")
 _CHAIN_TEXT = re.compile(r"(?i)\bchain[_-]?id\b[\"'\s:=]{1,6}(0x[0-9a-f]{1,8}|\d{1,10})\b")
 _CHAIN_NAMES = {"mainnet": 1, "ethereum": 1, "hoodi": 560048, "sepolia": 11155111}
@@ -1026,16 +1036,23 @@ class Request:
     place: str  # the file, and which request in it when it has several
     kind: str  # VALIDATOR, BUILDER, CONSOLIDATION, or "" when a call to a contract has another length
     size: int
-    contract: str = ""  # which of the two contracts the file sends it to, if it says
+    contract: str = ""  # the address the file sends it to, if it says
     chain: int | None = None  # the network the file names beside it
+    value: int | None = None  # the wei the file sends with it, if it says
+    former: bool = False  # built for the contracts of the draft before 26 December 2026
     owner: str = ""  # the BLS public key it is for, hexadecimal like the next two
     key: str = ""
     vrf_root: str = ""
     target: str = ""
     threshold: int = 0
     proof: bytes = b""
-    networks: tuple[int, ...] = ()  # where the proof verifies
+    made: tuple[tuple[str, int], ...] = ()  # what the proof was made for: a role, "" in the former draft, and a network
     fault: str = ""  # why the contract refuses it whatever the proof
+
+    @property
+    def networks(self) -> tuple[int, ...]:
+        """Where the contract the request was built for takes the proof."""
+        return tuple(chain for role, chain in self.made if role == ("" if self.former else self.kind))
 
     @property
     def leaf(self) -> int:
@@ -1091,7 +1108,7 @@ def _best_keccak() -> Callable[[bytes], bytes]:
 
 
 keccak256 = _best_keccak()
-_DOMAIN = keccak256(b"leanXMSS registration proof of possession v1")
+_DOMAINS = {role: keccak256(f"leanXMSS {role}{' ' if role else ''}registration proof of possession v1".encode()) for role in (VALIDATOR, BUILDER, "")}
 _FRAME = b"\x00\x12leanXMSS:160-v1" + bytes(3)
 
 
@@ -1122,68 +1139,89 @@ def verifies(key: bytes, message: bytes, signature: bytes) -> bool:
     return node == key[20:]
 
 
-def possession_message(chain: int, owner: bytes, key: bytes) -> bytes:
-    return keccak256(_DOMAIN + chain.to_bytes(32, "big") + owner + key) + bytes(8)
+def possession_message(role: str, chain: int, owner: bytes, key: bytes) -> bytes:
+    return keccak256(_DOMAINS[role] + chain.to_bytes(32, "big") + owner + key) + bytes(8)
 
 
 # --- requests in one file ---------------------------------------------------------------------------------------
 
-def _chain(value: Any) -> int | None:
+def _whole(value: Any) -> int | None:
+    """A whole number as transaction files write it: 1, "1" or "0x1"."""
     text = str(value).strip().lower()
-    if text in _CHAIN_NAMES:
-        return _CHAIN_NAMES[text]
     try:
-        number = value if isinstance(value, int) and not isinstance(value, bool) else int(text, 16 if text[:2] == "0x" else 10)
+        return value if isinstance(value, int) and not isinstance(value, bool) else int(text, 16 if text[:2] == "0x" else 10)
     except ValueError:
         return None
-    return number if 0 < number < 2**64 else None
 
 
-def _calls(node: Any, chain: int | None) -> Iterable[tuple[str, int | None, str]]:
-    """Every long hexadecimal string of a JSON document, with the network and the contract named beside it."""
+def _chain(value: Any) -> int | None:
+    number = _CHAIN_NAMES.get(str(value).strip().lower()) or _whole(value)
+    return number if number is not None and 0 < number < 2**64 else None
+
+
+def _calls(node: Any, chain: int | None) -> Iterable[tuple[str, int | None, str, int | None]]:
+    """Every long hexadecimal string of a JSON document, with the network, the address and the wei named beside it."""
     if isinstance(node, dict):
         chain = next((c for k in _CHAIN_KEYS if (c := _chain(node.get(k))) is not None), chain)
-        to = str(node.get("to") or "").lower().removeprefix("0x")
-        to = to if to in (VALIDATORS, BUILDERS) else ""
+        to = str(node.get("to") or node.get("target") or "").lower().removeprefix("0x")
         for name, value in node.items():
             if not isinstance(value, str):
                 yield from _calls(value, chain)
-            elif to and name in ("data", "input", "calldata", "callData") and (body := _HEXADECIMAL.fullmatch(value.strip())):
-                yield body.group(1), chain, to
+            elif name in _DATA_KEYS and _ADDRESS.fullmatch(to) and (body := _HEXADECIMAL.fullmatch(value.strip())) \
+                    and (to in CONTRACTS or len(body.group(1)) in _DIGITS):
+                yield body.group(1), chain, to, _whole(node.get("value"))
             else:
-                yield from ((run, chain, inner) for run, inner in _written(value))
+                yield from ((run, chain, inner, wei) for run, inner, wei in _written(value))
     elif isinstance(node, list):
         for value in node:
-            yield from ((run, chain, inner) for run, inner in _written(value)) if isinstance(value, str) else _calls(value, chain)
+            yield from ((run, chain, inner, wei) for run, inner, wei in _written(value)) if isinstance(value, str) else _calls(value, chain)
 
 
-def _written(text: str) -> Iterable[tuple[str, str]]:
-    """The calldata a text spells out, and the calls packed inside a longer one, such as a Safe's or Multicall3's batch:
-    there the contract's address is followed by a few words, the last of which is the length of its calldata."""
+def _written(text: str) -> Iterable[tuple[str, str, int | None]]:
+    """The calldata a text spells out, and the calls packed inside a longer one, such as a Safe's or Multicall3's batch."""
     for run in _RUN.findall(text) if len(text) >= 256 else ():
         if len(run) in _DIGITS:
-            yield run, ""
+            yield run, "", None
+        else:
+            yield from _packed(run.lower())
+
+
+def _packed(run: str) -> Iterator[tuple[str, str, int | None]]:
+    """Calls inside a longer one. Whatever packs them writes the length of the calldata into the word before it."""
+    end = 0
+    for m in _SIZE.finditer(run):
+        start, size = m.end(), 2 * int(m.group(), 16)
+        if start < max(end, 64) or run[start - 64:start - 4].strip("0") or len(run) < start + size or (
+                size == 256 and (run[start + 96:start + 160].strip("0") or run[start + 160] not in "89ab")):
             continue
-        run = run.lower()
-        for m in _CONTRACT.finditer(run):
-            for at in range(m.end() + 64, m.end() + 704, 64):
-                start, size = at + 64, int(run[at:at + 64] or "0", 16)
-                if size in LENGTHS and len(run) >= start + 2 * size and run[start] in "89ab":
-                    yield run[start:start + 2 * size], m.group()
-                    break
+        end = start + size
+        yield run[start:end], *_receiver(run, start - 64)
+
+
+def _receiver(run: str, end: int) -> tuple[str, int | None]:
+    """The contract a packed call goes to and the wei it carries. The address stands one word before the length in a Safe's
+    multiSend and up to nine before it in ABI encodings, where one word says where the calldata begins, counted from the
+    address, and the one before that word is the ether, or a flag that the call may fail."""
+    for words in range(1, 10):
+        at = end - 64 * words
+        if at >= 40 and run[at - 40:at] in CONTRACTS:
+            head = [int(run[at + 64 * i:at + 64 * (i + 1)], 16) for i in range(words)]
+            where = head.index(32 * (words + 1)) if 32 * (words + 1) in head else 1 if words == 1 else 0
+            return run[at - 40:at], None if where == 0 or where == 1 < words and head[0] == 1 else head[where - 1]
+    return "", None
 
 
 def may_hold(text: str) -> bool:
     """Whether a file is worth reading for requests: a quick look, with the scheme left out."""
-    if '"to"' in text and _CONTRACT.search(text.lower()):
+    if ('"to"' in text or '"target"' in text) and _CONTRACT.search(text.lower()):
         return True
     return any(run[0] in "89abAB" and (len(run) != 256 or run[96:160] == "0" * 64) if len(run) in _DIGITS
-               else _CONTRACT.search(run.lower()) is not None for run in _RUN.findall(text))
+               else next(_packed(run.lower()), None) is not None for run in _RUN.findall(text))
 
 
 def requests(file: str, text: str) -> list[Request]:
     """The requests written out in a file, each once."""
-    calls: list[tuple[str, int | None, str]] | None = None
+    calls: list[tuple[str, int | None, str, int | None]] | None = None
     if text.lstrip()[:1] in ("{", "["):
         try:
             calls = list(_calls(json.loads(text), None))
@@ -1191,11 +1229,11 @@ def requests(file: str, text: str) -> list[Request]:
             pass
     if calls is None:
         named = {_chain(c) for c in _CHAIN_TEXT.findall(text)}
-        calls = [(run, next(iter(named)) if len(named) == 1 else None, inner) for run, inner in _written(text)]
+        calls = [(run, next(iter(named)) if len(named) == 1 else None, inner, wei) for run, inner, wei in _written(text)]
     found: dict[tuple[str, int | None], Request] = {}
-    for run, chain, contract in calls:
+    for run, chain, contract, wei in calls:
         at = run.lower(), chain
-        if (request := _request(file, bytes.fromhex(run), chain, contract)) and (at not in found or contract):
+        if (at not in found or contract) and (request := _request(file, bytes.fromhex(run), chain, contract, wei)):
             found[at] = request
     if len(found) == 1:
         return list(found.values())
@@ -1206,31 +1244,33 @@ def distinct(asked: Iterable[Request]) -> list[Request]:
     """Without the copies of a request that lie in other files: sending one again changes nothing."""
     first: dict[tuple[Any, ...], Request] = {}
     for r in asked:
-        first.setdefault((r.owner, r.target, r.proof, r.threshold, r.chain, r.kind or r.place), r)
+        first.setdefault((r.owner, r.key, r.vrf_root, r.target, r.proof, r.threshold, r.chain, r.kind or r.place, *_sent(r)), r)
     return list(first.values())
 
 
-def _request(file: str, raw: bytes, chain: int | None, contract: str) -> Request | None:
-    kind = LENGTHS.get(len(raw), "")
+def _request(file: str, raw: bytes, chain: int | None, contract: str, wei: int | None) -> Request | None:
+    kind, former = LENGTHS.get(len(raw), ""), contract in FORMER
     # A compressed BLS12-381 key has its first bit set and, unless it is the point at infinity, its second bit clear.
     looks = kind and raw[0] >> 6 == 2 and (kind != CONSOLIDATION or (raw[48:80] == bytes(32) and raw[80] >> 6 == 2))
-    if not looks and not contract:
+    if not looks and contract not in CONTRACTS:
         return None
-    found = Request(file, file, kind, len(raw), contract, chain, owner=raw[:48].hex())
-    if not kind or contract and (contract == BUILDERS) != (kind == BUILDER):
-        takes = "2,352 bytes" if contract == BUILDERS else "2,394 bytes for a registration and 128 for a consolidation"
+    found = Request(file, file, kind, len(raw), contract, chain, wei, former, owner=raw[:48].hex())
+    if not kind or contract in CONTRACTS and (FORMER.get(contract, contract) == BUILDERS) != (kind == BUILDER):
+        takes = "2,352 bytes" if FORMER.get(contract, contract) == BUILDERS else "2,394 bytes for a registration and 128 for a consolidation"
         return replace(found, kind="", owner="", fault=f"calldata of {len(raw):,} bytes, while the contract takes {takes}")
     if kind == CONSOLIDATION:
         return replace(found, target=raw[80:].hex(), fault="" if raw[48:80] == bytes(32) else
                        "a consolidation needs 32 zero bytes before its target")
     key, proof = raw[48:88], raw[-2264:]
-    if kind == VALIDATOR:
-        found = replace(found, vrf_root=raw[88:128].hex(), threshold=int.from_bytes(raw[128:130], "little"))
-        if key[:32] == bytes(32):
-            return replace(found, key=key.hex(), proof=proof,
-                           fault="the key data begins with 32 zero bytes, which marks a consolidation")
-    return replace(found, key=key.hex(), proof=proof, networks=tuple(
-        c for c in _tried(chain) if verifies(key, possession_message(c, raw[:48], key), proof)))
+    if kind == VALIDATOR and key[:32] == bytes(32):
+        return replace(found, key=key.hex(), proof=proof, vrf_root=raw[88:128].hex(),
+                       fault="the key data begins with 32 zero bytes, which marks a consolidation")
+    made = tuple((role, c) for role in _DOMAINS for c in _tried(chain) if verifies(key, possession_message(role, c, raw[:48], key), proof))
+    if contract not in CONTRACTS:  # only the proof can tell which version it was built for
+        former = bool(made) and not made[0][0]
+    found = replace(found, key=key.hex(), proof=proof, made=made, former=former)
+    return found if kind == BUILDER else replace(
+        found, vrf_root=raw[88:128].hex(), threshold=int.from_bytes(raw[128:130], "little" if former else "big"))
 
 
 def _tried(chain: int | None) -> dict[int, None]:
@@ -1250,39 +1290,77 @@ def _problem(kind: str, involved: list[Request], detail: str, files: Iterable[st
 
 def request_problems(asked: list[Request], held: list[Keystore], signed: list[History]) -> list[Problem]:
     """What would go wrong with these requests, on the chain or with the keys they register."""
-    out = [p for r in asked for p in (*_alone(r), *_values(r))]
-    own = defaultdict(list)  # what each validator asks for itself
-    for r in asked:
-        if r.kind in (VALIDATOR, CONSOLIDATION):
-            own[r.owner].append(r)
-    for r in asked:
-        if r.kind == CONSOLIDATION and r.target != r.owner and (theirs := own.get(r.target)) \
-                and not any(t.kind == VALIDATOR for t in theirs):
-            out.append(_problem("ignored", [r], f"{r.place}: its target asks only to be consolidated itself ({theirs[0].place})"))
+    out = [p for r in asked for p in (*_alone(r), *_values(r))] + _targets(asked)
     keys = defaultdict(list)
     for r in asked:
-        if r.networks:  # only a proof that verifies shows that the key signed
+        if r.made:  # only a proof that verifies shows that the key signed; a leaf is gone even where the contract refuses it
             keys[r.key].append(r)
     for key, rs in keys.items():
         out += _key(rs, [k for k in held if k.key == key], [h for h in signed if h.leanxmss and h.key == key])
     return out
 
 
+def _targets(asked: list[Request]) -> list[Problem]:
+    """Consolidations the chain would drop, and targets without room for what is moved into them."""
+    out, own = [], defaultdict(list)  # what each validator asks for itself
+    sources: dict[str, list[Request]] = defaultdict(list)
+    order = {id(r): i for i, r in enumerate(asked)}
+    for r in asked:
+        if r.kind in (VALIDATOR, CONSOLIDATION):
+            own[r.owner].append(r)
+        if r.kind == CONSOLIDATION and r.target != r.owner:
+            sources[r.target].append(r)
+    for target, moved in sources.items():
+        theirs, keys = own[target], [t for t in own[target] if t.kind == VALIDATOR]
+        for r in moved if theirs and not keys else ():
+            out.append(_problem("ignored", [r], f"{r.place}: its target asks only to be consolidated itself ({theirs[0].place})"))
+        if keys and len({t.file for t in keys}) == 1:  # requests are taken in the order of the batch
+            out += [_problem("ignored", [r], f"{r.place}: stands before the registration of its target ({keys[0].place})")
+                    for r in moved if r.file == keys[0].file and order[id(r)] < order[id(keys[0])]]
+        room = max((t.threshold if SWEEP_MIN <= t.threshold <= SWEEP_MAX else KEPT for t in keys), default=0)
+        count = len({r.owner for r in moved})
+        if keys and SWEEP_MIN * (count + 1) > room:
+            total = SWEEP_MIN * (count + 1)
+            out.append(_problem("values", [keys[-1], *moved], f"{keys[-1].place}: {count} validator(s) are to be consolidated into it, {total:,} ETH "
+                                f"with its own at 32 ETH each, and it can hold no more than {room:,}"))
+    return out
+
+
 def _alone(r: Request) -> list[Problem]:
-    why = r.fault
-    if why:
-        pass
-    elif r.kind == CONSOLIDATION:
-        if r.owner == r.target:
-            return [_problem("ignored", [r], f"{r.place}: consolidates a validator into itself")]
-        return []
-    elif not r.networks:
+    """What the contract answers to a request, as far as the file says where it goes and with what."""
+    why = ([r.fault] if r.fault else _proof(r) if r.kind != CONSOLIDATION else []) + _sent(r)
+    out = [_problem("rejected", [r], f"{r.place}: {'; '.join(why)}")] if why else []
+    if r.kind == CONSOLIDATION and r.owner == r.target:
+        out.append(_problem("ignored", [r], f"{r.place}: consolidates a validator into itself"))
+    return out
+
+
+def _proof(r: Request) -> list[str]:
+    """Why the contract refuses the proof of possession, if it does."""
+    if not r.made:
         tried = _and(network(c) for c in _tried(r.chain))
-        why = f"the proof of possession does not verify for {tried}"
-    elif r.chain is not None and r.chain not in r.networks:
-        made = _and(network(c) for c in r.networks)
-        why = f"sent to {network(r.chain)}, but its proof was made for {made}"
-    return [_problem("rejected", [r], f"{r.place}: {why}")] if why else []
+        return [f"the proof of possession does not verify for {tried}"]
+    role, where = r.made[0][0], _and(network(c) for _, c in r.made)
+    if r.networks:
+        if r.chain is None or r.chain in r.networks:
+            return []
+        return [f"sent to {network(r.chain)}, but its proof was made for {where}"]
+    if role and not r.former:
+        return [f"its proof was made for the {role}s' contract ({where})"]
+    return [f"its proof was made for the contracts of the draft {'since' if role else 'before'} 26 December 2026 ({where})"]
+
+
+def _sent(r: Request) -> list[str]:
+    """Why the contract refuses a request whatever is in it: another version, or ether that comes with it."""
+    why = []
+    if r.former and (r.chain is None or r.chain in NETWORKS):
+        why.append("built for the contracts of the draft before 26 December 2026, which only developer networks have")
+    if r.value is not None and (r.value < FORMER_FEE if r.former else r.value):
+        whole, rest = divmod(r.value, 10**18)
+        eth = str(whole) + (f".{rest:018d}".rstrip("0") if rest else "")
+        why.append(f"sent with {eth} ETH, while "
+                   + ("this contract takes no less than 0.0005" if r.former else "the contract refuses a call that carries any"))
+    return why
 
 
 def _values(r: Request) -> list[Problem]:
@@ -1315,7 +1393,7 @@ def _key(rs: list[Request], held: list[Keystore], logs: list[History]) -> list[P
             out.append(_problem("leaf_twice", two, f"{_and(r.place for r in two)}: {len(two)} different signatures at leaf {leaf:,}"))
     out += _request_networks(rs, held, logs, place)
     for r in rs:
-        known = [h for h in logs if ROOTS.get(h.root) in (None, *(NETWORKS.get(c) for c in r.networks))]
+        known = [h for h in logs if ROOTS.get(h.root) in (None, *(NETWORKS.get(c) for _, c in r.made))]
         if known and not any(first <= r.leaf <= last for h in known for first, last in h.used):
             names = tuple(dict.fromkeys(h.file for h in known))
             out.append(_problem("unrecorded", [r], f"{r.place}: its proof used leaf {r.leaf:,}, which {_and(names)} does not record",
@@ -1324,7 +1402,7 @@ def _key(rs: list[Request], held: list[Keystore], logs: list[History]) -> list[P
 
 
 def _request_networks(rs: list[Request], held: list[Keystore], logs: list[History], place: str) -> list[Problem]:
-    seen = {network(c): r.file for r in rs for c in r.networks}
+    seen = {network(c): r.file for r in rs for _, c in r.made}
     others = [(network(k.chain), k.file) for k in held if k.chain is not None] + [(ROOTS[h.root], h.file) for h in logs if h.root in ROOTS]
     if len({name for name, _ in others}) > 1:
         return []  # the keystores and histories disagree without the requests: problems() says so
@@ -1343,19 +1421,32 @@ def request_notes(asked: list[Request], signed: list[History]) -> tuple[list[str
     per = Counter(network(c) for r in proved for c in r.networks)
     done = [f"registration requests (EIP-8483): {_count(known)}" + (f"; {len(proved)} proof(s) of possession verify: "
             + ", ".join(f"{name} {n}" for name, n in per.most_common()) if proved else "")]
-    latest: dict[tuple[bool, str], set[str]] = defaultdict(set)
+    latest: dict[tuple[bool, str], set[tuple[Any, ...]]] = defaultdict(set)
     for r in known:
-        latest[r.kind == BUILDER, r.owner].add(r.key or r.target)
+        latest[r.kind == BUILDER, r.owner].add((r.key or r.target, r.vrf_root, r.threshold))
     if twice := sum(1 for asks in latest.values() if len(asks) > 1):
         done.append(f"{twice} validator(s) or builder(s) have more than one request here: the one the chain takes last counts")
     if plain := sum(1 for r in known if r.kind == VALIDATOR and not r.threshold):
         done.append(f"{plain} registration(s) leave the sweep threshold at zero: the fork then keeps the validator's own maximum")
-    left = ["whether each validator exists, has not started to exit, has 0x01 or 0x02 credentials and sends the request from its "
-            "withdrawal address was not checked: that is on the chain, not in these files"]
+    if asks := Counter(r.threshold for r in known if r.kind == VALIDATOR and r.threshold):
+        done.append("sweep thresholds asked for: " + _and(f"{eth:,} ETH in {n} request(s)" for eth, n in asks.most_common())
+                    + (f"; {SWEEP_MAX:,} ETH is {SWEEP_MIN} in the byte order of the draft before 26 December 2026"
+                       if any(r.threshold == SWEEP_MAX and not r.former for r in known) else ""))
+    if former := sum(1 for r in known if r.former):
+        done.append(f"{former} request(s) are built for the contracts of the draft before 26 December 2026; those since then refuse them")
+    left = ["whether the network has the contract at that address, and whether each validator exists, has not started to exit, has 0x01 or "
+            "0x02 credentials and sends the request from its withdrawal address was not checked: that is on the chain, not in these files"]
     if away := sum(1 for r in known if r.kind == CONSOLIDATION and (False, r.target) not in latest):
         left.append(f"{away} consolidation(s) name a target without a registration in these files: it must have registered before them")
+    keep = {r.owner for r in known if r.kind == VALIDATOR and not r.threshold}
+    if into := {r.target for r in known if r.kind == CONSOLIDATION} & keep:
+        left.append(f"{len(into)} target(s) of consolidations register without a sweep threshold: such a validator holds 2,048 ETH with 0x02 "
+                    "credentials and 32 with 0x01, and the fork moves nothing into it beyond that")
+    if other := sum(1 for r in known if r.contract and r.contract not in CONTRACTS):
+        left.append(f"{other} request(s) go to an address that the draft of 26 December 2026 does not name; it changes with the contract's code, "
+                    "and a call to an address without code succeeds and registers nothing")
     logged = {h.key for h in signed if h.leanxmss}
-    if new := [r for r in proved if r.key not in logged]:
+    if new := [r for r in known if r.made and r.key not in logged]:
         leaves = _and(f"{leaf:,}" for leaf in sorted({r.leaf for r in new}))
         left.append(f"{len({r.key for r in new})} key(s) registered here have no signing history among these files: their proofs used "
                     f"leaf {leaves}, and the signer that will use the key has to know it")
@@ -1391,12 +1482,16 @@ KINDS = {
     "ranges": ("high", "Leaf ranges reserved for two signers of one key overlap",
                "Stop the signers and give each a new range that starts after every leaf already used."),
     "rejected": ("medium", "The registration contract would refuse a request",
-                 "Build the request again for the right network, with the validator's own BLS key in the signed message and a proof at a new leaf."),
+                 "Build the request again for the network and the contract it goes to, with the validator's own BLS key in the signed "
+                 "message and a proof at a new leaf, and send no ether with it. Only the contracts of the draft before 26 December 2026, "
+                 "which some developer networks still have, take a fee."),
     "ignored": ("medium", "The chain would drop a request without an error",
-                "A consolidation needs another validator as its target, and that target must have registered a key for itself first."),
+                "A consolidation needs another validator as its target, and that target must have registered a key for itself first: put "
+                "the target's registration before it."),
     "values": ("medium", "A request carries a value the fork will not use as meant",
-               "Write the sweep threshold as whole ETH in two little-endian bytes (32 ETH is 20 00) and take the VRF root from the tool "
-               "that made the key. The proof covers neither, so the same proof may be used again."),
+               "Write the sweep threshold as whole ETH, 32 to 8,192, in two big-endian bytes (32 ETH is 00 20), high enough for what is to "
+               "be consolidated into the validator, and take the VRF root from the tool that made the key. The proof covers neither, so "
+               "the same proof may be used again."),
     "state": ("medium", "A keystore presents itself as the signing state",
               "A file goes back in time with every restored copy. Keep the state in the signer's own database."),
     "bls_split": ("medium", "Slashing-protection histories of one BLS key each lack what another records",

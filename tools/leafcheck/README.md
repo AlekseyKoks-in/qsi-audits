@@ -23,7 +23,8 @@ hash-based key with state.
 checks the length and the proof of possession. A key that another validator already has, a sweep threshold with its bytes
 swapped or a wrong consolidation target passes, and the consensus layer drops or changes the request without an error.
 The proof is also the new key's first signature: it uses up a leaf that the signer has to know about. The draft leaves
-all of this to tooling.
+all of this to tooling. `leafcheck` reads what [ethstaker-deposit-cli](https://github.com/ethstaker/ethstaker-deposit-cli)
+writes for a registration, or the transactions you build yourself, before you send them.
 
 ## Run it
 
@@ -88,14 +89,14 @@ In registration requests, before they are sent:
 | A key has already signed two different proofs at one leaf, for example in a rehearsal on Hoodi | high |
 | One key is to be registered for several validators or builders | high |
 | A signing history does not know the leaf that a proof used up | high |
-| The contract would refuse the request: wrong proof, wrong network, wrong length or layout | medium |
-| The chain would drop the request without an error: a consolidation into itself or into a validator that is consolidated too | medium |
-| A sweep threshold outside 32 to 2,048 ETH or a VRF root of zero | medium |
+| The contract would refuse the request: wrong proof, wrong network, wrong length or layout, ether sent with it, or made for the contracts of an earlier draft | medium |
+| The chain would drop the request without an error: a consolidation into itself, into a validator that is consolidated too, or before its target has registered | medium |
+| A sweep threshold outside 32 to 8,192 ETH, a VRF root of zero, or a consolidation target without room for what is moved into it | medium |
 
 Notes, not findings: the day each slashing-protection history ends; a Web3Signer watermark set above the last signature,
 which keeps a restored signer from signing what it has forgotten; today's BLS keys that are in more than one keystore
 file, that are missing from these histories or that have no registration request here; which proofs were verified and for
-which network; leanXMSS keys without a signing history; histories that only one signer can import; keys that run out of
+which network; the sweep thresholds asked for; leanXMSS keys without a signing history; histories that only one signer can import; keys that run out of
 leaves.
 
 Two copies of a leanXMSS key are not reported when the files reserve a separate leaf range for each signer, as EIP-8310
@@ -116,9 +117,15 @@ allows.
 | Keystore version 5, `scheme` and `state` objects | EIP-8310 | draft |
 | Signing history, interchange version 6 | EIP-8559 | draft |
 | Handover file of tz-eth-signer, under its own field names | source code of v0.5.0-rc.1, files of v0.5.0-rc.3 | pre-release |
-| Registration request: calldata in hexadecimal, in a Safe batch, a Foundry broadcast, a multiSend or Multicall3 call, JSON, CSV or text | EIP-8483 | draft, contracts not deployed |
+| Registration request: calldata in hexadecimal, in the `pq_registration_data` file of ethstaker-deposit-cli, a Safe batch, a Foundry broadcast, a multiSend or Multicall3 call, JSON, CSV or text | EIP-8483 | draft, last changed on 26 December; its contracts are not on mainnet, Hoodi or Sepolia |
 
 Both keystore drafts call themselves version 5. `leafcheck` tells them apart by the type of `scheme`.
+
+There are two versions of the registration contracts. On 26 December 2026 the draft changed their addresses, what a proof
+signs, the byte order of the sweep threshold and the largest value it may have, and dropped the fee. Some developer networks
+(hegota-devnet-1, orb-devnet-1) have the contracts from before that day. A request shows by its address or its proof which of
+them it was made for, and `leafcheck` applies the rules of that one. **Version 0.4.0 knew only the older contracts: it calls
+a request for today's draft refused. Use 0.4.1 for registration requests.** Nothing else in its results changes.
 
 ## What it cannot do
 
@@ -131,11 +138,12 @@ Both keystore drafts call themselves version 5. `leafcheck` tells them apart by 
   the folder a link leads to on the command line.
 - Look into an archive, one of `pg_dump` included, an encrypted file or a repository of Borg or restic. They are named
   under "Not read": unpack a copy and compare that.
-- Ask the chain. Whether a validator exists, has begun to exit, has been slashed or belongs to the sender of a request is
-  not in these files.
+- Ask the chain. Whether the contract is deployed at the address a request goes to, and whether a validator exists, has
+  begun to exit, has been slashed or belongs to the sender of a request, is not in these files.
 - Prove that a leaf was used twice. It shows that the files allow it.
-- Promise that tomorrow's files look like today's drafts. No client is known to write leanXMSS files yet. One signer,
-  tz-eth-signer, exports used leaves in a pre-release, in a layout of its own, which `leafcheck` reads too.
+- Promise that tomorrow's files look like today's drafts. ethstaker-deposit-cli writes leanXMSS keystores, signing
+  histories and registration requests in the layouts above. One signer, tz-eth-signer, exports used leaves in a
+  pre-release, in a layout of its own, which `leafcheck` reads too.
 
 ## Tests
 
@@ -144,9 +152,11 @@ python3 -m unittest test_leafcheck test_requests
 ```
 
 The clients' records are built from the tables and fields in their source code, not taken from a running client. The
-leanXMSS files are the test vector ERC-8519 publishes and files built from the drafts and from tz-eth-signer's source
-code. The draft's registration contracts are not deployed, so `test_requests` runs them: a small EVM executes the bytecode
-the draft prints (`eip8483.json`), and for 23 calls what `leafcheck` calls refused must be what the contract reverts on.
+leanXMSS files are the test vector ERC-8519 publishes and files built from the drafts and from the source code of
+tz-eth-signer and ethstaker-deposit-cli. The draft's registration contracts are not on a public network, so `test_requests`
+runs them: a small EVM executes the bytecode the draft prints, before and after its change (`eip8483.json`), and for 40 calls
+what `leafcheck` calls refused must be what the contract reverts on. Two proofs of possession come from another
+implementation, py-lean-pq (`eip8483_proofs.json`, from the tests of ethstaker-deposit-cli).
 
 The part that reads PostgreSQL dumps was also tried on the real thing: a server of version 16 with the tables that
 Web3Signer's migrations define, dumped by `pg_dump` and `pg_dumpall` in 18 forms, among them INSERT commands, quoted
@@ -160,4 +170,5 @@ Where they let a client refuse to be on the safe side, for want of a signing roo
 
 ## Licence
 
-MIT, see `LICENSE`. The bytecode in `eip8483.json` is from EIP-8483, whose copyright is waived via CC0.
+MIT, see `LICENSE`. The bytecode in `eip8483.json` is from EIP-8483 and the proofs in `eip8483_proofs.json` are from
+ethstaker-deposit-cli; the copyright of both is waived via CC0.

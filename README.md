@@ -1018,9 +1018,10 @@ python3 tools/leafcheck/leafcheck.py /path/to/validators /path/to/backup /path/t
 python3 tools/leafcheck/leafcheck.py --counts /path/to/validators /path/to/backup   # numbers only, safe to share
 ```
 
-One file, no dependencies, no network, no password: it only reads. The files of leanXMSS keys are drafts (ERC-8519,
-EIP-8310, EIP-8559) that no client is known to write yet, and the registration contracts are not deployed, so the tests
-use the vector ERC-8519 publishes, files built from the drafts and the bytecode EIP-8483 prints. The full list and the
+One file, no dependencies, no network, no password: it only reads. The files of leanXMSS keys follow drafts (ERC-8519,
+EIP-8310, EIP-8559); ethstaker-deposit-cli writes them for development networks. Requests are read for the EIP-8483 draft of
+26 December 2026 and for the version before it, which some development networks still run. On 28 December neither version was
+found on mainnet, Hoodi or Sepolia. Version 0.4.0 knew the older one only and rejected valid requests of the newer. The full list and the
 limits are in [tools/leafcheck/README.md](tools/leafcheck/README.md).
 
 ## Layout
