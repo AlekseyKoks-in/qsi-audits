@@ -2,8 +2,8 @@
 
 61 audit bundles over **53 codebases**: a machine-readable inventory of every cryptographic
 primitive the scanner found, what it is used for, and what a quantum computer does to it. Across those codebases
-**4,503 inventory rows**, of which **2,290 fall to Shor's algorithm**, **30 are post-quantum** and
-**13 are hybrid** (post-quantum combined with classical), from **31,353 parsed files**. Those last two
+**4,565 inventory rows**, of which **2,303 fall to Shor's algorithm**, **30 are post-quantum** and
+**17 are hybrid** (post-quantum combined with classical), from **31,323 parsed files**. Those last two
 are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum", which was
 the two added together.
 
@@ -14,18 +14,18 @@ table to read before quoting any other number in this repository.
 
 | what the row rests on | rows | Shor-breakable |
 |---|---:|---:|
-| a line of source code | 2,553 | 1,688 |
-| name of a dependency in a manifest | 884 | 0 |
+| a line of source code | 2,613 | 1,701 |
+| name of a dependency in a manifest | 881 | 0 |
 | name of a source file (low confidence) | 410 | 155 |
 | the chain a wallet supports | 214 | 214 |
 | a deployed smart contract | 121 | 3 |
 | OpenPGP key committed to the repository | 119 | 119 |
-| other | 103 | 59 |
-| a certificate or key file | 99 | 52 |
+| other | 104 | 59 |
+| a certificate or key file | 103 | 52 |
 
 Two things in that table are worth saying out loud rather than leaving for a careful reader to notice.
 
-**155 of the 2,290 Shor-breakable rows rest on the name of a source file**, not on a line of
+**155 of the 2,303 Shor-breakable rows rest on the name of a source file**, not on a line of
 code. That signal exists because `trezor-firmware/crypto/pbkdf2.c` *defines* PBKDF2 instead of calling it, so no
 call-site pattern reaches it and the inventory missed it entirely — a file named after an algorithm is the project
 telling you what is in it. It is still weaker evidence than a call, the reports mark it `confidence: low`, and a
@@ -37,7 +37,7 @@ inventory, because a quantum computer forges a release signature as readily as a
 saw only the Shor total would take them for implemented cryptography. Every one carries `usage: OpenPGP primary
 key` or `OpenPGP subkey`, so one filter removes them from any figure here.
 
-The 884 manifest rows carry no quantum status at all —
+The 881 manifest rows carry no quantum status at all —
 a dependency's name is not an algorithm — which is why they add to the row count and nothing to the Shor count.
 
 Every bundle is pinned to an upstream commit, carries an Ed25519 signature and a CycloneDX CBOM ([what it
@@ -70,8 +70,8 @@ names a key whose signature is missing, a signature for another context, a key o
 ML-DSA-65 test vectors from the ACVP server (`mldsa65-kat.json`: one valid signature, and ones with a modified
 `z`, hint, commitment and message), and the full set of NIST's ML-DSA-65 verification vectors (30) gives the
 expected answer. Every bundle here has carried it since 25 December 2026, when all of them were
-signed anew with their CBOMs (below). In `audits/lottery-demo` and `audits/nitro` it covers the bundle, and so every file in it,
-while the older signature file of the report itself has Ed25519 alone; `verify.py` does not count those two as co-signed. The publisher ML-DSA-65 key is
+signed anew with their CBOMs (below). In `audits/lottery-demo` it covers the bundle, and so every file in it,
+while the older signature file of the report itself has Ed25519 alone; `verify.py` does not count that one as co-signed. The publisher ML-DSA-65 key is
 `PUBLIC-KEY-MLDSA.pem` at the root, and a bundle co-signed by any other key fails.
 
 On Windows, Git for Windows turns LF into CRLF on checkout by default (`core.autocrlf`). The signatures are over
@@ -801,6 +801,53 @@ What a quantum computer would break has not changed: 18 findings on RSA, ECDSA, 
 It is the first report here with a section on what breaking the listed keys would take: published estimates of qubits and
 time, each with its paper and its assumptions. The section names no year in which such a machine might exist.
 
+## Re-issue, 2026-12-29: `nitro`, and seven serious findings that do not hold
+
+The report on `nitro` that stood here from 28 October came from engine 1.2.0. Seven of its nine critical and
+high findings do not hold. Four were wrong as they stood:
+
+- **critical:** the notice that the crate `wee_alloc` may no longer be maintained. It reports no vulnerability, only that
+  the crate has open issues, memory leaks among them. GitHub's advisory database rates it critical all the same, and
+  engine 1.2.0 took that rating over. It is informational now.
+- **high:** a TLS certificate check switched off in `arbnode/dataposter/config/config.go`. The line belongs to
+  `TestDataPosterConfig`, which tests use; the default configuration in the same file keeps the check on.
+- **high, twice:** two denial-of-service advisories of go-ethereum 1.16.2, fixed in 1.16.8. `go.mod` names that version
+  and replaces it with the fork in the submodule `go-ethereum`, which is at 1.17.4 there, so 1.16.2 is never built.
+  A medium and two informational findings were wrong for the same reason.
+
+Three more name a version that does stand in a lock file, in code that is not compiled or not run:
+
+- **high, twice:** denial of service in `quinn-proto` 0.11.14. Only `reqwest` asks for it, and only with its HTTP/3 feature,
+  which would bring the crate `h3` into the same lock file. No `h3` is there: Cargo writes such a crate into the lock file
+  without building it.
+- **high:** an advisory of `tar` 0.4.44. The crate is a build dependency of the wasmer fork, used in one function that unpacks
+  V8, and the feature that function belongs to is off.
+
+Whoever quoted that report should take this one instead. The other two, in `ruzstd` 0.8.2 and `p3-challenger`, are in it
+with the same severity. The bundle is a new audit of the same commit with engine 1.62.1. Earlier re-issues had left `nitro` out because
+its scope was never recorded; it is known now and in the report: 103 paths of the repository, without its 14 submodules.
+Of the 1,038 files parsed in October, 1,004 are parsed again, byte for byte the same; 34 test helpers and
+benchmarks no longer count as product code, and 4 Makefiles are read for the random-number check.
+
+Advisory findings rise from 62 to **273**: OSV.dev is asked about all 2,426 pinned packages, where the old
+report stopped at the first 1,000, and two months of advisories have come in. 155 of them are informational by analyst
+decision, each with its reason in the bundle's `triage.yaml`: 87 are in npm packages of the documentation site, 26 name
+Go packages the node does not compile in (17 of them SSH and OpenPGP in `golang.org/x/crypto`), 7 concern DTLS and
+4 gRPC servers, neither of which the node starts, 15 are in `quinn` and 4 in `tar` as above, and 12 need DNSSEC
+validation, which `hickory` is built without here. Four high findings remain: `klauspost/compress` 1.17.8, `ruzstd` 0.8.2 and 0.8.3,
+and `p3-challenger`. For these the report names the version and says that it is not known whether the code is reached.
+
+The inventory knows more names than in October: 13 more ECDSA rows and 47 more Keccak-256 rows, mostly calls into
+go-ethereum's `crypto` package, and 4 hybrid rows, TLS configurations that leave the key exchange to Go's default,
+X25519MLKEM768 since Go 1.24. The portfolio's figures move from 4,503 rows and 2,290 Shor-breakable to **4,565** and
+**2,303**, and hybrid rows from 13 to **17**; the Bitcoin self-custody slice and the studies do not move. Every
+finding that came or went is in [reports/REISSUE-2026-12-29.md](reports/REISSUE-2026-12-29.md); this re-issue changed no other
+bundle.
+
+| codebase | engine before | parsed files | inventory rows | Shor-breakable | findings | critical | high | advisory findings |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `nitro` | 1.2.0 | 1,038 → **1,008** | 108 → **170** | 13 → **26** | 70 → **282** | 1 → **0** | 8 → **4** | 62 → **273** |
+
 ## Institutional ledgers and bank-facing platforms
 
 A separate study, kept out of the totals above: Canton, Arc, Hyperledger Fabric and Besu, Corda and the Open Bank
@@ -832,7 +879,7 @@ These bundles use two of those three methods and **declare the third**: live net
 19 March 2027, so nobody can claim conformance to them yet.
 
 The memorandum's algorithm table names seven quantum-vulnerable algorithms and then adds "Other non-PQC
-Asymmetric Algorithms". Measured here, **38% of the 2,290 Shor-breakable rows fall only under
+Asymmetric Algorithms". Measured here, **38% of the 2,303 Shor-breakable rows fall only under
 that catch-all**, across 19 distinct algorithms, the largest being Ed25519 — which the memorandum never
 names. A tool built from the seven named algorithms finds RSA and ECDSA and misses the cryptography modern
 systems are actually built from. The full mapping, and the one gap this exercise found in my own registry (MQV,
@@ -843,14 +890,14 @@ the seventh named algorithm, which had no entry), are in
 On 27 October 2026 NIST published **IR 8547 in final form**, stricter than its 2024 draft: ECDSA, EdDSA, RSA and
 Diffie-Hellman are now deprecated after 2030 at every key size, not only at 112 bits. Measured here, that puts a
 2030 milestone on **355 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
-and up — and says nothing at all about the 610 secp256k1 rows, a curve NIST never approved; with the
-558 rows in families no NIST standard covers, about half of the exposure here (1,168 of 2,290 rows) sits outside NIST's dates.
+and up — and says nothing at all about the 621 secp256k1 rows, a curve NIST never approved; with the
+558 rows in families no NIST standard covers, about half of the exposure here (1,179 of 2,303 rows) sits outside NIST's dates.
 The split is section 3 of the same report.
 
 ## The CBOM files
 
 Every bundle has a `cbom.cdx.json`: the cryptographic inventory of that audit as a CycloneDX 1.7 CBOM. There are
-**81 files** here, with 2,107 components and 6,823 places in the code.
+**81 files** here, with 2,108 components and 6,887 places in the code.
 
 One component stands for one thing:
 
@@ -1034,6 +1081,7 @@ none.
 | `trustwallet-wallet-core` | Trust Wallet | `adf80f8bac98` | 1695 | 479 | 371 | 0 |
 | `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 430 | 242 | 0 |
 | `agave` | Anza (Solana) | `7700cb3128c1` | 1288 | 211 | 113 | 0 |
+| `nitro` | Offchain Labs (Arbitrum) | `ccc5c828d9ea` | 1008 | 170 | 26 | 0 |
 | `jade` | Blockstream (Jade) | `2e8bb010d910` | 759 | 160 | 117 | 0 |
 | `librustzcash` | Electric Coin Company (Zcash) | `8672a4b2d60f` | 333 | 144 | 23 | 0 |
 | `monero` | Monero | `3fd0f88c20f5` | 1169 | 143 | 99 | 0 |
@@ -1046,7 +1094,6 @@ none.
 | `libwally-core` | Blockstream (libwally) | `374df231d054` | 256 | 110 | 86 | 0 |
 | `coinbase-cb-mpc` | Coinbase | `0b716706f998` | 174 | 109 | 94 | 2 |
 | `krux` | Krux (selfcustody) | `9b3a4314a205` | 254 | 109 | 73 | 0 |
-| `nitro` | Offchain Labs (Arbitrum) | `ccc5c828d9ea` | 1038 | 108 | 13 | 0 |
 | `scroll` | scroll | `3046bbd18a6a` | 401 | 101 | 15 | 0 |
 | `bitgo-mpc` | BitGo | `3c892fd6a388` | 271 | 99 | 73 | 0 |
 | `rustls` | rustls project | `84bf9eaa9857` | 120 | 97 | 22 | 0 |
@@ -1142,14 +1189,14 @@ that is the most useful message I can get — the two corrections above both beg
 
 Подписанные комплекты аудита (61) по **53 кодовым базам**: машиночитаемая инвентаризация
 криптографических примитивов — какой алгоритм, где, для чего, и что с ним делает квантовый компьютер. Всего
-**4 503 строки инвентаризации**, из них **2 290 ломает алгоритм Шора**, и **30 уже
-постквантовых**; разобрано **31 353 файла**.
+**4 565 строк инвентаризации**, из них **2 303 ломает алгоритм Шора**, и **30 уже
+постквантовых**; разобрано **31 323 файла**.
 
 Каждый комплект привязан к коммиту апстрима, несёт подпись Ed25519 и CBOM в формате CycloneDX и сделан до того,
 как кто-либо за это заплатил. Смысл публикации в том, что ни одной цифре выше верить не нужно.
 
 **CBOM.** `cbom.cdx.json` в каждом комплекте — инвентарь этого аудита в формате CycloneDX 1.7. Файлов 81, компонентов в
-них 2 107, мест в коде 6 823. Один компонент — одна вещь: алгоритм с набором параметров, протокол, сертификат, ключ
+них 2 108, мест в коде 6 887. Один компонент — одна вещь: алгоритм с набором параметров, протокол, сертификат, ключ
 или библиотека с адресом пакета. Места лежат в `evidence.occurrences`. Компонент означает, что код называет алгоритм, а
 не что программа им пользуется. Движок, который читает код, не опубликован; файлы CBOM открыты под лицензией MIT.
 25 декабря 2026 года все они записаны заново из сохранённых инвентарей, а комплекты подписаны заново; отчётов это не
@@ -1165,12 +1212,29 @@ payload и сверяет ключ каждого комплекта с `PUBLIC-
 **Постквантовая соподпись.** Комплекты, подписанные с 13 ноября 2026 года, несут и подпись ML-DSA-65 (FIPS 204)
 над тем же payload; `verify.py` проверяет её встроенной реализацией на чистом Python (сверена со всеми 30 векторами
 NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в корне (`dbd4e297b3213d1d`). С 25 декабря 2026 года, когда
-все комплекты подписаны заново вместе с CBOM, она есть у каждого. У `audits/lottery-demo` и `audits/nitro` она стоит на комплекте
+все комплекты подписаны заново вместе с CBOM, она есть у каждого. У `audits/lottery-demo` она стоит на комплекте
 и так покрывает все его файлы, а прежний файл подписи самого отчёта несёт только Ed25519. Проверка зависимостей по OSV.dev до 12 ноября брала
 не больше 1000 закреплённых пакетов и не говорила об остальных; теперь до 5000, остаток назван в покрытии. Находок
 по бюллетеням в этих комплектах стало 1 454 вместо 433; инвентаризация не изменилась, кроме одной
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору
-1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). На прежнем пределе остаётся: `audits/nitro`.
+1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). Последним на прежнем пределе
+оставался `audits/nitro`, до перевыпуска 29 декабря.
+
+**Перевыпуск 29 декабря: `nitro` и семь серьёзных находок, которые не подтвердились.** Отчёт по `nitro`, стоявший
+здесь с 28 октября, сделан движком 1.2.0. Из 9 его критических и высоких находок не подтвердились 7. Четыре были неверны сами по себе: уведомление о том, что пакет
+`wee_alloc`, возможно, больше не поддерживают (критическая: такую оценку ему даёт база GitHub, хотя
+об уязвимости в нём не сообщается, только об открытых проблемах, в том числе об утечках памяти);
+отключённая проверка TLS-сертификата в `arbnode/dataposter/config/config.go` (высокая: строка стоит в `TestDataPosterConfig` для
+тестов, в рабочей настройке проверка включена); два бюллетеня об отказе в обслуживании go-ethereum 1.16.2 (высокие: `go.mod`
+заменяет эту версию форком из подмодуля, а он уже 1.17.4). Ещё три (высокие) называют версии, которые в lock-файле есть, но код не
+собирается или не выполняется: `quinn-proto` 0.11.14 (два бюллетеня) просит только `reqwest`, и только с HTTP/3, а пакета `h3` в
+lock-файлах нет; `tar` 0.4.44 нужен одной функции сборочного скрипта форка wasmer, которая распаковывает V8, а её опция выключена.
+Кто ссылался на тот отчёт, пусть возьмёт этот. Остальные две (`ruzstd` 0.8.2 и `p3-challenger`) остались
+с той же оценкой. Новый комплект сделан движком 1.62.1 на том же коммите; область аудита теперь
+известна и записана. Критических 1 → **0**, высоких 8 → **4**: OSV.dev опрошен обо всех 2 426 закреплённых пакетах, а не о первых
+1000. 155 бюллетеней из 273 аналитик отнёс к справочным, причины — в `triage.yaml`. Строк инвентаризации 108 → **170**, по Шору 13 → **26**;
+итог портфеля 4 503 → **4 565** и 2 290 → **2 303**. Таблица — в английском разделе, все находки «до и после» — в
+[reports/REISSUE-2026-12-29.md](reports/REISSUE-2026-12-29.md).
 
 **Обновление 28 декабря: `jade` после исправления Blockstream.** Отчёт от 25 декабря называл три открытых бюллетеня в
 программах, которые пользователь Jade запускает на компьютере. На следующий день Blockstream обновил оба пакета в ветке master

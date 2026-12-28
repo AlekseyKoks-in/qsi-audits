@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:7b8fc40e-18d0-4648-82e3-5fd1a4a5aa66",
+  "serialNumber": "urn:uuid:7f763c27-525d-450d-8d4b-d7a3e6dbe012",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T09:10:13Z",
+    "timestamp": "2026-12-28T21:14:52Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -16,7 +16,7 @@
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.58.1"
+          "version": "1.62.1"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "properties": [
         {
           "name": "qsi:engine_version",
-          "value": "1.2.0"
+          "value": "1.62.1"
         },
         {
           "name": "qsi:permalink_template",
@@ -46,7 +46,7 @@
     "properties": [
       {
         "name": "qsi:inventory_rows",
-        "value": "108"
+        "value": "170"
       }
     ]
   },
@@ -108,12 +108,22 @@
           {
             "location": "cmd/anytrusttool/main.go",
             "line": 9,
-            "additionalContext": "source code (1 reference(s))"
+            "additionalContext": "source code (2 reference(s))"
           },
           {
             "location": "cmd/nitro/nitro.go",
             "line": 8,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "cmd/util/keystore.go",
+            "line": 27,
             "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "daprovider/referenceda/provider_factory.go",
+            "line": 69,
+            "additionalContext": "source code (2 reference(s))"
           },
           {
             "location": "util/signature/datasigner.go",
@@ -239,9 +249,44 @@
       "evidence": {
         "occurrences": [
           {
+            "location": "cmd/anytrusttool/main.go",
+            "line": 138,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "cmd/nitro/nitro.go",
+            "line": 91,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "cmd/util/keystore.go",
+            "line": 39,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
             "location": "crates/caller-env/src/arbcrypto.rs",
             "line": 5,
             "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "daprovider/anytrust/key_utils.go",
+            "line": 115,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "daprovider/anytrust/signature_verifier.go",
+            "line": 59,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "daprovider/anytrust/store_signing.go",
+            "line": 24,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "daprovider/referenceda/certificate.go",
+            "line": 110,
+            "additionalContext": "source code (2 reference(s))"
           },
           {
             "location": "nitro-reth/crates/arb-primitives/src/signed_tx.rs",
@@ -249,9 +294,29 @@
             "additionalContext": "source code (1 reference(s))"
           },
           {
-            "location": "nitro-reth/crates/arb-test-harness/src/messaging/signed_tx.rs",
-            "line": 3,
+            "location": "timeboost/bid_validator.go",
+            "line": 454,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "timeboost/types.go",
+            "line": 255,
             "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "util/signature/datasigner.go",
+            "line": 16,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "util/signature/verifier.go",
+            "line": 98,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "wavmio/common.go",
+            "line": 28,
+            "additionalContext": "source code (1 reference(s))"
           }
         ]
       },
@@ -440,7 +505,7 @@
           {
             "location": "daprovider/anytrust/redis_storage_service.go",
             "line": 8,
-            "additionalContext": "source code (1 reference(s))"
+            "additionalContext": "source code (3 reference(s))"
           },
           {
             "location": "util/signature/simple_hmac.go",
@@ -491,6 +556,62 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "timeboost/sequencer_endpoint_manager.go",
+            "line": 160,
+            "additionalContext": "JOSE/JWT alg HS256"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "algorithmFamily": "HMAC",
+          "parameterSetIdentifier": "SHA-256",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        },
+        "oid": "1.2.840.113549.2.9"
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "grover_margin"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "source_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "hmac"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "outside"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "recommended"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "medium"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "crypto/algorithm/keccak-256",
       "name": "Keccak-256",
       "evidence": {
@@ -501,9 +622,64 @@
             "additionalContext": "source code (3 reference(s))"
           },
           {
+            "location": "arbnode/delay_buffer.go",
+            "line": 97,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "arbnode/delayed.go",
+            "line": 208,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
             "location": "arbnode/mel/messages.go",
             "line": 56,
             "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "arbnode/mel/messages.go",
+            "line": 65,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "arbnode/mel/runner/database.go",
+            "line": 219,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "arbnode/mel/runner/extraction/delayed_message_lookup.go",
+            "line": 88,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "arbnode/mel/runner/extraction/message_extraction_function.go",
+            "line": 189,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "arbnode/mel/runner/recording/receipt_recorder.go",
+            "line": 48,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "arbnode/mel/runner/recording/tx_recorder.go",
+            "line": 137,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "arbnode/mel/state.go",
+            "line": 78,
+            "additionalContext": "source code (9 reference(s))"
+          },
+          {
+            "location": "arbos/arbostypes/incomingmessage.go",
+            "line": 234,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "arbos/arbostypes/messagewithmeta.go",
+            "line": 23,
+            "additionalContext": "source code (1 reference(s))"
           },
           {
             "location": "arbos/l1pricing/l1pricing.go",
@@ -511,9 +687,29 @@
             "additionalContext": "source code (4 reference(s))"
           },
           {
+            "location": "arbos/l1pricing/l1pricing.go",
+            "line": 565,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
             "location": "arbos/merkleAccumulator/merkleAccumulator.go",
             "line": 80,
             "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "arbos/merkleAccumulator/merkleAccumulator.go",
+            "line": 87,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "arbos/parse_l2.go",
+            "line": 45,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "arbos/programs/testcompile.go",
+            "line": 463,
+            "additionalContext": "source code (1 reference(s))"
           },
           {
             "location": "arbos/retryables/retryable.go",
@@ -536,8 +732,48 @@
             "additionalContext": "source code (1 reference(s))"
           },
           {
+            "location": "bold/commitment/history/history.go",
+            "line": 256,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "bold/commitment/proof/inclusion/inclusion.go",
+            "line": 49,
+            "additionalContext": "source code (7 reference(s))"
+          },
+          {
+            "location": "bold/commitment/proof/prefix/prefix.go",
+            "line": 183,
+            "additionalContext": "source code (5 reference(s))"
+          },
+          {
+            "location": "bold/protocol/execution_state.go",
+            "line": 53,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "bold/protocol/interfaces.go",
+            "line": 133,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "bold/protocol/sol/edge_challenge_manager.go",
+            "line": 537,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "broadcaster/message/message.go",
+            "line": 89,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
             "location": "cmd/el-proxy/main.go",
             "line": 177,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "cmd/replay/main.go",
+            "line": 204,
             "additionalContext": "source code (1 reference(s))"
           },
           {
@@ -546,9 +782,19 @@
             "additionalContext": "smart contract"
           },
           {
+            "location": "crates/arbutil/src/crypto.rs",
+            "line": 17,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
             "location": "crates/arbutil/src/types.rs",
             "line": 34,
             "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "crates/caller-env/src/arbcrypto.rs",
+            "line": 85,
+            "additionalContext": "source code (1 reference(s))"
           },
           {
             "location": "crates/caller-env/src/arbcrypto.rs",
@@ -558,6 +804,11 @@
           {
             "location": "crates/caller-env/src/wavmio.rs",
             "line": 165,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/caller-env/src/wavmio.rs",
+            "line": 166,
             "additionalContext": "source code (1 reference(s))"
           },
           {
@@ -572,12 +823,27 @@
           },
           {
             "location": "crates/prover/src/machine.rs",
+            "line": 1000,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/prover/src/machine.rs",
             "line": 3398,
             "additionalContext": "source code (1 reference(s))"
           },
           {
             "location": "crates/prover/src/utils.rs",
             "line": 81,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/prover/src/value.rs",
+            "line": 442,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "crates/prover/src/wavm.rs",
+            "line": 635,
             "additionalContext": "source code (1 reference(s))"
           },
           {
@@ -591,9 +857,24 @@
             "additionalContext": "source code (1 reference(s))"
           },
           {
+            "location": "daprovider/anytrust/tree/tree.go",
+            "line": 52,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "daprovider/anytrust/util/util.go",
+            "line": 234,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
             "location": "daprovider/data_streaming/signing.go",
             "line": 24,
             "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "daprovider/referenceda/reference_reader.go",
+            "line": 106,
+            "additionalContext": "source code (1 reference(s))"
           },
           {
             "location": "execution/gethexec/classicMessage.go",
@@ -601,8 +882,28 @@
             "additionalContext": "source code (1 reference(s))"
           },
           {
+            "location": "execution/gethexec/classicMessage_testhelpers.go",
+            "line": 25,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
             "location": "execution/gethexec/eventfilter/eventfilter.go",
             "line": 285,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "execution/nodeinterface/node_interface.go",
+            "line": 335,
+            "additionalContext": "source code (6 reference(s))"
+          },
+          {
+            "location": "mel-replay/delayed_message_db.go",
+            "line": 82,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "mel-replay/mel-replay.go",
+            "line": 21,
             "additionalContext": "source code (1 reference(s))"
           },
           {
@@ -706,21 +1007,6 @@
             "additionalContext": "source code (1 reference(s))"
           },
           {
-            "location": "nitro-reth/crates/arb-test-harness/src/messaging/mod.rs",
-            "line": 63,
-            "additionalContext": "source code (1 reference(s))"
-          },
-          {
-            "location": "nitro-reth/crates/arb-test-harness/src/messaging/signed_tx.rs",
-            "line": 243,
-            "additionalContext": "source code (1 reference(s))"
-          },
-          {
-            "location": "nitro-reth/crates/arb-test-utils/src/db.rs",
-            "line": 48,
-            "additionalContext": "source code (1 reference(s))"
-          },
-          {
             "location": "nitro-reth/crates/arbos-types/src/message_with_meta.rs",
             "line": 24,
             "additionalContext": "source code (1 reference(s))"
@@ -756,13 +1042,83 @@
             "additionalContext": "source code (1 reference(s))"
           },
           {
+            "location": "staker/bold/bold_state_provider.go",
+            "line": 314,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "staker/legacy/assertion.go",
+            "line": 42,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "staker/legacy/block_challenge_backend.go",
+            "line": 187,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "staker/legacy/l1_validator.go",
+            "line": 533,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "staker/legacy/rollup_watcher.go",
+            "line": 262,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
             "location": "timeboost/auctioneer.go",
             "line": 72,
             "additionalContext": "source code (1 reference(s))"
           },
           {
             "location": "timeboost/types.go",
+            "line": 75,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "timeboost/types.go",
             "line": 246,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "util/merkletree/merkleTree.go",
+            "line": 70,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "util/signature/sign_verify.go",
+            "line": 74,
+            "additionalContext": "source code (2 reference(s))"
+          },
+          {
+            "location": "util/signature/simple_hmac.go",
+            "line": 123,
+            "additionalContext": "source code (3 reference(s))"
+          },
+          {
+            "location": "util/signature/verifier.go",
+            "line": 86,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "validator/execution_state.go",
+            "line": 57,
+            "additionalContext": "source code (4 reference(s))"
+          },
+          {
+            "location": "validator/proofenhancement/readpreimage_proof_enhancer.go",
+            "line": 69,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "validator/proofenhancement/validatecertificate_proof_enhancer.go",
+            "line": 62,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "wavmio/native.go",
+            "line": 73,
             "additionalContext": "source code (1 reference(s))"
           }
         ]
@@ -975,6 +1331,82 @@
       ]
     },
     {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519mlkem768",
+      "name": "X25519MLKEM768",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "arbnode/dataposter/externalsigner/client.go",
+            "line": 21,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "arbnode/dataposter/externalsignertest/externalsignertest.go",
+            "line": 118,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "broadcastclient/broadcastclient.go",
+            "line": 289,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          },
+          {
+            "location": "cmd/mockexternalsigner/mockexternalsigner.go",
+            "line": 88,
+            "additionalContext": "TLS key exchange: Go crypto/tls default (X25519MLKEM768 since Go 1.24; CurvePreferences not set)"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "qsi:quantum_status",
+          "value": "hybrid"
+        },
+        {
+          "name": "qsi:classical_status",
+          "value": "ok"
+        },
+        {
+          "name": "qsi:source",
+          "value": "tls_code"
+        },
+        {
+          "name": "qsi:registry_id",
+          "value": "x25519mlkem768"
+        },
+        {
+          "name": "qsi:cnsa2",
+          "value": "conditional"
+        },
+        {
+          "name": "qsi:itsp40111",
+          "value": "unconfirmed"
+        },
+        {
+          "name": "qsi:itsp40062",
+          "value": "tls_group:deferred"
+        },
+        {
+          "name": "qsi:confidence",
+          "value": "low"
+        }
+      ]
+    },
+    {
       "type": "library",
       "bom-ref": "pkg:cargo/curve25519-dalek@4.1.3",
       "name": "curve25519-dalek",
@@ -1044,7 +1476,7 @@
         },
         {
           "name": "qsi:library",
-          "value": "python-ecdsa"
+          "value": "RustCrypto ecdsa"
         },
         {
           "name": "qsi:confidence",
@@ -1090,45 +1522,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/jsonwebtoken@9.3.1",
-      "name": "jsonwebtoken",
-      "version": "9.3.1",
-      "purl": "pkg:cargo/jsonwebtoken@9.3.1",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "Cargo.lock"
-          },
-          {
-            "location": "nitro-reth/Cargo.lock"
-          }
-        ]
-      },
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "not_applicable"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:source",
-          "value": "dependencies"
-        },
-        {
-          "name": "qsi:library",
-          "value": "jsonwebtoken (Node)"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "high"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/k256",
       "name": "k256",
       "purl": "pkg:cargo/k256",
@@ -1145,10 +1538,6 @@
           {
             "location": "nitro-reth/Cargo.toml",
             "additionalContext": "requires 0.13"
-          },
-          {
-            "location": "nitro-reth/crates/arb-test-harness/Cargo.toml",
-            "additionalContext": "requires workspace"
           }
         ]
       },
@@ -1533,13 +1922,14 @@
         "crypto/algorithm/ecdsa-secp256k1-ecrecover",
         "crypto/algorithm/ed25519",
         "crypto/algorithm/hmac",
+        "crypto/algorithm/hmac-sha-256",
         "crypto/algorithm/keccak-256",
         "crypto/algorithm/sha-256",
         "crypto/algorithm/sha-512",
+        "crypto/algorithm/x25519mlkem768",
         "pkg:cargo/curve25519-dalek@4.1.3",
         "pkg:cargo/ecdsa@0.16.9",
         "pkg:cargo/ed25519-dalek@2.2.0",
-        "pkg:cargo/jsonwebtoken@9.3.1",
         "pkg:cargo/k256",
         "pkg:cargo/k256@0.13.4",
         "pkg:cargo/p256@0.13.2",
