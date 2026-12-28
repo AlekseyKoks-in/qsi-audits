@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:25926a76-ff83-4433-81bf-a8dcc3a0fe70",
+  "serialNumber": "urn:uuid:47574289-2d03-460a-8da3-6ad23e87e03e",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T09:09:06Z",
+    "timestamp": "2026-12-28T15:05:09Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -16,16 +16,16 @@
         {
           "type": "application",
           "name": "QSI",
-          "version": "1.58.1"
+          "version": "1.61.0"
         }
       ]
     },
     "component": {
       "type": "application",
       "bom-ref": "system",
-      "name": "jade @ a59d14c2b397",
-      "version": "a59d14c2b39715060e6721a309a7d49bedd3ee5b",
-      "purl": "pkg:github/blockstream/jade@a59d14c2b39715060e6721a309a7d49bedd3ee5b",
+      "name": "jade @ 2e8bb010d910",
+      "version": "2e8bb010d9108b3b599317dbcd226300ee5c0557",
+      "purl": "pkg:github/blockstream/jade@2e8bb010d9108b3b599317dbcd226300ee5c0557",
       "externalReferences": [
         {
           "type": "vcs",
@@ -35,18 +35,18 @@
       "properties": [
         {
           "name": "qsi:engine_version",
-          "value": "1.58.1"
+          "value": "1.61.0"
         },
         {
           "name": "qsi:permalink_template",
-          "value": "https://github.com/Blockstream/Jade/blob/a59d14c2b39715060e6721a309a7d49bedd3ee5b/{location}#L{line}"
+          "value": "https://github.com/Blockstream/Jade/blob/2e8bb010d9108b3b599317dbcd226300ee5c0557/{location}#L{line}"
         }
       ]
     },
     "properties": [
       {
         "name": "qsi:inventory_rows",
-        "value": "157"
+        "value": "160"
       }
     ]
   },
@@ -130,7 +130,7 @@
           },
           {
             "location": "components/libwally-core/upstream/include/wally_crypto.h",
-            "line": 865,
+            "line": 876,
             "additionalContext": "source code (2 reference(s))"
           },
           {
@@ -170,12 +170,12 @@
           },
           {
             "location": "components/libwally-core/upstream/src/secp256k1/src/modules/ellswift/main_impl.h",
-            "line": 534,
+            "line": 536,
             "additionalContext": "source code (1 reference(s))"
           },
           {
             "location": "components/libwally-core/upstream/src/wasm_package/src/functions.js",
-            "line": 206,
+            "line": 216,
             "additionalContext": "source code (3 reference(s))"
           },
           {
@@ -195,7 +195,7 @@
           },
           {
             "location": "main/wallet.c",
-            "line": 1447,
+            "line": 1453,
             "additionalContext": "source code (1 reference(s))"
           }
         ]
@@ -264,7 +264,7 @@
           },
           {
             "location": "components/libwally-core/upstream/include/wally.hpp",
-            "line": 760,
+            "line": 832,
             "additionalContext": "source code (5 reference(s))"
           },
           {
@@ -279,7 +279,7 @@
           },
           {
             "location": "components/libwally-core/upstream/src/psbt.c",
-            "line": 4677,
+            "line": 4900,
             "additionalContext": "source code (2 reference(s))"
           },
           {
@@ -353,7 +353,7 @@
           },
           {
             "location": "components/libwally-core/upstream/src/secp256k1/src/modules/ecdsa_adaptor/main_impl.h",
-            "line": 284,
+            "line": 291,
             "additionalContext": "source code (4 reference(s))"
           },
           {
@@ -373,7 +373,7 @@
           },
           {
             "location": "components/libwally-core/upstream/src/secp256k1/src/secp256k1.c",
-            "line": 393,
+            "line": 388,
             "additionalContext": "source code (19 reference(s))"
           },
           {
@@ -393,7 +393,7 @@
           },
           {
             "location": "components/libwally-core/upstream/src/wasm_package/src/functions.js",
-            "line": 198,
+            "line": 208,
             "additionalContext": "source code (5 reference(s))"
           },
           {
@@ -408,7 +408,7 @@
           },
           {
             "location": "main/wallet.c",
-            "line": 1133,
+            "line": 1139,
             "additionalContext": "source code (7 reference(s))"
           },
           {
@@ -418,7 +418,7 @@
           },
           {
             "location": "pinserver/server.py",
-            "line": 6,
+            "line": 7,
             "additionalContext": "source code (2 reference(s))"
           }
         ]
@@ -485,7 +485,7 @@
           },
           {
             "location": "components/libwally-core/upstream/src/internal.h",
-            "line": 33,
+            "line": 36,
             "additionalContext": "source code (1 reference(s))"
           },
           {
@@ -559,6 +559,11 @@
             "additionalContext": "source code (1 reference(s))"
           },
           {
+            "location": "components/libwally-core/upstream/src/secp256k1/include/secp256k1_silentpayments.h",
+            "line": 5,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
             "location": "components/libwally-core/upstream/src/secp256k1/include/secp256k1_surjectionproof.h",
             "line": 4,
             "additionalContext": "source code (1 reference(s))"
@@ -566,6 +571,11 @@
           {
             "location": "components/libwally-core/upstream/src/secp256k1/include/secp256k1_whitelist.h",
             "line": 10,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
+            "location": "components/libwally-core/upstream/src/secp256k1/src/hash.h",
+            "line": 13,
             "additionalContext": "source code (1 reference(s))"
           },
           {
@@ -614,6 +624,11 @@
             "additionalContext": "source code (1 reference(s))"
           },
           {
+            "location": "components/libwally-core/upstream/src/secp256k1/src/modules/silentpayments/main_impl.h",
+            "line": 9,
+            "additionalContext": "source code (1 reference(s))"
+          },
+          {
             "location": "components/libwally-core/upstream/src/secp256k1/src/precompute_ecmult.c",
             "line": 11,
             "additionalContext": "source code (1 reference(s))"
@@ -627,11 +642,6 @@
             "location": "components/libwally-core/upstream/src/secp256k1/src/secp256k1.c",
             "line": 20,
             "additionalContext": "source code (2 reference(s))"
-          },
-          {
-            "location": "components/libwally-core/upstream/src/secp256k1/src/util.h",
-            "line": 10,
-            "additionalContext": "source code (1 reference(s))"
           }
         ]
       },
@@ -706,7 +716,7 @@
           },
           {
             "location": "components/libwally-core/upstream/include/wally_bip32.h",
-            "line": 170,
+            "line": 172,
             "additionalContext": "source code (4 reference(s))"
           },
           {
@@ -716,7 +726,7 @@
           },
           {
             "location": "components/libwally-core/upstream/src/bip32.c",
-            "line": 378,
+            "line": 452,
             "additionalContext": "source code (8 reference(s))"
           },
           {
@@ -739,7 +749,7 @@
           },
           {
             "location": "main/otpauth.c",
-            "line": 696,
+            "line": 732,
             "additionalContext": "source code (3 reference(s))"
           },
           {
@@ -863,7 +873,7 @@
           },
           {
             "location": "components/libwally-core/upstream/src/secp256k1/src/modules/generator/main_impl.h",
-            "line": 266,
+            "line": 269,
             "additionalContext": "source code (9 reference(s))"
           },
           {
@@ -1267,13 +1277,13 @@
           },
           {
             "location": "components/libwally-core/upstream/src/psbt.c",
-            "line": 4692,
+            "line": 4915,
             "additionalContext": "source code (2 reference(s))"
           },
           {
             "location": "components/libwally-core/upstream/src/secp256k1/include/secp256k1_schnorrsig.h",
             "line": 82,
-            "additionalContext": "source code (8 reference(s))"
+            "additionalContext": "source code (6 reference(s))"
           },
           {
             "location": "components/libwally-core/upstream/src/secp256k1/include/secp256k1_schnorrsig_halfagg.h",
@@ -1282,13 +1292,13 @@
           },
           {
             "location": "components/libwally-core/upstream/src/secp256k1/src/modules/musig/session_impl.h",
-            "line": 621,
+            "line": 595,
             "additionalContext": "source code (1 reference(s))"
           },
           {
             "location": "components/libwally-core/upstream/src/secp256k1/src/modules/schnorrsig/main_impl.h",
             "line": 98,
-            "additionalContext": "source code (13 reference(s))"
+            "additionalContext": "source code (11 reference(s))"
           },
           {
             "location": "components/libwally-core/upstream/src/secp256k1/src/modules/schnorrsig_halfagg/main_impl.h",
@@ -1298,7 +1308,7 @@
           {
             "location": "components/libwally-core/upstream/src/sign.c",
             "line": 7,
-            "additionalContext": "source code (7 reference(s))"
+            "additionalContext": "source code (8 reference(s))"
           },
           {
             "location": "components/libwally-core/upstream/src/wasm_package/src/const.js",
@@ -1307,7 +1317,7 @@
           },
           {
             "location": "main/wallet.c",
-            "line": 1192,
+            "line": 1198,
             "additionalContext": "source code (1 reference(s))"
           }
         ]
@@ -1417,71 +1427,26 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "crypto/algorithm/sha-2",
-      "name": "SHA-2",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "components/esp32_bc-ur/src/sha2.h",
-            "additionalContext": "implemented in a file of this name"
-          }
-        ]
-      },
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "hash",
-          "algorithmFamily": "SHA-2",
-          "cryptoFunctions": [
-            "digest"
-          ]
-        }
-      },
-      "properties": [
-        {
-          "name": "qsi:quantum_status",
-          "value": "grover_reduced"
-        },
-        {
-          "name": "qsi:classical_status",
-          "value": "ok"
-        },
-        {
-          "name": "qsi:source",
-          "value": "source_code"
-        },
-        {
-          "name": "qsi:registry_id",
-          "value": "sha-2"
-        },
-        {
-          "name": "qsi:cnsa2",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:itsp40111",
-          "value": "parameter"
-        },
-        {
-          "name": "qsi:confidence",
-          "value": "low"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
       "bom-ref": "crypto/algorithm/sha-256",
       "name": "SHA-256",
       "evidence": {
         "occurrences": [
           {
-            "location": "components/esp32_bc-ur/src/sha2.c",
-            "line": 173,
+            "location": "components/cUR/src/sha256/sha256.c",
+            "line": 33,
             "additionalContext": "implementation constant: SHA-256 round constants K"
           },
           {
+            "location": "components/cUR/src/sha256/sha256.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
+            "location": "components/cUR/src/sha256/sha256_compat.h",
+            "additionalContext": "implemented in a file of this name; confidence low"
+          },
+          {
             "location": "components/libwally-core/upstream/src/ccan/ccan/crypto/sha256/sha256.c",
-            "line": 121,
+            "line": 92,
             "additionalContext": "implementation constant: SHA-256 round constants K"
           },
           {
@@ -1510,7 +1475,7 @@
           },
           {
             "location": "jade_ota.py",
-            "line": 122,
+            "line": 98,
             "additionalContext": "source code (2 reference(s))"
           },
           {
@@ -1588,7 +1553,7 @@
         "occurrences": [
           {
             "location": "components/libwally-core/upstream/src/ccan/ccan/crypto/sha512/sha512.c",
-            "line": 117,
+            "line": 169,
             "additionalContext": "implementation constant: SHA-512 round constants K"
           },
           {
@@ -2219,7 +2184,7 @@
         "occurrences": [
           {
             "location": "requirements.txt",
-            "line": 94,
+            "line": 101,
             "additionalContext": "requires ==3.20.0"
           }
         ]
@@ -2264,7 +2229,6 @@
         "crypto/algorithm/rsassa-pss",
         "crypto/algorithm/schnorr-bip-340",
         "crypto/algorithm/scrypt",
-        "crypto/algorithm/sha-2",
         "crypto/algorithm/sha-256",
         "crypto/algorithm/sha-512",
         "crypto/algorithm/shake256",

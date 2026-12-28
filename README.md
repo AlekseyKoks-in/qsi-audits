@@ -2,8 +2,8 @@
 
 61 audit bundles over **53 codebases**: a machine-readable inventory of every cryptographic
 primitive the scanner found, what it is used for, and what a quantum computer does to it. Across those codebases
-**4,500 inventory rows**, of which **2,288 fall to Shor's algorithm**, **30 are post-quantum** and
-**13 are hybrid** (post-quantum combined with classical), from **31,341 parsed files**. Those last two
+**4,503 inventory rows**, of which **2,290 fall to Shor's algorithm**, **30 are post-quantum** and
+**13 are hybrid** (post-quantum combined with classical), from **31,353 parsed files**. Those last two
 are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum", which was
 the two added together.
 
@@ -14,9 +14,9 @@ table to read before quoting any other number in this repository.
 
 | what the row rests on | rows | Shor-breakable |
 |---|---:|---:|
-| a line of source code | 2,551 | 1,686 |
+| a line of source code | 2,553 | 1,688 |
 | name of a dependency in a manifest | 884 | 0 |
-| name of a source file (low confidence) | 409 | 155 |
+| name of a source file (low confidence) | 410 | 155 |
 | the chain a wallet supports | 214 | 214 |
 | a deployed smart contract | 121 | 3 |
 | OpenPGP key committed to the repository | 119 | 119 |
@@ -25,7 +25,7 @@ table to read before quoting any other number in this repository.
 
 Two things in that table are worth saying out loud rather than leaving for a careful reader to notice.
 
-**155 of the 2,288 Shor-breakable rows rest on the name of a source file**, not on a line of
+**155 of the 2,290 Shor-breakable rows rest on the name of a source file**, not on a line of
 code. That signal exists because `trezor-firmware/crypto/pbkdf2.c` *defines* PBKDF2 instead of calling it, so no
 call-site pattern reaches it and the inventory missed it entirely — a file named after an algorithm is the project
 telling you what is in it. It is still weaker evidence than a call, the reports mark it `confidence: low`, and a
@@ -786,6 +786,21 @@ of OSV.dev on 25 December, so some advisories are newer than the reports they re
 
 All reports here were compared with the lock files of their commits. No other one mixes the two.
 
+## Update, 2026-12-28: `jade` after Blockstream's fix
+
+The report of 25 December named three open advisories in the programs that Jade's users run on a computer. Blockstream
+updated both packages on master the next day, in `64f351ba71de`: `certifi` 2026.4.22 to 2026.11.20 and `urllib3` 2.7.0 to
+2.8.1. The reference PIN server got the same versions. The bundle is now made from master of 27 December, `2e8bb010d910`,
+with engine 1.61.0, in the same language and risk profile, and signed three times.
+
+The three advisories are gone and no other is open. The 6 that the report still names concern 4 packages of the PIN
+server (Flask, Werkzeug, python-dotenv, setuptools). None applies to the way it uses them, and the signed report says why.
+What a quantum computer would break has not changed: 18 findings on RSA, ECDSA, ECDH and Schnorr. The inventory went from
+157 to 160 rows with the code that came in between the two commits.
+
+It is the first report here with a section on what breaking the listed keys would take: published estimates of qubits and
+time, each with its paper and its assumptions. The section names no year in which such a machine might exist.
+
 ## Institutional ledgers and bank-facing platforms
 
 A separate study, kept out of the totals above: Canton, Arc, Hyperledger Fabric and Besu, Corda and the Open Bank
@@ -817,7 +832,7 @@ These bundles use two of those three methods and **declare the third**: live net
 19 March 2027, so nobody can claim conformance to them yet.
 
 The memorandum's algorithm table names seven quantum-vulnerable algorithms and then adds "Other non-PQC
-Asymmetric Algorithms". Measured here, **38% of the 2,288 Shor-breakable rows fall only under
+Asymmetric Algorithms". Measured here, **38% of the 2,290 Shor-breakable rows fall only under
 that catch-all**, across 19 distinct algorithms, the largest being Ed25519 — which the memorandum never
 names. A tool built from the seven named algorithms finds RSA and ECDSA and misses the cryptography modern
 systems are actually built from. The full mapping, and the one gap this exercise found in my own registry (MQV,
@@ -828,14 +843,14 @@ the seventh named algorithm, which had no entry), are in
 On 27 October 2026 NIST published **IR 8547 in final form**, stricter than its 2024 draft: ECDSA, EdDSA, RSA and
 Diffie-Hellman are now deprecated after 2030 at every key size, not only at 112 bits. Measured here, that puts a
 2030 milestone on **355 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
-and up — and says nothing at all about the 608 secp256k1 rows, a curve NIST never approved; with the
-558 rows in families no NIST standard covers, about half of the exposure here (1,166 of 2,288 rows) sits outside NIST's dates.
+and up — and says nothing at all about the 610 secp256k1 rows, a curve NIST never approved; with the
+558 rows in families no NIST standard covers, about half of the exposure here (1,168 of 2,290 rows) sits outside NIST's dates.
 The split is section 3 of the same report.
 
 ## The CBOM files
 
 Every bundle has a `cbom.cdx.json`: the cryptographic inventory of that audit as a CycloneDX 1.7 CBOM. There are
-**81 files** here, with 2,108 components and 6,820 places in the code.
+**81 files** here, with 2,107 components and 6,823 places in the code.
 
 One component stands for one thing:
 
@@ -989,13 +1004,13 @@ exclude all 8 so nothing is counted twice.
 
 ## The Bitcoin self-custody slice
 
-Ten codebases, **1,081 inventory rows, 710 Shor-breakable**. This is the slice cited in grant
+Ten codebases, **1,084 inventory rows, 712 Shor-breakable**. This is the slice cited in grant
 applications, so it is here in full.
 
 | codebase | upstream | commit | files | inventory rows | Shor-breakable | post-quantum |
 |---|---|---|---:|---:|---:|---:|
 | `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 430 | 242 | 0 |
-| `jade` | Blockstream (Jade) | `a59d14c2b397` | 747 | 157 | 115 | 0 |
+| `jade` | Blockstream (Jade) | `2e8bb010d910` | 759 | 160 | 117 | 0 |
 | `libwally-core` | Blockstream (libwally) | `374df231d054` | 256 | 110 | 86 | 0 |
 | `krux` | Krux (selfcustody) | `9b3a4314a205` | 254 | 109 | 73 | 0 |
 | `trezor-firmware` | SatoshiLabs (Trezor) | `72489948b3c4` | 413 | 122 | 72 | 9 |
@@ -1019,7 +1034,7 @@ none.
 | `trustwallet-wallet-core` | Trust Wallet | `adf80f8bac98` | 1695 | 479 | 371 | 0 |
 | `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 430 | 242 | 0 |
 | `agave` | Anza (Solana) | `7700cb3128c1` | 1288 | 211 | 113 | 0 |
-| `jade` | Blockstream (Jade) | `a59d14c2b397` | 747 | 157 | 115 | 0 |
+| `jade` | Blockstream (Jade) | `2e8bb010d910` | 759 | 160 | 117 | 0 |
 | `librustzcash` | Electric Coin Company (Zcash) | `8672a4b2d60f` | 333 | 144 | 23 | 0 |
 | `monero` | Monero | `3fd0f88c20f5` | 1169 | 143 | 99 | 0 |
 | `zebra` | Zcash Foundation | `147a6a8bf7d3` | 411 | 136 | 58 | 0 |
@@ -1127,14 +1142,14 @@ that is the most useful message I can get — the two corrections above both beg
 
 Подписанные комплекты аудита (61) по **53 кодовым базам**: машиночитаемая инвентаризация
 криптографических примитивов — какой алгоритм, где, для чего, и что с ним делает квантовый компьютер. Всего
-**4 500 строк инвентаризации**, из них **2 288 ломает алгоритм Шора**, и **30 уже
-постквантовых**; разобрано **31 341 файл**.
+**4 503 строки инвентаризации**, из них **2 290 ломает алгоритм Шора**, и **30 уже
+постквантовых**; разобрано **31 353 файла**.
 
 Каждый комплект привязан к коммиту апстрима, несёт подпись Ed25519 и CBOM в формате CycloneDX и сделан до того,
 как кто-либо за это заплатил. Смысл публикации в том, что ни одной цифре выше верить не нужно.
 
 **CBOM.** `cbom.cdx.json` в каждом комплекте — инвентарь этого аудита в формате CycloneDX 1.7. Файлов 81, компонентов в
-них 2 108, мест в коде 6 820. Один компонент — одна вещь: алгоритм с набором параметров, протокол, сертификат, ключ
+них 2 107, мест в коде 6 823. Один компонент — одна вещь: алгоритм с набором параметров, протокол, сертификат, ключ
 или библиотека с адресом пакета. Места лежат в `evidence.occurrences`. Компонент означает, что код называет алгоритм, а
 не что программа им пользуется. Движок, который читает код, не опубликован; файлы CBOM открыты под лицензией MIT.
 25 декабря 2026 года все они записаны заново из сохранённых инвентарей, а комплекты подписаны заново; отчётов это не
@@ -1156,6 +1171,15 @@ NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в �
 по бюллетеням в этих комплектах стало 1 454 вместо 433; инвентаризация не изменилась, кроме одной
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору
 1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). На прежнем пределе остаётся: `audits/nitro`.
+
+**Обновление 28 декабря: `jade` после исправления Blockstream.** Отчёт от 25 декабря называл три открытых бюллетеня в
+программах, которые пользователь Jade запускает на компьютере. На следующий день Blockstream обновил оба пакета в ветке master
+(`64f351ba71de`): `certifi` 2026.4.22 → 2026.11.20, `urllib3` 2.7.0 → 2.8.1; те же версии получил образцовый PIN-сервер. Комплект сделан
+заново по состоянию master на 27 декабря, `2e8bb010d910`, движком 1.61.0. Эти бюллетени ушли, других открытых нет. Ещё 6 касаются
+4 пакетов PIN-сервера и не применимы, причина стоит в подписанном отчёте. То, что сломает квантовый компьютер, осталось
+прежним: 18 находок по RSA, ECDSA, ECDH и Schnorr. Строк инвентаризации 157 → 160: между коммитами добавился код.
+Это первый отчёт здесь с разделом о том, сколько стоила бы атака на найденные ключи: опубликованные оценки числа кубитов и времени, у каждой
+названы работа и допущения. Год появления такой машины раздел не называет.
 
 **Исправление 25 декабря: инструменты разработчиков среди уязвимых пакетов продукта.** Бюллетени пакетов, которые
 поставляются с продуктом, отчёт перечисляет по одному, а бюллетени инструментов разработки — одной сводкой. В восьми отчётах они
@@ -1296,7 +1320,7 @@ SPHINCS+ и ML-DSA сканер читал как Ed25519: в `trezor-vendored-c
 версии тех же аудитов, а `trezor-vendored-crypto` — подаудит вложенного каталога внутри `trezor-firmware`. В
 итогах они исключены, иначе портфель считал бы себя дважды.
 
-**Срез самостоятельного хранения биткоина:** десять кодовых баз, **1 081 строка, 710 ломает Шор**. Та же
+**Срез самостоятельного хранения биткоина:** десять кодовых баз, **1 084 строки, 712 ломает Шор**. Та же
 криптография лежит в трёх разных местах — Jade вносит исходники libwally в своё дерево, Krux подключает `embit`
 как git-подмодуль, SeedSigner — тот же `embit` как релиз с PyPI с замком по хешу, — поэтому аудит, не прошедший
 по закреплению, объявляет биткоин-подписанта чистым. И три самых рекомендуемых аппаратных кошелька разошлись: у
