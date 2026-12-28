@@ -115,6 +115,48 @@ def database(blocks=(), votes=(), *keys, client="Lighthouse", root=MAINNET, besi
     return create
 
 
+def pg_dump(blocks=(), votes=(), *keys, form="COPY", root=MAINNET, floor=None, database="", schema="public", without=()):
+    """Web3Signer's record as pg_dump 16 writes it: in COPY blocks, or in INSERT commands with "INSERT". Its migrations, src/main/resources/migrations/
+    postgresql of Consensys/web3signer, define the tables. ``floor``: the low watermark of every key as (slot, source, target)."""
+    keys = keys or (hexes(3, 96),)
+    numbers = range(1, len(keys) + 1)
+    signed_root = [None, *(hexes(400 + m) for m in range(1, 9))]
+    tables = {
+        "low_watermarks": (("validator_id", "slot", "target_epoch", "source_epoch"), [(i, floor[0], floor[2], floor[1]) for i in numbers if floor]),
+        "metadata": (("id", "genesis_validators_root", "high_watermark_epoch", "high_watermark_slot"), [(1, root[2:], None, None)]),
+        "signed_attestations": (("validator_id", "source_epoch", "target_epoch", "signing_root", "id"), [(i, s, t, signed_root[m], 7) for s, t, m in votes for i in numbers]),
+        "signed_blocks": (("validator_id", "slot", "signing_root", "id"), [(i, s, signed_root[m], 7) for s, m in blocks for i in numbers]),
+        "validators": (("id", "public_key", "enabled"), [(i, key, True) for i, key in zip(numbers, keys)])}
+
+    def value(v):
+        if form == "COPY":
+            return r"\N" if v is None else "t" if v is True else rf"\\x{v}" if isinstance(v, str) else str(v)
+        return "NULL" if v is None else "true" if v is True else rf"'\x{v}'" if isinstance(v, str) else str(v)
+    out = [f"--\n-- PostgreSQL database dump\n--\n\n{database and chr(92) + 'connect ' + database}\n\nSET client_encoding = 'UTF8';\n\n"
+           f"CREATE FUNCTION {schema}.upsert_validators() RETURNS TABLE(id integer)\n    LANGUAGE plpgsql\n    AS $$\nBEGIN\n"
+           f"INSERT INTO validators (public_key)\nVALUES (it);\nEND;\n$$;\n\n"]
+    out += [f"CREATE TABLE {schema}.{table} (\n" + ",\n".join(f"    {c} {'bytea' if c in ('public_key', 'signing_root') else 'numeric(20,0)'}" for c in columns) + "\n);\n\n"
+            for table, (columns, _) in tables.items()]
+    for table, (columns, rows) in tables.items():
+        if table in without:
+            continue
+        out.append(f"--\n-- Data for Name: {table}; Type: TABLE DATA; Schema: {schema}; Owner: postgres\n--\n\n")
+        if form == "COPY":
+            out.append(f"COPY {schema}.{table} ({', '.join(columns)}) FROM stdin;\n" + "".join("\t".join(map(value, row)) + "\n" for row in rows) + "\\.\n\n\n")
+        else:
+            out += [f"INSERT INTO {schema}.{table} VALUES ({', '.join(map(value, row))});\n" for row in rows]
+    return "".join(out) + "--\n-- PostgreSQL database dump complete\n--\n\n"
+
+
+def write(path, data):
+    with open(path, "wb") as fh:
+        fh.write(data)
+
+
+def gzipped(text, end=None):
+    return lambda path: write(path, gzip.compress(text.encode())[:end])
+
+
 def teku(block, source, target, root=MAINNET):
     """slashprotection/<key>.yml: the last block and attestation, null for never."""
     return (f'---\ngenesisValidatorsRoot: "{root}"\nlastSignedBlockSlot: {block}\nlastSignedAttestationSourceEpoch: {source}\n'
@@ -200,6 +242,7 @@ class LeafcheckTest(unittest.TestCase):
         self.assertFalse([w for w in ("host-7", "backup", ".json", "m/5326") if w in out])
         counts = json.loads(out)
         self.assertEqual((counts["bls_keys"], counts["bls_keys_in_several_keystores"], counts["leanxmss_keystores"]), (1, 1, {"validator, mainnet": 2}))
+        self.assertEqual(counts["leafcheck"], leafcheck.__version__)
 
     def test_bls_keys_missing_from_the_slashing_history_are_noted(self):
         files = {"a.json": bls(3), "b.json": bls(4), "h.json": history((hexes(3, 96), []), version="5")}
@@ -216,7 +259,7 @@ class LeafcheckTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("LOW: An older slashing-protection history lies beside a newer one (2)", out)
         self.assertIn("\n  backup/history.json: last attestation epoch 401,200 (2025-10-19); export/history.json: last attestation epoch "
-                      "497,972 (2026-12-23); keys: 2\n", out)
+                      f"497,972 (2026-12-23); keys: 2 (0x{two[0][:8]}…, 0x{two[1][:8]}…)\n", out)
         self.assertIn("BLS keys in more than one keystore file: 1 (1 in backup, host). Settle", out)
         self.assertRegex(out, r"\nFiles are named from \S")
         counts = json.loads(self.run_on(files, "--counts")[1])
@@ -257,12 +300,65 @@ class LeafcheckTest(unittest.TestCase):
             ("another key", {"b/s.sqlite": database(*old, other), "h/s.sqlite": database(*new)}, []),
             ("another network", {"b/s.sqlite3": database(*old, client="Nimbus", root=HOODI), "h/s.json": signed(*new)}, []),
             ("another program's database", {"b/s.sqlite": other_program}, []),
+            ("two dumps of Web3Signer", {"b/w3s.sql": pg_dump(*old), "h/w3s.sql": pg_dump(*new)}, ["bls_old"]),
+            ("dumps of one day in two forms", {"b/w3s.sql": pg_dump(*new, form="INSERT"), "h/w3s.sql": pg_dump(*new)}, []),
+            ("a compressed dump and an export", {"b/w3s.sql.gz": gzipped(pg_dump(*old)), "e/today.json": signed(*new)}, ["bls_old"]),
+            ("a dump and the client the keys moved to", {"b/w3s.sql": pg_dump(*new), "h/s.sqlite": database(*new)}, []),
+            ("a dump that knows another block", {"b/w3s.sql": pg_dump([(900, 5)], [(28, 29, 3)]), "h/s.sqlite": database(*new)}, ["signed_twice"]),
+            ("a dump whose blocks have no signing root", {"b/w3s.sql": pg_dump([(900, 0)], [(28, 29, 0)]), "h/s.sqlite": database(*new)}, []),
+            ("a dump from another network", {"b/w3s.sql": pg_dump(*old, root=HOODI), "h/s.json": signed(*new)}, []),
         ]:
             with self.subTest(name):
                 code, out = self.run_on(files, "--json")
                 found = json.loads(out)
                 self.assertEqual(([f["kind"] for f in found["findings"]], code, found["not_read"]), (expected, 1 if expected else 0, []))
                 self.assertFalse(re.search("[0-9a-f]{40}", out), "a key in the report")
+
+    def test_a_dump_of_all_databases_holds_a_history_for_each_signer(self):
+        """pg_dumpall. The key moved from one signer to the other, whose record knows less."""
+        old, new = ([(100, 1)], [(8, 9, 1)]), ([(100, 1), (900, 2)], [(8, 9, 1), (28, 29, 3)])
+        text = ("--\n-- PostgreSQL database cluster dump\n--\n\n" + pg_dump(*old, database="holesky_old") + pg_dump(*new, database="signer")
+                + "--\n-- PostgreSQL database cluster dump complete\n--\n\n")
+        code, out = self.run_on({"all.sql": text})
+        self.assertEqual(code, 1)
+        self.assertIn("all.sql (database holesky_old): last attestation epoch 9 (2020-12-01); all.sql (database signer): last attestation epoch 29 ", out)
+        self.assertIn(f"keys: 1 (0x{hexes(3, 96)[:8]}…)", out)
+        self.assertIn("signing histories 2,", out)
+
+    def test_a_dump_with_something_missing_is_named(self):
+        new = [(100, 1), (900, 2)], [(8, 9, 1), (28, 29, 3)]
+        whole = pg_dump(*new)
+        cut = "this PostgreSQL dump ends before its closing line"
+        for name, text, keys, said in [
+            ("whole", whole, 1, []),
+            ("cut within the last line", whole[:-30], 1, [cut]),
+            # Half a signing root would read as a second message for the epoch: the row in which the file ends is left out.
+            ("cut within an attestation", whole[:whole.index(hexes(403)) + 9], 0, [cut, "this dump of a signing database has no rows of validators, signed_blocks"]),
+            ("cut within the archive", gzipped(whole, end=-12), 1, [cut]),
+            ("without the keys", pg_dump(*new, without=("validators",)), 0, ["this dump of a signing database has no rows of validators"]),
+            ("without the attestations", pg_dump(*new, without=("signed_attestations",)), 1, ["this dump of a signing database has no rows of signed_attestations"]),
+            ("a key in the old form of bytea", whole.replace(rf"\\x{hexes(3, 96)}", r"\\021"), 0, ["rows of this signing database that could not be read: 5"]),
+            ("written by Windows PowerShell", lambda path: write(path, whole.encode("utf-16")), 0, ["a PostgreSQL dump in UTF-16"]),
+            ("another program's", whole.replace("signed_blocks", "blocks").replace("signed_attestations", "attestations"), 0, []),
+        ]:
+            with self.subTest(name):
+                out = json.loads(self.run_on({"w3s.sql": text}, "--json")[1])
+                self.assertEqual(out["counts"]["bls_keys_in_histories"], keys)
+                self.assertEqual([line[len("w3s.sql: "):][:len(start)] for line, start in zip(out["not_read"], said)], said)
+                self.assertEqual((len(out["not_read"]), out["findings"], out["not_opened"]), (len(said), [], {}))
+
+    def test_a_raised_watermark_is_noted(self):
+        """After web3signer eth2 watermark-repair a restored record refuses what it has forgotten."""
+        new = [(900, 2)], [(28, 29, 3)]
+        said = "watermarks above the last signature: w3s.sql: epoch 497,972, keys: 1. A signer restored from such a file refuses"
+        self.assertIn(said, self.run_on({"w3s.sql": pg_dump(*new, floor=(15_935_104, 497_972, 497_972))})[1])
+        self.assertNotIn("watermarks", self.run_on({"w3s.sql": pg_dump(*new, floor=(900, 28, 29))})[1])
+
+    def test_a_dump_beyond_the_limit_keeps_the_newest_signatures(self):
+        with mock.patch.object(leafcheck, "SIGNATURES_MAX", 20):
+            text = pg_dump([(slot, 0) for slot in range(200)], [(e, e + 1, 0) for e in range(200)], hexes(3, 96), hexes(4, 96))
+            out = json.loads(self.run_on({"a.sql": text, "b.json": signed([(199, 0)], [(199, 200, 0)])}, "--json")[1])
+        self.assertEqual((out["findings"], out["not_read"]), ([], ["a.sql: more than 20 signatures: only the newest 2 of each key were compared one by one"]))
 
     def test_a_signing_database_with_other_tables_is_named(self):
         def tables(path):
@@ -315,6 +411,11 @@ class LeafcheckTest(unittest.TestCase):
         files = {f"{i:02}.json": '{"crypto": {"cipher": ' for i in range(23)}
         self.assertIn("and 3 more (--json lists them all)", self.run_on(files)[1])
 
+    def test_the_json_report_cuts_no_list_short(self):
+        files = {f"host{i}/k.json": bls(3) for i in range(8)}
+        self.assertIn("host4 and 3 more)", self.run_on(files)[1])
+        self.assertIn("host4, host5, host6, host7)", self.run_on(files, "--json")[1])
+
     def test_what_cannot_be_read_is_named(self):
         broken = history((K, [(5, 3)]))
         code, out = self.run_on({"a.json": erc8519(1) | {"scheme": "other"}, "b.json": '{"interchange_format_version"', "c.json": broken,
@@ -326,10 +427,7 @@ class LeafcheckTest(unittest.TestCase):
     def test_a_backup_that_is_not_opened_is_named(self):
         """An operator's backup is mostly an archive: passing over it without a word would read as an answer."""
         def raw(data):
-            def write(path):
-                with open(path, "wb") as fh:
-                    fh.write(data)
-            return write
+            return lambda path: write(path, data)
         files = {"backup/daily.tar.gz": raw(gzip.compress(b"x" * 90)), "backup/keys.zip": raw(b"PK\x03\x04" + bytes(30)),
                  "backup/host.tar": raw(b"a" * 257 + b"ustar" + bytes(250)), "offline/keys.age": raw(b"age-encryption.org/v1\n-> X25519"),
                  "offline/keys.txt": "-----BEGIN PGP MESSAGE-----\n", "teku/lib/teku.jar": raw(b"PK\x03\x04" + bytes(30)),
@@ -339,8 +437,8 @@ class LeafcheckTest(unittest.TestCase):
                  **{f"restic/{d}/0": "" for d in ("data", "index", "keys", "snapshots")}, "restic/config": raw(b"\x07\x91\0\x15"),
                  # Web3Signer's record: the data folder of the server, with a PG_VERSION for each database too, and what pg_dump writes.
                  "w3s/pgdata/PG_VERSION": "17\n", "w3s/pgdata/base/5/PG_VERSION": "17\n", "w3s/pgdata/base/16384/PG_VERSION": "17\n",
-                 "w3s/pgdata/global/pg_control": raw(bytes(90)), "w3s/a.dump": raw(b"PGDMP\x01\x10\0\x04"), "w3s/b.sql": "--\n-- PostgreSQL database dump\n--\n\n",
-                 "w3s/c.sql": raw(b"--\r\n-- PostgreSQL database cluster dump\r\n--\r\n"), "w3s/d/toc.dat": raw(b"PGDMP\x01\x10\0\x04"),
+                 "w3s/pgdata/global/pg_control": raw(bytes(90)), "w3s/a.dump": raw(b"PGDMP\x01\x10\0\x04"),
+                 "w3s/c.tar": raw(b"toc.dat".ljust(257, b"\0") + b"ustar" + bytes(250)), "w3s/d/toc.dat": raw(b"PGDMP\x01\x10\0\x04"),
                  "w3s/d/3412.dat.gz": raw(gzip.compress(b"1\t900\n")), "w3s/notes.sql": "-- how the PostgreSQL database dump is made\n",
                  "dirk/protection/MANIFEST": raw(b"Bdgr\0\0\0\x08"), "java/META-INF/MANIFEST": "Manifest-Version: 1.0\n"}
         code, out = self.run_on(files)
@@ -350,13 +448,14 @@ class LeafcheckTest(unittest.TestCase):
                      "repositories of Borg or restic: 2 (borg/config, restic/config). Restore a snapshot", "encrypted files: 2 (offline/keys.age, offline/keys.txt).",
                      "databases of Lodestar: 1 (lodestar/validator-db/CURRENT). Export the history (EIP-3076)",
                      "databases of Prysm's full store: 1 (prysm/validator.db). Export the history (EIP-3076)",
-                     "PostgreSQL databases: 5 (w3s/a.dump, w3s/b.sql, w3s/c.sql, w3s/d/toc.dat, w3s/pgdata/PG_VERSION). What is inside was not compared. If Web3Signer",
+                     "archives of pg_dump: 3 (w3s/a.dump, w3s/c.tar, w3s/d/toc.dat). Turn each into text (pg_restore -f FILE.sql ARCHIVE) and run again",
+                     "data folders of a PostgreSQL server: 1 (w3s/pgdata/PG_VERSION). Only a server of the same version can read one. If Web3Signer",
                      "Badger databases: 1 (dirk/protection/MANIFEST). What is inside was not compared. If Dirk"):
             self.assertIn(line, out)
         shared = self.run_on(files, "--counts")[1]
         self.assertEqual(json.loads(shared)["not_opened"], {"archives": 3, "repositories of Borg or restic": 2, "encrypted files": 2,
                                                              "databases of Lodestar": 1, "databases of Prysm's full store": 1,
-                                                             "PostgreSQL databases": 5, "Badger databases": 1})
+                                                             "archives of pg_dump": 3, "data folders of a PostgreSQL server": 1, "Badger databases": 1})
         self.assertNotIn("backup", shared)
 
     def test_a_folder_that_cannot_be_listed_is_named(self):

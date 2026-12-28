@@ -32,19 +32,30 @@ python3 leafcheck.py /path/to/validators /path/to/backup /path/to/exports
 ```
 
 Put everything that belongs to the same keys on the command line: it can only compare what it sees. The full report is
-for you. It names files, slots and epochs; a block slot leads to the validator that proposed there, and some clients put
-a public key into a file name. Its last section, "Not read", names what was there and was not compared: look at it before
-you trust an empty report.
+for you. It names files, slots, epochs and the first digits of the keys concerned; a block slot leads to the validator
+that proposed there, and some clients put a public key into a file name. Its last section, "Not read", names what was
+there and was not compared: look at it before you trust an empty report.
 
 ```
 python3 leafcheck.py --counts /path/to/validators /path/to/backup
 ```
 
-prints only numbers: no file, key or host name. Share that one if someone asks. `--json` prints the full report for a
-script.
+prints only numbers and the version of `leafcheck`: no file, key or host name. Share that one if someone asks. `--json`
+prints the full report for a script.
 
 Exit code: 0 nothing found, 1 something found, 2 not run. Tested on Python 3.13; the code uses nothing newer than
 Python 3.9.
+
+**With Web3Signer**, point it at a text dump of the PostgreSQL database, the copy you would restore from:
+
+```
+pg_dump -f web3signer.sql web3signer
+```
+
+Text is what `pg_dump` and `pg_dumpall` write by default, and a dump compressed with gzip is read as it is. An archive
+(`-Fc`, `-Fd`, `-Ft`) becomes text with `pg_restore -f web3signer.sql ARCHIVE`. Web3Signer removes records older than 250
+epochs unless told otherwise, so a dump holds the end of each history. That is enough to say which copy is behind. Two
+messages that contradict each other show up only while both records are there.
 
 ## What it finds
 
@@ -81,7 +92,8 @@ In registration requests, before they are sent:
 | The chain would drop the request without an error: a consolidation into itself or into a validator that is consolidated too | medium |
 | A sweep threshold outside 32 to 2,048 ETH or a VRF root of zero | medium |
 
-Notes, not findings: the day each slashing-protection history ends; today's BLS keys that are in more than one keystore
+Notes, not findings: the day each slashing-protection history ends; a Web3Signer watermark set above the last signature,
+which keeps a restored signer from signing what it has forgotten; today's BLS keys that are in more than one keystore
 file, that are missing from these histories or that have no registration request here; which proofs were verified and for
 which network; leanXMSS keys without a signing history; histories that only one signer can import; keys that run out of
 leaves.
@@ -91,11 +103,12 @@ allows.
 
 ## Formats
 
-| File | Defined by | Status on 25 December 2026 |
+| File | Defined by | Status on 28 December 2026 |
 |---|---|---|
 | Slashing-protection export, interchange version 5 | EIP-3076 | last call |
 | `slashing_protection.sqlite` | the source code of Lighthouse, and of Grandine with tables of its own | in use |
 | `slashing_protection.sqlite3` | Nimbus's source code | in use |
+| Text dump of Web3Signer's PostgreSQL database, also compressed with gzip | the migrations in Web3Signer's source code | in use |
 | `slashprotection/<key>.yml` | Teku's source code | in use |
 | `slashing-protection/0x<key>.yaml` | Prysm's source code, minimal store | in use |
 | Keystore version 4 (BLS) | ERC-2335 | review |
@@ -112,12 +125,12 @@ Both keystore drafts call themselves version 5. `leafcheck` tells them apart by 
 - See a copy on another host.
 - Read a database that a client has open or did not close. It is named and skipped: stop the client, or export the
   history.
-- Read the databases of Prysm's full store, Lodestar, Web3Signer (PostgreSQL) and Dirk (Badger). They are named under
-  "Not read", a server's data folder and a `pg_dump` file alike: export the history (EIP-3076) and compare the exports.
+- Read the databases of Prysm's full store, Lodestar and Dirk (Badger), or the data folder of a PostgreSQL server. They
+  are named under "Not read": export the history (EIP-3076) or, for PostgreSQL, make a text dump.
 - Look into a folder that it may not list, or follow a link to another folder. The first is named under "Not read"; put
   the folder a link leads to on the command line.
-- Look into an archive, an encrypted file or a repository of Borg or restic. They are named under "Not read": unpack a
-  copy and compare that.
+- Look into an archive, one of `pg_dump` included, an encrypted file or a repository of Borg or restic. They are named
+  under "Not read": unpack a copy and compare that.
 - Ask the chain. Whether a validator exists, has begun to exit, has been slashed or belongs to the sender of a request is
   not in these files.
 - Prove that a leaf was used twice. It shows that the files allow it.
@@ -135,8 +148,11 @@ leanXMSS files are the test vector ERC-8519 publishes and files built from the d
 code. The draft's registration contracts are not deployed, so `test_requests` runs them: a small EVM executes the bytecode
 the draft prints (`eip8483.json`), and for 23 calls what `leafcheck` calls refused must be what the contract reverts on.
 
-The part that names PostgreSQL was also tried on the real thing: a server of version 16 with the tables that Web3Signer
-creates, its data folder and what `pg_dump` and `pg_dumpall` write.
+The part that reads PostgreSQL dumps was also tried on the real thing: a server of version 16 with the tables that
+Web3Signer's migrations define, dumped by `pg_dump` and `pg_dumpall` in 18 forms, among them INSERT commands, quoted
+names, rows without tables, several databases, gzip and an archive turned into text. Each dump gave back exactly the
+signatures that had been put in. Web3Signer itself was not run. A dump of 10,000 validators over 360 epochs (342 MB) is
+read in eight seconds on a desktop computer.
 
 The comparison of slashing-protection histories was also run over the 38 shared examples Ethereum clients use to test
 their imports (eth-clients/slashing-protection-interchange-tests). It accuses no history that the examples call sound.

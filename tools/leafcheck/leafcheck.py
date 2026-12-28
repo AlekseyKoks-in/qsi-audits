@@ -23,7 +23,7 @@ with each other, with the keystores and with the signing histories.
 One file, Python 3.9 or later, standard library only. It opens files for reading, never asks for a password, decrypts
 nothing, writes nothing and opens no network connection. Exit code: 0 nothing found, 1 something found, 2 not run.
 
-Formats, as they stood on 25 December 2026 (the first five are drafts or a pre-release and may change):
+Formats, as they stood on 28 December 2026 (the first five are drafts or a pre-release and may change):
 
 * EIP-8483: calldata of 2,394, 2,352 or 128 bytes in hexadecimal, wherever it is written: a Safe batch, a Foundry
   broadcast, a multiSend or Multicall3 call, JSON, CSV or plain text
@@ -34,10 +34,13 @@ Formats, as they stood on 25 December 2026 (the first five are drafts or a pre-r
 * EIP-3076: signing history of BLS keys, interchange version 5, the slashing-protection export of today's clients
 * ERC-2335: keystore version 4, a BLS key
 * the clients' own signing records: slashing_protection.sqlite of Lighthouse and of Grandine, slashing_protection.sqlite3
-  of Nimbus, the folder slashprotection of Teku and slashing-protection of Prysm's minimal store. A database that a
-  client has open is named, not read; so are archives, encrypted files, Borg and restic repositories, the databases of
-  Lodestar and of Prysm's full store, those of PostgreSQL and Badger, where the signers Web3Signer and Dirk keep their
-  records, and folders that cannot be listed
+  of Nimbus, the folder slashprotection of Teku and slashing-protection of Prysm's minimal store
+* Web3Signer's own record, from a text dump of its PostgreSQL database: what pg_dump and pg_dumpall write by default or with
+  INSERT commands, plain or compressed with gzip
+
+Named and not read: a database that a client has open, archives, among them those of pg_dump (-Fc, -Fd, -Ft), encrypted
+files, Borg and restic repositories, the databases of Lodestar and of Prysm's full store, the data folder of a PostgreSQL
+server, Badger databases, where the signer Dirk keeps its record, and folders that cannot be listed.
 
 SPDX-License-Identifier: MIT
 """
@@ -45,6 +48,7 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -52,16 +56,17 @@ import re
 import sqlite3
 import sys
 import time
+import zlib
 from collections import Counter, defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field, replace
 from itertools import groupby
+from operator import itemgetter
 from pathlib import Path
 from typing import Any
 
-__version__ = "0.3.0"
-SIZE_MAX = 256 * 1024 * 1024  # a larger file is named, not read
-SQLITE = b"SQLite format 3\0"
+__version__ = "0.4.0"
+SIZE_MAX = 256 * 1024 * 1024  # a larger file is named, not read, unless it is a database or a dump, which is read row by row
 # What may hold keys and histories but is not opened here. Backups are mostly kept like this, and silence about them would
 # look like an answer.
 CLOSED = {
@@ -70,14 +75,14 @@ CLOSED = {
     "encrypted files": "What is inside was not compared",
     "databases of Lodestar": "Export the history (EIP-3076) and run again",
     "databases of Prysm's full store": "Export the history (EIP-3076) and run again",
-    "PostgreSQL databases": "What is inside was not compared. If Web3Signer keeps its history there, export it (EIP-3076: "
-                            "web3signer eth2 ... export --to=FILE) and run again",
+    "archives of pg_dump": "Turn each into text (pg_restore -f FILE.sql ARCHIVE) and run again: what is inside was not compared",
+    "data folders of a PostgreSQL server": "Only a server of the same version can read one. If Web3Signer keeps its history there, dump the "
+                                           "database as text (pg_dump -f FILE) and run again",
     "Badger databases": "What is inside was not compared. If Dirk keeps its history there, stop it, export the history "
                         "(EIP-3076: dirk --export-slashing-protection) and run again",
 }
 ARCHIVES = (b"\x1f\x8b", b"PK\x03\x04", b"\xfd7zXZ\0", b"\x28\xb5\x2f\xfd", b"BZh", b"7z\xbc\xaf\x27\x1c")  # gzip, zip, xz, zstd, bzip2, 7z
 ENCRYPTED = (b"age-encryption.org/", b"-----BEGIN AGE ENCRYPTED FILE-----", b"-----BEGIN PGP MESSAGE-----")
-_DUMP = re.compile(rb"PGDMP|--\r?\n-- PostgreSQL database ")  # how the files of pg_dump and pg_dumpall begin
 
 
 LEAF_MAX = 2**32 - 1
@@ -103,6 +108,7 @@ REGISTERED_TEXT = "h=32, v=80, w=4, T=160"
 _PATH = re.compile(r"^m/5326/3600/(\d{1,10})/(\d{1,10})/(\d{1,10})$")
 _HEX = re.compile(r"^(?:0x)?([0-9a-fA-F]{40,})$")
 _AUTHORITY = {"synchronized": "slashing-protection", "counter": "external"}
+LISTED = 5  # names in one sentence; the rest is counted
 
 Leaves = tuple[tuple[int, int], ...]  # merged, sorted, both ends included
 Marks = tuple[int, int, int]  # the last block slot, source epoch and target epoch a history records, -1 for none
@@ -149,6 +155,7 @@ class History:
     blocks: tuple[tuple[int, str], ...] = ()  # slot and signing root, "" when the file gives none
     votes: tuple[tuple[int, int, str], ...] = ()  # source epoch, target epoch and signing root of each attestation
     client: str = ""  # whose own record this is, "" for a file made for exchange
+    floor: Marks = (-1, -1, -1)  # below these the client's own store refuses to sign, -1 where it sets no floor
 
     @property
     def place(self) -> str:
@@ -386,8 +393,8 @@ def root_name(root: str) -> str:
 
 
 def _listed(items: list[str], more: str = "and {n} more", between: str = ", ") -> str:
-    """The first five, and how many more: one key may sit in hundreds of files."""
-    return between.join(items[:5]) + (f" {more.format(n=len(items) - 5)}" if len(items) > 5 else "")
+    """The first few, and how many more: one key may sit in hundreds of files."""
+    return between.join(items[:LISTED]) + (f" {more.format(n=len(items) - LISTED)}" if len(items) > LISTED else "")
 
 
 def problems(keystores: list[Keystore], signed: list[History]) -> list[Problem]:
@@ -513,37 +520,48 @@ def _slashing(signed: list[History]) -> list[Problem]:
     """What the protocol slashes, as far as the files show it: signatures of one key that contradict each other, and histories
     of a BLS key that end before another one does. An export holds every key of a host, so keys with the same files are one
     problem."""
-    roots: dict[str, set[str]] = defaultdict(set)
-    for h in signed:
-        roots[h.key] |= {h.root} - {""}
     logs: dict[tuple[str, str], list[History]] = defaultdict(list)
-    for h in signed:
-        # Some clients' own records do not name the network. The other files of the key do, unless they name two.
-        logs[h.key, h.root or (min(roots[h.key]) if len(roots[h.key]) == 1 else "")].append(h)
-    twice: dict[tuple[str, ...], list[tuple[dict[tuple[int, ...], tuple[str, str]], str]]] = defaultdict(list)
-    apart: dict[tuple[str, tuple[str, ...]], list[tuple[int, dict[str, Marks], str]]] = defaultdict(list)
-    for (_, root), hs in logs.items():
+    for h, root in _with_roots(signed):
+        logs[h.key, root].append(h)
+    twice: dict[tuple[str, ...], list[tuple[dict[tuple[int, ...], tuple[str, str]], str, str]]] = defaultdict(list)
+    apart: dict[tuple[str, tuple[str, ...]], list[tuple[int, dict[str, Marks], str, str]]] = defaultdict(list)
+    for (key, root), hs in logs.items():
         if pairs := _contradictions(hs):
-            twice[tuple(dict.fromkeys(f for files in pairs.values() for f in files))].append((pairs, root))
+            twice[tuple(dict.fromkeys(f for files in pairs.values() for f in files))].append((pairs, root, key))
         ends = {h.file: h.last for h in hs}
         newest = (max(e[0] for e in ends.values()), max(e[1] for e in ends.values()), max(e[2] for e in ends.values()))
         if hs[0].leanxmss or set(ends.values()) == {newest}:  # the leaves of a leanXMSS key say more: _compare
             continue
         kind = "bls_old" if newest in ends.values() else "bls_split"
-        apart[kind, tuple(sorted(ends))].append((newest[2] - min(e[2] for e in ends.values()), ends, root))
+        apart[kind, tuple(sorted(ends))].append((newest[2] - min(e[2] for e in ends.values()), ends, root, key))
     out = []
     for files, found in twice.items():
-        (pairs, root), n = found[0], sum(len(p) for p, _ in found)
+        (pairs, root, _), n, whose = found[0], sum(len(p) for p, *_ in found), _named(key for *_, key in found)
         numbers, where = next(iter(pairs.items()))
-        en = f"{' and '.join(dict.fromkeys(where))}: {_pair(numbers, root)}; such pairs: {n:,}; keys: {len(found):,}"
+        en = f"{' and '.join(dict.fromkeys(where))}: {_pair(numbers, root)}; such pairs: {n:,}; keys: {len(found):,}{whose}"
         out.append(Problem("signed_twice", files, en, len(found)))
     for (kind, _), hosts in apart.items():
-        _, ends, root = max(hosts, key=lambda x: x[0])  # the key whose files lie furthest apart
+        _, ends, root, _ = max(hosts, key=lambda x: x[0])  # the key whose files lie furthest apart
+        whose = _named(key for *_, key in hosts)
         order = sorted(ends, key=lambda f: (ends[f][2], ends[f][0], ends[f][1]))
         differ = [i for i in (2, 0, 1) if len({e[i] for e in ends.values()}) > 1][:1 if kind == "bls_old" else 3]
         en = _listed([f"{f}: " + ", ".join(_mark(i, ends[f][i], root) for i in differ) for f in order], between="; ")
-        out.append(Problem(kind, tuple(order), f"{en}; keys: {len(hosts):,}", len(hosts)))
+        out.append(Problem(kind, tuple(order), f"{en}; keys: {len(hosts):,}{whose}", len(hosts)))
     return out
+
+
+def _with_roots(signed: list[History]) -> list[tuple[History, str]]:
+    """Each history with its network. Some clients' own records do not name it. The other files of the key do, unless they name two."""
+    roots: dict[str, set[str]] = defaultdict(set)
+    for h in signed:
+        roots[h.key] |= {h.root} - {""}
+    return [(h, h.root or (min(roots[h.key]) if len(roots[h.key]) == 1 else "")) for h in signed]
+
+
+def _named(keys: Iterable[str]) -> str:
+    """The first digits of a few BLS keys: with more of them the files say it better."""
+    few = list(keys)
+    return f" ({', '.join(f'0x{key[:8]}…' for key in few)})" if len(few) <= 3 else ""
 
 
 def _contradictions(logs: list[History]) -> dict[tuple[int, ...], tuple[str, str]]:
@@ -606,9 +624,9 @@ def _mark(which: int, n: int, root: str) -> str:
 def last_epochs(signed: list[History]) -> dict[str, str]:
     """The newest attestation in each slashing-protection history of today's keys, by file."""
     ends: dict[str, tuple[int, str]] = {}
-    for h in signed:
+    for h, root in _with_roots(signed):
         if not h.leanxmss and h.votes:
-            ends[h.file] = max(ends.get(h.file, (-1, "")), (h.last[2], h.root))
+            ends[h.file] = max(ends.get(h.file, (-1, "")), (h.last[2], root))
     return {f: f"epoch {n:,}{_day(n, root)}" for f, (n, root) in ends.items()}
 
 
@@ -622,10 +640,366 @@ def history_notes(signed: list[History]) -> list[str]:
     if days := [f"{f}: {end}" for f, end in last_epochs(signed).items()]:
         out.append("last attestation in each slashing-protection history: " + _listed(days, between="; ")
                    + ". A signer restored from one knows nothing its keys signed later")
+    raised: dict[str, list[int]] = defaultdict(list)
+    for h in signed:
+        if h.floor[2] > h.last[2] and h.floor[0] > h.last[0]:
+            raised[h.file].append(h.floor[2])
+    if raised:
+        out.append("watermarks above the last signature: " + _listed([f"{f}: epoch {min(marks):,}, keys: {len(marks):,}" for f, marks in raised.items()],
+                                                                     between="; ")
+                   + ". A signer restored from such a file refuses to sign anything earlier")
     if several := sum(1 for seen in roots.values() if len(seen) > 1):
         out.append(f"BLS keys with a history on more than one network: {several}. A BLS key allows that, a leanXMSS key does not: its "
                    "leaves are used up on every network it signs on")
     return out
+
+
+# --- databases --------------------------------------------------------------------------------------------------
+
+SQLITE = b"SQLite format 3\0"
+SIGNATURES_MAX = 5_000_000  # kept of one signer; beyond it the newest of each key
+
+# Web3Signer's tables and what is read of each, in the order the columns were made: an INSERT may leave their names out.
+_TABLES = {"validators": ("id", "public_key"), "signed_blocks": ("validator_id", "slot", "signing_root"),
+           "signed_attestations": ("validator_id", "source_epoch", "target_epoch", "signing_root"),
+           "low_watermarks": ("validator_id", "slot", "target_epoch", "source_epoch"), "metadata": ("id", "genesis_validators_root")}
+_NEEDED = ("validators", "signed_blocks", "signed_attestations")
+_NAME = rb'("(?:[^"]|"")+"|[a-z_][\w$]*)'  # pg_dump quotes every name that is not in small letters
+_TABLE = rb"(?:" + _NAME + rb"\.)?" + _NAME
+_HEADER = re.compile(rb"(?m)^-- PostgreSQL database (?:cluster )?dump\r?$")
+_ROWS_OF = re.compile(rb"-- Data for Name: (.+?); Type: TABLE DATA; Schema: (.+?);")
+_CREATE = re.compile(rb"CREATE TABLE " + _TABLE + rb" \(")
+_COLUMN = re.compile(rb"\s+" + _NAME + rb" ")
+_COPY = re.compile(rb"COPY " + _TABLE + rb" \((.*)\) FROM stdin;")
+_INSERT = re.compile(rb"(?s)INSERT INTO " + _TABLE + rb"(?: \((.*?)\))?(?: OVERRIDING \w+ VALUE)? VALUES(.*)")
+_VALUE = re.compile(rb"'(?:[^']|'')*'|[^\s,()]+")
+_CONNECT = re.compile(rb"\\connect (?:.*dbname='(.+)'|\"?(.+?)\"?\s*$)")  # the first form for a name with a space, say
+_BODY = re.compile(rb"\s+AS (\$\w*\$|')")  # of a function, up to the same mark
+
+
+def signing_records(path: str, name: str, start: bytes) -> tuple[list[History], list[str]] | None:
+    """The histories in a database file or a dump, and what could not be read of it. None for any other file, two empty lists for a
+    database of another program. ``start`` is how the file begins, at least its first 4 KB, ``name`` what the report calls it."""
+    if start.startswith(SQLITE):
+        return _sqlite(path, name)
+    return _dumped(path, name, kind) if (kind := dump_kind(start)) else None
+
+
+class _Record:
+    """What one signer has signed, under the number of each validator: a dump names the keys last."""
+
+    def __init__(self, vote: Callable[[Any, Any, Any], tuple[int, int, str]]) -> None:
+        self.keys: dict[Any, str] = {}
+        self.blocks: dict[Any, list[tuple[int, str]]] = defaultdict(list)
+        self.votes: dict[Any, list[tuple[int, int, str]]] = defaultdict(list)
+        self.floors: dict[Any, Marks] = {}
+        self.root = ""
+        self.unreadable = self.kept = self.newest = 0
+        self._vote = vote
+        self._same: dict[tuple[Any, Any, Any], tuple[int, int, str]] = {}
+
+    def add_block(self, number: Any, slot: int, root: str) -> None:
+        self.blocks[number].append((slot, root))
+        self._count()
+
+    def add_vote(self, number: Any, source: Any, target: Any, root: Any) -> None:
+        """Validators that attest in one slot mostly sign one message: kept once, it takes little room for each of them."""
+        if (vote := self._same.get((source, target, root))) is None:
+            vote = self._vote(source, target, root)
+            if len(self._same) > 50_000:
+                self._same.clear()
+            self._same[source, target, root] = vote
+        self.votes[number].append(vote)
+        self._count()
+
+    def _count(self) -> None:
+        self.kept += 1
+        if self.kept <= SIGNATURES_MAX:
+            return
+        signed: list[list[Any]] = [*self.blocks.values(), *self.votes.values()]
+        self.newest = max(1, SIGNATURES_MAX // 2 // len(signed))
+        for one in signed:
+            if len(one) > self.newest:
+                one.sort(key=itemgetter(-2))  # by slot, by target epoch
+                del one[:-self.newest]
+        self.kept = sum(len(one) for one in signed)
+
+    def histories(self, name: str, client: str) -> list[History]:
+        self.unreadable += sum(len(one) for rows in (self.blocks, self.votes) for number, one in rows.items() if number not in self.keys)
+        return [History(name, key, i, self.root, False, blocks=tuple(self.blocks.get(number, ())), votes=tuple(self.votes.get(number, ())),
+                        client=client, floor=self.floors.get(number, (-1, -1, -1))) for i, (number, key) in enumerate(self.keys.items())]
+
+    def unread(self) -> list[str]:
+        """To be asked after ``histories``."""
+        return ([f"rows of this signing database that could not be read: {self.unreadable:,}"] if self.unreadable else []) + (
+            [f"more than {SIGNATURES_MAX:,} signatures: only the newest {self.newest:,} of each key were compared one by one"] if self.newest else [])
+
+
+def _number(value: Any) -> int:
+    if (n := _uint(value.decode("ascii", "replace") if isinstance(value, bytes) else value)) is None:
+        raise ValueError
+    return n
+
+
+# --- SQLite -----------------------------------------------------------------------------------------------------
+
+# keys, blocks and attestations, by the client whose tables they are
+_GRANDINE = ("SELECT id, pubkey FROM validators", "SELECT validator_id, slot, signing_root FROM block_proposals",
+             "SELECT validator_id, source_epoch, target_epoch, signing_root FROM attestation_proposals")
+_OTHERS = ("SELECT id, public_key FROM validators", "SELECT validator_id, slot, signing_root FROM signed_blocks",
+           "SELECT validator_id, source_epoch, target_epoch, signing_root FROM signed_attestations")
+
+
+def _sqlite(path: str, name: str) -> tuple[list[History], list[str]]:
+    """The signing record of Lighthouse, Nimbus or Grandine, each three tables. The file is opened as it lies on the disk, without
+    locks and without writing, so what a client keeps beside it would be missed."""
+    try:
+        with open(path + "-journal", "rb") as fh:
+            busy = bool(fh.read(8).strip(b"\0"))  # a finished journal starts with zeros
+    except OSError:
+        busy = False
+    if busy or (os.path.exists(path + "-wal") and os.path.getsize(path + "-wal")):
+        return [], ["a client has this database open, or did not close it. Stop the client, or export its history (EIP-3076)"]
+    try:
+        db = sqlite3.connect(Path(path).absolute().as_uri() + "?mode=ro&immutable=1", uri=True)
+    except sqlite3.Error as e:
+        return [], [f"this database cannot be opened ({e})"]
+    try:
+        tables = {table for (table,) in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        if {"validators", "block_proposals", "attestation_proposals"} <= tables:
+            client, (keys, blocks, votes) = "Grandine", _GRANDINE
+        elif {"validators", "signed_blocks", "signed_attestations"} <= tables:
+            client, (keys, blocks, votes) = "Nimbus" if "metadata" in tables else "Lighthouse", _OTHERS
+        else:
+            ours = "slashing" in os.path.basename(path).lower()
+            return [], ["a signing database with tables this tool does not know. Export its history (EIP-3076)"] if ours else []
+        record = _Record(lambda source, target, signed: (_number(source), _number(target), _hex(signed)))
+        if client == "Nimbus":  # the other two do not note the network
+            record.root = _hex(next(iter(db.execute("SELECT genesis_validators_root FROM metadata")), ("",))[0])
+        for number, key in db.execute(keys):
+            if text := _hex(key):
+                record.keys[number] = text
+            else:
+                record.unreadable += 1
+        for number, slot, signed in db.execute(blocks):
+            try:
+                record.add_block(number, _number(slot), _hex(signed))
+            except ValueError:
+                record.unreadable += 1
+        for row in db.execute(votes):
+            try:
+                record.add_vote(*row)
+            except ValueError:
+                record.unreadable += 1
+        return record.histories(name, client), record.unread()
+    except sqlite3.Error as e:
+        return [], [f"this signing database cannot be read ({e})"]
+    finally:
+        db.close()
+
+
+def _hex(value: Any) -> str:
+    """A key or a signing root of a database, which one client stores as bytes and the other partly as text. A root of zeros says
+    that the client does not know it."""
+    text = value.hex() if isinstance(value, bytes) else public_key(value)
+    return text if text.strip("0") else ""
+
+
+# --- text dumps of PostgreSQL -----------------------------------------------------------------------------------
+
+def dump_kind(start: bytes) -> str:
+    """Whether a file that begins like this is a text dump of pg_dump or pg_dumpall: "text", "gzip" or "utf-16", "" for any other.
+    A dump has only text before its first line; in a tar the zeros of a file header stand there."""
+    kind = "text"
+    if start.startswith(b"\x1f\x8b"):
+        kind = "gzip"
+        try:
+            start = zlib.decompressobj(31).decompress(start, 4096)
+        except zlib.error:
+            return ""
+    elif start.startswith((b"\xff\xfe", b"\xfe\xff")):
+        kind = "utf-16"
+        start = start[:8192].decode("utf-16", "replace").encode()
+    m = _HEADER.search(start[:4096])
+    return kind if m and b"\0" not in start[:m.start()] else ""
+
+
+def _dumped(path: str, name: str, kind: str) -> tuple[list[History], list[str]]:
+    if kind == "utf-16":
+        return [], ["a PostgreSQL dump in UTF-16, which Windows PowerShell makes of \"pg_dump > FILE\". psql cannot load it: dump again with "
+                    "pg_dump -f FILE, or convert this file to UTF-8, and run again"]
+    dump = _Dump()
+    try:
+        with (gzip.open(path, "rb") if kind == "gzip" else open(path, "rb")) as lines:
+            dump.read(iter(lines))
+    except EOFError:
+        dump.cut = True
+    except (OSError, zlib.error) as e:
+        dump.cut, dump.why = True, f" ({getattr(e, 'strerror', None) or e})"
+    return dump.result(name)
+
+
+class _Signer(_Record):
+    """The tables in one schema of one database."""
+
+    def __init__(self) -> None:
+        super().__init__(lambda source, target, root: (_number(source), _number(target), _signed(root)))
+        self.columns: dict[str, list[str]] = {}  # of the tables that the dump creates
+        self.known: set[str] = set()  # those that are Web3Signer's
+        self.filled: set[str] = set()  # those whose rows the dump holds, be there none
+
+    def knows(self, table: str, columns: list[str]) -> bool:
+        if table not in _TABLES or not set(_TABLES[table]) <= set(columns):
+            return False
+        self.known.add(table)
+        return True
+
+    def reader(self, table: str, columns: list[str]) -> Callable[[list[bytes]], None] | None:
+        """What takes one row of ``table``, None for a table that is not the signer's."""
+        if not self.knows(table, columns):
+            return None
+        self.filled.add(table)
+        takes: dict[str, Callable[..., None]] = {"validators": self._key, "signed_blocks": self._block, "signed_attestations": self.add_vote,
+                                                 "low_watermarks": self._floor, "metadata": self._network}
+        add, pick = takes[table], itemgetter(*(columns.index(c) for c in _TABLES[table]))
+        return lambda row: add(*pick(row))
+
+    def _key(self, number: bytes, key: bytes) -> None:
+        if not (text := public_key(_bytea(key))):
+            raise ValueError
+        self.keys[number] = text
+
+    def _block(self, number: bytes, slot: bytes, root: bytes) -> None:
+        self.add_block(number, _number(slot), _signed(root))
+
+    def _floor(self, number: bytes, slot: bytes, target: bytes, source: bytes) -> None:
+        block, low, high = (-1 if mark in (b"\\N", b"NULL") else _number(mark) for mark in (slot, source, target))
+        self.floors[number] = (block, low, high)
+
+    def _network(self, _: bytes, root: bytes) -> None:
+        self.root = _signed(root)
+
+
+class _Dump:
+    def __init__(self) -> None:
+        self.signers: dict[tuple[str, str], _Signer] = defaultdict(_Signer)  # by database and schema
+        self.made = 0  # tables of any program
+        self.cut, self.why = False, ""
+
+    def read(self, lines: Iterator[bytes]) -> None:
+        database, begun = "", {"cluster": False, "database": False}
+        for line in lines:
+            if line.startswith(b"-- "):
+                if line.startswith(b"-- PostgreSQL database "):
+                    what, done = "cluster" if b" cluster " in line else "database", line.rstrip().endswith(b"complete")
+                    self.cut |= begun[what] and not done
+                    begun[what] = not done
+                elif m := _ROWS_OF.match(line):
+                    if self.made and not begun["cluster"] and not any(s.known for s in self.signers.values()):
+                        return  # every table is made before the first is filled: another program's database, maybe a large one
+                    self.signers[database, m[2].decode("utf-8", "replace")].filled.add(m[1].decode("utf-8", "replace"))
+            elif m := _INSERT.match(line):
+                signer, table = self.signers[database, _name(m[1])], _name(m[2])
+                if add := signer.reader(table, _names(m[3]) if m[3] else signer.columns.get(table) or list(_TABLES.get(table, ()))):
+                    self._insert(lines, signer, add, m[4])
+            elif m := _COPY.match(line):
+                signer = self.signers[database, _name(m[1])]
+                self._copy(lines, signer, signer.reader(_name(m[2]), _names(m[3])))
+            elif m := _CREATE.match(line):
+                self.made += 1
+                signer, table = self.signers[database, _name(m[1])], _name(m[2])
+                signer.columns[table] = self._columns(lines)
+                signer.knows(table, signer.columns[table])
+            elif m := _CONNECT.match(line):
+                database = (m[1] or m[2]).decode("utf-8", "replace")
+            elif m := _BODY.match(line):
+                self._pass(lines, m[1], line[m.end():])
+        self.cut |= any(begun.values())
+
+    @staticmethod
+    def _pass(lines: Iterator[bytes], mark: bytes, rest: bytes) -> None:
+        """Goes to the end of a function's text, whose lines may look like the dump's own statements."""
+        if mark == b"'":  # --disable-dollar-quoting; a quote within the text is doubled
+            within = rest.count(mark) % 2 == 0
+            while within and (rest := next(lines, b"")):
+                within = rest.count(mark) % 2 == 0
+        else:
+            while mark not in rest and (rest := next(lines, b"")):
+                pass
+
+    @staticmethod
+    def _columns(lines: Iterator[bytes]) -> list[str]:
+        names = []
+        for line in lines:
+            if line.startswith(b")"):
+                break
+            if m := _COLUMN.match(line):
+                names.append(_name(m[1]))
+        return names
+
+    @staticmethod
+    def _copy(lines: Iterator[bytes], signer: _Signer, add: Callable[[list[bytes]], None] | None) -> None:
+        for row in lines:
+            if row.startswith(b"\\."):  # the end: COPY doubles every backslash of a value
+                return
+            if add and row.endswith(b"\n"):  # else the file was cut within this row
+                try:
+                    add(row.rstrip(b"\r\n").split(b"\t"))
+                except (ValueError, IndexError):
+                    signer.unreadable += 1
+
+    @staticmethod
+    def _insert(lines: Iterator[bytes], signer: _Signer, add: Callable[[list[bytes]], None], row: bytes) -> None:
+        """One row a line: behind the word VALUES, or below it with --rows-per-insert."""
+        while True:
+            if values := _VALUE.findall(row.rpartition(b")")[0]):
+                try:
+                    add(values)
+                except (ValueError, IndexError):
+                    signer.unreadable += 1
+            if row.rstrip().endswith(b";") or not (row := next(lines, b"")):
+                return
+
+    def result(self, name: str) -> tuple[list[History], list[str]]:
+        ours = {at: signer for at, signer in self.signers.items() if signer.known & {"signed_blocks", "signed_attestations"}}
+        cut = self.cut and (ours or not self.made)
+        unread = [f"this PostgreSQL dump ends before its closing line{self.why}: a part of it is missing. Do not restore from it"] if cut else []
+        found: list[History] = []
+        databases = {database for database, _ in ours}
+        for (database, schema), signer in ours.items():
+            which = [f"database {database}"] if len(databases) > 1 else []
+            which += [f"schema {schema}"] if len(databases) < len(ours) else []
+            where = f" ({', '.join(which)})" if which else ""
+            found += signer.histories(name + where, "Web3Signer")
+            if absent := [table for table in _NEEDED if table not in signer.filled]:
+                unread.append(f"this dump of a signing database has no rows of {', '.join(absent)}{where}")
+            if "validators" in signer.filled:
+                unread += [text + where for text in signer.unread()]
+        return found, unread
+
+
+def _name(raw: bytes | None) -> str:
+    text = (raw or b"").decode("utf-8", "replace")
+    return text[1:-1].replace('""', '"') if text.startswith('"') else text
+
+
+def _names(raw: bytes) -> list[str]:
+    return [_name(m[1]) for m in re.finditer(_NAME, raw)]
+
+
+def _bytea(raw: bytes) -> str:
+    """The bytes of a value in hexadecimal, "" for none. A COPY block doubles the backslash, an INSERT quotes the value."""
+    if raw in (b"\\N", b"NULL"):
+        return ""
+    text = raw.strip(b"'").lstrip(b"\\").decode("ascii", "replace")
+    if not text.startswith("x"):  # a server set to bytea_output = escape
+        raise ValueError
+    return bytes.fromhex(text[1:]).hex()
+
+
+def _signed(raw: bytes) -> str:
+    text = _bytea(raw)
+    return text if text.strip("0") else ""
 
 
 # --- registration requests (EIP-8483) --------------------------------------------------------------------------
@@ -1026,12 +1400,12 @@ KINDS = {
     "state": ("medium", "A keystore presents itself as the signing state",
               "A file goes back in time with every restored copy. Keep the state in the signer's own database."),
     "bls_split": ("medium", "Slashing-protection histories of one BLS key each lack what another records",
-                  "Stop every signer of the key and import all of these files into the one that stays: an import keeps the last block "
-                  "and attestation of each. Find out why two signers had the key."),
+                  "Stop every signer of the key, export each of these histories (EIP-3076) and import them all into the signer that "
+                  "stays: it keeps the last block and attestation of each. Find out why two signers had the key."),
     "bls_old": ("low", "An older slashing-protection history lies beside a newer one",
                 "Restore only from the newest file. An export is out of date as soon as its key signs again, so make it when a key "
                 "moves, after the old signer has stopped. If only an old file is left, start the signer at least one epoch after "
-                "anything the key may have signed."),
+                "anything the key may have signed. Web3Signer's eth2 watermark-repair sets such a limit for every key."),
     "copies": ("low", "One leanXMSS key is kept in several keystore files",
                "Decide which copy signs. Keep recovery copies where no client loads them, and restore them only with the key's "
                "signing history."),
@@ -1084,8 +1458,10 @@ def closed(path: str, start: bytes) -> str:
         return "databases of Lodestar"
     if name == "validator.db" and start[16:20] == b"\xed\xda\x0c\xed":  # the mark of a Bolt database
         return "databases of Prysm's full store"
-    if _DUMP.match(start) or (name == "PG_VERSION" and not os.path.isfile(os.path.join(folder, "..", "..", name))):
-        return "PostgreSQL databases"  # a server's data folder counts once: each base/<number> in it has a PG_VERSION too
+    if start.startswith((b"PGDMP", b"toc.dat\0")):  # one file or the contents of a folder; a tar
+        return "archives of pg_dump"
+    if name == "PG_VERSION" and not os.path.isfile(os.path.join(folder, "..", "..", name)):
+        return "data folders of a PostgreSQL server"  # counted once: each base/<number> in it has a PG_VERSION too
     if name == "MANIFEST" and start.startswith(b"Bdgr"):
         return "Badger databases"
     if re.fullmatch(r"\d+\.dat\.\w+", name) and os.path.isfile(os.path.join(folder, "toc.dat")):
@@ -1118,75 +1494,26 @@ def read(tops: list[str]) -> Found:
             seen.add((st.st_dev, st.st_ino))
             with open(path, "rb") as fh:
                 start = fh.read(65536)
-                sqlite = start.startswith(SQLITE)
+                if records := signing_records(path, name, start):
+                    f.histories += records[0]
+                    f.read += bool(records[0])
+                    f.unread += [f"{name}: {why}" for why in records[1]]
+                    continue
                 if kind := closed(path, start):
                     f.closed[kind].append(name)
                     continue
-                if b"\0" in start and not sqlite:  # a program, a picture, the data of another database
+                if b"\0" in start:  # a program, a picture, the data of another database
                     continue
                 if st.st_size > SIZE_MAX:
                     f.unread.append(f"{name}: larger than {SIZE_MAX // 1024 // 1024} MB")
                     continue
-                raw = b"" if sqlite else start + fh.read()
+                raw = start + fh.read()
         except OSError as e:
             f.unread.append(f"{name}: {e.strerror or 'cannot be opened'}")
             continue
-        if sqlite:
-            records, why = database(path, name)
-            f.histories += records
-            f.read += bool(records)
-            f.unread += [f"{name}: {why}"] if why else []
-        else:
-            _take(f, name, raw)
+        _take(f, name, raw)
     f.requests = distinct(f.requests)
     return f
-
-
-def database(path: str, name: str) -> tuple[list[History], str]:
-    """The signing record of Lighthouse, Nimbus or Grandine, each three tables of SQLite. Or why it was not read. The file is
-    opened as it lies on the disk, without locks and without writing, so what a client keeps beside it would be missed."""
-    try:
-        with open(path + "-journal", "rb") as fh:
-            busy = bool(fh.read(8).strip(b"\0"))  # a finished journal starts with zeros
-    except OSError:
-        busy = False
-    if busy or (os.path.exists(path + "-wal") and os.path.getsize(path + "-wal")):
-        return [], "a client has this database open, or did not close it. Stop the client, or export its history (EIP-3076)"
-    try:
-        db = sqlite3.connect(Path(path).absolute().as_uri() + "?mode=ro&immutable=1", uri=True)
-    except sqlite3.Error as e:
-        return [], f"this database cannot be opened ({e})"
-    try:
-        tables = {table for (table,) in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
-        if grandine := {"validators", "block_proposals", "attestation_proposals"} <= tables:
-            proposals, attestations, column = "block_proposals", "attestation_proposals", "pubkey"
-        elif {"validators", "signed_blocks", "signed_attestations"} <= tables:
-            proposals, attestations, column = "signed_blocks", "signed_attestations", "public_key"
-        else:
-            ours = "slashing" in os.path.basename(path).lower()
-            return [], "a signing database with tables this tool does not know. Export its history (EIP-3076)" if ours else ""
-        nimbus = "metadata" in tables  # the other two do not note the network
-        root = _hex(next(iter(db.execute("SELECT genesis_validators_root FROM metadata")), ("",))[0]) if nimbus else ""
-        blocks: dict[int, list[tuple[int, str]]] = defaultdict(list)
-        votes: dict[int, list[tuple[int, int, str]]] = defaultdict(list)
-        for validator, slot, signed in db.execute(f"SELECT validator_id, slot, signing_root FROM {proposals}"):
-            blocks[validator].append((slot, _hex(signed)))
-        for validator, source, target, signed in db.execute(f"SELECT validator_id, source_epoch, target_epoch, signing_root FROM {attestations}"):
-            votes[validator].append((source, target, _hex(signed)))
-        client = "Grandine" if grandine else "Nimbus" if nimbus else "Lighthouse"
-        return [History(name, _hex(key), i, root, False, blocks=tuple(blocks[i]), votes=tuple(votes[i]), client=client)
-                for i, key in db.execute(f"SELECT id, {column} FROM validators")], ""
-    except (sqlite3.Error, TypeError) as e:
-        return [], f"this signing database cannot be read ({e})"
-    finally:
-        db.close()
-
-
-def _hex(value: Any) -> str:
-    """A key or a signing root of a database, which one client stores as bytes and the other partly as text. A root of zeros says
-    that the client does not know it."""
-    text = value.hex() if isinstance(value, bytes) else public_key(value)
-    return text if text.strip("0") else ""
 
 
 def _take(f: Found, path: str, raw: bytes) -> None:
@@ -1263,13 +1590,14 @@ def notes(f: Found) -> list[str]:
 
 
 def counts(f: Found, found: list[Problem]) -> dict[str, Any]:
-    """Numbers only. A network this tool does not know is "another network": its chain ID could name a private one."""
+    """Numbers and this tool's version. A network it does not know is "another network": its chain ID could name a private one."""
     where = Counter(f"{k.role or 'validator or builder'}, {NETWORKS.get(k.chain, 'another network') if k.chain is not None else 'network not named'}"
                     for k in f.keystores)
     recorded = {h.key for h in f.histories if h.leanxmss}
     asked = Counter(r.kind or "unreadable" for r in f.requests)
     proved = Counter(NETWORKS.get(c, "another network") for r in f.requests for c in r.networks)
-    return {"leanxmss_keystores": dict(sorted(where.items())), "leanxmss_keys_with_a_signing_history": len({k.key for k in f.keystores} & recorded),
+    return {"leafcheck": __version__, "leanxmss_keystores": dict(sorted(where.items())),
+            "leanxmss_keys_with_a_signing_history": len({k.key for k in f.keystores} & recorded),
             "leanxmss_keys_in_histories": len(recorded), "registration_requests": dict(sorted(asked.items())),
             "proofs_that_verify": dict(sorted(proved.items())), "bls_keys": len(f.bls),
             "bls_keys_in_several_keystores": sum(1 for files in f.bls.values() if len(files) > 1),
@@ -1287,6 +1615,8 @@ def main(argv: list[str] | None = None) -> int:
     how.add_argument("--json", action="store_true", help="print the full report as JSON")
     ap.add_argument("--version", action="version", version=__version__)
     args = ap.parse_args(argv)
+    global LISTED
+    LISTED = sys.maxsize if args.json else 5
     if missing := [p for p in args.paths if not os.path.exists(p)]:
         print("no such file or directory: " + ", ".join(missing), file=sys.stderr)
         return 2
