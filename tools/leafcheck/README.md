@@ -26,6 +26,11 @@ The proof is also the new key's first signature: it uses up a leaf that the sign
 all of this to tooling. `leafcheck` reads what [ethstaker-deposit-cli](https://github.com/ethstaker/ethstaker-deposit-cli)
 writes for a registration, or the transactions you build yourself, before you send them.
 
+**In Lido's staking modules** the withdrawal address is Lido's, so the operator does not call that contract. LIP-46, a
+proposal still in work, gives each module an adapter that takes many registrations in one call and names each validator by
+the number of its key. One wrong number or proof stops every registration in the call. `leafcheck` checks such a call
+against the list of the operator's keys and says which of them have no request yet.
+
 ## Run it
 
 ```
@@ -57,6 +62,23 @@ Text is what `pg_dump` and `pg_dumpall` write by default, and a dump compressed 
 (`-Fc`, `-Fd`, `-Ft`) becomes text with `pg_restore -f web3signer.sql ARCHIVE`. Web3Signer removes records older than 250
 epochs unless told otherwise, so a dump holds the end of each history. That is enough to say which copy is behind. Two
 messages that contradict each other show up only while both records are there.
+
+**With a call to Lido**, put the list of the operator's keys beside the call: beside the file of a Safe batch, or the data
+your wallet is about to send, saved as text. The call holds numbers and no BLS keys, so its proofs cannot be checked without
+the list. Either of these two is that list:
+
+```
+cast call --rpc-url RPC MODULE "getSigningKeys(uint256,uint256,uint256)" OPERATOR 0 COUNT > operator-keys.txt
+curl "https://KEYS-API/v1/modules/MODULE/operators/keys?operatorIndex=OPERATOR" > operator-keys.json
+```
+
+MODULE is the address of the staking module, not of its adapter, and COUNT how many of the operator's keys have a deposit
+(`totalDepositedValidators` in the module's `getNodeOperatorSummary`). Ask the module from key 0 on: `leafcheck` counts the
+keys of that answer from 0, and a list that begins later gives every key a wrong number. The answer of Lido's
+[Keys API](https://github.com/lidofinance/lido-keys-api) carries the numbers itself and says which keys have a deposit.
+
+Files in which each key stands alone, such as deposit data and keystores, tell whose proof it is and not which number the
+key has. The validator's own index on the beacon chain is another number, and it is not taken for this one.
 
 ## What it finds
 
@@ -91,20 +113,22 @@ In registration requests, before they are sent:
 | A signing history does not know the leaf that a proof used up | high |
 | The contract would refuse the request: wrong proof, wrong network, wrong length or layout, ether sent with it, or made for the contracts of an earlier draft | medium |
 | The chain would drop the request without an error: a consolidation into itself, into a validator that is consolidated too, or before its target has registered | medium |
+| An adapter of Lido would refuse the call and every registration in it: the proof belongs to another key or network, the numbers do not rise, a key has no deposit, a length is wrong, or ether is sent | medium |
 | A sweep threshold outside 32 to 8,192 ETH, a VRF root of zero, or a consolidation target without room for what is moved into it | medium |
 
 Notes, not findings: the day each slashing-protection history ends; a Web3Signer watermark set above the last signature,
 which keeps a restored signer from signing what it has forgotten; today's BLS keys that are in more than one keystore
-file, that are missing from these histories or that have no registration request here; which proofs were verified and for
-which network; the sweep thresholds asked for; leanXMSS keys without a signing history; histories that only one signer can import; keys that run out of
-leaves.
+file, that are missing from these histories or that have no registration request here; the numbers of an operator's keys at
+Lido without a request that would go through; which proofs were verified and for which network, and which could not be; the
+sweep thresholds asked for; leanXMSS keys without a signing history; histories that only one signer can import; keys that
+run out of leaves.
 
 Two copies of a leanXMSS key are not reported when the files reserve a separate leaf range for each signer, as EIP-8310
 allows.
 
 ## Formats
 
-| File | Defined by | Status on 28 December 2026 |
+| File | Defined by | Status on 29 December 2026 |
 |---|---|---|
 | Slashing-protection export, interchange version 5 | EIP-3076 | last call |
 | `slashing_protection.sqlite` | the source code of Lighthouse, and of Grandine with tables of its own | in use |
@@ -116,8 +140,10 @@ allows.
 | Keystore version 5, `"scheme": "leanxmss"` | ERC-8519 | draft |
 | Keystore version 5, `scheme` and `state` objects | EIP-8310 | draft |
 | Signing history, interchange version 6 | EIP-8559 | draft |
-| Handover file of tz-eth-signer, under its own field names | source code of v0.5.0-rc.1, files of v0.5.0-rc.3 | pre-release |
+| Handover file of tz-eth-signer, under its own field names | source code of v0.5.0-rc.1, files of v0.5.0-rc.3 and the test files beside v0.5.0-rc.4 | pre-release |
 | Registration request: calldata in hexadecimal, in the `pq_registration_data` file of ethstaker-deposit-cli, a Safe batch, a Foundry broadcast, a multiSend or Multicall3 call, JSON, CSV or text | EIP-8483 | draft, last changed on 26 December; its contracts are not on mainnet, Hoodi or Sepolia |
+| Call to an adapter of Lido, `registerPQMaterial`, in the same places | LIP-46 and Lido's branch `feat/lip-46` | in work; no adapter among Lido's deployed contracts |
+| Keys of an operator: the answer of `getSigningKeys`, or of Lido's Keys API | the source code of Lido's staking modules and Keys API | in use |
 
 Both keystore drafts call themselves version 5. `leafcheck` tells them apart by the type of `scheme`.
 
@@ -125,7 +151,8 @@ There are two versions of the registration contracts. On 26 December 2026 the dr
 signs, the byte order of the sweep threshold and the largest value it may have, and dropped the fee. Some developer networks
 (hegota-devnet-1, orb-devnet-1) have the contracts from before that day. A request shows by its address or its proof which of
 them it was made for, and `leafcheck` applies the rules of that one. **Version 0.4.0 knew only the older contracts: it calls
-a request for today's draft refused. Use 0.4.1 for registration requests.** Nothing else in its results changes.
+a request for today's draft refused. Use 0.4.1 or newer for registration requests.** Lido's calls are read since 0.5.0; what
+0.4.1 found it finds the same way.
 
 ## What it cannot do
 
@@ -139,7 +166,11 @@ a request for today's draft refused. Use 0.4.1 for registration requests.** Noth
 - Look into an archive, one of `pg_dump` included, an encrypted file or a repository of Borg or restic. They are named
   under "Not read": unpack a copy and compare that.
 - Ask the chain. Whether the contract is deployed at the address a request goes to, and whether a validator exists, has
-  begun to exit, has been slashed or belongs to the sender of a request, is not in these files.
+  begun to exit, has been slashed or belongs to the sender of a request, is not in these files. Nor is whether a call to
+  Lido comes from the operator's owner address or the registrant named there, before the adapter is paused.
+- Tell whether a list of keys is the right operator's, or whether it begins with key 0. If every number in a call is called
+  wrong, look at the list first.
+- Tell afterwards what the chain accepted. It checks what you are about to send.
 - Prove that a leaf was used twice. It shows that the files allow it.
 - Promise that tomorrow's files look like today's drafts. ethstaker-deposit-cli writes leanXMSS keystores, signing
   histories and registration requests in the layouts above. One signer, tz-eth-signer, exports used leaves in a
@@ -157,6 +188,11 @@ tz-eth-signer and ethstaker-deposit-cli. The draft's registration contracts are 
 runs them: a small EVM executes the bytecode the draft prints, before and after its change (`eip8483.json`), and for 40 calls
 what `leafcheck` calls refused must be what the contract reverts on. Two proofs of possession come from another
 implementation, py-lean-pq (`eip8483_proofs.json`, from the tests of ethstaker-deposit-cli).
+
+No adapter is among Lido's deployed contracts yet, on mainnet or Hoodi, so nobody has a real call. The calls in the tests
+are built from LIP-46 and the code in Lido's branch. The lists are not: on 29 December the answers of Lido's Community
+Staking Module on mainnet for four operators, 127 keys, were read as they are. A call with 400 registrations beside a list
+of 2,000 keys takes a second or two, and half a minute where Python's OpenSSL has no Keccak.
 
 The part that reads PostgreSQL dumps was also tried on the real thing: a server of version 16 with the tables that
 Web3Signer's migrations define, dumped by `pg_dump` and `pg_dumpall` in 18 forms, among them INSERT commands, quoted

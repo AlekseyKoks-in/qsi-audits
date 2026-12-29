@@ -44,7 +44,7 @@ FOUND: dict[str, int] = {  # the message's hash -> how many randomizers were tri
     "dcc1ec52": 97816, "f0933688": 8789, "4040a2cf": 46433, "75722278": 38377, "5c19e424": 59080, "30fcbf11": 248568,
     "2532b109": 17828, "0dd2b52c": 116843, "c104bc5a": 57198, "2f02bcb0": 115610, "c48b19b0": 4560, "ba9cab8a": 63677,
     "535084b6": 24663, "b2fabb56": 115697, "eef9b411": 17321, "837656cf": 82565, "b6833eb4": 3122, "61b0da20": 277289,
-    "b99d8ef6": 126461, "02f16222": 253694,
+    "b99d8ef6": 126461, "02f16222": 253694, "77b84a41": 70117, "ff350f7b": 28208, "5c72e8dc": 28689, "4e5b00fa": 96044,
 }
 
 
@@ -126,6 +126,23 @@ def builder(n: int, key: str | None = None, *, chain: int = 1, leaf: int = 0, ro
 
 def consolidation(n: int, into: int) -> bytes:
     return owner(n) + bytes(32) + owner(into)
+
+
+def lido(operator: int, *asked: tuple[int, bytes]) -> bytes:
+    """A node operator's call to an adapter of Lido (LIP-46): registerPQMaterial(uint256,(uint256,bytes,bytes)[]). It is made
+    of the numbers of the operator's keys and, for each, the request that would go to the registration contract itself."""
+    def words(*numbers: int) -> bytes:
+        return b"".join(n.to_bytes(32, "big") for n in numbers)
+
+    def packed(data: bytes) -> bytes:
+        return words(len(data)) + data + bytes(-len(data) % 32)
+
+    entries = []
+    for number, raw in asked:
+        data, proof = packed(raw[48:128]), packed(raw[130:])
+        entries.append(words(number, 96, 96 + len(data)) + data + proof)
+    starts = [32 * len(entries) + sum(map(len, entries[:i])) for i in range(len(entries))]
+    return bytes.fromhex("8ea88df2") + words(operator, 64, len(entries), *starts) + b"".join(entries)
 
 
 # --- just enough of an EVM to run the draft's contracts ----------------------------------------------------------
@@ -352,6 +369,21 @@ ON_A_DEVNET = [  # the same for a developer network with the contracts of 18 Dec
     ("a proof for mainnet", OLD_VALIDATORS, OLD, False),
 ]
 KEY = signer("validator 1").key
+
+
+def to_lido(*asked, chain=1, value=0):
+    """A transaction of node operator 5 to an adapter of Lido: the numbers of its keys and the request for each."""
+    return json.dumps({"chainId": str(chain), "to": "0x" + "7" * 40, "value": str(value), "data": "0x" + lido(5, *asked).hex()})
+
+
+def keys_of(*validators, **more):
+    """A node operator's keys as Lido's Keys API lists them, numbered from 0."""
+    return json.dumps({"data": {"keys": [{"index": i, "key": "0x" + owner(n).hex(), "operatorIndex": 5, "used": True, **more} for i, n in enumerate(validators)]}})
+
+
+LIDO = to_lido((1, TWO[0]), (2, TWO[1]))
+KEYS = keys_of(0, 1, 2, 3)
+RAW_KEYS = "0x" + b"".join(map(owner, range(4))).hex()  # what the staking module returns for getSigningKeys
 CASES = [  # name, files, the kinds of finding expected
     ("two validators and a consolidation", {"a.json": batch(*TWO, consolidation(3, 1))}, []),
     ("a proof for another network", {"a.json": batch(registration(1, chain=HOODI))}, ["rejected"]),
@@ -376,6 +408,17 @@ CASES = [  # name, files, the kinds of finding expected
     ("a consolidation into itself", {"a.json": batch(consolidation(1, 1))}, ["ignored"]),
     ("a target that is only consolidated itself", {"a.json": batch(consolidation(2, 3), consolidation(3, 4))}, ["ignored"]),
     ("a consolidation before its target has registered", {"a.json": batch(consolidation(2, 1), VALID)}, ["ignored", "values"]),
+    ("a call to an adapter of Lido", {"call.json": LIDO, "keys.json": KEYS}, []),
+    ("the same with the keys as the module returns them", {"call.json": LIDO, "keys.txt": RAW_KEYS}, []),
+    ("the same without the keys", {"call.json": LIDO}, []),
+    ("the same with the keys in another order and no numbers", {"call.json": LIDO, "keys.txt": f"0x{owner(2).hex()}\n0x{owner(1).hex()}\n"}, []),
+    ("the same with the numbers of the beacon chain", {"call.json": LIDO, "v.json": json.dumps([{"index": 7 - n, "pubkey": "0x" + owner(n).hex()} for n in (1, 2)])}, []),
+    ("two numbers of such a call exchanged", {"call.json": to_lido((1, TWO[1]), (2, TWO[0])), "keys.json": KEYS}, ["call"]),
+    ("numbers that do not rise", {"call.json": to_lido((2, TWO[1]), (1, TWO[0])), "keys.json": KEYS}, ["call"]),
+    ("a proof for another network in it", {"call.json": to_lido((1, registration(1, chain=HOODI))), "keys.json": KEYS}, ["call"]),
+    ("ether sent with it", {"call.json": to_lido((1, TWO[0]), value=1), "keys.json": KEYS}, ["call"]),
+    ("a key without a deposit", {"call.json": to_lido((1, TWO[0])), "keys.json": keys_of(0, 1, used=False)}, ["call"]),
+    ("one new key under two numbers", {"call.json": to_lido((1, TWO[0]), (2, registration(2, "validator 1", leaf=1)))}, ["shared"]),
     ("a target without room", {"a.json": batch(registration(1, threshold=64), consolidation(2, 1), consolidation(3, 1))}, ["values"]),
 ]
 FORMS = {
@@ -387,6 +430,13 @@ FORMS = {
     "a table": ("requests.csv", "validator,calldata\n" + "".join(f"{i},{r.hex().upper()}\n" for i, r in enumerate(TWO))),
     "a Safe's multiSend": ("tx.json", json.dumps({"chainId": 1, "to": "0x" + "9" * 40, "data": multi_send(*TWO)})),
     "ethstaker-deposit-cli": ("pq_registrations/pq_registration_data-1767000000.json", json.dumps([entry(r) for r in TWO])),
+}
+LIDO_FORMS = {
+    "a transaction": LIDO,
+    "its calldata alone": "0x" + lido(5, (1, TWO[0]), (2, TWO[1])).hex(),
+    "inside a Safe's multiSend": multi_send(b"\1\2\3\4", lido(5, (1, TWO[0]), (2, TWO[1]))),
+    "Safe's Transaction Builder": json.dumps({"chainId": "1", "transactions": [{"to": "0x" + "7" * 40, "value": "0", "data": None, "contractInputsValues": {
+        "nodeOperatorId": "5", "registrations": json.dumps([[str(n), "0x" + r[48:128].hex(), "0x" + r[130:].hex()] for n, r in enumerate(TWO, 1)])}}]}),
 }
 
 
@@ -465,6 +515,31 @@ class RequestsTest(unittest.TestCase):
                 counts = json.loads(self.run_on({file: text}, "--counts")[1])
                 self.assertEqual((counts["registration_requests"], counts["proofs_that_verify"], counts["findings"]),
                                  ({"validator": 2}, {"mainnet": 2}, {}))
+
+    def test_calls_to_lido_are_found_however_they_are_written(self):
+        for name, text in LIDO_FORMS.items():
+            with self.subTest(name):
+                counts = json.loads(self.run_on({"x.json": text, "keys.json": KEYS}, "--counts")[1])
+                self.assertEqual([counts[k] for k in ("registration_requests", "proofs_that_verify", "registrations_through_lido", "registrations_with_unknown_bls_key",
+                                                      "keys_in_operator_lists", "keys_in_operator_lists_without_a_request", "findings", "files_not_read")],
+                                 [{"validator": 2}, {"mainnet": 2}, 2, 0, 4, 2, {}, 0])
+
+    def test_what_is_said_about_a_call_to_lido(self):
+        out = self.run_on({"call.json": to_lido((1, TWO[0]), (3, TWO[1])), "keys.json": KEYS})[1]
+        self.assertIn("MEDIUM: An adapter of Lido would refuse a call (1)", out)
+        self.assertIn("call.json, a call with 2 registration(s): key 3: its proof was made for key 2 of keys.json", out)
+        self.assertIn("keys.json: 4 of 4 keys of operator 5 have no registration request here that would go through: 0-3.", out)
+        out = self.run_on({"call.json": LIDO, "keys.json": KEYS})[1]
+        self.assertIn("keys.json: 2 of 4 keys of operator 5 have no registration request here that would go through: 0, 3.", out)
+        self.assertNotIn("sends the request from its withdrawal address", out)  # Lido's vault does
+        out = self.run_on({"call.json": LIDO})[1]
+        self.assertIn("2 registration(s) name their validator only by a number, and its BLS key was not found in these files", out)
+
+    def test_a_proof_in_an_unknown_call_is_named(self):
+        for text in (json.dumps({"proof": VALID[130:].hex()}), "0x11223344" + word(32) + word(2264) + VALID[130:].hex() + "0" * 16):
+            code, out = self.run_on({"x.json": text})
+            self.assertEqual(code, 0)
+            self.assertIn("x.json: 1 proof(s) of possession in a form this tool does not know", out)
 
     def test_other_long_strings_are_not_requests(self):
         for text in (json.dumps({"bytecode": "0x6080" + "ab" * 2392}), json.dumps({"modulus": "8f" + "12" * 127}), "0x" + "8f" * 2395,

@@ -1012,6 +1012,9 @@ the tool to what git actually does with `update = none`.
   that a signer cannot see by itself.
 - **The request that registers the new key (EIP-8483), before it is sent.** Its proof is verified the way the contract
   will do it, and the mistakes the contract does not catch are reported.
+- **The call to a staking module of Lido (LIP-46, still in work), before it is sent.** It names each validator by the number of
+  its key, and one wrong number or proof stops every registration in the call. The tool checks it against the list of the
+  operator's keys, says what would be refused and why, and which keys have no request yet.
 
 ```
 python3 tools/leafcheck/leafcheck.py /path/to/validators /path/to/backup /path/to/exports
@@ -1020,8 +1023,9 @@ python3 tools/leafcheck/leafcheck.py --counts /path/to/validators /path/to/backu
 
 One file, no dependencies, no network, no password: it only reads. The files of leanXMSS keys follow drafts (ERC-8519,
 EIP-8310, EIP-8559); ethstaker-deposit-cli writes them for development networks. Requests are read for the EIP-8483 draft of
-26 December 2026 and for the version before it, which some development networks still run. On 28 December neither version was
-found on mainnet, Hoodi or Sepolia. Version 0.4.0 knew the older one only and rejected valid requests of the newer. The full list and the
+26 December 2026 and for the version before it, which some development networks still run. On 29 December neither version was
+found on mainnet, Hoodi or Sepolia, and no adapter among Lido's deployed contracts.
+Version 0.4.0 knew the older one only and rejected valid requests of the newer. The full list and the
 limits are in [tools/leafcheck/README.md](tools/leafcheck/README.md).
 
 ## Layout

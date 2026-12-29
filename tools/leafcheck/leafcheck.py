@@ -18,7 +18,9 @@ different points or contradict each other, and keys kept in more than one keysto
 The key is registered by a call from the validator's withdrawal address (EIP-8483). The contract checks the length and
 the proof of possession; most other mistakes it takes, and the consensus layer drops the request without an error. So
 the tool also reads the calldata before it is sent, verifies each proof as the contract would, and compares the requests
-with each other, with the keystores and with the signing histories.
+with each other, with the keystores and with the signing histories. A node operator of Lido calls an adapter instead, which
+knows the validators only by the numbers of their keys (LIP-46): with the operator's list of keys beside the call, the tool
+checks each proof against the key that has the number, and names the keys that no call covers.
 
 One file, Python 3.9 or later, standard library only. It opens files for reading, never asks for a password, decrypts
 nothing, writes nothing and opens no network connection. Exit code: 0 nothing found, 1 something found, 2 not run.
@@ -28,6 +30,9 @@ Formats, as they stood on 28 December 2026 (the first five are drafts or a pre-r
 * EIP-8483 as changed on 26 December 2026, and as it was before for the developer networks that still have those
   contracts: calldata of 2,394, 2,352 or 128 bytes in hexadecimal, wherever it is written: the pq_registration_data file
   of ethstaker-deposit-cli, a Safe batch, a Foundry broadcast, a multiSend or Multicall3 call, JSON, CSV or plain text
+* LIP-46 as proposed on 28 December 2026: calls to registerPQMaterial of a staking module's adapter, written out in the same
+  places, and a node operator's keys by number: an answer of Lido's Keys API, or the hexadecimal text that the staking
+  module returns for getSigningKeys from key 0 on
 * ERC-8519: keystore version 5 with "scheme": "leanxmss"; network and role in the path m/5326/3600/<chain>/<role>/<n>
 * EIP-8310: also keystore version 5, but scheme and state are objects; leaf ranges reserved for signers that share a key
 * EIP-8559: signing history, interchange version 6, with the leaf ranges each key has used
@@ -64,9 +69,9 @@ from dataclasses import dataclass, field, replace
 from itertools import groupby
 from operator import itemgetter
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
-__version__ = "0.4.1"
+__version__ = "0.5.0"
 SIZE_MAX = 256 * 1024 * 1024  # a larger file is named, not read, unless it is a database or a dump, which is read row by row
 # What may hold keys and histories but is not opened here. Backups are mostly kept like this, and silence about them would
 # look like an answer.
@@ -1028,6 +1033,46 @@ _DATA_KEYS = ("data", "input", "calldata", "callData")
 _CHAIN_KEYS = ("chainId", "chain_id", "chainID", "chain", "network")
 _CHAIN_TEXT = re.compile(r"(?i)\bchain[_-]?id\b[\"'\s:=]{1,6}(0x[0-9a-f]{1,8}|\d{1,10})\b")
 _CHAIN_NAMES = {"mainnet": 1, "ethereum": 1, "hoodi": 560048, "sepolia": 11155111}
+# What a call to one of Lido's adapters is made of, as its ABI names it and as other tools may.
+_OPERATOR_KEYS = ("nodeOperatorId", "operatorIndex", "operatorId")
+_ITEM_KEYS = (("keyIndex", "key_index"), ("pqData", "pq_data"), ("signature",))
+_KEY_DATA, _PROOF = 80, 2264  # bytes
+_PROOF_AHEAD = f"{_PROOF:064x}"  # the ABI writes the length before the proof
+_KEY = "[89abAB][0-9a-fA-F]{95}"  # a compressed BLS12-381 public key
+_LISTED_KEY, _KEYS_ONLY = re.compile(f"(?:0x)?({_KEY})"), re.compile(f"(?:{_KEY})+")
+_LONE_PROOF = re.compile(rf"(?<![0-9a-fA-F])[0-9a-fA-F]{{{2 * _PROOF}}}(?![0-9a-fA-F])")
+# How a file with a list of keys begins: with a key, with the ABI's word 32 or, in JSON, with anything that numbers its keys.
+_LIST_HEAD = re.compile(rf"[\s\"'\[]*(?:0x)?(?:{_KEY}|0{{62}}20)")
+
+
+class Item(NamedTuple):
+    """One registration in a call to an adapter of Lido."""
+
+    number: int  # of the validator's key in the node operator's list
+    data: str  # leanXMSS key and VRF root, hexadecimal like the proof
+    proof: str
+
+
+class Call(NamedTuple):
+    """Calldata as a file spells it out, in hexadecimal, and what the file says beside it."""
+
+    data: str
+    chain: int | None = None
+    to: str = ""
+    wei: int | None = None
+    operator: int | None = None  # these two only for a call to an adapter of Lido
+    items: tuple[Item, ...] = ()
+
+
+@dataclass(frozen=True)
+class KeyList:
+    """The BLS public keys of a node operator of Lido, by their numbers in its staking module."""
+
+    file: str
+    keys: dict[int, str]
+    operator: int | None = None
+    unused: frozenset[int] = frozenset()  # the numbers of keys without a deposit, if the file tells them apart
+    numbered: bool = True  # False for a file of separate keys: the place of a key in it says nothing
 
 
 @dataclass(frozen=True)
@@ -1048,6 +1093,12 @@ class Request:
     proof: bytes = b""
     made: tuple[tuple[str, int], ...] = ()  # what the proof was made for: a role, "" in the former draft, and a network
     fault: str = ""  # why the contract refuses it whatever the proof
+    # In a call to an adapter of Lido:
+    number: int | None = None  # of the validator's key in the list of this node operator
+    operator: int | None = None
+    call: str = ""  # the call it is part of, by its place, and how many registrations that carries
+    size_of_call: int = 0
+    stops: tuple[str, ...] = ()  # why the call fails because of it, apart from what the proof was made for
 
     @property
     def networks(self) -> tuple[int, ...]:
@@ -1057,6 +1108,11 @@ class Request:
     @property
     def leaf(self) -> int:
         return int.from_bytes(self.proof[:4], "big")
+
+    @property
+    def whose(self) -> str:
+        """The validator or builder: its BLS key, or its number as long as the key is not known."""
+        return self.owner or f"{self.operator}/{self.number}"
 
 
 # --- leanXMSS, verification only --------------------------------------------------------------------------------
@@ -1108,6 +1164,8 @@ def _best_keccak() -> Callable[[bytes], bytes]:
 
 
 keccak256 = _best_keccak()
+_ADAPTER = keccak256(b"registerPQMaterial(uint256,(uint256,bytes,bytes)[])")[:4].hex()
+_TRIES = 5_000 if keccak256 is _keccak256 else 250_000  # messages tried in all to find whose a proof is: less than ten seconds
 _DOMAINS = {role: keccak256(f"leanXMSS {role}{' ' if role else ''}registration proof of possession v1".encode()) for role in (VALIDATOR, BUILDER, "")}
 _FRAME = b"\x00\x12leanXMSS:160-v1" + bytes(3)
 
@@ -1159,31 +1217,104 @@ def _chain(value: Any) -> int | None:
     return number if number is not None and 0 < number < 2**64 else None
 
 
-def _calls(node: Any, chain: int | None) -> Iterable[tuple[str, int | None, str, int | None]]:
+def _calls(node: Any, chain: int | None, operator: int | None = None) -> Iterable[Call]:
     """Every long hexadecimal string of a JSON document, with the network, the address and the wei named beside it."""
     if isinstance(node, dict):
         chain = next((c for k in _CHAIN_KEYS if (c := _chain(node.get(k))) is not None), chain)
+        operator = next((n for k in _OPERATOR_KEYS if (n := _whole(node.get(k))) is not None), operator)
         to = str(node.get("to") or node.get("target") or "").lower().removeprefix("0x")
+        wei = _whole(node.get("value"))
         for name, value in node.items():
             if not isinstance(value, str):
-                yield from _calls(value, chain)
-            elif name in _DATA_KEYS and _ADDRESS.fullmatch(to) and (body := _HEXADECIMAL.fullmatch(value.strip())) \
-                    and (to in CONTRACTS or len(body.group(1)) in _DIGITS):
-                yield body.group(1), chain, to, _whole(node.get("value"))
+                yield from _calls(value, chain, operator)
+                continue
+            body = _HEXADECIMAL.fullmatch(value.strip()) if name in _DATA_KEYS and _ADDRESS.fullmatch(to) else None
+            if body and (to in CONTRACTS or len(body.group(1)) in _DIGITS):
+                yield Call(body.group(1), chain, to, wei)
             else:
-                yield from ((run, chain, inner, wei) for run, inner, wei in _written(value))
+                sent = wei if body and body.group(1)[:8].lower() == _ADAPTER else None  # not what goes with a call inside this one
+                yield from (c._replace(wei=sent) if c.items else c for c in _strings(value, chain, operator))
     elif isinstance(node, list):
-        for value in node:
-            yield from ((run, chain, inner, wei) for run, inner, wei in _written(value)) if isinstance(value, str) else _calls(value, chain)
+        if items := _items(node):
+            yield Call("", chain, operator=operator, items=items)
+            return
+        for i, value in enumerate(node):
+            # The arguments of a call in their order: the operator stands before the list.
+            before = _whole(node[i - 1]) if i and isinstance(node[i - 1], (int, str)) else None
+            named = operator if before is None else before
+            yield from _strings(value, chain, named) if isinstance(value, str) else _calls(value, chain, named)
 
 
-def _written(text: str) -> Iterable[tuple[str, str, int | None]]:
+def _strings(text: str, chain: int | None, operator: int | None) -> Iterable[Call]:
+    """One string of a JSON document. Safe's Transaction Builder keeps the arguments of a call as JSON inside one."""
+    if text.lstrip()[:1] == "[" and _LONE_PROOF.search(text):
+        try:
+            yield from _calls(json.loads(text), chain, operator)
+            return
+        except (ValueError, RecursionError):
+            pass
+    yield from _written(text, chain)
+
+
+def _items(node: list[Any]) -> tuple[Item, ...]:
+    """The registrations of a call to an adapter of Lido, written out as JSON: objects with its names or lists of three values."""
+    out = []
+    for entry in node:
+        values = [next((entry[k] for k in names if k in entry), None) for names in _ITEM_KEYS] if isinstance(entry, dict) else entry
+        if not isinstance(values, list) or len(values) != 3 or (number := _whole(values[0])) is None or number < 0:
+            return ()
+        texts = [_HEXADECIMAL.fullmatch(v.strip()) if isinstance(v, str) else None for v in values[1:]]
+        if not (texts[0] and texts[1]):
+            return ()
+        out.append(Item(number, texts[0].group(1).lower(), texts[1].group(1).lower()))
+    return tuple(out) if any(len(i.data) == 2 * _KEY_DATA or len(i.proof) == 2 * _PROOF for i in out) else ()
+
+
+def _written(text: str, chain: int | None) -> Iterable[Call]:
     """The calldata a text spells out, and the calls packed inside a longer one, such as a Safe's or Multicall3's batch."""
     for run in _RUN.findall(text) if len(text) >= 256 else ():
         if len(run) in _DIGITS:
-            yield run, "", None
+            yield Call(run, chain)
         else:
-            yield from _packed(run.lower())
+            run = run.lower()
+            yield from (Call(data, chain, to, wei) for data, to, wei in _packed(run))
+            yield from (call._replace(chain=chain) for call in _to_adapters(run))
+
+
+def _to_adapters(run: str) -> Iterator[Call]:
+    """Calls to an adapter of Lido, alone or inside a longer one: known by the selector and the layout behind it."""
+    at = run.find(_ADAPTER)
+    while at >= 0:
+        call = _arguments(run, at // 2 + 4) if at % 2 == 0 else None
+        if call:
+            yield call
+        at = run.find(_ADAPTER, at + (8 + 2 * len(call.items) * (_KEY_DATA + _PROOF) if call else 1))
+
+
+def _arguments(run: str, start: int) -> Call | None:
+    """registerPQMaterial(uint256 nodeOperatorId, (uint256 keyIndex, bytes pqData, bytes signature)[] registrations), taken
+    apart as the ABI lays it out; None if it is not. Positions are in bytes from ``start``, where the arguments begin."""
+    def word(at: int) -> int:
+        digits = run[2 * (start + at):2 * (start + at) + 64]
+        if len(digits) < 64:
+            raise ValueError
+        return int(digits, 16)
+
+    def data(at: int) -> str:
+        size, begin = word(at), 2 * (start + at) + 64
+        if not 0 < size <= 65536 or len(run) < begin + 2 * size:
+            raise ValueError
+        return run[begin:begin + 2 * size]
+
+    try:
+        first = word(32) + 32  # behind the length of the list; what follows is counted from here
+        count = word(first - 32)
+        if not 0 < count <= len(run) // 384:  # six words are the least that one registration takes
+            return None
+        starts = [first + word(first + 32 * i) for i in range(count)]
+        return Call("", operator=word(0), items=tuple(Item(word(at), data(at + word(at + 32)), data(at + word(at + 64))) for at in starts))
+    except ValueError:
+        return None
 
 
 def _packed(run: str) -> Iterator[tuple[str, str, int | None]]:
@@ -1216,12 +1347,13 @@ def may_hold(text: str) -> bool:
     if ('"to"' in text or '"target"' in text) and _CONTRACT.search(text.lower()):
         return True
     return any(run[0] in "89abAB" and (len(run) != 256 or run[96:160] == "0" * 64) if len(run) in _DIGITS
-               else next(_packed(run.lower()), None) is not None for run in _RUN.findall(text))
+               else len(run) == 2 * _PROOF or _ADAPTER in (low := run.lower()) or _PROOF_AHEAD in low or next(_packed(low), None) is not None
+               for run in _RUN.findall(text))
 
 
 def requests(file: str, text: str) -> list[Request]:
     """The requests written out in a file, each once."""
-    calls: list[tuple[str, int | None, str, int | None]] | None = None
+    calls: list[Call] | None = None
     if text.lstrip()[:1] in ("{", "["):
         try:
             calls = list(_calls(json.loads(text), None))
@@ -1229,23 +1361,150 @@ def requests(file: str, text: str) -> list[Request]:
             pass
     if calls is None:
         named = {_chain(c) for c in _CHAIN_TEXT.findall(text)}
-        calls = [(run, next(iter(named)) if len(named) == 1 else None, inner, wei) for run, inner, wei in _written(text)]
+        calls = list(_written(text, next(iter(named)) if len(named) == 1 else None))
     found: dict[tuple[str, int | None], Request] = {}
-    for run, chain, contract, wei in calls:
-        at = run.lower(), chain
-        if (at not in found or contract) and (request := _request(file, bytes.fromhex(run), chain, contract, wei)):
+    adapters: dict[tuple[Item, ...], Call] = {}
+    for call in calls:
+        at = call.data.lower(), call.chain
+        if call.items:  # a file may hold a call twice, as calldata and written out, and one of them may say more
+            seen = adapters.get(call.items, call)
+            adapters[call.items] = seen._replace(**{k: v for k, v in call._asdict().items() if getattr(seen, k) is None})
+        elif (at not in found or call.to) and (request := _request(file, bytes.fromhex(call.data), call.chain, call.to, call.wei)):
             found[at] = request
-    if len(found) == 1:
-        return list(found.values())
-    return [replace(r, place=f"{file}, request {i}") for i, r in enumerate(found.values(), 1)]
+    out = list(found.values()) if len(found) == 1 else [replace(r, place=f"{file}, request {i}") for i, r in enumerate(found.values(), 1)]
+    for i, call in enumerate(adapters.values(), 1):
+        out += _registrations(file, file if len(adapters) == 1 else f"{file}, call {i}", call)
+    return out
+
+
+def _registrations(file: str, place: str, call: Call) -> list[Request]:
+    """What a call to an adapter of Lido asks for. Whose BLS key a number stands for, ``settled`` finds out."""
+    out: list[Request] = []
+    for number, data, proof in call.items:
+        stops = []
+        if out and number <= (last := out[-1].number or 0):
+            stops.append(f"it comes after key {last}, and the adapter takes the numbers only in rising order")
+        if len(data) != 2 * _KEY_DATA:
+            stops.append(f"its key data has {len(data) // 2:,} bytes instead of {_KEY_DATA}")
+        if len(proof) != 2 * _PROOF:
+            stops.append(f"its proof of possession has {len(proof) // 2:,} bytes instead of {_PROOF:,}")
+        if data[:64] == "0" * 64:
+            stops.append("its key data begins with 32 zero bytes, which marks a consolidation")
+        out.append(Request(file, f"{place}, key {number}", VALIDATOR, (len(data) + len(proof)) // 2, chain=call.chain, value=call.wei, key=data[:80],
+                           vrf_root=data[80:], proof=bytes.fromhex(proof), number=number, operator=call.operator, call=place,
+                           size_of_call=len(call.items), stops=tuple(stops)))
+    return out
+
+
+def unread_proofs(text: str, asked: Iterable[Request]) -> int:
+    """How many proofs of possession a file holds outside the requests that were read in it: alone, or in a call unknown here.
+    A proof is made of hash values, so no byte is frequent in it; code and other calldata of the same length are full of zeros."""
+    text = text.lower()
+    held = {m.group() for m in _LONE_PROOF.finditer(text)}
+    for run in _RUN.findall(text):
+        held |= {run[at.end():at.end() + 2 * _PROOF] for at in re.finditer(_PROOF_AHEAD, run) if len(run) >= at.end() + 2 * _PROOF}
+    return sum(1 for proof in held - {r.proof.hex() for r in asked} if max(Counter(bytes.fromhex(proof)).values()) < 64)
+
+
+def key_lists(file: str, text: str) -> list[KeyList]:
+    """The BLS keys of a node operator of Lido by number: the answer of Lido's Keys API, or the one long string that the staking
+    module returns for getSigningKeys, counted from 0. A file of separate keys is read too, without numbers. An "index"
+    outside the Keys API is as a rule the validator's number on the beacon chain, and says nothing here."""
+    obj: Any = None
+    if not _LIST_HEAD.match(text):
+        if text.lstrip()[:1] not in ("{", "[") or not re.search(r'"(?:operatorIndex|keyIndex|result)"', text) or not _LISTED_KEY.search(text):
+            return []
+        try:
+            obj = json.loads(text)
+        except (ValueError, RecursionError):
+            return []
+    if isinstance(obj, dict) and isinstance(obj.get("result"), str):  # of an eth_call
+        text = obj["result"]
+    bare = re.sub(r"0x|[\s\"',\[\]]", "", text)
+    if answer := re.match(rf"{32:064x}([0-9a-fA-F]{{64}})", bare):  # as the ABI returns it
+        bare = bare[128:128 + 2 * int(answer.group(1), 16)]
+    if _KEYS_ONLY.fullmatch(bare):
+        keys = {i // 96: bare[i:i + 96].lower() for i in range(0, len(bare), 96)}
+        return [KeyList(file, keys, numbered=bool(answer) or (len(keys) > 1 and len(re.findall(r"[0-9a-fA-F]{96,}", text)) == 1))]
+    lists: dict[tuple[str, int | None], tuple[dict[int, str], set[int]]] = defaultdict(lambda: ({}, set()))
+    for node in _objects(obj):
+        key, number = node.get("key") or node.get("pubkey"), _whole(node.get("keyIndex", node.get("index") if "operatorIndex" in node else None))
+        if number is not None and isinstance(key, str) and (m := _LISTED_KEY.fullmatch(key.strip())):
+            keys, unused = lists[str(node.get("moduleAddress")), next((n for k in _OPERATOR_KEYS if (n := _whole(node.get(k))) is not None), None)]
+            keys[number] = m.group(1).lower()
+            if node.get("used") is False:
+                unused.add(number)
+    return [KeyList(file, keys, operator, frozenset(unused)) for (_, operator), (keys, unused) in lists.items()]
+
+
+def _objects(node: Any) -> Iterator[dict[str, Any]]:
+    if isinstance(node, dict):
+        yield node
+    for value in node.values() if isinstance(node, dict) else node if isinstance(node, list) else ():
+        if isinstance(value, (dict, list)):
+            yield from _objects(value)
 
 
 def distinct(asked: Iterable[Request]) -> list[Request]:
     """Without the copies of a request that lie in other files: sending one again changes nothing."""
     first: dict[tuple[Any, ...], Request] = {}
     for r in asked:
-        first.setdefault((r.owner, r.key, r.vrf_root, r.target, r.proof, r.threshold, r.chain, r.kind or r.place, *_sent(r)), r)
+        first.setdefault((r.owner, r.key, r.vrf_root, r.target, r.proof, r.threshold, r.chain, r.kind or r.place, r.operator, r.number, r.stops, *_sent(r)), r)
     return list(first.values())
+
+
+def settled(asked: list[Request], lists: list[KeyList], known: Iterable[str]) -> list[Request]:
+    """The requests with the BLS keys that a call to an adapter of Lido leaves out.
+
+    The adapter takes the key that has the number in the operator's list; the proof shows which key it was made for. The two
+    are compared where ``lists`` holds the operator's keys. ``known`` are the other BLS public keys among the files: like a
+    list without numbers, they tell whose proof it is, but not which number the key has.
+    """
+    tries = [_TRIES]
+    every = dict.fromkeys([*(key for keys in lists for key in keys.keys.values()), *known, *(r.owner for r in asked if r.owner)])
+    return [r if r.number is None or len(r.key) != 80 or len(r.proof) != _PROOF else _settle(r, r.number, lists, every, tries) for r in asked]
+
+
+def _settle(r: Request, number: int, lists: list[KeyList], every: dict[str, None], tries: list[int]) -> Request:
+    own = [keys for keys in lists if keys.numbered and (keys.operator is None or r.operator is None or keys.operator == r.operator)
+           # The module may have been asked for one key by its number, and then its answer does not begin with key 0.
+           and (number in keys.keys or keys.operator is not None or len(keys.keys) > 1)]
+    named = [(keys, keys.keys[number]) for keys in own if number in keys.keys]
+    if named and all(number in keys.unused for keys, _ in named):  # else an older answer lies beside a newer one
+        r = replace(r, stops=(*r.stops, f"it has no deposit yet ({named[0][0].file})"))
+    for _, owner in named:
+        if made := _made(owner, r.key, r.proof, r.chain):
+            return replace(r, owner=owner, made=made)
+    failed = {owner for _, owner in named}
+    for owner, n, file in _others(number, own, every):
+        if owner in failed:
+            continue
+        failed.add(owner)
+        tries[0] -= len(_tried(r.chain))
+        if tries[0] < 0:
+            break
+        if made := _made(owner, r.key, r.proof, r.chain, (VALIDATOR,)):
+            every[owner] = every.pop(owner)  # the next proof is most likely another key's
+            why = r.stops
+            if file:
+                why = *why, f"its proof was made for key {n} of {file}"
+            elif named:
+                why = *why, f"its proof was made for another validator than key {number} of {named[0][0].file}"
+            return replace(r, owner=owner, made=made, stops=why)
+    if not named:
+        return r
+    tried = _and(network(c) for c in _tried(r.chain))
+    return replace(r, owner=named[0][1], stops=(
+        *r.stops, f"its proof of possession does not verify for that key of {named[0][0].file} on {tried}"))
+
+
+def _others(number: int, own: list[KeyList], every: Iterable[str]) -> Iterator[tuple[str, int, str]]:
+    """The operator's other keys with their numbers and files, the nearest number first, as most mistakes are off by one; then
+    every other key."""
+    for n in (number - 1, number + 1):
+        yield from ((keys.keys[n], n, keys.file) for keys in own if n in keys.keys)
+    yield from ((key, n, file) for _, n, key, file in sorted((abs(n - number), n, key, keys.file) for keys in own for n, key in keys.keys.items()))
+    yield from ((key, 0, "") for key in list(every))
 
 
 def _request(file: str, raw: bytes, chain: int | None, contract: str, wei: int | None) -> Request | None:
@@ -1265,12 +1524,18 @@ def _request(file: str, raw: bytes, chain: int | None, contract: str, wei: int |
     if kind == VALIDATOR and key[:32] == bytes(32):
         return replace(found, key=key.hex(), proof=proof, vrf_root=raw[88:128].hex(),
                        fault="the key data begins with 32 zero bytes, which marks a consolidation")
-    made = tuple((role, c) for role in _DOMAINS for c in _tried(chain) if verifies(key, possession_message(role, c, raw[:48], key), proof))
+    made = _made(raw[:48].hex(), key.hex(), proof, chain)
     if contract not in CONTRACTS:  # only the proof can tell which version it was built for
         former = bool(made) and not made[0][0]
     found = replace(found, key=key.hex(), proof=proof, made=made, former=former)
     return found if kind == BUILDER else replace(
         found, vrf_root=raw[88:128].hex(), threshold=int.from_bytes(raw[128:130], "little" if former else "big"))
+
+
+def _made(owner: str, key: str, proof: bytes, chain: int | None, roles: Iterable[str] = ()) -> tuple[tuple[str, int], ...]:
+    """What a proof of possession was made for: the role and the network for which it verifies. It cannot be more than one."""
+    bls, new = bytes.fromhex(owner), bytes.fromhex(key)
+    return next((((role, c),) for role in roles or _DOMAINS for c in _tried(chain) if verifies(new, possession_message(role, c, bls, new), proof)), ())
 
 
 def _tried(chain: int | None) -> dict[int, None]:
@@ -1279,9 +1544,9 @@ def _tried(chain: int | None) -> dict[int, None]:
 
 # --- several requests -------------------------------------------------------------------------------------------
 
-def _and(names: Iterable[str]) -> str:
+def _and(names: Iterable[str], between: str = ", ") -> str:
     items = list(names)
-    return ", ".join(items[:4]) + (f" and {len(items) - 4} more" if len(items) > 4 else "")
+    return between.join(items[:4]) + (f" and {len(items) - 4} more" if len(items) > 4 else "")
 
 
 def _problem(kind: str, involved: list[Request], detail: str, files: Iterable[str] = ()) -> Problem:
@@ -1290,13 +1555,30 @@ def _problem(kind: str, involved: list[Request], detail: str, files: Iterable[st
 
 def request_problems(asked: list[Request], held: list[Keystore], signed: list[History]) -> list[Problem]:
     """What would go wrong with these requests, on the chain or with the keys they register."""
-    out = [p for r in asked for p in (*_alone(r), *_values(r))] + _targets(asked)
+    out = [p for r in asked for p in (*(_alone(r) if r.number is None else ()), *_values(r))] + _to_lido(asked) + _targets(asked)
     keys = defaultdict(list)
     for r in asked:
-        if r.made:  # only a proof that verifies shows that the key signed; a leaf is gone even where the contract refuses it
+        # Only a proof that verifies shows that the key signed; a leaf is gone even where the contract refuses it. One key
+        # under two numbers of a call is one key for two validators, whether or not their BLS keys are known.
+        if r.made or (r.number is not None and not r.owner):
             keys[r.key].append(r)
     for key, rs in keys.items():
         out += _key(rs, [k for k in held if k.key == key], [h for h in signed if h.leanxmss and h.key == key])
+    return out
+
+
+def _to_lido(asked: list[Request]) -> list[Problem]:
+    """Calls that an adapter of Lido would refuse. One registration that fails takes the others of its call with it."""
+    calls: dict[str, list[Request]] = defaultdict(list)
+    for r in asked:
+        if r.number is not None:
+            calls[r.call].append(r)
+    out = []
+    for call, rs in calls.items():
+        why = _sent(rs[0]) + [f"key {r.number}: {' and '.join(bad)}" for r in rs if (bad := [*r.stops, *(_proof(r) if r.made else [])])]
+        if why:
+            carries = rs[0].size_of_call
+            out.append(_problem("call", rs, f"{call}, a call with {carries} registration(s): {_and(why, between='; ')}"))
     return out
 
 
@@ -1317,7 +1599,7 @@ def _targets(asked: list[Request]) -> list[Problem]:
         if keys and len({t.file for t in keys}) == 1:  # requests are taken in the order of the batch
             out += [_problem("ignored", [r], f"{r.place}: stands before the registration of its target ({keys[0].place})")
                     for r in moved if r.file == keys[0].file and order[id(r)] < order[id(keys[0])]]
-        room = max((t.threshold if SWEEP_MIN <= t.threshold <= SWEEP_MAX else KEPT for t in keys), default=0)
+        room = max((t.threshold if SWEEP_MIN <= t.threshold <= SWEEP_MAX else KEPT if t.number is None else SWEEP_MAX for t in keys), default=0)
         count = len({r.owner for r in moved})
         if keys and SWEEP_MIN * (count + 1) > room:
             total = SWEEP_MIN * (count + 1)
@@ -1371,7 +1653,7 @@ def _values(r: Request) -> list[Problem]:
         swapped = int.from_bytes(eth.to_bytes(2, "little"), "big")
         meant = SWEEP_MIN <= swapped <= SWEEP_MAX
         wrong.append(f"sweep threshold {eth:,} ETH" + (f", which is {swapped:,} with its two bytes swapped" if meant else ""))
-    if not int(r.vrf_root, 16):
+    if r.vrf_root and not int(r.vrf_root, 16):
         wrong.append("the VRF root is zero")
     return [_problem("values", [r], f"{r.place}: {'; '.join(wrong)}")] if wrong else []
 
@@ -1379,11 +1661,12 @@ def _values(r: Request) -> list[Problem]:
 def _key(rs: list[Request], held: list[Keystore], logs: list[History]) -> list[Problem]:
     out: list[Problem] = []
     place = _and(r.place for r in rs)
-    owners = {(r.kind, r.owner) for r in rs}
+    owners = {(r.kind, r.whose) for r in rs}
     if len(owners) > 1:
         kinds = [(kind, n) for kind in (VALIDATOR, BUILDER) if (n := sum(1 for k, _ in owners if k == kind))]
         whose = " and ".join(f"{n} {kind}{'s' if n > 1 else ''}" for kind, n in kinds)
         out.append(_problem("shared", rs, f"{place}: one key for {whose}"))
+    rs = [r for r in rs if r.made]
     leaves: dict[int, dict[bytes, Request]] = defaultdict(dict)
     for r in rs:
         leaves[r.leaf].setdefault(r.proof, r)
@@ -1391,7 +1674,7 @@ def _key(rs: list[Request], held: list[Keystore], logs: list[History]) -> list[P
         if len(made) > 1:  # two signatures that both verify and differ
             two = list(made.values())
             out.append(_problem("leaf_twice", two, f"{_and(r.place for r in two)}: {len(two)} different signatures at leaf {leaf:,}"))
-    out += _request_networks(rs, held, logs, place)
+    out += _request_networks(rs, held, logs, place) if rs else []
     for r in rs:
         known = [h for h in logs if ROOTS.get(h.root) in (None, *(NETWORKS.get(c) for _, c in r.made))]
         if known and not any(first <= r.leaf <= last for h in known for first, last in h.used):
@@ -1414,19 +1697,49 @@ def _request_networks(rs: list[Request], held: list[Keystore], logs: list[Histor
     return [_problem("networks", rs, f"{place}: {where}", seen.values())]
 
 
-def request_notes(asked: list[Request], signed: list[History]) -> tuple[list[str], list[str]]:
+def left_out(asked: list[Request], lists: list[KeyList]) -> list[tuple[KeyList, list[int]]]:
+    """For every list with a key that is asked for here: the numbers of its keys with a deposit whose request is missing or
+    would be refused, alone or with the call it is in."""
+    fail = {r.call for r in asked if r.stops or (r.number is not None and (_sent(r) or (r.made and _proof(r))))}
+    sent = {r.owner for r in asked if r.kind == CONSOLIDATION or (r.made and r.networks and r.call not in fail)}
+    here = {r.owner for r in asked}
+    once = {frozenset(keys.keys.items()): keys for keys in reversed(lists) if keys.numbered and not here.isdisjoint(keys.keys.values())}
+    return [(keys, [n for n, key in sorted(keys.keys.items()) if key not in sent and n not in keys.unused]) for keys in reversed(once.values())]
+
+
+def _numbers(numbers: list[int]) -> str:
+    """5, 17, 20-28"""
+    runs: list[list[int]] = []
+    for n in numbers:
+        if runs and n == runs[-1][-1] + 1:
+            runs[-1][1:] = [n]
+        else:
+            runs.append([n])
+    return _and("-".join(str(n) for n in run) for run in runs)
+
+
+def request_notes(asked: list[Request], signed: list[History], lists: Iterable[KeyList] = ()) -> tuple[list[str], list[str]]:
     """What was checked, and what these files cannot answer."""
+    lists = list(lists)
     known = [r for r in asked if r.kind]
     proved = [r for r in known if r.networks]
     per = Counter(network(c) for r in proved for c in r.networks)
     done = [f"registration requests (EIP-8483): {_count(known)}" + (f"; {len(proved)} proof(s) of possession verify: "
             + ", ".join(f"{name} {n}" for name, n in per.most_common()) if proved else "")]
+    direct, called = [r for r in known if r.number is None], [r for r in known if r.number is not None]
     latest: dict[tuple[bool, str], set[tuple[Any, ...]]] = defaultdict(set)
-    for r in known:
+    for r in direct:
         latest[r.kind == BUILDER, r.owner].add((r.key or r.target, r.vrf_root, r.threshold))
+    for r in called:  # the same key and proof as a request beside it are what the call was built from
+        if not any(ask[:2] == (r.key, r.vrf_root) for ask in latest[False, r.whose]):
+            latest[False, r.whose].add((r.key, r.vrf_root, None))
     if twice := sum(1 for asks in latest.values() if len(asks) > 1):
         done.append(f"{twice} validator(s) or builder(s) have more than one request here: the one the chain takes last counts")
-    if plain := sum(1 for r in known if r.kind == VALIDATOR and not r.threshold):
+    if called:
+        done.append(f"{len(called)} of them are in {len({r.call for r in called})} call(s) to an adapter of Lido (LIP-46), which name a validator by "
+                    f"the number of its key; the BLS key was found for {sum(1 for r in called if r.owner)}. The adapter sets the sweep threshold, and "
+                    "one registration that fails takes its whole call with it")
+    if plain := sum(1 for r in direct if r.kind == VALIDATOR and not r.threshold):
         done.append(f"{plain} registration(s) leave the sweep threshold at zero: the fork then keeps the validator's own maximum")
     if asks := Counter(r.threshold for r in known if r.kind == VALIDATOR and r.threshold):
         done.append("sweep thresholds asked for: " + _and(f"{eth:,} ETH in {n} request(s)" for eth, n in asks.most_common())
@@ -1435,10 +1748,27 @@ def request_notes(asked: list[Request], signed: list[History]) -> tuple[list[str
     if former := sum(1 for r in known if r.former):
         done.append(f"{former} request(s) are built for the contracts of the draft before 26 December 2026; those since then refuse them")
     left = ["whether the network has the contract at that address, and whether each validator exists, has not started to exit, has 0x01 or "
-            "0x02 credentials and sends the request from its withdrawal address was not checked: that is on the chain, not in these files"]
+            "0x02 credentials and sends the request from its withdrawal address was not checked: that is on the chain, not in these files"] if direct else []
+    if called:
+        left.append("whether a call to an adapter of Lido comes from the operator's owner address or the registrant named there, before the "
+                    "adapter is paused, and whether each validator has a deposit and has not started to exit was not checked: that is on the chain")
+    placed = {(n, key) for keys in lists if keys.numbered for n, key in keys.keys.items()}
+    for n, what in ((sum(1 for r in called if not r.owner),
+                     "name their validator only by a number, and its BLS key was not found in these files: the proof could not be checked"),
+                    (sum(1 for r in called if r.owner and not r.stops and (r.number, r.owner) not in placed),
+                     "carry a proof for a BLS key that is among these files, but no file here says that the key has the number in the call")):
+        if n:
+            left.append(f"{n} registration(s) {what}. Put the operator's list of keys beside the call, as Lido's Keys API gives it or as "
+                        "the staking module returns it for getSigningKeys from key 0 on")
+    for keys, missing in left_out(asked, lists):
+        if missing:
+            whose = f" of operator {keys.operator}" if keys.operator is not None else ""
+            left.append(f"{keys.file}: {len(missing)} of {len(keys.keys) - len(keys.unused)} keys{whose} have no registration request here that "
+                        f"would go through: {_numbers(missing)}. A validator without a registered key is exited at the fork (EIP-8530), "
+                        "unless it has left before")
     if away := sum(1 for r in known if r.kind == CONSOLIDATION and (False, r.target) not in latest):
         left.append(f"{away} consolidation(s) name a target without a registration in these files: it must have registered before them")
-    keep = {r.owner for r in known if r.kind == VALIDATOR and not r.threshold}
+    keep = {r.owner for r in direct if r.kind == VALIDATOR and not r.threshold}
     if into := {r.target for r in known if r.kind == CONSOLIDATION} & keep:
         left.append(f"{len(into)} target(s) of consolidations register without a sweep threshold: such a validator holds 2,048 ETH with 0x02 "
                     "credentials and 32 with 0x01, and the fork moves nothing into it beyond that")
@@ -1485,6 +1815,11 @@ KINDS = {
                  "Build the request again for the network and the contract it goes to, with the validator's own BLS key in the signed "
                  "message and a proof at a new leaf, and send no ether with it. Only the contracts of the draft before 26 December 2026, "
                  "which some developer networks still have, take a fee."),
+    "call": ("medium", "An adapter of Lido would refuse a call",
+             "First make sure that the list of keys is this operator's, from the right staking module, and begins with key 0. Then build "
+             "the call again: the keys by their numbers, in rising order, each with the proof made for that BLS key, and no ether. One "
+             "mistake stops every registration in the call, so several smaller calls lose less to it. A proof made for the right key can "
+             "be used again; a new one needs a new leaf."),
     "ignored": ("medium", "The chain would drop a request without an error",
                 "A consolidation needs another validator as its target, and that target must have registered a key for itself first: put "
                 "the target's registration before it."),
@@ -1515,6 +1850,7 @@ class Found:
     keystores: list[Keystore] = field(default_factory=list)
     histories: list[History] = field(default_factory=list)
     requests: list[Request] = field(default_factory=list)
+    lists: list[KeyList] = field(default_factory=list)
     bls: dict[str, dict[str, None]] = field(default_factory=lambda: defaultdict(dict))  # public key -> its keystore files
     read: int = 0
     unread: list[str] = field(default_factory=list)  # "file: why"
@@ -1607,14 +1943,18 @@ def read(tops: list[str]) -> Found:
             f.unread.append(f"{name}: {e.strerror or 'cannot be opened'}")
             continue
         _take(f, name, raw)
-    f.requests = distinct(f.requests)
+    f.requests = settled(distinct(f.requests), f.lists, [*f.bls, *(h.key for h in f.histories if not h.leanxmss)])
     return f
 
 
 def _take(f: Found, path: str, raw: bytes) -> None:
     text = raw.decode("utf-8-sig", "replace")
-    if may_hold(text) and (asked := requests(path, text)):
+    asked, lists = requests(path, text) if (holds := may_hold(text)) else [], key_lists(path, text)
+    if holds and (left := unread_proofs(text, asked)):
+        f.unread.append(f"{path}: {left} proof(s) of possession in a form this tool does not know. Give it the calldata of the transaction")
+    if asked or lists:
         f.requests += asked
+        f.lists += lists
         f.read += 1
         return
     if RECORD_FIELD.encode() in raw and (record := last_record(path, text)):
@@ -1651,7 +1991,7 @@ def not_opened(f: Found) -> list[str]:
 def notes(f: Found) -> list[str]:
     out = []
     if f.requests:
-        done, left = request_notes(f.requests, f.histories)
+        done, left = request_notes(f.requests, f.histories, f.lists)
         out += done + left
     keys = {k.key for k in f.keystores if k.key}
     recorded = {h.key for h in f.histories if h.leanxmss}
@@ -1677,7 +2017,7 @@ def notes(f: Found) -> list[str]:
     protected = {h.key for h in f.histories if not h.leanxmss}
     if protected and (without := len(set(f.bls) - protected)):
         out.append(f"BLS keys missing from the slashing-protection histories that are here: {without} of {len(f.bls)}")
-    asked = {r.owner for r in f.requests if r.kind == VALIDATOR or r.kind == CONSOLIDATION}
+    asked = {r.owner for r in f.requests if r.owner and r.kind in (VALIDATOR, CONSOLIDATION)}
     if asked and f.bls and (without := len(set(f.bls) - asked)):
         out.append(f"BLS keys with a keystore here and no registration request: {without} of {len(f.bls)}. A validator without a "
                    "registered key is exited at the fork (EIP-8530)")
@@ -1691,10 +2031,14 @@ def counts(f: Found, found: list[Problem]) -> dict[str, Any]:
     recorded = {h.key for h in f.histories if h.leanxmss}
     asked = Counter(r.kind or "unreadable" for r in f.requests)
     proved = Counter(NETWORKS.get(c, "another network") for r in f.requests for c in r.networks)
+    listed = left_out(f.requests, f.lists)
     return {"leafcheck": __version__, "leanxmss_keystores": dict(sorted(where.items())),
             "leanxmss_keys_with_a_signing_history": len({k.key for k in f.keystores} & recorded),
             "leanxmss_keys_in_histories": len(recorded), "registration_requests": dict(sorted(asked.items())),
-            "proofs_that_verify": dict(sorted(proved.items())), "bls_keys": len(f.bls),
+            "proofs_that_verify": dict(sorted(proved.items())), "registrations_through_lido": sum(1 for r in f.requests if r.number is not None),
+            "registrations_with_unknown_bls_key": sum(1 for r in f.requests if r.number is not None and not r.owner),
+            "keys_in_operator_lists": sum(len(keys.keys) - len(keys.unused) for keys, _ in listed),
+            "keys_in_operator_lists_without_a_request": sum(len(missing) for _, missing in listed), "bls_keys": len(f.bls),
             "bls_keys_in_several_keystores": sum(1 for files in f.bls.values() if len(files) > 1),
             "bls_keys_in_histories": len({h.key for h in f.histories if not h.leanxmss}),
             "findings": {KINDS[k][1]: n for k in KINDS if (n := sum(p.keys for p in found if p.kind == k))}, "files_not_read": len(f.unread),
