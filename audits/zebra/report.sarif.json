@@ -8,33 +8,8 @@
           "name": "QSI",
           "fullName": "QSI — Quantum Security Intelligence",
           "informationUri": "https://github.com/AlekseyKoks-in/qsi-audits",
-          "version": "1.57.0",
+          "version": "1.62.3",
           "rules": [
-            {
-              "id": "DEP-KNOWN-ADVISORY",
-              "name": "DepKnownAdvisory",
-              "shortDescription": {
-                "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0340 (CVE-2026-145176)"
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "security",
-                  "dependencies",
-                  "known_vulnerable_component"
-                ],
-                "security-severity": "7.5"
-              },
-              "fullDescription": {
-                "text": "OSV.dev сообщает RUSTSEC-2026-0340 (CVE-2026-145176) для пакета crates.io quinn-proto версии 0.11.16: Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled. Ни один исходный файл продукта не импортирует quinn-proto: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (0.11.18). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
-              },
-              "help": {
-                "text": "OSV.dev сообщает RUSTSEC-2026-0340 (CVE-2026-145176) для пакета crates.io quinn-proto версии 0.11.16: Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled. Ни один исходный файл продукта не импортирует quinn-proto: он приходит через другие зависимости, и как они его используют, не прослеживалось. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (0.11.18). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
-              },
-              "helpUri": "https://osv.dev/vulnerability/RUSTSEC-2026-0340"
-            },
             {
               "id": "KEY-QV-PUBLIC",
               "name": "KeyQvPublic",
@@ -59,6 +34,31 @@
                 "text": "Найден открытый ключ Ed25519 Ed25519 (строка 70). Внесите в инвентаризацию и запланируйте миграцию на ML-DSA (FIPS 204) или SLH-DSA (FIPS 205), в гибридной/композитной форме, где это поддерживает экосистема. Это прогнозный риск, зависящий от появления криптографически значимого квантового компьютера (CRQC). Публично известных CRQC сегодня нет; сроки неопределённы. Это не уязвимость, эксплуатируемая сегодня."
               },
               "helpUri": "https://doi.org/10.1137/S0097539795293172"
+            },
+            {
+              "id": "DEP-KNOWN-ADVISORY",
+              "name": "DepKnownAdvisory",
+              "shortDescription": {
+                "text": "opentelemetry_sdk 0.31.0 затронут GHSA-w9wp-h8wv-79jx (CVE-2026-48504)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "dependencies",
+                  "known_vulnerable_component"
+                ],
+                "security-severity": "5.3"
+              },
+              "fullDescription": {
+                "text": "OSV.dev сообщает GHSA-w9wp-h8wv-79jx (CVE-2026-48504) для пакета crates.io opentelemetry_sdk версии 0.31.0: opentelemetry_sdk has unbounded memory allocation in W3C Baggage propagation. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (0.32.1). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
+              },
+              "help": {
+                "text": "OSV.dev сообщает GHSA-w9wp-h8wv-79jx (CVE-2026-48504) для пакета crates.io opentelemetry_sdk версии 0.31.0: opentelemetry_sdk has unbounded memory allocation in W3C Baggage propagation. Бюллетень не называет затронутых функций, поэтому достижимость не определена. Обновите до исправленной версии (0.32.1). Данные об уязвимости получены от OSV.dev в зафиксированное время. Достижимость оценивается по именам, а не по графу вызовов: импортирует ли проверенный код продукта пакет вообще (пути импорта Go, import и require в JavaScript, имена крейтов Rust), затронутые функции из бюллетеня — по идентификаторам этого кода, флаг Cargo, выключенный по умолчанию, — по проверенным манифестам, платформы — по объявленным целям сборки Rust. Косвенные вызовы (через трейты, макросы, другие зависимости) не прослеживаются."
+              },
+              "helpUri": "https://osv.dev/vulnerability/GHSA-w9wp-h8wv-79jx"
             },
             {
               "id": "CODE-QV-ASYMMETRIC",
@@ -164,7 +164,7 @@
               "id": "DEP-ADVISORY-DEV",
               "name": "DepAdvisoryDev",
               "shortDescription": {
-                "text": "5 бюллетеней в 2 пакет(ах) crates.io, нужных только для разработки или сборки"
+                "text": "6 бюллетеней в 3 пакет(ах) crates.io, нужных только для разработки или сборки"
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -178,10 +178,10 @@
                 "security-severity": "1.0"
               },
               "fullDescription": {
-                "text": "OSV.dev сообщает 5 бюллетеней (2 с оценкой high или critical) для 2 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, git2@0.20.4 [build]: RUSTSEC-2026-0183, RUSTSEC-2026-0184, RUSTSEC-2026-0706; pulldown-cmark@0.13.3 [build]: RUSTSEC-2026-0414, RUSTSEC-2026-0433. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
+                "text": "OSV.dev сообщает 6 бюллетеней (2 с оценкой high или critical) для 3 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, git2@0.20.4 [build]: RUSTSEC-2026-0183, RUSTSEC-2026-0184, RUSTSEC-2026-0706; libgit2-sys@0.18.3+1.9.2 [build]: RUSTSEC-2026-0731; pulldown-cmark@0.13.3 [build]: RUSTSEC-2026-0414, RUSTSEC-2026-0433. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, importers в pnpm-lock.yaml и [dev-dependencies]/[build-dependencies] через граф файла блокировки, а для yarn.lock, который область не записывает, — package.json через тот же граф), поэтому в поставляемый продукт они не входят. Сюда же отнесены пакеты, нужные только примерам и тестовым проектам рабочего пространства pnpm. Пакет из devDependencies, который подключает собственный код проекта и который сборщик (webpack, Vite, esbuild и подобные) включает в продукт, сюда не входит: он поставляется, и его бюллетени стоят в отчёте по одному. Обновит…"
               },
               "help": {
-                "text": "OSV.dev сообщает 5 бюллетеней (2 с оценкой high или critical) для 2 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, git2@0.20.4 [build]: RUSTSEC-2026-0183, RUSTSEC-2026-0184, RUSTSEC-2026-0706; pulldown-cmark@0.13.3 [build]: RUSTSEC-2026-0414, RUSTSEC-2026-0433. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, [dev-dependencies]/[build-dependencies] через граф Cargo.lock), поэтому в поставляемый продукт они не входят. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального, но не меньше."
+                "text": "OSV.dev сообщает 6 бюллетеней (2 с оценкой high или critical) для 3 пакет(ов) crates.io, которые подтягивают только инструменты разработки или сборки (Cargo.lock): например, git2@0.20.4 [build]: RUSTSEC-2026-0183, RUSTSEC-2026-0184, RUSTSEC-2026-0706; libgit2-sys@0.18.3+1.9.2 [build]: RUSTSEC-2026-0731; pulldown-cmark@0.13.3 [build]: RUSTSEC-2026-0414, RUSTSEC-2026-0433. Манифесты помечают их так (devDependencies, \"dev\": true в package-lock.json, importers в pnpm-lock.yaml и [dev-dependencies]/[build-dependencies] через граф файла блокировки, а для yarn.lock, который область не записывает, — package.json через тот же граф), поэтому в поставляемый продукт они не входят. Сюда же отнесены пакеты, нужные только примерам и тестовым проектам рабочего пространства pnpm. Пакет из devDependencies, который подключает собственный код проекта и который сборщик (webpack, Vite, esbuild и подобные) включает в продукт, сюда не входит: он поставляется, и его бюллетени стоят в отчёте по одному. Обновите инструменты в рамках планового обслуживания; в первую очередь пакеты, которые выполняются в CI с секретами или создают релизные артефакты. Данные получены от OSV.dev в зафиксированное время. Области применения взяты из манифестов, а для npm ещё и из собственного кода проекта; собственные build-зависимости крейтов реестра в Cargo.lock не различимы, поэтому множество runtime может оказаться больше реального. Меньше оно бывает, только если сборка кладёт пакет разработки в продукт без подключения, которое QSI видит в коде, или без сборщика, названного в манифестах."
               },
               "helpUri": "https://osv.dev/"
             },
@@ -215,62 +215,8 @@
       },
       "results": [
         {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0340 (CVE-2026-145176) (dependency: crates.io/quinn-proto@0.11.16)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "2ed65c778f0c0a1523657d6d874be13d"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-71575",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
-          "level": "error",
-          "message": {
-            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0341 (dependency: crates.io/quinn-proto@0.11.16)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "43f00660c70e2f072efb71f9b0041e21"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-71576",
-            "severity": "high",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "7.5"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock"
-                }
-              }
-            }
-          ]
-        },
-        {
           "ruleId": "KEY-QV-PUBLIC",
-          "ruleIndex": 1,
+          "ruleIndex": 0,
           "level": "warning",
           "message": {
             "text": "Квантово-уязвимый ключ Ed25519 (Ed25519) в SECURITY.md"
@@ -279,7 +225,7 @@
             "qsiFindingKey/v1": "e15fd2d57bfed286c9fa892f7e41eae4"
           },
           "properties": {
-            "qsiId": "QSI-2026-71549",
+            "qsiId": "QSI-2026-78834",
             "severity": "medium",
             "confidence": "high",
             "classification": "pq_long_term_risk",
@@ -288,7 +234,7 @@
         },
         {
           "ruleId": "DEP-KNOWN-ADVISORY",
-          "ruleIndex": 0,
+          "ruleIndex": 1,
           "level": "warning",
           "message": {
             "text": "opentelemetry_sdk 0.31.0 затронут GHSA-w9wp-h8wv-79jx (CVE-2026-48504) (dependency: crates.io/opentelemetry_sdk@0.31.0)"
@@ -297,7 +243,7 @@
             "qsiFindingKey/v1": "ffbbd8dc8e63311151df5aa3dad0af14"
           },
           "properties": {
-            "qsiId": "QSI-2026-71571",
+            "qsiId": "QSI-2026-78856",
             "severity": "medium",
             "confidence": "medium",
             "classification": "known_vulnerable_component",
@@ -324,7 +270,7 @@
             "qsiFindingKey/v1": "5cc53234cf85f6855895f74075803044"
           },
           "properties": {
-            "qsiId": "QSI-2026-71554",
+            "qsiId": "QSI-2026-78839",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -342,7 +288,7 @@
             "qsiFindingKey/v1": "4401bcd6c35be444dde0ac6ac85e5fc3"
           },
           "properties": {
-            "qsiId": "QSI-2026-71551",
+            "qsiId": "QSI-2026-78836",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -360,7 +306,7 @@
             "qsiFindingKey/v1": "1c69974057f12789efd21a4df19bb6d6"
           },
           "properties": {
-            "qsiId": "QSI-2026-71556",
+            "qsiId": "QSI-2026-78841",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -378,7 +324,7 @@
             "qsiFindingKey/v1": "00c1c70d6a6efa251990a2f97d10f223"
           },
           "properties": {
-            "qsiId": "QSI-2026-71557",
+            "qsiId": "QSI-2026-78842",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -396,7 +342,7 @@
             "qsiFindingKey/v1": "3333045da80f49858374182c3850b1c1"
           },
           "properties": {
-            "qsiId": "QSI-2026-71558",
+            "qsiId": "QSI-2026-78843",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -414,7 +360,7 @@
             "qsiFindingKey/v1": "16060ad406fc8c2f23d4ba7828093154"
           },
           "properties": {
-            "qsiId": "QSI-2026-71550",
+            "qsiId": "QSI-2026-78835",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -432,7 +378,7 @@
             "qsiFindingKey/v1": "c1f1dad8ce42830902b853f9b1f9e5de"
           },
           "properties": {
-            "qsiId": "QSI-2026-71552",
+            "qsiId": "QSI-2026-78837",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -450,7 +396,7 @@
             "qsiFindingKey/v1": "8523edb9ce7f414dc285e274554d2cfa"
           },
           "properties": {
-            "qsiId": "QSI-2026-71553",
+            "qsiId": "QSI-2026-78838",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -468,7 +414,7 @@
             "qsiFindingKey/v1": "7d2be8335c70b9674380348f82c9f4c0"
           },
           "properties": {
-            "qsiId": "QSI-2026-71555",
+            "qsiId": "QSI-2026-78840",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -486,7 +432,7 @@
             "qsiFindingKey/v1": "cf5929702d5659f76c095f384b49872b"
           },
           "properties": {
-            "qsiId": "QSI-2026-71559",
+            "qsiId": "QSI-2026-78844",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -504,7 +450,7 @@
             "qsiFindingKey/v1": "19207464dbdbe30139596cfeedfa2d61"
           },
           "properties": {
-            "qsiId": "QSI-2026-71560",
+            "qsiId": "QSI-2026-78845",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -522,7 +468,7 @@
             "qsiFindingKey/v1": "a32dc4d401fc32a953504c0a38f8d3f4"
           },
           "properties": {
-            "qsiId": "QSI-2026-71561",
+            "qsiId": "QSI-2026-78846",
             "severity": "medium",
             "confidence": "medium",
             "classification": "pq_long_term_risk",
@@ -540,7 +486,7 @@
             "qsiFindingKey/v1": "717d4966fa49ac6bf5e1df8855cc4bf9"
           },
           "properties": {
-            "qsiId": "QSI-2026-71562",
+            "qsiId": "QSI-2026-78847",
             "severity": "low",
             "confidence": "medium",
             "classification": "improvement",
@@ -558,7 +504,7 @@
             "qsiFindingKey/v1": "f282490ece94d59a79ff5c3c532eea4f"
           },
           "properties": {
-            "qsiId": "QSI-2026-71566",
+            "qsiId": "QSI-2026-78851",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -585,7 +531,7 @@
             "qsiFindingKey/v1": "131155ea58c3e2fbe4aa192d418e1a3b"
           },
           "properties": {
-            "qsiId": "QSI-2026-71568",
+            "qsiId": "QSI-2026-78853",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -612,169 +558,7 @@
             "qsiFindingKey/v1": "1721f46934e7a35d20ae373faa48b061"
           },
           "properties": {
-            "qsiId": "QSI-2026-71569",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 4,
-          "level": "note",
-          "message": {
-            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0338 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.11.16)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "d3ca7fccd21f67bd5f8f9561c7543a2c"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-71573",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 4,
-          "level": "note",
-          "message": {
-            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0339 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.11.16)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "654eafedce8c5c17c2ce41da18ded4ea"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-71574",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 4,
-          "level": "note",
-          "message": {
-            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0342 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.11.16)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "39f30a2a3ec7f5404ef71baf0e11c67a"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-71577",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 4,
-          "level": "note",
-          "message": {
-            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0523 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.11.16)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "4a88c738ea3cc0326cde845240bc56a3"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-71578",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 4,
-          "level": "note",
-          "message": {
-            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0524 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.11.16)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "bd4071eb4e54632e5580a12640c6470f"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-71579",
-            "severity": "low",
-            "confidence": "low",
-            "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 4,
-          "level": "note",
-          "message": {
-            "text": "quinn-udp 0.5.14 затронут RUSTSEC-2026-0538 (CVE-2026-145181) (без оценки серьёзности) (dependency: crates.io/quinn-udp@0.5.14)"
-          },
-          "partialFingerprints": {
-            "qsiFindingKey/v1": "db6b275072f2fd1b7bec0bbdaad82232"
-          },
-          "properties": {
-            "qsiId": "QSI-2026-71580",
+            "qsiId": "QSI-2026-78854",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -801,7 +585,7 @@
             "qsiFindingKey/v1": "a3bce719731ef49c5ca9f79fe8cada42"
           },
           "properties": {
-            "qsiId": "QSI-2026-71581",
+            "qsiId": "QSI-2026-78866",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -828,7 +612,7 @@
             "qsiFindingKey/v1": "aaf75cff9937337f2f2b1ec64c3478ec"
           },
           "properties": {
-            "qsiId": "QSI-2026-71582",
+            "qsiId": "QSI-2026-78867",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -855,7 +639,7 @@
             "qsiFindingKey/v1": "aa64e16edf3b1c649ccc5b08023b50ff"
           },
           "properties": {
-            "qsiId": "QSI-2026-71583",
+            "qsiId": "QSI-2026-78868",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -882,7 +666,7 @@
             "qsiFindingKey/v1": "da97bed576c06da3f947952354765883"
           },
           "properties": {
-            "qsiId": "QSI-2026-71584",
+            "qsiId": "QSI-2026-78869",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -909,7 +693,7 @@
             "qsiFindingKey/v1": "e0b513f89662ae90e9b5a3a3b124563f"
           },
           "properties": {
-            "qsiId": "QSI-2026-71586",
+            "qsiId": "QSI-2026-78871",
             "severity": "low",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -926,21 +710,48 @@
           ]
         },
         {
-          "ruleId": "DEP-ADVISORY-UNRATED",
-          "ruleIndex": 4,
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
           "level": "note",
           "message": {
-            "text": "webpki-root-certs 1.0.7 затронут RUSTSEC-2026-0383 (CVE-2026-111943) (без оценки серьёзности) (dependency: crates.io/webpki-root-certs@1.0.7)"
+            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0340 (CVE-2026-145176) (dependency: crates.io/quinn-proto@0.11.16)"
           },
           "partialFingerprints": {
-            "qsiFindingKey/v1": "3286653610c53d670e72eca21c86ab95"
+            "qsiFindingKey/v1": "2ed65c778f0c0a1523657d6d874be13d"
           },
           "properties": {
-            "qsiId": "QSI-2026-71587",
-            "severity": "low",
+            "qsiId": "QSI-2026-78860",
+            "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
-            "security-severity": "3.0"
+            "security-severity": "7.5"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-KNOWN-ADVISORY",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0341 (dependency: crates.io/quinn-proto@0.11.16)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "43f00660c70e2f072efb71f9b0041e21"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-78861",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "7.5"
           },
           "locations": [
             {
@@ -963,7 +774,7 @@
             "qsiFindingKey/v1": "505630866b8a7ee1ff7ea2c4485a05b3"
           },
           "properties": {
-            "qsiId": "QSI-2026-71564",
+            "qsiId": "QSI-2026-78849",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -990,7 +801,7 @@
             "qsiFindingKey/v1": "7439bae337a673be840331b9becf8856"
           },
           "properties": {
-            "qsiId": "QSI-2026-71565",
+            "qsiId": "QSI-2026-78850",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
@@ -1017,10 +828,172 @@
             "qsiFindingKey/v1": "c651e612202a9aa743853aa6459b7ac9"
           },
           "properties": {
-            "qsiId": "QSI-2026-71567",
+            "qsiId": "QSI-2026-78852",
             "severity": "info",
             "confidence": "high",
             "classification": "improvement",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0338 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.11.16)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "d3ca7fccd21f67bd5f8f9561c7543a2c"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-78858",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0339 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.11.16)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "654eafedce8c5c17c2ce41da18ded4ea"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-78859",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0342 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.11.16)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "39f30a2a3ec7f5404ef71baf0e11c67a"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-78862",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0523 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.11.16)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "4a88c738ea3cc0326cde845240bc56a3"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-78863",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "quinn-proto 0.11.16 затронут RUSTSEC-2026-0524 (без оценки серьёзности) (dependency: crates.io/quinn-proto@0.11.16)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "bd4071eb4e54632e5580a12640c6470f"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-78864",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "quinn-udp 0.5.14 затронут RUSTSEC-2026-0538 (CVE-2026-145181) (без оценки серьёзности) (dependency: crates.io/quinn-udp@0.5.14)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "db6b275072f2fd1b7bec0bbdaad82232"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-78865",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
             "security-severity": "1.0"
           },
           "locations": [
@@ -1044,7 +1017,34 @@
             "qsiFindingKey/v1": "0f94b12e7ce6cd766918bf059898ddff"
           },
           "properties": {
-            "qsiId": "QSI-2026-71585",
+            "qsiId": "QSI-2026-78870",
+            "severity": "info",
+            "confidence": "low",
+            "classification": "known_vulnerable_component",
+            "security-severity": "1.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEP-ADVISORY-UNRATED",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "webpki-root-certs 1.0.7 затронут RUSTSEC-2026-0383 (CVE-2026-111943) (без оценки серьёзности) (dependency: crates.io/webpki-root-certs@1.0.7)"
+          },
+          "partialFingerprints": {
+            "qsiFindingKey/v1": "3286653610c53d670e72eca21c86ab95"
+          },
+          "properties": {
+            "qsiId": "QSI-2026-78872",
             "severity": "info",
             "confidence": "low",
             "classification": "known_vulnerable_component",
@@ -1065,13 +1065,13 @@
           "ruleIndex": 6,
           "level": "note",
           "message": {
-            "text": "5 бюллетеней в 2 пакет(ах) crates.io, нужных только для разработки или сборки (dependencies: crates.io:non-runtime)"
+            "text": "6 бюллетеней в 3 пакет(ах) crates.io, нужных только для разработки или сборки (dependencies: crates.io:non-runtime)"
           },
           "partialFingerprints": {
             "qsiFindingKey/v1": "443a93f5a20512baf1e11567f110ca12"
           },
           "properties": {
-            "qsiId": "QSI-2026-71588",
+            "qsiId": "QSI-2026-78873",
             "severity": "info",
             "confidence": "medium",
             "classification": "improvement",
@@ -1098,7 +1098,7 @@
             "qsiFindingKey/v1": "a2b4e730b01b31b465ed265057b59982"
           },
           "properties": {
-            "qsiId": "QSI-2026-71563",
+            "qsiId": "QSI-2026-78848",
             "severity": "info",
             "confidence": "medium",
             "classification": "insufficient_data",
@@ -1116,7 +1116,7 @@
             "qsiFindingKey/v1": "16273bfa1ae794b33193c628ce29d01d"
           },
           "properties": {
-            "qsiId": "QSI-2026-71570",
+            "qsiId": "QSI-2026-78855",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -1143,7 +1143,7 @@
             "qsiFindingKey/v1": "8412cde0bf828d754dd3b306bfe8c506"
           },
           "properties": {
-            "qsiId": "QSI-2026-71572",
+            "qsiId": "QSI-2026-78857",
             "severity": "info",
             "confidence": "low",
             "classification": "improvement",
@@ -1161,13 +1161,13 @@
         }
       ],
       "automationDetails": {
-        "id": "qsi/zebra @ 147a6a8bf7d3/c045774a-5e62-4d14-8914-3966070af481"
+        "id": "qsi/zebra @ 147a6a8bf7d3/2e8528d2-e533-4626-a532-d9d485625ffe"
       },
       "properties": {
-        "qsiContentSha256": "703c82c57018e2ea99a50e0cb13d1533442239b742912b018c1ab8ff59bb74d5",
+        "qsiContentSha256": "aae766e7ad71a235b02abbf47725c79e9be10ba4bb1965c83d03d56cacafb6c8",
         "qsiReportVersion": 1,
         "qsiRiskProfile": "crypto_exchange",
-        "qsiGeneratedAt": "2026-12-24T20:03:29.118529+00:00",
+        "qsiGeneratedAt": "2026-12-29T15:50:04.205327+00:00",
         "qsiIntegrity": "derived from the signed report.json; verify that file's signature, not this one"
       },
       "versionControlProvenance": [

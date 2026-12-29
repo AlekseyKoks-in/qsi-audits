@@ -1,46 +1,48 @@
-# Post-quantum cryptography review: agave @ 7700cb3128c1
+# Post-quantum cryptography review: agave @ f38fae587587
 
-*One-page brief* · Reviewed: 2026-12-24 19:38 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: Anza (Solana) — public repository (passive review)
+*One-page brief* · Reviewed: 2026-12-29 15:59 UTC · Risk profile: Crypto exchange, custodian or wallet · Client: Anza (Solana) — public repository (passive review)
 
-Source: https://github.com/anza-xyz/agave/tree/7700cb3128c1f19820de67b81aa45d18f73d2ac0
+Source: https://github.com/anza-xyz/agave/tree/f38fae587587ac14bff370ee8dd7155e4ebfa56b
 
 **Post-quantum maturity:** Level 0 of 4 — no post-quantum cryptography. **Next step:** Inventory where classical public-key cryptography protects long-lived data and keys, and choose the first migration: usually a hybrid TLS key exchange and wrapped keys.
 
-**Findings:** Critical 0 · High 4 · Medium 26 · Low 44 · Info 42 (of them advisories unlikely to apply: 24)
+**Findings:** Critical 0 · High 0 · Medium 10 · Low 8 · Info 17 (of them advisories unlikely to apply: 2)
 
 **Quantum timeline (Mosca: x + y − z):** Key establishment 10 + 5 − 8 = 7 → too late; Signatures 10 + 5 − 8 = 7 → too late
 
 ## What matters most
 
-1. **High** · quinn-proto 0.10.6 is affected by GHSA-4w2j-m93h-cj5j (CVE-2026-25800, RUSTSEC-2026-0185) (QSI-2026-70258)\
-   What to do: Upgrade to a fixed version (0.11.15).
-2. **High** · tar 0.4.40 is affected by GHSA-gchp-q4r4-x4ff (CVE-2026-33055, RUSTSEC-2026-0068) (QSI-2026-70287)\
-   What to do: Upgrade to a fixed version (0.4.45).
-3. **High** · rustls-webpki 0.101.7 is affected by GHSA-82j2-j2ch-gfr8 (CVE-2026-93599, RUSTSEC-2026-0104) (QSI-2026-70276)\
-   What to do: Upgrade to a fixed version (0.103.13, 0.104.0-alpha.7).
-4. **Medium** · time 0.3.9 is affected by GHSA-r6v5-fh4h-64xc (CVE-2026-25727, RUSTSEC-2026-0009) (QSI-2026-70289)\
-   What to do: Upgrade to a fixed version (0.3.47).
+1. **Medium** · TLS without a post-quantum key exchange: rustls with the ring crypto provider (QSI-2026-79266) · *preliminary*\
+   What to do: Build rustls with the aws-lc-rs provider (rustls::crypto::aws_lc_rs) and the prefer-post-quantum feature, which puts X25519MLKEM768 first.
+2. **Medium** · Quantum-vulnerable Ed25519: transaction and message signing (23 file(s)) (QSI-2026-79261) · *preliminary*\
+   What to do: Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains…
+3. **Medium** · Quantum-vulnerable ECDSA: transaction and message signing (4 file(s)) (QSI-2026-79263) · *preliminary*\
+   What to do: Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains…
+4. **Medium** · Quantum-vulnerable Ed25519: role not determined (47 file(s)) (QSI-2026-79260) · *preliminary*\
+   What to do: Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form…
 
-70 more in the full report.
+14 more in the full report.
 
 ## What the quantum-vulnerable cryptography protects
 
 | Role | Algorithms | What to do |
 |---|---|---|
-| **Medium** · key wrapping and data encryption | EC-ElGamal | Encrypt to ML-KEM or a hybrid KEM (X25519 + ML-KEM-768) and re-wrap any stored keys; data that may already… |
 | **Medium** · channel key exchange (TLS, Noise, handshakes) | TLS ECDHE | Move the handshake to a hybrid key exchange (X25519MLKEM768 in TLS 1.3; a hybrid KEM in Noise-based protocols) |
-| **Medium** · threshold signing and MPC protocols | Pedersen commitment | Track post-quantum threshold signatures (NIST IR 8214C) and keep the protocol layer ready to swap the… |
-| **Medium** · transaction and message signing | Ed25519, ECDSA, BN254 (alt_bn128) | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum… |
+| **Medium** · transaction and message signing | Ed25519, ECDSA | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum… |
+| **Medium** · authentication and identity (certificates, tokens, device attestation) | Ed25519 | Keep credentials short-lived and plan ML-DSA certificates, tokens and keys as the ecosystem supports them |
+| **Medium** · role not determined | Ed25519, BN254 (alt_bn128), ECDSA, ElGamal | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)… |
 
 ## Known vulnerable components
 
-Advisories for the versions in use: 77; unlikely to apply to this build: 24 (no call path to the affected code, a module only tests use, functions not named in the code, a Cargo feature that is off or a platform not built); to review: 53.
+Advisories for the versions in use: 11; unlikely to apply to this build: 2 (no call path to the affected code, a module only tests use, functions not named in the code, a Cargo feature that is off or a platform not built); to review: 9.
+
+Analyst review: 0 confirmed, 0 not applicable, 1 dismissed as false positives. (QSI review, 2026-12-29)
 
 ---
 
-Static review of source code and manifests; files analysed: 1288. No requests were sent to the owner's systems.
+Static review of source code and manifests; files analysed: 1336. No requests were sent to the owner's systems.
 
-Full report, content SHA-256: `975e296b7cd130839e0ab8cb02bda4099a339a405cdd5384619f5c446e4c34ec`
+Full report, content SHA-256: `14bb32ecf9eb515efa3ed0e1b78438bfbb6304cb68f14d3927cb2a3a300619e4`
 
 Full report signature (report.sig.json): Ed25519 key, then the ML-DSA-65 one where it co-signs, SHA-256 fingerprints `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5`. bundle.sig.json lists the SHA-256 of every file in this bundle and is signed too; verify-bundle checks it offline.
 

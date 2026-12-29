@@ -4,25 +4,25 @@
 | | |
 |---|---|
 | Organization | QSI |
-| Report date | 2026-12-24 19:42 UTC |
+| Report date | 2026-12-29 15:46 UTC |
 | Report version | 1 |
-| Audit run | ae5a63a0-2c21-49d2-9cc7-3007c77c35b5 (Document audit) |
-| Analyzer engine | qsi-engine 1.57.0 |
+| Audit run | dd46f739-387f-4aef-84b7-2068e2dc003e (Document audit) |
+| Analyzer engine | qsi-engine 1.62.3 |
 | Risk profile | Crypto exchange, custodian or wallet |
-| Content SHA-256 | `a37287bf4933003f03cc2a03ab5208f2a425ab3a142f4678491cefecd139d9ce` |
+| Content SHA-256 | `9911cf13662441dc04ae3570d980516197f9f26e0d54ccae335eb78890f03140` |
 | Signature key (Ed25519 SHA-256 fingerprint, then the ML-DSA-65 one where it co-signs; the signature is the separate file report.sig.json) | `5b3cf9c9bd0fa54447e2b5dfa7a6bab569bd0c666fa46949599e5c348d17083e · ML-DSA-65 dbd4e297b3213d1d7577a565e76de14cc5ad0e409f1dc68291c67266fc95066a · SLH-DSA-SHA2-256s 6d1e94f1a2f2c7ceed060a843da4796a70d77a620ca38ecb63595b344dbfdbe5` |
 > This report presents automated and documented analysis results for the stated scope. It is not a legal opinion, a certification or an attestation of compliance with any standard.
 
 ## 1. Executive summary
 
 - Critical: **0**
-- High: **16**
-- Medium: **22**
-- Low: **58**
-- Info: **74**
+- High: **4**
+- Medium: **15**
+- Low: **49**
+- Info: **103**
 
 - Confirmed technical vulnerability: 0
-- Known vulnerable component: 92
+- Known vulnerable component: 93
 - Confirmed configuration error: 1
 - Potential cryptographic risk: 2
 - Long-term post-quantum risk: 5
@@ -30,6 +30,8 @@
 - Insufficient data: 0
 
 Mosca's inequality (x + y > z): x = 10, y = 5, z = 8 → migration would finish too late under this scenario. _z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today._
+
+Analyst review: 0 confirmed, 29 not applicable, 0 dismissed as false positives.
 
 **Post-quantum maturity: Level 2 of 4 — post-quantum in use outside the critical paths.** Next step: Extend post-quantum protection to the critical roles that stay classical, starting with what can be recorded today (wrapped keys, channel key exchange).
 
@@ -39,7 +41,7 @@ Mode: Document audit
 
 Repository: <https://github.com/circlefin/arc-node> @ `6e764023ee6515fe70573e123ed2db912a7207b4` — evidence links open the lines at this commit.
 
-1064 files, 11029677 bytes in total, 78 redaction(s); the per-file SHA-256 list is in appendix C.
+1064 files, 11034043 bytes in total, 78 redaction(s); the per-file SHA-256 list is in appendix C.
 
 ## 3. Methodology
 
@@ -55,8 +57,8 @@ Repository: <https://github.com/circlefin/arc-node> @ `6e764023ee6515fe70573e123
 | key_storage | checked | 1 | key settings with a fallback in the code: 0; decryption fallbacks: 0; derived nonces: 0; key columns: 0 (no KMS, HSM or vault service found); author warnings: 0 |
 | size_limits | checked | 1 | 4 place(s) in 3 of 1011 file(s) fix the size of a signature or public key without naming its algorithm |
 | osv_advisories | not checked | 1 | 125 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: arc-malachitebft-app, arc-malachitebft-app-channel, arc-malachitebft-codec, arc-malachitebft-config, arc-malachitebft-core-consensus, arc-malachitebft-core-driver, arc-malachitebft-core-state-machine, arc-malachitebft-core-types, arc-malachitebft-core-votekeeper, arc-malachitebft-discovery, arc-malachitebft-engine, arc-malachitebft-engine-byzantine … |
-| osv_advisories | checked | 1 | 1993 pinned packages queried at OSV.dev; 117 affected (69 of them only in development or build dependencies) |
-| osv_advisories | Insufficient data | 3 | npm/axios@1.16.0: 22 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/axios@1.9.0: 34 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/undici@7.8.0: 27 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest |
+| osv_advisories | checked | 1 | 1993 pinned packages queried at OSV.dev; 118 affected (69 of them only in development or build dependencies) |
+| osv_advisories | Insufficient data | 3 | npm/axios@1.16.0: 22 advisories at OSV.dev, the 20 most severe are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/axios@1.9.0: 34 advisories at OSV.dev, the 20 most severe are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/undici@7.8.0: 27 advisories at OSV.dev, the 20 most severe are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest |
 | bn254 | not checked | 1 | the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request |
 
 _Long lists are grouped here; the full per-file list is in the JSON report, signed with the same key._
@@ -65,7 +67,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 
 - slither — not checked: 527 (examples: slither is not installed on the server (pip install slither-analyzer + solc))
 - osv_advisories — not checked: 1 (examples: 125 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: arc-malachitebft-app, arc-malachitebft-app-channel, arc-malachitebft-codec, arc-malachitebft-config, arc-malachitebft-core-consensus, arc-malachitebft-core-driver, arc-malachitebft-core-state-machine, arc-malachitebft-core-types, arc-malachitebft-core-votekeeper, arc-malachitebft-discovery, arc-malachitebft-engine, arc-malachitebft-engine-byzantine …)
-- osv_advisories — Insufficient data: 3 (examples: npm/axios@1.16.0: 22 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/axios@1.9.0: 34 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/undici@7.8.0: 27 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest)
+- osv_advisories — Insufficient data: 3 (examples: npm/axios@1.16.0: 22 advisories at OSV.dev, the 20 most severe are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/axios@1.9.0: 34 advisories at OSV.dev, the 20 most severe are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/undici@7.8.0: 27 advisories at OSV.dev, the 20 most severe are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest)
 - bn254 — not checked: 1 (examples: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request)
 
 ## 5. Architecture overview
@@ -79,183 +81,13 @@ Static review of the source tree arc-node at 6e764023ee6515fe70573e123ed2db912a7
 
 ## 7. Detailed findings
 
-### QSI-2026-70737 — rmcp 1.4.0 is affected by GHSA-33f5-2c5q-wgwj (CVE-2026-63127)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
-- Affected asset: `dependency:crates.io/rmcp@1.4.0`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 50.2 / 100
-- CVSS v3.1: 8.2 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N`)
-
-OSV.dev reports GHSA-33f5-2c5q-wgwj (CVE-2026-63127) for crates.io package rmcp at version 1.4.0: RMCP: Missing Resource Field Validation in OAuth Protected Resource Metadata Discovery. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-33f5-2c5q-wgwj
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-33f5-2c5q-wgwj](https://osv.dev/vulnerability/GHSA-33f5-2c5q-wgwj) · manifest · SHA-256 c1ab8acdb6fd448b36c50ff1155c2047fe250e3113423960512fb2d520af324a_
-
-```
-{"id": "GHSA-33f5-2c5q-wgwj", "aliases": ["CVE-2026-63127"], "modified": "2026-09-16T22:30:08.107391372Z", "summary": "RMCP: Missing Resource Field Validation in OAuth Protected Resource Metadata Discovery", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N"}], "declared_in_manifest": true}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (2.0.0).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70739 — rmcp 1.4.0 is affected by GHSA-9pj6-vhgr-3mwh (CVE-2026-63128)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Medium
-- Affected asset: `dependency:crates.io/rmcp@1.4.0`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 50.2 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev reports GHSA-9pj6-vhgr-3mwh (CVE-2026-63128) for crates.io package rmcp at version 1.4.0: RMCP: Unauthenticated permanent session-table leak in rmcp Streamable HTTP server transport leads to remote denial-of-service. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-9pj6-vhgr-3mwh
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-9pj6-vhgr-3mwh](https://osv.dev/vulnerability/GHSA-9pj6-vhgr-3mwh) · manifest · SHA-256 8250eff4b4b607285a1b9fee7fddb2ffab54a7b41cbdff7fcb55c67bc51302ef_
-
-```
-{"id": "GHSA-9pj6-vhgr-3mwh", "aliases": ["CVE-2026-63128"], "modified": "2026-09-16T22:30:08.343637534Z", "summary": "RMCP: Unauthenticated permanent session-table leak in rmcp Streamable HTTP server transport leads to remote denial-of-service", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": true}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (2.0.0).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70690 — hickory-proto 0.25.2 is affected by GHSA-3v94-mw7p-v465 (CVE-2026-123607, RUSTSEC-2026-0118)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Low
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 37.6 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-3v94-mw7p-v465 (CVE-2026-123607, RUSTSEC-2026-0118) for crates.io package hickory-proto at version 0.25.2: hickory-proto: NSEC3 closest-encloser proof validation enters unbounded loop on cross-zone responses. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-3v94-mw7p-v465
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-3v94-mw7p-v465](https://osv.dev/vulnerability/GHSA-3v94-mw7p-v465) · manifest · SHA-256 ec7fc94cb5cd3a2c1f5aea9639c042fb23b8164dcb46873468aa7379e59c4d47_
-
-```
-{"id": "GHSA-3v94-mw7p-v465", "aliases": ["CVE-2026-123607", "RUSTSEC-2026-0118", "RUSTSEC-2026-0120"], "modified": "2026-11-08T10:55:55.393700581Z", "summary": "hickory-proto: NSEC3 closest-encloser proof validation enters unbounded loop on cross-zone responses", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.26.0-beta.1).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70697 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0505 (CVE-2026-123580)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Low
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 37.6 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N`)
-
-OSV.dev reports RUSTSEC-2026-0505 (CVE-2026-123580) for crates.io package hickory-proto at version 0.25.2: NSEC3 owner names not checked against the zone in DNSSEC validation (hickory-proto). No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0505
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0505](https://osv.dev/vulnerability/RUSTSEC-2026-0505) · manifest · SHA-256 f2bae5b225a17a953b23df79934d17aca08707a950272785392a972fda364636_
-
-```
-{"id": "RUSTSEC-2026-0505", "aliases": ["CVE-2026-123580", "GHSA-p2jv-r3m3-7wf4", "RUSTSEC-2026-0509"], "modified": "2026-11-12T14:10:38.251619656Z", "summary": "NSEC3 owner names not checked against the zone in DNSSEC validation (hickory-proto)", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.26.0-beta.1).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70706 — hickory-resolver 0.25.2 is affected by GHSA-5j98-2g5x-46v6 (CVE-2026-93657, RUSTSEC-2026-0514)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Low
-- Affected asset: `dependency:crates.io/hickory-resolver@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 37.6 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N`)
-
-OSV.dev reports GHSA-5j98-2g5x-46v6 (CVE-2026-93657, RUSTSEC-2026-0514) for crates.io package hickory-resolver at version 0.25.2: hickory-resolver: Resolver::lookup() and Resolver::lookup_ip() APIs obscure DNSSEC validation failures. No product source file imports hickory-resolver: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-5j98-2g5x-46v6
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-5j98-2g5x-46v6](https://osv.dev/vulnerability/GHSA-5j98-2g5x-46v6) · manifest · SHA-256 0db8f8c0da0f1a54fefddc70d0bc19a634efa941c153690e51cda31abe1f54dc_
-
-```
-{"id": "GHSA-5j98-2g5x-46v6", "aliases": ["CVE-2026-93657", "RUSTSEC-2026-0514"], "modified": "2026-11-12T14:40:54.257337988Z", "summary": "hickory-resolver: Resolver::lookup() and Resolver::lookup_ip() APIs obscure DNSSEC validation failures", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.26.2).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70713 — libp2p-quic 0.13.0 is affected by GHSA-5hq8-qhww-jm7q (CVE-2026-61544, RUSTSEC-2026-0525)
+### QSI-2026-78609 — libp2p-quic 0.13.0 is affected by GHSA-5hq8-qhww-jm7q (CVE-2026-61544, RUSTSEC-2026-0525)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/libp2p-quic@0.13.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.6 / 100
 - CVSS v3.1: not applicable
 
@@ -283,47 +115,13 @@ _tool_output · [OSV.dev GHSA-5hq8-qhww-jm7q](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70730 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0340 (CVE-2026-145176)
+### QSI-2026-78627 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0341
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/quinn-proto@0.11.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 37.6 / 100
-- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
-
-OSV.dev reports RUSTSEC-2026-0340 (CVE-2026-145176) for crates.io package quinn-proto at version 0.11.15: Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled. No product source file imports quinn-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0340
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0340](https://osv.dev/vulnerability/RUSTSEC-2026-0340) · manifest · SHA-256 337eaffea312394010e3bfd8e04db675de0d1f5e27c71a66d16afea972eee3af_
-
-```
-{"id": "RUSTSEC-2026-0340", "aliases": ["CVE-2026-145176", "GHSA-3g6h-r5qx-f6hq"], "modified": "2026-12-04T19:11:00.657417236Z", "summary": "Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.11.18).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70731 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0341
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Low
-- Affected asset: `dependency:crates.io/quinn-proto@0.11.15`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.6 / 100
 - CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
 
@@ -351,47 +149,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0341](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70759 — yamux 0.12.1 is affected by GHSA-vxx9-2994-q338 (CVE-2026-32314)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Low
-- Affected asset: `dependency:crates.io/yamux@0.12.1`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 37.6 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-vxx9-2994-q338 (CVE-2026-32314) for crates.io package yamux at version 0.12.1: Yamux vulnerable to remote Panic via malformed Data frame with SYN set and len = 262145. No product source file imports yamux: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-vxx9-2994-q338
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-vxx9-2994-q338](https://osv.dev/vulnerability/GHSA-vxx9-2994-q338) · manifest · SHA-256 f10537651c782d906859eb60b8afb27bd63aec7e81aabd3291e7a867217e9326_
-
-```
-{"id": "GHSA-vxx9-2994-q338", "aliases": ["CVE-2026-32314"], "modified": "2026-03-16T22:16:17.324879Z", "summary": "Yamux vulnerable to remote Panic via malformed Data frame with SYN set and len = 262145", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.13.10).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70760 — yamux 0.13.8 is affected by GHSA-4w32-2493-32g7 (CVE-2026-31814)
+### QSI-2026-78656 — yamux 0.13.8 is affected by GHSA-4w32-2493-32g7 (CVE-2026-31814)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/yamux@0.13.8`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.6 / 100
 - CVSS v3.1: not applicable
 
@@ -419,13 +183,13 @@ _tool_output · [OSV.dev GHSA-4w32-2493-32g7](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70761 — yamux 0.13.8 is affected by GHSA-vxx9-2994-q338 (CVE-2026-32314)
+### QSI-2026-78657 — yamux 0.13.8 is affected by GHSA-vxx9-2994-q338 (CVE-2026-32314)
 
 - Severity: **High** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/yamux@0.13.8`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.6 / 100
 - CVSS v3.1: not applicable
 
@@ -453,183 +217,13 @@ _tool_output · [OSV.dev GHSA-vxx9-2994-q338](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70716 — openssl 0.10.75 is affected by GHSA-8c75-8mhr-p7r9 (CVE-2026-41678, RUSTSEC-2026-0463)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/openssl@0.10.75`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 32.0 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-8c75-8mhr-p7r9 (CVE-2026-41678, RUSTSEC-2026-0463) for crates.io package openssl at version 0.10.75: rust-openssl has incorrect bounds assertion in aes key wrap. The audited code does not name the affected functions (openssl::aes::unwrap_key); openssl comes in through other dependencies, which may still call them.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-8c75-8mhr-p7r9
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-8c75-8mhr-p7r9](https://osv.dev/vulnerability/GHSA-8c75-8mhr-p7r9) · manifest · SHA-256 4846196d61ba98c72bbbb73c7c6fa549c40ff730b999fb98947e901ced913754_
-
-```
-{"id": "GHSA-8c75-8mhr-p7r9", "aliases": ["CVE-2026-41678", "RUSTSEC-2026-0463"], "modified": "2026-11-09T16:26:14.394973598Z", "summary": "rust-openssl has incorrect bounds assertion in aes key wrap", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.10.78).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70717 — openssl 0.10.75 is affected by GHSA-ghm9-cr32-g9qj (CVE-2026-41681, RUSTSEC-2026-0475)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/openssl@0.10.75`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 32.0 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-ghm9-cr32-g9qj (CVE-2026-41681, RUSTSEC-2026-0475) for crates.io package openssl at version 0.10.75: rust-openssl: rustMdCtxRef::digest_final() writes past caller buffer with no length check. The audited code does not name the affected functions (openssl::md_ctx::MdCtxRef::digest_final); openssl comes in through other dependencies, which may still call them.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-ghm9-cr32-g9qj
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-ghm9-cr32-g9qj](https://osv.dev/vulnerability/GHSA-ghm9-cr32-g9qj) · manifest · SHA-256 47352a625ea93446e1d3350b940ad26af76ae21da34d5964163e936c8a2b8679_
-
-```
-{"id": "GHSA-ghm9-cr32-g9qj", "aliases": ["CVE-2026-41681", "RUSTSEC-2026-0475"], "modified": "2026-11-10T14:10:39.444799345Z", "summary": "rust-openssl: rustMdCtxRef::digest_final() writes past caller buffer with no length check", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.10.78).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70718 — openssl 0.10.75 is affected by GHSA-hppc-g8h3-xhp3 (CVE-2026-41898, RUSTSEC-2026-0478)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/openssl@0.10.75`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 32.0 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-hppc-g8h3-xhp3 (CVE-2026-41898, RUSTSEC-2026-0478) for crates.io package openssl at version 0.10.75: rust-openssl: Unchecked callback length in PSK/cookie trampolines leaks adjacent memory to peer. The audited code does not name the affected functions (openssl::ssl::SslContextBuilder::set_cookie_generate_cb, openssl::ssl::SslContextBuilder::set_psk_callback, openssl::ssl::SslContextBuilder::set_psk_client_callback, openssl::ssl::SslContextBuilder::set_psk_server_callback, openssl::ssl::SslContextBuilder::set_stateless_cookie_generate_cb); openssl comes in through other dependencies, which may still call them.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-hppc-g8h3-xhp3
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-hppc-g8h3-xhp3](https://osv.dev/vulnerability/GHSA-hppc-g8h3-xhp3) · manifest · SHA-256 3daa22b18b72b47a0ae284d535b3ae16e11ed106c7c0725d0e58e97351d543cd_
-
-```
-{"id": "GHSA-hppc-g8h3-xhp3", "aliases": ["CVE-2026-41898", "RUSTSEC-2026-0478"], "modified": "2026-11-10T14:10:47.500432370Z", "summary": "rust-openssl: Unchecked callback length in PSK/cookie trampolines leaks adjacent memory to peer", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.10.78).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70720 — openssl 0.10.75 is affected by GHSA-pqf5-4pqq-29f5 (CVE-2026-41676, RUSTSEC-2026-0473)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/openssl@0.10.75`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 32.0 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-pqf5-4pqq-29f5 (CVE-2026-41676, RUSTSEC-2026-0473) for crates.io package openssl at version 0.10.75: rust-openssl: Deriver::derive and PkeyCtxRef::derive can overflow short buffers on OpenSSL 1.1.1. The audited code does not name the affected functions (openssl::derive::Deriver::derive, openssl::pkey_ctx::PkeyCtxRef::derive); openssl comes in through other dependencies, which may still call them.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-pqf5-4pqq-29f5
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-pqf5-4pqq-29f5](https://osv.dev/vulnerability/GHSA-pqf5-4pqq-29f5) · manifest · SHA-256 a67e9a49096f16fbb55956a61424a85a6d13a16ec75698d86e8fd75e002835b8_
-
-```
-{"id": "GHSA-pqf5-4pqq-29f5", "aliases": ["CVE-2026-41676", "RUSTSEC-2026-0473"], "modified": "2026-11-10T14:10:59.704101108Z", "summary": "rust-openssl: Deriver::derive and PkeyCtxRef::derive can overflow short buffers on OpenSSL 1.1.1", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.10.78).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70722 — openssl 0.10.75 is affected by GHSA-xp3w-r5p5-63rr (CVE-2026-42327, RUSTSEC-2026-0474)
-
-- Severity: **High** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/openssl@0.10.75`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 32.0 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-xp3w-r5p5-63rr (CVE-2026-42327, RUSTSEC-2026-0474) for crates.io package openssl at version 0.10.75: rust-openssl has undefined behavior in X509Ref::ocsp_responders for certificates with non-UTF-8 OCSP URLs. The audited code does not name the affected functions (openssl::x509::X509Ref::ocsp_responders); openssl comes in through other dependencies, which may still call them.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-xp3w-r5p5-63rr
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-xp3w-r5p5-63rr](https://osv.dev/vulnerability/GHSA-xp3w-r5p5-63rr) · manifest · SHA-256 ab2ea8d93ef8104ff2e0250e799abeff3728547d96b688e1f868402871daad43_
-
-```
-{"id": "GHSA-xp3w-r5p5-63rr", "aliases": ["CVE-2026-42327", "RUSTSEC-2026-0474"], "modified": "2026-11-10T14:10:43.787985131Z", "summary": "rust-openssl has undefined behavior in X509Ref::ocsp_responders for certificates with non-UTF-8 OCSP URLs", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.10.79).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70710 — jsonwebtoken 9.3.1 is affected by GHSA-h395-gr6q-cpjc (CVE-2026-25537)
+### QSI-2026-78605 — jsonwebtoken 9.3.1 is affected by GHSA-h395-gr6q-cpjc (CVE-2026-25537)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/jsonwebtoken@9.3.1`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: not applicable
 
@@ -657,115 +251,13 @@ _tool_output · [OSV.dev GHSA-h395-gr6q-cpjc](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70738 — rmcp 1.4.0 is affected by GHSA-9g45-5xwm-f3wc (CVE-2026-64684)
-
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
-- Affected asset: `dependency:crates.io/rmcp@1.4.0`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 44.2 / 100
-- CVSS v3.1: 6.8 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N`)
-
-OSV.dev reports GHSA-9g45-5xwm-f3wc (CVE-2026-64684) for crates.io package rmcp at version 1.4.0: RMCP: Custom HTTP headers leak to cross-origin redirect targets. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-9g45-5xwm-f3wc
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-9g45-5xwm-f3wc](https://osv.dev/vulnerability/GHSA-9g45-5xwm-f3wc) · manifest · SHA-256 9ca385e2c811ca73c332b7dd793b1f1bd194d670c49ba6935d68745f9dd6c7cc_
-
-```
-{"id": "GHSA-9g45-5xwm-f3wc", "aliases": ["CVE-2026-64684"], "modified": "2026-09-17T16:45:06.215938994Z", "summary": "RMCP: Custom HTTP headers leak to cross-origin redirect targets", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N"}], "declared_in_manifest": true}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (2.1.0).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70740 — rmcp 1.4.0 is affected by GHSA-c9xm-49cp-xcr9
-
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
-- Affected asset: `dependency:crates.io/rmcp@1.4.0`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 44.2 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-c9xm-49cp-xcr9 for crates.io package rmcp at version 1.4.0: rmcp OAuth client fetches server-controlled resource_metadata URLs. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-c9xm-49cp-xcr9
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-c9xm-49cp-xcr9](https://osv.dev/vulnerability/GHSA-c9xm-49cp-xcr9) · manifest · SHA-256 01c3887ec1b8923b5be44199bd1eedab16753fcd8c826abb119d856d785c821e_
-
-```
-{"id": "GHSA-c9xm-49cp-xcr9", "aliases": [], "modified": "2026-11-09T10:11:52.549680069Z", "summary": "rmcp OAuth client fetches server-controlled resource_metadata URLs", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"}], "declared_in_manifest": true}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (2.0.0).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70741 — rmcp 1.4.0 is affected by RUSTSEC-2026-0462
-
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
-- Affected asset: `dependency:crates.io/rmcp@1.4.0`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 44.2 / 100
-- CVSS v3.1: 6.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
-
-OSV.dev reports RUSTSEC-2026-0462 for crates.io package rmcp at version 1.4.0: Unbounded response body buffering in Streamable HTTP clients. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0462
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0462](https://osv.dev/vulnerability/RUSTSEC-2026-0462) · manifest · SHA-256 6bde6fa856c3564e39e9b20e2cd54abfe293be3bebfe05de8d6bd87c42d32776_
-
-```
-{"id": "RUSTSEC-2026-0462", "aliases": ["GHSA-c9f9-cp8h-jcj5"], "modified": "2026-11-09T10:30:02.590803911Z", "summary": "Unbounded response body buffering in Streamable HTTP clients", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"}], "declared_in_manifest": true}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (3.9.0).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70752 — serde_with 3.16.1 is affected by GHSA-7gcf-g7xr-8hxj
+### QSI-2026-78648 — serde_with 3.16.1 is affected by GHSA-7gcf-g7xr-8hxj
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/serde_with@3.16.1`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: not applicable
 
@@ -793,13 +285,13 @@ _tool_output · [OSV.dev GHSA-7gcf-g7xr-8hxj](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70754 — tar 0.4.45 is affected by GHSA-3pv8-6f4r-ffg2
+### QSI-2026-78650 — tar 0.4.45 is affected by GHSA-3pv8-6f4r-ffg2
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/tar@0.4.45`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 44.2 / 100
 - CVSS v3.1: not applicable
 
@@ -827,13 +319,13 @@ _tool_output · [OSV.dev GHSA-3pv8-6f4r-ffg2](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70619 — Quantum-vulnerable ECDSA: transaction and message signing (38 file(s))
+### QSI-2026-78514 — Quantum-vulnerable ECDSA: transaction and message signing (38 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:transaction_signing`
 - Data source: crates/quake/src/rpc/valset_manager.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: source_code 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -935,13 +427,13 @@ _file_excerpt · [scripts/genesis/AccountCreator.ts](https://github.com/circlefi
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-70620 — Quantum-vulnerable Ed25519: transaction and message signing (2 file(s))
+### QSI-2026-78515 — Quantum-vulnerable Ed25519: transaction and message signing (2 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:transaction_signing`
 - Data source: crates/signer/src/local.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: source_code 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 35.6 / 100
 - CVSS v3.1: not applicable
 
@@ -979,13 +471,13 @@ _file_excerpt · [scripts/genesis/AccountCreator.ts](https://github.com/circlefi
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-70608 — Quantum-vulnerable ECDSA: role not determined (2 file(s))
+### QSI-2026-78503 — Quantum-vulnerable ECDSA: role not determined (2 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:ECDSA:general`
 - Data source: assets/localdev/genesis.config.ts
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: source_code 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1031,13 +523,13 @@ _file_excerpt · [crates/quake/src/nodekey.rs](https://github.com/circlefin/arc-
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-70618 — Quantum-vulnerable Ed25519: role not determined (5 file(s))
+### QSI-2026-78513 — Quantum-vulnerable Ed25519: role not determined (5 file(s))
 
 - Severity: **Medium** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:Ed25519:general`
 - Data source: crates/malachite-app/src/node.rs
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: source_code 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 34.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1099,13 +591,13 @@ _file_excerpt · [crates/types/src/ssz/v1/vote.rs](https://github.com/circlefin/
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-70678 — block-buffer 0.12.0 is affected by GHSA-qwgh-2vcv-g2f7
+### QSI-2026-78573 — block-buffer 0.12.0 is affected by GHSA-qwgh-2vcv-g2f7
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/block-buffer@0.12.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: not applicable
 
@@ -1133,13 +625,13 @@ _tool_output · [OSV.dev GHSA-qwgh-2vcv-g2f7](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70680 — cmov 0.5.2 is affected by GHSA-3rjw-m598-pq24 (CVE-2026-50185)
+### QSI-2026-78575 — cmov 0.5.2 is affected by GHSA-3rjw-m598-pq24 (CVE-2026-50185)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/cmov@0.5.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: not applicable
 
@@ -1167,13 +659,13 @@ _tool_output · [OSV.dev GHSA-3rjw-m598-pq24](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70691 — hickory-proto 0.25.2 is affected by GHSA-q2qq-hmj6-3wpp (CVE-2026-123608, RUSTSEC-2026-0119)
+### QSI-2026-78586 — hickory-proto 0.25.2 is affected by GHSA-q2qq-hmj6-3wpp (CVE-2026-123608, RUSTSEC-2026-0119)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: not applicable
 
@@ -1201,81 +693,13 @@ _tool_output · [OSV.dev GHSA-q2qq-hmj6-3wpp](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70699 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0512 (CVE-2026-123581)
-
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 33.1 / 100
-- CVSS v3.1: 5.3 (`CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`)
-
-OSV.dev reports RUSTSEC-2026-0512 (CVE-2026-123581) for crates.io package hickory-proto at version 0.25.2: DNSSEC validation accepted an unrelated signed RRset as the answer (hickory-proto). No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0512
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0512](https://osv.dev/vulnerability/RUSTSEC-2026-0512) · manifest · SHA-256 d208399b73bfbdc1dee4558c5ec54bc8053d621d810dd63d981b5247519b7153_
-
-```
-{"id": "RUSTSEC-2026-0512", "aliases": ["CVE-2026-123581", "GHSA-929p-gjf6-5hqj", "RUSTSEC-2026-0520"], "modified": "2026-11-12T14:40:54.645975781Z", "summary": "DNSSEC validation accepted an unrelated signed RRset as the answer (hickory-proto)", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.26.0-beta.1).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70701 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0531 (CVE-2026-123591)
-
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 33.1 / 100
-- CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N`)
-
-OSV.dev reports RUSTSEC-2026-0531 (CVE-2026-123591) for crates.io package hickory-proto at version 0.25.2: Child-side NSEC or NSEC3 record accepted as proof that a delegation has no DS record (hickory-proto). No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0531
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0531](https://osv.dev/vulnerability/RUSTSEC-2026-0531) · manifest · SHA-256 336d1b855f11aa9b0726e9abb0441c118dd3ae1213b390f1a2f6a5ccb2895d8b_
-
-```
-{"id": "RUSTSEC-2026-0531", "aliases": ["CVE-2026-123591", "GHSA-7php-9j59-g3ch", "RUSTSEC-2026-0540"], "modified": "2026-11-13T12:55:54.316294846Z", "summary": "Child-side NSEC or NSEC3 record accepted as proof that a delegation has no DS record (hickory-proto)", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.26.0-beta.1).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70707 — hickory-resolver 0.25.2 is affected by GHSA-6f2x-v7q7-m7m5 (CVE-2026-123585)
+### QSI-2026-78602 — hickory-resolver 0.25.2 is affected by GHSA-6f2x-v7q7-m7m5 (CVE-2026-123585)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/hickory-resolver@0.25.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: not applicable
 
@@ -1303,13 +727,13 @@ _tool_output · [OSV.dev GHSA-6f2x-v7q7-m7m5](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70724 — opentelemetry_sdk 0.31.0 is affected by GHSA-w9wp-h8wv-79jx (CVE-2026-48504)
+### QSI-2026-78620 — opentelemetry_sdk 0.31.0 is affected by GHSA-w9wp-h8wv-79jx (CVE-2026-48504)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/opentelemetry_sdk@0.31.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L`)
 
@@ -1337,13 +761,13 @@ _tool_output · [OSV.dev GHSA-w9wp-h8wv-79jx](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70743 — rustls 0.23.36 is affected by GHSA-2mjx-qc3c-rqvc (CVE-2026-123613, RUSTSEC-2026-0285)
+### QSI-2026-78639 — rustls 0.23.36 is affected by GHSA-2mjx-qc3c-rqvc (CVE-2026-123613, RUSTSEC-2026-0285)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/rustls@0.23.36`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: 5.3 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N`)
 
@@ -1371,13 +795,13 @@ _tool_output · [OSV.dev GHSA-2mjx-qc3c-rqvc](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70744 — rustls 0.23.36 is affected by GHSA-c8m5-c952-6cm4 (CVE-2026-123609, RUSTSEC-2026-0346)
+### QSI-2026-78640 — rustls 0.23.36 is affected by GHSA-c8m5-c952-6cm4 (CVE-2026-123609, RUSTSEC-2026-0346)
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/rustls@0.23.36`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: 4.0 (`CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:N/A:N`)
 
@@ -1405,13 +829,13 @@ _tool_output · [OSV.dev GHSA-c8m5-c952-6cm4](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70753 — snow 0.9.6 is affected by RUSTSEC-2026-0626
+### QSI-2026-78649 — snow 0.9.6 is affected by RUSTSEC-2026-0626
 
 - Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/snow@0.9.6`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 33.1 / 100
 - CVSS v3.1: 4.8 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:L`)
 
@@ -1439,81 +863,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0626](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70719 — openssl 0.10.75 is affected by GHSA-phqj-4mhp-q6mq (CVE-2026-45784, RUSTSEC-2026-0477)
-
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/openssl@0.10.75`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 28.2 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-phqj-4mhp-q6mq (CVE-2026-45784, RUSTSEC-2026-0477) for crates.io package openssl at version 0.10.75: rust-openssl: Potential out-of-bounds write in `CipherCtxRef::cipher_update_inplace` for AES-KW-PAD ciphers. The audited code does not name the affected functions (openssl::cipher_ctx::CipherCtxRef::cipher_update_inplace); openssl comes in through other dependencies, which may still call them.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-phqj-4mhp-q6mq
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-phqj-4mhp-q6mq](https://osv.dev/vulnerability/GHSA-phqj-4mhp-q6mq) · manifest · SHA-256 441573d783f0d19badc5e737d505564159b201ec24e2b3ab6b3161509c891937_
-
-```
-{"id": "GHSA-phqj-4mhp-q6mq", "aliases": ["CVE-2026-45784", "RUSTSEC-2026-0477"], "modified": "2026-11-10T14:10:52.035417381Z", "summary": "rust-openssl: Potential out-of-bounds write in `CipherCtxRef::cipher_update_inplace` for AES-KW-PAD ciphers", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.10.80).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70723 — openssl 0.10.75 is affected by GHSA-xv59-967r-8726 (CVE-2026-44662, RUSTSEC-2026-0476)
-
-- Severity: **Medium** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/openssl@0.10.75`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 28.2 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-xv59-967r-8726 (CVE-2026-44662, RUSTSEC-2026-0476) for crates.io package openssl at version 0.10.75: rust-openssl vulnerable to heap buffer overflow when encrypting with AES key-wrap-with-padding. The audited code does not name the affected functions (openssl::cipher_ctx::CipherCtxRef::cipher_update, openssl::cipher_ctx::CipherCtxRef::cipher_update_vec, openssl::symm::Crypter::update); openssl comes in through other dependencies, which may still call them.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-xv59-967r-8726
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-xv59-967r-8726](https://osv.dev/vulnerability/GHSA-xv59-967r-8726) · manifest · SHA-256 1bf34b859749c295d33856166b574433a4d55607ef1c50bfc81a0c421e0e6393_
-
-```
-{"id": "GHSA-xv59-967r-8726", "aliases": ["CVE-2026-44662", "RUSTSEC-2026-0476"], "modified": "2026-11-10T14:11:00.353842596Z", "summary": "rust-openssl vulnerable to heap buffer overflow when encrypting with AES key-wrap-with-padding", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.10.79).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70736 — rand 0.8.5 is affected by GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097)
+### QSI-2026-78632 — rand 0.8.5 is affected by GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Medium
 - Affected asset: `dependency:crates.io/rand@0.8.5`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 39.2 / 100
 - CVSS v3.1: not applicable
 
@@ -1541,13 +897,13 @@ _tool_output · [OSV.dev GHSA-cq8v-f236-94qc](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70609 — Floating pragma (^0.8.29) in 29 file(s)
+### QSI-2026-78504 — Floating pragma (^0.8.29) in 29 file(s)
 
 - Severity: **Low** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:^0.8.29`
 - Data source: contracts/scripts/Addresses.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 34.8 / 100
 - CVSS v3.1: not applicable
 
@@ -1669,47 +1025,13 @@ _file_excerpt · [contracts/scripts/ProxyManagement.s.sol](https://github.com/ci
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70721 — openssl 0.10.75 is affected by GHSA-xmgf-hq76-4vx2 (CVE-2026-41677, RUSTSEC-2026-0479)
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low
-- Affected asset: `dependency:crates.io/openssl@0.10.75`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 29.4 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports GHSA-xmgf-hq76-4vx2 (CVE-2026-41677, RUSTSEC-2026-0479) for crates.io package openssl at version 0.10.75: rust-opennssl has an Out-of-bounds read in PEM password callback when returning an oversized length. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/GHSA-xmgf-hq76-4vx2
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev GHSA-xmgf-hq76-4vx2](https://osv.dev/vulnerability/GHSA-xmgf-hq76-4vx2) · manifest · SHA-256 bff9faaad7c9c3ebbe6b4437d54873d1e683ce1d0103f4d57b3b847a2d7b36f7_
-
-```
-{"id": "GHSA-xmgf-hq76-4vx2", "aliases": ["CVE-2026-41677", "RUSTSEC-2026-0479"], "modified": "2026-11-10T14:10:37.732358174Z", "summary": "rust-opennssl has an Out-of-bounds read in PEM password callback when returning an oversized length", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N/E:U"}], "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Upgrade to a fixed version (0.10.78).
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70746 — rustls 0.23.36 is affected by GHSA-w44r-93j7-qv28 (CVE-2026-123611, RUSTSEC-2026-0349)
+### QSI-2026-78642 — rustls 0.23.36 is affected by GHSA-w44r-93j7-qv28 (CVE-2026-123611, RUSTSEC-2026-0349)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low
 - Affected asset: `dependency:crates.io/rustls@0.23.36`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.4 / 100
 - CVSS v3.1: 3.7 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N`)
 
@@ -1737,13 +1059,13 @@ _tool_output · [OSV.dev GHSA-w44r-93j7-qv28](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70745 — rustls 0.23.36 is affected by GHSA-h2v8-394m-p7vv (CVE-2026-123610, RUSTSEC-2026-0348)
+### QSI-2026-78641 — rustls 0.23.36 is affected by GHSA-h2v8-394m-p7vv (CVE-2026-123610, RUSTSEC-2026-0348)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/rustls@0.23.36`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 25.0 / 100
 - CVSS v3.1: 3.7 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L`)
 
@@ -1771,13 +1093,13 @@ _tool_output · [OSV.dev GHSA-h2v8-394m-p7vv](https://osv.dev/vulnerability/GHSA
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70674 — anyhow 1.0.102 is affected by RUSTSEC-2026-0190 (no severity rating)
+### QSI-2026-78569 — anyhow 1.0.102 is affected by RUSTSEC-2026-0190 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/anyhow@1.0.102`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1805,13 +1127,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0190](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70676 — bitmaps 3.2.1 is affected by RUSTSEC-2025-0167 (no severity rating)
+### QSI-2026-78571 — bitmaps 3.2.1 is affected by RUSTSEC-2025-0167 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/bitmaps@3.2.1`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1839,13 +1161,13 @@ _tool_output · [OSV.dev RUSTSEC-2025-0167](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70682 — crypto-bigint 0.5.5 is affected by RUSTSEC-2026-0387 (no severity rating)
+### QSI-2026-78577 — crypto-bigint 0.5.5 is affected by RUSTSEC-2026-0387 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/crypto-bigint@0.5.5`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1873,13 +1195,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0387](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70683 — ctutils 0.4.0 is affected by RUSTSEC-2026-0385 (no severity rating)
+### QSI-2026-78578 — ctutils 0.4.0 is affected by RUSTSEC-2026-0385 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/ctutils@0.4.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1907,13 +1229,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0385](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70684 — curve25519-dalek 4.1.3 is affected by RUSTSEC-2026-0620 (no severity rating)
+### QSI-2026-78579 — curve25519-dalek 4.1.3 is affected by RUSTSEC-2026-0620 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/curve25519-dalek@4.1.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1941,13 +1263,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0620](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70686 — event-listener 5.4.1 is affected by RUSTSEC-2026-0221 (no severity rating)
+### QSI-2026-78581 — event-listener 5.4.1 is affected by RUSTSEC-2026-0221 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/event-listener@5.4.1`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -1975,13 +1297,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0221](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70687 — git2 0.20.4 is affected by RUSTSEC-2026-0183 (no severity rating)
+### QSI-2026-78582 — git2 0.20.4 is affected by RUSTSEC-2026-0183 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/git2@0.20.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2009,13 +1331,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0183](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70688 — git2 0.20.4 is affected by RUSTSEC-2026-0184 (no severity rating)
+### QSI-2026-78583 — git2 0.20.4 is affected by RUSTSEC-2026-0184 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/git2@0.20.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2043,13 +1365,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0184](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70689 — git2 0.20.4 is affected by RUSTSEC-2026-0706 (no severity rating)
+### QSI-2026-78584 — git2 0.20.4 is affected by RUSTSEC-2026-0706 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/git2@0.20.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2077,13 +1399,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0706](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70692 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0487 (CVE-2026-123572) (no severity rating)
+### QSI-2026-78587 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0487 (CVE-2026-123572) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2111,13 +1433,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0487](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70693 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0489 (CVE-2026-123573) (no severity rating)
+### QSI-2026-78588 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0489 (CVE-2026-123573) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2145,13 +1467,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0489](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70694 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0490 (CVE-2026-123574) (no severity rating)
+### QSI-2026-78589 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0490 (CVE-2026-123574) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2179,13 +1501,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0490](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70695 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0491 (CVE-2026-123570) (no severity rating)
+### QSI-2026-78590 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0491 (CVE-2026-123570) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2213,251 +1535,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0491](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70696 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0504 (CVE-2026-123601) (no severity rating)
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 20.3 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports RUSTSEC-2026-0504 (CVE-2026-123601) for crates.io package hickory-proto at version 0.25.2: Inverted NSEC3 comparison in DNSSEC validation (hickory-proto 0.25). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0504
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0504](https://osv.dev/vulnerability/RUSTSEC-2026-0504) · manifest · SHA-256 f5a47f3f7423682f9a31fc4c0b33365f39178969021f18b67d70558fd1d60cc7_
-
-```
-{"id": "RUSTSEC-2026-0504", "aliases": ["CVE-2026-123601", "GHSA-588m-chg6-8jqj", "RUSTSEC-2026-0506"], "modified": "2026-11-12T14:10:49.815536430Z", "summary": "Inverted NSEC3 comparison in DNSSEC validation (hickory-proto 0.25)", "severity": null, "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70698 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0511 (CVE-2026-123594) (no severity rating)
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 20.3 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports RUSTSEC-2026-0511 (CVE-2026-123594) for crates.io package hickory-proto at version 0.25.2: NXDOMAIN accepted for a proven empty non-terminal (hickory-proto). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0511
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0511](https://osv.dev/vulnerability/RUSTSEC-2026-0511) · manifest · SHA-256 aaab348f6a64d724fe28da75daf8f2472f8c43dd6904186e9cff2cebd91155d0_
-
-```
-{"id": "RUSTSEC-2026-0511", "aliases": ["CVE-2026-123594", "GHSA-86vr-jm6c-7cpg", "RUSTSEC-2026-0519"], "modified": "2026-11-12T14:40:42.050905197Z", "summary": "NXDOMAIN accepted for a proven empty non-terminal (hickory-proto)", "severity": null, "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70700 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0530 (CVE-2026-123596) (no severity rating)
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 20.3 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports RUSTSEC-2026-0530 (CVE-2026-123596) for crates.io package hickory-proto at version 0.25.2: Parent-side NSEC at a zone cut accepted as proof of nonexistence (hickory-proto). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0530
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0530](https://osv.dev/vulnerability/RUSTSEC-2026-0530) · manifest · SHA-256 df42c405f4cfc41de966ea0348913d6961fba85fc75fe0484f3c9ecf09a317fd_
-
-```
-{"id": "RUSTSEC-2026-0530", "aliases": ["CVE-2026-123596", "GHSA-3r6v-f3jh-vvqm", "RUSTSEC-2026-0539"], "modified": "2026-11-13T12:55:36.653610929Z", "summary": "Parent-side NSEC at a zone cut accepted as proof of nonexistence (hickory-proto)", "severity": null, "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70702 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0532 (CVE-2026-123595) (no severity rating)
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 20.3 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports RUSTSEC-2026-0532 (CVE-2026-123595) for crates.io package hickory-proto at version 0.25.2: Parent-side NSEC3 at a zone cut accepted as proof of nonexistence (hickory-proto 0.25). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0532
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0532](https://osv.dev/vulnerability/RUSTSEC-2026-0532) · manifest · SHA-256 153630f896b74c6168bfbe3dd5125640978d85be823c6a4a18ed2ac34780801d_
-
-```
-{"id": "RUSTSEC-2026-0532", "aliases": ["CVE-2026-123595", "GHSA-624w-vvww-xvpw", "RUSTSEC-2026-0541"], "modified": "2026-11-13T12:55:46.260287377Z", "summary": "Parent-side NSEC3 at a zone cut accepted as proof of nonexistence (hickory-proto 0.25)", "severity": null, "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70703 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0549 (CVE-2026-123600) (no severity rating)
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 20.3 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports RUSTSEC-2026-0549 (CVE-2026-123600) for crates.io package hickory-proto at version 0.25.2: NSEC3 NODATA at a zone apex accepted without an NSEC3 record matching the query name (hickory-proto). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0549
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0549](https://osv.dev/vulnerability/RUSTSEC-2026-0549) · manifest · SHA-256 69abb3924191226581d6669db8a5b920f471e39b5a662962246da6cee69bafcf_
-
-```
-{"id": "RUSTSEC-2026-0549", "aliases": ["CVE-2026-123600", "GHSA-3jvh-8vj5-65rq", "RUSTSEC-2026-0556"], "modified": "2026-11-17T10:25:34.470342084Z", "summary": "NSEC3 NODATA at a zone apex accepted without an NSEC3 record matching the query name (hickory-proto)", "severity": null, "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70704 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0550 (CVE-2026-123590) (no severity rating)
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 20.3 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports RUSTSEC-2026-0550 (CVE-2026-123590) for crates.io package hickory-proto at version 0.25.2: Unsigned NSEC or NSEC3 record used in a nonexistence proof (hickory-proto). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0550
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0550](https://osv.dev/vulnerability/RUSTSEC-2026-0550) · manifest · SHA-256 5076f99efa5d74025fef64e1af5b79f7403edddb482ada567bd24e4f46dbaab9_
-
-```
-{"id": "RUSTSEC-2026-0550", "aliases": ["CVE-2026-123590", "GHSA-57pw-897j-v4j6", "RUSTSEC-2026-0557"], "modified": "2026-11-17T10:25:41.214979058Z", "summary": "Unsigned NSEC or NSEC3 record used in a nonexistence proof (hickory-proto)", "severity": null, "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70705 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0551 (CVE-2026-123599) (no severity rating)
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 20.3 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports RUSTSEC-2026-0551 (CVE-2026-123599) for crates.io package hickory-proto at version 0.25.2: Records with a DNS class other than the query's marked secure without being validated (hickory-proto). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0551
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0551](https://osv.dev/vulnerability/RUSTSEC-2026-0551) · manifest · SHA-256 a7ab1caf2571e8ab764a5b075e63b0c271cb428c3eb5de74d4cca82908edd7a9_
-
-```
-{"id": "RUSTSEC-2026-0551", "aliases": ["CVE-2026-123599", "GHSA-wjgj-fvg9-65w9", "RUSTSEC-2026-0558"], "modified": "2026-11-17T10:25:38.558562434Z", "summary": "Records with a DNS class other than the query's marked secure without being validated (hickory-proto)", "severity": null, "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70709 — imbl-sized-chunks 0.1.3 is affected by RUSTSEC-2026-0292 (no severity rating)
+### QSI-2026-78604 — imbl-sized-chunks 0.1.3 is affected by RUSTSEC-2026-0292 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/imbl-sized-chunks@0.1.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2485,13 +1569,47 @@ _tool_output · [OSV.dev RUSTSEC-2026-0292](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70711 — libp2p-gossipsub 0.49.4 is affected by RUSTSEC-2026-0534 (no severity rating)
+### QSI-2026-78606 — libgit2-sys 0.18.3+1.9.2 is affected by RUSTSEC-2026-0731 (no severity rating)
+
+- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
+- Affected asset: `dependency:crates.io/libgit2-sys@0.18.3+1.9.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 20.3 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0731 for crates.io package libgit2-sys at version 0.18.3+1.9.2: Heap buffer over-read in `git_submodule_lookup` for a name made only of `/`. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. The audited code does not name the affected functions (libgit2_sys::git_submodule_lookup); libgit2-sys comes in through other dependencies, which may still call them.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0731
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0731](https://osv.dev/vulnerability/RUSTSEC-2026-0731) · manifest · SHA-256 66015f032571391ddb12ced210c31736c93b742ff9db99d3421e30d042966c5a_
+
+```
+{"id": "RUSTSEC-2026-0731", "aliases": [], "modified": "2026-12-29T11:45:02.470235020Z", "summary": "Heap buffer over-read in `git_submodule_lookup` for a name made only of `/`", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.18.9) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78607 — libp2p-gossipsub 0.49.4 is affected by RUSTSEC-2026-0534 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/libp2p-gossipsub@0.49.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2519,13 +1637,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0534](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70712 — libp2p-gossipsub 0.49.4 is affected by RUSTSEC-2026-0536 (CVE-2026-95859) (no severity rating)
+### QSI-2026-78608 — libp2p-gossipsub 0.49.4 is affected by RUSTSEC-2026-0536 (CVE-2026-95859) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/libp2p-gossipsub@0.49.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2553,13 +1671,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0536](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70714 — libz-sys 1.1.23 is affected by RUSTSEC-2026-0418 (no severity rating)
+### QSI-2026-78610 — libz-sys 1.1.23 is affected by RUSTSEC-2026-0418 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/libz-sys@1.1.23`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2587,13 +1705,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0418](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70715 — lru 0.16.3 is affected by RUSTSEC-2026-0253 (no severity rating)
+### QSI-2026-78611 — lru 0.16.3 is affected by RUSTSEC-2026-0253 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/lru@0.16.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2621,47 +1739,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0253](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70728 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0338 (no severity rating)
+### QSI-2026-78625 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0339 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/quinn-proto@0.11.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 20.3 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports RUSTSEC-2026-0338 for crates.io package quinn-proto at version 0.11.15: Remote peer can panic quinn-proto with zero-length STREAM frames during unordered reads. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports quinn-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0338
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0338](https://osv.dev/vulnerability/RUSTSEC-2026-0338) · manifest · SHA-256 2d8a96c1ccb5782dfd51ab6c6bfc548092df0a416eb5a7c29ca5b5ffdce603ea_
-
-```
-{"id": "RUSTSEC-2026-0338", "aliases": ["GHSA-465w-v9q3-7j98"], "modified": "2026-10-12T18:15:01.969514645Z", "summary": "Remote peer can panic quinn-proto with zero-length STREAM frames during unordered reads", "severity": null, "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Triage the advisory; upgrade to a fixed version (0.11.18) if it applies.
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70729 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0339 (no severity rating)
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/quinn-proto@0.11.15`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2689,47 +1773,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0339](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70732 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0342 (no severity rating)
+### QSI-2026-78629 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0523 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/quinn-proto@0.11.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
-- Priority score: 20.3 / 100
-- CVSS v3.1: not applicable
-
-OSV.dev reports RUSTSEC-2026-0342 for crates.io package quinn-proto at version 0.11.15: Zero-length DATAGRAM frames bypass the receive buffer limit in quinn-proto. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports quinn-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
-
-**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
-
-**Reproduction steps.**
-
-```
-curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0342
-```
-
-**Evidence.**
-
-_tool_output · [OSV.dev RUSTSEC-2026-0342](https://osv.dev/vulnerability/RUSTSEC-2026-0342) · manifest · SHA-256 41dfd63166e25757cdb189c219a98c5e4b8d6b2e389f484cc583556a378073e4_
-
-```
-{"id": "RUSTSEC-2026-0342", "aliases": ["GHSA-2hv7-gw8g-gpq5"], "modified": "2026-10-12T18:15:01.956681478Z", "summary": "Zero-length DATAGRAM frames bypass the receive buffer limit in quinn-proto", "severity": null, "declared_in_manifest": false}
-```
-
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
-
-**Recommendation.** Triage the advisory; upgrade to a fixed version (0.11.17) if it applies.
-
-**Retest procedure.** Re-run the dependency scan after upgrading.
-
-### QSI-2026-70733 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0523 (no severity rating)
-
-- Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
-- Affected asset: `dependency:crates.io/quinn-proto@0.11.15`
-- Data source: OSV.dev
-- Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2757,13 +1807,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0523](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70734 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0524 (no severity rating)
+### QSI-2026-78630 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0524 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/quinn-proto@0.11.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2791,13 +1841,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0524](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70735 — quinn-udp 0.5.14 is affected by RUSTSEC-2026-0538 (CVE-2026-145181) (no severity rating)
+### QSI-2026-78631 — quinn-udp 0.5.14 is affected by RUSTSEC-2026-0538 (CVE-2026-145181) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/quinn-udp@0.5.14`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2825,13 +1875,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0538](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70742 — rustix 1.1.3 is affected by RUSTSEC-2026-0486 (no severity rating)
+### QSI-2026-78638 — rustix 1.1.3 is affected by RUSTSEC-2026-0486 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/rustix@1.1.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2859,13 +1909,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0486](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70748 — rustls-webpki 0.103.13 is affected by RUSTSEC-2026-0382 (CVE-2026-111943) (no severity rating)
+### QSI-2026-78644 — rustls-webpki 0.103.13 is affected by RUSTSEC-2026-0382 (CVE-2026-111943) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/rustls-webpki@0.103.13`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2893,13 +1943,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0382](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70749 — serde_json 1.0.149 is affected by RUSTSEC-2026-0649 (no severity rating)
+### QSI-2026-78645 — serde_json 1.0.149 is affected by RUSTSEC-2026-0649 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/serde_json@1.0.149`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2927,13 +1977,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0649](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70750 — serde_json 1.0.149 is affected by RUSTSEC-2026-0650 (no severity rating)
+### QSI-2026-78646 — serde_json 1.0.149 is affected by RUSTSEC-2026-0650 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/serde_json@1.0.149`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2961,13 +2011,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0650](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70751 — serde_json 1.0.149 is affected by RUSTSEC-2026-0659 (no severity rating)
+### QSI-2026-78647 — serde_json 1.0.149 is affected by RUSTSEC-2026-0659 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/serde_json@1.0.149`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -2995,13 +2045,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0659](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70756 — url 2.5.8 is affected by RUSTSEC-2026-0592 (no severity rating)
+### QSI-2026-78652 — url 2.5.8 is affected by RUSTSEC-2026-0592 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/url@2.5.8`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3029,13 +2079,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0592](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70757 — webpki-root-certs 1.0.6 is affected by RUSTSEC-2026-0383 (CVE-2026-111943) (no severity rating)
+### QSI-2026-78653 — webpki-root-certs 1.0.6 is affected by RUSTSEC-2026-0383 (CVE-2026-111943) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/webpki-root-certs@1.0.6`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3063,13 +2113,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0383](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70758 — webpki-roots 1.0.6 is affected by RUSTSEC-2026-0381 (CVE-2026-111943) (no severity rating)
+### QSI-2026-78654 — webpki-roots 1.0.6 is affected by RUSTSEC-2026-0381 (CVE-2026-111943) (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/webpki-roots@1.0.6`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3097,13 +2147,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0381](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70762 — zstd 0.13.3 is affected by RUSTSEC-2026-0391 (no severity rating)
+### QSI-2026-78658 — zstd 0.13.3 is affected by RUSTSEC-2026-0391 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd@0.13.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3131,13 +2181,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0391](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70763 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0395 (no severity rating)
+### QSI-2026-78659 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0395 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3165,13 +2215,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0395](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70764 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0396 (no severity rating)
+### QSI-2026-78660 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0396 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3199,13 +2249,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0396](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70765 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0397 (no severity rating)
+### QSI-2026-78661 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0397 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3233,13 +2283,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0397](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70766 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0398 (no severity rating)
+### QSI-2026-78662 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0398 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3267,13 +2317,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0398](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70767 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0399 (no severity rating)
+### QSI-2026-78663 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0399 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3301,13 +2351,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0399](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70768 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0400 (no severity rating)
+### QSI-2026-78664 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0400 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3335,13 +2385,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0400](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70769 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0401 (no severity rating)
+### QSI-2026-78665 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0401 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3369,13 +2419,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0401](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70770 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0402 (no severity rating)
+### QSI-2026-78666 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0402 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3403,13 +2453,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0402](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70771 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0403 (no severity rating)
+### QSI-2026-78667 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0403 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3437,13 +2487,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0403](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70772 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0404 (no severity rating)
+### QSI-2026-78668 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0404 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3471,13 +2521,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0404](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70773 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0405 (no severity rating)
+### QSI-2026-78669 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0405 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3505,13 +2555,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0405](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70774 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0406 (no severity rating)
+### QSI-2026-78670 — zstd-safe 7.2.4 is affected by RUSTSEC-2026-0406 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-safe@7.2.4`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3539,13 +2589,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0406](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70775 — zstd-sys 2.0.16+zstd.1.5.7 is affected by RUSTSEC-2026-0410 (no severity rating)
+### QSI-2026-78671 — zstd-sys 2.0.16+zstd.1.5.7 is affected by RUSTSEC-2026-0410 (no severity rating)
 
 - Severity: **Low** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/zstd-sys@2.0.16+zstd.1.5.7`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 20.3 / 100
 - CVSS v3.1: not applicable
 
@@ -3573,13 +2623,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0410](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70610 — Privileged administrative functions in contracts/src/Denylist.sol: addDenylister, removeDenylister
+### QSI-2026-78505 — Privileged administrative functions in contracts/src/Denylist.sol: addDenylister, removeDenylister
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/src/Denylist.sol`
 - Data source: contracts/src/Denylist.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3607,13 +2657,13 @@ Privileged functions: addDenylister, removeDenylister
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70611 — Privileged administrative functions in contracts/src/common/roles/Pausable.sol: updatePauser
+### QSI-2026-78506 — Privileged administrative functions in contracts/src/common/roles/Pausable.sol: updatePauser
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/src/common/roles/Pausable.sol`
 - Data source: contracts/src/common/roles/Pausable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3641,13 +2691,13 @@ Privileged functions: updatePauser
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70612 — Privileged administrative functions in contracts/src/protocol-config/roles/Controller.sol: updateController
+### QSI-2026-78507 — Privileged administrative functions in contracts/src/protocol-config/roles/Controller.sol: updateController
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/src/protocol-config/roles/Controller.sol`
 - Data source: contracts/src/protocol-config/roles/Controller.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3675,13 +2725,13 @@ Privileged functions: updateController
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70613 — Privileged administrative functions in contracts/src/proxy/AdminUpgradeableProxy.sol: upgradeTo, upgradeToAndCall, changeAdmin
+### QSI-2026-78508 — Privileged administrative functions in contracts/src/proxy/AdminUpgradeableProxy.sol: upgradeTo, upgradeToAndCall, changeAdmin
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/src/proxy/AdminUpgradeableProxy.sol`
 - Data source: contracts/src/proxy/AdminUpgradeableProxy.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3709,13 +2759,13 @@ Privileged functions: upgradeTo, upgradeToAndCall, changeAdmin
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70614 — Privileged administrative functions in contracts/src/validator-manager/PermissionedValidatorManager.sol: transferRegistryOwner, acceptRegistryOwnership
+### QSI-2026-78509 — Privileged administrative functions in contracts/src/validator-manager/PermissionedValidatorManager.sol: transferRegistryOwner, acceptRegistryOwnership
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/src/validator-manager/PermissionedValidatorManager.sol`
 - Data source: contracts/src/validator-manager/PermissionedValidatorManager.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3743,13 +2793,13 @@ Privileged functions: transferRegistryOwner, acceptRegistryOwnership
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70615 — Privileged administrative functions in contracts/src/validator-manager/ValidatorRegistry.sol: registerValidator, activateValidator, removeValidator, updateValidatorVotingPower
+### QSI-2026-78510 — Privileged administrative functions in contracts/src/validator-manager/ValidatorRegistry.sol: registerValidator, activateValidator, removeValidator, updateValidatorVotingPower
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/src/validator-manager/ValidatorRegistry.sol`
 - Data source: contracts/src/validator-manager/ValidatorRegistry.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3777,13 +2827,13 @@ Privileged functions: registerValidator, activateValidator, removeValidator, upd
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70616 — Privileged administrative functions in contracts/src/validator-manager/roles/Controller.sol: configureController, removeController, updateVotingPowerLimit
+### QSI-2026-78511 — Privileged administrative functions in contracts/src/validator-manager/roles/Controller.sol: configureController, removeController, updateVotingPowerLimit
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/src/validator-manager/roles/Controller.sol`
 - Data source: contracts/src/validator-manager/roles/Controller.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3811,13 +2861,13 @@ Privileged functions: configureController, removeController, updateVotingPowerLi
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70617 — Privileged administrative functions in contracts/src/validator-manager/roles/ValidatorRegisterer.sol: addValidatorRegisterer, removeValidatorRegisterer
+### QSI-2026-78512 — Privileged administrative functions in contracts/src/validator-manager/roles/ValidatorRegisterer.sol: addValidatorRegisterer, removeValidatorRegisterer
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/src/validator-manager/roles/ValidatorRegisterer.sol`
 - Data source: contracts/src/validator-manager/roles/ValidatorRegisterer.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3845,13 +2895,13 @@ Privileged functions: addValidatorRegisterer, removeValidatorRegisterer
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70622 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/Ownable2StepUpgradeable.sol: transferOwnership
+### QSI-2026-78517 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/Ownable2StepUpgradeable.sol: transferOwnership
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/Ownable2StepUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/Ownable2StepUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3879,13 +2929,13 @@ Privileged functions: transferOwnership
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70623 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol: renounceOwnership, transferOwnership
+### QSI-2026-78518 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol: renounceOwnership, transferOwnership
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3913,13 +2963,13 @@ Privileged functions: renounceOwnership, transferOwnership
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70626 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/GovernorUpgradeable.sol: relay
+### QSI-2026-78521 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/GovernorUpgradeable.sol: relay
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/GovernorUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/GovernorUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3947,13 +2997,13 @@ Privileged functions: relay
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70627 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorPreventLateQuorumUpgradeable.sol: setLateQuorumVoteExtension
+### QSI-2026-78522 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorPreventLateQuorumUpgradeable.sol: setLateQuorumVoteExtension
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorPreventLateQuorumUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorPreventLateQuorumUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -3981,13 +3031,13 @@ Privileged functions: setLateQuorumVoteExtension
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70628 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorProposalGuardianUpgradeable.sol: setProposalGuardian
+### QSI-2026-78523 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorProposalGuardianUpgradeable.sol: setProposalGuardian
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorProposalGuardianUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorProposalGuardianUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4015,13 +3065,13 @@ Privileged functions: setProposalGuardian
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70629 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorSettingsUpgradeable.sol: setVotingDelay, setVotingPeriod, setProposalThreshold
+### QSI-2026-78524 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorSettingsUpgradeable.sol: setVotingDelay, setVotingPeriod, setProposalThreshold
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorSettingsUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorSettingsUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4049,13 +3099,13 @@ Privileged functions: setVotingDelay, setVotingPeriod, setProposalThreshold
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70630 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockAccessUpgradeable.sol: setBaseDelaySeconds, setAccessManagerIgnored
+### QSI-2026-78525 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockAccessUpgradeable.sol: setBaseDelaySeconds, setAccessManagerIgnored
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockAccessUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockAccessUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4083,13 +3133,13 @@ Privileged functions: setBaseDelaySeconds, setAccessManagerIgnored
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70631 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockCompoundUpgradeable.sol: updateTimelock
+### QSI-2026-78526 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockCompoundUpgradeable.sol: updateTimelock
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockCompoundUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockCompoundUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4117,13 +3167,13 @@ Privileged functions: updateTimelock
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70632 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockControlUpgradeable.sol: updateTimelock
+### QSI-2026-78527 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockControlUpgradeable.sol: updateTimelock
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockControlUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockControlUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4151,13 +3201,13 @@ Privileged functions: updateTimelock
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70633 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol: updateQuorumNumerator
+### QSI-2026-78528 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol: updateQuorumNumerator
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4185,13 +3235,13 @@ Privileged functions: updateQuorumNumerator
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70634 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesSuperQuorumFractionUpgradeable.sol: updateSuperQuorumNumerator
+### QSI-2026-78529 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesSuperQuorumFractionUpgradeable.sol: updateSuperQuorumNumerator
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesSuperQuorumFractionUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesSuperQuorumFractionUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4219,13 +3269,13 @@ Privileged functions: updateSuperQuorumNumerator
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70639 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable.sol: renounceOwnership, transferOwnership
+### QSI-2026-78534 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable.sol: renounceOwnership, transferOwnership
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4253,13 +3303,13 @@ Privileged functions: renounceOwnership, transferOwnership
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70640 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol: transferOwnership
+### QSI-2026-78535 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol: transferOwnership
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4287,13 +3337,13 @@ Privileged functions: transferOwnership
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70642 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/Governor.sol: relay
+### QSI-2026-78537 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/Governor.sol: relay
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/Governor.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/Governor.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4321,13 +3371,13 @@ Privileged functions: relay
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70643 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorPreventLateQuorum.sol: setLateQuorumVoteExtension
+### QSI-2026-78538 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorPreventLateQuorum.sol: setLateQuorumVoteExtension
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorPreventLateQuorum.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorPreventLateQuorum.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4355,13 +3405,13 @@ Privileged functions: setLateQuorumVoteExtension
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70644 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorProposalGuardian.sol: setProposalGuardian
+### QSI-2026-78539 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorProposalGuardian.sol: setProposalGuardian
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorProposalGuardian.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorProposalGuardian.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4389,13 +3439,13 @@ Privileged functions: setProposalGuardian
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70645 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorSettings.sol: setVotingDelay, setVotingPeriod, setProposalThreshold
+### QSI-2026-78540 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorSettings.sol: setVotingDelay, setVotingPeriod, setProposalThreshold
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorSettings.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorSettings.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4423,13 +3473,13 @@ Privileged functions: setVotingDelay, setVotingPeriod, setProposalThreshold
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70646 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol: setBaseDelaySeconds, setAccessManagerIgnored
+### QSI-2026-78541 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol: setBaseDelaySeconds, setAccessManagerIgnored
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4457,13 +3507,13 @@ Privileged functions: setBaseDelaySeconds, setAccessManagerIgnored
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70647 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol: updateTimelock
+### QSI-2026-78542 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol: updateTimelock
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4491,13 +3541,13 @@ Privileged functions: updateTimelock
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70648 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockControl.sol: updateTimelock
+### QSI-2026-78543 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockControl.sol: updateTimelock
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockControl.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockControl.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4525,13 +3575,13 @@ Privileged functions: updateTimelock
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70649 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol: updateQuorumNumerator
+### QSI-2026-78544 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol: updateQuorumNumerator
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4559,13 +3609,13 @@ Privileged functions: updateQuorumNumerator
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70650 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesSuperQuorumFraction.sol: updateSuperQuorumNumerator
+### QSI-2026-78545 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesSuperQuorumFraction.sol: updateSuperQuorumNumerator
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesSuperQuorumFraction.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesSuperQuorumFraction.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4593,13 +3643,13 @@ Privileged functions: updateSuperQuorumNumerator
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70655 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol: upgradeTo
+### QSI-2026-78550 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol: upgradeTo
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4627,13 +3677,13 @@ Privileged functions: upgradeTo
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70656 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol: upgradeAndCall
+### QSI-2026-78551 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol: upgradeAndCall
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4661,13 +3711,13 @@ Privileged functions: upgradeAndCall
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70659 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/access/Ownable.sol: renounceOwnership, transferOwnership
+### QSI-2026-78554 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/access/Ownable.sol: renounceOwnership, transferOwnership
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/access/Ownable.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/access/Ownable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4695,13 +3745,13 @@ Privileged functions: renounceOwnership, transferOwnership
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70660 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol: transferOwnership
+### QSI-2026-78555 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol: transferOwnership
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4729,13 +3779,13 @@ Privileged functions: transferOwnership
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70661 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/Governor.sol: relay
+### QSI-2026-78556 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/Governor.sol: relay
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/governance/Governor.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/governance/Governor.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4763,13 +3813,13 @@ Privileged functions: relay
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70662 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorPreventLateQuorum.sol: setLateQuorumVoteExtension
+### QSI-2026-78557 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorPreventLateQuorum.sol: setLateQuorumVoteExtension
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorPreventLateQuorum.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorPreventLateQuorum.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4797,13 +3847,13 @@ Privileged functions: setLateQuorumVoteExtension
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70663 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorProposalGuardian.sol: setProposalGuardian
+### QSI-2026-78558 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorProposalGuardian.sol: setProposalGuardian
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorProposalGuardian.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorProposalGuardian.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4831,13 +3881,13 @@ Privileged functions: setProposalGuardian
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70664 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorSettings.sol: setVotingDelay, setVotingPeriod, setProposalThreshold
+### QSI-2026-78559 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorSettings.sol: setVotingDelay, setVotingPeriod, setProposalThreshold
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorSettings.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorSettings.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4865,13 +3915,13 @@ Privileged functions: setVotingDelay, setVotingPeriod, setProposalThreshold
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70665 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol: setBaseDelaySeconds, setAccessManagerIgnored
+### QSI-2026-78560 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol: setBaseDelaySeconds, setAccessManagerIgnored
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4899,13 +3949,13 @@ Privileged functions: setBaseDelaySeconds, setAccessManagerIgnored
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70666 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol: updateTimelock
+### QSI-2026-78561 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol: updateTimelock
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4933,13 +3983,13 @@ Privileged functions: updateTimelock
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70667 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockControl.sol: updateTimelock
+### QSI-2026-78562 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockControl.sol: updateTimelock
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockControl.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockControl.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -4967,13 +4017,13 @@ Privileged functions: updateTimelock
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70668 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol: updateQuorumNumerator
+### QSI-2026-78563 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol: updateQuorumNumerator
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -5001,13 +4051,13 @@ Privileged functions: updateQuorumNumerator
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70669 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesSuperQuorumFraction.sol: updateSuperQuorumNumerator
+### QSI-2026-78564 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesSuperQuorumFraction.sol: updateSuperQuorumNumerator
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesSuperQuorumFraction.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesSuperQuorumFraction.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -5035,13 +4085,13 @@ Privileged functions: updateSuperQuorumNumerator
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70670 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol: upgradeTo
+### QSI-2026-78565 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol: upgradeTo
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -5069,13 +4119,13 @@ Privileged functions: upgradeTo
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70671 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol: upgradeAndCall
+### QSI-2026-78566 — In bundled third-party code: Privileged administrative functions in contracts/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol: upgradeAndCall
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 37.0 / 100
 - CVSS v3.1: not applicable
 
@@ -5103,13 +4153,13 @@ Privileged functions: upgradeAndCall
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70657 — In bundled third-party code: Raw ecrecover usage in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol
+### QSI-2026-78552 — In bundled third-party code: Raw ecrecover usage in contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol
 
 - Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 35.9 / 100
 - CVSS v3.1: not applicable
 
@@ -5141,13 +4191,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppe
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70672 — In bundled third-party code: Raw ecrecover usage in contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol
+### QSI-2026-78567 — In bundled third-party code: Raw ecrecover usage in contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol
 
 - Severity: **Info** · Classification: Potential cryptographic risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `contract:contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol`
 - Data source: contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 35.9 / 100
 - CVSS v3.1: not applicable
 
@@ -5179,13 +4229,188 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts/contracts/utils/cryptogra
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70636 — In bundled third-party code: Possible hard-coded secret in contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909TokenSupplyUpgradeable.sol
+### QSI-2026-78633 — rmcp 1.4.0 is affected by GHSA-33f5-2c5q-wgwj (CVE-2026-63127)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Medium
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about the OAuth client or the HTTP transport of rmcp. Cargo.toml line 236 takes the crate with the features server, macros and transport-io only, and Cargo.lock lists none of the crates the others would bring in (oauth2, reqwest, http, sse-stream, tokio-stream). Its one user is quake, a tool for local test networks, which talks over standard input and output (crates/quake/src/mcp.rs). _automated severity: High._
+- Affected asset: `dependency:crates.io/rmcp@1.4.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 35.2 / 100
+- CVSS v3.1: 8.2 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N`)
+
+OSV.dev reports GHSA-33f5-2c5q-wgwj (CVE-2026-63127) for crates.io package rmcp at version 1.4.0: RMCP: Missing Resource Field Validation in OAuth Protected Resource Metadata Discovery. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-33f5-2c5q-wgwj
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-33f5-2c5q-wgwj](https://osv.dev/vulnerability/GHSA-33f5-2c5q-wgwj) · manifest · SHA-256 c1ab8acdb6fd448b36c50ff1155c2047fe250e3113423960512fb2d520af324a_
+
+```
+{"id": "GHSA-33f5-2c5q-wgwj", "aliases": ["CVE-2026-63127"], "modified": "2026-09-16T22:30:08.107391372Z", "summary": "RMCP: Missing Resource Field Validation in OAuth Protected Resource Metadata Discovery", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N"}], "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (2.0.0).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78634 — rmcp 1.4.0 is affected by GHSA-9g45-5xwm-f3wc (CVE-2026-64684)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Medium
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about the OAuth client or the HTTP transport of rmcp. Cargo.toml line 236 takes the crate with the features server, macros and transport-io only, and Cargo.lock lists none of the crates the others would bring in (oauth2, reqwest, http, sse-stream, tokio-stream). Its one user is quake, a tool for local test networks, which talks over standard input and output (crates/quake/src/mcp.rs). _automated severity: Medium._
+- Affected asset: `dependency:crates.io/rmcp@1.4.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 35.2 / 100
+- CVSS v3.1: 6.8 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N`)
+
+OSV.dev reports GHSA-9g45-5xwm-f3wc (CVE-2026-64684) for crates.io package rmcp at version 1.4.0: RMCP: Custom HTTP headers leak to cross-origin redirect targets. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-9g45-5xwm-f3wc
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-9g45-5xwm-f3wc](https://osv.dev/vulnerability/GHSA-9g45-5xwm-f3wc) · manifest · SHA-256 9ca385e2c811ca73c332b7dd793b1f1bd194d670c49ba6935d68745f9dd6c7cc_
+
+```
+{"id": "GHSA-9g45-5xwm-f3wc", "aliases": ["CVE-2026-64684"], "modified": "2026-09-17T16:45:06.215938994Z", "summary": "RMCP: Custom HTTP headers leak to cross-origin redirect targets", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N"}], "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (2.1.0).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78635 — rmcp 1.4.0 is affected by GHSA-9pj6-vhgr-3mwh (CVE-2026-63128)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Medium
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about the OAuth client or the HTTP transport of rmcp. Cargo.toml line 236 takes the crate with the features server, macros and transport-io only, and Cargo.lock lists none of the crates the others would bring in (oauth2, reqwest, http, sse-stream, tokio-stream). Its one user is quake, a tool for local test networks, which talks over standard input and output (crates/quake/src/mcp.rs). _automated severity: High._
+- Affected asset: `dependency:crates.io/rmcp@1.4.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 35.2 / 100
+- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
+
+OSV.dev reports GHSA-9pj6-vhgr-3mwh (CVE-2026-63128) for crates.io package rmcp at version 1.4.0: RMCP: Unauthenticated permanent session-table leak in rmcp Streamable HTTP server transport leads to remote denial-of-service. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-9pj6-vhgr-3mwh
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-9pj6-vhgr-3mwh](https://osv.dev/vulnerability/GHSA-9pj6-vhgr-3mwh) · manifest · SHA-256 8250eff4b4b607285a1b9fee7fddb2ffab54a7b41cbdff7fcb55c67bc51302ef_
+
+```
+{"id": "GHSA-9pj6-vhgr-3mwh", "aliases": ["CVE-2026-63128"], "modified": "2026-09-16T22:30:08.343637534Z", "summary": "RMCP: Unauthenticated permanent session-table leak in rmcp Streamable HTTP server transport leads to remote denial-of-service", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (2.0.0).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78636 — rmcp 1.4.0 is affected by GHSA-c9xm-49cp-xcr9
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Medium
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about the OAuth client or the HTTP transport of rmcp. Cargo.toml line 236 takes the crate with the features server, macros and transport-io only, and Cargo.lock lists none of the crates the others would bring in (oauth2, reqwest, http, sse-stream, tokio-stream). Its one user is quake, a tool for local test networks, which talks over standard input and output (crates/quake/src/mcp.rs). _automated severity: Medium._
+- Affected asset: `dependency:crates.io/rmcp@1.4.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 35.2 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-c9xm-49cp-xcr9 for crates.io package rmcp at version 1.4.0: rmcp OAuth client fetches server-controlled resource_metadata URLs. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-c9xm-49cp-xcr9
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-c9xm-49cp-xcr9](https://osv.dev/vulnerability/GHSA-c9xm-49cp-xcr9) · manifest · SHA-256 01c3887ec1b8923b5be44199bd1eedab16753fcd8c826abb119d856d785c821e_
+
+```
+{"id": "GHSA-c9xm-49cp-xcr9", "aliases": [], "modified": "2026-11-09T10:11:52.549680069Z", "summary": "rmcp OAuth client fetches server-controlled resource_metadata URLs", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"}], "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (2.0.0).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78637 — rmcp 1.4.0 is affected by RUSTSEC-2026-0462
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Medium
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about the OAuth client or the HTTP transport of rmcp. Cargo.toml line 236 takes the crate with the features server, macros and transport-io only, and Cargo.lock lists none of the crates the others would bring in (oauth2, reqwest, http, sse-stream, tokio-stream). Its one user is quake, a tool for local test networks, which talks over standard input and output (crates/quake/src/mcp.rs). _automated severity: Medium._
+- Affected asset: `dependency:crates.io/rmcp@1.4.0`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 35.2 / 100
+- CVSS v3.1: 6.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
+
+OSV.dev reports RUSTSEC-2026-0462 for crates.io package rmcp at version 1.4.0: Unbounded response body buffering in Streamable HTTP clients. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0462
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0462](https://osv.dev/vulnerability/RUSTSEC-2026-0462) · manifest · SHA-256 6bde6fa856c3564e39e9b20e2cd54abfe293be3bebfe05de8d6bd87c42d32776_
+
+```
+{"id": "RUSTSEC-2026-0462", "aliases": ["GHSA-c9f9-cp8h-jcj5"], "modified": "2026-11-09T10:30:02.590803911Z", "summary": "Unbounded response body buffering in Streamable HTTP clients", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"}], "declared_in_manifest": true}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (3.9.0).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78531 — In bundled third-party code: Possible hard-coded secret in contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909TokenSupplyUpgradeable.sol
 
 - Severity: **Info** · Classification: Confirmed configuration error · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `file:contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909TokenSupplyUpgradeable.sol`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909TokenSupplyUpgradeable.sol
 - Detection method: Regular-expression matching of language-specific API patterns.
-- Analyzer: source_code 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: source_code 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 34.4 / 100
 - CVSS v3.1: not applicable
 
@@ -5213,13 +4438,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts-upgradeable/contracts/tok
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-70673 — Signature and key sizes fixed without naming the algorithm: 4 place(s)
+### QSI-2026-78568 — Signature and key sizes fixed without naming the algorithm: 4 place(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium
 - Affected asset: `source code`
 - Data source: crates/remote-signer/src/provider.rs
 - Detection method: A classical size next to the name of a signature or public key, in a comparison, a fixed array, a constant, a column, a schema or a (v, r, s) parameter list; a size that names its algorithm, hashes, HMAC and webhook signatures, tests, generated and third-party code are left out.
-- Analyzer: size_limits 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: size_limits 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 30.4 / 100
 - CVSS v3.1: not applicable
 
@@ -5265,13 +4490,13 @@ _file_excerpt · [crates/types/src/commit_http.rs](https://github.com/circlefin/
 
 **Retest procedure.** Re-scan the source and review the call sites listed in the evidence.
 
-### QSI-2026-70621 — In bundled third-party code: Floating pragma (^0.8.20) in 279 file(s)
+### QSI-2026-78516 — In bundled third-party code: Floating pragma (^0.8.20) in 279 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:^0.8.20`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/AccessControlUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -5393,13 +4618,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts-upgradeable/contracts/gov
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70624 — In bundled third-party code: Floating pragma (^0.8.26) in 12 file(s)
+### QSI-2026-78519 — In bundled third-party code: Floating pragma (^0.8.26) in 12 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:^0.8.26`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/account/extensions/draft-AccountERC7579HookedUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -5521,13 +4746,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts/contracts/account/extensi
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70625 — In bundled third-party code: Floating pragma (^0.8.24) in 70 file(s)
+### QSI-2026-78520 — In bundled third-party code: Floating pragma (^0.8.24) in 70 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:^0.8.24`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/GovernorUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -5649,13 +4874,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts-upgradeable/contracts/gov
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70635 — In bundled third-party code: Floating pragma (^0.8.22) in 11 file(s)
+### QSI-2026-78530 — In bundled third-party code: Floating pragma (^0.8.22) in 11 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:^0.8.22`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -5777,13 +5002,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts/contracts/proxy/transpare
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70638 — In bundled third-party code: Floating pragma (>=0.8.4) in 22 file(s)
+### QSI-2026-78533 — In bundled third-party code: Floating pragma (>=0.8.4) in 22 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:>=0.8.4`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/IAccessControl.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -5905,13 +5130,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppe
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70641 — In bundled third-party code: Floating pragma (>=0.4.16) in 24 file(s)
+### QSI-2026-78536 — In bundled third-party code: Floating pragma (>=0.4.16) in 24 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:>=0.4.16`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/manager/IAuthority.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6033,13 +5258,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppe
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70651 — In bundled third-party code: Floating pragma (>=0.6.2) in 44 file(s)
+### QSI-2026-78546 — In bundled third-party code: Floating pragma (>=0.6.2) in 44 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:>=0.6.2`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC1155.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6161,13 +5386,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppe
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70652 — In bundled third-party code: Floating pragma (>=0.5.0) in 28 file(s)
+### QSI-2026-78547 — In bundled third-party code: Floating pragma (>=0.5.0) in 28 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:>=0.5.0`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6289,13 +5514,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppe
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70653 — In bundled third-party code: Floating pragma (>=0.4.11) in 4 file(s)
+### QSI-2026-78548 — In bundled third-party code: Floating pragma (>=0.4.11) in 4 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:>=0.4.11`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6357,13 +5582,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts/contracts/interfaces/IERC
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70654 — In bundled third-party code: Floating pragma (^0.8.21) in 2 file(s)
+### QSI-2026-78549 — In bundled third-party code: Floating pragma (^0.8.21) in 2 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:^0.8.21`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6405,13 +5630,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts/contracts/proxy/ERC1967/E
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70658 — In bundled third-party code: Floating pragma (>=0.6.9) in 2 file(s)
+### QSI-2026-78553 — In bundled third-party code: Floating pragma (>=0.6.9) in 2 file(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `solidity:pragma:>=0.6.9`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/vendor/compound/ICompoundTimelock.sol
 - Detection method: Solidity source pattern analysis.
-- Analyzer: solidity 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: solidity 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 29.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6453,13 +5678,13 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts/contracts/vendor/compound
 
 **Retest procedure.** Re-run static analysis and add a unit/fuzz test that exercises the pattern.
 
-### QSI-2026-70637 — In bundled third-party code: Quantum-vulnerable RSA: authentication and identity (certificates, tokens, device attestation) (5 file(s))
+### QSI-2026-78532 — In bundled third-party code: Quantum-vulnerable RSA: authentication and identity (certificates, tokens, device attestation) (5 file(s))
 
 - Severity: **Info** · Classification: Long-term post-quantum risk · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `source-code:RSA:authentication`
 - Data source: contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/SignerRSAUpgradeable.sol
 - Detection method: Regular-expression matching of crypto API patterns; the role comes from words in paths, enclosing function names and the lines around the matches.
-- Analyzer: source_code 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: source_code 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 26.6 / 100
 - CVSS v3.1: not applicable
 
@@ -6531,13 +5756,853 @@ _file_excerpt · [contracts/lib/openzeppelin-contracts/contracts/utils/cryptogra
 
 **Retest procedure.** Re-run the inventory after refactoring.
 
-### QSI-2026-70679 — chrono 0.4.44: informational advisory RUSTSEC-2026-0543 (unmaintained)
+### QSI-2026-78585 — hickory-proto 0.25.2 is affected by GHSA-3v94-mw7p-v465 (CVE-2026-123607, RUSTSEC-2026-0118)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: High._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-3v94-mw7p-v465 (CVE-2026-123607, RUSTSEC-2026-0118) for crates.io package hickory-proto at version 0.25.2: hickory-proto: NSEC3 closest-encloser proof validation enters unbounded loop on cross-zone responses. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-3v94-mw7p-v465
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-3v94-mw7p-v465](https://osv.dev/vulnerability/GHSA-3v94-mw7p-v465) · manifest · SHA-256 ec7fc94cb5cd3a2c1f5aea9639c042fb23b8164dcb46873468aa7379e59c4d47_
+
+```
+{"id": "GHSA-3v94-mw7p-v465", "aliases": ["CVE-2026-123607", "RUSTSEC-2026-0118", "RUSTSEC-2026-0120"], "modified": "2026-11-08T10:55:55.393700581Z", "summary": "hickory-proto: NSEC3 closest-encloser proof validation enters unbounded loop on cross-zone responses", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.26.0-beta.1).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78592 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0505 (CVE-2026-123580)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: High._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N`)
+
+OSV.dev reports RUSTSEC-2026-0505 (CVE-2026-123580) for crates.io package hickory-proto at version 0.25.2: NSEC3 owner names not checked against the zone in DNSSEC validation (hickory-proto). No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0505
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0505](https://osv.dev/vulnerability/RUSTSEC-2026-0505) · manifest · SHA-256 f2bae5b225a17a953b23df79934d17aca08707a950272785392a972fda364636_
+
+```
+{"id": "RUSTSEC-2026-0505", "aliases": ["CVE-2026-123580", "GHSA-p2jv-r3m3-7wf4", "RUSTSEC-2026-0509"], "modified": "2026-11-12T14:10:38.251619656Z", "summary": "NSEC3 owner names not checked against the zone in DNSSEC validation (hickory-proto)", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.26.0-beta.1).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78594 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0512 (CVE-2026-123581)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: Medium._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: 5.3 (`CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`)
+
+OSV.dev reports RUSTSEC-2026-0512 (CVE-2026-123581) for crates.io package hickory-proto at version 0.25.2: DNSSEC validation accepted an unrelated signed RRset as the answer (hickory-proto). No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0512
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0512](https://osv.dev/vulnerability/RUSTSEC-2026-0512) · manifest · SHA-256 d208399b73bfbdc1dee4558c5ec54bc8053d621d810dd63d981b5247519b7153_
+
+```
+{"id": "RUSTSEC-2026-0512", "aliases": ["CVE-2026-123581", "GHSA-929p-gjf6-5hqj", "RUSTSEC-2026-0520"], "modified": "2026-11-12T14:40:54.645975781Z", "summary": "DNSSEC validation accepted an unrelated signed RRset as the answer (hickory-proto)", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.26.0-beta.1).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78596 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0531 (CVE-2026-123591)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: Medium._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: 5.9 (`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N`)
+
+OSV.dev reports RUSTSEC-2026-0531 (CVE-2026-123591) for crates.io package hickory-proto at version 0.25.2: Child-side NSEC or NSEC3 record accepted as proof that a delegation has no DS record (hickory-proto). No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0531
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0531](https://osv.dev/vulnerability/RUSTSEC-2026-0531) · manifest · SHA-256 336d1b855f11aa9b0726e9abb0441c118dd3ae1213b390f1a2f6a5ccb2895d8b_
+
+```
+{"id": "RUSTSEC-2026-0531", "aliases": ["CVE-2026-123591", "GHSA-7php-9j59-g3ch", "RUSTSEC-2026-0540"], "modified": "2026-11-13T12:55:54.316294846Z", "summary": "Child-side NSEC or NSEC3 record accepted as proof that a delegation has no DS record (hickory-proto)", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.26.0-beta.1).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78601 — hickory-resolver 0.25.2 is affected by GHSA-5j98-2g5x-46v6 (CVE-2026-93657, RUSTSEC-2026-0514)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC validation in the resolver. In hickory 0.25.2 that code is behind a feature that switches on __dnssec in hickory-proto, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: High._
+- Affected asset: `dependency:crates.io/hickory-resolver@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N`)
+
+OSV.dev reports GHSA-5j98-2g5x-46v6 (CVE-2026-93657, RUSTSEC-2026-0514) for crates.io package hickory-resolver at version 0.25.2: hickory-resolver: Resolver::lookup() and Resolver::lookup_ip() APIs obscure DNSSEC validation failures. No product source file imports hickory-resolver: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-5j98-2g5x-46v6
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-5j98-2g5x-46v6](https://osv.dev/vulnerability/GHSA-5j98-2g5x-46v6) · manifest · SHA-256 0db8f8c0da0f1a54fefddc70d0bc19a634efa941c153690e51cda31abe1f54dc_
+
+```
+{"id": "GHSA-5j98-2g5x-46v6", "aliases": ["CVE-2026-93657", "RUSTSEC-2026-0514"], "modified": "2026-11-12T14:40:54.257337988Z", "summary": "hickory-resolver: Resolver::lookup() and Resolver::lookup_ip() APIs obscure DNSSEC validation failures", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.26.2).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78612 — openssl 0.10.75 is affected by GHSA-8c75-8mhr-p7r9 (CVE-2026-41678, RUSTSEC-2026-0463)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory names one function of the crate, and nothing calls it. The only user of openssl is native-tls 0.2.18 (Cargo.lock). Its src/imp/openssl.rs uses TLS connections, certificates, PKCS #12 files, private keys and X509::digest: no AES key wrap or cipher contexts, no digest contexts, no key derivation, no PSK, cookie or password callback, no OCSP addresses. _automated severity: High._
+- Affected asset: `dependency:crates.io/openssl@0.10.75`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-8c75-8mhr-p7r9 (CVE-2026-41678, RUSTSEC-2026-0463) for crates.io package openssl at version 0.10.75: rust-openssl has incorrect bounds assertion in aes key wrap. The audited code does not name the affected functions (openssl::aes::unwrap_key); openssl comes in through other dependencies, which may still call them.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-8c75-8mhr-p7r9
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-8c75-8mhr-p7r9](https://osv.dev/vulnerability/GHSA-8c75-8mhr-p7r9) · manifest · SHA-256 4846196d61ba98c72bbbb73c7c6fa549c40ff730b999fb98947e901ced913754_
+
+```
+{"id": "GHSA-8c75-8mhr-p7r9", "aliases": ["CVE-2026-41678", "RUSTSEC-2026-0463"], "modified": "2026-11-09T16:26:14.394973598Z", "summary": "rust-openssl has incorrect bounds assertion in aes key wrap", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.10.78).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78613 — openssl 0.10.75 is affected by GHSA-ghm9-cr32-g9qj (CVE-2026-41681, RUSTSEC-2026-0475)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory names one function of the crate, and nothing calls it. The only user of openssl is native-tls 0.2.18 (Cargo.lock). Its src/imp/openssl.rs uses TLS connections, certificates, PKCS #12 files, private keys and X509::digest: no AES key wrap or cipher contexts, no digest contexts, no key derivation, no PSK, cookie or password callback, no OCSP addresses. _automated severity: High._
+- Affected asset: `dependency:crates.io/openssl@0.10.75`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-ghm9-cr32-g9qj (CVE-2026-41681, RUSTSEC-2026-0475) for crates.io package openssl at version 0.10.75: rust-openssl: rustMdCtxRef::digest_final() writes past caller buffer with no length check. The audited code does not name the affected functions (openssl::md_ctx::MdCtxRef::digest_final); openssl comes in through other dependencies, which may still call them.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-ghm9-cr32-g9qj
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-ghm9-cr32-g9qj](https://osv.dev/vulnerability/GHSA-ghm9-cr32-g9qj) · manifest · SHA-256 47352a625ea93446e1d3350b940ad26af76ae21da34d5964163e936c8a2b8679_
+
+```
+{"id": "GHSA-ghm9-cr32-g9qj", "aliases": ["CVE-2026-41681", "RUSTSEC-2026-0475"], "modified": "2026-11-10T14:10:39.444799345Z", "summary": "rust-openssl: rustMdCtxRef::digest_final() writes past caller buffer with no length check", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.10.78).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78614 — openssl 0.10.75 is affected by GHSA-hppc-g8h3-xhp3 (CVE-2026-41898, RUSTSEC-2026-0478)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory names one function of the crate, and nothing calls it. The only user of openssl is native-tls 0.2.18 (Cargo.lock). Its src/imp/openssl.rs uses TLS connections, certificates, PKCS #12 files, private keys and X509::digest: no AES key wrap or cipher contexts, no digest contexts, no key derivation, no PSK, cookie or password callback, no OCSP addresses. _automated severity: High._
+- Affected asset: `dependency:crates.io/openssl@0.10.75`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-hppc-g8h3-xhp3 (CVE-2026-41898, RUSTSEC-2026-0478) for crates.io package openssl at version 0.10.75: rust-openssl: Unchecked callback length in PSK/cookie trampolines leaks adjacent memory to peer. The audited code does not name the affected functions (openssl::ssl::SslContextBuilder::set_cookie_generate_cb, openssl::ssl::SslContextBuilder::set_psk_callback, openssl::ssl::SslContextBuilder::set_psk_client_callback, openssl::ssl::SslContextBuilder::set_psk_server_callback, openssl::ssl::SslContextBuilder::set_stateless_cookie_generate_cb); openssl comes in through other dependencies, which may still call them.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-hppc-g8h3-xhp3
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-hppc-g8h3-xhp3](https://osv.dev/vulnerability/GHSA-hppc-g8h3-xhp3) · manifest · SHA-256 3daa22b18b72b47a0ae284d535b3ae16e11ed106c7c0725d0e58e97351d543cd_
+
+```
+{"id": "GHSA-hppc-g8h3-xhp3", "aliases": ["CVE-2026-41898", "RUSTSEC-2026-0478"], "modified": "2026-11-10T14:10:47.500432370Z", "summary": "rust-openssl: Unchecked callback length in PSK/cookie trampolines leaks adjacent memory to peer", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.10.78).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78615 — openssl 0.10.75 is affected by GHSA-phqj-4mhp-q6mq (CVE-2026-45784, RUSTSEC-2026-0477)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory names one function of the crate, and nothing calls it. The only user of openssl is native-tls 0.2.18 (Cargo.lock). Its src/imp/openssl.rs uses TLS connections, certificates, PKCS #12 files, private keys and X509::digest: no AES key wrap or cipher contexts, no digest contexts, no key derivation, no PSK, cookie or password callback, no OCSP addresses. _automated severity: Medium._
+- Affected asset: `dependency:crates.io/openssl@0.10.75`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-phqj-4mhp-q6mq (CVE-2026-45784, RUSTSEC-2026-0477) for crates.io package openssl at version 0.10.75: rust-openssl: Potential out-of-bounds write in `CipherCtxRef::cipher_update_inplace` for AES-KW-PAD ciphers. The audited code does not name the affected functions (openssl::cipher_ctx::CipherCtxRef::cipher_update_inplace); openssl comes in through other dependencies, which may still call them.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-phqj-4mhp-q6mq
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-phqj-4mhp-q6mq](https://osv.dev/vulnerability/GHSA-phqj-4mhp-q6mq) · manifest · SHA-256 441573d783f0d19badc5e737d505564159b201ec24e2b3ab6b3161509c891937_
+
+```
+{"id": "GHSA-phqj-4mhp-q6mq", "aliases": ["CVE-2026-45784", "RUSTSEC-2026-0477"], "modified": "2026-11-10T14:10:52.035417381Z", "summary": "rust-openssl: Potential out-of-bounds write in `CipherCtxRef::cipher_update_inplace` for AES-KW-PAD ciphers", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.10.80).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78616 — openssl 0.10.75 is affected by GHSA-pqf5-4pqq-29f5 (CVE-2026-41676, RUSTSEC-2026-0473)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory names one function of the crate, and nothing calls it. The only user of openssl is native-tls 0.2.18 (Cargo.lock). Its src/imp/openssl.rs uses TLS connections, certificates, PKCS #12 files, private keys and X509::digest: no AES key wrap or cipher contexts, no digest contexts, no key derivation, no PSK, cookie or password callback, no OCSP addresses. _automated severity: High._
+- Affected asset: `dependency:crates.io/openssl@0.10.75`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-pqf5-4pqq-29f5 (CVE-2026-41676, RUSTSEC-2026-0473) for crates.io package openssl at version 0.10.75: rust-openssl: Deriver::derive and PkeyCtxRef::derive can overflow short buffers on OpenSSL 1.1.1. The audited code does not name the affected functions (openssl::derive::Deriver::derive, openssl::pkey_ctx::PkeyCtxRef::derive); openssl comes in through other dependencies, which may still call them.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-pqf5-4pqq-29f5
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-pqf5-4pqq-29f5](https://osv.dev/vulnerability/GHSA-pqf5-4pqq-29f5) · manifest · SHA-256 a67e9a49096f16fbb55956a61424a85a6d13a16ec75698d86e8fd75e002835b8_
+
+```
+{"id": "GHSA-pqf5-4pqq-29f5", "aliases": ["CVE-2026-41676", "RUSTSEC-2026-0473"], "modified": "2026-11-10T14:10:59.704101108Z", "summary": "rust-openssl: Deriver::derive and PkeyCtxRef::derive can overflow short buffers on OpenSSL 1.1.1", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.10.78).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78617 — openssl 0.10.75 is affected by GHSA-xmgf-hq76-4vx2 (CVE-2026-41677, RUSTSEC-2026-0479)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory names one function of the crate, and nothing calls it. The only user of openssl is native-tls 0.2.18 (Cargo.lock). Its src/imp/openssl.rs uses TLS connections, certificates, PKCS #12 files, private keys and X509::digest: no AES key wrap or cipher contexts, no digest contexts, no key derivation, no PSK, cookie or password callback, no OCSP addresses. _automated severity: Low._
+- Affected asset: `dependency:crates.io/openssl@0.10.75`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-xmgf-hq76-4vx2 (CVE-2026-41677, RUSTSEC-2026-0479) for crates.io package openssl at version 0.10.75: rust-opennssl has an Out-of-bounds read in PEM password callback when returning an oversized length. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-xmgf-hq76-4vx2
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-xmgf-hq76-4vx2](https://osv.dev/vulnerability/GHSA-xmgf-hq76-4vx2) · manifest · SHA-256 bff9faaad7c9c3ebbe6b4437d54873d1e683ce1d0103f4d57b3b847a2d7b36f7_
+
+```
+{"id": "GHSA-xmgf-hq76-4vx2", "aliases": ["CVE-2026-41677", "RUSTSEC-2026-0479"], "modified": "2026-11-10T14:10:37.732358174Z", "summary": "rust-opennssl has an Out-of-bounds read in PEM password callback when returning an oversized length", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N/E:U"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.10.78).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78618 — openssl 0.10.75 is affected by GHSA-xp3w-r5p5-63rr (CVE-2026-42327, RUSTSEC-2026-0474)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory names one function of the crate, and nothing calls it. The only user of openssl is native-tls 0.2.18 (Cargo.lock). Its src/imp/openssl.rs uses TLS connections, certificates, PKCS #12 files, private keys and X509::digest: no AES key wrap or cipher contexts, no digest contexts, no key derivation, no PSK, cookie or password callback, no OCSP addresses. _automated severity: High._
+- Affected asset: `dependency:crates.io/openssl@0.10.75`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-xp3w-r5p5-63rr (CVE-2026-42327, RUSTSEC-2026-0474) for crates.io package openssl at version 0.10.75: rust-openssl has undefined behavior in X509Ref::ocsp_responders for certificates with non-UTF-8 OCSP URLs. The audited code does not name the affected functions (openssl::x509::X509Ref::ocsp_responders); openssl comes in through other dependencies, which may still call them.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-xp3w-r5p5-63rr
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-xp3w-r5p5-63rr](https://osv.dev/vulnerability/GHSA-xp3w-r5p5-63rr) · manifest · SHA-256 ab2ea8d93ef8104ff2e0250e799abeff3728547d96b688e1f868402871daad43_
+
+```
+{"id": "GHSA-xp3w-r5p5-63rr", "aliases": ["CVE-2026-42327", "RUSTSEC-2026-0474"], "modified": "2026-11-10T14:10:43.787985131Z", "summary": "rust-openssl has undefined behavior in X509Ref::ocsp_responders for certificates with non-UTF-8 OCSP URLs", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.10.79).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78619 — openssl 0.10.75 is affected by GHSA-xv59-967r-8726 (CVE-2026-44662, RUSTSEC-2026-0476)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory names one function of the crate, and nothing calls it. The only user of openssl is native-tls 0.2.18 (Cargo.lock). Its src/imp/openssl.rs uses TLS connections, certificates, PKCS #12 files, private keys and X509::digest: no AES key wrap or cipher contexts, no digest contexts, no key derivation, no PSK, cookie or password callback, no OCSP addresses. _automated severity: Medium._
+- Affected asset: `dependency:crates.io/openssl@0.10.75`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-xv59-967r-8726 (CVE-2026-44662, RUSTSEC-2026-0476) for crates.io package openssl at version 0.10.75: rust-openssl vulnerable to heap buffer overflow when encrypting with AES key-wrap-with-padding. The audited code does not name the affected functions (openssl::cipher_ctx::CipherCtxRef::cipher_update, openssl::cipher_ctx::CipherCtxRef::cipher_update_vec, openssl::symm::Crypter::update); openssl comes in through other dependencies, which may still call them.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-xv59-967r-8726
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-xv59-967r-8726](https://osv.dev/vulnerability/GHSA-xv59-967r-8726) · manifest · SHA-256 1bf34b859749c295d33856166b574433a4d55607ef1c50bfc81a0c421e0e6393_
+
+```
+{"id": "GHSA-xv59-967r-8726", "aliases": ["CVE-2026-44662", "RUSTSEC-2026-0476"], "modified": "2026-11-10T14:11:00.353842596Z", "summary": "rust-openssl vulnerable to heap buffer overflow when encrypting with AES key-wrap-with-padding", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.10.79).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78626 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0340 (CVE-2026-145176)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory needs TransportConfig::ack_frequency_config, which is off by default. quinn is compiled in for libp2p-quic 0.13.0 only (reqwest would use it with its feature http3, which is off), and that crate does not set it (transports/quic/src/config.rs, lines 143-154); malachite changes the idle timeout and the keep-alive interval only (code/crates/network/src/lib.rs, lines 232-239). _automated severity: High._
+- Affected asset: `dependency:crates.io/quinn-proto@0.11.15`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: 7.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`)
+
+OSV.dev reports RUSTSEC-2026-0340 (CVE-2026-145176) for crates.io package quinn-proto at version 0.11.15: Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled. No product source file imports quinn-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0340
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0340](https://osv.dev/vulnerability/RUSTSEC-2026-0340) · manifest · SHA-256 337eaffea312394010e3bfd8e04db675de0d1f5e27c71a66d16afea972eee3af_
+
+```
+{"id": "RUSTSEC-2026-0340", "aliases": ["CVE-2026-145176", "GHSA-3g6h-r5qx-f6hq"], "modified": "2026-12-04T19:11:00.657417236Z", "summary": "Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.11.18).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78655 — yamux 0.12.1 is affected by GHSA-vxx9-2994-q338 (CVE-2026-32314)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** libp2p-yamux 0.47.0 holds two versions of yamux and takes 0.12 only after one of its deprecated setters was called; its default is 0.13. malachite, the network library of the node, passes the default (code/crates/network/src/lib.rs, line 361). The rows of yamux 0.13.8 stand. _automated severity: High._
+- Affected asset: `dependency:crates.io/yamux@0.12.1`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 26.4 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports GHSA-vxx9-2994-q338 (CVE-2026-32314) for crates.io package yamux at version 0.12.1: Yamux vulnerable to remote Panic via malformed Data frame with SYN set and len = 262145. No product source file imports yamux: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Depends on whether the vulnerable code path is reachable in your application.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/GHSA-vxx9-2994-q338
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev GHSA-vxx9-2994-q338](https://osv.dev/vulnerability/GHSA-vxx9-2994-q338) · manifest · SHA-256 f10537651c782d906859eb60b8afb27bd63aec7e81aabd3291e7a867217e9326_
+
+```
+{"id": "GHSA-vxx9-2994-q338", "aliases": ["CVE-2026-32314"], "modified": "2026-03-16T22:16:17.324879Z", "summary": "Yamux vulnerable to remote Panic via malformed Data frame with SYN set and len = 262145", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"}], "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Upgrade to a fixed version (0.13.10).
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78591 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0504 (CVE-2026-123601) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: Low._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 20.9 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0504 (CVE-2026-123601) for crates.io package hickory-proto at version 0.25.2: Inverted NSEC3 comparison in DNSSEC validation (hickory-proto 0.25). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0504
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0504](https://osv.dev/vulnerability/RUSTSEC-2026-0504) · manifest · SHA-256 f5a47f3f7423682f9a31fc4c0b33365f39178969021f18b67d70558fd1d60cc7_
+
+```
+{"id": "RUSTSEC-2026-0504", "aliases": ["CVE-2026-123601", "GHSA-588m-chg6-8jqj", "RUSTSEC-2026-0506"], "modified": "2026-11-12T14:10:49.815536430Z", "summary": "Inverted NSEC3 comparison in DNSSEC validation (hickory-proto 0.25)", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78593 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0511 (CVE-2026-123594) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: Low._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 20.9 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0511 (CVE-2026-123594) for crates.io package hickory-proto at version 0.25.2: NXDOMAIN accepted for a proven empty non-terminal (hickory-proto). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0511
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0511](https://osv.dev/vulnerability/RUSTSEC-2026-0511) · manifest · SHA-256 aaab348f6a64d724fe28da75daf8f2472f8c43dd6904186e9cff2cebd91155d0_
+
+```
+{"id": "RUSTSEC-2026-0511", "aliases": ["CVE-2026-123594", "GHSA-86vr-jm6c-7cpg", "RUSTSEC-2026-0519"], "modified": "2026-11-12T14:40:42.050905197Z", "summary": "NXDOMAIN accepted for a proven empty non-terminal (hickory-proto)", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78595 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0530 (CVE-2026-123596) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: Low._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 20.9 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0530 (CVE-2026-123596) for crates.io package hickory-proto at version 0.25.2: Parent-side NSEC at a zone cut accepted as proof of nonexistence (hickory-proto). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0530
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0530](https://osv.dev/vulnerability/RUSTSEC-2026-0530) · manifest · SHA-256 df42c405f4cfc41de966ea0348913d6961fba85fc75fe0484f3c9ecf09a317fd_
+
+```
+{"id": "RUSTSEC-2026-0530", "aliases": ["CVE-2026-123596", "GHSA-3r6v-f3jh-vvqm", "RUSTSEC-2026-0539"], "modified": "2026-11-13T12:55:36.653610929Z", "summary": "Parent-side NSEC at a zone cut accepted as proof of nonexistence (hickory-proto)", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78597 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0532 (CVE-2026-123595) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: Low._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 20.9 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0532 (CVE-2026-123595) for crates.io package hickory-proto at version 0.25.2: Parent-side NSEC3 at a zone cut accepted as proof of nonexistence (hickory-proto 0.25). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0532
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0532](https://osv.dev/vulnerability/RUSTSEC-2026-0532) · manifest · SHA-256 153630f896b74c6168bfbe3dd5125640978d85be823c6a4a18ed2ac34780801d_
+
+```
+{"id": "RUSTSEC-2026-0532", "aliases": ["CVE-2026-123595", "GHSA-624w-vvww-xvpw", "RUSTSEC-2026-0541"], "modified": "2026-11-13T12:55:46.260287377Z", "summary": "Parent-side NSEC3 at a zone cut accepted as proof of nonexistence (hickory-proto 0.25)", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78598 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0549 (CVE-2026-123600) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: Low._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 20.9 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0549 (CVE-2026-123600) for crates.io package hickory-proto at version 0.25.2: NSEC3 NODATA at a zone apex accepted without an NSEC3 record matching the query name (hickory-proto). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0549
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0549](https://osv.dev/vulnerability/RUSTSEC-2026-0549) · manifest · SHA-256 69abb3924191226581d6669db8a5b920f471e39b5a662962246da6cee69bafcf_
+
+```
+{"id": "RUSTSEC-2026-0549", "aliases": ["CVE-2026-123600", "GHSA-3jvh-8vj5-65rq", "RUSTSEC-2026-0556"], "modified": "2026-11-17T10:25:34.470342084Z", "summary": "NSEC3 NODATA at a zone apex accepted without an NSEC3 record matching the query name (hickory-proto)", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78599 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0550 (CVE-2026-123590) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: Low._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 20.9 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0550 (CVE-2026-123590) for crates.io package hickory-proto at version 0.25.2: Unsigned NSEC or NSEC3 record used in a nonexistence proof (hickory-proto). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0550
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0550](https://osv.dev/vulnerability/RUSTSEC-2026-0550) · manifest · SHA-256 5076f99efa5d74025fef64e1af5b79f7403edddb482ada567bd24e4f46dbaab9_
+
+```
+{"id": "RUSTSEC-2026-0550", "aliases": ["CVE-2026-123590", "GHSA-57pw-897j-v4j6", "RUSTSEC-2026-0557"], "modified": "2026-11-17T10:25:41.214979058Z", "summary": "Unsigned NSEC or NSEC3 record used in a nonexistence proof (hickory-proto)", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78600 — hickory-proto 0.25.2 is affected by RUSTSEC-2026-0551 (CVE-2026-123599) (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory is about DNSSEC. In hickory 0.25.2 that code is behind the feature __dnssec, which would bring in bitflags, rustls-pki-types and time. Cargo.lock lists none of them for hickory-proto, so no build has it. _automated severity: Low._
+- Affected asset: `dependency:crates.io/hickory-proto@0.25.2`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 20.9 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0551 (CVE-2026-123599) for crates.io package hickory-proto at version 0.25.2: Records with a DNS class other than the query's marked secure without being validated (hickory-proto). The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports hickory-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0551
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0551](https://osv.dev/vulnerability/RUSTSEC-2026-0551) · manifest · SHA-256 a7ab1caf2571e8ab764a5b075e63b0c271cb428c3eb5de74d4cca82908edd7a9_
+
+```
+{"id": "RUSTSEC-2026-0551", "aliases": ["CVE-2026-123599", "GHSA-wjgj-fvg9-65w9", "RUSTSEC-2026-0558"], "modified": "2026-11-17T10:25:38.558562434Z", "summary": "Records with a DNS class other than the query's marked secure without being validated (hickory-proto)", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.26.0-beta.1) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78624 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0338 (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory needs streams that are read out of order. The one user of quinn in this build, libp2p-quic 0.13.0, reads them in order, through AsyncRead (transports/quic/src/connection/stream.rs). _automated severity: Low._
+- Affected asset: `dependency:crates.io/quinn-proto@0.11.15`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 20.9 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0338 for crates.io package quinn-proto at version 0.11.15: Remote peer can panic quinn-proto with zero-length STREAM frames during unordered reads. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports quinn-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0338
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0338](https://osv.dev/vulnerability/RUSTSEC-2026-0338) · manifest · SHA-256 2d8a96c1ccb5782dfd51ab6c6bfc548092df0a416eb5a7c29ca5b5ffdce603ea_
+
+```
+{"id": "RUSTSEC-2026-0338", "aliases": ["GHSA-465w-v9q3-7j98"], "modified": "2026-10-12T18:15:01.969514645Z", "summary": "Remote peer can panic quinn-proto with zero-length STREAM frames during unordered reads", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.11.18) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78628 — quinn-proto 0.11.15 is affected by RUSTSEC-2026-0342 (no severity rating)
+
+- Severity: **Info** · Classification: Known vulnerable component · Confidence: Low
+> **Analyst review (QSI review, 2026-12-29): not applicable to this code.** The advisory spares endpoints that set datagram_receive_buffer_size to None. The one user of quinn in this build, libp2p-quic 0.13.0, does that (transports/quic/src/config.rs, line 148). _automated severity: Low._
+- Affected asset: `dependency:crates.io/quinn-proto@0.11.15`
+- Data source: OSV.dev
+- Detection method: OSV.dev querybatch API lookup of the exact declared version.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
+- Priority score: 20.9 / 100
+- CVSS v3.1: not applicable
+
+OSV.dev reports RUSTSEC-2026-0342 for crates.io package quinn-proto at version 0.11.15: Zero-length DATAGRAM frames bypass the receive buffer limit in quinn-proto. The advisory carries neither a CVSS vector nor a database severity, so QSI rates it low and preliminary until it is triaged. No product source file imports quinn-proto: it comes in through other dependencies, whose use of it was not traced. The advisory names no affected functions, so reachability was not determined.
+
+**Potential impact.** Unknown without triage: read the advisory and check whether the affected code is reachable in your build.
+
+**Reproduction steps.**
+
+```
+curl -s https://api.osv.dev/v1/vulns/RUSTSEC-2026-0342
+```
+
+**Evidence.**
+
+_tool_output · [OSV.dev RUSTSEC-2026-0342](https://osv.dev/vulnerability/RUSTSEC-2026-0342) · manifest · SHA-256 41dfd63166e25757cdb189c219a98c5e4b8d6b2e389f484cc583556a378073e4_
+
+```
+{"id": "RUSTSEC-2026-0342", "aliases": ["GHSA-2hv7-gw8g-gpq5"], "modified": "2026-10-12T18:15:01.956681478Z", "summary": "Zero-length DATAGRAM frames bypass the receive buffer limit in quinn-proto", "severity": null, "declared_in_manifest": false}
+```
+
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. The advisory has no severity rating. Reachability is judged from names, not a call graph: whether the audited product code imports the package at all (Go import paths, JavaScript import and require, Rust crate names), the affected functions the advisory lists against the identifiers in that code, a Cargo feature it says is off by default against the audited manifests, the platforms it lists against the declared Rust targets. Indirect calls (traits, macros, other dependencies) are not followed.
+
+**Recommendation.** Triage the advisory; upgrade to a fixed version (0.11.17) if it applies.
+
+**Retest procedure.** Re-run the dependency scan after upgrading.
+
+### QSI-2026-78574 — chrono 0.4.44: informational advisory RUSTSEC-2026-0543 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `dependency:crates.io/chrono@0.4.44`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 19.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6565,13 +6630,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0543](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-70708 — humantime 2.3.0: informational advisory RUSTSEC-2026-0542 (unmaintained)
+### QSI-2026-78603 — humantime 2.3.0: informational advisory RUSTSEC-2026-0542 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: High
 - Affected asset: `dependency:crates.io/humantime@2.3.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 19.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6599,13 +6664,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0542](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-70755 — tokio 1.52.3 is affected by RUSTSEC-2026-0386 (no severity rating)
+### QSI-2026-78651 — tokio 1.52.3 is affected by RUSTSEC-2026-0386 (no severity rating)
 
 - Severity: **Info** · Classification: Known vulnerable component · Confidence: Low · _preliminary — requires further verification_
 - Affected asset: `dependency:crates.io/tokio@1.52.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 17.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6633,17 +6698,17 @@ _tool_output · [OSV.dev RUSTSEC-2026-0386](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after upgrading.
 
-### QSI-2026-70776 — 1 advisories in 1 development or build-only crates.io package(s)
+### QSI-2026-78672 — 1 advisories in 1 development or build-only crates.io package(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `dependencies:crates.io:non-runtime`
 - Data source: OSV.dev
-- Detection method: OSV.dev querybatch lookup of exact versions; scope from devDependencies, package-lock.json dev flags, pnpm importers sections, the Cargo.lock graph rooted at the Cargo.toml tables, and — for yarn.lock, which records no scope — the lock graph walked from package.json. Where a runtime requirement cannot be resolved in a lock, that lock is left unclassified rather than risking a package being set aside wrongly.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Detection method: OSV.dev querybatch lookup of exact versions; scope from devDependencies, the imports of the project's own code, package-lock.json dev flags, the pnpm-lock.yaml graph walked from its importers, the Cargo.lock graph rooted at the Cargo.toml tables, and — for yarn.lock, which records no scope — the lock graph walked from package.json, its "resolutions" applied. Where a runtime requirement cannot be resolved in a lock, that lock is left unclassified rather than risking a package being set aside wrongly.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 15.5 / 100
 - CVSS v3.1: not applicable
 
-OSV.dev lists 1 advisories (0 rated high or critical) for 1 crates.io package(s) that only development or build tooling pulls in (Cargo.lock): e.g. scc@2.4.0 [dev]: RUSTSEC-2026-0205. The manifests mark them as such (devDependencies, "dev": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships.
+OSV.dev lists 1 advisories (0 rated high or critical) for 1 crates.io package(s) that only development or build tooling pulls in (Cargo.lock): e.g. scc@2.4.0 [dev]: RUSTSEC-2026-0205. The manifests mark them as such (devDependencies, "dev": true in package-lock.json, the importers of pnpm-lock.yaml and [dev-dependencies]/[build-dependencies] followed through the graph of the lock file, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Packages that only example or test projects of a pnpm workspace ask for are counted here as well. A devDependency that the project's own code imports and a bundler (webpack, Vite, esbuild and the like) packs into the product is not: it ships, and its advisories stand in this report one by one.
 
 **Potential impact.** They do not reach users of the product. They can affect developer machines and CI (supply chain): a compromised or vulnerable tool can tamper with builds.
 
@@ -6661,23 +6726,23 @@ _tool_output · [OSV.dev (crates.io)](https://osv.dev/) · Cargo.lock · SHA-256
 scc@2.4.0 [dev]: RUSTSEC-2026-0205
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality, never smaller.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests and, for npm, from the imports in the project's own code; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality. It can be smaller only where a build puts a development package into the product without an import QSI can see, or without a bundler that the manifests name.
 
 **Recommendation.** Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or that produce release artefacts.
 
 **Retest procedure.** Re-run the dependency scan after updating.
 
-### QSI-2026-70777 — 283 advisories in 68 development or build-only npm package(s)
+### QSI-2026-78673 — 283 advisories in 68 development or build-only npm package(s)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Medium · _preliminary — requires further verification_
 - Affected asset: `dependencies:npm:non-runtime`
 - Data source: OSV.dev
-- Detection method: OSV.dev querybatch lookup of exact versions; scope from devDependencies, package-lock.json dev flags, pnpm importers sections, the Cargo.lock graph rooted at the Cargo.toml tables, and — for yarn.lock, which records no scope — the lock graph walked from package.json. Where a runtime requirement cannot be resolved in a lock, that lock is left unclassified rather than risking a package being set aside wrongly.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Detection method: OSV.dev querybatch lookup of exact versions; scope from devDependencies, the imports of the project's own code, package-lock.json dev flags, the pnpm-lock.yaml graph walked from its importers, the Cargo.lock graph rooted at the Cargo.toml tables, and — for yarn.lock, which records no scope — the lock graph walked from package.json, its "resolutions" applied. Where a runtime requirement cannot be resolved in a lock, that lock is left unclassified rather than risking a package being set aside wrongly.
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 15.5 / 100
 - CVSS v3.1: not applicable
 
-OSV.dev lists 283 advisories (140 rated high or critical) for 68 npm package(s) that only development or build tooling pulls in (contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json, package-lock.json): e.g. @eslint/plugin-kit@0.2.8 [dev]: GHSA-xffm-g5w8-qvg7; @fastify/busboy@2.1.1 [dev]: GHSA-gxm5-99cw-xjw9, GHSA-x8mw-p69m-v3mx; @humanfs/node@0.16.6 [dev]: GHSA-p498-v437-472g; adm-zip@0.4.16 [dev]: GHSA-7q85-xj36-vmfc, GHSA-8238-w5pm-2374, GHSA-c6fg-446q-cg94, GHSA-j5f4-cc29-5x44, GHSA-p634-w6r4-rjp2, GHSA-rcw4-f5rp-g42v, GHSA-xcpc-8h2w-3j85; ajv@6.12.6 [dev]: GHSA-2g4f-4pwh-qvx6. The evidence lists 260 of them: a report lists at most 20 advisories per package, and OSV.dev has 22 for axios@1.16.0, 34 for axios@1.9.0 and 27 for undici@7.8.0. The manifests mark them as such (devDependencies, "dev": true in package-lock.json, pnpm importers sections, [dev-dependencies]/[build-dependencies] reached through Cargo.lock, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships.
+OSV.dev lists 283 advisories (140 rated high or critical) for 68 npm package(s) that only development or build tooling pulls in (contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json, package-lock.json): e.g. @eslint/plugin-kit@0.2.8 [dev]: GHSA-xffm-g5w8-qvg7; @fastify/busboy@2.1.1 [dev]: GHSA-gxm5-99cw-xjw9, GHSA-x8mw-p69m-v3mx; @humanfs/node@0.16.6 [dev]: GHSA-p498-v437-472g; adm-zip@0.4.16 [dev]: GHSA-7q85-xj36-vmfc, GHSA-8238-w5pm-2374, GHSA-c6fg-446q-cg94, GHSA-j5f4-cc29-5x44, GHSA-p634-w6r4-rjp2, GHSA-rcw4-f5rp-g42v, GHSA-xcpc-8h2w-3j85; ajv@6.12.6 [dev]: GHSA-2g4f-4pwh-qvx6. The evidence lists 260 of them: a report lists at most 20 advisories per package, and OSV.dev has 22 for axios@1.16.0, 34 for axios@1.9.0 and 27 for undici@7.8.0. The manifests mark them as such (devDependencies, "dev": true in package-lock.json, the importers of pnpm-lock.yaml and [dev-dependencies]/[build-dependencies] followed through the graph of the lock file, or — for yarn.lock, which records no scope at all — package.json reached through the lock graph), so they are not part of what ships. Packages that only example or test projects of a pnpm workspace ask for are counted here as well. A devDependency that the project's own code imports and a bundler (webpack, Vite, esbuild and the like) packs into the product is not: it ships, and its advisories stand in this report one by one.
 
 **Potential impact.** They do not reach users of the product. They can affect developer machines and CI (supply chain): a compromised or vulnerable tool can tamper with builds.
 
@@ -6689,7 +6754,7 @@ Look the packages listed in the evidence up at https://osv.dev and check their s
 
 **Evidence.**
 
-_tool_output · [OSV.dev (npm), part 1 of 2](https://osv.dev/) · contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json · SHA-256 94a11d1523e1ed40f1b37b480e60860bc0aa22e7b1418179a6bd582651de7409_
+_tool_output · [OSV.dev (npm), part 1 of 2](https://osv.dev/) · contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json · SHA-256 01f2052423e660530ebef2ba12b00036d746077d23af2e635a3f0e23700128da_
 
 ```
 @eslint/plugin-kit@0.2.8 [dev]: GHSA-xffm-g5w8-qvg7
@@ -6698,8 +6763,8 @@ _tool_output · [OSV.dev (npm), part 1 of 2](https://osv.dev/) · contracts/lib/
 adm-zip@0.4.16 [dev]: GHSA-7q85-xj36-vmfc, GHSA-8238-w5pm-2374, GHSA-c6fg-446q-cg94, GHSA-j5f4-cc29-5x44, GHSA-p634-w6r4-rjp2, GHSA-rcw4-f5rp-g42v, GHSA-xcpc-8h2w-3j85
 ajv@6.12.6 [dev]: GHSA-2g4f-4pwh-qvx6
 ajv@8.17.1 [dev]: GHSA-2g4f-4pwh-qvx6
-axios@1.16.0 [dev]: GHSA-26pv-57r2-4g6r, GHSA-3pq3-5fj3-cg6v, GHSA-42h9-826w-cgv3, GHSA-44g4-m2mj-wpvx, GHSA-4hqw-qxg8-jxx2, GHSA-542g-h47m-68v8, GHSA-6746-99mh-37fc, GHSA-7q8q-rj6j-mhjq, GHSA-9fr6-4gfg-395g, GHSA-f4gw-2p7v-4548, GHSA-gcfj-64vw-6mp9, GHSA-hcpx-6fm6-wx23, GHSA-j8rh-479h-cp32, GHSA-jqh4-m9w3-8hp9, GHSA-m8m8-qj5v-23w3, GHSA-mghh-pgcx-3jjj, GHSA-mmx7-hfxf-jppx, GHSA-mwf2-3pr3-8698, GHSA-pmv8-rq9r-6j72, GHSA-vh66-26gq-q6x8 (20 of 22 listed; see OSV.dev for the rest)
-axios@1.9.0 [dev]: GHSA-26pv-57r2-4g6r, GHSA-35jp-ww65-95wh, GHSA-3g43-6gmg-66jw, GHSA-3p68-rc4w-qgx5, GHSA-3w6x-2g7m-8v23, GHSA-42h9-826w-cgv3, GHSA-43fc-jf86-j433, GHSA-445q-vr5w-6q77, GHSA-4hjh-wcwx-xvwj, GHSA-5c9x-8gcm-mpgx, GHSA-62hf-57xw-28j9, GHSA-6746-99mh-37fc, GHSA-6chq-wfr3-2hj9, GHSA-777c-7fjr-54vf, GHSA-7q8q-rj6j-mhjq, GHSA-898c-q2cr-xwhg, GHSA-9fr6-4gfg-395g, GHSA-fvcv-3m26-pcqx, GHSA-hfxv-24rg-xrqf, GHSA-j5f8-grm9-p9fc (20 of 34 listed; see OSV.dev for the rest)
+axios@1.16.0 [dev]: GHSA-26pv-57r2-4g6r, GHSA-3pq3-5fj3-cg6v, GHSA-42h9-826w-cgv3, GHSA-44g4-m2mj-wpvx, GHSA-4hqw-qxg8-jxx2, GHSA-542g-h47m-68v8, GHSA-6746-99mh-37fc, GHSA-7q8q-rj6j-mhjq, GHSA-9fr6-4gfg-395g, GHSA-f4gw-2p7v-4548, GHSA-gcfj-64vw-6mp9, GHSA-hcpx-6fm6-wx23, GHSA-j8rh-479h-cp32, GHSA-jqh4-m9w3-8hp9, GHSA-m8m8-qj5v-23w3, GHSA-mghh-pgcx-3jjj, GHSA-mmx7-hfxf-jppx, GHSA-mwf2-3pr3-8698, GHSA-pmv8-rq9r-6j72, GHSA-x97p-jq2g-jp4f (20 of 22 listed; see OSV.dev for the rest)
+axios@1.9.0 [dev]: GHSA-26pv-57r2-4g6r, GHSA-35jp-ww65-95wh, GHSA-3g43-6gmg-66jw, GHSA-3p68-rc4w-qgx5, GHSA-3w6x-2g7m-8v23, GHSA-42h9-826w-cgv3, GHSA-43fc-jf86-j433, GHSA-445q-vr5w-6q77, GHSA-4hjh-wcwx-xvwj, GHSA-5c9x-8gcm-mpgx, GHSA-62hf-57xw-28j9, GHSA-6746-99mh-37fc, GHSA-6chq-wfr3-2hj9, GHSA-777c-7fjr-54vf, GHSA-hfxv-24rg-xrqf, GHSA-j5f8-grm9-p9fc, GHSA-p92q-9vqr-4j8v, GHSA-pf86-5x62-jrwf, GHSA-pmwg-cvhr-8vh7, GHSA-q8qp-cvcw-x6jj (20 of 34 listed; see OSV.dev for the rest)
 bn.js@4.11.6 [dev]: GHSA-378v-28hj-76wf
 bn.js@4.12.2 [dev]: GHSA-378v-28hj-76wf
 bn.js@5.2.2 [dev]: GHSA-378v-28hj-76wf
@@ -6742,7 +6807,7 @@ picomatch@4.0.2 [dev]: GHSA-3v7f-55p6-f55p, GHSA-c2c7-rcm5-vvqj
 semver@5.7.2 [dev]: GHSA-rfgr-cjwv-66j6
 ```
 
-_tool_output · [OSV.dev (npm), part 2 of 2](https://osv.dev/) · contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json · SHA-256 6a304b407ec9f6ba7619b14fa003c8a54e9d3f111a53090e5a76e142c6bc594f_
+_tool_output · [OSV.dev (npm), part 2 of 2](https://osv.dev/) · contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json · SHA-256 7759ada3eb735c3610bf161040da3ac00551fb113a726b4586534069fbf57789_
 
 ```
 semver@6.3.1 [dev]: GHSA-rfgr-cjwv-66j6
@@ -6756,7 +6821,7 @@ tmp@0.0.33 [dev]: GHSA-52f5-9888-hmc6, GHSA-ph9p-34f9-6g65
 tmp@0.2.5 [dev]: GHSA-ph9p-34f9-6g65
 undici@5.29.0 [dev]: GHSA-2m5v-pch6-74hx, GHSA-2mjp-6q6p-2qxm, GHSA-35p6-xmwp-9g52, GHSA-4992-7rv2-5pvq, GHSA-8xcm-r25x-g524, GHSA-9fm3-97px-rjf6, GHSA-g8m3-5g58-fq7m, GHSA-g9mf-h72j-4rw9, GHSA-m8rv-5g2x-5cg5, GHSA-p88m-4jfj-68fv, GHSA-qrxm-fqhp-jwvm, GHSA-r53p-7pc4-xj5r, GHSA-v3r7-h72x-cjcm, GHSA-v9p9-hfj2-hcw8, GHSA-vrm6-8vpv-qv8q, GHSA-vxpw-j846-p89q
 undici@6.24.1 [dev]: GHSA-2m5v-pch6-74hx, GHSA-35p6-xmwp-9g52, GHSA-4qv8-2p9j-2685, GHSA-8xcm-r25x-g524, GHSA-9fm3-97px-rjf6, GHSA-g8m3-5g58-fq7m, GHSA-m8rv-5g2x-5cg5, GHSA-p88m-4jfj-68fv, GHSA-qrxm-fqhp-jwvm, GHSA-r53p-7pc4-xj5r, GHSA-rfgv-xxqx-mfg5, GHSA-v3r7-h72x-cjcm, GHSA-vxpw-j846-p89q, GHSA-xjj6-f33q-929c
-undici@7.8.0 [dev]: GHSA-2gqq-gqf2-x968, GHSA-2jfj-6hjv-fm6j, GHSA-2m5v-pch6-74hx, GHSA-2mjp-6q6p-2qxm, GHSA-35p6-xmwp-9g52, GHSA-4992-7rv2-5pvq, GHSA-4cwx-7wf7-3272, GHSA-4qv8-2p9j-2685, GHSA-4w7w-5xrc-9h26, GHSA-8436-99hf-9mmv, GHSA-8xcm-r25x-g524, GHSA-9fm3-97px-rjf6, GHSA-f269-vfmq-vjvj, GHSA-g8m3-5g58-fq7m, GHSA-g9mf-h72j-4rw9, GHSA-jr45-8vmc-qm54, GHSA-m8rv-5g2x-5cg5, GHSA-p88m-4jfj-68fv, GHSA-pr7r-676h-xcf6, GHSA-qrxm-fqhp-jwvm (20 of 27 listed; see OSV.dev for the rest)
+undici@7.8.0 [dev]: GHSA-2jfj-6hjv-fm6j, GHSA-2m5v-pch6-74hx, GHSA-2mjp-6q6p-2qxm, GHSA-4992-7rv2-5pvq, GHSA-4cwx-7wf7-3272, GHSA-4qv8-2p9j-2685, GHSA-4w7w-5xrc-9h26, GHSA-8xcm-r25x-g524, GHSA-9fm3-97px-rjf6, GHSA-f269-vfmq-vjvj, GHSA-g9mf-h72j-4rw9, GHSA-jr45-8vmc-qm54, GHSA-m8rv-5g2x-5cg5, GHSA-p88m-4jfj-68fv, GHSA-pr7r-676h-xcf6, GHSA-qrxm-fqhp-jwvm, GHSA-rfgv-xxqx-mfg5, GHSA-v9p9-hfj2-hcw8, GHSA-vrm6-8vpv-qv8q, GHSA-vxpw-j846-p89q (20 of 27 listed; see OSV.dev for the rest)
 uuid@8.3.2 [dev]: GHSA-w5hq-g745-h8pq
 uuid@9.0.1 [dev]: GHSA-w5hq-g745-h8pq
 ws@7.5.10 [dev]: GHSA-37g9-w4hg-h9qr, GHSA-96hv-2xvq-fx4p
@@ -6767,19 +6832,19 @@ yaml@2.7.1 [dev]: GHSA-48c2-rrv3-qjmp
 zod@3.25.76 [dev]: GHSA-mrhx-c7xc-m3w5
 ```
 
-**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality, never smaller.
+**Limitations of the check.** Advisory data comes from OSV.dev at the recorded time. Scopes come from the manifests and, for npm, from the imports in the project's own code; a registry crate's own build dependencies cannot be told apart in Cargo.lock, so the runtime set may be larger than reality. It can be smaller only where a build puts a development package into the product without an import QSI can see, or without a bundler that the manifests name.
 
 **Recommendation.** Update the tooling during routine maintenance; prioritise packages that run in CI with secrets or that produce release artefacts.
 
 **Retest procedure.** Re-run the dependency scan after updating.
 
-### QSI-2026-70675 — bincode 1.3.3: informational advisory RUSTSEC-2025-0141 (unmaintained)
+### QSI-2026-78570 — bincode 1.3.3: informational advisory RUSTSEC-2025-0141 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/bincode@1.3.3`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6807,13 +6872,13 @@ _tool_output · [OSV.dev RUSTSEC-2025-0141](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-70677 — bitmaps 3.2.1: informational advisory RUSTSEC-2026-0247 (unmaintained)
+### QSI-2026-78572 — bitmaps 3.2.1: informational advisory RUSTSEC-2026-0247 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/bitmaps@3.2.1`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6841,13 +6906,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0247](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-70681 — core2 0.4.0: informational advisory RUSTSEC-2026-0105 (unmaintained)
+### QSI-2026-78576 — core2 0.4.0: informational advisory RUSTSEC-2026-0105 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/core2@0.4.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6875,13 +6940,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0105](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-70685 — derivative 2.2.0: informational advisory RUSTSEC-2024-0388 (unmaintained)
+### QSI-2026-78580 — derivative 2.2.0: informational advisory RUSTSEC-2024-0388 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/derivative@2.2.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6909,13 +6974,13 @@ _tool_output · [OSV.dev RUSTSEC-2024-0388](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-70725 — paste 1.0.15: informational advisory RUSTSEC-2024-0436 (unmaintained)
+### QSI-2026-78621 — paste 1.0.15: informational advisory RUSTSEC-2024-0436 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/paste@1.0.15`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6943,13 +7008,13 @@ _tool_output · [OSV.dev RUSTSEC-2024-0436](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-70726 — pin-utils 0.1.0: informational advisory RUSTSEC-2026-0441 (unmaintained)
+### QSI-2026-78622 — pin-utils 0.1.0: informational advisory RUSTSEC-2026-0441 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/pin-utils@0.1.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -6977,13 +7042,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0441](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-70727 — proc-macro-error2 2.0.1: informational advisory RUSTSEC-2026-0173 (unmaintained)
+### QSI-2026-78623 — proc-macro-error2 2.0.1: informational advisory RUSTSEC-2026-0173 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/proc-macro-error2@2.0.1`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -7011,13 +7076,13 @@ _tool_output · [OSV.dev RUSTSEC-2026-0173](https://osv.dev/vulnerability/RUSTSE
 
 **Retest procedure.** Re-run the dependency scan after the change.
 
-### QSI-2026-70747 — rustls-pemfile 2.2.0: informational advisory RUSTSEC-2025-0134 (unmaintained)
+### QSI-2026-78643 — rustls-pemfile 2.2.0: informational advisory RUSTSEC-2025-0134 (unmaintained)
 
 - Severity: **Info** · Classification: Improvement recommendation · Confidence: Low
 - Affected asset: `dependency:crates.io/rustls-pemfile@2.2.0`
 - Data source: OSV.dev
 - Detection method: OSV.dev querybatch API lookup of the exact declared version.
-- Analyzer: dependencies 1.57.0 · 2026-12-24 19:42 UTC
+- Analyzer: dependencies 1.62.3 · 2026-12-29 15:46 UTC
 - Priority score: 11.8 / 100
 - CVSS v3.1: not applicable
 
@@ -7080,8 +7145,8 @@ _Levels: 0 none; 1 present, not wired; 2 in use outside the critical paths; 3 hy
 
 | Role | Algorithms (files) | ID | First step |
 |---|---|---|---|
-| **transaction and message signing** | ECDSA (38), Ed25519 (2) | QSI-2026-70619, QSI-2026-70620 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
-| **role not determined** | Ed25519 (5), ECDSA (2) | QSI-2026-70608, QSI-2026-70618 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
+| **transaction and message signing** | ECDSA (38), Ed25519 (2) | QSI-2026-78514, QSI-2026-78515 | Follow each chain's post-quantum roadmap, avoid public-key reuse, and keep signers ready to add post-quantum signature schemes as chains adopt them |
+| **role not determined** | Ed25519 (5), ECDSA (2) | QSI-2026-78503, QSI-2026-78513 | Classify each usage, record data lifetimes, and plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; introduce an abstraction layer for crypto-agility |
 
 _Roles are judged from file paths, function names and the code around each match; review confirms them. Root-of-trust keys and wrapped keys come first: they are hard to replace or can be recorded today._
 No readiness questionnaire was completed for this project.
@@ -7096,6 +7161,24 @@ No readiness questionnaire was completed for this project.
 | Brassard–Høyer–Tapp — collision search | weakens (larger keys restore the margin) | Q1 | Keccak-256 (87) | 256-bit hashes (SHA-256, SHA3-256) remain adequate for collision resistance; 160-bit hashes are already weak classically (SHA-1 collisions are practical). Use 384/512-bit hashes where NIST categories 4–5 are required. |
 
 _Effects: breaks — replace the algorithm; weakens — larger keys or outputs restore the margin; included in standard parameters — no action at standard parameter sets; only with superposition queries — not applicable to ordinary deployments._
+
+### What an attack on these keys would cost
+
+**By published estimates, breaking one key takes fewer than 500,000 physical qubits and 18–23 minutes for a 256-bit curve. No machine of this size is publicly known.**
+
+| Keys | In this project | Logical qubits and gates | Superconducting chip | Atoms or ions |
+|---|---|---|---|---|
+| 256-bit curves | secp256k1: ECDSA (32 rows); Curve25519: Ed25519 (7 rows); P-256: ECDSA (7 rows) | 835 qubits, 2.0·10⁹ Toffoli (Luo et al. 2026); 1,457 qubits, 3.9·10⁷ Toffoli (Häner et al. 2026) | < 500,000 qubits, 18–23 minutes (Babbush et al. 2026) | 19,397 ions, 41 days (Häner et al. 2026); 26,000 atoms, 10 days (Cain et al. 2026) |
+
+The code does not name the size or the curve of RSA (5 rows), ECDSA (1 row): the key decides which line applies.
+
+- A longer key buys little: a curve of 384 bits instead of 256 costs 1.5 times the logical qubits and 3.4 times the gates (Luo et al. 2026). Only another algorithm helps.
+- The machine opens one key at a time: a 256-bit curve takes 18–23 minutes, or 9–12 when the first half is computed in advance (Babbush et al. 2026), which makes about 60 to 160 keys a day. The first ones worth it are the keys that open the most: roots, signing keys, treasuries, validators, and encryption keys kept for years, where one run opens everything ever encrypted to the key. A recorded session with a key of its own costs a run of its own. In this project the table of roles above starts with: transaction and message signing.
+- A payment is exposed while it waits for its block: with machines prepared in advance, at most 13 joined by a quantum network or 37 by an ordinary one, the private key would be known about 21 seconds after the public one (Khattar et al. 2026). An address that hides the public key protects coins at rest, not a payment on its way.
+- The estimates keep falling. RSA-2048: 1 billion qubits in 2012, 20 million qubits in 2021, < 1 million qubits in 2025 under like assumptions. A 256-bit curve: 317 million qubits for an hour in 2022, < 500,000 qubits for about 20 minutes in 2026. Other designs need fewer still: 22,593 cat qubits for RSA-2048 (3.1 days), 19,397 ions for secp256k1 (41 days).
+- Symmetric keys and hashes are not where to start: an AES-128 key would take about 2¹¹⁷ gates, spread over some 8·10²⁰ machines working side by side for about a year (Jaques et al. 2020).
+
+_Logical qubits are error-corrected: on the chip each takes several hundred physical ones, with atoms or ions some tens. The chip has links between neighbours, an error of 10⁻³ and a cycle of 1 µs. Gates are Toffoli gates, or T gates where the figure says T. The chip figure for 256-bit curves was worked out for secp256k1; its authors expect the same order for others, among them the Pasta curves and, in a later paper, Curve25519. Most papers of 2025 and 2026 are preprints without peer review. QSI names no year for such a machine: the year is the assumption Z of the timeline._
 
 
 ### NSA's CNSA 2.0 and this inventory
@@ -7154,7 +7237,7 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 - z is a planning assumption chosen per risk profile, not a prediction. A cryptographically relevant quantum computer is not publicly known to exist today.
 - slither: 527 (examples: slither is not installed on the server (pip install slither-analyzer + solc))
 - osv_advisories: 1 (examples: 125 package(s) are built from git repositories (forks or unreleased code), so registry advisories were not looked up for them: arc-malachitebft-app, arc-malachitebft-app-channel, arc-malachitebft-codec, arc-malachitebft-config, arc-malachitebft-core-consensus, arc-malachitebft-core-driver, arc-malachitebft-core-state-machine, arc-malachitebft-core-types, arc-malachitebft-core-votekeeper, arc-malachitebft-discovery, arc-malachitebft-engine, arc-malachitebft-engine-byzantine …)
-- osv_advisories: 3 (examples: npm/axios@1.16.0: 22 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/axios@1.9.0: 34 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/undici@7.8.0: 27 advisories at OSV.dev, the first 20 are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest)
+- osv_advisories: 3 (examples: npm/axios@1.16.0: 22 advisories at OSV.dev, the 20 most severe are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/axios@1.9.0: 34 advisories at OSV.dev, the 20 most severe are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest; npm/undici@7.8.0: 27 advisories at OSV.dev, the 20 most severe are listed in the development-only summary (DEP-ADVISORY-DEV), which counts them all; see OSV.dev for the rest)
 - bn254: 1 (examples: the map of what rests on the BN254 curve is not part of a public report, whether or not the project uses the curve; it is made for the project itself and given to it on request)
 
 ## 10. Remediation plan / Priorities for 30, 60 and 90 days
@@ -7163,202 +7246,204 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P1 | QSI-2026-70636 | Rotate and remove secrets found in contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909TokenSupplyUpgradeable.sol. | root-cause fix | Secret scanner reports no secrets; old values revoked. |
-| P2 | QSI-2026-70737 | Upgrade rmcp to a fixed version (2.0.0). | root-cause fix | Dependency scan no longer reports GHSA-33f5-2c5q-wgwj (CVE-2026-63127). |
-| P2 | QSI-2026-70739 | Upgrade rmcp to a fixed version (2.0.0). | root-cause fix | Dependency scan no longer reports GHSA-9pj6-vhgr-3mwh (CVE-2026-63128). |
-| P2 | QSI-2026-70690 | Upgrade hickory-proto to a fixed version (0.26.0-beta.1). | root-cause fix | Dependency scan no longer reports GHSA-3v94-mw7p-v465 (CVE-2026-123607, RUSTSEC-2026-0118). |
-| P2 | QSI-2026-70697 | Upgrade hickory-proto to a fixed version (0.26.0-beta.1). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0505 (CVE-2026-123580). |
-| P2 | QSI-2026-70706 | Upgrade hickory-resolver to a fixed version (0.26.2). | root-cause fix | Dependency scan no longer reports GHSA-5j98-2g5x-46v6 (CVE-2026-93657, RUSTSEC-2026-0514). |
-| P2 | QSI-2026-70713 | Upgrade libp2p-quic to a fixed version (0.13.1). | root-cause fix | Dependency scan no longer reports GHSA-5hq8-qhww-jm7q (CVE-2026-61544, RUSTSEC-2026-0525). |
-| P2 | QSI-2026-70730 | Upgrade quinn-proto to a fixed version (0.11.18). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0340 (CVE-2026-145176). |
-| P2 | QSI-2026-70731 | Upgrade quinn-proto to a fixed version (0.11.17). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0341. |
-| P2 | QSI-2026-70759 | Upgrade yamux to a fixed version (0.13.10). | root-cause fix | Dependency scan no longer reports GHSA-vxx9-2994-q338 (CVE-2026-32314). |
-| P2 | QSI-2026-70760 | Upgrade yamux to a fixed version (0.13.9). | root-cause fix | Dependency scan no longer reports GHSA-4w32-2493-32g7 (CVE-2026-31814). |
-| P2 | QSI-2026-70761 | Upgrade yamux to a fixed version (0.13.10). | root-cause fix | Dependency scan no longer reports GHSA-vxx9-2994-q338 (CVE-2026-32314). |
-| P2 | QSI-2026-70716 | Upgrade openssl to a fixed version (0.10.78). | root-cause fix | Dependency scan no longer reports GHSA-8c75-8mhr-p7r9 (CVE-2026-41678, RUSTSEC-2026-0463). |
-| P2 | QSI-2026-70717 | Upgrade openssl to a fixed version (0.10.78). | root-cause fix | Dependency scan no longer reports GHSA-ghm9-cr32-g9qj (CVE-2026-41681, RUSTSEC-2026-0475). |
-| P2 | QSI-2026-70718 | Upgrade openssl to a fixed version (0.10.78). | root-cause fix | Dependency scan no longer reports GHSA-hppc-g8h3-xhp3 (CVE-2026-41898, RUSTSEC-2026-0478). |
-| P2 | QSI-2026-70720 | Upgrade openssl to a fixed version (0.10.78). | root-cause fix | Dependency scan no longer reports GHSA-pqf5-4pqq-29f5 (CVE-2026-41676, RUSTSEC-2026-0473). |
-| P2 | QSI-2026-70722 | Upgrade openssl to a fixed version (0.10.79). | root-cause fix | Dependency scan no longer reports GHSA-xp3w-r5p5-63rr (CVE-2026-42327, RUSTSEC-2026-0474). |
-| P2 | QSI-2026-70710 | Upgrade jsonwebtoken to a fixed version (10.3.0). | root-cause fix | Dependency scan no longer reports GHSA-h395-gr6q-cpjc (CVE-2026-25537). |
-| P2 | QSI-2026-70738 | Upgrade rmcp to a fixed version (2.1.0). | root-cause fix | Dependency scan no longer reports GHSA-9g45-5xwm-f3wc (CVE-2026-64684). |
-| P2 | QSI-2026-70740 | Upgrade rmcp to a fixed version (2.0.0). | root-cause fix | Dependency scan no longer reports GHSA-c9xm-49cp-xcr9. |
-| P2 | QSI-2026-70741 | Upgrade rmcp to a fixed version (3.9.0). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0462. |
-| P2 | QSI-2026-70752 | Upgrade serde_with to a fixed version (3.21.0). | root-cause fix | Dependency scan no longer reports GHSA-7gcf-g7xr-8hxj. |
-| P2 | QSI-2026-70754 | Upgrade tar to a fixed version (0.4.46). | root-cause fix | Dependency scan no longer reports GHSA-3pv8-6f4r-ffg2. |
-| P2 | QSI-2026-70678 | Upgrade block-buffer to a fixed version (none published yet; see the advisory for mitigations). | root-cause fix | Dependency scan no longer reports GHSA-qwgh-2vcv-g2f7. |
-| P2 | QSI-2026-70680 | Upgrade cmov to a fixed version (0.5.4). | root-cause fix | Dependency scan no longer reports GHSA-3rjw-m598-pq24 (CVE-2026-50185). |
-| P2 | QSI-2026-70691 | Upgrade hickory-proto to a fixed version (0.26.1). | root-cause fix | Dependency scan no longer reports GHSA-q2qq-hmj6-3wpp (CVE-2026-123608, RUSTSEC-2026-0119). |
-| P2 | QSI-2026-70699 | Upgrade hickory-proto to a fixed version (0.26.0-beta.1). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0512 (CVE-2026-123581). |
-| P2 | QSI-2026-70701 | Upgrade hickory-proto to a fixed version (0.26.0-beta.1). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0531 (CVE-2026-123591). |
-| P2 | QSI-2026-70707 | Upgrade hickory-resolver to a fixed version (0.26.2). | root-cause fix | Dependency scan no longer reports GHSA-6f2x-v7q7-m7m5 (CVE-2026-123585). |
-| P2 | QSI-2026-70724 | Upgrade opentelemetry_sdk to a fixed version (0.32.1). | root-cause fix | Dependency scan no longer reports GHSA-w9wp-h8wv-79jx (CVE-2026-48504). |
-| P2 | QSI-2026-70743 | Upgrade rustls to a fixed version (0.23.45). | root-cause fix | Dependency scan no longer reports GHSA-2mjx-qc3c-rqvc (CVE-2026-123613, RUSTSEC-2026-0285). |
-| P2 | QSI-2026-70744 | Upgrade rustls to a fixed version (0.23.46, 0.24.0-dev.2). | root-cause fix | Dependency scan no longer reports GHSA-c8m5-c952-6cm4 (CVE-2026-123609, RUSTSEC-2026-0346). |
-| P2 | QSI-2026-70753 | Upgrade snow to a fixed version (0.10.2, 0.9.7). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0626. |
-| P2 | QSI-2026-70719 | Upgrade openssl to a fixed version (0.10.80). | root-cause fix | Dependency scan no longer reports GHSA-phqj-4mhp-q6mq (CVE-2026-45784, RUSTSEC-2026-0477). |
-| P2 | QSI-2026-70723 | Upgrade openssl to a fixed version (0.10.79). | root-cause fix | Dependency scan no longer reports GHSA-xv59-967r-8726 (CVE-2026-44662, RUSTSEC-2026-0476). |
-| P2 | QSI-2026-70736 | Upgrade rand to a fixed version (0.10.1, 0.8.6, 0.9.3). | root-cause fix | Dependency scan no longer reports GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097). |
-| P2 | QSI-2026-70721 | Upgrade openssl to a fixed version (0.10.78). | root-cause fix | Dependency scan no longer reports GHSA-xmgf-hq76-4vx2 (CVE-2026-41677, RUSTSEC-2026-0479). |
-| P2 | QSI-2026-70746 | Upgrade rustls to a fixed version (0.23.46, 0.24.0-dev.2). | root-cause fix | Dependency scan no longer reports GHSA-w44r-93j7-qv28 (CVE-2026-123611, RUSTSEC-2026-0349). |
-| P2 | QSI-2026-70745 | Upgrade rustls to a fixed version (0.23.46, 0.24.0-dev.2). | root-cause fix | Dependency scan no longer reports GHSA-h2v8-394m-p7vv (CVE-2026-123610, RUSTSEC-2026-0348). |
+| P1 | QSI-2026-78531 | Rotate and remove secrets found in contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909TokenSupplyUpgradeable.sol. | root-cause fix | Secret scanner reports no secrets; old values revoked. |
+| P2 | QSI-2026-78609 | Upgrade libp2p-quic to a fixed version (0.13.1). | root-cause fix | Dependency scan no longer reports GHSA-5hq8-qhww-jm7q (CVE-2026-61544, RUSTSEC-2026-0525). |
+| P2 | QSI-2026-78627 | Upgrade quinn-proto to a fixed version (0.11.17). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0341. |
+| P2 | QSI-2026-78656 | Upgrade yamux to a fixed version (0.13.9). | root-cause fix | Dependency scan no longer reports GHSA-4w32-2493-32g7 (CVE-2026-31814). |
+| P2 | QSI-2026-78657 | Upgrade yamux to a fixed version (0.13.10). | root-cause fix | Dependency scan no longer reports GHSA-vxx9-2994-q338 (CVE-2026-32314). |
+| P2 | QSI-2026-78605 | Upgrade jsonwebtoken to a fixed version (10.3.0). | root-cause fix | Dependency scan no longer reports GHSA-h395-gr6q-cpjc (CVE-2026-25537). |
+| P2 | QSI-2026-78648 | Upgrade serde_with to a fixed version (3.21.0). | root-cause fix | Dependency scan no longer reports GHSA-7gcf-g7xr-8hxj. |
+| P2 | QSI-2026-78650 | Upgrade tar to a fixed version (0.4.46). | root-cause fix | Dependency scan no longer reports GHSA-3pv8-6f4r-ffg2. |
+| P2 | QSI-2026-78573 | Upgrade block-buffer to a fixed version (none published yet; see the advisory for mitigations). | root-cause fix | Dependency scan no longer reports GHSA-qwgh-2vcv-g2f7. |
+| P2 | QSI-2026-78575 | Upgrade cmov to a fixed version (0.5.4). | root-cause fix | Dependency scan no longer reports GHSA-3rjw-m598-pq24 (CVE-2026-50185). |
+| P2 | QSI-2026-78586 | Upgrade hickory-proto to a fixed version (0.26.1). | root-cause fix | Dependency scan no longer reports GHSA-q2qq-hmj6-3wpp (CVE-2026-123608, RUSTSEC-2026-0119). |
+| P2 | QSI-2026-78602 | Upgrade hickory-resolver to a fixed version (0.26.2). | root-cause fix | Dependency scan no longer reports GHSA-6f2x-v7q7-m7m5 (CVE-2026-123585). |
+| P2 | QSI-2026-78620 | Upgrade opentelemetry_sdk to a fixed version (0.32.1). | root-cause fix | Dependency scan no longer reports GHSA-w9wp-h8wv-79jx (CVE-2026-48504). |
+| P2 | QSI-2026-78639 | Upgrade rustls to a fixed version (0.23.45). | root-cause fix | Dependency scan no longer reports GHSA-2mjx-qc3c-rqvc (CVE-2026-123613, RUSTSEC-2026-0285). |
+| P2 | QSI-2026-78640 | Upgrade rustls to a fixed version (0.23.46, 0.24.0-dev.2). | root-cause fix | Dependency scan no longer reports GHSA-c8m5-c952-6cm4 (CVE-2026-123609, RUSTSEC-2026-0346). |
+| P2 | QSI-2026-78649 | Upgrade snow to a fixed version (0.10.2, 0.9.7). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0626. |
+| P2 | QSI-2026-78632 | Upgrade rand to a fixed version (0.10.1, 0.8.6, 0.9.3). | root-cause fix | Dependency scan no longer reports GHSA-cq8v-f236-94qc (RUSTSEC-2026-0097). |
+| P2 | QSI-2026-78642 | Upgrade rustls to a fixed version (0.23.46, 0.24.0-dev.2). | root-cause fix | Dependency scan no longer reports GHSA-w44r-93j7-qv28 (CVE-2026-123611, RUSTSEC-2026-0349). |
+| P2 | QSI-2026-78641 | Upgrade rustls to a fixed version (0.23.46, 0.24.0-dev.2). | root-cause fix | Dependency scan no longer reports GHSA-h2v8-394m-p7vv (CVE-2026-123610, RUSTSEC-2026-0348). |
+| P2 | QSI-2026-78633 | Upgrade rmcp to a fixed version (2.0.0). | root-cause fix | Dependency scan no longer reports GHSA-33f5-2c5q-wgwj (CVE-2026-63127). |
+| P2 | QSI-2026-78634 | Upgrade rmcp to a fixed version (2.1.0). | root-cause fix | Dependency scan no longer reports GHSA-9g45-5xwm-f3wc (CVE-2026-64684). |
+| P2 | QSI-2026-78635 | Upgrade rmcp to a fixed version (2.0.0). | root-cause fix | Dependency scan no longer reports GHSA-9pj6-vhgr-3mwh (CVE-2026-63128). |
+| P2 | QSI-2026-78636 | Upgrade rmcp to a fixed version (2.0.0). | root-cause fix | Dependency scan no longer reports GHSA-c9xm-49cp-xcr9. |
+| P2 | QSI-2026-78637 | Upgrade rmcp to a fixed version (3.9.0). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0462. |
+| P2 | QSI-2026-78585 | Upgrade hickory-proto to a fixed version (0.26.0-beta.1). | root-cause fix | Dependency scan no longer reports GHSA-3v94-mw7p-v465 (CVE-2026-123607, RUSTSEC-2026-0118). |
+| P2 | QSI-2026-78592 | Upgrade hickory-proto to a fixed version (0.26.0-beta.1). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0505 (CVE-2026-123580). |
+| P2 | QSI-2026-78594 | Upgrade hickory-proto to a fixed version (0.26.0-beta.1). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0512 (CVE-2026-123581). |
+| P2 | QSI-2026-78596 | Upgrade hickory-proto to a fixed version (0.26.0-beta.1). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0531 (CVE-2026-123591). |
+| P2 | QSI-2026-78601 | Upgrade hickory-resolver to a fixed version (0.26.2). | root-cause fix | Dependency scan no longer reports GHSA-5j98-2g5x-46v6 (CVE-2026-93657, RUSTSEC-2026-0514). |
+| P2 | QSI-2026-78612 | Upgrade openssl to a fixed version (0.10.78). | root-cause fix | Dependency scan no longer reports GHSA-8c75-8mhr-p7r9 (CVE-2026-41678, RUSTSEC-2026-0463). |
+| P2 | QSI-2026-78613 | Upgrade openssl to a fixed version (0.10.78). | root-cause fix | Dependency scan no longer reports GHSA-ghm9-cr32-g9qj (CVE-2026-41681, RUSTSEC-2026-0475). |
+| P2 | QSI-2026-78614 | Upgrade openssl to a fixed version (0.10.78). | root-cause fix | Dependency scan no longer reports GHSA-hppc-g8h3-xhp3 (CVE-2026-41898, RUSTSEC-2026-0478). |
+| P2 | QSI-2026-78615 | Upgrade openssl to a fixed version (0.10.80). | root-cause fix | Dependency scan no longer reports GHSA-phqj-4mhp-q6mq (CVE-2026-45784, RUSTSEC-2026-0477). |
+| P2 | QSI-2026-78616 | Upgrade openssl to a fixed version (0.10.78). | root-cause fix | Dependency scan no longer reports GHSA-pqf5-4pqq-29f5 (CVE-2026-41676, RUSTSEC-2026-0473). |
+| P2 | QSI-2026-78617 | Upgrade openssl to a fixed version (0.10.78). | root-cause fix | Dependency scan no longer reports GHSA-xmgf-hq76-4vx2 (CVE-2026-41677, RUSTSEC-2026-0479). |
+| P2 | QSI-2026-78618 | Upgrade openssl to a fixed version (0.10.79). | root-cause fix | Dependency scan no longer reports GHSA-xp3w-r5p5-63rr (CVE-2026-42327, RUSTSEC-2026-0474). |
+| P2 | QSI-2026-78619 | Upgrade openssl to a fixed version (0.10.79). | root-cause fix | Dependency scan no longer reports GHSA-xv59-967r-8726 (CVE-2026-44662, RUSTSEC-2026-0476). |
+| P2 | QSI-2026-78626 | Upgrade quinn-proto to a fixed version (0.11.18). | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0340 (CVE-2026-145176). |
+| P2 | QSI-2026-78655 | Upgrade yamux to a fixed version (0.13.10). | root-cause fix | Dependency scan no longer reports GHSA-vxx9-2994-q338 (CVE-2026-32314). |
 ### 60 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-70674 | Triage RUSTSEC-2026-0190; upgrade anyhow to a fixed version (1.0.103) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0190, or the triage is recorded. |
-| P3 | QSI-2026-70676 | Triage RUSTSEC-2025-0167; upgrade bitmaps to a fixed version (none published yet; see the advisory for mitigations) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2025-0167, or the triage is recorded. |
-| P3 | QSI-2026-70682 | Triage RUSTSEC-2026-0387; upgrade crypto-bigint to a fixed version (0.7.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0387, or the triage is recorded. |
-| P3 | QSI-2026-70683 | Triage RUSTSEC-2026-0385; upgrade ctutils to a fixed version (0.4.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0385, or the triage is recorded. |
-| P3 | QSI-2026-70684 | Triage RUSTSEC-2026-0620; upgrade curve25519-dalek to a fixed version (5.1.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0620, or the triage is recorded. |
-| P3 | QSI-2026-70686 | Triage RUSTSEC-2026-0221; upgrade event-listener to a fixed version (5.4.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0221, or the triage is recorded. |
-| P3 | QSI-2026-70687 | Triage RUSTSEC-2026-0183; upgrade git2 to a fixed version (0.21.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0183, or the triage is recorded. |
-| P3 | QSI-2026-70688 | Triage RUSTSEC-2026-0184; upgrade git2 to a fixed version (0.21.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0184, or the triage is recorded. |
-| P3 | QSI-2026-70689 | Triage RUSTSEC-2026-0706; upgrade git2 to a fixed version (0.22.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0706, or the triage is recorded. |
-| P3 | QSI-2026-70692 | Triage RUSTSEC-2026-0487 (CVE-2026-123572); upgrade hickory-proto to a fixed version (0.26.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0487 (CVE-2026-123572), or the triage is recorded. |
-| P3 | QSI-2026-70693 | Triage RUSTSEC-2026-0489 (CVE-2026-123573); upgrade hickory-proto to a fixed version (0.26.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0489 (CVE-2026-123573), or the triage is recorded. |
-| P3 | QSI-2026-70694 | Triage RUSTSEC-2026-0490 (CVE-2026-123574); upgrade hickory-proto to a fixed version (0.26.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0490 (CVE-2026-123574), or the triage is recorded. |
-| P3 | QSI-2026-70695 | Triage RUSTSEC-2026-0491 (CVE-2026-123570); upgrade hickory-proto to a fixed version (0.26.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0491 (CVE-2026-123570), or the triage is recorded. |
-| P3 | QSI-2026-70696 | Triage RUSTSEC-2026-0504 (CVE-2026-123601); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0504 (CVE-2026-123601), or the triage is recorded. |
-| P3 | QSI-2026-70698 | Triage RUSTSEC-2026-0511 (CVE-2026-123594); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0511 (CVE-2026-123594), or the triage is recorded. |
-| P3 | QSI-2026-70700 | Triage RUSTSEC-2026-0530 (CVE-2026-123596); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0530 (CVE-2026-123596), or the triage is recorded. |
-| P3 | QSI-2026-70702 | Triage RUSTSEC-2026-0532 (CVE-2026-123595); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0532 (CVE-2026-123595), or the triage is recorded. |
-| P3 | QSI-2026-70703 | Triage RUSTSEC-2026-0549 (CVE-2026-123600); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0549 (CVE-2026-123600), or the triage is recorded. |
-| P3 | QSI-2026-70704 | Triage RUSTSEC-2026-0550 (CVE-2026-123590); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0550 (CVE-2026-123590), or the triage is recorded. |
-| P3 | QSI-2026-70705 | Triage RUSTSEC-2026-0551 (CVE-2026-123599); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0551 (CVE-2026-123599), or the triage is recorded. |
-| P3 | QSI-2026-70709 | Triage RUSTSEC-2026-0292; upgrade imbl-sized-chunks to a fixed version (0.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0292, or the triage is recorded. |
-| P3 | QSI-2026-70711 | Triage RUSTSEC-2026-0534; upgrade libp2p-gossipsub to a fixed version (0.50.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0534, or the triage is recorded. |
-| P3 | QSI-2026-70712 | Triage RUSTSEC-2026-0536 (CVE-2026-95859); upgrade libp2p-gossipsub to a fixed version (0.49.5) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0536 (CVE-2026-95859), or the triage is recorded. |
-| P3 | QSI-2026-70714 | Triage RUSTSEC-2026-0418; upgrade libz-sys to a fixed version (1.1.31) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0418, or the triage is recorded. |
-| P3 | QSI-2026-70715 | Triage RUSTSEC-2026-0253; upgrade lru to a fixed version (0.18.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0253, or the triage is recorded. |
-| P3 | QSI-2026-70728 | Triage RUSTSEC-2026-0338; upgrade quinn-proto to a fixed version (0.11.18) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0338, or the triage is recorded. |
-| P3 | QSI-2026-70729 | Triage RUSTSEC-2026-0339; upgrade quinn-proto to a fixed version (0.11.17) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0339, or the triage is recorded. |
-| P3 | QSI-2026-70732 | Triage RUSTSEC-2026-0342; upgrade quinn-proto to a fixed version (0.11.17) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0342, or the triage is recorded. |
-| P3 | QSI-2026-70733 | Triage RUSTSEC-2026-0523; upgrade quinn-proto to a fixed version (0.11.19) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0523, or the triage is recorded. |
-| P3 | QSI-2026-70734 | Triage RUSTSEC-2026-0524; upgrade quinn-proto to a fixed version (0.11.19) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0524, or the triage is recorded. |
-| P3 | QSI-2026-70735 | Triage RUSTSEC-2026-0538 (CVE-2026-145181); upgrade quinn-udp to a fixed version (0.5.16, 0.6.3) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0538 (CVE-2026-145181), or the triage is recorded. |
-| P3 | QSI-2026-70742 | Triage RUSTSEC-2026-0486; upgrade rustix to a fixed version (1.1.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0486, or the triage is recorded. |
-| P3 | QSI-2026-70748 | Triage RUSTSEC-2026-0382 (CVE-2026-111943); upgrade rustls-webpki to a fixed version (0.103.16, 0.104.0-alpha.8) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0382 (CVE-2026-111943), or the triage is recorded. |
-| P3 | QSI-2026-70749 | Triage RUSTSEC-2026-0649; upgrade serde_json to a fixed version (1.0.157) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0649, or the triage is recorded. |
-| P3 | QSI-2026-70750 | Triage RUSTSEC-2026-0650; upgrade serde_json to a fixed version (1.0.157) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0650, or the triage is recorded. |
-| P3 | QSI-2026-70751 | Triage RUSTSEC-2026-0659; upgrade serde_json to a fixed version (1.0.156) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0659, or the triage is recorded. |
-| P3 | QSI-2026-70756 | Triage RUSTSEC-2026-0592; upgrade url to a fixed version (2.5.9) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0592, or the triage is recorded. |
-| P3 | QSI-2026-70757 | Triage RUSTSEC-2026-0383 (CVE-2026-111943); upgrade webpki-root-certs to a fixed version (0.26.11, 1.0.10) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0383 (CVE-2026-111943), or the triage is recorded. |
-| P3 | QSI-2026-70758 | Triage RUSTSEC-2026-0381 (CVE-2026-111943); upgrade webpki-roots to a fixed version (0.26.11, 1.0.10) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0381 (CVE-2026-111943), or the triage is recorded. |
-| P3 | QSI-2026-70762 | Triage RUSTSEC-2026-0391; upgrade zstd to a fixed version (0.13.4, 0.14.3) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0391, or the triage is recorded. |
-| P3 | QSI-2026-70763 | Triage RUSTSEC-2026-0395; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0395, or the triage is recorded. |
-| P3 | QSI-2026-70764 | Triage RUSTSEC-2026-0396; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0396, or the triage is recorded. |
-| P3 | QSI-2026-70765 | Triage RUSTSEC-2026-0397; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0397, or the triage is recorded. |
-| P3 | QSI-2026-70766 | Triage RUSTSEC-2026-0398; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0398, or the triage is recorded. |
-| P3 | QSI-2026-70767 | Triage RUSTSEC-2026-0399; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0399, or the triage is recorded. |
-| P3 | QSI-2026-70768 | Triage RUSTSEC-2026-0400; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0400, or the triage is recorded. |
-| P3 | QSI-2026-70769 | Triage RUSTSEC-2026-0401; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0401, or the triage is recorded. |
-| P3 | QSI-2026-70770 | Triage RUSTSEC-2026-0402; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0402, or the triage is recorded. |
-| P3 | QSI-2026-70771 | Triage RUSTSEC-2026-0403; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0403, or the triage is recorded. |
-| P3 | QSI-2026-70772 | Triage RUSTSEC-2026-0404; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0404, or the triage is recorded. |
-| P3 | QSI-2026-70773 | Triage RUSTSEC-2026-0405; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0405, or the triage is recorded. |
-| P3 | QSI-2026-70774 | Triage RUSTSEC-2026-0406; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0406, or the triage is recorded. |
-| P3 | QSI-2026-70775 | Triage RUSTSEC-2026-0410; upgrade zstd-sys to a fixed version (2.1.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0410, or the triage is recorded. |
-| P3 | QSI-2026-70755 | Triage RUSTSEC-2026-0386; upgrade tokio to a fixed version (1.51.6, 1.53.3) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0386, or the triage is recorded. |
+| P3 | QSI-2026-78569 | Triage RUSTSEC-2026-0190; upgrade anyhow to a fixed version (1.0.103) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0190, or the triage is recorded. |
+| P3 | QSI-2026-78571 | Triage RUSTSEC-2025-0167; upgrade bitmaps to a fixed version (none published yet; see the advisory for mitigations) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2025-0167, or the triage is recorded. |
+| P3 | QSI-2026-78577 | Triage RUSTSEC-2026-0387; upgrade crypto-bigint to a fixed version (0.7.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0387, or the triage is recorded. |
+| P3 | QSI-2026-78578 | Triage RUSTSEC-2026-0385; upgrade ctutils to a fixed version (0.4.4) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0385, or the triage is recorded. |
+| P3 | QSI-2026-78579 | Triage RUSTSEC-2026-0620; upgrade curve25519-dalek to a fixed version (5.1.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0620, or the triage is recorded. |
+| P3 | QSI-2026-78581 | Triage RUSTSEC-2026-0221; upgrade event-listener to a fixed version (5.4.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0221, or the triage is recorded. |
+| P3 | QSI-2026-78582 | Triage RUSTSEC-2026-0183; upgrade git2 to a fixed version (0.21.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0183, or the triage is recorded. |
+| P3 | QSI-2026-78583 | Triage RUSTSEC-2026-0184; upgrade git2 to a fixed version (0.21.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0184, or the triage is recorded. |
+| P3 | QSI-2026-78584 | Triage RUSTSEC-2026-0706; upgrade git2 to a fixed version (0.22.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0706, or the triage is recorded. |
+| P3 | QSI-2026-78587 | Triage RUSTSEC-2026-0487 (CVE-2026-123572); upgrade hickory-proto to a fixed version (0.26.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0487 (CVE-2026-123572), or the triage is recorded. |
+| P3 | QSI-2026-78588 | Triage RUSTSEC-2026-0489 (CVE-2026-123573); upgrade hickory-proto to a fixed version (0.26.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0489 (CVE-2026-123573), or the triage is recorded. |
+| P3 | QSI-2026-78589 | Triage RUSTSEC-2026-0490 (CVE-2026-123574); upgrade hickory-proto to a fixed version (0.26.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0490 (CVE-2026-123574), or the triage is recorded. |
+| P3 | QSI-2026-78590 | Triage RUSTSEC-2026-0491 (CVE-2026-123570); upgrade hickory-proto to a fixed version (0.26.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0491 (CVE-2026-123570), or the triage is recorded. |
+| P3 | QSI-2026-78604 | Triage RUSTSEC-2026-0292; upgrade imbl-sized-chunks to a fixed version (0.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0292, or the triage is recorded. |
+| P3 | QSI-2026-78606 | Triage RUSTSEC-2026-0731; upgrade libgit2-sys to a fixed version (0.18.9) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0731, or the triage is recorded. |
+| P3 | QSI-2026-78607 | Triage RUSTSEC-2026-0534; upgrade libp2p-gossipsub to a fixed version (0.50.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0534, or the triage is recorded. |
+| P3 | QSI-2026-78608 | Triage RUSTSEC-2026-0536 (CVE-2026-95859); upgrade libp2p-gossipsub to a fixed version (0.49.5) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0536 (CVE-2026-95859), or the triage is recorded. |
+| P3 | QSI-2026-78610 | Triage RUSTSEC-2026-0418; upgrade libz-sys to a fixed version (1.1.31) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0418, or the triage is recorded. |
+| P3 | QSI-2026-78611 | Triage RUSTSEC-2026-0253; upgrade lru to a fixed version (0.18.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0253, or the triage is recorded. |
+| P3 | QSI-2026-78625 | Triage RUSTSEC-2026-0339; upgrade quinn-proto to a fixed version (0.11.17) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0339, or the triage is recorded. |
+| P3 | QSI-2026-78629 | Triage RUSTSEC-2026-0523; upgrade quinn-proto to a fixed version (0.11.19) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0523, or the triage is recorded. |
+| P3 | QSI-2026-78630 | Triage RUSTSEC-2026-0524; upgrade quinn-proto to a fixed version (0.11.19) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0524, or the triage is recorded. |
+| P3 | QSI-2026-78631 | Triage RUSTSEC-2026-0538 (CVE-2026-145181); upgrade quinn-udp to a fixed version (0.5.16, 0.6.3) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0538 (CVE-2026-145181), or the triage is recorded. |
+| P3 | QSI-2026-78638 | Triage RUSTSEC-2026-0486; upgrade rustix to a fixed version (1.1.6) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0486, or the triage is recorded. |
+| P3 | QSI-2026-78644 | Triage RUSTSEC-2026-0382 (CVE-2026-111943); upgrade rustls-webpki to a fixed version (0.103.16, 0.104.0-alpha.8) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0382 (CVE-2026-111943), or the triage is recorded. |
+| P3 | QSI-2026-78645 | Triage RUSTSEC-2026-0649; upgrade serde_json to a fixed version (1.0.157) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0649, or the triage is recorded. |
+| P3 | QSI-2026-78646 | Triage RUSTSEC-2026-0650; upgrade serde_json to a fixed version (1.0.157) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0650, or the triage is recorded. |
+| P3 | QSI-2026-78647 | Triage RUSTSEC-2026-0659; upgrade serde_json to a fixed version (1.0.156) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0659, or the triage is recorded. |
+| P3 | QSI-2026-78652 | Triage RUSTSEC-2026-0592; upgrade url to a fixed version (2.5.9) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0592, or the triage is recorded. |
+| P3 | QSI-2026-78653 | Triage RUSTSEC-2026-0383 (CVE-2026-111943); upgrade webpki-root-certs to a fixed version (0.26.11, 1.0.10) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0383 (CVE-2026-111943), or the triage is recorded. |
+| P3 | QSI-2026-78654 | Triage RUSTSEC-2026-0381 (CVE-2026-111943); upgrade webpki-roots to a fixed version (0.26.11, 1.0.10) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0381 (CVE-2026-111943), or the triage is recorded. |
+| P3 | QSI-2026-78658 | Triage RUSTSEC-2026-0391; upgrade zstd to a fixed version (0.13.4, 0.14.3) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0391, or the triage is recorded. |
+| P3 | QSI-2026-78659 | Triage RUSTSEC-2026-0395; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0395, or the triage is recorded. |
+| P3 | QSI-2026-78660 | Triage RUSTSEC-2026-0396; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0396, or the triage is recorded. |
+| P3 | QSI-2026-78661 | Triage RUSTSEC-2026-0397; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0397, or the triage is recorded. |
+| P3 | QSI-2026-78662 | Triage RUSTSEC-2026-0398; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0398, or the triage is recorded. |
+| P3 | QSI-2026-78663 | Triage RUSTSEC-2026-0399; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0399, or the triage is recorded. |
+| P3 | QSI-2026-78664 | Triage RUSTSEC-2026-0400; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0400, or the triage is recorded. |
+| P3 | QSI-2026-78665 | Triage RUSTSEC-2026-0401; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0401, or the triage is recorded. |
+| P3 | QSI-2026-78666 | Triage RUSTSEC-2026-0402; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0402, or the triage is recorded. |
+| P3 | QSI-2026-78667 | Triage RUSTSEC-2026-0403; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0403, or the triage is recorded. |
+| P3 | QSI-2026-78668 | Triage RUSTSEC-2026-0404; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0404, or the triage is recorded. |
+| P3 | QSI-2026-78669 | Triage RUSTSEC-2026-0405; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0405, or the triage is recorded. |
+| P3 | QSI-2026-78670 | Triage RUSTSEC-2026-0406; upgrade zstd-safe to a fixed version (7.4.0, 8.2.0) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0406, or the triage is recorded. |
+| P3 | QSI-2026-78671 | Triage RUSTSEC-2026-0410; upgrade zstd-sys to a fixed version (2.1.2) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0410, or the triage is recorded. |
+| P3 | QSI-2026-78591 | Triage RUSTSEC-2026-0504 (CVE-2026-123601); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0504 (CVE-2026-123601), or the triage is recorded. |
+| P3 | QSI-2026-78593 | Triage RUSTSEC-2026-0511 (CVE-2026-123594); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0511 (CVE-2026-123594), or the triage is recorded. |
+| P3 | QSI-2026-78595 | Triage RUSTSEC-2026-0530 (CVE-2026-123596); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0530 (CVE-2026-123596), or the triage is recorded. |
+| P3 | QSI-2026-78597 | Triage RUSTSEC-2026-0532 (CVE-2026-123595); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0532 (CVE-2026-123595), or the triage is recorded. |
+| P3 | QSI-2026-78598 | Triage RUSTSEC-2026-0549 (CVE-2026-123600); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0549 (CVE-2026-123600), or the triage is recorded. |
+| P3 | QSI-2026-78599 | Triage RUSTSEC-2026-0550 (CVE-2026-123590); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0550 (CVE-2026-123590), or the triage is recorded. |
+| P3 | QSI-2026-78600 | Triage RUSTSEC-2026-0551 (CVE-2026-123599); upgrade hickory-proto to a fixed version (0.26.0-beta.1) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0551 (CVE-2026-123599), or the triage is recorded. |
+| P3 | QSI-2026-78624 | Triage RUSTSEC-2026-0338; upgrade quinn-proto to a fixed version (0.11.18) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0338, or the triage is recorded. |
+| P3 | QSI-2026-78628 | Triage RUSTSEC-2026-0342; upgrade quinn-proto to a fixed version (0.11.17) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0342, or the triage is recorded. |
+| P3 | QSI-2026-78651 | Triage RUSTSEC-2026-0386; upgrade tokio to a fixed version (1.51.6, 1.53.3) if it applies. | root-cause fix | Dependency scan no longer reports RUSTSEC-2026-0386, or the triage is recorded. |
 ### 90 days
 
 | Priority | ID | Action | Type | Closure criteria |
 |---|---|---|---|---|
-| P3 | QSI-2026-70619 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-70620 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-70608 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-70618 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P3 | QSI-2026-70609 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P3 | QSI-2026-70637 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
-| P4 | QSI-2026-70619 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
-| P4 | QSI-2026-70620 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
-| P4 | QSI-2026-70608 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
-| P4 | QSI-2026-70618 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
-| P4 | QSI-2026-70610 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70611 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70612 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70613 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70614 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70615 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70616 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70617 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70622 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70623 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70626 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70627 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70628 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70629 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70630 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70631 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70632 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70633 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70634 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70639 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70640 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70642 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70643 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70644 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70645 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70646 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70647 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70648 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70649 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70650 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70655 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70656 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70659 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70660 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70661 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70662 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70663 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70664 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70665 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70666 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70667 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70668 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70669 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70670 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70671 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70657 | Use OpenZeppelin ECDSA.recover with EIP-712 domain separation and nonces. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70672 | Use OpenZeppelin ECDSA.recover with EIP-712 domain separation and nonces. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70673 | In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
-| P4 | QSI-2026-70621 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70624 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70625 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70635 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70638 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70641 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70651 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70652 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70653 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70654 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70658 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
-| P4 | QSI-2026-70637 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
-| P4 | QSI-2026-70679 | Replace chrono with a maintained alternative or record why it stays. | root-cause fix | chrono replaced, or the decision recorded. |
-| P4 | QSI-2026-70708 | Replace humantime with a maintained alternative or record why it stays. | root-cause fix | humantime replaced, or the decision recorded. |
-| P4 | QSI-2026-70776 | Update the development and build dependencies listed in the evidence. | root-cause fix | The dependency scan reports no advisories for tooling packages, or the remaining ones are recorded. |
-| P4 | QSI-2026-70777 | Update the development and build dependencies listed in the evidence. | root-cause fix | The dependency scan reports no advisories for tooling packages, or the remaining ones are recorded. |
-| P4 | QSI-2026-70675 | Replace bincode with a maintained alternative or record why it stays. | root-cause fix | bincode replaced, or the decision recorded. |
-| P4 | QSI-2026-70677 | Replace bitmaps with a maintained alternative or record why it stays. | root-cause fix | bitmaps replaced, or the decision recorded. |
-| P4 | QSI-2026-70681 | Replace core2 with a maintained alternative or record why it stays. | root-cause fix | core2 replaced, or the decision recorded. |
-| P4 | QSI-2026-70685 | Replace derivative with a maintained alternative or record why it stays. | root-cause fix | derivative replaced, or the decision recorded. |
-| P4 | QSI-2026-70725 | Replace paste with a maintained alternative or record why it stays. | root-cause fix | paste replaced, or the decision recorded. |
-| P4 | QSI-2026-70726 | Replace pin-utils with a maintained alternative or record why it stays. | root-cause fix | pin-utils replaced, or the decision recorded. |
-| P4 | QSI-2026-70727 | Replace proc-macro-error2 with a maintained alternative or record why it stays. | root-cause fix | proc-macro-error2 replaced, or the decision recorded. |
-| P4 | QSI-2026-70747 | Replace rustls-pemfile with a maintained alternative or record why it stays. | root-cause fix | rustls-pemfile replaced, or the decision recorded. |
+| P3 | QSI-2026-78514 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-78515 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-78503 | Add ECDSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-78513 | Add Ed25519 (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P3 | QSI-2026-78504 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P3 | QSI-2026-78532 | Add RSA (source code) to the cryptographic inventory with an owner and a data-lifetime estimate; design for crypto-agility (algorithm identifiers, configurable providers). | short-term risk reduction | Inventory entry with owner, lifetime and target algorithm exists. |
+| P4 | QSI-2026-78514 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-78515 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-78503 | Plan the move from ECDSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds ECDSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-78513 | Plan the move from Ed25519 to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds Ed25519 here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-78505 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78506 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78507 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78508 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78509 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78510 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78511 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78512 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78517 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78518 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78521 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78522 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78523 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78524 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78525 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78526 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78527 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78528 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78529 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78534 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78535 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78537 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78538 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78539 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78540 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78541 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78542 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78543 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78544 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78545 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78550 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78551 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78554 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78555 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78556 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78557 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78558 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78559 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78560 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78561 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78562 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78563 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78564 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78565 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78566 | Use a multisig/timelock for admin roles and document them. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78552 | Use OpenZeppelin ECDSA.recover with EIP-712 domain separation and nonces. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78567 | Use OpenZeppelin ECDSA.recover with EIP-712 domain separation and nonces. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78568 | In contracts take the signature as one bytes value and leave its check to the account or to a registered verifier (ERC-1271, ERC-7913). In databases and interfaces keep the algorithm's name next to every signature and key and set the limit for the largest scheme you may accept. In code take the length from the algorithm's identifier. Circle's readiness targets of December 2026 ask the same of systems that handle USDC: verification that accepts any approved algorithm, keys and signatures tagged with their scheme. | root-cause fix | Re-scan the source and review the call sites listed in the evidence. |
+| P4 | QSI-2026-78516 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78519 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78520 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78530 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78533 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78536 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78546 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78547 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78548 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78549 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78553 | Pin the compiler version used in testing. | root-cause fix | Re-run static analysis and add a unit/fuzz test that exercises the pattern. |
+| P4 | QSI-2026-78532 | Plan the move from RSA to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), in a hybrid/composite form where the ecosystem supports it; the date depends on support in your libraries and protocols and at your counterparties. | root-cause fix | A re-audit finds RSA here only together with a post-quantum algorithm, or not at all. |
+| P4 | QSI-2026-78574 | Replace chrono with a maintained alternative or record why it stays. | root-cause fix | chrono replaced, or the decision recorded. |
+| P4 | QSI-2026-78603 | Replace humantime with a maintained alternative or record why it stays. | root-cause fix | humantime replaced, or the decision recorded. |
+| P4 | QSI-2026-78672 | Update the development and build dependencies listed in the evidence. | root-cause fix | The dependency scan reports no advisories for tooling packages, or the remaining ones are recorded. |
+| P4 | QSI-2026-78673 | Update the development and build dependencies listed in the evidence. | root-cause fix | The dependency scan reports no advisories for tooling packages, or the remaining ones are recorded. |
+| P4 | QSI-2026-78570 | Replace bincode with a maintained alternative or record why it stays. | root-cause fix | bincode replaced, or the decision recorded. |
+| P4 | QSI-2026-78572 | Replace bitmaps with a maintained alternative or record why it stays. | root-cause fix | bitmaps replaced, or the decision recorded. |
+| P4 | QSI-2026-78576 | Replace core2 with a maintained alternative or record why it stays. | root-cause fix | core2 replaced, or the decision recorded. |
+| P4 | QSI-2026-78580 | Replace derivative with a maintained alternative or record why it stays. | root-cause fix | derivative replaced, or the decision recorded. |
+| P4 | QSI-2026-78621 | Replace paste with a maintained alternative or record why it stays. | root-cause fix | paste replaced, or the decision recorded. |
+| P4 | QSI-2026-78622 | Replace pin-utils with a maintained alternative or record why it stays. | root-cause fix | pin-utils replaced, or the decision recorded. |
+| P4 | QSI-2026-78623 | Replace proc-macro-error2 with a maintained alternative or record why it stays. | root-cause fix | proc-macro-error2 replaced, or the decision recorded. |
+| P4 | QSI-2026-78643 | Replace rustls-pemfile with a maintained alternative or record why it stays. | root-cause fix | rustls-pemfile replaced, or the decision recorded. |
 
 ## 11. Tools used
 
 - blockchain 1.0.1
 - bn254 1.0.2
-- certificates 1.4.0
+- certificates 1.5.0
 - chain_map 1.2.5
+- compiled_code 1.0.0
 - configs 1.3.0
 - crediting 1.5.2
-- dependencies 1.7.0
+- dependencies 1.10.0
 - ebics 1.1.0
 - hndl 1.1.1
-- inventory_document 1.2.1
+- inventory_document 1.3.0
 - jvm_crypto 1.1.0
 - key_storage 1.0.0
 - mpc 1.0.0
@@ -7371,11 +7456,11 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 - tls_live 1.1.0
 - token_control 1.1.0
 - ton_contracts 1.0.1
-- validator_keys 1.5.0
+- validator_keys 1.8.1
 - wallet_login 1.0.0
-- withdrawal_contracts 1.0.0
+- withdrawal_contracts 1.1.0
 - zk_params 1.0.0
-- qsi-engine 1.57.0
+- qsi-engine 1.62.3
 - OSV.dev API v1
 
 ## 12. Sources and normative documents
@@ -7383,143 +7468,152 @@ _CNSA 2.0 is binding on US National Security Systems and, through NIAP, on the p
 1. A. Becker et al. — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH (draft-becker-cnsa2-ssh-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/> (Informational draft, revision 08 of 2026-12-03; read 2026-12-04. Key exchange mlkem1024-sha384 (exchange hash SHA-384 or SHA-512), host and user keys ssh-mldsa-87, AEAD_AES_256_GCM or aes256-gcm@openssh.com, and no other algorithm negotiated; no trust on first use; no host-based, keyboard-interactive or 'none' authentication.)
 2. A. Becker, M. Jenkins — Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/> (Informational draft, revision 06 of 2026-10-30, not an IETF standard; read 2026-12-04. TLS 1.3 or DTLS 1.3 only; TLS_AES_256_GCM_SHA384 first; ML-KEM-1024 (0x0202) the only key exchange a CNSA-compliant server accepts; ML-DSA-87 (0x0906) the only signature, HashML-DSA not permitted; HKDF with SHA-384; no early data; external PSKs only alongside certificates. A connection at TLS 1.2 or lower cannot be CNSA 2.0 compliant.)
 3. A. Chailloux, M. Naya-Plasencia, A. Schrottenloher — An Efficient Quantum Collision Search Algorithm and Implications on Symmetric Cryptography (ASIACRYPT 2017; IACR ePrint 2017/847) — IACR ePrint. <https://eprint.iacr.org/2017/847> (peer-reviewed article: Õ(2^{2n/5}) time, O(n) qubits, Õ(2^{n/5}) classical memory)
-4. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
-5. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
-6. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
-7. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
-8. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
-9. Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers — Circle. <https://www.circle.com/blog/circles-post-quantum-readiness-targets> (published 2026-12-14; asks the ecosystem to aim for the same date)
-10. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
-11. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
-12. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
-13. ERC-1271 — Standard Signature Validation Method for Contracts — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-1271> (Final)
-14. ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-7913> (Final)
-15. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
-16. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
-17. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
-18. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
-19. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
-20. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
-21. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
-22. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
-23. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): P-256 in a few days with 26,000 physical neutral-atom qubits; RSA-2048 one to two orders of magnitude longer)
-24. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
-25. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
-26. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
-27. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
-28. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
-29. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
-30. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
-31. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
-32. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
-33. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
-34. OSV advisory GHSA-2mjx-qc3c-rqvc — OSV.dev. <https://osv.dev/vulnerability/GHSA-2mjx-qc3c-rqvc> (modified 2026-11-08T10:55:54.395419388Z)
-35. OSV advisory GHSA-33f5-2c5q-wgwj — OSV.dev. <https://osv.dev/vulnerability/GHSA-33f5-2c5q-wgwj> (modified 2026-09-16T22:30:08.107391372Z)
-36. OSV advisory GHSA-3pv8-6f4r-ffg2 — OSV.dev. <https://osv.dev/vulnerability/GHSA-3pv8-6f4r-ffg2> (modified 2026-09-10T03:51:04.454810375Z)
-37. OSV advisory GHSA-3rjw-m598-pq24 — OSV.dev. <https://osv.dev/vulnerability/GHSA-3rjw-m598-pq24> (modified 2026-09-10T03:51:10.250390903Z)
-38. OSV advisory GHSA-3v94-mw7p-v465 — OSV.dev. <https://osv.dev/vulnerability/GHSA-3v94-mw7p-v465> (modified 2026-11-08T10:55:55.393700581Z)
-39. OSV advisory GHSA-4w32-2493-32g7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-4w32-2493-32g7> (modified 2026-03-16T17:16:28.081446Z)
-40. OSV advisory GHSA-5hq8-qhww-jm7q — OSV.dev. <https://osv.dev/vulnerability/GHSA-5hq8-qhww-jm7q> (modified 2026-11-13T12:56:08.635291670Z)
-41. OSV advisory GHSA-5j98-2g5x-46v6 — OSV.dev. <https://osv.dev/vulnerability/GHSA-5j98-2g5x-46v6> (modified 2026-11-12T14:40:54.257337988Z)
-42. OSV advisory GHSA-6f2x-v7q7-m7m5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-6f2x-v7q7-m7m5> (modified 2026-11-08T10:56:17.173884253Z)
-43. OSV advisory GHSA-7gcf-g7xr-8hxj — OSV.dev. <https://osv.dev/vulnerability/GHSA-7gcf-g7xr-8hxj> (modified 2026-09-10T03:51:10.897685062Z)
-44. OSV advisory GHSA-8c75-8mhr-p7r9 — OSV.dev. <https://osv.dev/vulnerability/GHSA-8c75-8mhr-p7r9> (modified 2026-11-09T16:26:14.394973598Z)
-45. OSV advisory GHSA-9g45-5xwm-f3wc — OSV.dev. <https://osv.dev/vulnerability/GHSA-9g45-5xwm-f3wc> (modified 2026-09-17T16:45:06.215938994Z)
-46. OSV advisory GHSA-9pj6-vhgr-3mwh — OSV.dev. <https://osv.dev/vulnerability/GHSA-9pj6-vhgr-3mwh> (modified 2026-09-16T22:30:08.343637534Z)
-47. OSV advisory GHSA-c8m5-c952-6cm4 — OSV.dev. <https://osv.dev/vulnerability/GHSA-c8m5-c952-6cm4> (modified 2026-11-08T10:55:36.514447652Z)
-48. OSV advisory GHSA-c9xm-49cp-xcr9 — OSV.dev. <https://osv.dev/vulnerability/GHSA-c9xm-49cp-xcr9> (modified 2026-11-09T10:11:52.549680069Z)
-49. OSV advisory GHSA-cq8v-f236-94qc — OSV.dev. <https://osv.dev/vulnerability/GHSA-cq8v-f236-94qc> (modified 2026-09-10T03:50:43.958966498Z)
-50. OSV advisory GHSA-ghm9-cr32-g9qj — OSV.dev. <https://osv.dev/vulnerability/GHSA-ghm9-cr32-g9qj> (modified 2026-11-10T14:10:39.444799345Z)
-51. OSV advisory GHSA-h2v8-394m-p7vv — OSV.dev. <https://osv.dev/vulnerability/GHSA-h2v8-394m-p7vv> (modified 2026-11-08T10:55:59.261359726Z)
-52. OSV advisory GHSA-h395-gr6q-cpjc — OSV.dev. <https://osv.dev/vulnerability/GHSA-h395-gr6q-cpjc> (modified 2026-09-10T03:50:35.169824826Z)
-53. OSV advisory GHSA-hppc-g8h3-xhp3 — OSV.dev. <https://osv.dev/vulnerability/GHSA-hppc-g8h3-xhp3> (modified 2026-11-10T14:10:47.500432370Z)
-54. OSV advisory GHSA-phqj-4mhp-q6mq — OSV.dev. <https://osv.dev/vulnerability/GHSA-phqj-4mhp-q6mq> (modified 2026-11-10T14:10:52.035417381Z)
-55. OSV advisory GHSA-pqf5-4pqq-29f5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-pqf5-4pqq-29f5> (modified 2026-11-10T14:10:59.704101108Z)
-56. OSV advisory GHSA-q2qq-hmj6-3wpp — OSV.dev. <https://osv.dev/vulnerability/GHSA-q2qq-hmj6-3wpp> (modified 2026-11-08T10:56:05.969001606Z)
-57. OSV advisory GHSA-qwgh-2vcv-g2f7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-qwgh-2vcv-g2f7> (modified 2026-10-30T15:45:11.580215361Z)
-58. OSV advisory GHSA-vxx9-2994-q338 — OSV.dev. <https://osv.dev/vulnerability/GHSA-vxx9-2994-q338> (modified 2026-03-16T22:16:17.324879Z)
-59. OSV advisory GHSA-w44r-93j7-qv28 — OSV.dev. <https://osv.dev/vulnerability/GHSA-w44r-93j7-qv28> (modified 2026-11-08T10:55:46.312019109Z)
-60. OSV advisory GHSA-w9wp-h8wv-79jx — OSV.dev. <https://osv.dev/vulnerability/GHSA-w9wp-h8wv-79jx> (modified 2026-09-10T03:50:50.807599062Z)
-61. OSV advisory GHSA-xmgf-hq76-4vx2 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xmgf-hq76-4vx2> (modified 2026-11-10T14:10:37.732358174Z)
-62. OSV advisory GHSA-xp3w-r5p5-63rr — OSV.dev. <https://osv.dev/vulnerability/GHSA-xp3w-r5p5-63rr> (modified 2026-11-10T14:10:43.787985131Z)
-63. OSV advisory GHSA-xv59-967r-8726 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xv59-967r-8726> (modified 2026-11-10T14:11:00.353842596Z)
-64. OSV advisory RUSTSEC-2024-0388 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2024-0388> (modified 2024-11-10T13:34:40Z)
-65. OSV advisory RUSTSEC-2024-0436 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2024-0436> (modified 2026-01-27T22:03:15.694766Z)
-66. OSV advisory RUSTSEC-2025-0134 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0134> (modified 2025-12-05T19:07:59.622592Z)
-67. OSV advisory RUSTSEC-2025-0141 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0141> (modified 2026-01-16T11:07:28.867553Z)
-68. OSV advisory RUSTSEC-2025-0167 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0167> (modified 2026-08-10T19:45:04.530683607Z)
-69. OSV advisory RUSTSEC-2026-0105 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0105> (modified 2026-04-25T15:15:06.139681Z)
-70. OSV advisory RUSTSEC-2026-0173 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0173> (modified 2026-06-07T21:00:04.318567692Z)
-71. OSV advisory RUSTSEC-2026-0183 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0183> (modified 2026-06-17T13:00:04.696626611Z)
-72. OSV advisory RUSTSEC-2026-0184 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0184> (modified 2026-06-17T14:00:05.672935662Z)
-73. OSV advisory RUSTSEC-2026-0190 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0190> (modified 2026-06-29T14:15:03.650725453Z)
-74. OSV advisory RUSTSEC-2026-0221 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0221> (modified 2026-07-31T12:15:04.629484145Z)
-75. OSV advisory RUSTSEC-2026-0247 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0247> (modified 2026-08-10T19:45:04.540318330Z)
-76. OSV advisory RUSTSEC-2026-0253 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0253> (modified 2026-08-11T11:15:06.101553049Z)
-77. OSV advisory RUSTSEC-2026-0292 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0292> (modified 2026-09-21T09:15:02.898993962Z)
-78. OSV advisory RUSTSEC-2026-0338 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0338> (modified 2026-10-12T18:15:01.969514645Z)
-79. OSV advisory RUSTSEC-2026-0339 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0339> (modified 2026-10-12T18:15:01.956822776Z)
-80. OSV advisory RUSTSEC-2026-0340 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0340> (modified 2026-12-04T19:11:00.657417236Z)
-81. OSV advisory RUSTSEC-2026-0341 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0341> (modified 2026-10-12T18:15:01.969505433Z)
-82. OSV advisory RUSTSEC-2026-0342 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0342> (modified 2026-10-12T18:15:01.956681478Z)
-83. OSV advisory RUSTSEC-2026-0381 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0381> (modified 2026-10-29T10:55:54.096394276Z)
-84. OSV advisory RUSTSEC-2026-0382 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0382> (modified 2026-10-29T10:55:54.096394276Z)
-85. OSV advisory RUSTSEC-2026-0383 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0383> (modified 2026-10-29T10:55:54.096394276Z)
-86. OSV advisory RUSTSEC-2026-0385 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0385> (modified 2026-10-23T08:30:02.389575143Z)
-87. OSV advisory RUSTSEC-2026-0386 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0386> (modified 2026-10-23T14:45:03.847864944Z)
-88. OSV advisory RUSTSEC-2026-0387 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0387> (modified 2026-12-04T13:45:02.302441111Z)
-89. OSV advisory RUSTSEC-2026-0391 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0391> (modified 2026-11-02T09:30:03.590733846Z)
-90. OSV advisory RUSTSEC-2026-0395 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0395> (modified 2026-11-02T09:30:03.420559993Z)
-91. OSV advisory RUSTSEC-2026-0396 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0396> (modified 2026-11-02T09:30:03.400899521Z)
-92. OSV advisory RUSTSEC-2026-0397 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0397> (modified 2026-11-02T09:30:03.445177143Z)
-93. OSV advisory RUSTSEC-2026-0398 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0398> (modified 2026-11-02T09:30:03.419709171Z)
-94. OSV advisory RUSTSEC-2026-0399 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0399> (modified 2026-11-02T09:30:03.328955732Z)
-95. OSV advisory RUSTSEC-2026-0400 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0400> (modified 2026-11-02T09:30:03.428341570Z)
-96. OSV advisory RUSTSEC-2026-0401 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0401> (modified 2026-11-02T09:30:03.353698025Z)
-97. OSV advisory RUSTSEC-2026-0402 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0402> (modified 2026-11-02T09:30:04.162155944Z)
-98. OSV advisory RUSTSEC-2026-0403 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0403> (modified 2026-11-02T09:30:04.136442771Z)
-99. OSV advisory RUSTSEC-2026-0404 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0404> (modified 2026-11-02T09:30:04.168804805Z)
-100. OSV advisory RUSTSEC-2026-0405 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0405> (modified 2026-11-02T09:30:03.399517581Z)
-101. OSV advisory RUSTSEC-2026-0406 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0406> (modified 2026-11-02T09:30:03.591194710Z)
-102. OSV advisory RUSTSEC-2026-0410 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0410> (modified 2026-10-26T14:00:05.788985783Z)
-103. OSV advisory RUSTSEC-2026-0418 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0418> (modified 2026-10-29T14:15:02.333141406Z)
-104. OSV advisory RUSTSEC-2026-0441 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0441> (modified 2026-11-05T09:00:02.627533155Z)
-105. OSV advisory RUSTSEC-2026-0462 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0462> (modified 2026-11-09T10:30:02.590803911Z)
-106. OSV advisory RUSTSEC-2026-0486 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0486> (modified 2026-11-11T08:45:02.466292839Z)
-107. OSV advisory RUSTSEC-2026-0487 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0487> (modified 2026-11-12T09:45:02.502326297Z)
-108. OSV advisory RUSTSEC-2026-0489 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0489> (modified 2026-11-12T09:45:02.524857780Z)
-109. OSV advisory RUSTSEC-2026-0490 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0490> (modified 2026-11-12T09:31:57Z)
-110. OSV advisory RUSTSEC-2026-0491 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0491> (modified 2026-11-12T09:45:02.494262633Z)
-111. OSV advisory RUSTSEC-2026-0504 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0504> (modified 2026-11-12T14:10:49.815536430Z)
-112. OSV advisory RUSTSEC-2026-0505 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0505> (modified 2026-11-12T14:10:38.251619656Z)
-113. OSV advisory RUSTSEC-2026-0511 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0511> (modified 2026-11-12T14:40:42.050905197Z)
-114. OSV advisory RUSTSEC-2026-0512 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0512> (modified 2026-11-12T14:40:54.645975781Z)
-115. OSV advisory RUSTSEC-2026-0523 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0523> (modified 2026-11-13T12:45:04.789912316Z)
-116. OSV advisory RUSTSEC-2026-0524 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0524> (modified 2026-11-13T12:45:06.127108520Z)
-117. OSV advisory RUSTSEC-2026-0530 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0530> (modified 2026-11-13T12:55:36.653610929Z)
-118. OSV advisory RUSTSEC-2026-0531 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0531> (modified 2026-11-13T12:55:54.316294846Z)
-119. OSV advisory RUSTSEC-2026-0532 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0532> (modified 2026-11-13T12:55:46.260287377Z)
-120. OSV advisory RUSTSEC-2026-0534 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0534> (modified 2026-11-13T12:45:07.339789114Z)
-121. OSV advisory RUSTSEC-2026-0536 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0536> (modified 2026-11-13T12:45:02.747808849Z)
-122. OSV advisory RUSTSEC-2026-0538 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0538> (modified 2026-12-04T19:11:04.175516377Z)
-123. OSV advisory RUSTSEC-2026-0542 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0542> (modified 2026-12-23T10:15:02.839837533Z)
-124. OSV advisory RUSTSEC-2026-0543 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0543> (modified 2026-11-17T10:15:02.344223779Z)
-125. OSV advisory RUSTSEC-2026-0549 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0549> (modified 2026-11-17T10:25:34.470342084Z)
-126. OSV advisory RUSTSEC-2026-0550 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0550> (modified 2026-11-17T10:25:41.214979058Z)
-127. OSV advisory RUSTSEC-2026-0551 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0551> (modified 2026-11-17T10:25:38.558562434Z)
-128. OSV advisory RUSTSEC-2026-0592 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0592> (modified 2026-11-22T10:00:02.260974192Z)
-129. OSV advisory RUSTSEC-2026-0620 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0620> (modified 2026-11-29T16:45:02.223195995Z)
-130. OSV advisory RUSTSEC-2026-0626 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0626> (modified 2026-12-01T17:15:02.635820186Z)
-131. OSV advisory RUSTSEC-2026-0649 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0649> (modified 2026-12-07T09:15:02.493995356Z)
-132. OSV advisory RUSTSEC-2026-0650 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0650> (modified 2026-12-07T09:45:02.269115236Z)
-133. OSV advisory RUSTSEC-2026-0659 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0659> (modified 2026-12-08T08:30:07.106567580Z)
-134. OSV advisory RUSTSEC-2026-0706 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0706> (modified 2026-12-22T09:30:02.638878290Z)
-135. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
-136. OWASP Application Security Verification Standard — OWASP. <https://owasp.org/www-project-application-security-verification-standard/> (living standard — check the project page for the current version)
-137. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
-138. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
-139. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
-140. Smart Contract Weakness Classification (SWC) Registry — SWC community (no longer actively maintained). <https://swcregistry.io/> (historic reference; still widely cited)
+4. A. G. Fowler, M. Mariantoni, J. M. Martinis, A. N. Cleland — Surface codes: Towards practical large-scale quantum computation (Phys. Rev. A 86, 032324, 2012; arXiv:1208.0928) — American Physical Society / arXiv. <https://arxiv.org/abs/1208.0928> (peer-reviewed article: the surface-code architecture the published CRQC resource estimates assume; the logical error rate falls exponentially in the code distance d while the physical qubits per logical qubit grow as about 2d², which is where the factor of hundreds between logical and physical qubit counts comes from)
+5. A. Pappalardo et al. — Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days (arXiv:2610.37839) — arXiv. <https://arxiv.org/abs/2610.37839> (preprint (2026-10-27, v2 2026-11-19): RSA-2048 with 22,593 cat qubits in 3.14 days, a 256-bit curve with 29,588 in about an hour, if bit flips are negligible)
+6. C. Chevignard, P.-A. Fouque, A. Schrottenloher — Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves (IACR ePrint 2026/280) — IACR ePrint. <https://eprint.iacr.org/2026/280> (revision of a EUROCRYPT 2026 paper: 3.12n + o(n) qubits; for n = 256, 1193 qubits and 22 runs of 2^38.98 Toffoli gates)
+7. C. Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917) — arXiv. <https://arxiv.org/abs/2505.15917> (preprint (2025-05-21): < 1 million noisy qubits, < 1 week, 0.1% gate error, 1 µs surface-code cycle)
+8. C. Gidney, M. Ekerå — How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (Quantum 5, 433) — Quantum. <https://doi.org/10.22331/q-2021-04-15-433> (peer-reviewed article (2021): 10^-3 gate error, 1 µs cycle, 10 µs reaction time)
+9. C. Zalka — Grover's quantum searching algorithm is optimal (Phys. Rev. A 60, 2746, 1999; arXiv:quant-ph/9711070) — APS. <https://doi.org/10.1103/PhysRevA.60.2746> (peer-reviewed article: optimal for any success probability; parallel search gains no more than splitting the space)
+10. CNSS Policy 15: Use of Public Standards for Secure Information Sharing (March 2025) — Committee on National Security Systems. <https://www.cnss.gov/CNSS/issuances/Policies.cfm> (national policy that makes CNSA binding on National Security Systems, released 2025-03-04 (date from nsa.gov's Post-Quantum Cybersecurity Resources page). As NSA's FAQ v2.2 and its advisory of 2026-12-02 restate it: CNSA 2.0 in new NSS acquisitions from 2027-01-01 unless otherwise noted, equipment that cannot support CNSA 2.0 phased out by 2030-12-31, CNSA 2.0 mandated by 2031-12-31; earlier waivers revoked. The policy text itself was not read by QSI.)
+11. Circle — Post-Quantum Readiness Targets: 31 March 2027 for its most sensitive keys; verification that accepts any approved algorithm instead of a single hard-coded one, keys and signatures tagged with the scheme they use, a controlled way to add verifiers — Circle. <https://www.circle.com/blog/circles-post-quantum-readiness-targets> (published 2026-12-14; asks the ecosystem to aim for the same date)
+12. Common Vulnerability Scoring System v3.1: Specification Document — FIRST. <https://www.first.org/cvss/v3.1/specification-document> (final)
+13. D. J. Bernstein — Cost analysis of hash collisions: Will quantum computers make SHARCS obsolete? (2009) — cr.yp.to. <https://cr.yp.to/hash/collisioncost-20090823.pdf> (paper dated 2009-08-23)
+14. D. Litinski — How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates (arXiv:2306.08585) — arXiv. <https://arxiv.org/abs/2306.08585> (preprint (2023-06-14): 6000 modules × 1152 physical qubits, one key per 10 minutes under its architecture assumptions)
+15. ERC-1271 — Standard Signature Validation Method for Contracts — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-1271> (Final)
+16. ERC-7913 — Signature Verifiers (keys of any length without an address, verifier || key) — Ethereum Improvement Proposals. <https://eips.ethereum.org/EIPS/eip-7913> (Final)
+17. F. Valsorda — What to Make of the NSA Advisory — words.filippo.io. <https://words.filippo.io/nsa-advisory/> (expert reading of 2026-12-02 (re-affirmed 2026-12-04) that quotes the advisory: 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than thought; RSA and P-384 an interim; ML-KEM and ML-DSA fine. An interpretation: NSA has not named the affected algorithms)
+18. FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) — NIST. <https://csrc.nist.gov/pubs/fips/203/final> (final (August 2024))
+19. FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/204/final> (final (August 2024))
+20. FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA) — NIST. <https://csrc.nist.gov/pubs/fips/205/final> (final (August 2024))
+21. G. Brassard, P. Høyer, A. Tapp — Quantum Algorithm for the Collision Problem (LATIN '98; arXiv:quant-ph/9705002) — Springer / arXiv. <https://arxiv.org/abs/quant-ph/9705002> (peer-reviewed article: collisions of r-to-one functions in O((N/r)^{1/3}) expected evaluations)
+22. H. Luo et al. — Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition (arXiv:2607.13816) — arXiv. <https://arxiv.org/abs/2607.13816> (preprint (2026-07-15, v3 2026-09-05): 3n + 6 log2 n + O(1) logical qubits; 835 qubits and 2^30.88 Toffoli gates for a 256-bit curve, gate counts for fields of 64 to 512 bits)
+23. J. Proos, C. Zalka — Shor's discrete logarithm quantum algorithm for elliptic curves (Quantum Inf. Comput. 3(4), 2003; arXiv:quant-ph/0301141) — Quantum Information & Computation. <https://doi.org/10.26421/QIC3.4-3> (peer-reviewed article)
+24. L. K. Grover — A fast quantum mechanical algorithm for database search (STOC 1996) — ACM. <https://doi.org/10.1145/237814.237866> (peer-reviewed article)
+25. M. Amy et al. — Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3 (SAC 2016; arXiv:1603.09383) — Springer / arXiv. <https://arxiv.org/abs/1603.09383> (peer-reviewed article: SHA-256 about 2^153.8 surface-code cycles on 2^12.6 logical qubits; SHA3-256 about 2^146.5 cycles on 2^20)
+26. M. Cain et al. — Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (arXiv:2603.28627) — arXiv. <https://arxiv.org/abs/2603.28627> (preprint (2026-03-30): a 256-bit curve in about 10 days with 26,000 neutral-atom qubits, RSA-2048 in about 97 days with 102,000; preliminary by the authors' own words)
+27. M. Jenkins, A. Becker — CNSA Suite 2.0 Profile for Certificates and Certificate Revocation Lists (draft-jenkins-cnsa2-pkix-profile-08) — IETF Internet-Draft by NSA's Center for Cybersecurity Standards. <https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/> (Informational draft, revision 08 of 2026-12-02; read 2026-12-04. NSA selected ML-DSA-87 and ML-KEM-1024 from NIST's post-quantum standards; with SHA-384 (preferred) or SHA-512, AES-256 and LMS/XMSS they make up CNSA 2.0. Certificates are signed with ML-DSA-87; HashML-DSA is not permitted.)
+28. M. Mosca — Cybersecurity in an Era with Quantum Computers: Will We Be Ready? (IEEE Security & Privacy, 2018) — IEEE. <https://doi.org/10.1109/MSP.2018.3761723> (peer-reviewed article; source of the x + y > z migration inequality)
+29. M. Roetteler, M. Naehrig, K. Svore, K. Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (ASIACRYPT 2017) — IACR / arXiv. <https://arxiv.org/abs/1706.06752> (peer-reviewed article: at most 9n + 2⌈log2 n⌉ + 10 qubits and 448 n^3 log2 n + 4090 n^3 Toffoli gates)
+30. M. Webber, V. Elfving, S. Weidt, W. K. Hensinger — The Impact of Hardware Specifications on Reaching Quantum Advantage in the Fault Tolerant Regime (AVS Quantum Science, 2022; arXiv:2108.12371) — AVS / arXiv. <https://doi.org/10.1116/5.0073075> (peer-reviewed article: a 256-bit curve key in one hour with 317 million physical qubits, in one day with 13 million; 10^-3 error, 1 µs cycle, 10 µs reaction)
+31. NIAP Policy Letter #33 — CNSA transition for Common Criteria evaluations — National Information Assurance Partnership (NIAP). <https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf> (as summarised by atsec on 2026-09-04 (QSI could not fetch the letter): from 2027-01-01 NIAP accepts into evaluation only products at least CNSA 1.0 compliant (non-compliant ones not posted after 2027-07-01); from 2028-01-01 only products CNSA 2.0 compliant for every cryptographic function (non-compliant ones not posted after 2029-01-01))
+32. NIST IR 8547 — Transition to Post-Quantum Cryptography Standards — NIST. <https://csrc.nist.gov/pubs/ir/8547/final> (final (2026-10-27; the initial public draft of November 2024 is obsoleted). Tables 2 and 4: ECDSA, EdDSA and RSA signatures, finite-field and elliptic-curve DH and MQV, and RSA key establishment are deprecated after 2030 and disallowed after 2035 at every key size — the draft deprecated only the 112-bit level. A composite (hybrid) key establishment stays FIPS 140-validatable while one input comes from an approved scheme. Repeats the federal deadlines of OMB M-26-15: post-quantum key establishment by 2030-12-31 and signatures by 2031-12-31 for high value assets and high impact systems)
+33. NIST — Post-Quantum Cryptography Standardization: Evaluation Criteria, Security (Call for Proposals, Section 4.A.5) — NIST. <https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Security-(Evaluation-Criteria)> (security categories: AES-128 key search 2^170/MAXDEPTH quantum gates, AES-192 2^233/MAXDEPTH, AES-256 2^298/MAXDEPTH; MAXDEPTH 2^40–2^96)
+34. NSA — Announcing the Commercial National Security Algorithm Suite 2.0 (U/OO/194427-22, PP-22-1338, Ver. 1.0) — NSA. <https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF> (cybersecurity advisory for U.S. National Security Systems; the file at this 2025 address carries the September 2022 Ver. 1.0 text (PP-22-1338). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Table IV: AES-256, CRYSTALS-Kyber and -Dilithium at Level V (now ML-KEM-1024 and ML-DSA-87), SHA-384 or SHA-512, and LMS and XMSS for signing firmware and software ('All parameters approved for all classification levels', LMS 'SHA256/192 recommended'; 'all NIST SP 800-208 algorithms are approved for this use case', with SP 800-208's state management and signing in hardware; the FAQ v2.2 of October 2026 narrows this: 'The multi-tree algorithms HSS and XMSSMT are not allowed'). Table V, CNSA 1.0: AES-256, ECDH and ECDSA over P-384, SHA-384, DH and RSA with a 3072-bit minimum modulus. Per-category transition dates (signing 2025/2030; browsers, servers and cloud 2025/2033; networking 2026/2030; operating systems 2027/2033; niche equipment 2030/2033; custom and legacy replaced by 2033; complete by 2035), which CNSS Policy 15 of 2025 overtakes: CNSA 2.0 mandated by 31 December 2031 (FAQ v2.2). Footnote 1: hybrid solutions 'may be allowed or required due to protocol standards, product availability, or interoperability requirements', but CNSA 2.0 algorithms become mandatory to select. 'Using any cryptographic algorithms the National Manager did not approve is generally not allowed, and requires a waiver.')
+35. NSA — Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956) — NSA. <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> (cybersecurity advisory of 2026-12-02 for National Security Systems, the Department of War and the Defense Industrial Base, cleared for broad release. Six actions: inventory; TLS 1.3 with post-quantum settings ('If needing a hybrid key exchange, configure according to IETF RFC 10024'); CAs and roots for the new algorithms ('RSA 3K or P-384 as the base size for roots', 2K only for legacy support); re-issued certificates, PKI and code signing; vendor updates; isolation and traffic monitoring, with CNSA 1.0 as the interim where CNSA 2.0 cannot run yet. The inventory is to flag 'algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)', and weaker curves and 'deprecated DH options (e.g., IKE groups 22-24)' are to be removed from preferences. Names no affected algorithm. Its appendix repeats CNSS Policy 15's tables: CNSA 2.0 (ML-DSA-87 'in any use case, including signing firmware and software'; LMS and XMSS; SHA3-384 or SHA3-512 'for internal hardware functionality only') and CNSA 1.0 (ECDH and ECDSA over P-384 only). Read in full on 2026-12-07 from a copy the owner saved (automated download is refused).)
+36. NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems — NSA. <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/> (press release of 2026-12-02, read 2026-12-07: 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use'; firmware signatures and hardware roots of trust first; CNSA 2.0 in acquisitions; inventory, assess risk, triage and implement)
+37. NSA — The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.2, U/OO/6072712-26, PP-26-3194) — NSA. <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> (October 2026 (PDF dated 2026-10-13), the version NSA's advisory of 2026-12-02 cites; read in full on 2026-12-07 from a copy the owner saved (automated download is refused). Only single-tree LMS and XMSS ('The multi-tree algorithms HSS and XMSSMT are not allowed'), LMS SHA-256/192 preferred, signers CMVP-validated, verifiers CAVP; SLH-DSA 'not approved for any use in NSS'; validated ML-DSA for all signing uses, HashML-DSA not allowed, external mu fine; SHA3-384/512 only for integrity checks inside hardware, SHA-3 and SHAKE not general-purpose; no FN-DSA, no Ascon; hybrids not required, and NSS PKI without composite certificates. CNSS Policy 15's dates: new acquisitions CNSA 2.0 from 1 January 2027, no new product with a non-quantum-resistant burned-in root of trust from 2027, NIAP archiving from late 2027, equipment that cannot support CNSA 2.0 phased out by 31 December 2030, CNSA 2.0 mandated by 31 December 2031. Cryptocurrencies are 'typically not considered NSS' and 'may choose whether to follow NSA public guidance'.)
+38. OSV advisory GHSA-2mjx-qc3c-rqvc — OSV.dev. <https://osv.dev/vulnerability/GHSA-2mjx-qc3c-rqvc> (modified 2026-11-08T10:55:54.395419388Z)
+39. OSV advisory GHSA-33f5-2c5q-wgwj — OSV.dev. <https://osv.dev/vulnerability/GHSA-33f5-2c5q-wgwj> (modified 2026-09-16T22:30:08.107391372Z)
+40. OSV advisory GHSA-3pv8-6f4r-ffg2 — OSV.dev. <https://osv.dev/vulnerability/GHSA-3pv8-6f4r-ffg2> (modified 2026-09-10T03:51:04.454810375Z)
+41. OSV advisory GHSA-3rjw-m598-pq24 — OSV.dev. <https://osv.dev/vulnerability/GHSA-3rjw-m598-pq24> (modified 2026-09-10T03:51:10.250390903Z)
+42. OSV advisory GHSA-3v94-mw7p-v465 — OSV.dev. <https://osv.dev/vulnerability/GHSA-3v94-mw7p-v465> (modified 2026-11-08T10:55:55.393700581Z)
+43. OSV advisory GHSA-4w32-2493-32g7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-4w32-2493-32g7> (modified 2026-03-16T17:16:28.081446Z)
+44. OSV advisory GHSA-5hq8-qhww-jm7q — OSV.dev. <https://osv.dev/vulnerability/GHSA-5hq8-qhww-jm7q> (modified 2026-11-13T12:56:08.635291670Z)
+45. OSV advisory GHSA-5j98-2g5x-46v6 — OSV.dev. <https://osv.dev/vulnerability/GHSA-5j98-2g5x-46v6> (modified 2026-11-12T14:40:54.257337988Z)
+46. OSV advisory GHSA-6f2x-v7q7-m7m5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-6f2x-v7q7-m7m5> (modified 2026-11-08T10:56:17.173884253Z)
+47. OSV advisory GHSA-7gcf-g7xr-8hxj — OSV.dev. <https://osv.dev/vulnerability/GHSA-7gcf-g7xr-8hxj> (modified 2026-09-10T03:51:10.897685062Z)
+48. OSV advisory GHSA-8c75-8mhr-p7r9 — OSV.dev. <https://osv.dev/vulnerability/GHSA-8c75-8mhr-p7r9> (modified 2026-11-09T16:26:14.394973598Z)
+49. OSV advisory GHSA-9g45-5xwm-f3wc — OSV.dev. <https://osv.dev/vulnerability/GHSA-9g45-5xwm-f3wc> (modified 2026-09-17T16:45:06.215938994Z)
+50. OSV advisory GHSA-9pj6-vhgr-3mwh — OSV.dev. <https://osv.dev/vulnerability/GHSA-9pj6-vhgr-3mwh> (modified 2026-09-16T22:30:08.343637534Z)
+51. OSV advisory GHSA-c8m5-c952-6cm4 — OSV.dev. <https://osv.dev/vulnerability/GHSA-c8m5-c952-6cm4> (modified 2026-11-08T10:55:36.514447652Z)
+52. OSV advisory GHSA-c9xm-49cp-xcr9 — OSV.dev. <https://osv.dev/vulnerability/GHSA-c9xm-49cp-xcr9> (modified 2026-11-09T10:11:52.549680069Z)
+53. OSV advisory GHSA-cq8v-f236-94qc — OSV.dev. <https://osv.dev/vulnerability/GHSA-cq8v-f236-94qc> (modified 2026-09-10T03:50:43.958966498Z)
+54. OSV advisory GHSA-ghm9-cr32-g9qj — OSV.dev. <https://osv.dev/vulnerability/GHSA-ghm9-cr32-g9qj> (modified 2026-11-10T14:10:39.444799345Z)
+55. OSV advisory GHSA-h2v8-394m-p7vv — OSV.dev. <https://osv.dev/vulnerability/GHSA-h2v8-394m-p7vv> (modified 2026-11-08T10:55:59.261359726Z)
+56. OSV advisory GHSA-h395-gr6q-cpjc — OSV.dev. <https://osv.dev/vulnerability/GHSA-h395-gr6q-cpjc> (modified 2026-09-10T03:50:35.169824826Z)
+57. OSV advisory GHSA-hppc-g8h3-xhp3 — OSV.dev. <https://osv.dev/vulnerability/GHSA-hppc-g8h3-xhp3> (modified 2026-11-10T14:10:47.500432370Z)
+58. OSV advisory GHSA-phqj-4mhp-q6mq — OSV.dev. <https://osv.dev/vulnerability/GHSA-phqj-4mhp-q6mq> (modified 2026-11-10T14:10:52.035417381Z)
+59. OSV advisory GHSA-pqf5-4pqq-29f5 — OSV.dev. <https://osv.dev/vulnerability/GHSA-pqf5-4pqq-29f5> (modified 2026-11-10T14:10:59.704101108Z)
+60. OSV advisory GHSA-q2qq-hmj6-3wpp — OSV.dev. <https://osv.dev/vulnerability/GHSA-q2qq-hmj6-3wpp> (modified 2026-11-08T10:56:05.969001606Z)
+61. OSV advisory GHSA-qwgh-2vcv-g2f7 — OSV.dev. <https://osv.dev/vulnerability/GHSA-qwgh-2vcv-g2f7> (modified 2026-10-30T15:45:11.580215361Z)
+62. OSV advisory GHSA-vxx9-2994-q338 — OSV.dev. <https://osv.dev/vulnerability/GHSA-vxx9-2994-q338> (modified 2026-03-16T22:16:17.324879Z)
+63. OSV advisory GHSA-w44r-93j7-qv28 — OSV.dev. <https://osv.dev/vulnerability/GHSA-w44r-93j7-qv28> (modified 2026-11-08T10:55:46.312019109Z)
+64. OSV advisory GHSA-w9wp-h8wv-79jx — OSV.dev. <https://osv.dev/vulnerability/GHSA-w9wp-h8wv-79jx> (modified 2026-09-10T03:50:50.807599062Z)
+65. OSV advisory GHSA-xmgf-hq76-4vx2 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xmgf-hq76-4vx2> (modified 2026-11-10T14:10:37.732358174Z)
+66. OSV advisory GHSA-xp3w-r5p5-63rr — OSV.dev. <https://osv.dev/vulnerability/GHSA-xp3w-r5p5-63rr> (modified 2026-11-10T14:10:43.787985131Z)
+67. OSV advisory GHSA-xv59-967r-8726 — OSV.dev. <https://osv.dev/vulnerability/GHSA-xv59-967r-8726> (modified 2026-11-10T14:11:00.353842596Z)
+68. OSV advisory RUSTSEC-2024-0388 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2024-0388> (modified 2024-11-10T13:34:40Z)
+69. OSV advisory RUSTSEC-2024-0436 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2024-0436> (modified 2026-01-27T22:03:15.694766Z)
+70. OSV advisory RUSTSEC-2025-0134 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0134> (modified 2025-12-05T19:07:59.622592Z)
+71. OSV advisory RUSTSEC-2025-0141 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0141> (modified 2026-01-16T11:07:28.867553Z)
+72. OSV advisory RUSTSEC-2025-0167 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2025-0167> (modified 2026-08-10T19:45:04.530683607Z)
+73. OSV advisory RUSTSEC-2026-0105 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0105> (modified 2026-04-25T15:15:06.139681Z)
+74. OSV advisory RUSTSEC-2026-0173 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0173> (modified 2026-06-07T21:00:04.318567692Z)
+75. OSV advisory RUSTSEC-2026-0183 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0183> (modified 2026-06-17T13:00:04.696626611Z)
+76. OSV advisory RUSTSEC-2026-0184 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0184> (modified 2026-06-17T14:00:05.672935662Z)
+77. OSV advisory RUSTSEC-2026-0190 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0190> (modified 2026-06-29T14:15:03.650725453Z)
+78. OSV advisory RUSTSEC-2026-0221 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0221> (modified 2026-07-31T12:15:04.629484145Z)
+79. OSV advisory RUSTSEC-2026-0247 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0247> (modified 2026-08-10T19:45:04.540318330Z)
+80. OSV advisory RUSTSEC-2026-0253 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0253> (modified 2026-08-11T11:15:06.101553049Z)
+81. OSV advisory RUSTSEC-2026-0292 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0292> (modified 2026-09-21T09:15:02.898993962Z)
+82. OSV advisory RUSTSEC-2026-0338 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0338> (modified 2026-10-12T18:15:01.969514645Z)
+83. OSV advisory RUSTSEC-2026-0339 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0339> (modified 2026-10-12T18:15:01.956822776Z)
+84. OSV advisory RUSTSEC-2026-0340 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0340> (modified 2026-12-04T19:11:00.657417236Z)
+85. OSV advisory RUSTSEC-2026-0341 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0341> (modified 2026-10-12T18:15:01.969505433Z)
+86. OSV advisory RUSTSEC-2026-0342 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0342> (modified 2026-10-12T18:15:01.956681478Z)
+87. OSV advisory RUSTSEC-2026-0381 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0381> (modified 2026-10-29T10:55:54.096394276Z)
+88. OSV advisory RUSTSEC-2026-0382 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0382> (modified 2026-10-29T10:55:54.096394276Z)
+89. OSV advisory RUSTSEC-2026-0383 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0383> (modified 2026-10-29T10:55:54.096394276Z)
+90. OSV advisory RUSTSEC-2026-0385 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0385> (modified 2026-10-23T08:30:02.389575143Z)
+91. OSV advisory RUSTSEC-2026-0386 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0386> (modified 2026-10-23T14:45:03.847864944Z)
+92. OSV advisory RUSTSEC-2026-0387 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0387> (modified 2026-12-04T13:45:02.302441111Z)
+93. OSV advisory RUSTSEC-2026-0391 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0391> (modified 2026-11-02T09:30:03.590733846Z)
+94. OSV advisory RUSTSEC-2026-0395 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0395> (modified 2026-11-02T09:30:03.420559993Z)
+95. OSV advisory RUSTSEC-2026-0396 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0396> (modified 2026-11-02T09:30:03.400899521Z)
+96. OSV advisory RUSTSEC-2026-0397 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0397> (modified 2026-11-02T09:30:03.445177143Z)
+97. OSV advisory RUSTSEC-2026-0398 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0398> (modified 2026-11-02T09:30:03.419709171Z)
+98. OSV advisory RUSTSEC-2026-0399 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0399> (modified 2026-11-02T09:30:03.328955732Z)
+99. OSV advisory RUSTSEC-2026-0400 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0400> (modified 2026-11-02T09:30:03.428341570Z)
+100. OSV advisory RUSTSEC-2026-0401 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0401> (modified 2026-11-02T09:30:03.353698025Z)
+101. OSV advisory RUSTSEC-2026-0402 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0402> (modified 2026-11-02T09:30:04.162155944Z)
+102. OSV advisory RUSTSEC-2026-0403 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0403> (modified 2026-11-02T09:30:04.136442771Z)
+103. OSV advisory RUSTSEC-2026-0404 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0404> (modified 2026-11-02T09:30:04.168804805Z)
+104. OSV advisory RUSTSEC-2026-0405 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0405> (modified 2026-11-02T09:30:03.399517581Z)
+105. OSV advisory RUSTSEC-2026-0406 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0406> (modified 2026-11-02T09:30:03.591194710Z)
+106. OSV advisory RUSTSEC-2026-0410 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0410> (modified 2026-10-26T14:00:05.788985783Z)
+107. OSV advisory RUSTSEC-2026-0418 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0418> (modified 2026-10-29T14:15:02.333141406Z)
+108. OSV advisory RUSTSEC-2026-0441 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0441> (modified 2026-11-05T09:00:02.627533155Z)
+109. OSV advisory RUSTSEC-2026-0462 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0462> (modified 2026-11-09T10:30:02.590803911Z)
+110. OSV advisory RUSTSEC-2026-0486 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0486> (modified 2026-11-11T08:45:02.466292839Z)
+111. OSV advisory RUSTSEC-2026-0487 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0487> (modified 2026-11-12T09:45:02.502326297Z)
+112. OSV advisory RUSTSEC-2026-0489 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0489> (modified 2026-11-12T09:45:02.524857780Z)
+113. OSV advisory RUSTSEC-2026-0490 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0490> (modified 2026-11-12T09:31:57Z)
+114. OSV advisory RUSTSEC-2026-0491 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0491> (modified 2026-11-12T09:45:02.494262633Z)
+115. OSV advisory RUSTSEC-2026-0504 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0504> (modified 2026-11-12T14:10:49.815536430Z)
+116. OSV advisory RUSTSEC-2026-0505 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0505> (modified 2026-11-12T14:10:38.251619656Z)
+117. OSV advisory RUSTSEC-2026-0511 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0511> (modified 2026-11-12T14:40:42.050905197Z)
+118. OSV advisory RUSTSEC-2026-0512 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0512> (modified 2026-11-12T14:40:54.645975781Z)
+119. OSV advisory RUSTSEC-2026-0523 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0523> (modified 2026-11-13T12:45:04.789912316Z)
+120. OSV advisory RUSTSEC-2026-0524 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0524> (modified 2026-11-13T12:45:06.127108520Z)
+121. OSV advisory RUSTSEC-2026-0530 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0530> (modified 2026-11-13T12:55:36.653610929Z)
+122. OSV advisory RUSTSEC-2026-0531 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0531> (modified 2026-11-13T12:55:54.316294846Z)
+123. OSV advisory RUSTSEC-2026-0532 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0532> (modified 2026-11-13T12:55:46.260287377Z)
+124. OSV advisory RUSTSEC-2026-0534 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0534> (modified 2026-11-13T12:45:07.339789114Z)
+125. OSV advisory RUSTSEC-2026-0536 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0536> (modified 2026-11-13T12:45:02.747808849Z)
+126. OSV advisory RUSTSEC-2026-0538 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0538> (modified 2026-12-04T19:11:04.175516377Z)
+127. OSV advisory RUSTSEC-2026-0542 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0542> (modified 2026-12-23T10:15:02.839837533Z)
+128. OSV advisory RUSTSEC-2026-0543 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0543> (modified 2026-11-17T10:15:02.344223779Z)
+129. OSV advisory RUSTSEC-2026-0549 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0549> (modified 2026-11-17T10:25:34.470342084Z)
+130. OSV advisory RUSTSEC-2026-0550 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0550> (modified 2026-11-17T10:25:41.214979058Z)
+131. OSV advisory RUSTSEC-2026-0551 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0551> (modified 2026-11-17T10:25:38.558562434Z)
+132. OSV advisory RUSTSEC-2026-0592 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0592> (modified 2026-11-22T10:00:02.260974192Z)
+133. OSV advisory RUSTSEC-2026-0620 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0620> (modified 2026-11-29T16:45:02.223195995Z)
+134. OSV advisory RUSTSEC-2026-0626 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0626> (modified 2026-12-01T17:15:02.635820186Z)
+135. OSV advisory RUSTSEC-2026-0649 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0649> (modified 2026-12-07T09:15:02.493995356Z)
+136. OSV advisory RUSTSEC-2026-0650 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0650> (modified 2026-12-07T09:45:02.269115236Z)
+137. OSV advisory RUSTSEC-2026-0659 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0659> (modified 2026-12-08T08:30:07.106567580Z)
+138. OSV advisory RUSTSEC-2026-0706 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0706> (modified 2026-12-22T09:30:02.638878290Z)
+139. OSV advisory RUSTSEC-2026-0731 — OSV.dev. <https://osv.dev/vulnerability/RUSTSEC-2026-0731> (modified 2026-12-29T11:45:02.470235020Z)
+140. OSV.dev — open-source vulnerability database and API — Open Source Security Foundation. <https://osv.dev/> (the database QSI queries for each exactly pinned version; every advisory id in a finding resolves at https://osv.dev/vulnerability/<id>)
+141. OWASP Application Security Verification Standard — OWASP. <https://owasp.org/www-project-application-security-verification-standard/> (living standard — check the project page for the current version)
+142. P. W. Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (SIAM J. Comput., 1997) — SIAM. <https://doi.org/10.1137/S0097539795293172> (peer-reviewed article)
+143. P. Webster et al. — The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes (arXiv:2602.11457) — arXiv. <https://arxiv.org/abs/2602.11457> (preprint (2026-02-12, v2 2026-05-05): RSA-2048 in a month with 94,000, a week with 135,000 or a day with 381,000 physical qubits; needs links beyond neighbours)
+144. R. Babbush et al. — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations (arXiv:2603.28846) — arXiv. <https://arxiv.org/abs/2603.28846> (preprint (2026-03-30, v2 2026-04-15): 256-bit ECDLP with < 1200 logical qubits and < 90 M Toffoli gates (or < 1450 and < 70 M); < 500,000 physical qubits at 10^-3 error, minutes)
+145. S. Jaques, M. Naehrig, M. Roetteler, F. Virdia — Implementing Grover oracles for quantum key search on AES and LowMC (EUROCRYPT 2020; arXiv:1910.01700) — Springer / arXiv. <https://arxiv.org/abs/1910.01700> (peer-reviewed article: lower cost estimates for the AES key searches that define the NIST categories)
+146. Smart Contract Weakness Classification (SWC) Registry — SWC community (no longer actively maintained). <https://swcregistry.io/> (historic reference; still widely cited)
+147. T. Häner et al. — Computing 256-bit elliptic curve discrete logarithms in 26 days on a fault-tolerant trapped-ion quantum computer with 20,000 qubits (arXiv:2609.05625) — arXiv. <https://arxiv.org/abs/2609.05625> (preprint (2026-09-04): secp256k1 with 19,397 physical ions, 25.7 days per attempt at a 63% chance of success; 1,457 logical qubits, 39 million Toffoli gates)
+148. T. Khattar, A. Zalcman, M. Ekerå, R. Babbush, C. Gidney — Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies (arXiv:2612.13694) — arXiv. <https://arxiv.org/abs/2612.13694> (preprint (2026-12-08): machines prepared in advance (at most 13 on a quantum network or 37 on an ordinary one) find a secp256k1 key about 21 seconds after the public key is known)
+149. V. Gheorghiu, M. Mosca — Benchmarking the quantum cryptanalysis of symmetric, public-key and hash-based cryptographic schemes (arXiv:1902.02332) — arXiv. <https://arxiv.org/abs/1902.02332> (preprint (2019-02-07): physical qubits that finish in 24 hours at 10^-3 error and a 200 ns cycle, RSA of 1024 to 15360 bits and curves P-160 to P-521 on one yardstick)
 
 ## Appendices: Cryptographic inventory
 
@@ -7544,8 +7638,8 @@ By origin: dependency manifests 86 (0 Shor-breakable) · own code 36 (13 Shor-br
 | Crypto library | 0.13 | k256 (RustCrypto elliptic curves) | n/a | acceptable | 1 | 1 | Cargo.toml |
 | Crypto library | 0.30 | secp256k1 (secp256k1 bindings) | n/a | acceptable | 1 | 1 | Cargo.toml |
 | Crypto library | 2.0 | ed25519-dalek (ed25519-dalek) | n/a | acceptable | 1 | 1 | Cargo.toml |
-| Crypto library | 1.2.0 | @noble/hashes (noble-hashes) | n/a | acceptable | 4 | 4 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json; contracts/lib/openzeppelin-contracts-upgradeable/package-lock.json; contracts/lib/openzeppelin-contracts/package-lock.json |
 | Crypto library | 1.2.0 | @noble/curves (noble-curves) | n/a | acceptable | 4 | 4 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json; contracts/lib/openzeppelin-contracts-upgradeable/package-lock.json; contracts/lib/openzeppelin-contracts/package-lock.json |
+| Crypto library | 1.2.0 | @noble/hashes (noble-hashes) | n/a | acceptable | 4 | 4 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json; contracts/lib/openzeppelin-contracts-upgradeable/package-lock.json; contracts/lib/openzeppelin-contracts/package-lock.json |
 | Crypto library | 1.3.0 | @noble/ciphers (noble-ciphers) | n/a | acceptable | 4 | 4 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json; contracts/lib/openzeppelin-contracts-upgradeable/package-lock.json; contracts/lib/openzeppelin-contracts/package-lock.json |
 | Crypto library | 1.3.2 | @noble/hashes (noble-hashes) | n/a | acceptable | 4 | 4 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json; contracts/lib/openzeppelin-contracts-upgradeable/package-lock.json; contracts/lib/openzeppelin-contracts/package-lock.json |
 | Crypto library | 1.4.0 | @noble/hashes (noble-hashes) | n/a | acceptable | 4 | 4 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/package-lock.json; contracts/lib/openzeppelin-contracts-upgradeable/package-lock.json; contracts/lib/openzeppelin-contracts/package-lock.json |
@@ -7589,7 +7683,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | Makefile | 9028 | `b940b5376504e76db175fb5f3a16c7f4f77bb8574aae9cdac35e00af20fd2d64` | 0 |
 | assets/devnet/genesis.config.ts | 5963 | `ffaa618e0729c2441e8af86f86affeca4f1759575aa436f287dca4ec1b12d7b9` | 0 |
 | assets/localdev/genesis.config.ts | 6060 | `89c9971d57512d25e12cf947ac6b7a7359964de0878cfdf024e59a3b805fbb6f` | 0 |
-| assets/mainnet/genesis.config.ts | 6297 | `df635ca0b44d667f3446abf6eed99ba30066fcee981ed4ac3b881b9e96c688d6` | 11 |
+| assets/mainnet/genesis.config.ts | 6913 | `df635ca0b44d667f3446abf6eed99ba30066fcee981ed4ac3b881b9e96c688d6` | 11 |
 | assets/testnet/genesis.config.ts | 5687 | `274222211ae09b7088381d17c8f5672684b90b736e34c1aa325365f741390389` | 0 |
 | contracts/scripts/Addresses.sol | 2466 | `66a5c565bd6f5d8c923e3c0055452abc6affb593d8851342fb5bc8c83475e8ad` | 0 |
 | contracts/scripts/ArtifactHelper.s.sol | 12903 | `401ddc8f6d3fa2b1deadc7f37d3618a718432ef47562da9f818f68604045de6b` | 0 |
@@ -7641,7 +7735,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | crates/consensus-db/src/store.rs | 133040 | `f825d41a65195065d856ba1e1bbd8a73165b6f01fff1e59ea4a322dc534c9ead` | 0 |
 | crates/consensus-db/src/versions.rs | 5647 | `be9c7dbc710a88d368b79363cf78f46a46af74a16692f9fe588bebab29482649` | 0 |
 | crates/eth-engine/Cargo.toml | 2095 | `1b38647384de540273b6db2d5dd1a20255eff392c9c5177c46f121ef956f6f71` | 0 |
-| crates/eth-engine/src/abi_utils.rs | 23225 | `697cb615b4649a13797f90edb6cfd098a55e6914c5d54ef243de2cb020486a8a` | 1 |
+| crates/eth-engine/src/abi_utils.rs | 23279 | `697cb615b4649a13797f90edb6cfd098a55e6914c5d54ef243de2cb020486a8a` | 1 |
 | crates/eth-engine/src/capabilities.rs | 4517 | `6b80e07915224f00de993ed791240c1cea967b37091a3df7f5098294421c9cb8` | 0 |
 | crates/eth-engine/src/constants.rs | 6147 | `5418f89a0b5657994e80e16e60cc732d8bccfc438d0311cc625d6e6aeefe7812` | 0 |
 | crates/eth-engine/src/deadline.rs | 5309 | `d8a6ad6ca1a243786e8120947ffc37c754d6fd96a387a7c865c860b36c0f8f74` | 0 |
@@ -7965,89 +8059,89 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | scripts/tx_latency_report.py | 17015 | `03cdbe6ef992e7e866004f3c519e764fbee489439d85cb096e55b2afd37b7b4a` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/.mocharc.js | 70 | `434e1df653523a6bce5e53a62690018b51039b10fab4a734a10948bedd06789d` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/.solcover.js | 448 | `9111d1d9d5d8651916cf6e1afb033eeefd3f1ffa2d353a13f443518364c59420` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/AccessControlUpgradeable.sol | 8277 | `a5dee9f239e3334a7e3149dc9e72e2b0e7421813fb94660695b855384da6191e` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/Ownable2StepUpgradeable.sol | 3433 | `e65937e8c36af5c343406e97399759bd576090c0599b864bbea3501d617f7e1f` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol | 3969 | `9247b9ad7939d23990dbdc9274917c3762ffb37e5137ef7bbfcc2e2fba1b8dd2` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/extensions/AccessControlDefaultAdminRulesUpgradeable.sol | 17149 | `7682ff33903dc82f397791cdf031a2409a87176f275492d0d5cb4003a2406fe8` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/extensions/AccessControlEnumerableUpgradeable.sol | 4786 | `758b88da96877250c4e3e3613492a78b489cc56e070817fce78abe0ce2939894` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/manager/AccessManagedUpgradeable.sol | 5891 | `2cef7cc20b5dc74d546ac3f401404a082d4851ff379ad9f418dc227321c2c83c` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/manager/AccessManagerUpgradeable.sol | 32629 | `cc4a118823d84eeb7736b60208a5658a1addfceada363d3c75afaf7049c46e95` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/account/extensions/draft-AccountERC7579HookedUpgradeable.sol | 5619 | `29aab215b51d8e252925aef0e5bca178ac7b9bfba160101cd3396c45db6ce4b9` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/account/extensions/draft-AccountERC7579Upgradeable.sol | 20341 | `60d31a8f7acce57ae28ffb6cc2d2bca0fb7cd09040b1072207c3b5978a11fc35` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/finance/VestingWalletCliffUpgradeable.sol | 3047 | `e1f8c203fd3ad167536df8dfa4fba69c67f02e19121992bf7dc3692f32b28104` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/finance/VestingWalletUpgradeable.sol | 7712 | `8bebf104cb5a34190b8172d01cb10b8fc8fb5f9285f6cac9ad6d0dc43110525b` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/GovernorUpgradeable.sol | 33882 | `0d312797476d43e317be31b5523109f97966c6961c0a1558735da5394dace4bd` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/TimelockControllerUpgradeable.sol | 18191 | `67598dee0ad0e2c520d260fbcd9f85dcf143be3d7494035df33883777653a69e` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorCountingFractionalUpgradeable.sol | 10843 | `061b370822d91306ce2bb53f4c4a8f6844ffe556575b6bcbbe36672e5a2ec8a1` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorCountingOverridableUpgradeable.sol | 10451 | `f490a2f9eebee3e3f1d04cc97592da67684fc098c528549cb5a958cc125d92d8` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorCountingSimpleUpgradeable.sol | 4613 | `f27144c31628b4c980d97a2c6aa2619a8117f0e5a34cddfbc5ed0e8a2f7b36c7` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/AccessControlUpgradeable.sol | 8333 | `a5dee9f239e3334a7e3149dc9e72e2b0e7421813fb94660695b855384da6191e` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/Ownable2StepUpgradeable.sol | 3489 | `e65937e8c36af5c343406e97399759bd576090c0599b864bbea3501d617f7e1f` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol | 4025 | `9247b9ad7939d23990dbdc9274917c3762ffb37e5137ef7bbfcc2e2fba1b8dd2` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/extensions/AccessControlDefaultAdminRulesUpgradeable.sol | 17205 | `7682ff33903dc82f397791cdf031a2409a87176f275492d0d5cb4003a2406fe8` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/extensions/AccessControlEnumerableUpgradeable.sol | 4842 | `758b88da96877250c4e3e3613492a78b489cc56e070817fce78abe0ce2939894` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/manager/AccessManagedUpgradeable.sol | 5947 | `2cef7cc20b5dc74d546ac3f401404a082d4851ff379ad9f418dc227321c2c83c` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/access/manager/AccessManagerUpgradeable.sol | 32685 | `cc4a118823d84eeb7736b60208a5658a1addfceada363d3c75afaf7049c46e95` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/account/extensions/draft-AccountERC7579HookedUpgradeable.sol | 5675 | `29aab215b51d8e252925aef0e5bca178ac7b9bfba160101cd3396c45db6ce4b9` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/account/extensions/draft-AccountERC7579Upgradeable.sol | 20397 | `60d31a8f7acce57ae28ffb6cc2d2bca0fb7cd09040b1072207c3b5978a11fc35` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/finance/VestingWalletCliffUpgradeable.sol | 3103 | `e1f8c203fd3ad167536df8dfa4fba69c67f02e19121992bf7dc3692f32b28104` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/finance/VestingWalletUpgradeable.sol | 7768 | `8bebf104cb5a34190b8172d01cb10b8fc8fb5f9285f6cac9ad6d0dc43110525b` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/GovernorUpgradeable.sol | 33938 | `0d312797476d43e317be31b5523109f97966c6961c0a1558735da5394dace4bd` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/TimelockControllerUpgradeable.sol | 18247 | `67598dee0ad0e2c520d260fbcd9f85dcf143be3d7494035df33883777653a69e` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorCountingFractionalUpgradeable.sol | 10899 | `061b370822d91306ce2bb53f4c4a8f6844ffe556575b6bcbbe36672e5a2ec8a1` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorCountingOverridableUpgradeable.sol | 10507 | `f490a2f9eebee3e3f1d04cc97592da67684fc098c528549cb5a958cc125d92d8` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorCountingSimpleUpgradeable.sol | 4669 | `f27144c31628b4c980d97a2c6aa2619a8117f0e5a34cddfbc5ed0e8a2f7b36c7` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorNoncesKeyedUpgradeable.sol | 3826 | `74bc08c63a08cc0f27c79a9aefb318f6dbb63d2023a29b4f1aabe84b8945624e` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorPreventLateQuorumUpgradeable.sol | 5463 | `69bb6d2fc9b613428a52d9f9f654da56f692269ba5a651e941b83283139d8c5f` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorProposalGuardianUpgradeable.sol | 3322 | `f02f5aaccf1c0e81c1c27c5d6c028e0fabca799ad15ac0115fab0d08fa8d88ee` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorSequentialProposalIdUpgradeable.sol | 4191 | `51b62f1d721d8ff75a85c623fc0176e87f355e7612487705abc0d0ecd35ea84a` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorSettingsUpgradeable.sol | 5062 | `86ffc956c7114026349b233ad8a3fb037d32d806b9c0578aaa9004831fcb49fe` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorStorageUpgradeable.sol | 5546 | `586f3115854f24130387b105e52d0a56d68b71cc5dc61227da359b8847c2afe8` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorPreventLateQuorumUpgradeable.sol | 5519 | `69bb6d2fc9b613428a52d9f9f654da56f692269ba5a651e941b83283139d8c5f` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorProposalGuardianUpgradeable.sol | 3378 | `f02f5aaccf1c0e81c1c27c5d6c028e0fabca799ad15ac0115fab0d08fa8d88ee` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorSequentialProposalIdUpgradeable.sol | 4247 | `51b62f1d721d8ff75a85c623fc0176e87f355e7612487705abc0d0ecd35ea84a` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorSettingsUpgradeable.sol | 5118 | `86ffc956c7114026349b233ad8a3fb037d32d806b9c0578aaa9004831fcb49fe` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorStorageUpgradeable.sol | 5602 | `586f3115854f24130387b105e52d0a56d68b71cc5dc61227da359b8847c2afe8` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorSuperQuorumUpgradeable.sol | 3359 | `9a9eb6802563b915c630247a6197a38a7b98a460864421941e8a3d15887caac0` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockAccessUpgradeable.sol | 18438 | `a01b5b480a9b7f7357cebd5ce456a365829c08b456ad540587312c72d23f6849` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockCompoundUpgradeable.sol | 8169 | `f23f8c66c40ec824b70eb299737b4d10ebe56f41b0571cc5c557340f5c7988a3` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockControlUpgradeable.sol | 8358 | `17241d3e0c30cbb09345e08fede1616d13e9a890c0fd6e5022d7dc024653db7a` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol | 5502 | `589df7421674804553bb75df000bfa76c4e0a0cd1d6d06d0ef51990db56e9f86` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesSuperQuorumFractionUpgradeable.sol | 7231 | `cdcb483b88bc951937d851f8cb409f099c20104127cebc59af3ebd05e9174239` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesUpgradeable.sol | 3001 | `447a653eb08b7b4101f6dfe56b0ff38f4290cf3d32b645c5fa9dc75330f8a7a3` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/utils/VotesExtendedUpgradeable.sol | 4830 | `cb284176a9167053ba0fddada9f68c493dc2a080e36798686f04c9fba8d70e6d` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/utils/VotesUpgradeable.sol | 11103 | `2bd6798091ed10939dc9e421c1ca1734b4ed59572f838429fdab50eb74fffc6e` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockAccessUpgradeable.sol | 18494 | `a01b5b480a9b7f7357cebd5ce456a365829c08b456ad540587312c72d23f6849` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockCompoundUpgradeable.sol | 8225 | `f23f8c66c40ec824b70eb299737b4d10ebe56f41b0571cc5c557340f5c7988a3` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorTimelockControlUpgradeable.sol | 8414 | `17241d3e0c30cbb09345e08fede1616d13e9a890c0fd6e5022d7dc024653db7a` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol | 5558 | `589df7421674804553bb75df000bfa76c4e0a0cd1d6d06d0ef51990db56e9f86` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesSuperQuorumFractionUpgradeable.sol | 7287 | `cdcb483b88bc951937d851f8cb409f099c20104127cebc59af3ebd05e9174239` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/extensions/GovernorVotesUpgradeable.sol | 3057 | `447a653eb08b7b4101f6dfe56b0ff38f4290cf3d32b645c5fa9dc75330f8a7a3` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/utils/VotesExtendedUpgradeable.sol | 4886 | `cb284176a9167053ba0fddada9f68c493dc2a080e36798686f04c9fba8d70e6d` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/governance/utils/VotesUpgradeable.sol | 11159 | `2bd6798091ed10939dc9e421c1ca1734b4ed59572f838429fdab50eb74fffc6e` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/metatx/ERC2771ContextUpgradeable.sol | 3702 | `90b62c6898b5b616bfed1a0a9f917a49ecfb3c6dc35edf7521ce3a28bff5e640` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/metatx/ERC2771ForwarderUpgradeable.sol | 17542 | `4f713b7b52c6eae56070c299b7f103768e0713a355e8d8875dbca96471608593` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/package.json | 878 | `a2b61919debcbc734d1a7c7bd93a0154c8265a7912aff09c736db7cd022f6050` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol | 9223 | `f527a063813c2bf60c153fb08e38539578935402894fcc36fac42324ca325d3b` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol | 9279 | `f527a063813c2bf60c153fb08e38539578935402894fcc36fac42324ca325d3b` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol | 6573 | `2d07bcf9728190a5c807cf68defc3f3c52aa098d04770d44af37f30abade38d5` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC1155/ERC1155Upgradeable.sol | 15694 | `b980ef2c998a057619a3a0d7cbcce4d8e234739cfafa5cec1964cf29c79e0862` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC1155/ERC1155Upgradeable.sol | 15750 | `b980ef2c998a057619a3a0d7cbcce4d8e234739cfafa5cec1964cf29c79e0862` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC1155/extensions/ERC1155BurnableUpgradeable.sol | 1281 | `97afd1059918bdf9b365fb10550ea221ef142d45294da21e3dfff1bae5c50fe9` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC1155/extensions/ERC1155PausableUpgradeable.sol | 1670 | `dd7257fc8906f0dba6fe58ef877db6cc588756dcb0ac54c93b2fc8620016f279` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC1155/extensions/ERC1155SupplyUpgradeable.sol | 4147 | `8761aa791cb153deeb9fcce2ccb3cb752022e523281b915be396d96c6d25128d` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC1155/extensions/ERC1155URIStorageUpgradeable.sol | 3292 | `7d202632221962f77ed8c1b8a9db24f5570ede69839e6da2648594d31ef98893` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC1155/extensions/ERC1155SupplyUpgradeable.sol | 4203 | `8761aa791cb153deeb9fcce2ccb3cb752022e523281b915be396d96c6d25128d` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC1155/extensions/ERC1155URIStorageUpgradeable.sol | 3348 | `7d202632221962f77ed8c1b8a9db24f5570ede69839e6da2648594d31ef98893` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC1155/utils/ERC1155HolderUpgradeable.sol | 1717 | `9934f279898738b1e88ccdf4c4ca6e874d6d5a44c0a3528a3ea4edd0eb2e384a` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/ERC20Upgradeable.sol | 12072 | `5c0c6f1cc199d0e388beb7cb63b8d157b878fe7018f29fe83a3dd3c9102c4e8b` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/ERC20Upgradeable.sol | 12128 | `5c0c6f1cc199d0e388beb7cb63b8d157b878fe7018f29fe83a3dd3c9102c4e8b` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC1363Upgradeable.sol | 6063 | `9b2674535b02cc0c0006722c8d7e0f362ce0d4e30a5357d0ad16c8cd96701882` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20BurnableUpgradeable.sol | 1495 | `15b8cfe5d0c0f93fd9cccdb25eb9b2e6ff6bf555bdf7110db305e53880435790` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20CappedUpgradeable.sol | 2322 | `8886d1b6360942d139eb306dd3d73cb6dbaa77ea0ba0be6c62bd386ef8aedea9` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20CappedUpgradeable.sol | 2378 | `8886d1b6360942d139eb306dd3d73cb6dbaa77ea0ba0be6c62bd386ef8aedea9` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20FlashMintUpgradeable.sol | 6084 | `ef30fc8af78eb529259a0a3216fc1062a086771d885a2fae618cab7158f28e5f` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20PausableUpgradeable.sol | 1574 | `e802da2c7f567dc99019cdc6e146491a1a2c80924300a37097ad5322da1661f8` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20PermitUpgradeable.sol | 3155 | `f624b376be44f15b6d25fc26bd3bd13f511160640d228c7e93dbf17310b81ab9` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20VotesUpgradeable.sol | 3928 | `84cdb63ccc1699bd1816e5b143c10f35396cc1a6d11920f2830da622e924dac0` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20WrapperUpgradeable.sol | 4831 | `00397ec06022f9a1e99359e3f9521e96b5cbcc324933462fdc71231c05456ec8` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC4626Upgradeable.sol | 13237 | `8769acf7e5cb0c978bdf117255097c59afb250b725f9114145eed6e59a9f35f0` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20WrapperUpgradeable.sol | 4887 | `00397ec06022f9a1e99359e3f9521e96b5cbcc324933462fdc71231c05456ec8` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC4626Upgradeable.sol | 13293 | `8769acf7e5cb0c978bdf117255097c59afb250b725f9114145eed6e59a9f35f0` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/draft-ERC20BridgeableUpgradeable.sol | 2465 | `7d22b6638f0887d233d33b24097c5dded27eadf2a0b28ec7fae8475762a1b9c0` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/draft-ERC20TemporaryApprovalUpgradeable.sol | 5557 | `5d904a21411b9c26476d0aef18b9d34f3ece98b7b65b6f6a6b784ffe5df516ec` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/draft-ERC6909Upgradeable.sol | 9516 | `13fda2d0565cba43651f3abfe3f83e10083ae92f058979b74c9e25791fe2e137` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909ContentURIUpgradeable.sol | 2766 | `85a6cd4c7d902d496bf76d874babd9ed00a480f47b913fa8fb67f6069d8ec225` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909MetadataUpgradeable.sol | 3788 | `fbd42d6c985aefe03bf6502d9030813a0e8c6abc25e6e4f5cc72a531ca132752` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909TokenSupplyUpgradeable.sol | 2247 | `2889ebe2756abe449c0735429d3dc16a46298eaabce749c46bcd8d227c3f0762` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/ERC721Upgradeable.sol | 17744 | `2589016aed958e644f7235481c1639a8657640a746c33cbd9f42a5cc28519604` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/draft-ERC6909Upgradeable.sol | 9572 | `13fda2d0565cba43651f3abfe3f83e10083ae92f058979b74c9e25791fe2e137` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909ContentURIUpgradeable.sol | 2822 | `85a6cd4c7d902d496bf76d874babd9ed00a480f47b913fa8fb67f6069d8ec225` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909MetadataUpgradeable.sol | 3844 | `fbd42d6c985aefe03bf6502d9030813a0e8c6abc25e6e4f5cc72a531ca132752` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC6909/extensions/draft-ERC6909TokenSupplyUpgradeable.sol | 2303 | `2889ebe2756abe449c0735429d3dc16a46298eaabce749c46bcd8d227c3f0762` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/ERC721Upgradeable.sol | 17800 | `2589016aed958e644f7235481c1639a8657640a746c33cbd9f42a5cc28519604` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721BurnableUpgradeable.sol | 1195 | `b3c5805a42ec983a1daebdaacf2e3dbdc1dc68f3d14aa9eb307c22c729d72643` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721ConsecutiveUpgradeable.sol | 8566 | `b4c727c3a0fad09d8872d7ccc8803d3df3a1c34226f9bf5b4ac97a458a6cf894` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721EnumerableUpgradeable.sol | 8663 | `920effcf2f0fb79a5a197305adf24a4f2f12138313630be437a32cdfd5db9235` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721ConsecutiveUpgradeable.sol | 8622 | `b4c727c3a0fad09d8872d7ccc8803d3df3a1c34226f9bf5b4ac97a458a6cf894` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721EnumerableUpgradeable.sol | 8719 | `920effcf2f0fb79a5a197305adf24a4f2f12138313630be437a32cdfd5db9235` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721PausableUpgradeable.sol | 1643 | `8a58a56c7e240fe767f09ddd3f6e90f3dccc4010366feb56ae8c4bc2cde0548a` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721RoyaltyUpgradeable.sol | 1621 | `337c128044f7f3046091995b7ef4d01822b6d104dc46bb4549b6bde65d606006` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721URIStorageUpgradeable.sol | 3162 | `205704dcb4f17cb667aecbb8a0a66bdd175012d342e1c3abd469b67449b8e7f3` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721URIStorageUpgradeable.sol | 3218 | `205704dcb4f17cb667aecbb8a0a66bdd175012d342e1c3abd469b67449b8e7f3` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721VotesUpgradeable.sol | 2140 | `6c22a84c27c0c12c9fea54db5e5fa95f542f64beafc03dd10bb427dbf1572b07` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721WrapperUpgradeable.sol | 5341 | `265e00d60b434aabd5d40d9cb87dd8a6faae545a0e2f9a1954b69d680b08db22` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/extensions/ERC721WrapperUpgradeable.sol | 5397 | `265e00d60b434aabd5d40d9cb87dd8a6faae545a0e2f9a1954b69d680b08db22` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC721/utils/ERC721HolderUpgradeable.sol | 1074 | `5f819dbf73677aecc2a8e7e5309a403e1b6c36296270f878fd54b2859420c83b` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/common/ERC2981Upgradeable.sol | 6427 | `6c8b441c325a9bbea847af197538a8abd28cdf9eadbf95690f5c5c5b3a57dcf6` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/common/ERC2981Upgradeable.sol | 6483 | `6c8b441c325a9bbea847af197538a8abd28cdf9eadbf95690f5c5c5b3a57dcf6` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol | 1194 | `a08e16324da33a9d666dc07a22ae58031c242a3869f6808e55b4b82fc70cb209` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/MulticallUpgradeable.sol | 2005 | `28874e9eb73a2dcf03367ad26d89fd38d83f08509685c404a618f86435a8dd6d` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/NoncesKeyedUpgradeable.sol | 4139 | `aeadfda6e58a8397a3537bc06dcf20d978fce932413beabdf2dc20004d6d9b07` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/NoncesUpgradeable.sol | 2269 | `d63abfbf20ca119bf162ec5bb343df4b189208d1d0a73657555f688536498cd8` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/PausableUpgradeable.sol | 3603 | `78df1c8d83d858b123485f7cc2e15e40e28d787a21f949374ee34aa45c1ad69c` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/NoncesKeyedUpgradeable.sol | 4195 | `aeadfda6e58a8397a3537bc06dcf20d978fce932413beabdf2dc20004d6d9b07` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/NoncesUpgradeable.sol | 2325 | `d63abfbf20ca119bf162ec5bb343df4b189208d1d0a73657555f688536498cd8` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/PausableUpgradeable.sol | 3659 | `78df1c8d83d858b123485f7cc2e15e40e28d787a21f949374ee34aa45c1ad69c` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/ReentrancyGuardTransientUpgradeable.sol | 2385 | `14bc1b2b959b74c3217ab4c14601b652f728248a4e4888a74015f7ef6ceb3cad` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/ReentrancyGuardUpgradeable.sol | 4450 | `11b45418823fd6e961d8db5cf5c2795b08f51f88a66f8e37a38fcd052ee711a4` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/EIP712Upgradeable.sol | 8506 | `91c98a39169b1ad2a4babb09e7a7c89d895956739d3f960701911cbc8b542050` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/MultiSignerERC7913Upgradeable.sol | 11359 | `4a8221d8eca6104d5e0930809e4f9fc3aec28b37881faaf94b1db33af269197e` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/MultiSignerERC7913WeightedUpgradeable.sol | 10935 | `8474d0aea5fbe4f1cf39ac9af5d3fac24ebd2f760c951482a9f6bc65a9c19b39` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/SignerECDSAUpgradeable.sol | 2859 | `4e34efe5321b72ee40b59be7bf509bd814c341c8e4c13ea613646dc68fbd7458` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/SignerERC7913Upgradeable.sol | 3161 | `6bfab1f90384d13d5ab06a594e1efc0bbbedec5d6f5f6d7bb9488db284afdec6` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/SignerP256Upgradeable.sol | 3112 | `d0f58b9ce96e54954d36320270899cedeaa98ae363a7064d47da83a51095ef42` | 1 |
-| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/SignerRSAUpgradeable.sol | 3297 | `1d999567025d8a8d678ee3e38e987369cb882a2e8488dddff6165edeb0a512e6` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/ReentrancyGuardUpgradeable.sol | 4506 | `11b45418823fd6e961d8db5cf5c2795b08f51f88a66f8e37a38fcd052ee711a4` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/EIP712Upgradeable.sol | 8562 | `91c98a39169b1ad2a4babb09e7a7c89d895956739d3f960701911cbc8b542050` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/MultiSignerERC7913Upgradeable.sol | 11415 | `4a8221d8eca6104d5e0930809e4f9fc3aec28b37881faaf94b1db33af269197e` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/MultiSignerERC7913WeightedUpgradeable.sol | 10991 | `8474d0aea5fbe4f1cf39ac9af5d3fac24ebd2f760c951482a9f6bc65a9c19b39` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/SignerECDSAUpgradeable.sol | 2915 | `4e34efe5321b72ee40b59be7bf509bd814c341c8e4c13ea613646dc68fbd7458` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/SignerERC7913Upgradeable.sol | 3217 | `6bfab1f90384d13d5ab06a594e1efc0bbbedec5d6f5f6d7bb9488db284afdec6` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/SignerP256Upgradeable.sol | 3168 | `d0f58b9ce96e54954d36320270899cedeaa98ae363a7064d47da83a51095ef42` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/SignerRSAUpgradeable.sol | 3353 | `1d999567025d8a8d678ee3e38e987369cb882a2e8488dddff6165edeb0a512e6` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/signers/draft-ERC7739Upgradeable.sol | 4773 | `6d5b475659ded5c795d3c7dbbb608d8e584eb8d1b73b542ce443760893fae495` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/introspection/ERC165Upgradeable.sol | 1151 | `d2105a1e3ba533399fb408105267329c2c134fcb18043a9c024d1b6e81982fc9` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/docs/config.js | 748 | `d5cdaf3c2d7b2724173f9664210cfae1aa4a700bf2a1f6a7b7820b74b04c15e7` | 0 |
@@ -8162,7 +8256,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol | 2219 | `26dda9d5bb961b3df26602d49f9f5a0647cfdb78b63cc253aed8527030a64f25` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol | 1965 | `4da9a90b1c8b45fdab7d73d8cf81f51cf7d990657ee4e3f943492c3bf0e4c2f1` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol | 6546 | `8391555685fb89d92ad37327d21e098b242058c10ded6398447b4eeb1c908ab0` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol | 9223 | `f527a063813c2bf60c153fb08e38539578935402894fcc36fac42324ca325d3b` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol | 9279 | `f527a063813c2bf60c153fb08e38539578935402894fcc36fac42324ca325d3b` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol | 6307 | `dc5dbb1675e3ca321b482eb6665b00a3b876f2119da1f0add8ef172a63eba2e1` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC1155/ERC1155.sol | 14340 | `a8216d80b0c17dc7b516692dff1880b133829c9e3864872b1a0a380cdb233234` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC1155/IERC1155.sol | 4750 | `62760e5ca354484140a29dddfa03b576c2e9e3adea6eb021eb28b394c085f3e4` | 0 |
@@ -8231,7 +8325,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Pausable.sol | 2706 | `2c26130748f06552c65ca74d89eaf78c9324a3cbac3ba6fdbadaa8beba0cb0b4` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol | 3384 | `32fbb1c908ec1b4de85cc1bb10091aebd5816ffe80dfdd5ca5e084fbea67a462` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol | 2092 | `1797ed87f28982bf3226d3a77e9de83f49feb7a6f75e88d25540c57f8f26f98c` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol | 4246 | `542d5dfe5e4375d83f2e3b5246b2d0d7507406a4b582844dbc73bd31ed2faa83` | 1 |
+| contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol | 4302 | `542d5dfe5e4375d83f2e3b5246b2d0d7507406a4b582844dbc73bd31ed2faa83` | 1 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol | 5323 | `daddbbeb265c87b7172548d58baede96b167cd89c6c7884ff2705676fab69438` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol | 4182 | `75704538dcb223239280c6726d9a31cf769a7816718517c997fc7d63bdb70778` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Strings.sol | 19280 | `2db7d21151644c57f75ed3ab55e87f3cf7fbf587a65345650fd740e2cfd50be3` | 0 |
@@ -8241,7 +8335,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/Hashes.sol | 1033 | `ecdbce11c5ecdf32b306e26b8ab1b878327c08154b4ccd04518b6b64b298cf31` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/MerkleProof.sol | 24336 | `a174525c74ab5d2f066206ec9cebb6b3c618384c53ec35ad224ac1fbbf06b3f0` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol | 4251 | `936a89f512d5da84b0896b66d2398f2bea9eefdf2afa788af5265fcd74302693` | 0 |
-| contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/P256.sol | 19229 | `0d7bb2f2b5e0ceb0e1a28523ee179c1aee5980cb793df739dd9ccf87170dffe2` | 2 |
+| contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/P256.sol | 19341 | `0d7bb2f2b5e0ceb0e1a28523ee179c1aee5980cb793df739dd9ccf87170dffe2` | 2 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/RSA.sol | 8237 | `036c1fab2a132d7acb7fa0873812f2ad22c873d2efc91032b8ac7a1fda5ff476` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol | 6048 | `df1954739f18679bae60450ccf2437a29a32a33e65756c1ec08e0f358c806246` | 0 |
 | contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/draft-ERC7739Utils.sol | 9415 | `ab478dab9c400f333e1cfd202508b9318d6e61b32e8929d4f5e91dd017973642` | 0 |
@@ -8478,7 +8572,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | contracts/lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol | 2219 | `26dda9d5bb961b3df26602d49f9f5a0647cfdb78b63cc253aed8527030a64f25` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol | 1965 | `4da9a90b1c8b45fdab7d73d8cf81f51cf7d990657ee4e3f943492c3bf0e4c2f1` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol | 6546 | `8391555685fb89d92ad37327d21e098b242058c10ded6398447b4eeb1c908ab0` | 0 |
-| contracts/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol | 9223 | `f527a063813c2bf60c153fb08e38539578935402894fcc36fac42324ca325d3b` | 1 |
+| contracts/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol | 9279 | `f527a063813c2bf60c153fb08e38539578935402894fcc36fac42324ca325d3b` | 1 |
 | contracts/lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol | 6307 | `dc5dbb1675e3ca321b482eb6665b00a3b876f2119da1f0add8ef172a63eba2e1` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/token/ERC1155/ERC1155.sol | 14340 | `a8216d80b0c17dc7b516692dff1880b133829c9e3864872b1a0a380cdb233234` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/token/ERC1155/IERC1155.sol | 4750 | `62760e5ca354484140a29dddfa03b576c2e9e3adea6eb021eb28b394c085f3e4` | 0 |
@@ -8547,7 +8641,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | contracts/lib/openzeppelin-contracts/contracts/utils/Pausable.sol | 2706 | `2c26130748f06552c65ca74d89eaf78c9324a3cbac3ba6fdbadaa8beba0cb0b4` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol | 3384 | `32fbb1c908ec1b4de85cc1bb10091aebd5816ffe80dfdd5ca5e084fbea67a462` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol | 2092 | `1797ed87f28982bf3226d3a77e9de83f49feb7a6f75e88d25540c57f8f26f98c` | 0 |
-| contracts/lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol | 4246 | `542d5dfe5e4375d83f2e3b5246b2d0d7507406a4b582844dbc73bd31ed2faa83` | 1 |
+| contracts/lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol | 4302 | `542d5dfe5e4375d83f2e3b5246b2d0d7507406a4b582844dbc73bd31ed2faa83` | 1 |
 | contracts/lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol | 5323 | `daddbbeb265c87b7172548d58baede96b167cd89c6c7884ff2705676fab69438` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol | 4182 | `75704538dcb223239280c6726d9a31cf769a7816718517c997fc7d63bdb70778` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/utils/Strings.sol | 19280 | `2db7d21151644c57f75ed3ab55e87f3cf7fbf587a65345650fd740e2cfd50be3` | 0 |
@@ -8557,7 +8651,7 @@ _Long lists are grouped here; the full per-file list is in the JSON report, sign
 | contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/Hashes.sol | 1033 | `ecdbce11c5ecdf32b306e26b8ab1b878327c08154b4ccd04518b6b64b298cf31` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/MerkleProof.sol | 24336 | `a174525c74ab5d2f066206ec9cebb6b3c618384c53ec35ad224ac1fbbf06b3f0` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol | 4251 | `936a89f512d5da84b0896b66d2398f2bea9eefdf2afa788af5265fcd74302693` | 0 |
-| contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/P256.sol | 19229 | `0d7bb2f2b5e0ceb0e1a28523ee179c1aee5980cb793df739dd9ccf87170dffe2` | 2 |
+| contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/P256.sol | 19341 | `0d7bb2f2b5e0ceb0e1a28523ee179c1aee5980cb793df739dd9ccf87170dffe2` | 2 |
 | contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/RSA.sol | 8237 | `036c1fab2a132d7acb7fa0873812f2ad22c873d2efc91032b8ac7a1fda5ff476` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol | 6048 | `df1954739f18679bae60450ccf2437a29a32a33e65756c1ec08e0f358c806246` | 0 |
 | contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/draft-ERC7739Utils.sol | 9415 | `ab478dab9c400f333e1cfd202508b9318d6e61b32e8929d4f5e91dd017973642` | 0 |

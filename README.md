@@ -2,8 +2,8 @@
 
 61 audit bundles over **53 codebases**: a machine-readable inventory of every cryptographic
 primitive the scanner found, what it is used for, and what a quantum computer does to it. Across those codebases
-**4,565 inventory rows**, of which **2,303 fall to Shor's algorithm**, **30 are post-quantum** and
-**17 are hybrid** (post-quantum combined with classical), from **31,323 parsed files**. Those last two
+**4,570 inventory rows**, of which **2,318 fall to Shor's algorithm**, **30 are post-quantum** and
+**17 are hybrid** (post-quantum combined with classical), from **31,370 parsed files**. Those last two
 are kept apart on purpose: write-ups of mine dated before 2026-10-30 quote a single "29 post-quantum", which was
 the two added together.
 
@@ -14,9 +14,9 @@ table to read before quoting any other number in this repository.
 
 | what the row rests on | rows | Shor-breakable |
 |---|---:|---:|
-| a line of source code | 2,613 | 1,701 |
-| name of a dependency in a manifest | 881 | 0 |
-| name of a source file (low confidence) | 410 | 155 |
+| a line of source code | 2,621 | 1,722 |
+| name of a dependency in a manifest | 886 | 0 |
+| name of a source file (low confidence) | 402 | 149 |
 | the chain a wallet supports | 214 | 214 |
 | a deployed smart contract | 121 | 3 |
 | OpenPGP key committed to the repository | 119 | 119 |
@@ -25,7 +25,7 @@ table to read before quoting any other number in this repository.
 
 Two things in that table are worth saying out loud rather than leaving for a careful reader to notice.
 
-**155 of the 2,303 Shor-breakable rows rest on the name of a source file**, not on a line of
+**149 of the 2,318 Shor-breakable rows rest on the name of a source file**, not on a line of
 code. That signal exists because `trezor-firmware/crypto/pbkdf2.c` *defines* PBKDF2 instead of calling it, so no
 call-site pattern reaches it and the inventory missed it entirely — a file named after an algorithm is the project
 telling you what is in it. It is still weaker evidence than a call, the reports mark it `confidence: low`, and a
@@ -37,7 +37,7 @@ inventory, because a quantum computer forges a release signature as readily as a
 saw only the Shor total would take them for implemented cryptography. Every one carries `usage: OpenPGP primary
 key` or `OpenPGP subkey`, so one filter removes them from any figure here.
 
-The 881 manifest rows carry no quantum status at all —
+The 886 manifest rows carry no quantum status at all —
 a dependency's name is not an algorithm — which is why they add to the row count and nothing to the Shor count.
 
 Every bundle is pinned to an upstream commit, carries an Ed25519 signature and a CycloneDX CBOM ([what it
@@ -848,6 +848,54 @@ bundle.
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | `nitro` | 1.2.0 | 1,038 → **1,008** | 108 → **170** | 13 → **26** | 70 → **282** | 1 → **0** | 8 → **4** | 62 → **273** |
 
+## Correction, 2026-12-29: serious advisories that do not apply, and the wrong commit of `agave`
+
+A report lists the published advisories of every package version in the lock files, with the rating the advisory database
+gives them. Whether they concern the project is another question, and eight reports on Rust projects left it open for 40 of
+their 42 advisories rated critical or high. Each of the 42 has now been read next to the code of the audited commit, and
+**36 of the 42 do not apply**, all 5 critical ones among them:
+
+| codebase | rated critical or high | in no build | not used that way | open |
+|---|---:|---:|---:|---:|
+| `arc-node` | 16 | 0 | 12 | 4 |
+| `cairo` | 8 (2 critical) | 2 | 6 | 0 |
+| `foundry` | 3 (1 critical) | 0 | 3 | 0 |
+| `librustzcash` | 2 | 0 | 2 | 0 |
+| `rage` | 6 (2 critical) | 0 | 6 | 0 |
+| `scroll` | 2 | 0 | 0 | 2 |
+| `zebra` | 2 | 2 | 0 | 0 |
+| `zingolib` | 3 | 0 | 3 | 0 |
+
+*In no build:* Cargo also writes an optional package into `Cargo.lock` when nothing but a weak feature names it
+([rust-lang/cargo#10801](https://github.com/rust-lang/cargo/issues/10801)), and then no build compiles it. `reqwest` brings
+`quinn-proto` into the lock files of `cairo`, `scroll` and `zebra` like that. Engine 1.62.3 follows the features through the
+crates.io index and marks such advisories. *Not used that way:* the advisories on `zip` are about unpacking an archive to
+disk, which `cairo` and `rage` never do, and about its stream reader, which `foundry` does not use; the DNSSEC code of `hickory` is not
+compiled into `arc-node`; the TLS clients of `librustzcash` and `zingolib` check no revocation lists. The reason stands under each advisory in the
+signed report, and all of them are in [reports/CORRECTION-2026-12-29.md](reports/CORRECTION-2026-12-29.md). Another 39 advisories
+with a medium, low or missing rating were set aside for the same reasons.
+
+The other 6 stay open. In `arc-node` they are `libp2p-quic` 0.13.0, `quinn-proto` 0.11.15 and two in `yamux` 0.13.8; its version 0.9.0
+of 3 December has moved past all of them. In `scroll` they are `klauspost/compress` 1.17.9 and `golang-jwt` 4.5.0, and its programs call
+the affected functions. *Open* means that the version in the lock file is affected and that nothing read here rules it out.
+It does not say that the project can be attacked. These bundles were made again at the same commits, in the same language and
+risk profile, and their inventories did not change by a row.
+
+**`agave`.** The bundle on Solana's validator named commit `7700cb3128c1` of `anza-xyz/agave`. That is the last commit of
+`solana-labs/solana`, the archived repository `agave` was forked from, and the code in it is that of 22 March 2024. GitHub shows
+the commit under both names, because a fork shares its commits with the original. The mistake was made here on 25 October and
+every re-issue kept it. The bundle is now made from `agave`'s master of 24 December 2026:
+
+| | commit | parsed files | inventory rows | Shor-breakable | post-quantum | findings | critical and high |
+|---|---|---:|---:|---:|---:|---:|---:|
+| until now | `7700cb3128c1` | 1,288 | 211 | 113 | 0 | 116 | 4 |
+| now | `f38fae587587` | 1,336 | 216 | 128 | 0 | 35 | 0 |
+
+The four high advisories left with the package versions they named. That the validator has no post-quantum algorithm was
+true of the old code and is true of today's. Every other figure for `agave` in texts here dated before 29 December 2026 belongs
+to the code of March 2024. The commits behind the other bundles were checked as well: each is on a branch or a tag of its project.
+The portfolio's figures move from 4,565 rows and 2,303 Shor-breakable to **4,570** and **2,318**.
+
 ## Institutional ledgers and bank-facing platforms
 
 A separate study, kept out of the totals above: Canton, Arc, Hyperledger Fabric and Besu, Corda and the Open Bank
@@ -879,7 +927,7 @@ These bundles use two of those three methods and **declare the third**: live net
 19 March 2027, so nobody can claim conformance to them yet.
 
 The memorandum's algorithm table names seven quantum-vulnerable algorithms and then adds "Other non-PQC
-Asymmetric Algorithms". Measured here, **38% of the 2,303 Shor-breakable rows fall only under
+Asymmetric Algorithms". Measured here, **38% of the 2,318 Shor-breakable rows fall only under
 that catch-all**, across 19 distinct algorithms, the largest being Ed25519 — which the memorandum never
 names. A tool built from the seven named algorithms finds RSA and ECDSA and misses the cryptography modern
 systems are actually built from. The full mapping, and the one gap this exercise found in my own registry (MQV,
@@ -889,15 +937,15 @@ the seventh named algorithm, which had no entry), are in
 
 On 27 October 2026 NIST published **IR 8547 in final form**, stricter than its 2024 draft: ECDSA, EdDSA, RSA and
 Diffie-Hellman are now deprecated after 2030 at every key size, not only at 112 bits. Measured here, that puts a
-2030 milestone on **355 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
-and up — and says nothing at all about the 621 secp256k1 rows, a curve NIST never approved; with the
-558 rows in families no NIST standard covers, about half of the exposure here (1,179 of 2,303 rows) sits outside NIST's dates.
+2030 milestone on **413 rows the draft left alone until 2035** — standard Ed25519, P-256, P-384, RSA-3072
+and up — and says nothing at all about the 623 secp256k1 rows, a curve NIST never approved; with the
+513 rows in families no NIST standard covers, about half of the exposure here (1,136 of 2,318 rows) sits outside NIST's dates.
 The split is section 3 of the same report.
 
 ## The CBOM files
 
 Every bundle has a `cbom.cdx.json`: the cryptographic inventory of that audit as a CycloneDX 1.7 CBOM. There are
-**81 files** here, with 2,108 components and 6,887 places in the code.
+**81 files** here, with 2,101 components and 6,883 places in the code.
 
 One component stands for one thing:
 
@@ -1085,7 +1133,7 @@ none.
 |---|---|---|---:|---:|---:|---:|
 | `trustwallet-wallet-core` | Trust Wallet | `adf80f8bac98` | 1695 | 479 | 371 | 0 |
 | `bitbox02-firmware` | BitBox (Shift Crypto) | `ae548ef4e40f` | 3180 | 430 | 242 | 0 |
-| `agave` | Anza (Solana) | `7700cb3128c1` | 1288 | 211 | 113 | 0 |
+| `agave` | Anza (Solana) | `f38fae587587` | 1336 | 216 | 128 | 0 |
 | `nitro` | Offchain Labs (Arbitrum) | `ccc5c828d9ea` | 1008 | 170 | 26 | 0 |
 | `jade` | Blockstream (Jade) | `2e8bb010d910` | 759 | 160 | 117 | 0 |
 | `librustzcash` | Electric Coin Company (Zcash) | `8672a4b2d60f` | 333 | 144 | 23 | 0 |
@@ -1112,7 +1160,7 @@ none.
 | `orchard` | Electric Coin Company (Zcash) | `616a669df8c9` | 46 | 64 | 40 | 0 |
 | `halo2` | Electric Coin Company (Zcash) | `3442dd33754a` | 99 | 62 | 44 | 0 |
 | `openpgpjs` | OpenPGP.js project | `8bc35df48879` | 108 | 62 | 32 | 6 |
-| `cairo` | StarkWare | `68a61f6c6251` | 673 | 61 | 25 | 0 |
+| `cairo` | StarkWare | `68a61f6c6251` | 672 | 61 | 25 | 0 |
 | `metamask-extension` | MetaMask (Consensys) | `d2db7ee9a19b` | 4856 | 60 | 14 | 0 |
 | `sapling-crypto` | Electric Coin Company (Zcash) | `88a7946b4a30` | 37 | 56 | 39 | 0 |
 | `frost` | Zcash Foundation | `0966bd1529aa` | 60 | 53 | 30 | 0 |
@@ -1194,14 +1242,14 @@ that is the most useful message I can get — the two corrections above both beg
 
 Подписанные комплекты аудита (61) по **53 кодовым базам**: машиночитаемая инвентаризация
 криптографических примитивов — какой алгоритм, где, для чего, и что с ним делает квантовый компьютер. Всего
-**4 565 строк инвентаризации**, из них **2 303 ломает алгоритм Шора**, и **30 уже
-постквантовых**; разобрано **31 323 файла**.
+**4 570 строк инвентаризации**, из них **2 318 ломает алгоритм Шора**, и **30 уже
+постквантовых**; разобрано **31 370 файлов**.
 
 Каждый комплект привязан к коммиту апстрима, несёт подпись Ed25519 и CBOM в формате CycloneDX и сделан до того,
 как кто-либо за это заплатил. Смысл публикации в том, что ни одной цифре выше верить не нужно.
 
 **CBOM.** `cbom.cdx.json` в каждом комплекте — инвентарь этого аудита в формате CycloneDX 1.7. Файлов 81, компонентов в
-них 2 108, мест в коде 6 887. Один компонент — одна вещь: алгоритм с набором параметров, протокол, сертификат, ключ
+них 2 101, мест в коде 6 883. Один компонент — одна вещь: алгоритм с набором параметров, протокол, сертификат, ключ
 или библиотека с адресом пакета. Места лежат в `evidence.occurrences`. Компонент означает, что код называет алгоритм, а
 не что программа им пользуется. Движок, который читает код, не опубликован; файлы CBOM открыты под лицензией MIT.
 25 декабря 2026 года все они записаны заново из сохранённых инвентарей, а комплекты подписаны заново; отчётов это не
@@ -1224,6 +1272,27 @@ NIST для ML-DSA-65) и сверяет ключ с `PUBLIC-KEY-MLDSA.pem` в �
 строки ECDH в `metamask-extension` (импорт `eciesjs`): итог стал таким — строк 3 989, по Шору
 1 947 (было 3 988 и 1 946). Тем же переаудитом заменён `arc-node` — один комплект в обоих исследованиях: пакетов 1 000 → 1 993, находок по бюллетеням 30 → 37; 37 строк своего кода и 12 по Шору, которые цитируют исследования, тогда не изменились (их меняет поправка 19 ноября). Последним на прежнем пределе
 оставался `audits/nitro`, до перевыпуска 29 декабря.
+
+**Исправление 29 декабря: серьёзные бюллетени, которые не относятся к делу, и неверный коммит `agave`.** Отчёт перечисляет
+опубликованные бюллетени каждой версии пакета из lock-файлов с той оценкой, которую дала база. Касаются ли они проекта — отдельный
+вопрос, и восемь отчётов по проектам на Rust оставили его открытым для 40 из 42 бюллетеней с оценкой «критическая» или «высокая».
+Теперь каждый прочитан рядом с кодом аудированного коммита: **36 из 42 к проекту не относятся**, среди них все 5 критических.
+Из этих 36 бюллетеней 4 касаются пакетов, которых нет ни в одной сборке: Cargo записывает в `Cargo.lock` и необязательный пакет, если его называет одна лишь слабая
+опция; движок 1.62.3 сверяет опции с индексом crates.io и помечает такие бюллетени. Ещё 32 касаются функций, которые проект не
+вызывает или не собирает: `zip` в `cairo`, `rage` и `foundry`, DNSSEC из `hickory` в `arc-node`, списки отзыва сертификатов в
+`librustzcash` и `zingolib`. Открытыми остаются 6: четыре в `arc-node` (`libp2p-quic` 0.13.0, `quinn-proto` 0.11.15 и два в `yamux`
+0.13.8; в его версии 0.9.0 от 3 декабря их уже нет) и два в `scroll` (`klauspost/compress` 1.17.9 и `golang-jwt` 4.5.0). Открытый
+означает, что версия из lock-файла затронута и здесь это ничем не опровергнуто; он не означает, что проект можно атаковать.
+Комплекты сделаны заново на тех же коммитах, инвентаризация не изменилась ни на строку.
+
+Отчёт по валидатору Solana называл коммит `7700cb3128c1` репозитория `anza-xyz/agave`. Это последний коммит `solana-labs/solana` —
+архивного репозитория, от которого `agave` отделился, и код в нём — от 22 марта 2024 года. GitHub показывает его под обоими именами,
+потому что форк делит коммиты с оригиналом. Ошибка сделана здесь 25 октября, и каждый перевыпуск её повторял. Теперь отчёт сделан по
+ветке master от 24 декабря 2026 года, `f38fae587587`: строк инвентаризации 211 → **216**, по Шору 113 → **128**, высоких находок 4 → **0**.
+Постквантовых алгоритмов в валидаторе нет ни в старом коде, ни в сегодняшнем. Остальные цифры по `agave` в текстах до 29 декабря 2026 года
+относятся к коду марта 2024 года. Коммиты остальных отчётов проверены: каждый стоит в ветке или теге своего проекта. Итог портфеля:
+строк 4 565 → **4 570**, по Шору 2 303 → **2 318**. Таблицы — в английском разделе, все причины — в
+[reports/CORRECTION-2026-12-29.md](reports/CORRECTION-2026-12-29.md).
 
 **Перевыпуск 29 декабря: `nitro` и семь серьёзных находок, которые не подтвердились.** Отчёт по `nitro`, стоявший
 здесь с 28 октября, сделан движком 1.2.0. Из 9 его критических и высоких находок не подтвердились 7. Четыре были неверны сами по себе: уведомление о том, что пакет
