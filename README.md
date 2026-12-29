@@ -1054,7 +1054,8 @@ the tool to what git actually does with `update = none`.
   out of date after the next attestation, and a signer restored from it may sign a second message for the same slot or
   epoch. The tool says which copy is behind and by how much, and shows signatures that contradict each other. It reads
   the exports all clients make (EIP-3076) and the own records of Lighthouse, Nimbus, Teku, Grandine and
-  Prysm's minimal store, and text dumps (`pg_dump`) of the PostgreSQL database behind Web3Signer.
+  Prysm's minimal store, and text dumps (`pg_dump`) of the PostgreSQL database behind Web3Signer (tried on the real
+  Web3Signer 26.12.0 with made-up keys).
 - **The leanXMSS keys drafted to replace them.** Such a key signs once at each leaf of a tree; two different messages on
   one leaf can make its signatures forgeable. The tool finds a second keystore, an old export or a run on a test network
   that a signer cannot see by itself.

@@ -71,7 +71,7 @@ from operator import itemgetter
 from pathlib import Path
 from typing import Any, NamedTuple
 
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 SIZE_MAX = 256 * 1024 * 1024  # a larger file is named, not read, unless it is a database or a dump, which is read row by row
 # What may hold keys and histories but is not opened here. Backups are mostly kept like this, and silence about them would
 # look like an answer.
@@ -637,7 +637,8 @@ def last_epochs(signed: list[History]) -> dict[str, str]:
 
 
 def history_notes(signed: list[History]) -> list[str]:
-    """What each slashing-protection history of today's keys says by itself: the day it ends, and keys that signed elsewhere."""
+    """What each slashing-protection history of today's keys says by itself: the day it ends, keys it knows nothing about, and keys
+    that signed elsewhere."""
     roots: dict[str, set[str]] = defaultdict(set)
     for h in signed:
         if not h.leanxmss:
@@ -654,6 +655,13 @@ def history_notes(signed: list[History]) -> list[str]:
         out.append("watermarks above the last signature: " + _listed([f"{f}: epoch {min(marks):,}, keys: {len(marks):,}" for f, marks in raised.items()],
                                                                      between="; ")
                    + ". A signer restored from such a file refuses to sign anything earlier")
+    blank: dict[str, int] = defaultdict(int)
+    for h in signed:
+        if not (h.leanxmss or h.blocks or h.votes) and max(h.floor) < 0:
+            blank[h.file] += 1
+    if blank:
+        out.append("keys listed without a single signature: " + _listed([f"{f}: {n:,}" for f, n in blank.items()], between="; ")
+                   + ". A signer restored from such a file refuses nothing for them, which is right only for a key that has never signed")
     if several := sum(1 for seen in roots.values() if len(seen) > 1):
         out.append(f"BLS keys with a history on more than one network: {several}. A BLS key allows that, a leanXMSS key does not: its "
                    "leaves are used up on every network it signs on")

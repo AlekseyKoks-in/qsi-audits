@@ -117,11 +117,11 @@ In registration requests, before they are sent:
 | A sweep threshold outside 32 to 8,192 ETH, a VRF root of zero, or a consolidation target without room for what is moved into it | medium |
 
 Notes, not findings: the day each slashing-protection history ends; a Web3Signer watermark set above the last signature,
-which keeps a restored signer from signing what it has forgotten; today's BLS keys that are in more than one keystore
-file, that are missing from these histories or that have no registration request here; the numbers of an operator's keys at
-Lido without a request that would go through; which proofs were verified and for which network, and which could not be; the
-sweep thresholds asked for; leanXMSS keys without a signing history; histories that only one signer can import; keys that
-run out of leaves.
+which keeps a restored signer from signing what it has forgotten; keys that a history lists without a single signature, for
+which a signer restored from it refuses nothing; today's BLS keys that are in more than one keystore file, that are missing
+from these histories or that have no registration request here; the numbers of an operator's keys at Lido without a request
+that would go through; which proofs were verified and for which network, and which could not be; the sweep thresholds asked
+for; leanXMSS keys without a signing history; histories that only one signer can import; keys that run out of leaves.
 
 Two copies of a leanXMSS key are not reported when the files reserve a separate leaf range for each signer, as EIP-8310
 allows.
@@ -197,8 +197,10 @@ of 2,000 keys takes a second or two, and half a minute where Python's OpenSSL ha
 The part that reads PostgreSQL dumps was also tried on the real thing: a server of version 16 with the tables that
 Web3Signer's migrations define, dumped by `pg_dump` and `pg_dumpall` in 18 forms, among them INSERT commands, quoted
 names, rows without tables, several databases, gzip and an archive turned into text. Each dump gave back exactly the
-signatures that had been put in. Web3Signer itself was not run. A dump of 10,000 validators over 360 epochs (342 MB) is
-read in eight seconds on a desktop computer.
+signatures that had been put in. On 29 December 2026 Web3Signer 26.12.0 itself was run too, with eight made-up keys and
+without internet access. It signed 360 attestations and 37 blocks. Its database, dumped in four forms, and its own export
+gave back exactly these; a dump made after it had removed old records gave back what was left. One of these dumps is in
+[`web3signer/`](web3signer/), with the numbers `leafcheck` should find in it. A database from an operator has not been tried. A dump of 10,000 validators over 360 epochs (342 MB) is read in eight seconds on a desktop computer.
 
 The comparison of slashing-protection histories was also run over the 38 shared examples Ethereum clients use to test
 their imports (eth-clients/slashing-protection-interchange-tests). It accuses no history that the examples call sound.
@@ -207,4 +209,5 @@ Where they let a client refuse to be on the safe side, for want of a signing roo
 ## Licence
 
 MIT, see `LICENSE`. The bytecode in `eip8483.json` is from EIP-8483 and the proofs in `eip8483_proofs.json` are from
-ethstaker-deposit-cli; the copyright of both is waived via CC0.
+ethstaker-deposit-cli; the copyright of both is waived via CC0. The tables and functions in
+`web3signer/test-keys-26.12.0.sql` are Web3Signer's, under the Apache License 2.0.

@@ -325,6 +325,21 @@ class LeafcheckTest(unittest.TestCase):
         self.assertIn(f"keys: 1 (0x{hexes(3, 96)[:8]}…)", out)
         self.assertIn("signing histories 2,", out)
 
+    def test_the_database_of_a_real_web3signer(self):
+        """web3signer/: what Web3Signer 26.12.0 itself wrote for eight made-up keys, against the numbers of that trial."""
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web3signer", "test-keys-26.12.0.sql")
+        if not os.path.exists(path):
+            self.skipTest("the folder web3signer is not beside this file")
+        with open(path, "rb") as fh:
+            start = fh.read(65536)
+        found, unread = leafcheck.signing_records(path, "w3s.sql", start)
+        self.assertEqual((sorted((len(h.blocks), len(h.votes)) for h in found), unread), ([(0, 0)] + [(0, 60)] * 3 + [(1, 0)] + [(12, 60)] * 3, []))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(leafcheck.main([path]), 0)
+        self.assertIn("slashing-protection history: test-keys-26.12.0.sql: epoch 427,059 (2026-02-11).", out.getvalue())
+        self.assertIn("without a single signature: test-keys-26.12.0.sql: 1.", out.getvalue())
+
     def test_a_dump_with_something_missing_is_named(self):
         new = [(100, 1), (900, 2)], [(8, 9, 1), (28, 29, 3)]
         whole = pg_dump(*new)
@@ -353,6 +368,15 @@ class LeafcheckTest(unittest.TestCase):
         said = "watermarks above the last signature: w3s.sql: epoch 497,972, keys: 1. A signer restored from such a file refuses"
         self.assertIn(said, self.run_on({"w3s.sql": pg_dump(*new, floor=(15_935_104, 497_972, 497_972))})[1])
         self.assertNotIn("watermarks", self.run_on({"w3s.sql": pg_dump(*new, floor=(900, 28, 29))})[1])
+
+    def test_a_key_without_any_signature_is_noted(self):
+        """An empty list says that the key has not signed yet: whoever restores a signer from the file has to know that it is so."""
+        new = signed([(900, 2)], [(28, 29, 3)], hexes(3, 96))
+        both = {**new, "data": new["data"] + signed([], [], hexes(4, 96))["data"]}
+        code, text = self.run_on({"a.json": both, "b.json": new})
+        self.assertIn("keys listed without a single signature: a.json: 1. A signer restored from such a file refuses nothing for them", text)
+        self.assertEqual((code, text.count("without a single signature")), (0, 1))
+        self.assertNotIn("without a single signature", self.run_on({"b.json": new})[1])
 
     def test_a_dump_beyond_the_limit_keeps_the_newest_signatures(self):
         with mock.patch.object(leafcheck, "SIGNATURES_MAX", 20):
