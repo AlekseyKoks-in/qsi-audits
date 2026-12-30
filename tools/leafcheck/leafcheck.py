@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""leafcheck: do the files of one validator key contradict each other, and would its registration be accepted?
+"""leafcheck: do the files of one validator key contradict each other, and is the right key registered for the fork?
 
     python3 leafcheck.py DIR [DIR ...]            the full report, for you: it names files
     python3 leafcheck.py --counts DIR [DIR ...]   counts only, safe to share: no file, key or host name
@@ -22,14 +22,22 @@ with each other, with the keystores and with the signing histories. A node opera
 knows the validators only by the numbers of their keys (LIP-46): with the operator's list of keys beside the call, the tool
 checks each proof against the key that has the number, and names the keys that no call covers.
 
+A transaction that succeeds does not show that a request counts. After sending, save the contract's log from your own node
+(save_log.py beside this file does it) and put it beside the other files: the tool replays the log by the rules of the
+consensus layer and says for each of your validators whether its last record names the key that your signer holds, whether
+somebody else has sent another one, and which validators have none.
+
 One file, Python 3.9 or later, standard library only. It opens files for reading, never asks for a password, decrypts
 nothing, writes nothing and opens no network connection. Exit code: 0 nothing found, 1 something found, 2 not run.
 
-Formats, as they stood on 28 December 2026 (the first five are drafts or a pre-release and may change):
+Formats, as they stood on 30 December 2026 (the first six are drafts or a pre-release and may change):
 
 * EIP-8483 as changed on 26 December 2026, and as it was before for the developer networks that still have those
   contracts: calldata of 2,394, 2,352 or 128 bytes in hexadecimal, wherever it is written: the pq_registration_data file
   of ethstaker-deposit-cli, a Safe batch, a Foundry broadcast, a multiSend or Multicall3 call, JSON, CSV or plain text
+* the log of EIP-8483's two contracts, however long: the file of save_log.py, an answer to eth_getLogs, what cast logs prints
+  with or without --json, or an answer of Etherscan's API. To know whose requests count and which validators have started
+  to exit, a beacon node's answer to /eth/v1/beacon/states/finalized/validators, or the validators' deposit data
 * LIP-46 as proposed on 28 December 2026: calls to registerPQMaterial of a staking module's adapter, written out in the same
   places, and a node operator's keys by number: an answer of Lido's Keys API, or the hexadecimal text that the staking
   module returns for getSigningKeys from key 0 on
@@ -66,13 +74,16 @@ import zlib
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field, replace
+from functools import partial
 from itertools import groupby
 from operator import itemgetter
 from pathlib import Path
 from typing import Any, NamedTuple
 
-__version__ = "0.5.2"
-SIZE_MAX = 256 * 1024 * 1024  # a larger file is named, not read, unless it is a database or a dump, which is read row by row
+__version__ = "0.6.0"
+SIZE_MAX = 256 * 1024 * 1024  # a larger file is named, not read, unless it is a database, a dump or a log, which is read bit by bit
+LOG_ONLY = 16 * 1024 * 1024  # a log above this size is not also searched for requests: no broadcast file is as large
+UTF_16 = (b"\xff\xfe", b"\xfe\xff")  # what ">" of Windows PowerShell writes
 # What may hold keys and histories but is not opened here. Backups are mostly kept like this, and silence about them would
 # look like an answer.
 CLOSED = {
@@ -1710,11 +1721,11 @@ def _request_networks(rs: list[Request], held: list[Keystore], logs: list[Histor
     return [_problem("networks", rs, f"{place}: {where}", seen.values())]
 
 
-def left_out(asked: list[Request], lists: list[KeyList]) -> list[tuple[KeyList, list[int]]]:
+def left_out(asked: list[Request], lists: list[KeyList], registered: Iterable[str] = ()) -> list[tuple[KeyList, list[int]]]:
     """For every list with a key that is asked for here: the numbers of its keys with a deposit whose request is missing or
-    would be refused, alone or with the call it is in."""
+    would be refused, alone or with the call it is in. ``registered`` are BLS keys that the contract's log shows as done."""
     fail = {r.call for r in asked if r.stops or (r.number is not None and (_sent(r) or (r.made and _proof(r))))}
-    sent = {r.owner for r in asked if r.kind == CONSOLIDATION or (r.made and r.networks and r.call not in fail)}
+    sent = {*registered, *(r.owner for r in asked if r.kind == CONSOLIDATION or (r.made and r.networks and r.call not in fail))}
     here = {r.owner for r in asked}
     once = {frozenset(keys.keys.items()): keys for keys in reversed(lists) if keys.numbered and not here.isdisjoint(keys.keys.values())}
     return [(keys, [n for n, key in sorted(keys.keys.items()) if key not in sent and n not in keys.unused]) for keys in reversed(once.values())]
@@ -1731,8 +1742,10 @@ def _numbers(numbers: list[int]) -> str:
     return _and("-".join(str(n) for n in run) for run in runs)
 
 
-def request_notes(asked: list[Request], signed: list[History], lists: Iterable[KeyList] = ()) -> tuple[list[str], list[str]]:
-    """What was checked, and what these files cannot answer."""
+def request_notes(asked: list[Request], signed: list[History], lists: Iterable[KeyList] = (), told: str = "",
+          registered: Iterable[str] = ()) -> tuple[list[str], list[str]]:
+    """What was checked, and what these files cannot answer. ``told``: what else is here from the chain, the "state" of these
+    validators or the contract's "log"."""
     lists = list(lists)
     known = [r for r in asked if r.kind]
     proved = [r for r in known if r.networks]
@@ -1760,12 +1773,13 @@ def request_notes(asked: list[Request], signed: list[History], lists: Iterable[K
                        if any(r.threshold == SWEEP_MAX and not r.former for r in known) else ""))
     if former := sum(1 for r in known if r.former):
         done.append(f"{former} request(s) are built for the contracts of the draft before 26 December 2026; those since then refuse them")
-    left = ["whether the network has the contract at that address, and whether each validator exists, has not started to exit, has 0x01 or "
-            "0x02 credentials and sends the request from its withdrawal address was not checked: that is on the chain, not in these files"] if direct else []
+    left = ["whether the network has the contract at that address, and whether each " + ("request is sent from its validator's withdrawal address"
+            if told else "validator exists, has not started to exit, has 0x01 or 0x02 credentials and sends the request from its withdrawal address")
+            + " was not checked: that is on the chain, not in these files"] if direct and told != "log" else []
     if known:
         left.append("when registration ends is not known yet: by a draft (EIP-8588) the contracts close at a time still to be set, and a "
                     "request that waits in the queue then is lost without an error")
-    if called:
+    if called and told != "log":
         left.append("whether a call to an adapter of Lido comes from the operator's owner address or the registrant named there, before the "
                     "adapter is paused, and whether each validator has a deposit and has not started to exit was not checked: that is on the chain")
     placed = {(n, key) for keys in lists if keys.numbered for n, key in keys.keys.items()}
@@ -1776,7 +1790,7 @@ def request_notes(asked: list[Request], signed: list[History], lists: Iterable[K
         if n:
             left.append(f"{n} registration(s) {what}. Put the operator's list of keys beside the call, as Lido's Keys API gives it or as "
                         "the staking module returns it for getSigningKeys from key 0 on")
-    for keys, missing in left_out(asked, lists):
+    for keys, missing in left_out(asked, lists, registered):
         if missing:
             whose = f" of operator {keys.operator}" if keys.operator is not None else ""
             left.append(f"{keys.file}: {len(missing)} of {len(keys.keys) - len(keys.unused)} keys{whose} have no registration request here that "
@@ -1805,6 +1819,506 @@ def _count(rs: list[Request]) -> str:
                      for kind in (VALIDATOR, BUILDER, CONSOLIDATION) if kinds[kind]) or "none that can be read"
 
 
+# --- the log of the registration contract ----------------------------------------------------------------------
+
+# Sender 20 bytes, BLS key 48, key data 80 and sweep threshold 2; for a builder the leanXMSS key of 40 bytes instead of the last two.
+LOGGED = {300: VALIDATOR, 216: BUILDER}
+STAYS = 2**64 - 1  # the exit epoch of a validator that has not started to exit
+
+_OBJECT = re.compile(r"\{[^{}]*\}")
+_OBJECT_MAX = 1 << 20  # characters; an entry of a log has less than a thousand
+_ENTRY = "- address:"  # how each entry begins in what cast prints without --json
+# One expression for each field: they are looked for a million times, and one that begins with a word is found quickly.
+_FIELDS = {name: re.compile(name + r"""["']?\s*:\s*["']?([^"'\s,}\]]*)""")
+           for name in ("address", "blockNumber", "data", "logIndex", "removed", "pubkey", "withdrawal_credentials", "exit_epoch")}
+_NO_TOPICS = re.compile(r"""topics["']?\s*:\s*\[\s*\]""")
+_LOG_ENTRY = re.compile(r"""\bdata["']?\s*:\s*["']?0x[0-9a-fA-F]{40}[89abAB](?:[0-9a-fA-F]{259}|[0-9a-fA-F]{175})(?![0-9a-fA-F])""")
+_LOG_HEAD = re.compile(r'"(chainId|fromBlock|toBlock)"\s*:\s*"?(\w+)')
+_RECEIPT = '"logsBloom"'  # of a transaction: its records are real, but it is no log that could show what is missing
+_CREDENTIALS_FIELD = '"withdrawal_credentials"'
+
+Who = tuple[str, str]  # a role and a BLS key
+
+# What is said about a record.
+_SAYS = {
+    "blocks": "blocks {first:,} to {last:,}",
+    "elsewhere": "it was sent to 0x{contract}, an address the fork does not read",
+    "sender": "it was sent by 0x{sender}, and the validator's withdrawal address is 0x{address}",
+    "credentials": "the validator has 0x00 withdrawal credentials",
+    "taken": "its key was registered before for another validator, in block {block:,}",
+    "itself": "it consolidates the validator into itself",
+    "target": "the target of the consolidation had not registered a key for itself by then",
+    "ignored": "{name}: the record of block {block:,} does not count: {why}{rest}",
+    "still": "; the one of block {block:,} still does",
+    "missing": "{n:,} validator(s) or builder(s) without a record in the log ({blocks}): {names}",
+    "foreign": "{name}: the last record, of block {block:,} and sent by 0x{sender}, names a key that none of these files holds{rest}",
+    "moves": ("{name}: the last record, of block {block:,} and sent by 0x{sender}, moves the validator into 0x{target}…, which none of "
+              "these files asks for{rest}"),
+    "unheld": ("{name}: the last record, of block {block:,}, names a key that is here only in a request: no keystore or signing history "
+               "here holds it, and {spare:,} key(s) that they do hold are registered for nobody"),
+    "replaced": "; it replaced the one of block {block:,}, which agrees with them",
+    "values": "{name}: the record of block {block:,} has {what}",
+    "root": "another VRF root than the request",
+    "threshold": "a sweep threshold of {got:,} ETH, the request {meant:,}",
+    "exits": "{place}: its validator has started to exit",
+    "target_exits": "{place}: its target has started to exit",
+    "no_address": "{place}: its validator has 0x00 withdrawal credentials, so no address can send the request",
+}
+
+
+def _say(text: str, /, **values: Any) -> str:
+    return _SAYS[text].format(**values)
+
+
+def _found(kind: str, files: Iterable[str], said: str, keys: int = 1) -> Problem:
+    return Problem(kind, tuple(dict.fromkeys(files)), said, keys=keys)
+
+
+class LogRecord(NamedTuple):
+    """A request that the contract took, as its log holds it."""
+
+    file: str
+    block: int
+    at: int  # its place among all logs of the block
+    contract: str
+    sender: str
+    role: str  # VALIDATOR or BUILDER
+    owner: str  # the BLS key it is for
+    key: str = ""  # the leanXMSS key, "" for a consolidation
+    vrf_root: str = ""
+    target: str = ""
+    threshold: int = 0
+
+    @property
+    def who(self) -> Who:
+        return self.role, self.owner
+
+
+class Own(NamedTuple):
+    """What the other files hold: the things of the owner that the log is compared with."""
+
+    asked: list[Request]
+    held: list[Keystore] = []
+    signed: list[History] = []
+    lists: list[KeyList] = []
+    bls: Iterable[str] = ()  # the BLS keys of the keystores
+
+    def signers(self) -> set[str]:
+        """The leanXMSS keys that a signer has: a request alone does not say that. A keystore may leave its public key out."""
+        return {key for key in (*(k.key for k in self.held), *(h.key for h in self.signed if h.leanxmss)) if len(key) == 80}
+
+    def keys(self) -> set[str]:
+        return self.signers() | {r.key for r in self.asked if len(r.key) == 80}
+
+    def validators(self) -> dict[str, str]:
+        """The BLS keys whose validators should be registered, each with its number in an operator's list if there is one."""
+        out = dict.fromkeys(self.bls, "")
+        for keys in self.lists:
+            out.update({key: f"{keys.file}, key {n}" if keys.numbered else "" for n, key in keys.keys.items() if n not in keys.unused})
+        return out
+
+    def once(self) -> set[str]:
+        """The BLS keys that a signing history names: of validators that may have left long ago."""
+        return {h.key for h in self.signed if not h.leanxmss}
+
+
+class Standing(NamedTuple):
+    """A validator as a beacon node or its own deposit data describes it."""
+
+    address: str  # its withdrawal address, "" with 0x00 credentials
+    leaves: bool = False  # it has started to exit
+    live: bool = False  # said by a beacon node: deposit data knows nothing of an exit
+
+
+# --- the files of the log --------------------------------------------------------------------------------------------------
+
+def holds_log(text: str) -> bool:
+    """Whether a file has records of the contract or says where validators withdraw to; the beginning of a long one is enough."""
+    return _CREDENTIALS_FIELD in text or _LOG_ENTRY.search(text) is not None or ('"logs"' in text[:4000] and len(_head(text)) == 3)
+
+
+def _head(text: str) -> dict[str, int]:
+    """The network and the blocks that a saved log begins with, if it was saved by the script that comes with leafcheck."""
+    named = {name: _whole(value) for name, value in _LOG_HEAD.findall(text[:4000])}
+    return {name: value for name, value in named.items() if value is not None}
+
+
+def pieces(chunks: Iterable[str]) -> Iterator[str]:
+    """The innermost objects of a JSON text, or the entries of a log that cast printed as text, one at a time however long it is."""
+    rest, printed = "", None
+    for chunk in chunks:
+        rest += chunk
+        if printed is None:
+            if len(rest.lstrip()) < len(_ENTRY):
+                continue
+            printed = rest.lstrip().startswith(_ENTRY)
+            rest = "\n" + rest.lstrip() if printed else rest
+        if printed:
+            *entries, rest = rest.split("\n" + _ENTRY)
+            yield from ("address:" + entry for entry in entries if entry)
+            rest = "\n" + _ENTRY + rest
+            continue
+        end = 0
+        for m in _OBJECT.finditer(rest):
+            end = m.end()
+            yield m.group()
+        opened = rest.rfind("{", end)
+        rest = rest[opened:] if 0 <= opened and len(rest) - opened <= _OBJECT_MAX else ""
+    if printed:
+        yield "address:" + rest[1 + len(_ENTRY):]
+
+
+@dataclass
+class RegistrationLog:
+    """What the files hold about these BLS and leanXMSS keys, of the contract's log and of the validators' own state."""
+
+    validators: frozenset[str]
+    keys: frozenset[str]
+    records: dict[tuple[int, int, str], LogRecord] = field(default_factory=dict)
+    standing: dict[str, Standing] = field(default_factory=dict)
+    read: dict[str, int] = field(default_factory=dict)  # file -> how many records of any validator it has
+    sent_to: Counter[tuple[str, str]] = field(default_factory=Counter)  # role and contract of all of these
+    covered: dict[int, list[tuple[int, int]]] = field(default_factory=lambda: defaultdict(list))  # network -> blocks that a file says it has searched
+    seen: list[int] = field(default_factory=list)  # the first and the last block with a record, for each file that does not say it
+    chains: dict[int, None] = field(default_factory=dict)
+    whole: bool = False  # a file is a log from its beginning to its end, not only the receipt of some transactions
+    cut: list[str] = field(default_factory=list)  # files that stop in the middle of an entry
+
+    def take(self, file: str, chunks: Iterable[str]) -> None:
+        start, end, receipt, count, low, high = "", "", False, 0, 0, 0
+
+        def watched() -> Iterator[str]:
+            nonlocal start, end, receipt
+            for chunk in chunks:
+                start += chunk if len(start) < 4000 else ""
+                receipt = receipt or _RECEIPT in end + chunk
+                end = (end + chunk)[-100:]
+                yield chunk
+
+        for piece in pieces(watched()):
+            digits = _value(piece, "data")[2:].lower()
+            role = LOGGED.get(len(digits))
+            if role is None:
+                self._validator(piece)
+                continue
+            block = _place(_value(piece, "blockNumber"))
+            if block is None or digits[40] not in "89ab" or _value(piece, "removed") == "true" or not _NO_TOPICS.search(piece):
+                continue
+            count += 1
+            low, high = (min(low, block), max(high, block)) if count > 1 else (block, block)
+            contract, owner, data = _value(piece, "address")[2:].lower(), digits[40:136], digits[136:]
+            self.sent_to[role, contract] += 1
+            if owner not in self.validators and data[:80] not in self.keys:
+                continue
+            at = _place(_value(piece, "logIndex"))
+            kept = LogRecord(file, block, count if at is None else at, contract, digits[:40], role, owner)
+            if role == BUILDER:
+                kept = kept._replace(key=data)
+            elif data[:64] == "0" * 64:
+                kept = kept._replace(target=data[64:160])
+            else:
+                kept = kept._replace(key=data[:80], vrf_root=data[80:160], threshold=int.from_bytes(
+                    bytes.fromhex(data[160:]), "little" if contract in FORMER else "big"))
+            self.records.setdefault((block, kept.at, contract), kept)
+        head = _head(start)
+        if cut := start.lstrip()[:1] in ("{", "[") and end.rstrip()[-1:] not in ("}", "]"):
+            self.cut.append(file)
+        if len(head) == 3:
+            self.chains[head["chainId"]] = None
+        if len(head) == 3 and not cut:
+            self.covered[head["chainId"]].append((head["fromBlock"], head["toBlock"]))
+        elif count:
+            self.seen += [low, high]
+        else:
+            return
+        self.read[file] = count
+        self.whole = self.whole or not (receipt or cut)
+
+    def _validator(self, piece: str) -> None:
+        key = _value(piece, "pubkey").removeprefix("0x").lower()
+        credentials, exits = _value(piece, "withdrawal_credentials").removeprefix("0x").lower(), _value(piece, "exit_epoch")
+        if key not in self.validators or len(credentials) != 64:
+            return
+        live = bool(exits)
+        # 0x00 credentials in deposit data may have been changed since, the other kinds keep their address.
+        address = credentials[24:] if credentials[:2] in ("01", "02", "03") else ""
+        if live or (address and key not in self.standing):
+            self.standing[key] = Standing(address, live and _place(exits) != STAYS, live)
+
+    def contract(self, role: str) -> str:
+        """The address whose requests the fork reads: the draft's, or on a network that has another one the address with the most records."""
+        ours = VALIDATORS if role == VALIDATOR else BUILDERS
+        there = Counter({contract: n for (kind, contract), n in self.sent_to.items() if kind == role})
+        return ours if ours in there or not there else there.most_common(1)[0][0]
+
+    def tells_of(self, asked: Iterable[Request]) -> bool:
+        """For each request, whether a beacon node's answer describes its validator."""
+        return all(s is not None and s.live for s in (self.standing.get(r.owner) for r in asked if r.kind in (VALIDATOR, CONSOLIDATION)))
+
+    def blocks(self) -> list[tuple[int, int]]:
+        """The first and the last block of each network's log, and of records in files that do not say what they cover."""
+        spans = [(min(a for a, _ in found), max(b for _, b in found)) for found in self.covered.values()]
+        others = [n for n in self.seen if not any(a <= n <= b for a, b in spans)]
+        return spans + ([(min(others), max(others))] if others or not spans else [])
+
+    def gaps(self) -> list[tuple[int, int]]:
+        """The blocks between the saved logs of one network that none of them covers."""
+        merged = [merge(found) for found in self.covered.values()]
+        return [(found[i - 1][1] + 1, found[i][0] - 1) for found in merged for i in range(1, len(found))]
+
+    def complete(self) -> bool:
+        """Whether a request without a record in these files has none in the contract's log either."""
+        return self.whole and not self.gaps()
+
+
+def _value(piece: str, name: str) -> str:
+    m = _FIELDS[name].search(piece)
+    return m.group(1) if m else ""
+
+
+def _place(value: str) -> int | None:
+    try:
+        return int(value[2:] or "0", 16) if value[:2] == "0x" else int(value)  # Etherscan writes the first log of a block as "0x"
+    except ValueError:
+        return None
+
+
+def read_logs(files: dict[str, Callable[[], Iterable[str]]], own: Own) -> RegistrationLog:
+    """``files`` gives the text of each file in pieces, as often as it is asked."""
+    log = RegistrationLog(frozenset([*own.validators(), *own.once(), *(key for r in own.asked for key in (r.owner, r.target) if key)]),
+                          frozenset(own.keys()))
+    for file, chunks in files.items():
+        log.take(file, chunks())
+    # The targets of consolidations, and validators that only a key in these files points to: whatever else was sent for them.
+    more = frozenset(key for r in log.records.values() for key in (r.owner, r.target) if key) - log.validators
+    if more:
+        others = RegistrationLog(more, frozenset())
+        for file, chunks in files.items():
+            others.take(file, chunks())
+        log.records = {**others.records, **log.records}
+        log.standing = {**others.standing, **log.standing}
+    return log
+
+
+# --- the rules of the consensus layer ---------------------------------------------------------------------------
+
+def _replay(log: RegistrationLog) -> tuple[dict[Who, dict[str, LogRecord]], dict[Who, list[tuple[LogRecord, str, str]]]]:
+    """The registration in force for each validator and builder, and the records that count for nothing, each with the reason.
+
+    Only the validator's withdrawal address can register it. As long as that is not known, the last record of every sender stands."""
+    now: dict[Who, dict[str, LogRecord]] = defaultdict(dict)
+    dropped: dict[Who, list[tuple[LogRecord, str, str]]] = defaultdict(list)
+    users: dict[Who, dict[tuple[str, str], LogRecord]] = defaultdict(dict)  # a role and a leanXMSS key -> who has it registered now
+    contracts = {role: log.contract(role) for role in (VALIDATOR, BUILDER)}
+    for _, r in sorted(log.records.items()):
+        if reason := _refused(r, now, users[r.role, r.key], log.standing.get(r.owner), contracts[r.role]):
+            dropped[r.who].append((r, *reason))
+            continue
+        if before := now[r.who].get(r.sender):
+            users[r.role, before.key].pop((r.owner, r.sender), None)
+        now[r.who][r.sender] = users[r.role, r.key][r.owner, r.sender] = r
+    return now, dropped
+
+
+def _refused(r: LogRecord, now: dict[Who, dict[str, LogRecord]], users: dict[tuple[str, str], LogRecord], known: Standing | None,
+             contract: str) -> tuple[str, str] | None:
+    if r.contract != contract:
+        return "elsewhere", _say("elsewhere", contract=r.contract)
+    if r.role == VALIDATOR and known:
+        if not known.address:
+            return "credentials", _say("credentials")
+        if known.address != r.sender:
+            return "sender", _say("sender", sender=r.sender, address=known.address)
+    if r.key:
+        if first := next((other for (owner, _), other in users.items() if owner != r.owner), None):
+            return "taken", _say("taken", block=first.block)
+    elif r.target == r.owner:
+        return "itself", _say("itself")
+    elif not any(s.key for s in now.get((VALIDATOR, r.target), {}).values()):
+        return "target", _say("target")
+    return None
+
+
+# --- the log beside the other files -----------------------------------------------------------------------------
+
+class Compared(NamedTuple):
+    problems: list[Problem]
+    done: list[str]  # what was found out
+    left: list[str]  # what these files cannot answer
+    counted: dict[str, int]
+    registered: frozenset[str]  # the BLS keys that have a registration in force, whoever made its key
+
+
+def compare_log(log: RegistrationLog, own: Own) -> Compared:
+    asks: dict[Who, list[Request]] = defaultdict(list)
+    elsewhere = 0
+    for a in own.asked:
+        if a.kind and a.owner:
+            on = set(a.networks) or ({a.chain} if a.chain is not None else set())
+            if on and log.chains and on.isdisjoint(log.chains):
+                elsewhere += 1
+            else:
+                asks[BUILDER if a.kind == BUILDER else VALIDATOR, a.owner].append(a)
+    numbers, keys, signers = own.validators(), own.keys(), own.signers()
+    expected = dict.fromkeys([*asks, *((VALIDATOR, key) for key in numbers), *(r.who for r in log.records.values() if r.key in keys)])
+    mine = dict.fromkeys([*expected, *((VALIDATOR, key) for key in own.once())])
+    if not mine and not keys:
+        return Compared([], [f"registration log: {sum(log.read.values()):,} record(s)"], ["there is nothing to compare the registration log with: no "
+                        "keystore, request or list of keys here names a validator or a leanXMSS key"],
+                        {"records_in_registration_logs": sum(log.read.values()), "validators_looked_up_in_the_log": 0,
+                         "validators_registered_as_these_files_say": 0}, frozenset())
+    now, dropped = _replay(log)
+    spare = signers - {r.key for records in now.values() for r in records.values()} if log.complete() else set()
+    nameless = any(len(k.key) != 80 for k in own.held)
+
+    def name(who: Who) -> str:
+        return asks[who][-1].place if who in asks else numbers.get(who[1]) or f"0x{who[1][:8]}…"
+
+    def agrees(r: LogRecord) -> bool | None:
+        """Whether a record is what these files hold; None when they have no leanXMSS key to compare."""
+        if r.target:
+            return any(a.target == r.target for a in asks[r.who]) if r.who in asks else (VALIDATOR, r.target) in mine
+        return r.key in keys if keys else None
+
+    out: list[Problem] = []
+    state: dict[str, list[Who]] = defaultdict(list)
+    for who in mine:
+        records, lost = now.get(who, {}), [d for d in dropped.get(who, ()) if d[1] != "sender"] or dropped.get(who, [])
+        files = [a.file for a in asks.get(who, ())]
+        if (known := log.standing.get(who[1])) and known.leaves:
+            state["leaves"].append(who)
+        elif not records and lost:
+            r, _, why = lost[-1]
+            state["ignored"].append(who)
+            out.append(_found("not_taken", [r.file, *files], _say("ignored", name=name(who), block=r.block, why=why, rest="")))
+        elif not records:
+            state["missing" if who in expected else "silent"].append(who)
+        else:
+            verdicts = {sender: agrees(r) for sender, r in records.items()}
+            last = _last(records)
+            if all(verdicts.values()):
+                state["agrees"].append(who)
+                # Anyone can send the request again from another address, with other values under the same proof.
+                other = [_other_values(r, asks.get(who, []), name(who)) for r in records.values()]
+                out += _other_values(last, asks.get(who, []), name(who)) if all(other) else []
+                if last.key and last.key not in signers:
+                    state["unheld"].append(who)
+                    if spare and not nameless:
+                        out.append(_found("other_key", [last.file, *files], _say("unheld", name=name(who), block=last.block, spare=len(spare))))
+                if lost and lost[-1][1] != "sender" and ((r := lost[-1][0]).block, r.at) > (last.block, last.at):
+                    out.append(_found("not_taken", [r.file, *files], _say("ignored", name=name(who), block=r.block, why=lost[-1][2],
+                                                                          rest=_say("still", block=last.block))))
+            elif any(verdicts.values()):
+                state["mixed"].append(who)
+            elif None in verdicts.values():
+                state["uncompared"].append(who)
+            else:
+                state["foreign"].append(who)
+                before = [r for r in log.records.values() if r.who == who and r.sender == last.sender and agrees(r)]
+                rest: Any = _say("replaced", block=max(r.block for r in before)) if before else ""
+                said = _say("moves", name=name(who), block=last.block, sender=last.sender, target=last.target[:8], rest=rest) if last.target else \
+                    _say("foreign", name=name(who), block=last.block, sender=last.sender, rest=rest)
+                out.append(_found("other_key", [last.file, *files], said))
+    if state["missing"] and log.complete():
+        out.append(_found("missing", [*log.read, *(a.file for who in state["missing"] for a in asks.get(who, ()))], _say(
+            "missing", n=len(state["missing"]), blocks=_blocks(log),
+            names=_listed([name(who) for who in state["missing"]])), len(state["missing"])))
+    counted = {"records_in_registration_logs": sum(log.read.values()), "validators_looked_up_in_the_log": len(mine) - len(state["leaves"]),
+               "validators_registered_as_these_files_say": len(state["agrees"])}
+    done, left = _notes_on(log, state, now, dropped, name)
+    several = {who: _last(now[who]) for who in state["agrees"] if len({a.key or a.target for a in asks.get(who, ())}) > 1}
+    if places := [next((a.place for a in asks[who] if (a.key or a.target) == (r.key or r.target)), "") for who, r in several.items()]:
+        done.append(f"{len(places):,} validator(s) or builder(s) have several requests here. The last record is of "
+                    + _listed([place or "another key of these files" for place in places]))
+    if elsewhere:
+        left.append(f"{elsewhere:,} request(s) here are for another network than the log")
+    if spare:
+        left.append(f"{len(spare):,} leanXMSS key(s) in keystores or signing histories here are registered for nobody in this log")
+    left.append("the log shows what the contract took. What the consensus layer made of it is in the beacon state, which no endpoint returns yet")
+    return Compared(out, done, left, counted, frozenset(owner for (_, owner), records in now.items() if records))
+
+
+def _blocks(log: RegistrationLog) -> str:
+    return " and ".join(_say("blocks", first=first, last=last) for first, last in log.blocks())
+
+
+def _last(records: dict[str, LogRecord]) -> LogRecord:
+    return max(records.values(), key=lambda r: (r.block, r.at))
+
+
+def _other_values(r: LogRecord, asks: list[Request], name: str) -> list[Problem]:
+    """The proof of possession covers neither the VRF root nor the sweep threshold: a contract that passes requests on, or whoever may use
+    it, can change both. A call to an adapter of Lido does not name the threshold."""
+    same = [a for a in asks if a.key == r.key and r.key]
+    if not same or any(a.vrf_root == r.vrf_root and (a.number is not None or a.threshold == r.threshold) for a in same):
+        return []
+    a = same[-1]
+    what = [_say("root")] if a.vrf_root != r.vrf_root else []
+    if a.number is None and a.threshold != r.threshold:
+        what.append(_say("threshold", got=r.threshold, meant=a.threshold))
+    return [_found("differs", [r.file, a.file], _say("values", name=name, block=r.block, what=" and ".join(what)))]
+
+
+def _notes_on(log: RegistrationLog, state: dict[str, list[Who]], now: dict[Who, dict[str, LogRecord]],
+              dropped: dict[Who, list[tuple[LogRecord, str, str]]], name: Callable[[Who], str]) -> tuple[list[str], list[str]]:
+    on = f" of {_listed([network(chain) for chain in log.chains])}" if log.chains else ""
+    done = [f"registration log{on}: {sum(log.read.values()):,} record(s), {_blocks(log)}"
+            + ("" if log.covered else ". The file does not say which blocks were searched: these are the first and the last with a record")]
+    left = [f"{_listed(log.cut)} stop(s) in the middle of an entry: save or copy the log again, what came after was not compared"] if log.cut else []
+    if gaps := log.gaps():
+        left.append("the saved logs leave out " + _listed([f"blocks {first:,} to {last:,}" for first, last in gaps]))
+    if unknown := [contract for (_, contract) in log.sent_to if contract not in CONTRACTS]:
+        left.append(f"the log is of {_listed(['0x' + c for c in dict.fromkeys(unknown)])}, which the draft of 29 December 2026 does not name. "
+                    "Compare the address with the one in EIP-8483 for this network")
+    elif moved := [contract for (_, contract) in log.sent_to if contract in MOVED or contract in FORMER]:
+        done.append(f"the log is of {_listed(['0x' + c for c in dict.fromkeys(moved)])}, an address from before 29 December 2026 that only "
+                    "developer networks have")
+    good = [r for who in state["agrees"] for r in now[who].values()]
+    total = sum(len(state[s]) for s in ("agrees", "ignored", "missing", "mixed", "uncompared", "foreign"))
+    if total:
+        into = len({r.who for r in good if r.target})
+        done.append(f"{len(state['agrees']):,} of {total:,} validator(s) and builder(s) are registered as these files say"
+                    + (f", {into:,} of them to be consolidated" if into else ""))
+    if state["missing"] and not log.complete():
+        left.append(f"{len(state['missing']):,} have no record here, but " + ("the log is not complete" if log.whole or log.cut else
+                    "these are receipts of single transactions, not the contract's log"))
+    if state["silent"]:
+        done.append(f"{len(state['silent']):,} BLS key(s) are here only in signing histories and have no record: their validators may have left before")
+    if state["leaves"]:
+        done.append(f"{len(state['leaves']):,} validator(s) have started to exit and need no registration")
+    if state["unheld"]:
+        left.append(f"{len(state['unheld']):,} of the registered keys are here only in requests: no keystore or signing history among these files "
+                    "holds them. Make sure that the signer of these validators does")
+    if state["uncompared"]:
+        left.append(f"{len(state['uncompared']):,} validator(s) have a record, but no file here holds a leanXMSS key: whose key it names was not compared")
+    if state["mixed"]:
+        left.append(f"{len(state['mixed']):,} validator(s) have records from several addresses, and only one of them agrees with these files: "
+                    f"{_listed([name(who) for who in state['mixed']])}. Anyone can send such a request; the one from the withdrawal address counts")
+    if unsure := Counter(r.sender for r in good if r.role == VALIDATOR and r.owner not in log.standing):
+        left.append("a record counts only if the validator's withdrawal address sent it. Compare these senders with yours: "
+                    + _listed([f"0x{sender} for {n:,}" for sender, n in unsure.most_common()])
+                    + ". The validators' deposit data or your beacon node's answer about them, put beside the log, answers this too")
+    elif good:
+        done.append("the records that count were sent by the validators' withdrawal addresses")
+    if others := sum(1 for who in state["agrees"] for d in dropped.get(who, ()) if d[1] == "sender"):
+        done.append(f"{others:,} record(s) for these validators came from other addresses, and the chain ignores them")
+    return done, left
+
+
+def too_late(log: RegistrationLog, own: Own) -> list[Problem]:
+    """Requests that the chain would ignore because of the state their validators are in, unless they are on the chain already."""
+    sent = {(r.owner, r.key or r.target) for r in log.records.values()}
+    out = []
+    for r in own.asked:
+        if r.kind not in (VALIDATOR, CONSOLIDATION) or (r.owner, r.key or r.target) in sent:
+            continue
+        known, target = log.standing.get(r.owner), log.standing.get(r.target)
+        why = "exits" if known and known.leaves else "no_address" if known and not known.address else "target_exits" if target and target.leaves else ""
+        if why:
+            out.append(_found("ignored", [r.file], _say(why, place=r.place)))
+    return out
+
+
 # --- the command line -------------------------------------------------------------------------------------------
 
 # kind -> (severity, title, what to do), in the order of the report
@@ -1825,6 +2339,11 @@ KINDS = {
                "Give each its own key and build the requests again. If one of them is already on the chain, keep that key for its validator."),
     "unrecorded": ("high", "A signing history does not know the leaf that a registration used up",
                    "Add the leaf to the history before the key signs anything else. If the client may have signed there already, replace the key."),
+    "other_key": ("high", "The last registration of a validator names a key that no signer's file here holds",
+                  "Find out where the key comes from: another folder or host, a colleague, an earlier run of the key tool. If it is yours, "
+                  "make sure that the signer loads it with its signing history. If nobody knows it, send your own request again from the "
+                  "withdrawal address, because the last one counts, and find out who else can send from there. If the sender named here is "
+                  "not the withdrawal address, the chain ignores the record, and the validator has none yet."),
     "ranges": ("high", "Leaf ranges reserved for two signers of one key overlap",
                "Stop the signers and give each a new range that starts after every leaf already used."),
     "rejected": ("medium", "The registration contract would refuse a request",
@@ -1838,11 +2357,22 @@ KINDS = {
              "be used again; a new one needs a new leaf."),
     "ignored": ("medium", "The chain would drop a request without an error",
                 "A consolidation needs another validator as its target, and that target must have registered a key for itself first: put "
-                "the target's registration before it."),
+                "the target's registration before it. A validator that has started to exit cannot be registered any more, and one with 0x00 "
+                "credentials needs an execution address first."),
+    "not_taken": ("medium", "The chain ignores a registration that the contract took",
+                  "Send the request again so that it counts: from the validator's withdrawal address, to the contract that the fork reads, with "
+                  "a key that no other validator has, and a consolidation only after its target has registered for itself."),
+    "missing": ("medium", "The contract's log has no registration of a validator",
+                "Make sure that the saved log begins before your first request. If the request was sent a few minutes ago, wait until its block "
+                "is final and save the log again. Otherwise send it while registration is open: a validator without a registered key is exited "
+                "at the fork (EIP-8530). A validator that has left or belongs to another network needs none."),
     "values": ("medium", "A request carries a value the fork will not use as meant",
                "Write the sweep threshold as whole ETH, 32 to 8,192, in two big-endian bytes (32 ETH is 00 20), high enough for what is to "
                "be consolidated into the validator, and take the VRF root from the tool that made the key. The proof covers neither, so "
                "the same proof may be used again."),
+    "differs": ("medium", "A registration on the chain carries other values than the request here",
+                "Find out which tool or contract changed them, and send the right request again from the withdrawal address. The proof covers "
+                "neither the VRF root nor the sweep threshold, so the same proof may be used again."),
     "state": ("medium", "A keystore presents itself as the signing state",
               "A file goes back in time with every restored copy. Keep the state in the signer's own database."),
     "bls_split": ("medium", "Slashing-protection histories of one BLS key each lack what another records",
@@ -1872,6 +2402,10 @@ class Found:
     unread: list[str] = field(default_factory=list)  # "file: why"
     closed: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))  # a kind of CLOSED -> files
     base: str = ""  # the folder that file names start from, "" for whole paths
+    logs: dict[str, str] = field(default_factory=dict)  # the contract's log and the validators' state: name -> path, read last
+    log: RegistrationLog | None = None
+    compared: Compared | None = None
+    late: list[Problem] = field(default_factory=list)
 
 
 def walk(tops: list[str], refused: Callable[[OSError], None]) -> Iterable[str]:
@@ -1949,8 +2483,12 @@ def read(tops: list[str]) -> Found:
                 if kind := closed(path, start):
                     f.closed[kind].append(name)
                     continue
-                if b"\0" in start:  # a program, a picture, the data of another database
+                if b"\0" in start and not start.startswith(UTF_16):  # a program, a picture, the data of another database
                     continue
+                if holds_log(_text(start)):
+                    f.logs[name] = path
+                    if st.st_size > LOG_ONLY:
+                        continue
                 if st.st_size > SIZE_MAX:
                     f.unread.append(f"{name}: larger than {SIZE_MAX // 1024 // 1024} MB")
                     continue
@@ -1958,9 +2496,32 @@ def read(tops: list[str]) -> Found:
         except OSError as e:
             f.unread.append(f"{name}: {e.strerror or 'cannot be opened'}")
             continue
-        _take(f, name, raw)
+        text = _text(raw)
+        if holds_log(text):  # further down in it
+            f.logs[name] = path
+        _take(f, name, text.encode() if raw.startswith(UTF_16) else raw)
     f.requests = settled(distinct(f.requests), f.lists, [*f.bls, *(h.key for h in f.histories if not h.leanxmss)])
+    own = Own(f.requests, f.keystores, f.histories, f.lists, f.bls)
+    if f.logs:
+        f.log = read_logs({name: partial(_in_pieces, f, name, path) for name, path in f.logs.items()}, own)
+        f.late = too_late(f.log, own)
+        f.compared = compare_log(f.log, own) if f.log.read else None
     return f
+
+
+def _text(raw: bytes) -> str:
+    return raw.decode("utf-16" if raw.startswith(UTF_16) else "utf-8-sig", "replace")
+
+
+def _in_pieces(f: Found, name: str, path: str) -> Iterator[str]:
+    try:
+        with open(path, "rb") as fh:
+            code = "utf-16" if fh.read(2) in UTF_16 else "utf-8-sig"
+        with open(path, encoding=code, errors="replace") as text:
+            while chunk := text.read(1 << 20):
+                yield chunk
+    except OSError as e:
+        f.unread.append(f"{name}: {e.strerror or 'cannot be read to its end'}")
 
 
 def _take(f: Found, path: str, raw: bytes) -> None:
@@ -2006,8 +2567,11 @@ def not_opened(f: Found) -> list[str]:
 
 def notes(f: Found) -> list[str]:
     out = []
+    if f.compared:
+        out += f.compared.done + f.compared.left
     if f.requests:
-        done, left = request_notes(f.requests, f.histories, f.lists)
+        told = "log" if f.compared else "state" if f.log and f.log.standing and f.log.tells_of(f.requests) else ""
+        done, left = request_notes(f.requests, f.histories, f.lists, told, f.compared.registered if f.compared else ())
         out += done + left
     keys = {k.key for k in f.keystores if k.key}
     recorded = {h.key for h in f.histories if h.leanxmss}
@@ -2034,7 +2598,7 @@ def notes(f: Found) -> list[str]:
     if protected and (without := len(set(f.bls) - protected)):
         out.append(f"BLS keys missing from the slashing-protection histories that are here: {without} of {len(f.bls)}")
     asked = {r.owner for r in f.requests if r.owner and r.kind in (VALIDATOR, CONSOLIDATION)}
-    if asked and f.bls and (without := len(set(f.bls) - asked)):
+    if asked and f.bls and not f.compared and (without := len(set(f.bls) - asked)):
         out.append(f"BLS keys with a keystore here and no registration request: {without} of {len(f.bls)}. A validator without a "
                    "registered key is exited at the fork (EIP-8530)")
     return out
@@ -2048,13 +2612,15 @@ def counts(f: Found, found: list[Problem]) -> dict[str, Any]:
     asked = Counter(r.kind or "unreadable" for r in f.requests)
     proved = Counter(NETWORKS.get(c, "another network") for r in f.requests for c in r.networks)
     listed = left_out(f.requests, f.lists)
+    looked_up = ("records_in_registration_logs", "validators_looked_up_in_the_log", "validators_registered_as_these_files_say")
     return {"leafcheck": __version__, "leanxmss_keystores": dict(sorted(where.items())),
             "leanxmss_keys_with_a_signing_history": len({k.key for k in f.keystores} & recorded),
             "leanxmss_keys_in_histories": len(recorded), "registration_requests": dict(sorted(asked.items())),
             "proofs_that_verify": dict(sorted(proved.items())), "registrations_through_lido": sum(1 for r in f.requests if r.number is not None),
             "registrations_with_unknown_bls_key": sum(1 for r in f.requests if r.number is not None and not r.owner),
             "keys_in_operator_lists": sum(len(keys.keys) - len(keys.unused) for keys, _ in listed),
-            "keys_in_operator_lists_without_a_request": sum(len(missing) for _, missing in listed), "bls_keys": len(f.bls),
+            "keys_in_operator_lists_without_a_request": sum(len(missing) for _, missing in listed),
+            **(f.compared.counted if f.compared else dict.fromkeys(looked_up, 0)), "bls_keys": len(f.bls),
             "bls_keys_in_several_keystores": sum(1 for files in f.bls.values() if len(files) > 1),
             "bls_keys_in_histories": len({h.key for h in f.histories if not h.leanxmss}),
             "findings": {KINDS[k][1]: n for k in KINDS if (n := sum(p.keys for p in found if p.kind == k))}, "files_not_read": len(f.unread),
@@ -2076,7 +2642,8 @@ def main(argv: list[str] | None = None) -> int:
         print("no such file or directory: " + ", ".join(missing), file=sys.stderr)
         return 2
     f = read(args.paths)
-    found = problems(f.keystores, f.histories) + request_problems(f.requests, f.keystores, f.histories)
+    found = problems(f.keystores, f.histories) + request_problems(f.requests, f.keystores, f.histories) + f.late
+    found += f.compared.problems if f.compared else []
     if args.counts:
         print(json.dumps(counts(f, found), indent=2))
     elif args.json:
@@ -2090,7 +2657,8 @@ def main(argv: list[str] | None = None) -> int:
 def report(f: Found, found: list[Problem]) -> None:
     histories_read = len({h.file for h in f.histories})
     print(f"leafcheck {__version__}: leanXMSS keystores {len(f.keystores)}, BLS keystores {sum(len(v) for v in f.bls.values())}, "
-          f"signing histories {histories_read}, registration requests {len(f.requests)}")
+          f"signing histories {histories_read}, registration requests {len(f.requests)}"
+          + (f", records in the registration log {sum(f.log.read.values()):,}" if f.compared and f.log else ""))
     if f.base:
         print(f"Files are named from {f.base}")
     for kind, (severity, title, action) in KINDS.items():
@@ -2111,8 +2679,8 @@ def report(f: Found, found: list[Problem]) -> None:
                 print(f"  {line}")
             if len(lines) > 20:
                 print(f"  and {len(lines) - 20} more (--json lists them all)")
-    print("\nOnly these files were compared. A copy on another host, the database of a running client and the chain itself are not in "
-          "this report.")
+    print("\nOnly these files were compared. A copy on another host, the database of a running client and "
+          + ("what the chain has taken since the log was saved" if f.compared else "the chain itself") + " are not in this report.")
 
 
 if __name__ == "__main__":

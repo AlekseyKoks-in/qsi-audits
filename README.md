@@ -1064,17 +1064,23 @@ the tool to what git actually does with `update = none`.
 - **The call to a staking module of Lido (LIP-46, still in work), before it is sent.** It names each validator by the number of
   its key, and one wrong number or proof stops every registration in the call. The tool checks it against the list of the
   operator's keys, says what would be refused and why, and which keys have no request yet.
+- **The contract's log, after the request is sent.** A transaction that succeeds does not show that a request counts: the last
+  one from the validator's withdrawal address does. `save_log.py` saves the log from the operator's own node. The tool says for
+  each validator whether the key registered last is one that its signer holds, and which validators have none.
 
 ```
 python3 tools/leafcheck/leafcheck.py /path/to/validators /path/to/backup /path/to/exports
 python3 tools/leafcheck/leafcheck.py --counts /path/to/validators /path/to/backup   # numbers only, safe to share
+python3 tools/leafcheck/save_log.py http://127.0.0.1:8545 pq-log.json   # the contract's log, after sending
 ```
 
-One file, no dependencies, no network, no password: it only reads. The files of leanXMSS keys follow drafts (ERC-8519,
+One file, no dependencies, no network, no password: it only reads. `save_log.py` is a second file and asks nobody but the
+node you name. The files of leanXMSS keys follow drafts (ERC-8519,
 EIP-8310, EIP-8559); ethstaker-deposit-cli writes them for development networks. Requests are read for the EIP-8483 draft of
 29 December 2026 and for the version of 18 December, which some development networks still run. The addresses of the
 contracts are provisional: the authors of the draft say that they will choose the final ones when the audits are complete.
-On 30 December no version was found on mainnet, Hoodi or Sepolia, and no adapter among Lido's deployed contracts.
+On 30 December no version was found on mainnet, Hoodi or Sepolia. Lido's adapters are on mainnet since that day, but they
+work only after a vote of the DAO.
 Versions before 0.5.2 know older addresses only. The full list and the
 limits are in [tools/leafcheck/README.md](tools/leafcheck/README.md).
 
