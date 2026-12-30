@@ -1064,6 +1064,8 @@ the tool to what git actually does with `update = none`.
 - **The call to a staking module of Lido (LIP-46, still in work), before it is sent.** It names each validator by the number of
   its key, and one wrong number or proof stops every registration in the call. The tool checks it against the list of the
   operator's keys, says what would be refused and why, and which keys have no request yet.
+  For those who build such calls, [`tools/leafcheck/lido/`](tools/leafcheck/lido/) has test calls with the answer that Lido's
+  contracts give to each.
 - **The contract's log, after the request is sent.** A transaction that succeeds does not show that a request counts: the last
   one from the validator's withdrawal address does. `save_log.py` saves the log from the operator's own node. The tool says for
   each validator whether the key registered last is one that its signer holds, and which validators have none.

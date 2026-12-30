@@ -30,7 +30,8 @@ writes for a registration, or the transactions you build yourself, before you se
 **In Lido's staking modules** the withdrawal address is Lido's, so the operator does not call that contract. LIP-46, a
 proposal still in work, gives each module an adapter that takes many registrations in one call and names each validator by
 the number of its key. One wrong number or proof stops every registration in the call. `leafcheck` checks such a call
-against the list of the operator's keys and says which of them have no request yet.
+against the list of the operator's keys and says which of them have no request yet. If you build such calls yourself,
+[`lido/`](lido/) has test calls for you, with the answer that Lido's contracts give to each.
 
 **After sending.** A transaction that succeeds does not show that a request counts. The last request from the withdrawal
 address wins, so a second run of the key tool, a colleague or a relay contract that lets anybody in can replace the right key.
@@ -232,7 +233,7 @@ also ends, by a draft (EIP-8588) at a time still to be set, and a request that w
 ## Tests
 
 ```
-python3 -m unittest test_leafcheck test_requests test_log
+python3 -m unittest test_leafcheck test_requests test_log test_lido
 ```
 
 The clients' records are built from the tables and fields in their source code, not taken from a running client. The
@@ -247,7 +248,8 @@ against a node made for the tests, which refuses a long answer, cuts one off wit
 it has not met a real log yet, because there is none. A log of 100,000 records is read in about two seconds.
 
 Lido's adapters are on mainnet since 30 December but work only after a vote of the DAO, so nobody has a real call yet. The calls in the tests
-are built from LIP-46 and the code in Lido's branch. The lists are not: on 29 December the answers of Lido's Community
+are built from LIP-46 and Lido's code. For the 31 calls in [`lido/`](lido/) Lido's contracts were asked in a simulation on
+mainnet's state, and `test_lido` compares what `leafcheck` says about them. The lists are real: on 29 December the answers of Lido's Community
 Staking Module on mainnet for four operators, 127 keys, were read as they are. A call with 400 registrations beside a list
 of 2,000 keys takes a second or two, and half a minute where Python's OpenSSL has no Keccak.
 
