@@ -128,7 +128,7 @@ allows.
 
 ## Formats
 
-| File | Defined by | Status on 29 December 2026 |
+| File | Defined by | Status on 30 December 2026 |
 |---|---|---|
 | Slashing-protection export, interchange version 5 | EIP-3076 | last call |
 | `slashing_protection.sqlite` | the source code of Lighthouse, and of Grandine with tables of its own | in use |
@@ -141,7 +141,7 @@ allows.
 | Keystore version 5, `scheme` and `state` objects | EIP-8310 | draft |
 | Signing history, interchange version 6 | EIP-8559 | draft |
 | Handover file of tz-eth-signer, under its own field names | source code of v0.5.0-rc.1, files of v0.5.0-rc.3 and the test files beside v0.5.0-rc.4 | pre-release |
-| Registration request: calldata in hexadecimal, in the `pq_registration_data` file of ethstaker-deposit-cli, a Safe batch, a Foundry broadcast, a multiSend or Multicall3 call, JSON, CSV or text | EIP-8483 | draft, last changed on 26 December; its contracts are not on mainnet, Hoodi or Sepolia |
+| Registration request: calldata in hexadecimal, in the `pq_registration_data` file of ethstaker-deposit-cli, a Safe batch, a Foundry broadcast, a multiSend or Multicall3 call, JSON, CSV or text | EIP-8483 | draft, last changed on 29 December; its contracts are not on mainnet, Hoodi or Sepolia |
 | Call to an adapter of Lido, `registerPQMaterial`, in the same places | LIP-46 and Lido's branch `feat/lip-46` | in work; no adapter among Lido's deployed contracts |
 | Keys of an operator: the answer of `getSigningKeys`, or of Lido's Keys API | the source code of Lido's staking modules and Keys API | in use |
 
@@ -153,6 +153,12 @@ signs, the byte order of the sweep threshold and the largest value it may have, 
 them it was made for, and `leafcheck` applies the rules of that one. **Version 0.4.0 knew only the older contracts: it calls
 a request for today's draft refused. Use 0.4.1 or newer for registration requests.** Lido's calls are read since 0.5.0; what
 0.4.1 found it finds the same way.
+
+On 29 December the draft moved its contracts once more and left the requests as they were. Since 0.5.2 a request sent to an
+address of 26 December on mainnet, Hoodi or Sepolia is called refused, because the fork reads nothing from there. These
+addresses are not the last ones: the authors expect others once the audits are done. `leafcheck` names an address it does not
+know and leaves the verdict to you, so compare the address of your request with the draft on the day you send it. Registration
+also ends, by a draft (EIP-8588) at a time still to be set, and a request that waits in the queue then is lost without an error.
 
 ## What it cannot do
 

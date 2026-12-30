@@ -1,7 +1,7 @@
 """python3 -m unittest test_requests
 
 Registration requests of EIP-8483. The draft's contracts are on no public network yet, so these tests run them: a small EVM
-executes the bytecode the draft printed on 26 December 2026 and, for developer networks that have the version before it, on
+executes the bytecode the draft printed on 29 December 2026 and, for developer networks that have the version before it, on
 18 December (eip8483.json). What leafcheck calls refused must be what the contract reverts on. The proofs come from a signer
 made for the tests, two of them from another implementation (eip8483_proofs.json). Every other BLS key is a hash of a counter
 and belongs to nobody.
@@ -23,12 +23,13 @@ from functools import cache
 from pathlib import Path
 
 import leafcheck
-from leafcheck import BUILDERS, FORMER, FORMER_FEE, VALIDATORS
+from leafcheck import BUILDERS, FORMER, FORMER_FEE, MOVED, VALIDATORS
 
 DRAFT = json.loads((Path(__file__).parent / "eip8483.json").read_text(encoding="utf-8"))
 FOREIGN = json.loads((Path(__file__).parent / "eip8483_proofs.json").read_text(encoding="utf-8"))
 HOODI, DEVNET = 560048, 7014190335
 OLD_VALIDATORS, OLD_BUILDERS = FORMER
+MOVED_VALIDATORS, MOVED_BUILDERS = MOVED
 ROOT = {1: "0x4b363db94e286120d76eb905340fdd4e54bfe9f06bf33ff6cf5ad27f511bfe95",
         HOODI: "0x212f13fc4df078b6cb7db228f1c8307566dcecf900867401a92023d7ba99cb5f"}
 WITHDRAWAL_ADDRESS = 0xA11CE
@@ -389,6 +390,9 @@ CASES = [  # name, files, the kinds of finding expected
     ("a proof for another network", {"a.json": batch(registration(1, chain=HOODI))}, ["rejected"]),
     ("a proof whose network nobody names", {"a.txt": registration(1, chain=HOODI).hex()}, []),
     ("a request built for the former contracts", {"a.txt": OLD.hex()}, ["rejected"]),
+    ("the address of 26 December on mainnet", {"a.json": batch(TWO[0], contract=MOVED_VALIDATORS)}, ["rejected"]),
+    ("the address of 26 December on a developer network",
+     {"a.json": batch(registration(1, chain=DEVNET), chain=DEVNET, contract=MOVED_VALIDATORS)}, []),
     ("the fee of the former draft", {"a.json": json.dumps({**tx(VALID), "value": hex(FORMER_FEE), "chainId": 1})}, ["rejected"]),
     ("a developer network with the former contracts",
      {"a.json": json.dumps([{"calldata": registration(1, chain=DEVNET, role="", threshold=32).hex(), "chain_id": DEVNET}])}, []),
@@ -580,7 +584,7 @@ class RequestsTest(unittest.TestCase):
                      "1 consolidation(s) name a target without a registration", "the signer that will use the key has to know it"):
             self.assertIn(text, out)
         moved = self.run_on({"a.json": batch(TWO[0], contract="000001a33c69b7a862d04de1aa608bae300a8483")})[1]
-        self.assertIn("1 request(s) go to an address that the draft of 26 December 2026 does not name", moved)
+        self.assertIn("1 request(s) go to an address that the draft of 29 December 2026 does not name", moved)
 
 
 if __name__ == "__main__":

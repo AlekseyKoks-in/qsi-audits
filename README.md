@@ -1072,9 +1072,10 @@ python3 tools/leafcheck/leafcheck.py --counts /path/to/validators /path/to/backu
 
 One file, no dependencies, no network, no password: it only reads. The files of leanXMSS keys follow drafts (ERC-8519,
 EIP-8310, EIP-8559); ethstaker-deposit-cli writes them for development networks. Requests are read for the EIP-8483 draft of
-26 December 2026 and for the version before it, which some development networks still run. On 29 December neither version was
-found on mainnet, Hoodi or Sepolia, and no adapter among Lido's deployed contracts.
-Version 0.4.0 knew the older one only and rejected valid requests of the newer. The full list and the
+29 December 2026 and for the version of 18 December, which some development networks still run. The addresses of the
+contracts are provisional: the authors of the draft say that they will choose the final ones when the audits are complete.
+On 30 December no version was found on mainnet, Hoodi or Sepolia, and no adapter among Lido's deployed contracts.
+Versions before 0.5.2 know older addresses only. The full list and the
 limits are in [tools/leafcheck/README.md](tools/leafcheck/README.md).
 
 ## Layout

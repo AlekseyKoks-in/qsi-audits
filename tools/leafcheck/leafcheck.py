@@ -71,7 +71,7 @@ from operator import itemgetter
 from pathlib import Path
 from typing import Any, NamedTuple
 
-__version__ = "0.5.1"
+__version__ = "0.5.2"
 SIZE_MAX = 256 * 1024 * 1024  # a larger file is named, not read, unless it is a database or a dump, which is read row by row
 # What may hold keys and histories but is not opened here. Backups are mostly kept like this, and silence about them would
 # look like an answer.
@@ -1018,13 +1018,15 @@ def _signed(raw: bytes) -> str:
 
 # --- registration requests (EIP-8483) --------------------------------------------------------------------------
 
-VALIDATORS = "49712d0f0eb49256e45299f9b50f1df6080a8483"
-BUILDERS = "6314e499445033fc9cd5facdde35275e550b8483"
+VALIDATORS = "8b60b223eedaaffd3d87794c0233a8cb540a8483"
+BUILDERS = "fda7e1f25b9142e1e4e3e2b01cf8be40620b8483"
+# Where the draft had the two of them from 26 to 29 December 2026: the same requests, but the fork reads them elsewhere.
+MOVED = {"49712d0f0eb49256e45299f9b50f1df6080a8483": VALIDATORS, "6314e499445033fc9cd5facdde35275e550b8483": BUILDERS}
 # The two of them in the draft from 18 to 26 December 2026: one domain for both kinds of proof, the threshold's two bytes
 # the other way round, and a fee.
 FORMER = {"8874c93c00294137fc7f76089058d1cdf40a8483": VALIDATORS, "b02e5e352e1abbd14ebb6968110cac90270b8483": BUILDERS}
 FORMER_FEE = 5 * 10**14  # wei; what comes above it stays in the contract
-CONTRACTS = frozenset({VALIDATORS, BUILDERS, *FORMER})
+CONTRACTS = frozenset({VALIDATORS, BUILDERS, *MOVED, *FORMER})
 VALIDATOR, BUILDER, CONSOLIDATION = "validator", "builder", "consolidation"
 # BLS key 48 and key data 80, threshold 2, proof 2,264; BLS key 48, leanXMSS key 40, proof; source 48, zeros 32, target 48.
 LENGTHS = {2394: VALIDATOR, 2352: BUILDER, 128: CONSOLIDATION}
@@ -1522,8 +1524,9 @@ def _request(file: str, raw: bytes, chain: int | None, contract: str, wei: int |
     if not looks and contract not in CONTRACTS:
         return None
     found = Request(file, file, kind, len(raw), contract, chain, wei, former, owner=raw[:48].hex())
-    if not kind or contract in CONTRACTS and (FORMER.get(contract, contract) == BUILDERS) != (kind == BUILDER):
-        takes = "2,352 bytes" if FORMER.get(contract, contract) == BUILDERS else "2,394 bytes for a registration and 128 for a consolidation"
+    role = MOVED.get(contract) or FORMER.get(contract, contract)
+    if not kind or contract in CONTRACTS and (role == BUILDERS) != (kind == BUILDER):
+        takes = "2,352 bytes" if role == BUILDERS else "2,394 bytes for a registration and 128 for a consolidation"
         return replace(found, kind="", owner="", fault=f"calldata of {len(raw):,} bytes, while the contract takes {takes}")
     if kind == CONSOLIDATION:
         return replace(found, target=raw[80:].hex(), fault="" if raw[48:80] == bytes(32) else
@@ -1645,6 +1648,8 @@ def _sent(r: Request) -> list[str]:
     why = []
     if r.former and (r.chain is None or r.chain in NETWORKS):
         why.append("built for the contracts of the draft before 26 December 2026, which only developer networks have")
+    if r.contract in MOVED and any(c in NETWORKS for c in ((r.chain,) if r.chain is not None else r.networks)):
+        why.append("goes to the address that the draft named until 29 December 2026; the fork reads no request from there")
     if r.value is not None and (r.value < FORMER_FEE if r.former else r.value):
         whole, rest = divmod(r.value, 10**18)
         eth = str(whole) + (f".{rest:018d}".rstrip("0") if rest else "")
@@ -1757,6 +1762,9 @@ def request_notes(asked: list[Request], signed: list[History], lists: Iterable[K
         done.append(f"{former} request(s) are built for the contracts of the draft before 26 December 2026; those since then refuse them")
     left = ["whether the network has the contract at that address, and whether each validator exists, has not started to exit, has 0x01 or "
             "0x02 credentials and sends the request from its withdrawal address was not checked: that is on the chain, not in these files"] if direct else []
+    if known:
+        left.append("when registration ends is not known yet: by a draft (EIP-8588) the contracts close at a time still to be set, and a "
+                    "request that waits in the queue then is lost without an error")
     if called:
         left.append("whether a call to an adapter of Lido comes from the operator's owner address or the registrant named there, before the "
                     "adapter is paused, and whether each validator has a deposit and has not started to exit was not checked: that is on the chain")
@@ -1781,7 +1789,7 @@ def request_notes(asked: list[Request], signed: list[History], lists: Iterable[K
         left.append(f"{len(into)} target(s) of consolidations register without a sweep threshold: such a validator holds 2,048 ETH with 0x02 "
                     "credentials and 32 with 0x01, and the fork moves nothing into it beyond that")
     if other := sum(1 for r in known if r.contract and r.contract not in CONTRACTS):
-        left.append(f"{other} request(s) go to an address that the draft of 26 December 2026 does not name; it changes with the contract's code, "
+        left.append(f"{other} request(s) go to an address that the draft of 29 December 2026 does not name; it changes with the contract's code, "
                     "and a call to an address without code succeeds and registers nothing")
     logged = {h.key for h in signed if h.leanxmss}
     if new := [r for r in known if r.made and r.key not in logged]:
